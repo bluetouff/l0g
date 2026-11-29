@@ -6356,5 +6356,426 @@
       "windowStart": "2026-11-15T08:30:00+01:00",
       "windowEnd": "2026-11-22T08:30:00+01:00"
     }
+  },
+  {
+    "issue": 18,
+    "slug": "2026-11-29",
+    "publishedAt": "2026-11-29T08:30:00+01:00",
+    "title": "L’Hebdo du 29 novembre. Le jour où Quad9 a cessé de répondre à la France",
+    "description": "Édition automatisée du 29 novembre : 25 analyses publiées, avec un focus construit uniquement à partir de métadonnées éditoriales déjà publiées.",
+    "analysis": {
+      "title": "Le jour où Quad9 a cessé de répondre à la France",
+      "href": "/posts/quad9-france-bein-blocage-dns/",
+      "update": "Un litige sur le tennis de beIN a conduit Quad9 à fermer l’accès à son DNS en France. Les jugements et le rôle de l’Arcom."
+    },
+    "lead": "Quad9 a annoncé la coupure de son DNS le 24 novembre pour les requêtes qu’il localise en France.",
+    "number": {
+      "value": "25",
+      "label": "analyses publiées du 22 novembre à 08 h 30 au 29 novembre à 08 h 30",
+      "context": "Décompte automatique des articles publics non brouillons. Il ne mesure ni l’importance des sujets ni leur audience."
+    },
+    "mechanism": "Les mesures demandées par beIN visaient des services diffusant le tennis WTA. Le retrait de Quad9 concerne aussi la navigation ordinaire.",
+    "test": "Le nombre d’internautes touchés et l’effet propre du blocage DNS sur le piratage restent à établir.",
+    "limits": [
+      "Le focus est le dernier article de la fenêtre possédant une fiche structurée ; ce choix ne constitue pas un classement d’importance.",
+      "L’édition réutilise uniquement des métadonnées éditoriales déjà publiées et n’ajoute aucun chiffre économique.",
+      "Le graphique mesure une cadence de publication, pas la portée économique des sujets."
+    ],
+    "chart": {
+      "title": "25 analyses publiées en sept jours",
+      "subtitle": "du 22 novembre à 08 h 30 au 29 novembre à 08 h 30, heure de Paris.",
+      "note": "Le graphique compte les publications. Il ne classe ni les sujets ni leur importance.",
+      "observationDate": "2026-11-29",
+      "sourceLabel": "l0g.fr, métadonnées éditoriales publiques",
+      "sourceUrl": "https://l0g.fr/",
+      "csvValueColumn": "published_analyses",
+      "calloutLabel": "LA SEMAINE EN CHIFFRES",
+      "points": [
+        {
+          "label": "dim 22/11",
+          "shortLabel": "dim 22/11",
+          "value": 3,
+          "valueLabel": "3",
+          "nature": "analyses publiées",
+          "scope": "2026-11-22",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "lun 23/11",
+          "shortLabel": "lun 23/11",
+          "value": 3,
+          "valueLabel": "3",
+          "nature": "analyses publiées",
+          "scope": "2026-11-23",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "mar 24/11",
+          "shortLabel": "mar 24/11",
+          "value": 3,
+          "valueLabel": "3",
+          "nature": "analyses publiées",
+          "scope": "2026-11-24",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "mer 25/11",
+          "shortLabel": "mer 25/11",
+          "value": 4,
+          "valueLabel": "4",
+          "nature": "analyses publiées",
+          "scope": "2026-11-25",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "jeu 26/11",
+          "shortLabel": "jeu 26/11",
+          "value": 7,
+          "valueLabel": "7",
+          "nature": "analyses publiées",
+          "scope": "2026-11-26",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "ven 27/11",
+          "shortLabel": "ven 27/11",
+          "value": 4,
+          "valueLabel": "4",
+          "nature": "analyses publiées",
+          "scope": "2026-11-27",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "sam 28/11",
+          "shortLabel": "sam 28/11",
+          "value": 1,
+          "valueLabel": "1",
+          "nature": "analyse publiée",
+          "scope": "2026-11-28",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "dim 29/11",
+          "shortLabel": "dim 29/11",
+          "value": 0,
+          "valueLabel": "0",
+          "nature": "analyses publiées",
+          "scope": "2026-11-29",
+          "tone": "accent",
+          "additive": true
+        }
+      ]
+    },
+    "quote": "Quad9 a annoncé la coupure de son DNS le 24 novembre pour les requêtes qu’il localise en France.",
+    "linkedin": "25 analyses publiées sur l0g du 22 novembre à 08 h 30 au 29 novembre à 08 h 30.\n\nFocus structuré : Le jour où Quad9 a cessé de répondre à la France.\n\nQuad9 a annoncé la coupure de son DNS le 24 novembre pour les requêtes qu’il localise en France.\n\nPourquoi le lire : Les mesures demandées par beIN visaient des services diffusant le tennis WTA. Le retrait de Quad9 concerne aussi la navigation ordinaire.\n\nLimite à garder : Le nombre d’internautes touchés et l’effet propre du blocage DNS sur le piratage restent à établir.\n\nÉdition, graphique de cadence, CSV et archives : https://l0g.fr/hebdo/2026-11-29/",
+    "threadX": [
+      "1/5 L’Hebdo l0g du 29 novembre compte 25 analyses publiées. Focus : Le jour où Quad9 a cessé de répondre à la France.",
+      "2/5 Quad9 a annoncé la coupure de son DNS le 24 novembre pour les requêtes qu’il localise en France.",
+      "3/5 Pourquoi le lire : Les mesures demandées par beIN visaient des services diffusant le tennis WTA. Le retrait de Quad9 concerne aussi la navigation ordinaire.",
+      "4/5 Limite : Le nombre d’internautes touchés et l’effet propre du blocage DNS sur le piratage restent à établir.",
+      "5/5 Édition, graphique, CSV et analyses : https://l0g.fr/hebdo/2026-11-29/"
+    ],
+    "sources": [
+      {
+        "label": "Le jour où Quad9 a cessé de répondre à la France",
+        "href": "/posts/quad9-france-bein-blocage-dns/",
+        "role": "Analyse publiée le 28 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "L’or argentin envoyé à Londres et le prix de sa couverture",
+        "href": "/posts/or-argentin-londres-couverture-bcra/",
+        "role": "Analyse publiée le 27 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Les agents IA bousculent le prix du SaaS",
+        "href": "/posts/ia-saas-licences-marges-economie-agents/",
+        "role": "Analyse publiée le 27 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Un rack Nvidia Blackwell en garantie à Shanghai",
+        "href": "/posts/nvidia-blackwell-rack-garantie-shanghai/",
+        "role": "Analyse publiée le 27 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Le logiciel libre, infrastructure invisible de la finance",
+        "href": "/posts/finance-logiciel-libre-maintenance-risque-systemique/",
+        "role": "Analyse publiée le 27 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Trump et les crédits qui survivent aux shutdowns",
+        "href": "/posts/trump-ice-budget-shutdown-credits-congres/",
+        "role": "Analyse publiée le 26 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Trump, les contrats publics et le prix de l’accès",
+        "href": "/posts/trump-hadrian-contrats-publics-fortunes-privees/",
+        "role": "Analyse publiée le 26 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia et les clients derrière les serveurs",
+        "href": "/posts/nvidia-clients-controles-usage-final/",
+        "role": "Analyse publiée le 26 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Trump, Appleton et la piste du délit d’initié",
+        "href": "/posts/trump-ice-achats-centres-detention/",
+        "role": "Analyse publiée le 26 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Trump et l’argent du pétrole vénézuélien",
+        "href": "/posts/trump-petrole-venezuela-comptes-garde/",
+        "role": "Analyse publiée le 26 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Trump, les coupes budgétaires et l’argent de l’ICE",
+        "href": "/posts/trump-credits-geles-transferts-federaux/",
+        "role": "Analyse publiée le 26 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Trump et les verrous de la dépense fédérale",
+        "href": "/posts/trump-doge-controle-paiements-federaux/",
+        "role": "Analyse publiée le 26 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Microsoft 365 : combien coûteraient sept jours de panne ?",
+        "href": "/posts/combien-couterait-une-semaine-sans-microsoft/",
+        "role": "Analyse publiée le 25 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Combien vaut un GPU quand il change de mains ?",
+        "href": "/posts/gpu-valeur-revente-amortissement-whitefiber-coreweave/",
+        "role": "Analyse publiée le 25 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Crédit privé : les banques derrière les lignes de secours",
+        "href": "/posts/credit-prive-banques-lignes-liquidite/",
+        "role": "Analyse publiée le 25 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Trump dit avoir envisagé une entrée de l’État au capital de Nvidia",
+        "href": "/posts/nvidia-trump-participation-etat/",
+        "role": "Analyse publiée le 25 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Megaspeed, la liste américaine et les contrats des hébergeurs",
+        "href": "/posts/nvidia-megaspeed-centres-de-donnees/",
+        "role": "Analyse publiée le 24 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Taxe numérique européenne : qui paierait la facture ?",
+        "href": "/posts/taxe-numerique-ue-facture/",
+        "role": "Analyse publiée le 24 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia, le patrimoine de Trump et les ordres avant l’annonce",
+        "href": "/posts/nvidia-trump-positions-avant-annonce/",
+        "role": "Analyse publiée le 24 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia rappelle Jensen Huang, l’enquête se poursuit",
+        "href": "/posts/nvidia-retour-jensen-huang-controle-conseil/",
+        "role": "Analyse publiée le 23 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "La SEC veut prendre la main sur la mémoire de Wall Street",
+        "href": "/posts/sec-cat-memoire-wall-street/",
+        "role": "Analyse publiée le 23 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Backward Hat Capital : des rendements fabriqués selon le parquet",
+        "href": "/posts/backward-hat-capital-rendements-ponzi/",
+        "role": "Analyse publiée le 23 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia investit dans Anthropic, SpaceX finance ses puces",
+        "href": "/posts/nvidia-anthropic-spacex-financement-puces/",
+        "role": "Analyse publiée le 22 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Écrêtement des renouvelables : qui paie quand un parc s’arrête ?",
+        "href": "/posts/ecretement-renouvelables/",
+        "role": "Analyse publiée le 22 novembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "BCRED : combien de temps pour sortir du crédit privé de Blackstone ?",
+        "href": "/posts/bcred-credit-prive-rachat-parts-liquidite/",
+        "role": "Analyse publiée le 22 novembre 2026 ; sources, méthode et limites dans le dossier."
+      }
+    ],
+    "sourcesEyebrow": "// analyses et leurs sources",
+    "includedAnalyses": [
+      {
+        "title": "Le jour où Quad9 a cessé de répondre à la France",
+        "href": "/posts/quad9-france-bein-blocage-dns/",
+        "publishedAt": "2026-11-28T10:45:00.000Z"
+      },
+      {
+        "title": "L’or argentin envoyé à Londres et le prix de sa couverture",
+        "href": "/posts/or-argentin-londres-couverture-bcra/",
+        "publishedAt": "2026-11-27T20:27:00.000Z"
+      },
+      {
+        "title": "Les agents IA bousculent le prix du SaaS",
+        "href": "/posts/ia-saas-licences-marges-economie-agents/",
+        "publishedAt": "2026-11-27T17:09:00.000Z"
+      },
+      {
+        "title": "Un rack Nvidia Blackwell en garantie à Shanghai",
+        "href": "/posts/nvidia-blackwell-rack-garantie-shanghai/",
+        "publishedAt": "2026-11-27T16:52:12.000Z"
+      },
+      {
+        "title": "Le logiciel libre, infrastructure invisible de la finance",
+        "href": "/posts/finance-logiciel-libre-maintenance-risque-systemique/",
+        "publishedAt": "2026-11-27T15:20:00.000Z"
+      },
+      {
+        "title": "Trump et les crédits qui survivent aux shutdowns",
+        "href": "/posts/trump-ice-budget-shutdown-credits-congres/",
+        "publishedAt": "2026-11-26T19:50:01.000Z"
+      },
+      {
+        "title": "Trump, les contrats publics et le prix de l’accès",
+        "href": "/posts/trump-hadrian-contrats-publics-fortunes-privees/",
+        "publishedAt": "2026-11-26T17:31:13.000Z"
+      },
+      {
+        "title": "Nvidia et les clients derrière les serveurs",
+        "href": "/posts/nvidia-clients-controles-usage-final/",
+        "publishedAt": "2026-11-26T15:32:15.000Z"
+      },
+      {
+        "title": "Trump, Appleton et la piste du délit d’initié",
+        "href": "/posts/trump-ice-achats-centres-detention/",
+        "publishedAt": "2026-11-26T12:26:05.000Z"
+      },
+      {
+        "title": "Trump et l’argent du pétrole vénézuélien",
+        "href": "/posts/trump-petrole-venezuela-comptes-garde/",
+        "publishedAt": "2026-11-26T07:28:43.000Z"
+      },
+      {
+        "title": "Trump, les coupes budgétaires et l’argent de l’ICE",
+        "href": "/posts/trump-credits-geles-transferts-federaux/",
+        "publishedAt": "2026-11-26T06:29:40.000Z"
+      },
+      {
+        "title": "Trump et les verrous de la dépense fédérale",
+        "href": "/posts/trump-doge-controle-paiements-federaux/",
+        "publishedAt": "2026-11-26T04:59:21.000Z"
+      },
+      {
+        "title": "Microsoft 365 : combien coûteraient sept jours de panne ?",
+        "href": "/posts/combien-couterait-une-semaine-sans-microsoft/",
+        "publishedAt": "2026-11-25T18:04:52.000Z"
+      },
+      {
+        "title": "Combien vaut un GPU quand il change de mains ?",
+        "href": "/posts/gpu-valeur-revente-amortissement-whitefiber-coreweave/",
+        "publishedAt": "2026-11-25T12:47:08.000Z"
+      },
+      {
+        "title": "Crédit privé : les banques derrière les lignes de secours",
+        "href": "/posts/credit-prive-banques-lignes-liquidite/",
+        "publishedAt": "2026-11-25T09:12:00.000Z"
+      },
+      {
+        "title": "Trump dit avoir envisagé une entrée de l’État au capital de Nvidia",
+        "href": "/posts/nvidia-trump-participation-etat/",
+        "publishedAt": "2026-11-25T07:18:27.000Z"
+      },
+      {
+        "title": "Megaspeed, la liste américaine et les contrats des hébergeurs",
+        "href": "/posts/nvidia-megaspeed-centres-de-donnees/",
+        "publishedAt": "2026-11-24T14:27:49.000Z"
+      },
+      {
+        "title": "Taxe numérique européenne : qui paierait la facture ?",
+        "href": "/posts/taxe-numerique-ue-facture/",
+        "publishedAt": "2026-11-24T11:17:00.000Z"
+      },
+      {
+        "title": "Nvidia, le patrimoine de Trump et les ordres avant l’annonce",
+        "href": "/posts/nvidia-trump-positions-avant-annonce/",
+        "publishedAt": "2026-11-24T09:28:20.000Z"
+      },
+      {
+        "title": "Nvidia rappelle Jensen Huang, l’enquête se poursuit",
+        "href": "/posts/nvidia-retour-jensen-huang-controle-conseil/",
+        "publishedAt": "2026-11-23T18:46:57.000Z"
+      },
+      {
+        "title": "La SEC veut prendre la main sur la mémoire de Wall Street",
+        "href": "/posts/sec-cat-memoire-wall-street/",
+        "publishedAt": "2026-11-23T11:41:45.000Z"
+      },
+      {
+        "title": "Backward Hat Capital : des rendements fabriqués selon le parquet",
+        "href": "/posts/backward-hat-capital-rendements-ponzi/",
+        "publishedAt": "2026-11-23T09:04:49.000Z"
+      },
+      {
+        "title": "Nvidia investit dans Anthropic, SpaceX finance ses puces",
+        "href": "/posts/nvidia-anthropic-spacex-financement-puces/",
+        "publishedAt": "2026-11-22T20:56:00.000Z"
+      },
+      {
+        "title": "Écrêtement des renouvelables : qui paie quand un parc s’arrête ?",
+        "href": "/posts/ecretement-renouvelables/",
+        "publishedAt": "2026-11-22T18:50:41.000Z"
+      },
+      {
+        "title": "BCRED : combien de temps pour sortir du crédit privé de Blackstone ?",
+        "href": "/posts/bcred-credit-prive-rachat-parts-liquidite/",
+        "publishedAt": "2026-11-22T10:13:00.000Z"
+      }
+    ],
+    "briefs": [
+      {
+        "title": "Le jour où Quad9 a cessé de répondre à la France",
+        "href": "/posts/quad9-france-bein-blocage-dns/",
+        "topic": "analyse",
+        "fact": "Quad9 a annoncé la coupure de son DNS le 24 novembre pour les requêtes qu’il localise en France.",
+        "importance": "Les mesures demandées par beIN visaient des services diffusant le tennis WTA. Le retrait de Quad9 concerne aussi la navigation ordinaire.",
+        "uncertainty": "Le nombre d’internautes touchés et l’effet propre du blocage DNS sur le piratage restent à établir."
+      },
+      {
+        "title": "L’or argentin envoyé à Londres et le prix de sa couverture",
+        "href": "/posts/or-argentin-londres-couverture-bcra/",
+        "topic": "macro",
+        "fact": "L’Argentine a expédié 1 000 lingots à Londres en 2024. L’audit chiffre la perte réalisée sur les dérivés d’or à 1,023 milliard de dollars en 2025.",
+        "importance": "Le transfert a transformé des barres identifiées en créance en or. La couverture, elle, a entraîné des paiements en dollars.",
+        "uncertainty": "Les auditeurs ont reconstitué les paiements sans avoir pu examiner les contrats de dérivés."
+      },
+      {
+        "title": "Un rack Nvidia Blackwell en garantie à Shanghai",
+        "href": "/posts/nvidia-blackwell-rack-garantie-shanghai/",
+        "topic": "financement IA",
+        "fact": "Bloomberg identifie un rack GB300 NVL72 dans le dossier d’un prêt de 96 millions de yuans et un serveur GB200 dans un autre financement sur le même site.",
+        "importance": "La description du matériel dans les dossiers de crédit aide à identifier les machines, leur emplacement déclaré et les entreprises qui les donnent en garantie.",
+        "uncertainty": "Les actes individuels, le premier acheteur du rack, son itinéraire et une éventuelle autorisation d’exportation restent à retrouver."
+      },
+      {
+        "title": "Trump et les crédits qui survivent aux shutdowns",
+        "href": "/posts/trump-ice-budget-shutdown-credits-congres/",
+        "topic": "politique us",
+        "fact": "L’ICE a utilisé des crédits pluriannuels de détention pendant l’interruption du financement courant en février 2026.",
+        "importance": "Le nouveau Congrès hérite de crédits ouverts jusqu’en 2029, au-delà de la fin du mandat de Trump.",
+        "uncertainty": "Le solde disponible pour de nouveaux contrats dépend des engagements déjà pris et de la répartition des crédits."
+      }
+    ],
+    "automation": {
+      "strategy": "published-metadata-v1",
+      "generatedAt": "2026-11-29T15:46:16.153Z",
+      "windowStart": "2026-11-22T08:30:00+01:00",
+      "windowEnd": "2026-11-29T08:30:00+01:00"
+    }
   }
 ]
