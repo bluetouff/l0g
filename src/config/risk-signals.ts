@@ -15,15 +15,21 @@ export interface RiskSignalHealth {
   key?: string;
   methodologyVersion?: string | null;
   validUntil?: string | null;
+  qualityStatus?: string | null;
   sourceStatus?: string | null;
   fallbackLayer?: string | null;
   timelinessStatus?: string | null;
 }
 
+export function isRiskSignalExpired(signal: RiskSignalHealth) {
+  const requiresDeadline = (signal.key === 'debt' && signal.methodologyVersion === '2.0')
+    || (signal.key === 'us' && signal.qualityStatus === 'official-delayed');
+  return requiresDeadline && !(Date.parse(signal.validUntil || '') > Date.now());
+}
+
 export function isRiskSignalUnavailable(signal?: RiskSignalHealth | null) {
   return Boolean(signal && (
-    (signal.key === 'debt' && signal.methodologyVersion === '2.0'
-      && !(Date.parse(signal.validUntil || '') > Date.now()))
+    isRiskSignalExpired(signal)
     || signal.sourceStatus === 'fallback'
     || signal.fallbackLayer === 'aggregator'
     || signal.timelinessStatus === 'stale'

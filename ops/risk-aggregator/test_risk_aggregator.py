@@ -198,6 +198,26 @@ class AggregatorContractTest(unittest.TestCase):
         self.assertEqual(current["observationWindow"]["oldest"], "2026-04-01T00:00:00Z")
         self.assertEqual(current["observationTimePrecision"], "date")
 
+    def test_us_delayed_publication_expires_at_its_earliest_confirmation_deadline(self):
+        result = SimpleNamespace(
+            returncode=0,
+            stdout=json.dumps({
+                "score": 0.04, "oldest": "2026-04-01", "newest": "2026-11-27",
+                "fredDelayDeadlines": ["2026-12-01T08:00:00Z", "2026-12-01T06:00:00Z"],
+            }),
+            stderr="",
+        )
+        with (
+            patch.object(RISK.subprocess, "run", return_value=result),
+            patch.object(RISK.os.path, "getmtime", return_value=1796061600),
+        ):
+            for attempt, expected in (("2026-12-01T05:59:59Z", "fresh"), ("2026-12-01T06:00:00Z", "stale")):
+                item = RISK.idx_us({"key": "us", "url": "file:///snapshot.parquet"}, attempt)
+                self.assertEqual(item["timelinessStatus"], expected)
+                self.assertEqual(item["qualityStatus"], "official-delayed")
+                self.assertEqual(item["validUntil"], "2026-12-01T06:00:00Z")
+                self.assertEqual(item["value"], 31)
+
     def test_euro_revision_matches_the_public_snapshot(self):
         revision = "f" * 40
         snapshot = {

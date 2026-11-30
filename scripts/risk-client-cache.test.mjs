@@ -61,4 +61,8 @@ test('static rendering rejects absent or expired debt deadlines without affectin
   assert.equal(isRiskSignalUnavailable({ ...signal, validUntil: '2020-01-01T00:00:00Z' }), true);
   assert.equal(isRiskSignalUnavailable({ ...signal, validUntil: new Date(Date.now() + 60_000).toISOString() }), false);
   assert.equal(isRiskSignalUnavailable({ ...signal, key: 'us' }), false);
+  assert.equal(isRiskSignalUnavailable({ key: 'us', qualityStatus: 'official-delayed' }), true);
+  assert.equal(isRiskSignalUnavailable({
+    key: 'us', qualityStatus: 'official-delayed', validUntil: new Date(Date.now() + 60_000).toISOString(),
+  }), false);
 });

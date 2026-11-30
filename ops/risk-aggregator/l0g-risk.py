@@ -433,7 +433,9 @@ def idx_us(src, attempt_at):
         "w=df['weight'];s=df['stress_final'];"
         "score=(s*w).sum()/w.sum() if w.sum()>0 else float('nan');"
         "dates=pd.to_datetime(df['date'],errors='coerce').dropna();"
-        "print(json.dumps({'score':float(score),'oldest':dates.min().date().isoformat(),'newest':dates.max().date().isoformat()}))"
+        "delays=df['fred_valid_until'].dropna().tolist() if 'fred_valid_until' in df else [];"
+        "print(json.dumps({'score':float(score),'oldest':dates.min().date().isoformat(),"
+        "'newest':dates.max().date().isoformat(),'fredDelayDeadlines':delays}))"
         % US_PARQUET
     )
     result = subprocess.run(
@@ -464,6 +466,20 @@ def idx_us(src, attempt_at):
         modified,
         src["url"],
     )
+    delays = snapshot.get("fredDelayDeadlines") or []
+    if delays:
+        deadlines = [parse_iso(value) for value in delays]
+        attempted = parse_iso(attempt_at)
+        if not attempted or any(deadline is None for deadline in deadlines):
+            raise ValueError("confirmation trimestrielle FRED invalide")
+        expires = min(deadlines)
+        item["validUntil"] = iso_z(expires)
+        item["qualityStatus"] = "official-delayed"
+        item["warnings"] = [
+            f"FRED a confirmé la dernière observation officielle de {len(deadlines)} séries trimestrielles."
+        ]
+        if attempted >= expires:
+            item["timelinessStatus"] = "stale"
     return observation_fields(
         item,
         {"source-oldest": snapshot.get("oldest"), "source-newest": snapshot.get("newest")},
