@@ -387,6 +387,10 @@ const rawGlossarySections: GlossarySourceSection[] = [
       {"sigle": "Rétrocession", "nom": "Réassurance souscrite par un réassureur", "def": "Réassurance par laquelle un réassureur cède une partie des risques qu’il a lui-même acceptés. Le cédant est appelé rétrocédant et la contrepartie rétrocessionnaire. Les garanties, limites et conditions du contrat déterminent les pertes transférées et les obligations conservées.", "guide": "/posts/assurance-prets-ia-banques-reassureurs/"},
       { sigle: 'Réassurance', nom: 'Assurance de l’assureur', def: "Contrat par lequel un assureur transfère tout ou partie de risques à un réassureur contre une prime. Les garanties et limites déterminent les pertes prises en charge. L’assureur initial conserve ses obligations envers ses assurés, y compris si le réassureur ne paie pas.", guide: '/posts/climat-etat-reassureur-cat-nat/' },
       { sigle: 'IPCH', nom: 'Indice des prix à la consommation harmonisé', def: "Mesure d'inflation harmonisée entre États membres de l'UE (HICP en anglais), calculée selon une méthodologie commune par Eurostat. C'est l'indice que la BCE cible pour sa stabilité des prix à 2 %." },
+      {
+        sigle: 'Stagflation', nom: 'Activité stagnante et inflation durablement élevée',
+        def: 'Période où l’activité économique stagne alors que l’inflation demeure élevée. Pour apprécier la durée du phénomène, on examine ensemble l’évolution du PIB en volume et celle des prix sur plusieurs trimestres.',
+      },
       { sigle: 'RTGS', nom: 'Real-time gross settlement', def: "Système de règlement brut en temps réel : chaque virement de gros montant est réglé individuellement et immédiatement en monnaie de banque centrale, sans compensation nette. Colonne vertébrale des paiements interbancaires (TARGET en zone euro, BOK-Wire+ en Corée).", guide: 'lire-le-bilan-bce-target2' },
       { sigle: 'Unicité de la monnaie', nom: 'Singleness of money', def: "Principe selon lequel toutes les formes de monnaie s'échangent au pair : un euro en dépôt bancaire vaut un euro en billet ou en monnaie de banque centrale, quel que soit son support. Ancrée par la monnaie de banque centrale, sa préservation est l'enjeu central de la tokenisation des dépôts." },
       { sigle: 'BoJ', nom: 'Bank of Japan', def: "Banque centrale du Japon. Fixe la politique monétaire japonaise, pilote les achats ou ventes d'actifs et peut agir comme agent opérationnel lors d'interventions de change décidées par le ministère des Finances." },
@@ -1825,6 +1829,11 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     articles: [{ label: 'BCE : les ménages face à une facture plus lourde', href: '/posts/bce-menages-facture-plus-lourde/', kind: 'article' }],
     sources: [{ label: 'Eurostat, présentation de l’IPCH', href: 'https://ec.europa.eu/eurostat/web/hicp/overview', kind: 'source' }, { label: 'BCE, cible d’inflation de 2 %', href: 'https://www.ecb.europa.eu/mopo/strategy/pricestab/html/index.en.html', detail: 'Cible à moyen terme évaluée avec l’IPCH de la zone euro.', kind: 'source' }],
     related: ['ces'],
+  },
+  stagflation: {
+    articles: [{ label: 'Le risque de stagflation en France', href: '/posts/france-risque-stagflation/', kind: 'article' }],
+    sources: [{ label: 'BCE, Bulletin économique nº 4/2022, encadré 5', href: 'https://www.banque-france.fr/system/files/2023-02/bulletin-economique-de-la-bce_2022-4.pdf#page=82', detail: 'Définition et rôle de la persistance du phénomène.', kind: 'source' }],
+    related: ['pib', 'ipch', 'glissement-annuel'],
   },
   'provision-comptable': {
     intuition: 'Reconnaître une charge et une obligation peut précéder le paiement correspondant.',
