@@ -1,6 +1,6 @@
 ---
 title: "La France à l’épreuve de la stagflation"
-seoTitle: "Stagflation en France : le risque expliqué par les chiffres"
+seoTitle: "Stagflation en France : le risque expliqué par les chiffres | l0g"
 ogTitle: "La France à l’épreuve de la stagflation"
 description: "L’énergie coûte plus cher qu’il y a un an et l’investissement recule depuis trois trimestres. La reprise reste fragile."
 pubDate: 2026-12-01

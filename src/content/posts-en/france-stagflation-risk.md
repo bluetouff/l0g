@@ -1,6 +1,6 @@
 ---
 title: "France faces a stagflation test"
-seoTitle: "France’s stagflation risk: growth, inflation and investment"
+seoTitle: "France’s stagflation risk: growth, inflation and investment | l0g"
 ogTitle: "France faces a stagflation test"
 description: "Energy costs more than a year ago and investment has fallen for three quarters. France’s recovery hangs in the balance."
 pubDate: 2026-12-01
