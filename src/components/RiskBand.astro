@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import riskScriptUrl from '../scripts/risk.js?url';
-import { isRiskSignalUnavailable } from '../config/risk-signals.ts';
+import { isRiskSignalExpired, isRiskSignalUnavailable } from '../config/risk-signals.ts';
 
 /**
  * Tableau de bord consolidé de signaux : valeurs reprises des dashboards.
@@ -95,19 +95,18 @@ function statusText(signal: RiskSignal) {
   if (signal.sourceStatus === 'fallback' || signal.fallbackLayer === 'aggregator') {
     return `repli best effort · dernier succès ${formatDate(signal.lastSuccessAt, true) || 'inconnu'}`;
   }
-  if (signal.key === 'debt' && signal.methodologyVersion === '2.0'
-    && !(Date.parse(signal.validUntil || '') > Date.now())) {
+  if (isRiskSignalExpired(signal)) {
     return `publication expirée · calcul ${sourceDate || 'non daté'}`;
   }
   if (signal.cacheUsed === true) {
     return `cache source validé · calcul ${sourceDate || 'non daté'}`;
   }
-  if (signal.qualityStatus === 'official-delayed') {
-    if (signal.key === 'debt') return `publication trimestrielle différée · source ${sourceDate || 'non datée'}`;
-    return `officiel différé (EIA) · pétrole au ${componentDate || 'jour publié'}`;
-  }
   if (signal.timelinessStatus === 'stale') {
     return `source ancienne · donnée ${sourceDate || 'non datée'}`;
+  }
+  if (signal.qualityStatus === 'official-delayed') {
+    if (signal.key === 'us' || signal.key === 'debt') return `publication trimestrielle différée · source ${sourceDate || 'non datée'}`;
+    return `officiel différé (EIA) · pétrole au ${componentDate || 'jour publié'}`;
   }
   if (signal.qualityStatus === 'degraded') {
     return `couverture dégradée · donnée ${sourceDate || 'non datée'}`;

@@ -792,6 +792,16 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     },
   },
   {
+    slug: 'stagflation', sigle: 'Stagflation', nom: 'Stagnant output and persistently high inflation',
+    def: 'A period in which economic activity stagnates while inflation remains high. To judge whether the pattern is lasting, economists look at how real GDP and prices move together over several quarters.',
+    ...macroSection,
+    atlas: {
+      articles: [{ label: 'France’s risk of stagflation', href: '/en/analysis/france-stagflation-risk/', kind: 'article' }],
+      sources: [{ label: 'ECB, Economic Bulletin Issue 4/2022, Box 5', href: 'https://www.ecb.europa.eu/press/economic-bulletin/focus/2022/html/ecb.ebbox202204_05~8c2460a00d.en.html', detail: 'Definition and the importance of persistence.', kind: 'source' }],
+      related: ['pib', 'ipch', 'glissement-annuel'],
+    },
+  },
+  {
     slug: 'provision-comptable', sigle: 'Accounting provision', nom: 'Liability of uncertain timing or amount',
     def: 'Under IAS 37, a liability of uncertain timing or amount. Recognition requires a present obligation arising from a past event, a probable outflow of resources and a reliable estimate of the amount. Recognising an expense and making the payment can occur at different dates. Termination benefits fall under IAS 19.',
     guide: '/en/analysis/barclays-ai-job-cuts-productivity-evidence/',

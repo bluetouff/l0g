@@ -41,18 +41,18 @@
     if (item.sourceStatus === 'fallback' || item.fallbackLayer === 'aggregator') {
       return 'repli best effort · dernier succès ' + (formatDate(item.lastSuccessAt, true) || 'inconnu');
     }
-    if (debtExpired(item)) {
+    if (signalExpired(item)) {
       return `publication expirée · calcul ${sourceDate || 'non daté'}`;
     }
     if (item.cacheUsed === true) {
       return `cache source validé · calcul ${sourceDate || 'non daté'}`;
     }
-    if (item.qualityStatus === 'official-delayed') {
-      if (item.key === 'debt') return 'publication trimestrielle différée · source ' + (sourceDate || 'non datée');
-      return 'officiel différé (EIA) · pétrole au ' + (componentDate || 'jour publié');
-    }
     if (item.timelinessStatus === 'stale') {
       return 'source ancienne · donnée ' + (sourceDate || 'non datée');
+    }
+    if (item.qualityStatus === 'official-delayed') {
+      if (item.key === 'us' || item.key === 'debt') return 'publication trimestrielle différée · source ' + (sourceDate || 'non datée');
+      return 'officiel différé (EIA) · pétrole au ' + (componentDate || 'jour publié');
     }
     if (item.qualityStatus === 'degraded') {
       return 'couverture dégradée · donnée ' + (sourceDate || 'non datée');
@@ -76,16 +76,17 @@
 
   function isUnavailable(item) {
     return Boolean(item && (
-      debtExpired(item)
+      signalExpired(item)
       || item.sourceStatus === 'fallback'
       || item.fallbackLayer === 'aggregator'
       || item.timelinessStatus === 'stale'
     ));
   }
 
-  function debtExpired(item) {
-    return item.key === 'debt' && item.methodologyVersion === '2.0'
-      && !(Date.parse(item.validUntil || '') > Date.now());
+  function signalExpired(item) {
+    var requiresDeadline = (item.key === 'debt' && item.methodologyVersion === '2.0')
+      || (item.key === 'us' && item.qualityStatus === 'official-delayed');
+    return requiresDeadline && !(Date.parse(item.validUntil || '') > Date.now());
   }
 
   var lastRendered = null;
