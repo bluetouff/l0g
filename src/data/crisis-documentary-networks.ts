@@ -134,4 +134,24 @@ export const documentaryNetworks = {
     method: copy("Les dates correspondent aux annonces, sans présumer du montant effectivement utilisé. La pension FIMA est annoncée le 31 mars pour une ouverture le 6 avril. Le tracé des ventes s’appuie sur le bilan publié en 2021.", "Dates refer to announcements and do not imply take-up. FIMA repo is announced on 31 March for a 6 April opening. The selling channel draws on the review published in 2021."),
     related: { frHref: '/outils/replay-crises/lehman/', enHref: '/en/tools/crisis-replay/lehman/', label: copy("Lehman", "Lehman") },
   },
+  enron: {
+    nodes: [
+      actor("A", "lenders", "bank"),
+      actor("B", "dynegy", "factory"),
+      actor("C", "vehicles", "fund"),
+      actor("D", "enron", "tower"),
+    ],
+    links: [
+      { ...link("CD", "vehicles", "enron", "EN02", "2001-10-16", "pressure", copy("charge Raptor", "Raptor charge")), my: 290 },
+      { ...link("DC", "enron", "vehicles", "EN02", "2001-11-08", "exposure", copy("consolidation", "consolidation")), my: 446 },
+      { ...link("BD", "dynegy", "enron", "EN03", "2001-11-09", "commitment", copy("fusion prévue", "merger plan"), "2001-11-28"), mx: 293 },
+      link("AD", "lenders", "enron", "EN04", "2001-11-19", "commitment", copy("ligne garantie", "secured line")),
+    ],
+    note: copy("Les liens suivent les écritures d’Enron, le crédit bancaire et le projet de fusion.", "The links trace Enron’s accounts, its bank financing and the proposed merger."),
+    method: copy(
+      "Le 8 novembre, Enron identifie les véhicules Raptor dans le détail des charges du troisième trimestre. Le rapport Powers expliquera pourquoi leur couverture a cédé. La flèche de consolidation concerne Chewco et JEDI. Celle des prêteurs représente la ligne de crédit garantie de 450 millions de dollars conclue le 19 novembre. Le projet de fusion disparaît le 28 novembre, lorsque Dynegy annonce la rupture.",
+      "Enron’s 8 November filing names the Raptor vehicles in its account of third-quarter charges. The Powers report would later explain why the hedges failed. The consolidation link applies to Chewco and JEDI. The lenders’ link traces the $450 million secured line that closed on 19 November. The merger link ends when Dynegy announces its withdrawal on 28 November."
+    ),
+    related: { frHref: '/outils/replay-crises/archegos/', enHref: '/en/tools/crisis-replay/archegos/', label: copy("Archegos", "Archegos") },
+  },
 } satisfies Record<string, Network>;

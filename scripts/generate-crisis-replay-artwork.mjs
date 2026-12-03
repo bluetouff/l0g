@@ -31,12 +31,13 @@ for(const lang of ['fr','en']) for(const id of ['collection',...Object.keys(repl
   const episode=collection?null:replayEpisodes[id];
   const lines=collection?crisisCollection[lang].ogTitle:card.ogTitle[lang];
   const scene=collection?entries.map(([key,item],index)=>{
-    const columns=3;
+    const columns=Math.ceil(Math.sqrt(entries.length));
     const rows=Math.ceil(entries.length/columns);
-    const width=146;
+    const columnGap=12;
+    const width=Math.floor((480-(columns-1)*columnGap)/columns);
     const gap=10;
     const height=Math.floor((440-(rows-1)*gap)/rows);
-    const left=670+(index%columns)*(width+16);
+    const left=670+(index%columns)*(width+columnGap);
     const top=96+Math.floor(index/columns)*(height+gap);
     const photoWidth=Math.max(width,height*16/9);
     const photoHeight=photoWidth*9/16;

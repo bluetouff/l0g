@@ -13,7 +13,8 @@ import { euroActors, euroChapters, euroSources } from './crisis-euro.ts';
 import { ftxActors, ftxChapters, ftxSources } from './crisis-ftx.ts';
 import { argentinaActors, argentinaChapters, argentinaSources } from './crisis-argentina.ts';
 import { cash2020Actors, cash2020Chapters, cash2020Sources } from './crisis-cash2020.ts';
-export type ReplayEpisodeId = 'gilts' | 'svb' | 'terra' | 'aig' | 'ltcm' | 'lehman' | 'asia' | 'nickel' | 'chf' | "wti" | "archegos" | "euro" | "ftx" | "argentina" | "cash2020";
+import { enronActors, enronChapters, enronSources } from './crisis-enron.ts';
+export type ReplayEpisodeId = 'gilts' | 'svb' | 'terra' | 'aig' | 'ltcm' | 'lehman' | 'asia' | 'nickel' | 'chf' | "wti" | "archegos" | "euro" | "ftx" | "argentina" | "cash2020" | "enron";
 export const replayEpisodes = {
   gilts: {
     id:'gilts',number:'01',frHref:'/outils/replay-crises/gilts/',enHref:'/en/tools/crisis-replay/gilts/',initialChapter:3,checkedAt:'2026-11-16',
@@ -242,6 +243,32 @@ export const replayEpisodes = {
     actorSourceLabel: { fr: "Analyse de Lael Brainard, Réserve fédérale, 1er mars 2021", en: "Federal Reserve Governor Lael Brainard, 1 March 2021" },
     label: { fr: "Ruée vers le cash", en: "Dash for cash" },
     actorSource: "D05",
+  },
+  enron: {
+    id: 'enron',
+    number: '16',
+    frHref: '/outils/replay-crises/enron/',
+    enHref: '/en/tools/crisis-replay/enron/',
+    initialChapter: 1,
+    checkedAt: '2026-12-03',
+    chapters: enronChapters,
+    sources: enronSources,
+    actors: enronActors,
+    country: { fr: 'ÉTATS-UNIS', en: 'UNITED STATES' },
+    place: { fr: 'Houston', en: 'Houston' },
+    period: { fr: 'Octobre 2001 à février 2002', en: 'October 2001 to February 2002' },
+    title: { fr: 'Enron. La dette hors bilan.', en: 'Enron. Off-balance-sheet debt.' },
+    subtitle: { fr: 'Des comptes révisés à la faillite.', en: 'From restatement to bankruptcy.' },
+    deck: {
+      fr: 'À Houston, Enron révise plusieurs années de comptes. Le groupe cherche du crédit et négocie une fusion avec Dynegy. Après la faillite, le comité Powers explique comment certaines dettes avaient pu rester hors du bilan.',
+      en: 'Enron revises years of financial statements as it seeks credit and a merger with Dynegy. After the company files for bankruptcy, the Powers committee explains how some of its debt had stayed off the books.',
+    },
+    themes: { fr: 'Comptes consolidés · garanties · crédit', en: 'Consolidation · guarantees · credit' },
+    rangeStart: { fr: 'OCT. 2001', en: 'OCT 2001' },
+    rangeEnd: { fr: 'FÉVR. 2002', en: 'FEB 2002' },
+    actorSourceLabel: { fr: 'Rapport du comité Powers, 2 février 2002', en: 'Powers committee report, 2 February 2002' },
+    label: { fr: 'Enron', en: 'Enron' },
+    actorSource: 'EN07',
   },
 } as const;
 export function getReplayEpisode(id: ReplayEpisodeId = 'gilts') { return replayEpisodes[id]; }

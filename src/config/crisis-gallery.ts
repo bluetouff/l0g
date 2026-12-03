@@ -122,6 +122,21 @@ export const crisisGallery: Record<ReplayEpisodeId, {
     alt: { fr: "Des liasses de titres convergent vers une vanne qui alimente un canal turquoise.", en: "Bundles of securities converge on a valve feeding a turquoise channel." },
     ogTitle: { fr: ["Mars 2020.", "La ruée vers", "le cash."], en: ["March 2020.", "The dash", "for cash."] },
   },
+  enron: {
+    art: 'enron',
+    shortName: { fr: 'Enron', en: 'Enron' },
+    name: { fr: 'Enron. La dette hors bilan', en: 'Enron. Off-balance-sheet debt' },
+    mechanism: { fr: 'Comptes consolidés · garanties · crédit', en: 'Consolidation · guarantees · credit' },
+    summary: {
+      fr: 'Enron réintègre des dettes de sociétés jusque-là exclues de ses comptes. Dynegy se retire du projet de fusion, puis Enron dépose son bilan.',
+      en: 'Debt held in separate partnerships appears on Enron’s balance sheet. Within weeks, Dynegy walks away from their merger and Enron files for bankruptcy protection.',
+    },
+    alt: {
+      fr: 'Sous une tour de verre, une coupe des fondations révèle plusieurs chambres reliées par des conduites en cuivre.',
+      en: 'A cutaway beneath a glass tower reveals a set of chambers linked by copper pipes.',
+    },
+    ogTitle: { fr: ['Enron.', 'La dette', 'hors bilan.'], en: ['Enron.', 'Off-balance-sheet', 'debt.'] },
+  },
 };
 
 export function getCrisisGallery(lang: ReplayLanguage) {
@@ -133,6 +148,6 @@ export function getCrisisGallery(lang: ReplayLanguage) {
 }
 
 export const crisisCollection = {
-  fr:{title:'Replay des crises',description:'Quinze crises à explorer, de la dette argentine à FTX en passant par le pétrole WTI et la zone euro. Cartes interactives, annonces datées et sources primaires pour suivre la transmission des chocs.',ogTitle:['Replay','des crises.']},
-  en:{title:'Crisis replay',description:'Explore fifteen crises, from Argentina’s debt and the euro area to WTI crude and FTX. Interactive maps, dated releases and primary sources trace how financial shocks travel.',ogTitle:['Crisis','replay.']},
+  fr:{title:'Replay des crises',description:'Seize crises à explorer, de la dette hors bilan d’Enron aux dépôts de FTX, en passant par la zone euro. Les cartes et les documents d’époque retracent la transmission des chocs.',ogTitle:['Replay','des crises.']},
+  en:{title:'Crisis replay',description:'Explore sixteen crises, from Enron’s off-balance-sheet debt to the euro area and FTX. Interactive maps and contemporary records trace how financial shocks travel.',ogTitle:['Crisis','replay.']},
 };

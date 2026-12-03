@@ -1,5 +1,13 @@
 # Crisis replay artwork
 
+## Enron, 3 December 2026
+
+Master: `public/illustrations/crisis-replay/enron-art.jpg`. Built-in ImageGen prompt:
+
+Wide 16:9 horizontal landscape, original financial editorial still life for l0g’s Enron crisis replay. Photorealistic macro studio photograph of a carefully crafted architectural diorama on polished charcoal stone. On the right sits a Houston-style early-2000s glass energy trading tower. Its plinth is sliced open to show separate little frosted glass chambers under the building. Fine copper braces run from those chambers back into the tower’s own base, subtly bending a single support. Ivory, graphite, brushed copper, small turquoise reflections, elegant directional light. Left third quietly fades into a dark studio background with no objects for later typography. The cutaway and tower should read in a small crop. No text, numbers, logos, people, stock charts or watermark.
+
+Regenerate the responsive images and bilingual social cards with `node --experimental-strip-types scripts/generate-crisis-replay-artwork.mjs enron collection`.
+
 ## Six additions, 19 November 2026
 
 ### wti

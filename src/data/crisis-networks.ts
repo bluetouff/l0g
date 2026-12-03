@@ -2,7 +2,7 @@ import { documentaryNetworks } from './crisis-documentary-networks.ts';
 import { getReplayEpisode, type ReplayEpisodeId } from './crisis-episodes.ts';
 import type { ReplayLanguage } from './crisis-replay';
 
-export type NetworkEpisodeId = 'lehman' | 'asia' | 'nickel' | 'chf' | "wti" | "archegos" | "euro" | "ftx" | "argentina" | "cash2020";
+export type NetworkEpisodeId = 'lehman' | 'asia' | 'nickel' | 'chf' | keyof typeof documentaryNetworks;
 type Copy = Record<ReplayLanguage,string>;
 type Icon = 'tower'|'fund'|'people'|'paper'|'bank'|'shield'|'globe'|'factory'|'chain'|'gate'|'rates'|'arrows';
 export interface NetworkNode { id:string; x:number; y:number; mx:number; my:number; icon:Icon; }

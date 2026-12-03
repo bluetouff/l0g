@@ -325,3 +325,49 @@ test('documented exposures and policy commitments respect their different public
   assert.equal(wire('archegos', '2021-03-29', 'hindsight', 'H03-family-brokers').retrospective, true);
   assert.equal(wire('wti', '2020-04-15', 'hindsight', 'W03-buyers-tanks').active, false);
 });
+
+test('Enron dates the Chapter 11 petition and the public release of the Powers report separately', () => {
+  const { chapters, sources } = replayEpisodes.enron;
+  const milestones = [
+    ['resultats', '2001-10-16'],
+    ['consolidation', '2001-11-08'],
+    ['offre-dynegy', '2001-11-09'],
+    ['liquidite', '2001-11-19'],
+    ['rupture', '2001-11-28'],
+    ['chapitre-11', '2001-12-02'],
+    ['rapport-powers', '2002-02-02'],
+  ];
+  assert.deepEqual(chapters.map(chapter => [chapter.id, chapter.date]), milestones);
+  const report = chapters.find(chapter => chapter.id === 'rapport-powers');
+  assert.equal(sources.find(source => source.id === report.source).published, '2002-02-02');
+
+  for (const [lang, href] of [
+    ['fr', '/outils/replay-crises/enron/'],
+    ['en', '/en/tools/crisis-replay/enron/'],
+  ]) {
+    assert.equal(getCrisisGallery(lang).find(card => card.id === 'enron')?.href, href);
+  }
+});
+
+test('Enron reveals the Raptor charge with the November filing and ends the merger on withdrawal', () => {
+  const link = (date, mode, id) => networkMapState('enron', date, mode).links.find(item => item.id === id);
+  const raptor = 'EN02-vehicles-enron';
+  const merger = 'EN03-dynegy-enron';
+
+  assert.equal(link('2001-10-15', 'hindsight', raptor).active, false);
+  assert.equal(link('2001-10-16', 'announcements', raptor).active, false);
+  assert.equal(link('2001-10-16', 'hindsight', raptor).retrospective, true);
+  assert.equal(link('2001-11-07', 'announcements', raptor).active, false);
+  assert.equal(link('2001-11-08', 'announcements', raptor).active, true);
+  assert.equal(link('2001-11-08', 'hindsight', raptor).retrospective, false);
+
+  for (const mode of ['announcements', 'hindsight']) {
+    assert.equal(link('2001-11-07', mode, 'EN02-enron-vehicles').active, false);
+    assert.equal(link('2001-11-08', mode, 'EN02-enron-vehicles').active, true);
+    assert.equal(link('2001-11-08', mode, merger).active, false);
+    assert.equal(link('2001-11-09', mode, merger).active, true);
+    assert.equal(link('2001-11-27', mode, merger).active, true);
+    assert.equal(link('2001-11-28', mode, merger).active, false);
+    assert.equal(link('2001-12-02', mode, merger).active, false);
+  }
+});
