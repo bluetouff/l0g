@@ -1,0 +1,166 @@
+---
+interface Props {
+  lang?: 'fr' | 'en';
+  variant: 'board' | 'money';
+  number?: string;
+}
+
+const { lang = 'fr', variant, number = variant === 'board' ? '01' : '02' } = Astro.props;
+const copy = {
+  board: {
+    fr: {
+      title: 'Les appels et le vote du conseil',
+      description: 'Ro Khanna rapporte un appel de JD Vance à Jensen Huang. Le conseil de Nvidia dit avoir reçu des assurances de Washington avant de voter le retour de Huang le 22 novembre. Les deux lignes sont distinctes.',
+      lanes: [
+        ['Contact rapporté par Ro Khanna', 'JD Vance', 'Vice-président', 'Appel', 'Jensen Huang', 'Dirigeant de Nvidia'],
+        ['Décision publiée par Nvidia', 'Washington', 'Avis de sécurité', 'Assurances', 'Conseil de Nvidia', 'Vote du 22 novembre'],
+      ],
+      caption: 'Khanna rapporte un appel de Vance à Huang. Un appel de Vance au conseil reste à documenter. Le conseil attribue son appréciation du risque à des assurances reçues de Washington et date son vote du 22 novembre.',
+    },
+    en: {
+      title: 'The calls and the board vote',
+      description: 'Ro Khanna described a call from JD Vance to Jensen Huang. Nvidia’s board said it received assurances from Washington before voting on November 22 to reinstate Huang. The two rows represent separate accounts.',
+      lanes: [
+        ['Contact described by Ro Khanna', 'JD Vance', 'Vice president', 'Call', 'Jensen Huang', 'Nvidia executive'],
+        ['Decision disclosed by Nvidia', 'Washington', 'Security assessment', 'Assurances', 'Nvidia board', 'November 22 vote'],
+      ],
+      caption: 'Khanna described a call from Vance to Huang. A separate call from Vance to the board remains to be documented. The board cited assurances from Washington in assessing the risk and dated its vote to November 22.',
+    },
+  },
+  money: {
+    fr: {
+      title: 'Le don et les autorisations H200',
+      description: 'La convention pour la salle de bal relie l’Executive Residence au Trust for the National Mall. Une autre voie part de la règle du BIS pour l’examen des licences H200 et distingue les droits dus sur certaines importations américaines.',
+      lanes: [
+        ['Financement de la salle de bal', 'Executive Residence', 'Projet présidentiel', 'Convention', 'Trust for the National Mall', 'Organisme destinataire'],
+        ['Ventes de H200 à la Chine', 'BIS', 'Règle d’exportation', 'Au cas par cas', 'Autorisations H200', 'Droits à l’importation¹'],
+      ],
+      caption: 'La convention encadre les dons. Le BIS examine les licences d’exportation. ¹ Le droit de 25 % vise certaines importations aux États-Unis. Les pièces publiques laissent ouverte la question d’un échange entre le don et les licences.',
+    },
+    en: {
+      title: 'The donation and H200 licences',
+      description: 'The ballroom agreement links the Executive Residence and the Trust for the National Mall. Separately, a BIS rule governs H200 export licence review, and customs duties apply to certain US imports.',
+      lanes: [
+        ['Ballroom funding', 'Executive Residence', 'White House project', 'Agreement', 'Trust for the National Mall', 'Recipient organisation'],
+        ['H200 sales to China', 'BIS', 'Export rule', 'Case by case', 'H200 licences', 'US import duty¹'],
+      ],
+      caption: 'The agreement governs donations. BIS reviews export licences. ¹ The 25% duty applies to certain US imports. The public record leaves open whether the donation and the licences were part of an exchange.',
+    },
+  },
+} as const;
+
+const handset = 'M-7-13H7Q9-13 9-11V11Q9 13 7 13H-7Q-9 13-9 11V-11Q-9-13-7-13Z M-4-9H4 M-2 9H2 M13-8Q18-4 18 2 M15-12Q22-6 22 2';
+const person = 'M0-12A5 5 0 1 1 0-2A5 5 0 1 1 0-12Z M-14 11Q-13 1 0 1Q13 1 14 11 M-9 11H9';
+const government = 'M-15-5L0-14L15-5H-15Z M-13 12H13 M-15 15H15 M-10-2V9 M-3-2V9 M3-2V9 M10-2V9';
+const ballot = 'M-13 0L-16 5V15H16V5L13 0 M-16 5H16 M-7 9H7 M-4-13H7V0H-4Z M-2-7L0-5L4-9';
+const residence = 'M-16-3L0-13L16-3 M-15-2H15V12H-15Z M-18 15H18 M-10 2V9 M-5 2V9 M0 2V9 M5 2V9 M10 2V9 M0-13V-17H8V-14H0';
+const fund = 'M-15 2H15V14H-15Z M-17 2L-11-3H11L17 2 M-5 6H5 M0-16V-6 M-4-10L0-6L4-10';
+const rule = 'M-10-14H4L11-7V14H-10Z M4-14V-7H11 M-5-3H6 M-5 2H6 M-5 7H3';
+const licence = 'M-13-14H7V9H-13Z M-8-7H2 M-8-2H2 M-8 3H-4 M8 4A7 7 0 1 1 8 18A7 7 0 1 1 8 4Z M5 11L7 13L11 9';
+const icons = variant === 'board' ? [[handset, person], [government, ballot]] : [[residence, fund], [rule, licence]];
+const sourceIds = variant === 'board' ? ['S01', 'S02', 'S03'] : ['S12', 'S13', 'S14'];
+const figure = copy[variant][lang];
+---
+
+<figure class="congress-assurances" id={`nv29-${variant}-${lang}`}>
+  {(['desktop', 'mobile'] as const).map(layout => {
+    const mobile = layout === 'mobile';
+    const width = mobile ? 340 : 600;
+    const height = 272;
+    const left = mobile ? 85 : 130;
+    const right = mobile ? 254 : 470;
+    const middle = width / 2;
+    const id = `nv29-${variant}-${lang}-${layout}`;
+    return (
+      <div class:list={['scene', layout]}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" style="height:auto" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title ${id}-desc`} xml:lang={lang} data-variant={layout}>
+          <title id={`${id}-title`}>{figure.title}</title>
+          <desc id={`${id}-desc`}>{figure.description}</desc>
+          <rect class="frame" x=".6" y=".6" width={width - 1.2} height={height - 1.2} rx="4" />
+          <text class="heading" x="18" y="30">{figure.title}</text>
+          <path class="rule" d={`M18 45H${width - 18} M18 152H${width - 18}`} />
+          {figure.lanes.map(([heading, start, startDetail, route, end, endDetail], index) => {
+            const y = index === 0 ? 93 : 200;
+            const reported = variant === 'board' && index === 0;
+            const arrowStart = left + 31;
+            const arrowEnd = right - 29;
+            return (
+              <g class:list={['lane', index === 0 ? 'primary' : 'secondary']}>
+                <text class="lane-title" x="18" y={y - 30}>{heading}</text>
+                <circle class="icon-guide" cx={left} cy={y} r="24" />
+                <circle class="icon-guide" cx={right} cy={y} r="24" />
+                <path class:list={['arrow', { reported }]} d={`M${arrowStart} ${y}H${arrowEnd - 1}`} />
+                <path class="arrow" d={`M${arrowEnd - 5} ${y - 4}L${arrowEnd} ${y}L${arrowEnd - 5} ${y + 4}`} />
+                <text class="route" x={middle} y={y - 9} text-anchor="middle">{route}</text>
+                <g class="icon" transform={`translate(${left} ${y})`}><path d={icons[index][0]} /></g>
+                <g class="icon" transform={`translate(${right} ${y})`}><path d={icons[index][1]} /></g>
+                <text class="label" x={left} y={y + 33} text-anchor="middle">{start}</text>
+                <text class="minor" x={left} y={y + 49} text-anchor="middle">{startDetail}</text>
+                <text class="label" x={right} y={y + 33} text-anchor="middle">{end}</text>
+                <text class="minor" x={right} y={y + 49} text-anchor="middle">{endDetail}</text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  })}
+  <figcaption><span class="number">FIG. {number}</span>{' '}{figure.caption}{' '}
+    {sourceIds.map(id => <a href={`#source-${id}`} aria-label={`Source ${id}`}>[{id}]</a>)}
+  </figcaption>
+</figure>
+
+<style>
+  @font-face {
+    font-family: 'l0g Nvidia Congress';
+    src: url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+  .congress-assurances {
+    width: 100%;
+    max-width: 37.5rem;
+    margin: 1.5rem auto 1.7rem;
+    padding-bottom: .9rem;
+    container-type: inline-size;
+  }
+  .scene { width: 100%; line-height: 0; }
+  .mobile { display: none; }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    font-family: 'l0g Nvidia Congress', Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+  .frame { fill: var(--color-surface); stroke: var(--color-line-strong); stroke-width: 1.1; }
+  .heading, .label { fill: var(--color-paper); }
+  .heading { font-size: 17px; }
+  .label { font-size: 14px; }
+  .mobile .label { font-size: 13px; }
+  .lane-title, .minor, .route { fill: var(--color-muted); font-size: 12px; }
+  .rule, .icon, .icon-guide, .arrow { fill: none; stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; }
+  .rule, .icon-guide { stroke: var(--color-line-strong); }
+  .icon-guide { stroke-opacity: .65; }
+  .primary { color: var(--color-signal); }
+  .secondary { color: var(--color-amber); }
+  .icon, .arrow { stroke: currentColor; }
+  .arrow { stroke-opacity: .78; }
+  .reported { stroke-dasharray: 4 4; }
+  figcaption { margin-top: .64rem; color: var(--color-muted); font: 400 .75rem/1.5 var(--font-read); }
+  .number { margin-right: .36rem; color: var(--color-signal); font: .6875rem var(--font-mono); letter-spacing: .08em; }
+  figcaption a { display: inline-block; margin-inline-end: .24rem; text-underline-offset: .18em; }
+  figcaption a:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  @container (max-width: 520px) {
+    .desktop { display: none; }
+    .mobile { display: block; max-width: 21.25rem; margin-inline: auto; }
+  }
+  @media print {
+    .desktop { display: block; }
+    .mobile { display: none; }
+    .congress-assurances { break-inside: avoid; }
+  }
+</style>
