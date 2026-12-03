@@ -1,0 +1,200 @@
+---
+interface Props {
+  lang?: 'fr' | 'en';
+  variant: 'credit' | 'bis';
+  number?: string;
+}
+
+const { lang = 'fr', variant, number = variant === 'credit' ? '01' : '02' } = Astro.props;
+
+const copy = {
+  credit: {
+    fr: {
+      title: 'Deux protections pour les prêteurs',
+      description: 'Chez Zankore, cinq banques souscrivent le financement. Bloomberg rapporte que sa redistribution est en suspens. Selon Bloomberg, Nvidia soutiendrait jusqu’à 100 MW de capacité invendue sur six ans. Dans le projet CoreWeave, le produit du prêt est placé sous séquestre à la clôture puis libéré sous conditions pour acheter et installer les GPU. Meta paie la capacité acceptée et disponible.',
+      sections: ['Zankore · crédit souscrit', 'CoreWeave · prêt proposé'],
+      labels: [
+        [['Cinq banques', 'Souscripteurs'], ['Redistribution', 'En suspens¹']],
+        [['Prêteurs', 'Sûretés de 1er rang'], ['Séquestre', 'Fonds du prêt'], ['GPU', 'Achats et pose']],
+      ],
+      note: 'Soutien Nvidia rapporté · 100 MW max. · 6 ans',
+      lowerNote: 'Meta paie la capacité acceptée et disponible.',
+      caption: '¹ Bloomberg rapporte que la redistribution aux investisseurs est en suspens. Le journal décrit un achat de capacité invendue par Nvidia, dont les modalités restent en discussion. Selon Fitch, CoreWeave placerait le produit du prêt sous séquestre à la clôture avant de l’utiliser, sous conditions, pour acheter et installer les GPU. Les paiements de Meta alimenteraient le service de la dette. Fitch décrit des sûretés de premier rang. Les protections publiées concernent le projet CoreWeave.',
+    },
+    en: {
+      title: 'Two ways lenders are protected',
+      description: 'Five banks underwrite Zankore’s financing. Bloomberg reports that syndication is on hold. Bloomberg reports proposed Nvidia support for up to 100 MW of unsold capacity over six years. In CoreWeave’s proposed loan, proceeds go into escrow at closing and are released under conditions to buy and install the GPUs. Meta pays for accepted and available capacity.',
+      sections: ['Zankore · underwritten loan', 'CoreWeave · proposed loan'],
+      labels: [
+        [['Five banks', 'Underwriters'], ['Syndication', 'On hold¹']],
+        [['Lenders', 'First-priority liens'], ['Escrow', 'Loan proceeds'], ['GPUs', 'Purchase and setup']],
+      ],
+      note: 'Reported Nvidia support · up to 100 MW · 6 years',
+      lowerNote: 'Meta pays for accepted and available capacity.',
+      caption: '¹ Bloomberg reports that syndication to investors is on hold. The report describes a purchase of unsold capacity by Nvidia, with terms still under discussion. Fitch says CoreWeave would put the loan proceeds in escrow at closing, then draw them under conditions to buy and install the GPUs. Meta payments would support debt service. Fitch describes first-priority liens on the CoreWeave project.',
+    },
+  },
+  bis: {
+    fr: {
+      title: 'Deux délais pour les opérations en cours',
+      description: 'Le BIS prend le 19 novembre 2026 comme date de référence. Les livraisons admissibles déjà en route doivent se terminer au plus tard le 21 décembre 2026. Pour certains accès à distance déjà fournis, la période transitoire va jusqu’au 17 février 2027, date limite pour obtenir l’autorisation du BIS. Les nouveaux accès visés sont exclus de ce délai.',
+      sections: ['Matériel · expéditions', 'Calcul · accès à distance'],
+      labels: [
+        [['19 nov. 2026', 'Date de référence'], ['Déjà en route', 'Commande effective'], ['21 déc. 2026', 'Expédition achevée']],
+        [['19 nov. 2026', 'Date de référence'], ['Déjà fourni', 'Avis du BIS'], ['17 févr. 2027', 'Fin de transition']],
+      ],
+      note: 'Les nouveaux accès visés suivent la règle dès leur début.',
+      caption: 'Le délai du 21 décembre vise certaines expéditions physiques déjà en route au titre de commandes effectives. La transition du 17 février concerne certains accès à distance déjà fournis le 19 novembre. L’opérateur doit obtenir à temps une autorisation du BIS, qui précise les conditions éventuelles dans un avis.',
+    },
+    en: {
+      title: 'Two deadlines for existing operations',
+      description: 'BIS uses November 19, 2026, as the baseline. Eligible shipments already en route must be completed by December 21, 2026. For certain remote access already provided, operators have until February 17, 2027, to obtain BIS authorisation. Newly started covered access falls outside the transition.',
+      sections: ['Hardware · shipments', 'Compute · remote access'],
+      labels: [
+        [['Nov. 19, 2026', 'Baseline'], ['Already en route', 'Actual order'], ['Dec. 21, 2026', 'Shipment complete']],
+        [['Nov. 19, 2026', 'Baseline'], ['Already provided', 'BIS opinion'], ['Feb. 17, 2027', 'Transition ends']],
+      ],
+      note: 'Newly started covered access follows the rule from day one.',
+      caption: 'The December 21 deadline covers certain physical shipments already en route under actual orders. The February 17 transition applies to certain remote access already provided on November 19. Operators must obtain BIS authorisation by that deadline and comply with any conditions set out in the advisory opinion.',
+    },
+  },
+} as const;
+
+const bank = 'M-12-5L0-12L12-5H-12Z M-11 10H11 M-13 13H13 M-8-2V7 M-3-2V7 M3-2V7 M8-2V7';
+const network = 'M-8 0H-1 M1 0L8-7 M1 0L8 7 M-12 0A2 2 0 1 1-8 0A2 2 0 1 1-12 0Z M8-7A2 2 0 1 1 12-7A2 2 0 1 1 8-7Z M8 7A2 2 0 1 1 12 7A2 2 0 1 1 8 7Z';
+const security = 'M0-12L10-8V0Q9 8 0 12Q-9 8-10 0V-8Z M-4 0L-1 3L5-4';
+const escrow = 'M-12-8H12V9H-12Z M-8 9V12 M8 9V12 M-3 0A3 3 0 1 0 3 0A3 3 0 1 0-3 0Z M0-4V4 M-4 0H4';
+const rack = 'M-9-11H9V11H-9Z M-9-4H9 M-9 4H9 M-6-7H-4 M-6 0H-4 M-6 7H-4 M4-7H6 M4 0H6 M4 7H6';
+const calendar = 'M-11-8H11V11H-11Z M-11-3H11 M-5-11V-5 M5-11V-5 M-6 2H-4 M-1 2H1 M4 2H6 M-6 6H-4 M-1 6H1';
+const freight = 'M-13-7H4V6H-13Z M4-4H9L13 0V6H4 M-9 6A2.5 2.5 0 1 0-4 6A2.5 2.5 0 1 0-9 6Z M6 6A2.5 2.5 0 1 0 11 6A2.5 2.5 0 1 0 6 6Z';
+const finish = 'M-8 12V-11 M-8-10Q-3-13 1-10Q5-7 11-10V3Q5 6 1 3Q-3 0-8 3';
+const remote = 'M-12-8H12V6H-12Z M0 6V11 M-5 11H5 M-7 1L-3-3L1 0L6-4';
+const symbols = variant === 'credit'
+  ? [[bank, network], [security, escrow, rack]]
+  : [[calendar, freight, finish], [calendar, remote, finish]];
+const sourceIds = variant === 'credit' ? ['S01', 'S02', 'S03', 'S04'] : ['S07'];
+const figure = copy[variant][lang];
+const lowerNote = variant === 'credit' ? copy.credit[lang].lowerNote : null;
+---
+
+<figure class="nv-credit-gates" id={`nv30-${variant}-${lang}`}>
+  {(['desktop', 'mobile'] as const).map(layout => {
+    const mobile = layout === 'mobile';
+    const width = mobile ? 336 : 580;
+    const height = 274;
+    const credit = variant === 'credit';
+    const id = `nv30-${variant}-${lang}-${layout}`;
+    return (
+      <div class:list={['scene', layout]}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" style="height:auto" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title ${id}-desc`} xml:lang={lang} data-variant={layout}>
+          <title id={`${id}-title`}>{figure.title}</title>
+          <desc id={`${id}-desc`}>{figure.description}</desc>
+          <rect class="frame" x=".6" y=".6" width={width - 1.2} height={height - 1.2} rx="4" />
+          <text class="heading" x="16" y="27">{figure.title}</text>
+          <path class="hairline" d={`M16 40H${width - 16} M16 ${credit ? 153 : 145}H${width - 16}`} />
+          {figure.labels.map((labels, lane) => {
+            const twoNodes = labels.length === 2;
+            const y = credit ? (lane === 0 ? 82 : 193) : (lane === 0 ? 86 : 190);
+            const columns = twoNodes
+              ? [mobile ? 78 : 143, mobile ? 258 : 437]
+              : [mobile ? 56 : 97, width / 2, width - (mobile ? 56 : 97)];
+            return (
+              <g class:list={['rail', lane === 0 ? 'primary' : 'secondary']}>
+                <text class="section" x="16" y={y - 28}>{figure.sections[lane]}</text>
+                {columns.slice(0, -1).map((x, index) => {
+                  const left = x + 24;
+                  const right = columns[index + 1] - 24;
+                  const tail = right - 5;
+                  return (
+                    <g>
+                      <path class:list={['track', { pending: twoNodes }]} d={`M${left} ${y}H${right}`} />
+                      <path class="track" d={`M${tail} ${y - 4}L${right} ${y}L${tail} ${y + 4}`} />
+                    </g>
+                  );
+                })}
+                {labels.map(([label, detail], i) => (
+                  <g transform={`translate(${columns[i]} ${y})`}>
+                    <circle class="disc" r="18" />
+                    <path class="symbol" d={symbols[lane][i]} />
+                    <text class="label" y="33" text-anchor="middle">{label}</text>
+                    <text class="detail" y="49" text-anchor="middle">{detail}</text>
+                  </g>
+                ))}
+              </g>
+            );
+          })}
+          {!credit && <path class="hairline" d={`M16 245H${width - 16}`} />}
+          <text class="note" x={width / 2} y={credit ? 144 : 257} text-anchor="middle">{figure.note}</text>
+          {lowerNote && <text class="note" x={width / 2} y="257" text-anchor="middle">{lowerNote}</text>}
+        </svg>
+      </div>
+    );
+  })}
+  <figcaption>
+    <span class="number">FIG. {number}</span>{' '}{figure.caption}{' '}
+    {sourceIds.map(id => <a href={`#source-${id}`} aria-label={`Source ${id}`}>[{id}]</a>)}
+  </figcaption>
+</figure>
+
+<style>
+  @font-face {
+    font-family: 'l0g Nvidia Credit';
+    src: url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+  .nv-credit-gates {
+    width: 100%;
+    max-width: 36.25rem;
+    margin: 1.45rem auto 1.6rem;
+    padding-bottom: .85rem;
+    container-type: inline-size;
+  }
+  .scene { width: 100%; line-height: 0; }
+  .mobile { display: none; }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    font-family: 'l0g Nvidia Credit', Arial, sans-serif;
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+  .frame { fill: var(--color-surface); stroke: var(--color-line-strong); stroke-width: 1.1; }
+  .heading, .label { fill: var(--color-paper); }
+  .heading { font-size: 17px; }
+  .label { font-size: 14px; }
+  .section, .detail, .note { fill: var(--color-muted); font-size: 12px; }
+  .note { font-size: 11px; }
+  .mobile .heading { font-size: 16px; }
+  .mobile .label { font-size: 13px; }
+  .mobile .detail, .mobile .note { font-size: 11px; }
+  .hairline, .track, .symbol, .disc {
+    fill: none;
+    stroke-width: 1.1;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .hairline { stroke: var(--color-line-strong); }
+  .primary { color: var(--color-signal); }
+  .secondary { color: var(--color-amber); }
+  .track, .symbol, .disc { stroke: currentColor; }
+  .disc { stroke-opacity: .45; }
+  .track { stroke-opacity: .8; }
+  .pending { stroke-dasharray: 4 4; }
+  figcaption { margin-top: .64rem; color: var(--color-muted); font: 400 .75rem/1.5 var(--font-read); }
+  .number { margin-right: .36rem; color: var(--color-signal); font: .6875rem var(--font-mono); letter-spacing: .08em; }
+  figcaption a { display: inline-block; margin-inline-end: .24rem; text-underline-offset: .18em; }
+  figcaption a:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  @container (max-width: 490px) {
+    .desktop { display: none; }
+    .mobile { display: block; max-width: 21rem; margin-inline: auto; }
+  }
+  @media print {
+    .desktop { display: block; }
+    .mobile { display: none; }
+    .nv-credit-gates { break-inside: avoid; }
+  }
+</style>

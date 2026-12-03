@@ -240,7 +240,10 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/analysis/nvidia-financing-guarantees-aolani-loan/',
     sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', robots: 'noindex,follow',
     atlas: {
-      articles: [{ label: 'Nvidia: financing conditions and the Aolani loan', href: '/en/analysis/nvidia-financing-guarantees-aolani-loan/', kind: 'article' }],
+      articles: [
+        { label: 'Nvidia: financing conditions and the Aolani loan', href: '/en/analysis/nvidia-financing-guarantees-aolani-loan/', kind: 'article' },
+        { label: 'The banks financing Nvidia’s chips', href: '/en/analysis/nvidia-zankore-coreweave-meta-gpu-loans/', kind: 'article' },
+      ],
       sources: [
         { label: 'BIS, Blaise Gadanecz, The syndicated loan market, December 2004', href: 'https://www.bis.org/publications/syndicated-loan-market-structure-development-and-implications_1.pdf', detail: 'Printed pages 78–79: common agreement, separate claims, arrangers and bookrunner roles. Consulted 18 November 2026.', kind: 'source' },
         { label: 'BIS, Non-bank lenders in the syndicated loan market', href: 'https://www.bis.org/publications/non-bank-lenders-syndicated-loan-market', detail: 'The syndicated loan market and non-bank lenders: lending group, arranger and participants. Consulted 18 November 2026.', kind: 'source' },

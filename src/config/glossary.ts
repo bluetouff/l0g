@@ -1442,7 +1442,10 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     related: ['brent', 'distillats'],
   },
   syndication: {
-    articles: [{ label: 'Nvidia : les conditions du financement et le prêt Aolani', href: '/posts/nvidia-financement-garanties-pret-aolani/', kind: 'article' }],
+    articles: [
+      { label: 'Nvidia : les conditions du financement et le prêt Aolani', href: '/posts/nvidia-financement-garanties-pret-aolani/', kind: 'article' },
+      { label: 'Nvidia et les banques qui financent ses puces', href: '/posts/nvidia-credit-zankore-coreweave-meta/', kind: 'article' },
+    ],
     sources: [
       { label: 'BRI, Blaise Gadanecz, The syndicated loan market, décembre 2004', href: 'https://www.bis.org/publications/syndicated-loan-market-structure-development-and-implications_1.pdf', detail: 'Pages imprimées 78–79 : contrat commun, créances individuelles, rôle des arrangeurs et du teneur de livre. Consulté le 18 novembre 2026.', kind: 'source' },
       { label: 'BRI, Non-bank lenders in the syndicated loan market', href: 'https://www.bis.org/publications/non-bank-lenders-syndicated-loan-market', detail: 'Section The syndicated loan market and non-bank lenders : groupe de prêteurs, arrangeur et participants. Consulté le 18 novembre 2026.', kind: 'source' },
