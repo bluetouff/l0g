@@ -6777,5 +6777,268 @@
       "windowStart": "2026-11-22T08:30:00+01:00",
       "windowEnd": "2026-11-29T08:30:00+01:00"
     }
+  },
+  {
+    "issue": 19,
+    "slug": "2026-12-06",
+    "publishedAt": "2026-12-06T08:30:00+01:00",
+    "title": "L’Hebdo du 6 décembre. Nvidia et les banques qui financent ses puces",
+    "description": "Édition automatisée du 6 décembre : 10 analyses publiées, avec un focus construit uniquement à partir de métadonnées éditoriales déjà publiées.",
+    "analysis": {
+      "title": "Nvidia et les banques qui financent ses puces",
+      "href": "/posts/nvidia-credit-zankore-coreweave-meta/",
+      "update": "Le prêt de Zankore patine, celui de CoreWeave attire les banques. Le cas Nvidia montre comment les règles sur les puces changent le crédit de l’IA."
+    },
+    "lead": "Les banques de Zankore peinent à redistribuer le crédit signé en septembre. Le carnet de CoreWeave dépasse le montant de son prêt proposé.",
+    "number": {
+      "value": "10",
+      "label": "analyses publiées du 29 novembre à 08 h 30 au 6 décembre à 08 h 30",
+      "context": "Décompte automatique des articles publics non brouillons. Il ne mesure ni l’importance des sujets ni leur audience."
+    },
+    "mechanism": "Le risque des prêteurs dépend du client qui paiera le calcul, des conditions de livraison et des autorisations américaines.",
+    "test": "Les tirages de Zankore, le contrat de soutien Nvidia et la clôture du prêt CoreWeave restent à documenter.",
+    "limits": [
+      "Le focus est le dernier article de la fenêtre possédant une fiche structurée ; ce choix ne constitue pas un classement d’importance.",
+      "L’édition réutilise uniquement des métadonnées éditoriales déjà publiées et n’ajoute aucun chiffre économique.",
+      "Le graphique mesure une cadence de publication, pas la portée économique des sujets."
+    ],
+    "chart": {
+      "title": "10 analyses publiées en sept jours",
+      "subtitle": "du 29 novembre à 08 h 30 au 6 décembre à 08 h 30, heure de Paris.",
+      "note": "Le graphique compte les publications. Il ne classe ni les sujets ni leur importance.",
+      "observationDate": "2026-12-06",
+      "sourceLabel": "l0g.fr, métadonnées éditoriales publiques",
+      "sourceUrl": "https://l0g.fr/",
+      "csvValueColumn": "published_analyses",
+      "calloutLabel": "LA SEMAINE EN CHIFFRES",
+      "points": [
+        {
+          "label": "dim 29/11",
+          "shortLabel": "dim 29/11",
+          "value": 0,
+          "valueLabel": "0",
+          "nature": "analyses publiées",
+          "scope": "2026-11-29",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "lun 30/11",
+          "shortLabel": "lun 30/11",
+          "value": 0,
+          "valueLabel": "0",
+          "nature": "analyses publiées",
+          "scope": "2026-11-30",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "mar 01/12",
+          "shortLabel": "mar 01/12",
+          "value": 1,
+          "valueLabel": "1",
+          "nature": "analyse publiée",
+          "scope": "2026-12-01",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "mer 02/12",
+          "shortLabel": "mer 02/12",
+          "value": 1,
+          "valueLabel": "1",
+          "nature": "analyse publiée",
+          "scope": "2026-12-02",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "jeu 03/12",
+          "shortLabel": "jeu 03/12",
+          "value": 4,
+          "valueLabel": "4",
+          "nature": "analyses publiées",
+          "scope": "2026-12-03",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "ven 04/12",
+          "shortLabel": "ven 04/12",
+          "value": 2,
+          "valueLabel": "2",
+          "nature": "analyses publiées",
+          "scope": "2026-12-04",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "sam 05/12",
+          "shortLabel": "sam 05/12",
+          "value": 2,
+          "valueLabel": "2",
+          "nature": "analyses publiées",
+          "scope": "2026-12-05",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "dim 06/12",
+          "shortLabel": "dim 06/12",
+          "value": 0,
+          "valueLabel": "0",
+          "nature": "analyses publiées",
+          "scope": "2026-12-06",
+          "tone": "accent",
+          "additive": true
+        }
+      ]
+    },
+    "quote": "Les banques de Zankore peinent à redistribuer le crédit signé en septembre. Le carnet de CoreWeave dépasse le montant de son prêt proposé.",
+    "linkedin": "10 analyses publiées sur l0g du 29 novembre à 08 h 30 au 6 décembre à 08 h 30.\n\nFocus structuré : Nvidia et les banques qui financent ses puces.\n\nLes banques de Zankore peinent à redistribuer le crédit signé en septembre. Le carnet de CoreWeave dépasse le montant de son prêt proposé.\n\nPourquoi le lire : Le risque des prêteurs dépend du client qui paiera le calcul, des conditions de livraison et des autorisations américaines.\n\nLimite à garder : Les tirages de Zankore, le contrat de soutien Nvidia et la clôture du prêt CoreWeave restent à documenter.\n\nÉdition, graphique de cadence, CSV et archives : https://l0g.fr/hebdo/2026-12-06/",
+    "threadX": [
+      "1/5 L’Hebdo l0g du 6 décembre compte 10 analyses publiées. Focus : Nvidia et les banques qui financent ses puces.",
+      "2/5 Les banques de Zankore peinent à redistribuer le crédit signé en septembre. Le carnet de CoreWeave dépasse le montant de son prêt proposé.",
+      "3/5 Pourquoi le lire : Le risque des prêteurs dépend du client qui paiera le calcul, des conditions de livraison et des autorisations américaines.",
+      "4/5 Limite : Les tirages de Zankore, le contrat de soutien Nvidia et la clôture du prêt CoreWeave restent à documenter.",
+      "5/5 Édition, graphique, CSV et analyses : https://l0g.fr/hebdo/2026-12-06/"
+    ],
+    "sources": [
+      {
+        "label": "Qui achètera l’hydrogène européen ?",
+        "href": "/posts/hydrogene-europe-subventions-acheteurs/",
+        "role": "Analyse publiée le 5 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "La France peut-elle dépenser son épargne ?",
+        "href": "/posts/epargne-francais-consommation-patrimoine/",
+        "role": "Analyse publiée le 5 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Qui décidera du sort des anciens bitcoins ?",
+        "href": "/posts/bitcoin-anciennes-cles-migration/",
+        "role": "Analyse publiée le 4 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "OpenAI cherche du cash. Qui finance ses achats de calcul ?",
+        "href": "/posts/openai-financement-calcul-tresorerie/",
+        "role": "Analyse publiée le 4 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "WLFI et l’argent que les Trump avaient déjà encaissé",
+        "href": "/posts/wlfi-trump-usd1-dolomite/",
+        "role": "Analyse publiée le 3 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia et les banques qui financent ses puces",
+        "href": "/posts/nvidia-credit-zankore-coreweave-meta/",
+        "role": "Analyse publiée le 3 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia et les assurances de la Maison-Blanche",
+        "href": "/posts/nvidia-huang-congres-trump-lutnick/",
+        "role": "Analyse publiée le 3 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "OPEP+ et la bataille pour les barils de 2027",
+        "href": "/posts/opep-plus-quotas-capacites-petrole-2027/",
+        "role": "Analyse publiée le 3 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Quand le Pentagone finance ses fournisseurs",
+        "href": "/posts/pentagone-credit-industriel-hadrian/",
+        "role": "Analyse publiée le 2 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "La France à l’épreuve de la stagflation",
+        "href": "/posts/france-risque-stagflation/",
+        "role": "Analyse publiée le 1 décembre 2026 ; sources, méthode et limites dans le dossier."
+      }
+    ],
+    "sourcesEyebrow": "// analyses et leurs sources",
+    "includedAnalyses": [
+      {
+        "title": "Qui achètera l’hydrogène européen ?",
+        "href": "/posts/hydrogene-europe-subventions-acheteurs/",
+        "publishedAt": "2026-12-05T18:00:00.000Z"
+      },
+      {
+        "title": "La France peut-elle dépenser son épargne ?",
+        "href": "/posts/epargne-francais-consommation-patrimoine/",
+        "publishedAt": "2026-12-05T15:30:00.000Z"
+      },
+      {
+        "title": "Qui décidera du sort des anciens bitcoins ?",
+        "href": "/posts/bitcoin-anciennes-cles-migration/",
+        "publishedAt": "2026-12-04T18:15:00.000Z"
+      },
+      {
+        "title": "OpenAI cherche du cash. Qui finance ses achats de calcul ?",
+        "href": "/posts/openai-financement-calcul-tresorerie/",
+        "publishedAt": "2026-12-04T08:45:00.000Z"
+      },
+      {
+        "title": "WLFI et l’argent que les Trump avaient déjà encaissé",
+        "href": "/posts/wlfi-trump-usd1-dolomite/",
+        "publishedAt": "2026-12-03T14:52:00.000Z"
+      },
+      {
+        "title": "Nvidia et les banques qui financent ses puces",
+        "href": "/posts/nvidia-credit-zankore-coreweave-meta/",
+        "publishedAt": "2026-12-03T12:03:39.000Z"
+      },
+      {
+        "title": "Nvidia et les assurances de la Maison-Blanche",
+        "href": "/posts/nvidia-huang-congres-trump-lutnick/",
+        "publishedAt": "2026-12-03T08:46:31.000Z"
+      },
+      {
+        "title": "OPEP+ et la bataille pour les barils de 2027",
+        "href": "/posts/opep-plus-quotas-capacites-petrole-2027/",
+        "publishedAt": "2026-12-03T08:12:02.000Z"
+      },
+      {
+        "title": "Quand le Pentagone finance ses fournisseurs",
+        "href": "/posts/pentagone-credit-industriel-hadrian/",
+        "publishedAt": "2026-12-02T20:19:28.000Z"
+      },
+      {
+        "title": "La France à l’épreuve de la stagflation",
+        "href": "/posts/france-risque-stagflation/",
+        "publishedAt": "2026-12-01T00:00:00.000Z"
+      }
+    ],
+    "briefs": [
+      {
+        "title": "Nvidia et les banques qui financent ses puces",
+        "href": "/posts/nvidia-credit-zankore-coreweave-meta/",
+        "topic": "financement IA",
+        "fact": "Les banques de Zankore peinent à redistribuer le crédit signé en septembre. Le carnet de CoreWeave dépasse le montant de son prêt proposé.",
+        "importance": "Le risque des prêteurs dépend du client qui paiera le calcul, des conditions de livraison et des autorisations américaines.",
+        "uncertainty": "Les tirages de Zankore, le contrat de soutien Nvidia et la clôture du prêt CoreWeave restent à documenter."
+      },
+      {
+        "title": "Nvidia et les assurances de la Maison-Blanche",
+        "href": "/posts/nvidia-huang-congres-trump-lutnick/",
+        "topic": "analyse",
+        "fact": "Le conseil de Nvidia dit s’être appuyé sur Washington pour réintégrer Huang. Les élus demandent les assurances et les pièces de la décision.",
+        "importance": "Les auditions rapprochent les décisions du conseil, l’intervention de l’exécutif et les dossiers de licence dont dépend Nvidia.",
+        "uncertainty": "Les verbatims des huis clos, les communications avec le conseil et les justificatifs individuels du don restent à obtenir."
+      },
+      {
+        "title": "Quand le Pentagone finance ses fournisseurs",
+        "href": "/posts/pentagone-credit-industriel-hadrian/",
+        "topic": "analyse",
+        "fact": "La Navy a annoncé un financement pour Hadrian. Un prêt distinct du Pentagone fait l’objet de discussions préliminaires.",
+        "importance": "Quand l’État finance l’usine et peut lui passer commande, les recettes qui doivent rembourser le prêt dépendent en partie de lui.",
+        "uncertainty": "Le Pentagone conteste le montant du prêt Hadrian rapporté par ProPublica. Les conditions définitives restent inconnues."
+      }
+    ],
+    "automation": {
+      "strategy": "published-metadata-v1",
+      "generatedAt": "2026-12-06T12:23:34.772Z",
+      "windowStart": "2026-11-29T08:30:00+01:00",
+      "windowEnd": "2026-12-06T08:30:00+01:00"
+    }
   }
 ]
