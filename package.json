@@ -165,7 +165,7 @@
     "hast-util-to-text": "^4.0.5",
     "js-yaml": "5.5.0",
     "pagefind": "^1.6.0",
-    "satori": "0.63.2",
+    "satori": "0.64.3",
     "sharp": "^0.35.5",
     "tailwindcss": "^4.0.0",
     "typescript": "^5.6.0",
