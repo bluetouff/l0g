@@ -1538,7 +1538,7 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   },
   'tpp-agrege': {"articles": [{"label": "Les licences Nvidia et AMD pour la Chine", "href": "/posts/nvidia-h200-licences-chine-bis/", "kind": "article"}, {"label": "Nvidia : Washington vise les usages du calcul à distance", "href": "/posts/nvidia-bis-acces-distant-controles-cloud/", "kind": "article"}, {"label": "Malaisie : Washington suit les clients des puces IA", "href": "/posts/malaisie-puces-ia-client-calcul-controles-americains/", "kind": "article"}], "sources": [{"label": "Federal Register, Addressing Remote Access to Advanced Semiconductors, 91 FR 74970", "href": "https://www.federalregister.gov/documents/2026/11/19/2026-23529/addressing-remote-access-to-advanced-semiconductors", "detail": "§ 772.1 et annexe à la partie 774 : agrégation et notes techniques. Publié et entré en vigueur le 19 novembre 2026, consulté le même jour.", "kind": "source"}], "related": ["gpu", "utilisateur-final"]},
   'conflit-d-interets': {
-    articles: [{ label: 'Nvidia et les assurances de la Maison-Blanche', href: '/posts/nvidia-huang-congres-trump-lutnick/', kind: 'article' }],
+    articles: [{ label: 'Jensen Huang sous serment, Megaspeed dans l’acte d’accusation', href: '/posts/nvidia-huang-senat-megaspeed/', kind: 'article' }, { label: 'Nvidia et les assurances de la Maison-Blanche', href: '/posts/nvidia-huang-congres-trump-lutnick/', kind: 'article' }],
     sources: [{ label: 'Code des États-Unis, 18 USC § 208', href: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title18/html/USCODE-2024-title18-partI-chap11-sec208.htm', kind: 'source' }],
     related: ['controle-export', '13f'],
   },
@@ -1557,7 +1557,7 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     related: ['utilisateur-final', 'gpu'],
   },
   'utilisateur-final': {
-    articles: [{ label: 'Nvidia : livraison, financement et accès au calcul', href: '/posts/nvidia-trump-lutnick-securite-nationale-influence/', kind: 'article' }, { label: 'Nvidia, Trump : une alerte au sommet', href: '/posts/nvidia-trump-alerte-sommet/', detail: 'Distinguer livraison du matériel, accès au calcul et usage effectif.', kind: 'article' }],
+    articles: [{ label: 'Jensen Huang sous serment, Megaspeed dans l’acte d’accusation', href: '/posts/nvidia-huang-senat-megaspeed/', kind: 'article' }, { label: 'Nvidia : livraison, financement et accès au calcul', href: '/posts/nvidia-trump-lutnick-securite-nationale-influence/', kind: 'article' }, { label: 'Nvidia, Trump : une alerte au sommet', href: '/posts/nvidia-trump-alerte-sommet/', detail: 'Distinguer livraison du matériel, accès au calcul et usage effectif.', kind: 'article' }],
     sources: [
       { label: 'BIS, EAR 772 : définition de l’end-user', href: 'https://www.bis.gov/regulations/ear/772', detail: 'Définitions d’end-user, d’intermediate consignee et d’ultimate consignee.', kind: 'source' },
       { label: 'BIS, prévention du détournement des puces, 13 mai 2025', href: 'https://media.bis.gov/media/documents/ai-counter-diversion-industry-guidance-may-13-2025.pdf', detail: 'Vérifications de l’utilisateur et des capacités physiques du site.', kind: 'source' },

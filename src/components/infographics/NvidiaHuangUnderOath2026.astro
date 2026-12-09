@@ -1,0 +1,216 @@
+---
+interface Props {
+  lang?: 'fr' | 'en';
+  variant: 'orders' | 'clock';
+  number?: string;
+}
+
+const { lang = 'fr', variant, number = variant === 'orders' ? '01' : '02' } = Astro.props;
+const copy = {
+  orders: {
+    fr: {
+      title: 'Des sites visités aux commandes',
+      description: 'Jensen Huang rapporte une inspection de Nvidia sur des sites de Megaspeed. Le ministère américain de la Justice soutient que Shuwei Shao a financé des commandes de serveurs auprès d’un fabricant et coordonné leur acheminement vers la Chine. Les sources décrivent deux parcours sans établir si les mêmes puces figurent dans les deux.',
+      inspection: 'Inspection selon Jensen Huang',
+      order: 'Circuit allégué par le ministère américain de la Justice',
+      orderMobile: 'Circuit allégué par le DOJ américain',
+      visit: 'Inspection',
+      nodes: ['Nvidia', 'Sites Megaspeed', 'Shuwei Shao', 'Commandes', 'Chine'],
+      detail: ['Financement', 'Via intermédiaires', 'Acheminement'],
+      caption: 'Jensen Huang décrit les inspections de Nvidia chez Megaspeed. Selon l’acte d’accusation, Shao a financé des commandes de serveurs et coordonné leur acheminement vers la Chine. Le rapprochement entre les machines inspectées et celles visées par l’acte reste à faire.',
+    },
+    en: {
+      title: 'Site inspections and server orders',
+      description: 'Jensen Huang described Nvidia inspecting Megaspeed sites. The US Justice Department alleges that Shuwei Shao financed server orders from a hardware manufacturer and coordinated their onward shipment to China. The records describe two paths and leave open whether the same chips appear in both.',
+      inspection: 'Inspection as described by Jensen Huang',
+      order: 'Route alleged by the US Justice Department',
+      orderMobile: 'Route alleged by the US Justice Department',
+      visit: 'Inspection',
+      nodes: ['Nvidia', 'Megaspeed sites', 'Shuwei Shao', 'Orders', 'China'],
+      detail: ['Financing', 'Via intermediaries', 'Onward shipment'],
+      caption: 'Jensen Huang described Nvidia’s inspections at Megaspeed. The indictment alleges that Shao financed server orders and coordinated onward shipment to China. The records leave open whether the equipment Nvidia inspected included the servers cited in the indictment.',
+    },
+  },
+  clock: {
+    fr: {
+      title: 'Ventes et expéditions bloquées',
+      description: 'En février 2025, le fabricant place des commandes en attente pour contrôle, selon le ministère de la Justice. En juin, Nvidia donne une consigne de ne plus vendre, selon le ministère de la Justice et le Commerce. Tim Teter situe en octobre un arrêt des expéditions après un refus d’accès. Les sources laissent ouverte la portée commune de ces mesures.',
+      dates: ['Février 2025', 'Juin 2025', 'Octobre 2025'],
+      actors: ['Le fabricant', 'Nvidia', 'Nvidia selon Tim Teter'],
+      actions: ['Commandes en attente', 'Consigne de ne plus vendre', 'Arrêt des expéditions'],
+      scopes: ['Pour contrôle de conformité', 'Selon la Justice et le Commerce', 'Après un refus d’accès'],
+      caption: 'Les dates viennent de l’acte d’accusation, du Commerce et du témoignage de Teter. Chaque source décrit sa propre mesure. Leurs périmètres et leur articulation restent à préciser.',
+    },
+    en: {
+      title: 'Sales and shipments on hold',
+      description: 'In February 2025, the hardware manufacturer placed orders on compliance hold, according to the Justice Department. In June, Nvidia issued a no-sell instruction, according to the Justice and Commerce Departments. Tim Teter described a stop-ship instruction in October after access was denied. The combined scope of the measures remains unclear.',
+      dates: ['February 2025', 'June 2025', 'October 2025'],
+      actors: ['The manufacturer', 'Nvidia', 'Nvidia, per Tim Teter'],
+      actions: ['Orders put on hold', 'No-sell instruction', 'Stop-ship instruction'],
+      scopes: ['Pending compliance review', 'Per Justice and Commerce', 'After access was denied'],
+      caption: 'The dates come from the indictment, the Commerce Department and Teter’s testimony. Each source describes a specific step. The scope of each measure and how they fit together remain open questions.',
+    },
+  },
+} as const;
+
+const icons = {
+  chip: 'M-10-10H10V10H-10Z M-5-5H5V5H-5Z M-6-10V-15 M0-10V-15 M6-10V-15 M-6 10V15 M0 10V15 M6 10V15 M-10-6H-15 M-10 0H-15 M-10 6H-15 M10-6H15 M10 0H15 M10 6H15',
+  racks: 'M-14-12H-2V13H-14Z M2-12H14V13H2Z M-10-7H-6 M-10-2H-6 M-10 3H-6 M6-7H10 M6-2H10 M6 3H10 M-10 9H-10.1 M6 9H5.9',
+  money: 'M-13-9H13V8H-13Z M-10-5Q-7-5-7-8 M7-8Q7-5 10-5 M-10 4Q-7 4-7 7 M7 7Q7 4 10 4 M3 0A3 3 0 1 1-3 0A3 3 0 1 1 3 0 M-9 12H12 M-9-13H12',
+  server: 'M-14-12H14V-5H-14Z M-14-2H14V5H-14Z M-14 8H14V15H-14Z M-10-8.5H-7 M-10 1.5H-7 M-10 11.5H-7 M7-8.5H10 M7 1.5H10 M7 11.5H10',
+  delivery: 'M-15-6L-5-12L5-6V6L-5 12L-15 6Z M-15-6L-5 0L5-6 M-5 0V12 M-10-9L0-3 M7 0H15 M12-3L15 0L12 3',
+  pause: 'M-12-14H4L11-7V14H-12Z M4-14V-7H11 M-7-5H-1 M-7-1H-1 M-7 3H-1 M4 3V9 M8 3V9',
+  nosell: 'M-14-11H14V7H-14Z M-9-7H-2 M-9-3H-2 M-9 1H-2 M6-3A3 3 0 1 1 0-3A3 3 0 1 1 6-3 M-9 12H9 M-2 8V12 M2 8V12 M7 3L13-3',
+  stop: 'M-14-6L-5-12L4-6V6L-5 12L-14 6Z M-14-6L-5 0L4-6 M-5 0V12 M-9-9L0-3 M13-8H6L2-4V3L6 7H13L17 3V-4Z M6-.5H13',
+};
+const orderIcons = [icons.chip, icons.racks, icons.money, icons.server, icons.delivery];
+const clockIcons = [icons.pause, icons.nosell, icons.stop];
+const sourceIds = variant === 'orders' ? ['S01', 'S05', 'S07'] : ['S06', 'S07', 'S08'];
+const figure = copy[variant][lang];
+---
+
+<figure class="huang-under-oath" id={`nv-oath-${variant}-${lang}`}>
+  {(['wide', 'narrow'] as const).map(layout => {
+    const mobile = layout === 'narrow';
+    const width = mobile ? 340 : 592;
+    const height = variant === 'orders' ? 270 : mobile ? 272 : 246;
+    const id = `nv-oath-${variant}-${lang}-${layout}`;
+    const inspectionNodes = mobile ? [63, 273] : [118, 474];
+    const orderNodes = mobile ? [57, 170, 283] : [106, 296, 486];
+    const gaps = orderNodes.slice(0, -1).map((from, index) => [from + 25, orderNodes[index + 1] - 25]);
+    return (
+      <div class:list={['scene', layout]}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" style="height:auto" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title ${id}-desc`} xml:lang={lang} data-variant={layout}>
+          <title id={`${id}-title`}>{figure.title}</title>
+          <desc id={`${id}-desc`}>{figure.description}</desc>
+          <rect class="frame" x=".6" y=".6" width={width - 1.2} height={height - 1.2} rx="5" />
+          <text class="heading" x="15" y="29">{figure.title}</text>
+          <path class="rule" d={`M15 43H${width - 15}`} />
+          {variant === 'orders' ? (() => {
+            const order = copy.orders[lang];
+            return (
+              <>
+                <path class="rule" d={`M15 151H${width - 15}`} />
+                <g class="inspection">
+                  <text class="section" x="15" y="64">{order.inspection}</text>
+                  <path class="connector" d={`M${inspectionNodes[0] + 25} 94H${inspectionNodes[1] - 25}m-5-4 5 4-5 4`} />
+                  <text class="minor accent-text" x={width / 2} y="86" text-anchor="middle">{order.visit}</text>
+                  {inspectionNodes.map((x, index) => (
+                    <g transform={`translate(${x} 94)`}>
+                      <circle class="icon-guide" r="21" />
+                      <path class="icon" d={orderIcons[index]} />
+                      <text class="label" x="0" y="40" text-anchor="middle">{order.nodes[index]}</text>
+                    </g>
+                  ))}
+                </g>
+                <g class="allegation">
+                  <text class="section" x="15" y="172">{mobile ? order.orderMobile : order.order}</text>
+                  {gaps.map(([from, to]) => (
+                    <>
+                      <path class="connector dashed" d={`M${from} 207H${to}`} />
+                      <path class="connector" d={`M${to - 5} 203l5 4-5 4`} />
+                    </>
+                  ))}
+                  {orderNodes.map((x, index) => (
+                    <g transform={`translate(${x} 207)`}>
+                      <circle class="icon-guide" r="21" />
+                      <path class="icon" d={orderIcons[index + 2]} />
+                      <text class="label" x="0" y="40" text-anchor="middle">{order.nodes[index + 2]}</text>
+                      <text class="minor" x="0" y="54" text-anchor="middle">{order.detail[index]}</text>
+                    </g>
+                  ))}
+                </g>
+              </>
+            );
+          })() : (() => {
+            const clock = copy.clock[lang];
+            const xPositions = [101, 296, 491];
+            const yPositions = [74, 144, 214];
+            return (
+              <>
+                {mobile ? <path class="rule time-axis" d="M38 60V250" /> : <path class="rule time-axis" d={`M22 104H${width - 22}`} />}
+                {clock.dates.map((date, index) => {
+                  const x = mobile ? 38 : xPositions[index];
+                  const y = mobile ? yPositions[index] : 104;
+                  const dateX = mobile ? 72 : x;
+                  return (
+                    <g class:list={['event', index === 1 ? 'inspection' : 'allegation']}>
+                      <circle class="icon-guide date-icon" cx={x} cy={y} r={mobile ? 20 : 26} />
+                      <path class="icon" transform={`translate(${x} ${y}) ${mobile ? 'scale(.9)' : ''}`} d={clockIcons[index]} />
+                      <text class="section accent-text" x={dateX} y={mobile ? y - 10 : 62} text-anchor={mobile ? 'start' : 'middle'}>{date}</text>
+                      <text class="label" x={dateX} y={mobile ? y + 9 : 154} text-anchor={mobile ? 'start' : 'middle'}>{clock.actions[index]}</text>
+                      <text class="minor" x={dateX} y={mobile ? y + 26 : 177} text-anchor={mobile ? 'start' : 'middle'}>{clock.actors[index]}</text>
+                      <text class="minor" x={dateX} y={mobile ? y + 42 : 195} text-anchor={mobile ? 'start' : 'middle'}>{clock.scopes[index]}</text>
+                    </g>
+                  );
+                })}
+              </>
+            );
+          })()}
+        </svg>
+      </div>
+    );
+  })}
+  <figcaption><span class="number">FIG. {number}</span>{' '}{figure.caption}{' '}
+    {sourceIds.map(id => <a href={`#source-${id}`} aria-label={`Source ${id}`}>[{id}]</a>)}
+  </figcaption>
+</figure>
+
+<style>
+  @font-face {
+    font-family: 'l0g Nvidia Under Oath';
+    src: url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+  .huang-under-oath {
+    width: 100%;
+    max-width: 37rem;
+    margin: 1.55rem auto 1.65rem;
+    padding-bottom: .85rem;
+    container-type: inline-size;
+  }
+  .scene { width: 100%; line-height: 0; }
+  .narrow { display: none; }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    font: 400 14px 'l0g Nvidia Under Oath', Arial, sans-serif;
+    letter-spacing: normal;
+  }
+  .frame { fill: var(--color-surface); stroke: var(--color-line-strong); stroke-width: 1.1; }
+  .heading, .label { fill: var(--color-paper); }
+  .heading { font-size: 17px; }
+  .label { font-size: 13.5px; }
+  .narrow .label { font-size: 13px; }
+  .section, .minor { fill: var(--color-muted); }
+  .section { font-size: 13px; }
+  .minor { font-size: 12.5px; }
+  .narrow .minor { font-size: 11.5px; }
+  .rule, .icon, .icon-guide, .connector { fill: none; stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; }
+  .rule, .icon-guide { stroke: var(--color-line-strong); }
+  .date-icon { fill: var(--color-surface); }
+  .inspection { color: var(--color-signal); }
+  .allegation { color: var(--color-amber); }
+  .icon, .connector { stroke: currentColor; }
+  .accent-text { fill: currentColor; }
+  .connector { stroke-opacity: .83; }
+  .dashed { stroke-dasharray: 4 4; }
+  .time-axis { stroke-dasharray: 1 4; }
+  figcaption { margin-top: .64rem; color: var(--color-muted); font: 400 .75rem/1.5 var(--font-read); }
+  .number { margin-right: .36rem; color: var(--color-signal); font: .6875rem var(--font-mono); letter-spacing: .08em; }
+  figcaption a { display: inline-block; margin-inline-end: .24rem; text-underline-offset: .18em; }
+  figcaption a:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  @container (max-width: 504px) {
+    .wide { display: none; }
+    .narrow { display: block; max-width: 21.25rem; margin-inline: auto; }
+  }
+  @media print {
+    .wide { display: block; }
+    .narrow { display: none; }
+    .huang-under-oath { break-inside: avoid; }
+  }
+</style>

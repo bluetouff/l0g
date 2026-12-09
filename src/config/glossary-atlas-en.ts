@@ -385,7 +385,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/analysis/nvidia-huang-congress-trump-lutnick/',
     ...usRegulationSection, robots: 'noindex,follow',
     atlas: {
-      articles: [{ label: 'Nvidia and the White House assurances', href: '/en/analysis/nvidia-huang-congress-trump-lutnick/', kind: 'article' }],
+      articles: [{ label: 'Jensen Huang under oath, Megaspeed in the indictment', href: '/en/analysis/nvidia-huang-senate-megaspeed/', kind: 'article' }, { label: 'Nvidia and the White House assurances', href: '/en/analysis/nvidia-huang-congress-trump-lutnick/', kind: 'article' }],
       sources: [{ label: 'United States Code, 18 USC § 208', href: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title18/html/USCODE-2024-title18-partI-chap11-sec208.htm', kind: 'source' }],
       related: ['controle-export'],
     },
@@ -414,7 +414,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     def: 'Under the US Export Administration Regulations, the person abroad who receives and ultimately uses exported or reexported goods, software or technology. The purchaser or ultimate consignee may also be the end user. Freight forwarders and other intermediaries serve distinct roles. Identifying the end user requires following the transaction beyond its delivery address.',
     guide: '/en/analysis/nvidia-trump-warning-at-the-top/', sectionTitle: 'US regulation & institutions', accent: 'var(--color-topic-blue)', robots: 'noindex,follow',
     atlas: {
-      articles: [{ label: 'Nvidia: delivery, financing and access to computing', href: '/en/analysis/nvidia-trump-lutnick-national-security-influence/', kind: 'article' }, { label: 'Nvidia, Trump: a warning at the top', href: '/en/analysis/nvidia-trump-warning-at-the-top/', detail: 'Distinguishing hardware delivery, access to computing and actual use.', kind: 'article' }],
+      articles: [{ label: 'Jensen Huang under oath, Megaspeed in the indictment', href: '/en/analysis/nvidia-huang-senate-megaspeed/', kind: 'article' }, { label: 'Nvidia: delivery, financing and access to computing', href: '/en/analysis/nvidia-trump-lutnick-national-security-influence/', kind: 'article' }, { label: 'Nvidia, Trump: a warning at the top', href: '/en/analysis/nvidia-trump-warning-at-the-top/', detail: 'Distinguishing hardware delivery, access to computing and actual use.', kind: 'article' }],
       sources: [
         { label: 'BIS, EAR 772: end-user definition', href: 'https://www.bis.gov/regulations/ear/772', detail: 'Definitions of end-user, intermediate consignee and ultimate consignee.', kind: 'source' },
         { label: 'BIS, preventing AI chip diversion, May 13, 2025', href: 'https://media.bis.gov/media/documents/ai-counter-diversion-industry-guidance-may-13-2025.pdf', detail: 'Checks on end users and the site’s physical capabilities.', kind: 'source' },
