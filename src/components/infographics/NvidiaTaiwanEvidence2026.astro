@@ -1,0 +1,132 @@
+---
+interface Props {
+  lang?: 'fr' | 'en';
+}
+
+const { lang = 'fr' } = Astro.props;
+const copy = {
+  fr: {
+    title: 'Une livraison, trois pièces à rapprocher',
+    description: 'La facture identifie l’acheteur direct et aide à vérifier l’adresse de son siège. Le bon de livraison et le numéro de série relient le matériel à la destination déclarée. Le contrôle à destination vérifie le site et l’utilisateur effectif.',
+    records: [
+      { title: 'Facture', detail: ['Acheteur direct', 'Adresse du siège à vérifier'] },
+      { title: 'Bon de livraison et série', detail: ['Matériel identifié', 'Destination déclarée'] },
+      { title: 'Contrôle à destination', detail: ['Site constaté', 'Utilisateur effectif'] },
+    ],
+    caption: 'Schéma de lecture. La facture et le trajet du matériel concernant le client examiné dans le 10-Q restent inconnus.',
+  },
+  en: {
+    title: 'One shipment, three records to check',
+    description: 'The invoice identifies the direct buyer and helps verify its headquarters address. The delivery note and serial number link the equipment to the declared destination. An end-use check verifies the site and who actually uses the equipment.',
+    records: [
+      { title: 'Invoice', detail: ['Direct buyer', 'Headquarters to verify'] },
+      { title: 'Delivery note and serial no.', detail: ['Equipment identified', 'Declared destination'] },
+      { title: 'End-use check', detail: ['Site verified', 'Actual user'] },
+    ],
+    caption: 'Illustrative evidence trail. The invoice and route for the equipment under review in Nvidia’s 10-Q remain unknown.',
+  },
+}[lang];
+
+const recordIcons = [
+  'M-12-15H5l7 7V14h-24Z M5-15v7h7 M-7-8H0 M-7-3H7 M-7 2H7 M-7 7H-2 M3 7H7',
+  'M-13-14H13V14H-13Z M-13-5H13 M-13 4H13 M-8-10h8 M-8-1H0 M-8 8H0 M6-10h2 M6-1h2 M6 8h2 M-9 14v2 M9 14v2',
+  'M-13 2v-9l7-6 7 6v2 M-13 2h7 M-9-7h6 M9 6l6 6 M11 1a6 6 0 1 1-12 0 6 6 0 0 1 12 0Z M2 1l2 2 4-4 M-15 12h10',
+];
+const sourceIds = ['S01', 'S07'];
+const figureId = `nvidia-taiwan-evidence-${lang}`;
+---
+
+<figure class="taiwan-evidence" id={figureId}>
+  {(['wide', 'narrow'] as const).map(layout => {
+    const narrow = layout === 'narrow';
+    const width = narrow ? 344 : 592;
+    const height = narrow ? 290 : 219;
+    const id = `${figureId}-${layout}`;
+    return (
+      <div class:list={['scene', layout]}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" style="height:auto" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title ${id}-desc`} xml:lang={lang} data-layout={layout}>
+          <title id={`${id}-title`}>{copy.title}</title>
+          <desc id={`${id}-desc`}>{copy.description}</desc>
+          <rect class="frame" x=".6" y=".6" width={width - 1.2} height={height - 1.2} rx="5" />
+          <text class="heading" x="16" y="29">{copy.title}</text>
+          <path class="rule" d={`M16 43H${width - 16}`} />
+          <path class="route" d={narrow ? 'M42 111V131m-3-4 3 4 3-4 M42 189V209m-3-4 3 4 3-4' : 'M132 90H266m-4-3 4 3-4 3 M326 90H460m-4-3 4 3-4 3'} />
+          {copy.records.map((record, index) => {
+            const x = narrow ? 42 : 102 + index * 194;
+            const y = narrow ? 84 + index * 78 : 90;
+            const textX = narrow ? 78 : x;
+            const labelY = narrow ? y - 11 : y + 51;
+            return (
+              <g class:list={['record', index === 1 ? 'amber' : 'signal']}>
+                <circle class="icon-guide" cx={x} cy={y} r={narrow ? 22 : 25} />
+                <path class="icon" d={recordIcons[index]} transform={`translate(${x} ${y})`} />
+                {!narrow && <path class="record-link" d={`M${x} 117v8`} />}
+                <g text-anchor={narrow ? 'start' : 'middle'}>
+                  <text class="label" x={textX} y={labelY}>{record.title}</text>
+                  <text class="detail" x={textX} y={labelY + 19}>{record.detail[0]}</text>
+                  <text class="detail" x={textX} y={labelY + 36}>{record.detail[1]}</text>
+                </g>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+    );
+  })}
+  <figcaption>{copy.caption}{' '}{sourceIds.map(id => <a href={`#source-${id}`} aria-label={`Source ${id}`}>[{id}]</a>)}</figcaption>
+</figure>
+
+<style>
+  @font-face {
+    font-family: 'l0g Taiwan Evidence';
+    src: url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+  .taiwan-evidence {
+    width: 100%;
+    max-width: 37rem;
+    margin: 1.55rem auto 1.65rem;
+    padding-bottom: .85rem;
+    container-type: inline-size;
+  }
+  .scene { width: 100%; line-height: 0; }
+  .narrow { display: none; }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    font: 400 14px 'l0g Taiwan Evidence', Arial, sans-serif;
+    letter-spacing: normal;
+  }
+  .frame { fill: var(--color-surface); stroke: var(--color-line-strong); stroke-width: 1.1; }
+  .heading, .label { fill: var(--color-paper); }
+  .heading { font-size: 17px; }
+  .label { font-size: 14px; }
+  .detail { fill: var(--color-muted); font-size: 13px; }
+  .rule, .icon, .icon-guide, .record-link, .route {
+    fill: none;
+    stroke-width: 1.15;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+  .rule, .route { stroke: var(--color-line-strong); }
+  .signal { color: var(--color-signal); }
+  .amber { color: var(--color-amber); }
+  .icon, .icon-guide, .record-link { stroke: currentColor; }
+  .icon-guide { stroke-opacity: .55; }
+  figcaption { margin-top: .64rem; color: var(--color-muted); font: 400 .75rem/1.5 var(--font-read); }
+  figcaption a { display: inline-block; margin-inline-end: .24rem; text-underline-offset: .18em; }
+  figcaption a:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  @container (max-width: 504px) {
+    .wide { display: none; }
+    .narrow { display: block; max-width: 21.5rem; margin-inline: auto; }
+  }
+  @media print {
+    .wide { display: block; }
+    .narrow { display: none; }
+    .taiwan-evidence { break-inside: avoid; }
+  }
+</style>
