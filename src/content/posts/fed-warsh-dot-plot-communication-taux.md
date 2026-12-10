@@ -1,6 +1,6 @@
 ---
 title: "La Fed relève ses taux et Warsh veut revoir le dot plot"
-seoTitle: "Fed, Warsh et dot plot | La trajectoire des taux en 2027"
+seoTitle: "Le dot plot de la Fed et les taux de 2027 sous Warsh | l0g"
 ogTitle: "La Fed revoit sa façon de parler des taux"
 description: "La Fed relève son taux pendant que les taux longs reculent. Kevin Warsh veut revoir les projections de taux."
 pubDate: "2026-12-10T13:03:54+01:00"

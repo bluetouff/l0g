@@ -1,6 +1,6 @@
 ---
 title: "The Fed raised rates and Warsh wants to rethink the dot plot"
-seoTitle: "The Fed, Warsh and the dot plot | The 2027 rate outlook"
+seoTitle: "The Fed’s dot plot and the 2027 interest-rate outlook | l0g"
 ogTitle: "The Fed rethinks how it signals rates"
 description: "The Fed raised its rate as long-term yields fell. Kevin Warsh wants to rethink how the Fed publishes rate projections."
 pubDate: "2026-12-10T13:03:54+01:00"
