@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "31e11b48137e01ceea72fa6c9c87e80a3458aa82db0e5f6967a8959b6ba86633",
+  "sourceSha256": "33a61a0abafc5d27192460accb57a5740185b02a1b4631c6fad485b79cf756be",
   "title": "Private credit atlas",
   "sources": {
     "apollo-bnp-2024": {
@@ -47,12 +47,36 @@
       "locator": "Bullet points and first four paragraphs: reported capital raised, US insurers, investment grade and junior notes, equity subscriptions and evergreen strategy."
     },
     "arcc-q3-2026": {
-      "title": "Ares Capital: bank financing in the third quarter of 2026",
-      "locator": "Note 5, debt table and BNP Funding Facility section: capacity and principal outstanding at September 30, in millions of dollars. Filed October 27."
+      "title": "Ares Capital: quarterly report as of September 30, 2026",
+      "locator": "Investment schedule p. 11, Hyland Software row; note 5, p. 192, BNP Funding Facility. Amounts in millions of dollars; filed October 27."
+    },
+    "arcc-mfic-20261027": {
+      "title": "ARCC and MFIC: conditional acquisition agreement",
+      "locator": "Opening, consideration, Transaction Details and About MFIC: enterprise value, Ares Management subsidiary’s cash contribution, conditions, timetable and MFIC’s current manager."
+    },
+    "pagaya-q3-letter-20261029": {
+      "title": "Pagaya: third-quarter 2026 shareholder letter",
+      "locator": "Pages 3 and 6, Operating Highlights and Funding: personal loan VFN and capacity of nearly $700 million."
+    },
+    "athene-ai-20261030": {
+      "title": "Athene: presentation on financing AI-related infrastructure",
+      "locator": "Presentation announced in the October 30 8-K; p. 19, note 1: digital infrastructure investments through AAA as of September 30, gross funded amounts including ACRA noncontrolling interests."
     },
     "athene-q3-2026": {
       "title": "Athene: quarterly report as of September 30, 2026",
       "locator": "Note 11, Related Parties, Apollo and Atlas sections: management, indirect ownership and available-for-sale securities. Note 12, Assurance Letter: deferred price and guarantee sequence for Credit Suisse. Filed November 5."
+    },
+    "arcc-mfic-n14-20261125": {
+      "title": "Ares Capital: preliminary prospectus for the MFIC merger",
+      "locator": "Form N-14 filed November 25. Stockholder letter and the Merger Consideration and Conditions to Closing sections: consideration, vote and closing conditions."
+    },
+    "arcc-mfic-ftc-20261203": {
+      "title": "FTC: early termination of the ARCC–MFIC antitrust waiting period",
+      "locator": "December 3 notice 20270280: Ares Capital Corporation as acquiring party, MidCap Financial Investment Corporation as acquired party, and early termination granted."
+    },
+    "apollo-isg-20261209": {
+      "title": "Apollo: partial repurchase of a stake linked to ISG fees",
+      "locator": "8-K signed December 9, under Repurchase of Partnership Interest: Athene’s manager, the interest’s distribution terms and the announced purchase price."
     }
   },
   "nodes": {
@@ -144,6 +168,10 @@
       "label": "PG private loans strategy",
       "role": "Evergreen private credit"
     },
+    "mfic": {
+      "label": "MidCap Financial · MFIC",
+      "role": "BDC · announced acquisition"
+    },
     "credit-suisse": {
       "label": "Credit Suisse AG",
       "role": "Creditor named in the 10-Q"
@@ -199,10 +227,10 @@
           "watch": "Drawdowns and collateral."
         },
         "2026-10-27": {
-          "label": "BNP facility · September 30 position",
-          "claim": "ARCC’s 10-Q reports $1,465 million of capacity and $733 million of principal outstanding under ARCC FB Funding’s BNP facility at September 30, 2026.",
-          "limit": "Capacity remains subject to the borrowing base and credit terms. The balance belongs to the financing vehicle, with no disclosed allocation to a specific ultimate borrower.",
-          "watch": "Drawdowns, repayments and pledged assets."
+          "label": "BNP facility · September 30 outstanding balance",
+          "claim": "ARCC reports $1,465 million of capacity and $733 million of principal outstanding under ARCC FB Funding’s facility at September 30, 2026. BNP Paribas is the lender and administrative agent.",
+          "limit": "Capacity is subject to the borrowing base and other contractual limits. The vehicle’s outstanding balance identifies no specific end loan funded by BNP and is not a new quarterly disbursement.",
+          "watch": "Changes in outstanding principal and pledged assets."
         }
       }
     },
@@ -223,6 +251,12 @@
           "claim": "ARCC reports a first-lien senior secured loan to Hyland Software as of June 30, 2026.",
           "limit": "One reported holding does not describe all of Hyland's debt.",
           "watch": "Repayments and the next investment schedule."
+        },
+        "2026-10-27": {
+          "label": "Loan held at September 30",
+          "claim": "ARCC’s September 30, 2026 investment schedule lists a first lien senior secured loan to Hyland Software with $226.8 million of principal, maturing in September 2030.",
+          "limit": "This is ARCC’s disclosed holding, establishing neither a new advance nor Hyland’s entire debt. No direct BNP or JPMorgan financing to Hyland is established.",
+          "watch": "Repayments and the next investment schedule."
         }
       }
     },
@@ -239,6 +273,12 @@
           "claim": "Athene’s September 30, 2026 report states that Apollo manages substantially all of its investments. Services include direct investment management, asset allocation and operational support.",
           "limit": "The investments and obligations remain within Athene’s insurance business. This relationship describes their management.",
           "watch": "Fees, governance and related-party transactions."
+        },
+        "2026-12-09": {
+          "label": "Athene’s investment management · ISG fee sharing",
+          "claim": "Apollo says it is buying half of James Belardi’s stake in the parent of ISG, its indirect subsidiary that manages investments for Athene, for about $196 million in cash. Before the repurchase, the stake entitles him to 3.35% of base management fees and 4.5% of subadvisory fees.",
+          "limit": "The announced price covers Belardi’s economic rights. The repurchase concerns those rights, while Athene’s investments and loan agreements sit outside the transaction.",
+          "watch": "Completion of the repurchase and the agreements Apollo says it will file with its 2026 Form 10-K."
         }
       }
     },
@@ -249,6 +289,12 @@
           "claim": "Apollo states that Athene owns and consolidates AAA and AAA Lux, which hold alternative investments.",
           "limit": "These vehicles may also include third-party capital. Accounting consolidation does not mean full ownership.",
           "watch": "Ownership interests and third-party investor interests."
+        },
+        "2026-10-30": {
+          "label": "AAA · digital infrastructure subset",
+          "claim": "Athene attributes $458 million of September 30 digital investments to AAA: $188 million in chips and $270 million in data centres, as gross funded amounts including ACRA noncontrolling interests.",
+          "limit": "This subset measures neither its entire AAA holding nor ATLAS SP financing. It establishes no contribution to the SpaceX lease announced in October.",
+          "watch": "Full investment schedule and legal allocation of holdings."
         }
       }
     },
@@ -317,6 +363,12 @@
           "claim": "Pagaya announces the closing of a revolving VFN facility with ATLAS SP, targeting approximately $700 million of capacity. The structure provides for a dedicated vehicle to warehouse personal loans before securitization.",
           "limit": "The release does not give the vehicle's legal name, publish the agreement or disclose drawdowns. Capacity is not confirmed cash received. No financing from BNP or Athene to this warehouse is established.",
           "watch": "Vehicle identity, agreement, drawdowns and maturities."
+        },
+        "2026-10-29": {
+          "label": "VFN · capacity reaffirmed in quarterly disclosure",
+          "claim": "Pagaya’s quarterly letter reaffirms nearly $700 million of capacity for its first personal loan VFN, announced with ATLAS SP in September.",
+          "limit": "The new disclosure does not quantify VFN drawdowns or turn capacity into cash received. It establishes no transfer into a particular securitization.",
+          "watch": "Identified drawdowns, vehicle documentation and reinvestments."
         }
       }
     },
@@ -378,6 +430,38 @@
         }
       }
     },
+    "apollo-mfic-management": {
+      "observations": {
+        "2026-10-27": {
+          "label": "MFIC’s current investment manager",
+          "claim": "The release identifies Apollo Investment Management, L.P., an Apollo affiliate, as MFIC’s external investment manager.",
+          "limit": "The Apollo node represents the group. This management relationship establishes neither a loan to MFIC nor a completed ARCC acquisition.",
+          "watch": "Investment management mandate and any completed acquisition."
+        }
+      }
+    },
+    "arcc-mfic-acquisition": {
+      "observations": {
+        "2026-10-27": {
+          "label": "Announced acquisition · conditional closing",
+          "claim": "ARCC and MFIC announce a stock-and-cash acquisition agreement with an enterprise value of about $2.6 billion. An Ares Management subsidiary would provide the cash component.",
+          "limit": "Closing is expected in the first half of 2027, subject to MFIC shareholder approval and other approvals and conditions. Enterprise value is neither cash paid to MFIC nor an already completed loan transfer. Ares Management is separate from ARCC.",
+          "watch": "Shareholder vote, approvals, final consideration and closing."
+        },
+        "2026-11-25": {
+          "label": "Preliminary prospectus · consideration and conditions",
+          "claim": "The N-14 sets out who would pay each part of the proposed consideration. Ares Capital Management would pay $1.21 in cash per eligible MFIC share. ARCC would issue its own shares under the exchange ratio in the agreement.",
+          "limit": "The prospectus is preliminary. Closing depends in part on the MFIC shareholder vote, the US antitrust waiting period and certain third-party consents relating to MFIC’s existing CLOs.",
+          "watch": "Definitive prospectus, vote date and satisfaction of closing conditions."
+        },
+        "2026-12-03": {
+          "label": "US antitrust waiting period ends early",
+          "claim": "On December 3 the FTC published notice that early termination of the US antitrust waiting period was granted for ARCC’s proposed acquisition of MFIC.",
+          "limit": "The notice clears this step. Closing remains subject to MFIC shareholder approval, effectiveness of the registration statement and other conditions in the agreement.",
+          "watch": "Definitive prospectus, shareholder vote and completion of the merger."
+        }
+      }
+    },
     "athene-credit-suisse-guarantees": {
       "observations": {
         "2026-11-05": {
@@ -431,12 +515,32 @@
       "change": "The release adds a $510m vehicle and its access to the evergreen strategy. Debt notes and equity are distinguished, without applying January’s vehicle terms to the October financing."
     },
     "2026-10-27": {
-      "label": "ARCC · third-quarter BNP facility",
-      "change": "The 10-Q updates BNP facility capacity and principal outstanding at September 30. Other ARCC holdings retain their earlier observations."
+      "label": "ARCC · investment schedule and MFIC proposal",
+      "change": "The report updates BNP/AFB and Hyland positions as of September 30. The proposed MFIC acquisition remains separate from its current Apollo-affiliate management and a completed transaction."
+    },
+    "2026-10-29": {
+      "label": "Pagaya · VFN capacity reaffirmed",
+      "change": "The quarterly letter reaffirms VFN capacity without reporting its drawdowns or identifying loan transfers to any particular securitization."
+    },
+    "2026-10-30": {
+      "label": "Athene · digital investments through AAA",
+      "change": "The presentation isolates a funded digital subset through AAA at September 30. It does not replace a full investment schedule or establish participation in October’s SpaceX lease."
     },
     "2026-11-05": {
       "label": "Athene · Atlas securities and deferred price guarantees",
       "change": "The 10-Q updates Apollo’s mandate, indirect Atlas ownership and affiliate securities at September 30. A separate relationship describes deferred price guarantees for Credit Suisse, without adding them to the securities balance."
+    },
+    "2026-11-25": {
+      "label": "ARCC and MFIC · preliminary prospectus",
+      "change": "The filing identifies who would provide the cash and shares and sets out the conditions for closing."
+    },
+    "2026-12-03": {
+      "label": "ARCC and MFIC · early end to antitrust waiting period",
+      "change": "The FTC grants early termination of the US waiting period. The MFIC vote and other closing conditions remain to be tracked."
+    },
+    "2026-12-09": {
+      "label": "Apollo and Athene · the manager’s fees",
+      "change": "Apollo’s 8-K describes the fee distributions tied to James Belardi’s stake in ISG’s parent and the announced repurchase of half of those rights."
     }
   }
 }

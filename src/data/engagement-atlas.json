@@ -129,6 +129,41 @@
       "url": "https://fgw.sh.gov.cn/cmsres/00/00ed174f4ac74c55abec30d9b33b44fb/20235839cd48ee3784ef54b789d67706.pdf",
       "publishedOn": "2021-12-28",
       "locator": "Ordre [2021] no 7, articles 4, 7, 9, 23, 24 et 34. En vigueur depuis le 1er février 2022 : déclarations, vérification par le créancier et responsabilité des parties. Cadre général, sans dépôt individuel de Shanghai."
+    },
+    {
+      "id": "anthropic-424b4-20261119",
+      "title": "Anthropic : prospectus définitif de l’introduction en Bourse",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
+      "publishedOn": "2026-11-19",
+      "locator": "Résumé de l’offre et section Concurrent Private Placement : sept souscripteurs, prix et répartition. Section Outstanding Notes : réduction de l’enveloppe Google à la clôture du placement."
+    },
+    {
+      "id": "apollo-spacex-pricing-20261120",
+      "title": "Apollo et Goldman Sachs : fixation du prix des titres pour les GPU de SpaceX",
+      "url": "https://www.apollo.com/insights-news/pressreleases/2026/11/apollo-and-goldman-sachs-announce-pricing-of-44-billion-spacex-gpu-financing-3407671",
+      "publishedOn": "2026-11-20",
+      "locator": "Trois premiers paragraphes : titres prioritaires et subordonnés, montant annoncé, financeurs et démarrage prévu des locations."
+    },
+    {
+      "id": "anthropic-8k-20261125",
+      "title": "Anthropic : 8-K confirmant la clôture du placement privé",
+      "url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm",
+      "publishedOn": "2026-11-25",
+      "locator": "Item 3.02 : vente d’actions de classe N, souscripteurs, produit total et droits attachés aux titres. Item 8.01 : clôture de l’introduction en Bourse."
+    },
+    {
+      "id": "spacex-8k-20261204",
+      "title": "SpaceX : 8-K sur le contrat-cadre définitif de crédit-bail GPU",
+      "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm",
+      "publishedOn": "2026-12-04",
+      "locator": "Item 1.01 : contrat signé le 1er décembre, bailleur, prix d’achat maximal, avance, part financée des loyers, taux et options."
+    },
+    {
+      "id": "nvda-10q-20261209",
+      "title": "Nvidia : 10-Q du trimestre clos le 25 octobre 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+      "publishedOn": "2026-12-09",
+      "locator": "Note 10, Guarantees : exposition brute maximale par catégorie et conditions des garanties de SB Energy. Analyse de gestion, section Land, Power, and Shell : baux, capacité et conditions de démarrage."
     }
   ],
   "nodes": [
@@ -512,6 +547,27 @@
             "kind": "conditional-cap",
             "label": "105 Md$ · plafond initial cumulé"
           }
+        },
+        {
+          "publishedOn": "2026-12-09",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "SB Energy · 105 Md$ dans le total brut de 118 Md$",
+          "claim": "Au 25 octobre, Nvidia déclare 118 milliards de dollars d’exposition brute maximale sur ses garanties, dont 105 milliards pour SB Energy, 9,5 milliards pour l’électricité et les systèmes, et 3,5 milliards pour le foncier, l’alimentation électrique et les bâtiments des fournisseurs de cloud spécialisés. Pour SB Energy, les garanties entrent généralement en vigueur au démarrage des baux, après financement et mise en service des infrastructures. L’exposition diminue avec les paiements des locataires.",
+          "limit": "Le plafond annoncé en août pour SB Energy est déjà compris dans les 118 milliards de dollars. Le 10-Q présente un maximum contractuel brut. Nvidia indiquait n’avoir encore versé aucune somme au titre de ses garanties.",
+          "watch": "Financement du campus, mise en service des premières phases et démarrage des baux.",
+          "sources": [
+            "nvda-10q-20261209",
+            "nvda-8k-20260817",
+            "nvda-ex101-20260826"
+          ],
+          "amount": {
+            "value": "105000000000",
+            "currency": "USD",
+            "kind": "conditional-cap",
+            "label": "105 Md$ · plafond SB Energy"
+          }
         }
       ]
     },
@@ -750,6 +806,19 @@
           "sources": [
             "spacex-lease-20261026"
           ]
+        },
+        {
+          "publishedOn": "2026-12-04",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Bailleur du contrat définitif",
+          "claim": "Dans le 8-K sur le contrat-cadre signé le 1er décembre, SpaceX désigne comme bailleur un véhicule géré par une société affiliée à Apollo.",
+          "limit": "Le dépôt identifie le lien de gestion. Le nom juridique du véhicule et les participations de chaque financeur restent à établir.",
+          "watch": "Identification du bailleur dans les pièces de financement et premières livraisons.",
+          "sources": [
+            "spacex-8k-20261204"
+          ]
         }
       ]
     },
@@ -769,6 +838,20 @@
           "watch": "Répartition du financement et réalisation des engagements.",
           "sources": [
             "apollo-spacex-20261026"
+          ]
+        },
+        {
+          "publishedOn": "2026-11-20",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "announcement",
+          "label": "Prix fixé pour environ 44 Md$ de titres",
+          "claim": "Apollo et Goldman Sachs annoncent avoir fixé le prix d’environ 44 milliards de dollars de titres prioritaires et subordonnés destinés à financer l’achat de GPU et de matériel pour le crédit-bail SpaceX. Des fonds et comptes de BlackRock et Goldman Sachs Asset Management ainsi que des comptes conseillés par KKR ont notamment apporté des engagements.",
+          "limit": "Le communiqué documente la fixation du prix. Les montants réglés et les parts individuelles restent à établir. Les quelque 40 milliards de dollars annoncés par SpaceX en octobre désignaient le principal alors attendu sur les loyers du même montage.",
+          "watch": "Règlement des titres, livraisons de GPU et début des locations.",
+          "sources": [
+            "apollo-spacex-pricing-20261120",
+            "spacex-lease-20261026"
           ]
         }
       ]
@@ -790,6 +873,21 @@
           "sources": [
             "spacex-lease-20261026"
           ]
+        },
+        {
+          "publishedOn": "2026-12-04",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Contrat signé · jusqu’à environ 51,3 Md$ de matériel",
+          "claim": "SpaceX déclare avoir signé le contrat-cadre de crédit-bail le 1er décembre. Le bailleur peut acheter jusqu’à environ 51,3 milliards de dollars de matériel par tranches. Avant chaque acquisition, SpaceX doit verser un premier loyer de 15 %, soit environ 7,7 milliards de dollars si tout le matériel est acquis. SpaceX attend environ 43,6 milliards de dollars de loyers au titre de la part financée, auxquels s’ajoute un intérêt au taux moyen pondéré d’environ 8,28 %.",
+          "limit": "Le prix d’achat du matériel, le premier loyer et la part financée décrivent le même contrat. Les chiffres publiés portent sur des acquisitions et des loyers prévus, avec des échéanciers déclenchés par tranche.",
+          "watch": "Acquisitions par tranche, premiers paiements et début des locations.",
+          "sources": [
+            "spacex-8k-20261204",
+            "apollo-spacex-pricing-20261120",
+            "spacex-lease-20261026"
+          ]
         }
       ]
     },
@@ -809,6 +907,20 @@
           "watch": "Clôture, versement et rapprochement des engagements.",
           "sources": [
             "anthropic-s1a2-20261110"
+          ]
+        },
+        {
+          "publishedOn": "2026-11-25",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Placement clôturé · environ 10 Md$ pour Nvidia",
+          "claim": "Anthropic confirme la vente d’actions de classe N aux sept souscripteurs le 20 novembre. Le prospectus définitif attribue environ 10 milliards de dollars à Nvidia sur les 26 milliards reçus au titre du placement privé.",
+          "limit": "Les actions de classe N sont en principe sans droit de vote. La ventilation provient du prospectus. Le 8-K donne le produit total du placement.",
+          "watch": "Évolution de la participation et rapprochement avec les engagements antérieurs de Nvidia.",
+          "sources": [
+            "anthropic-8k-20261125",
+            "anthropic-424b4-20261119"
           ]
         }
       ],
@@ -832,6 +944,21 @@
           "limit": "Paiement conditionnel. Ce montant reprend une option antérieure et doit être rapproché de l’enveloppe existante.",
           "watch": "Paiement, clôture et réduction de l’enveloppe antérieure.",
           "sources": [
+            "anthropic-google-equity-20261110"
+          ]
+        },
+        {
+          "publishedOn": "2026-11-25",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Placement clôturé · environ 10 Md$ pour Google",
+          "claim": "Google figure parmi les acheteurs au placement clôturé le 20 novembre, avec environ 10 milliards de dollars d’actions de classe N selon le prospectus définitif. L’exercice de cette option ramène de 20 à 10 milliards de dollars le montant encore disponible dans l’accord de financement Google de mars 2026.",
+          "limit": "La souscription utilise une partie de l’engagement antérieur. Les deux montants ne s’additionnent pas.",
+          "watch": "Tirages et conversions au titre de l’accord de financement restant.",
+          "sources": [
+            "anthropic-8k-20261125",
+            "anthropic-424b4-20261119",
             "anthropic-google-equity-20261110"
           ]
         }
@@ -858,6 +985,20 @@
           "sources": [
             "anthropic-s1a2-20261110"
           ]
+        },
+        {
+          "publishedOn": "2026-11-25",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Placement clôturé · environ 1 Md$ pour Microsoft",
+          "claim": "Microsoft fait partie des sept acheteurs d’actions de classe N lors de la clôture du 20 novembre. Le prospectus définitif chiffre sa souscription à environ 1 milliard de dollars.",
+          "limit": "Les titres de classe N sont en principe sans droit de vote. Les achats de capacité de calcul auprès de Microsoft relèvent d’un contrat distinct.",
+          "watch": "Évolution de la participation et livraisons de capacité de calcul.",
+          "sources": [
+            "anthropic-8k-20261125",
+            "anthropic-424b4-20261119"
+          ]
         }
       ],
       "reading": {
@@ -881,6 +1022,20 @@
           "watch": "Clôture et titres émis.",
           "sources": [
             "anthropic-s1a2-20261110"
+          ]
+        },
+        {
+          "publishedOn": "2026-11-25",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Placement clôturé · environ 1 Md$ pour Broadcom",
+          "claim": "Broadcom fait partie des sept acheteurs d’actions de classe N lors de la clôture du 20 novembre. Le prospectus définitif chiffre sa souscription à environ 1 milliard de dollars.",
+          "limit": "Les titres de classe N sont en principe sans droit de vote. Le financement des loyers d’équipement relève d’un accord distinct.",
+          "watch": "Évolution de la participation et décaissements au titre du financement des loyers.",
+          "sources": [
+            "anthropic-8k-20261125",
+            "anthropic-424b4-20261119"
           ]
         }
       ],
@@ -1101,6 +1256,26 @@
       "date": "2026-11-13",
       "label": "Shanghai · garanties rapportées",
       "change": "L’enquête Bloomberg publiée le 13 novembre décrit des déclarations de garantie de janvier 2025 sur 193 serveurs. Ce circuit séparé conserve la valeur déclarée des équipements en CNY. Le montant du crédit et les prêteurs restent à identifier. Le lien est classé comme reportage de presse."
+    },
+    {
+      "date": "2026-11-20",
+      "label": "SpaceX · prix des titres GPU",
+      "change": "Apollo et Goldman Sachs annoncent la fixation du prix d’environ 44 milliards de dollars de titres prioritaires et subordonnés pour financer le matériel. L’engagement d’octobre décrivait le principal attendu des loyers du même montage."
+    },
+    {
+      "date": "2026-11-25",
+      "label": "Anthropic · clôture du placement privé",
+      "change": "Le 8-K confirme environ 26 milliards de dollars de produit sur la vente du 20 novembre à sept acheteurs de titres de classe N. La carte actualise les quatre souscriptions déjà suivies. AMD, Micron et TSMC Partners figurent aussi parmi les acheteurs."
+    },
+    {
+      "date": "2026-12-04",
+      "label": "SpaceX · contrat de crédit-bail signé",
+      "change": "Le 8-K décrit le contrat-cadre signé le 1er décembre, le prix d’achat du matériel, le versement initial par tranche et la part financée des futurs loyers."
+    },
+    {
+      "date": "2026-12-09",
+      "label": "Nvidia · ventilation des garanties",
+      "change": "Le 10-Q détaille 118 milliards de dollars d’exposition brute maximale au 25 octobre. Le plafond de 105 milliards pour SB Energy figure déjà dans ce total. Le démarrage des baux dépend du financement et de la mise en service du campus."
     }
   ]
 }

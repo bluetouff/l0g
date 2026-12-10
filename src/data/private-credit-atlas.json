@@ -83,10 +83,31 @@
     },
     {
       "id": "arcc-q3-2026",
-      "title": "Ares Capital : financement bancaire au troisième trimestre 2026",
+      "title": "Ares Capital : rapport trimestriel au 30 septembre 2026",
       "url": "https://www.sec.gov/Archives/edgar/data/1287750/000162828026067383/arcc-20260930.htm",
       "publishedOn": "2026-10-27",
-      "locator": "Note 5, tableau des financements et rubrique BNP Funding Facility : capacité et principal restant dû au 30 septembre, en millions de dollars. Dépôt du 27 octobre."
+      "locator": "Inventaire p. 11, ligne Hyland Software ; note 5, p. 192, BNP Funding Facility. Montants exprimés en millions de dollars ; dépôt du 27 octobre."
+    },
+    {
+      "id": "arcc-mfic-20261027",
+      "title": "ARCC et MFIC : accord d’acquisition conditionnel",
+      "url": "https://arcc.ares.com/news/ares-capital-corporation-agrees-to-acquire-midcap-financial-investment-corporation/fe8f3dcc-4fae-49fe-a4d2-097112c65bac",
+      "publishedOn": "2026-10-27",
+      "locator": "Ouverture, contrepartie, Transaction Details et About MFIC : valeur d’entreprise, apport de la filiale d’Ares Management, conditions, calendrier et gérant actuel de MFIC."
+    },
+    {
+      "id": "pagaya-q3-letter-20261029",
+      "title": "Pagaya : lettre aux actionnaires du troisième trimestre 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1883085/000188308526000062/a3q26shareholderletter.htm",
+      "publishedOn": "2026-10-29",
+      "locator": "Pages 3 et 6, rubriques Operating Highlights et Funding : VFN de prêts personnels et capacité proche de 700 millions de dollars."
+    },
+    {
+      "id": "athene-ai-20261030",
+      "title": "Athene : présentation du financement des infrastructures IA",
+      "url": "https://d1io3yog0oux5.cloudfront.net/_b99908eeea79fb507cc96a8cb1a307f0/athene/db/2271/22574/pdf/Athene%27s_Role_in_Financing_AI-Related_Infrastructure_FINAL.pdf",
+      "publishedOn": "2026-10-30",
+      "locator": "Présentation signalée par le 8-K du 30 octobre ; p. 19, note 1 : investissements numériques via AAA, au 30 septembre, montants financés bruts incluant les intérêts minoritaires ACRA."
     },
     {
       "id": "athene-q3-2026",
@@ -94,6 +115,27 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1527469/000152746926000085/ahl-20260930.htm",
       "publishedOn": "2026-11-05",
       "locator": "Note 11, Related Parties, rubriques Apollo et Atlas : gestion, détention indirecte et titres disponibles à la vente. Note 12, Assurance Letter : prix différé et ordre des garanties envers Credit Suisse. Dépôt du 5 novembre."
+    },
+    {
+      "id": "arcc-mfic-n14-20261125",
+      "title": "Ares Capital : prospectus préliminaire de fusion avec MFIC",
+      "url": "https://www.sec.gov/Archives/edgar/data/1287750/000110465926132180/tm2629230d1_n148c.htm",
+      "publishedOn": "2026-11-25",
+      "locator": "Formulaire N-14 déposé le 25 novembre. Lettre aux actionnaires et sections Merger Consideration et Conditions to Closing : contrepartie, vote et conditions de réalisation."
+    },
+    {
+      "id": "arcc-mfic-ftc-20261203",
+      "title": "FTC : fin anticipée du délai antitrust pour ARCC et MFIC",
+      "url": "https://www.ftc.gov/legal-library/browse/early-termination-notices/20270280",
+      "publishedOn": "2026-12-03",
+      "locator": "Avis 20270280 du 3 décembre : Ares Capital Corporation comme acquéreur, MidCap Financial Investment Corporation comme cible et fin anticipée accordée."
+    },
+    {
+      "id": "apollo-isg-20261209",
+      "title": "Apollo : rachat partiel d’une participation liée aux commissions d’ISG",
+      "url": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm",
+      "publishedOn": "2026-12-09",
+      "locator": "8-K signé le 9 décembre, rubrique Repurchase of Partnership Interest : gérant d’Athene, modalités de distribution de la participation et prix annoncé du rachat."
     }
   ],
   "nodes": [
@@ -252,11 +294,18 @@
       "row": 5
     },
     {
+      "id": "mfic",
+      "label": "MidCap Financial · MFIC",
+      "role": "BDC · acquisition annoncée",
+      "column": 2,
+      "row": 3
+    },
+    {
       "id": "credit-suisse",
       "label": "Credit Suisse AG",
       "role": "Créancier nommé dans le 10-Q",
-      "column": 2,
-      "row": 3
+      "column": 3,
+      "row": 5
     }
   ],
   "relations": [
@@ -360,13 +409,13 @@
         },
         {
           "publishedOn": "2026-10-27",
-          "recordedOn": "2026-11-16",
+          "recordedOn": "2026-10-31",
           "review": "reviewed",
           "kind": "contract",
-          "label": "Facilité BNP · situation au 30 septembre",
-          "claim": "Le 10-Q d’ARCC indique une capacité de 1 465 millions de dollars et un principal restant dû de 733 millions pour la facilité BNP d’ARCC FB Funding au 30 septembre 2026.",
-          "limit": "La capacité reste soumise à la base d’emprunt et aux conditions du crédit. L’encours est celui du véhicule, sans affectation publiée à un emprunteur final précis.",
-          "watch": "Tirages, remboursements et actifs donnés en garantie.",
+          "label": "Facilité BNP · encours au 30 septembre",
+          "claim": "ARCC déclare une capacité de 1 465 millions de dollars et un principal restant dû de 733 millions au titre de la facilité d’ARCC FB Funding au 30 septembre 2026. BNP Paribas est prêteur et agent administratif.",
+          "limit": "La capacité dépend de la base d’emprunt et des autres limites contractuelles. Cet encours du véhicule n’identifie aucun prêt final financé par BNP et ne décrit pas un nouveau décaissement du trimestre.",
+          "watch": "Évolution de l’encours et des actifs donnés en garantie.",
           "sources": [
             "arcc-q3-2026"
           ]
@@ -410,6 +459,19 @@
           "sources": [
             "arcc-q2-2026"
           ]
+        },
+        {
+          "publishedOn": "2026-10-27",
+          "recordedOn": "2026-10-31",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Prêt détenu au 30 septembre",
+          "claim": "L’inventaire d’ARCC au 30 septembre 2026 indique un prêt senior garanti de premier rang à Hyland Software, avec un principal de 226,8 millions de dollars et une échéance en septembre 2030.",
+          "limit": "Il s’agit de la position déclarée par ARCC, sans nouvelle avance attestée ni vue complète de la dette de Hyland. Aucun financement direct de BNP ou de JPMorgan à Hyland n’est établi.",
+          "watch": "Remboursements et inventaire suivant.",
+          "sources": [
+            "arcc-q3-2026"
+          ]
         }
       ]
     },
@@ -443,6 +505,20 @@
           "sources": [
             "athene-q3-2026"
           ]
+        },
+        {
+          "publishedOn": "2026-12-09",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "announcement",
+          "label": "Gestion d’Athene · partage des commissions d’ISG",
+          "claim": "Apollo annonce le rachat pour environ 196 millions de dollars en espèces de la moitié de la participation de James Belardi dans la société mère d’ISG, filiale indirecte qui gère des placements pour Athene. Avant rachat, cette participation donne droit à 3,35 % des commissions de gestion de base et à 4,5 % des commissions de sous-gestion.",
+          "limit": "Le prix annoncé concerne les droits économiques de Belardi. Les placements d’Athene et les contrats de prêt sont hors du périmètre de ce rachat.",
+          "watch": "Réalisation du rachat et documents contractuels annoncés en annexe du 10-K 2026.",
+          "sources": [
+            "apollo-isg-20261209",
+            "athene-q3-2026"
+          ]
         }
       ]
     },
@@ -462,6 +538,19 @@
           "watch": "Participations et intérêts des investisseurs tiers.",
           "sources": [
             "apollo-q2-2026"
+          ]
+        },
+        {
+          "publishedOn": "2026-10-30",
+          "recordedOn": "2026-10-31",
+          "review": "reviewed",
+          "kind": "limitation",
+          "label": "AAA · périmètre des infrastructures numériques",
+          "claim": "Athene rattache à AAA 458 millions de dollars d’investissements numériques au 30 septembre : 188 millions en puces et 270 millions en centres de données, en montants financés bruts incluant les intérêts minoritaires ACRA.",
+          "limit": "Ce sous-ensemble ne mesure ni toute la participation dans AAA ni un financement d’ATLAS SP. Il ne prouve aucun apport au crédit-bail SpaceX annoncé en octobre.",
+          "watch": "Inventaire complet et ventilation juridique des positions.",
+          "sources": [
+            "athene-ai-20261030"
           ]
         }
       ]
@@ -602,6 +691,20 @@
           "sources": [
             "pagaya-atlas-vfn-20260929"
           ]
+        },
+        {
+          "publishedOn": "2026-10-29",
+          "recordedOn": "2026-10-31",
+          "review": "reviewed",
+          "kind": "limitation",
+          "label": "VFN · capacité réaffirmée au troisième trimestre",
+          "claim": "La lettre trimestrielle de Pagaya réaffirme une capacité proche de 700 millions de dollars pour sa première VFN de prêts personnels, annoncée avec ATLAS SP en septembre.",
+          "limit": "Cette nouvelle publication ne chiffre pas les tirages de la VFN et ne transforme pas la capacité en trésorerie encaissée. Elle n’atteste aucun transfert vers une titrisation précise.",
+          "watch": "Tirages identifiés, contrat du véhicule et réinvestissements.",
+          "sources": [
+            "pagaya-atlas-vfn-20260929",
+            "pagaya-q3-letter-20261029"
+          ]
         }
       ]
     },
@@ -714,6 +817,73 @@
       ]
     },
     {
+      "id": "apollo-mfic-management",
+      "from": "apollo",
+      "to": "mfic",
+      "observations": [
+        {
+          "publishedOn": "2026-10-27",
+          "recordedOn": "2026-10-31",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Gestion actuelle de MFIC",
+          "claim": "Le communiqué identifie Apollo Investment Management, L.P., affiliée d’Apollo, comme gérant externe de MFIC.",
+          "limit": "Le nœud Apollo représente le groupe ; cette relation de gestion ne démontre ni prêt à MFIC ni acquisition déjà réalisée par ARCC.",
+          "watch": "Mandat de gestion et réalisation éventuelle de l’acquisition.",
+          "sources": [
+            "arcc-mfic-20261027"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcc-mfic-acquisition",
+      "from": "arcc",
+      "to": "mfic",
+      "observations": [
+        {
+          "publishedOn": "2026-10-27",
+          "recordedOn": "2026-10-31",
+          "review": "reviewed",
+          "kind": "announcement",
+          "label": "Acquisition annoncée · réalisation conditionnelle",
+          "claim": "ARCC et MFIC annoncent un accord d’acquisition en actions et espèces, pour une valeur d’entreprise d’environ 2,6 milliards de dollars. La composante en espèces prévue provient d’une filiale d’Ares Management.",
+          "limit": "La réalisation est attendue au premier semestre 2027, sous réserve du vote des actionnaires de MFIC et des autres autorisations et conditions. La valeur d’entreprise n’est ni un versement à MFIC ni un transfert de prêts déjà réalisé. Ares Management est distinct d’ARCC.",
+          "watch": "Vote, autorisations, contrepartie finale et réalisation.",
+          "sources": [
+            "arcc-mfic-20261027"
+          ]
+        },
+        {
+          "publishedOn": "2026-11-25",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Prospectus préliminaire · contrepartie et conditions",
+          "claim": "Le N-14 précise le partage de la contrepartie envisagée : Ares Capital Management verserait 1,21 dollar en espèces par action MFIC éligible. ARCC fournirait ses propres actions selon la parité prévue par l’accord.",
+          "limit": "Le document est préliminaire. La réalisation dépend notamment du vote des actionnaires de MFIC, du délai antitrust américain et de certains consentements de tiers liés aux CLO existants de MFIC.",
+          "watch": "Prospectus définitif, date du vote et levée des conditions.",
+          "sources": [
+            "arcc-mfic-n14-20261125"
+          ]
+        },
+        {
+          "publishedOn": "2026-12-03",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "limitation",
+          "label": "Fin anticipée du délai antitrust américain",
+          "claim": "Le 3 décembre, la FTC publie l’avis de fin anticipée du délai d’attente antitrust américain pour le rachat de MFIC par ARCC.",
+          "limit": "La décision règle cette étape. La fusion reste soumise au vote des actionnaires de MFIC, à la prise d’effet de la déclaration d’enregistrement et aux autres conditions prévues par l’accord.",
+          "watch": "Prospectus définitif, vote des actionnaires et réalisation de la fusion.",
+          "sources": [
+            "arcc-mfic-ftc-20261203",
+            "arcc-mfic-n14-20261125"
+          ]
+        }
+      ]
+    },
+    {
       "id": "athene-credit-suisse-guarantees",
       "from": "athene",
       "to": "credit-suisse",
@@ -787,13 +957,38 @@
     },
     {
       "date": "2026-10-27",
-      "label": "ARCC · facilité BNP au troisième trimestre",
-      "change": "Le 10-Q actualise la capacité et le principal restant dû de la facilité BNP au 30 septembre. Les autres positions d’ARCC conservent leurs observations antérieures."
+      "label": "ARCC · inventaire et projet MFIC",
+      "change": "Le rapport actualise les positions BNP/AFB et Hyland au 30 septembre. Le projet d’acquisition de MFIC est distingué de sa gestion actuelle par un affilié d’Apollo et d’une acquisition réalisée."
+    },
+    {
+      "date": "2026-10-29",
+      "label": "Pagaya · capacité VFN réaffirmée",
+      "change": "La lettre trimestrielle réaffirme la capacité de la VFN sans publier ses tirages ni identifier un transfert de prêts vers une titrisation donnée."
+    },
+    {
+      "date": "2026-10-30",
+      "label": "Athene · investissements numériques via AAA",
+      "change": "La présentation isole un sous-ensemble numérique financé via AAA au 30 septembre. Il ne remplace pas l’inventaire complet et n’établit aucun apport au crédit-bail SpaceX d’octobre."
     },
     {
       "date": "2026-11-05",
       "label": "Athene · titres Atlas et garanties du prix différé",
       "change": "Le 10-Q actualise le mandat Apollo, la détention indirecte d’Atlas et les titres d’affiliés au 30 septembre. Une relation distincte décrit les garanties du prix différé envers Credit Suisse, sans additionner ces engagements au portefeuille."
+    },
+    {
+      "date": "2026-11-25",
+      "label": "ARCC et MFIC · prospectus préliminaire",
+      "change": "Le dépôt précise qui apporterait les espèces et les actions, ainsi que les conditions de réalisation du projet."
+    },
+    {
+      "date": "2026-12-03",
+      "label": "ARCC et MFIC · délai antitrust écourté",
+      "change": "La FTC accorde la fin anticipée du délai d’attente américain. Le vote de MFIC et les autres conditions de réalisation restent à suivre."
+    },
+    {
+      "date": "2026-12-09",
+      "label": "Apollo et Athene · commissions du gérant",
+      "change": "Le 8-K décrit la part des commissions attachée à la participation de James Belardi dans la maison mère d’ISG et le rachat annoncé de la moitié de ces droits par Apollo."
     }
   ]
 }

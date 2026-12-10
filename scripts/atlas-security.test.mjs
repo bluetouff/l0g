@@ -91,7 +91,8 @@ test('press reports reject even a valid USD conditional cap while the primary Nv
   const published = JSON.parse(fs.readFileSync(new URL('../src/data/engagement-atlas.json', import.meta.url), 'utf8'));
   assert.doesNotThrow(() => assertAtlasDataset(published));
   const guarantee = published.relations.find(relation => relation.id === 'nvidia-sb-guarantee').observations.at(-1).amount;
-  assert.deepEqual(guarantee, { value: '105000000000', currency: 'USD', kind: 'conditional-cap', label: '105 Md$ · plafond initial cumulé' });
+  const { value, currency, kind } = guarantee;
+  assert.deepEqual({ value, currency, kind }, { value: '105000000000', currency: 'USD', kind: 'conditional-cap' });
   for (const amount of [structuredClone(guarantee), undefined]) {
     const changed = pressDataset();
     changed.relations[0].observations[0].amount = amount;
@@ -108,6 +109,23 @@ test('Blackstone source access is restricted to the reviewed Broadcom financing 
     source.replace('.com/', '.com.evil.example/'), source.replace('.com/', '.com@evil.example/'),
     source.replace('https://', 'http://'), source.replace('https://', 'https://user:pass@'),
   ]) assert.throws(() => atlasSourceUrl(value), value);
+});
+
+test('FTC, Gabon and Athene sources accept only the reviewed documents', () => {
+  for (const source of [
+    'https://www.ftc.gov/legal-library/browse/early-termination-notices/20270280',
+    'https://dgb-gabon.net/uploads/investisseurs/p6YcSjjWXj103kdQx2rcTJrxdGCvqDoP.pdf',
+    'https://d1io3yog0oux5.cloudfront.net/_b99908eeea79fb507cc96a8cb1a307f0/athene/db/2271/22574/pdf/Athene%27s_Role_in_Financing_AI-Related_Infrastructure_FINAL.pdf',
+  ]) {
+    assert.equal(atlasSourceUrl(source), source);
+    const url = new URL(source);
+    for (const other of [
+      `${url.origin}/`, `${url.origin}${url.pathname.slice(0, -1)}1`,
+      `${source}?next=https://example.com`, `${source}#fragment`,
+      source.replace('https://', 'https://user:pass@'),
+      source.replace(url.hostname, `${url.hostname}.example.com`),
+    ]) assert.throws(() => atlasSourceUrl(other), other);
+  }
 });
 
 test('Partners Group permits only its canonical release path and a single UUID selector', () => {

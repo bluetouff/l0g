@@ -17,11 +17,14 @@ const latestDate = dataset.milestones.at(-1)!.date;
   <EngagementAtlas
     dataset={dataset}
     subject="financement du pétrole"
-    intro="Qui paie le vendeur, qui avance l’argent et qui reçoit les recettes ? Suivez une cargaison, le financement d’un négociant, un prêt pétrolier au Tchad et le financement de la flotte Volare."
-    boundary="Quatre cas documentés, à des périodes différentes. Les flèches représentent la relation décrite dans chaque fiche, pas toujours un versement. Les actions supplémentaires issues de l’option de Volare sont enregistrées le 4 novembre. Son achat de navire annoncé le 11 reste soumis au financement et aux conditions de clôture. Les garanties de construction, les locations de navires, l’achat d’actions et les crédits d’entreprise de Trafigura restent distincts. Les deux rôles de Glencore restent séparés : acheteur et créancier."
-    selectedRelation="volare-fleet-programme"
+    intro="Suivez le paiement d’une cargaison, les avances remboursées par des cargaisons ou leurs recettes, les crédits de négoce et le financement de navires ou de raffineries."
+    boundary="Les flèches représentent des relations documentées à différentes dates. Dans chaque fiche, les plafonds, les versements et les engagements conditionnels ont leur propre périmètre."
+    selectedRelation="trafigura-gabon-prepayment"
     hubs={['unicredit', 'trafigura', 'escrow']}
     entryPoints={[
+      { label: 'Gabon : le montant versé sur l’avance pétrolière', relation: 'trafigura-gabon-prepayment', date: '2026-08-05' },
+      { label: 'Gran Tierra : le remboursement en livraisons de brut', relation: 'trafigura-gran-tierra-prepayment', date: '2026-11-06' },
+      { label: 'CVR : le financement des raffineries', relation: 'trafigura-cvr-support', date: latestDate },
       { label: 'Comment Volare compte-t-il financer le navire supplémentaire ?', relation: 'volare-fleet-programme', date: latestDate },
       { label: 'Où en est le financement de Volare ?', relation: 'investors-volare', date: latestDate },
       { label: 'Comment les navires exploités sont-ils financés ?', relation: 'bocomm-volare-leasebacks', date: '2026-10-05' },
@@ -40,7 +43,7 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="oil-overview" aria-labelledby="oil-circuits-title">
-      <p><strong>Ajouts vérifiés le <time datetime="2026-11-16">16 novembre 2026</time>.</strong> Volare annonce la <a href="https://www.volareshipping.com/news/volare-shipping-ltd-end-of-stabilisation-period-and-exercise-of-greenshoe-option/">fin de la stabilisation le 3 novembre</a>, puis confirme <a href="https://www.volareshipping.com/news/volare-shipping-ltd-new-share-capital-registered-1/">l’émission et l’enregistrement des actions de l’option le 4</a>. Son <a href="https://www.volareshipping.com/news/volare-shipping-ltd-acquisition-of-vlcc-newbuild/">accord d’achat d’un navire du 11 novembre</a> ajoute une acquisition à financer par la trésorerie et une location à long terme. La réalisation reste soumise au financement et aux conditions de clôture. Le programme antérieur, les garanties de construction et les facilités de Trafigura gardent leurs pièces propres.</p>
+      <p><strong>Ajouts vérifiés le <time datetime="2026-12-10">10 décembre 2026</time>.</strong> Le <a href="https://dgb-gabon.net/uploads/investisseurs/p6YcSjjWXj103kdQx2rcTJrxdGCvqDoP.pdf">prospectus du Gabon</a> indique 241 millions de dollars versés au 30 juin au titre d’une avance remboursable sur les recettes de cargaisons de brut. Le <a href="https://www.sec.gov/Archives/edgar/data/1273441/000127344126000039/R13.htm">rapport trimestriel de Gran Tierra</a> détaille des remboursements effectués en livraisons de brut. Le <a href="https://www.trafigura.com/media/miadal41/2026_trafigura_annual_report.pdf">rapport annuel de Trafigura du 8 décembre</a> précise le produit brut du placement Volare, de l’ordre de 549 millions de dollars, et décrit son projet d’investissement dans les activités de raffinage de CVR.</p>
       <details>
         <summary id="oil-circuits-title">Quatre circuits pour lire le financement</summary>
         <ol>

@@ -103,6 +103,13 @@
       "locator": "Page PDF 1 : calendrier, agent et quantités des transactions ; détail des achats dans les pages suivantes. Les prix de marché ne sont pas repris dans cet atlas."
     },
     {
+      "id": "volare-business-20261029",
+      "title": "Volare : attribution des recettes après le règlement de l’introduction",
+      "url": "https://www.volareshipping.com/news/volare-shipping-ltd-business-update/",
+      "publishedOn": "2026-10-29",
+      "locator": "Puces 3 et 4, puis Daily TCE Earnings : attribution depuis le 5 octobre, partage des voyages en cours, définition non IFRS et limite du pro forma au troisième trimestre."
+    },
+    {
       "id": "volare-stabilisation-end-20261103",
       "title": "Volare : fin de stabilisation et exercice de l’option",
       "url": "https://www.volareshipping.com/news/volare-shipping-ltd-end-of-stabilisation-period-and-exercise-of-greenshoe-option/",
@@ -122,6 +129,41 @@
       "url": "https://www.volareshipping.com/news/volare-shipping-ltd-acquisition-of-vlcc-newbuild/",
       "publishedOn": "2026-11-11",
       "locator": "Corps du communiqué, de l’accord d’acquisition aux conditions de réalisation : vendeur affilié à TML, prix de 210 millions de dollars, livraison prévue le 20 novembre et financement envisagé. Les huit commandes antérieures restent distinctes."
+    },
+    {
+      "id": "trafigura-gabon-20260415",
+      "title": "Trafigura : accord de préfinancement pétrolier avec le Gabon",
+      "url": "https://www.trafigura.com/news-and-insights/press-releases/2026/trafigura-signs-oil-prepayment-agreement-with-the-republic-of-gabon/",
+      "publishedOn": "2026-04-15",
+      "locator": "Communiqué du 15 avril, de l’annonce de la signature au paragraphe sur le lancement de la syndication."
+    },
+    {
+      "id": "gabon-final-circular-20260805",
+      "title": "République gabonaise : circulaire d’offre obligataire définitive",
+      "url": "https://dgb-gabon.net/uploads/investisseurs/p6YcSjjWXj103kdQx2rcTJrxdGCvqDoP.pdf",
+      "publishedOn": "2026-08-05",
+      "locator": "Version définitive mise en ligne le 5 août par la Direction générale du budget, couverture datée du 30 juillet. Pages 14 et 152 (PDF 32 et 170) : décaissements au 30 juin et affectation des recettes."
+    },
+    {
+      "id": "cvr-acquisition-20261103",
+      "title": "CVR Energy : souscription de Trafigura et accords d’approvisionnement",
+      "url": "https://www.sec.gov/Archives/edgar/data/1376139/000119312526444428/d87305d8k.htm",
+      "publishedOn": "2026-11-03",
+      "locator": "8-K du 3 novembre, rubriques « Commercial Investor Equity Investment » et « Commercial Agreements » : souscription, stocks, transfert de propriété et conditions."
+    },
+    {
+      "id": "gran-tierra-prepayment-20261106",
+      "title": "Gran Tierra Energy : préfinancement pétrolier au 30 septembre",
+      "url": "https://www.sec.gov/Archives/edgar/data/1273441/000127344126000039/R13.htm",
+      "publishedOn": "2026-11-06",
+      "locator": "10-Q déposé le 6 novembre, note « Prepayment agreement » : plafond, tirages, remboursements par livraisons et rapprochement de l’encours au 30 septembre."
+    },
+    {
+      "id": "trafigura-annual-20261208",
+      "title": "Trafigura : rapport annuel 2026",
+      "url": "https://www.trafigura.com/media/miadal41/2026_trafigura_annual_report.pdf",
+      "publishedOn": "2026-12-08",
+      "locator": "Rapport publié le 8 décembre. Page 17 : accord gabonais. Page 113, note 42 : produit brut et participation de Volare, souscription et accords commerciaux avec CVR."
     }
   ],
   "nodes": [
@@ -264,6 +306,27 @@
       "role": "Agent de stabilisation de Volare",
       "column": 3,
       "row": 0
+    },
+    {
+      "id": "gabon",
+      "label": "République gabonaise",
+      "role": "État producteur · part de brut",
+      "column": 0,
+      "row": 5
+    },
+    {
+      "id": "gran-tierra",
+      "label": "Gran Tierra Energy",
+      "role": "Producteur de brut · Colombie et Équateur",
+      "column": 1,
+      "row": 5
+    },
+    {
+      "id": "cvr-energy",
+      "label": "CVR Energy",
+      "role": "Raffineur · États-Unis",
+      "column": 3,
+      "row": 5
     }
   ],
   "relations": [
@@ -686,6 +749,19 @@
           "sources": [
             "volare-listing-20261005"
           ]
+        },
+        {
+          "publishedOn": "2026-12-08",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Contrôle conservé · 53,7 % après placement",
+          "claim": "Trafigura indique dans son rapport annuel détenir 53,7 % de Volare après le placement et conserver le contrôle de la société.",
+          "limit": "La note classe le placement en transaction de capitaux propres avec des actionnaires minoritaires. Le pourcentage porte sur la détention après l’opération.",
+          "watch": "Évolution du capital, résultats publiés et contrats distincts de financement des navires.",
+          "sources": [
+            "trafigura-annual-20261208"
+          ]
         }
       ]
     },
@@ -785,6 +861,21 @@
           "sources": [
             "volare-stabilisation-end-20261103",
             "volare-capital-20261104"
+          ]
+        },
+        {
+          "publishedOn": "2026-12-08",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Produit brut du placement · environ 549 M$",
+          "claim": "Selon le rapport annuel de Trafigura, Volare a levé environ 549 millions de dollars de produit brut après la période de stabilisation et l’exercice de l’option. L’émetteur avait confirmé le 4 novembre l’émission et l’enregistrement des actions issues de l’exercice annoncé la veille.",
+          "limit": "La note publie un produit brut. Le montant net après frais et son affectation au programme de navires restent à documenter.",
+          "watch": "Produit net, trésorerie et paiements au titre du programme de navires.",
+          "sources": [
+            "volare-stabilisation-end-20261103",
+            "volare-capital-20261104",
+            "trafigura-annual-20261208"
           ]
         }
       ]
@@ -962,6 +1053,114 @@
           ]
         }
       ]
+    },
+    {
+      "id": "volare-fleet-earnings",
+      "from": "volare-fleet",
+      "to": "volare",
+      "observations": [
+        {
+          "publishedOn": "2026-10-29",
+          "recordedOn": "2026-10-31",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Recettes attribuables depuis le 5 octobre",
+          "claim": "Volare indique que les recettes en équivalent affrètement à temps (TCE) des six navires livrés lui reviennent depuis le règlement de l’introduction, le 5 octobre. Les voyages en cours sont répartis au prorata entre TML et Volare, d’un déchargement au suivant, ajustements de fret et surestaries compris.",
+          "limit": "Cette attribution ne prouve pas un encaissement. Les TCE pro forma du troisième trimestre sont non audités et ne constituent pas les résultats réalisés de Volare ; aucun paiement aux chantiers ni nouveau crédit n’est établi.",
+          "watch": "Comptes publiés, encaissements et financement distinct des navires en commande.",
+          "sources": [
+            "volare-business-20261029"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trafigura-gabon-prepayment",
+      "from": "trafigura",
+      "to": "gabon",
+      "observations": [
+        {
+          "publishedOn": "2026-04-15",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Préfinancement contre des livraisons sur sept ans",
+          "claim": "Trafigura Pte Ltd annonce un accord de 1 milliard de dollars. Le Gabon doit livrer du brut pendant sept ans à partir de la part de production qui revient à l’État dans les contrats de partage. Trafigura en devient l’acheteur exclusif sur la durée de l’accord.",
+          "limit": "Le communiqué décrit un accord signé et une syndication en cours. Les décaissements et la répartition des engagements entre financiers restent à documenter à cette date.",
+          "watch": "Montants versés, affectation des recettes et issue de la syndication.",
+          "sources": [
+            "trafigura-gabon-20260415"
+          ]
+        },
+        {
+          "publishedOn": "2026-08-05",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "241 millions de dollars décaissés au 30 juin",
+          "claim": "Le Gabon déclare 241 millions de dollars décaissés au 30 juin sur le préfinancement de 1 milliard conclu pour sept ans avec Trafigura. Le montant tiré est comptabilisé en dette commerciale publique. Une partie des recettes des cargaisons affectées au contrat sert au remboursement, selon une clé de répartition qui varie avec le prix du pétrole.",
+          "limit": "Le chiffre couvre les décaissements au 30 juin. La circulaire décrit une affectation de recettes futures et précise que l’accord ne donne pas les réserves de pétrole en garantie. La répartition finale entre financiers reste à documenter.",
+          "watch": "Nouveaux décaissements, volumes livrés et part des recettes reversée au budget.",
+          "sources": [
+            "trafigura-gabon-20260415",
+            "gabon-final-circular-20260805"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trafigura-gran-tierra-prepayment",
+      "from": "trafigura",
+      "to": "gran-tierra",
+      "observations": [
+        {
+          "publishedOn": "2026-11-06",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Préfinancement de brut · 281,416 M$ d’encours",
+          "claim": "Gran Tierra déclare un encours de 281,416 millions de dollars au 30 septembre. L’accord révisé avec Trafigura couvre le brut de Colombie et d’Équateur pendant 48 mois, jusqu’à 350 millions de dollars dont 25 millions à la seule discrétion du négociant. Sur les neuf premiers mois de 2026, Gran Tierra déclare 175 millions de dollars tirés et 43,584 millions de principal remboursés par livraisons.",
+          "limit": "L’encours correspond à une date d’arrêté. Le plafond inclut une part discrétionnaire. En cas de volumes livrés inférieurs au calendrier, l’accord prévoit un rattrapage par livraisons au cours de la période suivante, dans les trois mois, puis un règlement en numéraire.",
+          "watch": "Encours au prochain arrêté et remboursements effectués en brut ou en numéraire.",
+          "sources": [
+            "gran-tierra-prepayment-20261106"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "trafigura-cvr-support",
+      "from": "trafigura",
+      "to": "cvr-energy",
+      "observations": [
+        {
+          "publishedOn": "2026-11-03",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Souscription de 800 M$ et contrats d’approvisionnement",
+          "claim": "Trafigura US Holdings s’engage à souscrire pour 800 millions de dollars d’actions de préférence convertibles sans droit de vote de CVR. Dans des contrats distincts, Trafigura Trading LLC doit acquérir les stocks initiaux de brut et de charges d’alimentation, puis servir de fournisseur exclusif de brut et d’intermédiaire pour les raffineries de Mandan et St. Paul Park, sous réserve d’exceptions contractuelles. Les filiales de CVR deviennent propriétaires du brut à sa sortie des réservoirs désignés.",
+          "limit": "La souscription et l’entrée en vigueur des accords commerciaux dépendent de la réalisation de l’acquisition et des autres conditions prévues, dont le financement de la souscription pour les accords commerciaux.",
+          "watch": "Réalisation de l’acquisition, règlement de la souscription et démarrage des contrats commerciaux.",
+          "sources": [
+            "cvr-acquisition-20261103"
+          ]
+        },
+        {
+          "publishedOn": "2026-12-08",
+          "recordedOn": "2026-12-10",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Soutien prévu supérieur à 1 Md$, sous conditions",
+          "claim": "Trafigura estime que son soutien dépassera 1 milliard de dollars en cumulant les 800 millions prévus en fonds propres et le soutien lié à l’intermédiation sur le brut. Les accords prévoient aussi l’achat de certains produits raffinés. Le dépôt de CVR précise que Trafigura Trading LLC doit acquérir les stocks initiaux et que les filiales de CVR deviennent propriétaires du brut à sa sortie des réservoirs désignés.",
+          "limit": "Le rapport annuel présente l’acquisition comme une opération à venir et maintient la condition de clôture. Le total attendu combine deux formes de soutien dont le rapport ne ventile pas la composante d’intermédiation.",
+          "watch": "Réalisation de l’acquisition, règlement de la souscription et mise en œuvre de l’intermédiation.",
+          "sources": [
+            "cvr-acquisition-20261103",
+            "trafigura-annual-20261208"
+          ]
+        }
+      ]
     }
   ],
   "milestones": [
@@ -979,6 +1178,16 @@
       "date": "2026-03-10",
       "label": "Les banques de Trafigura",
       "change": "Le communiqué de mars 2026 ajoute des rôles bancaires et deux ensembles de facilités. La réserve de précaution conserve les conditions de l’annonce ; sa prolongation n’est pas établie ici."
+    },
+    {
+      "date": "2026-04-15",
+      "label": "Gabon · accord de préfinancement",
+      "change": "Trafigura annonce un accord d’un milliard de dollars contre des livraisons de brut sur sept ans."
+    },
+    {
+      "date": "2026-08-05",
+      "label": "Gabon · décaissements au 30 juin",
+      "change": "La circulaire d’offre définitive chiffre à 241 millions de dollars les décaissements au 30 juin et précise l’affectation des recettes au service de la dette."
     },
     {
       "date": "2026-09-21",
@@ -1011,9 +1220,14 @@
       "change": "Le rapport couvre les achats de stabilisation jusqu’au 22 octobre. Les opérations de marché secondaire restent distinctes de l’émission de 300 000 actions annoncée le 13 ; aucune nouvelle levée n’est déduite de ces achats."
     },
     {
+      "date": "2026-10-29",
+      "label": "Volare · attribution des recettes",
+      "change": "Le point d’activité précise la date d’attribution des recettes et le partage des voyages en cours. Le pro forma antérieur, les encaissements et le financement des navires neufs restent distincts."
+    },
+    {
       "date": "2026-11-03",
       "label": "Volare · fin de stabilisation",
-      "change": "Les achats de stabilisation et le nouvel exercice de l’option sont documentés séparément. L’émission des actions supplémentaires reste à confirmer à cette date."
+      "change": "Les achats de stabilisation et le nouvel exercice de l’option sont documentés séparément. L’émission des actions supplémentaires reste à confirmer à cette date. CVR documente aussi la souscription conditionnelle de Trafigura et les accords commerciaux liés à l’achat de deux raffineries."
     },
     {
       "date": "2026-11-04",
@@ -1021,9 +1235,19 @@
       "change": "L’émetteur confirme l’émission et l’enregistrement des actions issues de l’option. Le total d’actions n’est pas assimilé au produit net du placement."
     },
     {
+      "date": "2026-11-06",
+      "label": "Gran Tierra · encours et remboursements",
+      "change": "Le 10-Q distingue le plafond de la facilité, le solde de fin septembre et le principal remboursé par livraisons depuis janvier."
+    },
+    {
       "date": "2026-11-11",
       "label": "Volare · achat supplémentaire sous conditions",
       "change": "Un accord d’achat de navire à 210 millions de dollars s’ajoute au programme antérieur. Trésorerie et financement locatif sont envisagés, avec une réalisation soumise au financement et aux conditions de clôture."
+    },
+    {
+      "date": "2026-12-08",
+      "label": "Trafigura · comptes annuels",
+      "change": "Le rapport annuel chiffre le produit brut du placement Volare et la participation de Trafigura après placement. Le soutien annoncé à CVR reste lié à la réalisation de l’acquisition."
     }
   ]
 }

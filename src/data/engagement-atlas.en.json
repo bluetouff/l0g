@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "d243dc38bdf6a2c7ff8edc1d397bf700c8a9e284445ee3cbe6ea7ff391942e09",
+  "sourceSha256": "8ecd988f131af30c03873e65a30818b7980e5017ae1d5b1d99bda031b2744605",
   "title": "AI financing atlas",
   "sources": {
     "aip-2024": {
@@ -73,6 +73,26 @@
     "pboc-registration-20211228": {
       "title": "People’s Bank of China: movable property security registration rules",
       "locator": "Order [2021] No. 7, Articles 4, 7, 9, 23, 24 and 34. Effective February 1, 2022: declarations, creditor verification and parties’ responsibilities. General rules, without the individual Shanghai filing."
+    },
+    "anthropic-424b4-20261119": {
+      "title": "Anthropic: final IPO prospectus",
+      "locator": "Offering summary and Concurrent Private Placement: seven buyers, share price and allocations. Outstanding Notes: reduction in Google’s facility upon the private placement closing."
+    },
+    "apollo-spacex-pricing-20261120": {
+      "title": "Apollo and Goldman Sachs: pricing of notes for SpaceX GPUs",
+      "locator": "First three paragraphs: senior and subordinated notes, announced amount, financing participants and expected lease commencement."
+    },
+    "anthropic-8k-20261125": {
+      "title": "Anthropic: Form 8-K confirming the private placement closing",
+      "locator": "Item 3.02: Class N share sale, buyers, aggregate proceeds and share rights. Item 8.01: IPO closing."
+    },
+    "spacex-8k-20261204": {
+      "title": "SpaceX: Form 8-K on the definitive GPU master equipment lease",
+      "locator": "Item 1.01: December 1 agreement, lessor, maximum equipment purchase price, upfront rent, financed portion of rent, rate and options."
+    },
+    "nvda-10q-20261209": {
+      "title": "Nvidia: Form 10-Q for the quarter ended October 25, 2026",
+      "locator": "Note 10, Guarantees: maximum gross exposure by category and SB Energy guarantee terms. Management discussion, Land, Power, and Shell: leases, capacity and commencement conditions."
     }
   },
   "nodes": {
@@ -273,6 +293,13 @@
           "limit": "The public documents do not support a quantified loss under a default scenario. The initial cap covers multiple guaranties.",
           "watch": "Disclosure of redacted parameters, amendments and commissioning.",
           "amountLabel": "$105bn · initial aggregate cap"
+        },
+        "2026-12-09": {
+          "label": "SB Energy · $105bn within the $118bn gross total",
+          "claim": "As of October 25, Nvidia reports $118 billion in maximum gross exposure across its guarantees: $105 billion for SB Energy, $9.5 billion for power and systems, and $3.5 billion for land, power and building shells for specialist cloud providers. At SB Energy, guarantees generally take effect when the leases start, after the infrastructure is financed and commissioned. Exposure decreases as tenants make payments.",
+          "limit": "The $118 billion figure already includes the SB Energy cap announced in August. The Form 10-Q gives a gross contractual maximum. Nvidia said it had made no payments under its guarantees to date.",
+          "watch": "Campus financing, commissioning of the first phases and lease commencement.",
+          "amountLabel": "$105bn · SB Energy cap"
         }
       }
     },
@@ -393,6 +420,12 @@
           "claim": "The 8-K identifies an Apollo-managed entity as the prospective buyer and lessor of GPUs to SpaceX.",
           "limit": "The entity’s legal name is undisclosed. Managing the lessor does not establish that Apollo alone finances the equipment.",
           "watch": "Lessor identity and definitive documentation."
+        },
+        "2026-12-04": {
+          "label": "Lessor under the definitive agreement",
+          "claim": "In the Form 8-K describing the master lease signed on December 1, SpaceX identifies the lessor as an entity managed by an Apollo affiliate.",
+          "limit": "The filing confirms the management relationship. The entity’s legal name and individual financing shares remain undisclosed.",
+          "watch": "Identification of the lessor in financing documents and initial deliveries."
         }
       }
     },
@@ -403,6 +436,12 @@
           "claim": "The release names Apollo and Goldman Sachs as financing leads, Goldman Sachs as sole structuring agent, and funds and accounts managed by BlackRock and Goldman Sachs Asset Management and accounts advised by KKR.",
           "limit": "This node groups commitments without individual allocations or established payments. No financing from AIP or Athene to this lessor is inferred.",
           "watch": "Financing allocations and fulfilment of commitments."
+        },
+        "2026-11-20": {
+          "label": "Pricing announced for approximately $44bn of notes",
+          "claim": "Apollo and Goldman Sachs said they priced approximately $44 billion of senior and subordinated notes to fund the purchase of GPUs and related equipment for the SpaceX lease. Funds and accounts from BlackRock and Goldman Sachs Asset Management, and KKR-advised accounts, were among the investors who committed financing.",
+          "limit": "The release documents pricing. Settlement amounts and individual allocations remain undisclosed. The approximately $40 billion reported by SpaceX in October referred to then-expected lease principal in the same transaction.",
+          "watch": "Note settlement, GPU deliveries and lease commencement."
         }
       }
     },
@@ -413,6 +452,12 @@
           "claim": "SpaceX reports a binding October 24 commitment letter for a GPU finance lease. Expected aggregate principal payments are about $40 billion over lease terms of roughly five to five and one-quarter years per tranche.",
           "limit": "Closing remains conditional and is expected before year-end 2026; leases would begin on delivery in the first half of 2027. Expected principal is neither cash received nor fully deployed financing. The fixed rate remains to be priced.",
           "watch": "Closing, fixed rate, deliveries and lease commencement."
+        },
+        "2026-12-04": {
+          "label": "Definitive lease signed · up to approximately $51.3bn of equipment",
+          "claim": "SpaceX reports that it signed the master equipment lease on December 1. The lessor can buy up to approximately $51.3 billion of equipment in tranches. SpaceX must pay 15% as initial rent before each tranche is acquired, or approximately $7.7 billion if all equipment is purchased. SpaceX expects approximately $43.6 billion of rent attributable to financed cost, plus interest at a weighted-average rate of approximately 8.28%.",
+          "limit": "The equipment price, initial rent and financed portion describe the same contract. The disclosed amounts concern planned purchases and rent, with schedules that start tranche by tranche.",
+          "watch": "Equipment purchases by tranche, initial payments and lease commencement."
         }
       }
     },
@@ -423,6 +468,12 @@
           "claim": "The prospectus provides for Nvidia to buy $10bn of Class N shares after the IPO.",
           "limit": "Closing and conditions remain outstanding. Reconciliation with earlier announcements is incomplete.",
           "watch": "Closing, payment and reconciliation of commitments."
+        },
+        "2026-11-25": {
+          "label": "Placement closed · approximately $10bn from Nvidia",
+          "claim": "Anthropic confirms that it sold Class N shares to seven investors on November 20. The final prospectus allocates approximately $10 billion to Nvidia out of the $26 billion raised in the private placement.",
+          "limit": "Class N shares are generally non-voting. The prospectus gives the buyer allocations. The Form 8-K gives aggregate proceeds.",
+          "watch": "Changes in the holding and reconciliation with Nvidia’s earlier commitments."
         }
       },
       "reading": {
@@ -437,6 +488,12 @@
           "claim": "Google is to subscribe $10bn after the IPO by exercising an option under the March financing.",
           "limit": "Payment is conditional. This amount exercises an earlier option and must be reconciled with the existing facility.",
           "watch": "Payment, closing and reduction of the earlier facility."
+        },
+        "2026-11-25": {
+          "label": "Placement closed · approximately $10bn from Google",
+          "claim": "Google was among the buyers in the private placement that closed on November 20, with approximately $10 billion in Class N shares according to the final prospectus. Exercising the option reduces the amount still available under Google’s March 2026 financing agreement from $20 billion to $10 billion.",
+          "limit": "The subscription uses part of Google’s earlier commitment. Adding the two amounts would double count it.",
+          "watch": "Drawdowns and conversions under the remaining financing agreement."
         }
       },
       "reading": {
@@ -451,6 +508,12 @@
           "claim": "The prospectus provides for a $1bn subscription by Microsoft.",
           "limit": "The placement depends on the IPO and its conditions. Class N shares generally carry no voting rights.",
           "watch": "Closing and shares issued."
+        },
+        "2026-11-25": {
+          "label": "Placement closed · approximately $1bn from Microsoft",
+          "claim": "Microsoft was one of seven buyers of Class N shares at the November 20 closing. The final prospectus puts its subscription at approximately $1 billion.",
+          "limit": "Class N shares are generally non-voting. Anthropic’s purchases of computing capacity from Microsoft are covered by a separate agreement.",
+          "watch": "Changes in the holding and delivery of computing capacity."
         }
       },
       "reading": {
@@ -465,6 +528,12 @@
           "claim": "The prospectus provides for a $1bn subscription by Broadcom.",
           "limit": "The placement depends on the IPO and its conditions. Class N shares generally carry no voting rights.",
           "watch": "Closing and shares issued."
+        },
+        "2026-11-25": {
+          "label": "Placement closed · approximately $1bn from Broadcom",
+          "claim": "Broadcom was one of seven buyers of Class N shares at the November 20 closing. The final prospectus puts its subscription at approximately $1 billion.",
+          "limit": "Class N shares are generally non-voting. Equipment rent financing is covered by a separate agreement.",
+          "watch": "Changes in the holding and disbursements under the rent financing agreement."
         }
       },
       "reading": {
@@ -609,6 +678,22 @@
     "2026-11-13": {
       "label": "Shanghai · reported collateral",
       "change": "Bloomberg’s November 13 investigation describes January 2025 security registrations over 193 servers. This separate circuit retains the declared equipment value in CNY. Loan amounts and lenders remain unidentified. The relationship is classified as a press report."
+    },
+    "2026-11-20": {
+      "label": "SpaceX · pricing of GPU financing notes",
+      "change": "Apollo and Goldman Sachs announce pricing for approximately $44 billion of senior and subordinated notes to fund equipment purchases. The October commitment described then-expected lease principal in the same transaction."
+    },
+    "2026-11-25": {
+      "label": "Anthropic · private placement closed",
+      "change": "The Form 8-K confirms approximately $26 billion in proceeds from the November 20 Class N share sale to seven buyers. The map updates the four subscriptions already tracked. AMD, Micron and TSMC Partners were also among the buyers."
+    },
+    "2026-12-04": {
+      "label": "SpaceX · definitive equipment lease signed",
+      "change": "The Form 8-K describes the master lease signed on December 1, the equipment purchase price, initial payments by tranche and the financed portion of future rent."
+    },
+    "2026-12-09": {
+      "label": "Nvidia · breakdown of guarantees",
+      "change": "The Form 10-Q reports $118 billion in maximum gross exposure as of October 25, including the $105 billion cap for SB Energy. The lease start depends on financing and commissioning the campus."
     }
   }
 }

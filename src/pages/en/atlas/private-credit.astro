@@ -15,9 +15,11 @@ const latestDate = dataset.milestones.at(-1)!.date;
     subject="private credit"
     intro="Who supplies the capital, who manages the funds, and who borrows? Explore corporate lending around Ares Capital and asset-backed finance around Apollo, Athene and ATLAS SP, including Pagaya’s securitizations and Partners Group’s rated feeders for insurers."
     boundary="The map covers selected published relationships, mainly in the United States. One actor can participate in several financing chains: that does not establish that a bank funds a particular loan or guarantees the other participants. ATLAS SP is a company, separate from l0g’s financial atlases."
-    selectedRelation="athene-credit-suisse-guarantees"
+    selectedRelation="arcc-mfic-acquisition"
     hubs={['arcc', 'atlas-sp', 'athene']}
     entryPoints={[
+      { label: 'ARCC and MFIC clear the U.S. antitrust waiting period', relation: 'arcc-mfic-acquisition', date: '2026-12-03' },
+      { label: 'Apollo buys back a share of the manager’s fee rights', relation: 'apollo-athene', date: latestDate },
       { label: 'Which guarantees support Atlas’s deferred purchase price?', relation: 'athene-credit-suisse-guarantees', date: latestDate },
       { label: 'Which Atlas affiliate securities does Athene hold?', relation: 'athene-atlas', date: latestDate },
       { label: 'How do insurers invest through a rated feeder?', relation: 'insurers-pg-rated-feeder', date: '2026-10-22' },
@@ -27,7 +29,6 @@ const latestDate = dataset.milestones.at(-1)!.date;
       { label: 'How does ATLAS fund Pagaya loans?', relation: 'atlas-pagaya-vfn', date: latestDate },
       { label: 'How does ARCC refinance itself?', relation: 'noteholders-arcc', date: latestDate },
       { label: 'Where do banks participate?', relation: 'bnp-afb', date: latestDate },
-      { label: 'How does the insurer invest?', relation: 'athene-atlas', date: latestDate },
       { label: 'Which company receives a loan?', relation: 'arcc-hyland', date: latestDate },
     ]}
     outlinks={[
@@ -39,7 +40,7 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="credit-overview" aria-labelledby="credit-circuits-title">
-      <p class="credit-review"><strong>Additions verified on <time datetime="2026-11-16">16 November 2026</time>.</strong> <a href="https://www.sec.gov/Archives/edgar/data/1527469/000152746926000085/ahl-20260930.htm">Athene’s 5 November 10-Q</a> reports $6.5 billion of Atlas affiliate securities held at September 30. It also documents the guarantees supporting Atlas’s deferred purchase price owed to Credit Suisse, shown in a separate relationship. <a href="https://www.sec.gov/Archives/edgar/data/1287750/000162828026067383/arcc-20260930.htm">ARCC’s third-quarter filing</a> updates the BNP facility balance. Earlier observations remain available, including holdings still documented at June 30.</p>
+      <p class="credit-review"><strong>Additions verified on <time datetime="2026-12-10">10 December 2026</time>.</strong> The <a href="https://www.ftc.gov/legal-library/browse/early-termination-notices/20270280">FTC granted early termination of the U.S. waiting period</a> for Ares Capital’s proposed acquisition of MFIC. The <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926132180/tm2629230d1_n148c.htm">preliminary filing</a> describes the other conditions, including a vote by MFIC shareholders. In a separate transaction, <a href="https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm">Apollo announced the repurchase</a> of part of James Belardi’s economic interest in the parent of ISG, which manages investments for Athene.</p>
       <details>
         <summary id="credit-circuits-title">Understand the roles in private credit</summary>
         <p>In these financing chains, ARCC lends to companies while ATLAS SP finances portfolios of receivables, including personal loans. Banks remain involved in funding the intermediaries.</p>

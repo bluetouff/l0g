@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "04d0ed45dcea0f2bd26a06ac998e17d737a3a386338be4a28af2e656b58c225d",
+  "sourceSha256": "178d57190a30d458ea02851eb27a351d7ff535ef20f8582afd756012a9466c5d",
   "title": "Oil financing atlas",
   "sources": {
     "sienna-judgment-2023": {
@@ -58,6 +58,10 @@
       "title": "Volare: stabilisation transaction report",
       "locator": "PDF p. 1: dates, agent and transaction quantities; individual purchases follow. Market prices are not reproduced in this atlas."
     },
+    "volare-business-20261029": {
+      "title": "Volare: earnings allocation following IPO settlement",
+      "locator": "Bullet points 3 and 4, then Daily TCE Earnings: allocation from October 5, split of voyages in progress, non-IFRS definition and third-quarter pro forma limitation."
+    },
     "volare-stabilisation-end-20261103": {
       "title": "Volare: end of stabilisation and option exercise",
       "locator": "Two paragraphs after the placement recap: 1,185,769 shares bought in stabilisation and option exercised for 3,119,060 new shares. Shares to be returned to Trafigura Volare Holdings B.V. Market prices are not reproduced."
@@ -69,6 +73,26 @@
     "volare-vessel-20261111": {
       "title": "Volare: agreement to acquire an additional VLCC",
       "locator": "Main release, from the acquisition agreement to its closing conditions: TML-affiliated seller, $210 million price, delivery scheduled for November 20 and intended financing. The eight earlier newbuild orders remain separate."
+    },
+    "trafigura-gabon-20260415": {
+      "title": "Trafigura: oil prepayment agreement with Gabon",
+      "locator": "April 15 release, from the signing announcement to the paragraph on the launch of syndication."
+    },
+    "gabon-final-circular-20260805": {
+      "title": "Gabonese Republic: final bond offering circular",
+      "locator": "Final version posted by the budget directorate on August 5, with a July 30 cover date. Pages 14 and 152 (PDF pp. 32 and 170): disbursements as of June 30 and allocation of proceeds."
+    },
+    "cvr-acquisition-20261103": {
+      "title": "CVR Energy: Trafigura subscription and supply agreements",
+      "locator": "November 3 Form 8-K, Commercial Investor Equity Investment and Commercial Agreements: subscription, inventories, transfer of title and conditions."
+    },
+    "gran-tierra-prepayment-20261106": {
+      "title": "Gran Tierra Energy: oil prepayment balance as of September 30",
+      "locator": "Form 10-Q filed November 6, Prepayment agreement note: facility limit, advances, repayment through deliveries and September 30 balance reconciliation."
+    },
+    "trafigura-annual-20261208": {
+      "title": "Trafigura: 2026 annual report",
+      "locator": "Report published December 8. Page 17: Gabon agreement. Page 113, note 42: Volare gross proceeds and ownership, CVR subscription and commercial agreements."
     }
   },
   "nodes": {
@@ -151,6 +175,18 @@
     "clarksons": {
       "label": "Clarksons Securities",
       "role": "Volare’s stabilisation manager"
+    },
+    "gabon": {
+      "label": "Gabonese Republic",
+      "role": "Oil-producing state · share of crude"
+    },
+    "gran-tierra": {
+      "label": "Gran Tierra Energy",
+      "role": "Oil producer · Colombia and Ecuador"
+    },
+    "cvr-energy": {
+      "label": "CVR Energy",
+      "role": "Refiner · United States"
     }
   },
   "relations": {
@@ -389,6 +425,12 @@
           "claim": "The admission release identifies Volare as majority-owned by Trafigura.",
           "limit": "It does not give the effective holding after stabilization. Share ownership does not guarantee Volare’s debt; the September 23 prospective percentage remains in the historical view.",
           "watch": "Published ownership after stabilization and management agreements."
+        },
+        "2026-12-08": {
+          "label": "Control retained · 53.7% after the placement",
+          "claim": "Trafigura says in its annual report that it holds 53.7% of Volare after the placement and retains control of the company.",
+          "limit": "The note classifies the placement as an equity transaction with non-controlling interests. The percentage reflects ownership after the transaction.",
+          "watch": "Ownership changes, published results and separate vessel financing agreements."
         }
       }
     },
@@ -435,6 +477,12 @@
           "claim": "Volare confirms that the shares from the exercise announced on November 3 have been issued and registered. Total ordinary shares reach 73,738,539.",
           "limit": "Stated share capital and the share count do not measure net cash received. The release does not provide the post-stabilisation ownership breakdown.",
           "watch": "Net proceeds and ownership after stabilisation."
+        },
+        "2026-12-08": {
+          "label": "Gross placement proceeds · approximately $549m",
+          "claim": "Trafigura’s annual report says Volare raised approximately $549 million in gross proceeds after stabilisation and the exercise of the option. On November 4, Volare had confirmed the issuance and registration of the shares from the option exercise announced the previous day.",
+          "limit": "The note gives gross proceeds. Net proceeds after costs and their allocation to the vessel programme remain to be documented.",
+          "watch": "Net proceeds, cash and payments under the vessel programme."
         }
       }
     },
@@ -519,6 +567,58 @@
           "watch": "Settlement and return of shares to the lender."
         }
       }
+    },
+    "volare-fleet-earnings": {
+      "observations": {
+        "2026-10-29": {
+          "label": "Earnings attributable from October 5",
+          "claim": "Volare states that time charter equivalent (TCE) earnings from the six delivered vessels accrue to it from IPO settlement on October 5. Voyages in progress are split pro rata between TML and Volare on a discharge-to-discharge basis, including freight adjustments and demurrage.",
+          "limit": "This allocation does not establish cash collection. Third-quarter pro forma TCE is unaudited and is not Volare’s actual results; it establishes neither shipyard payments nor new credit.",
+          "watch": "Published accounts, cash collection and separate financing of vessels on order."
+        }
+      }
+    },
+    "trafigura-gabon-prepayment": {
+      "observations": {
+        "2026-04-15": {
+          "label": "Upfront financing against seven years of deliveries",
+          "claim": "Trafigura Pte Ltd announces a $1 billion agreement. Gabon is due to deliver crude from the state’s share under production-sharing contracts for seven years. Trafigura becomes the exclusive buyer of those volumes for the term.",
+          "limit": "The release describes a signed agreement and a syndication process under way. Disbursements and the allocation of commitments among funders are still to be documented at this date.",
+          "watch": "Disbursements, allocation of proceeds and outcome of syndication."
+        },
+        "2026-08-05": {
+          "label": "$241 million disbursed as of June 30",
+          "claim": "Gabon reports $241 million disbursed by June 30 under the $1 billion seven-year prepayment agreement with Trafigura. It records the amount drawn as commercial public debt. The contract earmarks part of the proceeds from designated cargoes for repayment, with the split varying according to the oil price.",
+          "limit": "The figure covers disbursements as of June 30. The circular describes the allocation of future proceeds and states that oil reserves are not pledged. The final allocation among funders remains undocumented.",
+          "watch": "Further disbursements, volumes delivered and share of proceeds returned to the budget."
+        }
+      }
+    },
+    "trafigura-gran-tierra-prepayment": {
+      "observations": {
+        "2026-11-06": {
+          "label": "Crude oil prepayment · $281.416m outstanding",
+          "claim": "Gran Tierra reports $281.416 million outstanding as of September 30. The amended agreement with Trafigura covers Colombian and Ecuadorian crude over 48 months, with up to $350 million available, including $25 million at the trader’s sole discretion. Gran Tierra reports $175 million drawn and $43.584 million of principal repaid through deliveries in the first nine months of 2026.",
+          "limit": "The balance is a quarter-end figure. The limit includes a discretionary portion. Any delivery shortfall can be made up in the next repayment period within three calendar months, or settled in cash thereafter.",
+          "watch": "The next reported balance and repayments made in oil or cash."
+        }
+      }
+    },
+    "trafigura-cvr-support": {
+      "observations": {
+        "2026-11-03": {
+          "label": "$800m subscription and supply agreements",
+          "claim": "Trafigura US Holdings agrees to subscribe for $800 million of CVR’s non-voting convertible preferred stock. Under separate contracts, Trafigura Trading LLC is to buy initial crude and feedstock inventories and become the exclusive crude supplier and intermediary for the Mandan and St. Paul Park refineries, subject to contractual exceptions. CVR subsidiaries take title to the crude as it leaves designated storage tanks.",
+          "limit": "The subscription and the start of the commercial agreements depend on closing the acquisition and meeting other conditions, including funding the subscription before the commercial agreements take effect.",
+          "watch": "Acquisition closing, settlement of the subscription and commencement of commercial agreements."
+        },
+        "2026-12-08": {
+          "label": "Expected support above $1bn, subject to closing",
+          "claim": "Trafigura expects its combined support to exceed $1 billion, including $800 million of equity and support from crude intermediation. The agreements also provide for purchases of certain refined products. CVR’s filing specifies that Trafigura Trading LLC will purchase initial inventories and that CVR subsidiaries take title to crude as it leaves designated storage tanks.",
+          "limit": "The annual report describes a pending acquisition and retains the closing condition. The expected total combines two forms of support, and the report gives no separate figure for intermediation.",
+          "watch": "Acquisition closing, settlement of the subscription and start of intermediation."
+        }
+      }
     }
   },
   "milestones": {
@@ -533,6 +633,14 @@
     "2026-03-10": {
       "label": "Trafigura's banks",
       "change": "The March 2026 release adds banking roles and two sets of facilities. The contingent buffer retains the conditions of its announcement; an extension is not established here."
+    },
+    "2026-04-15": {
+      "label": "Gabon · prepayment agreement",
+      "change": "Trafigura announces a $1 billion agreement against seven years of crude deliveries."
+    },
+    "2026-08-05": {
+      "label": "Gabon · disbursements as of June 30",
+      "change": "The final offering circular puts disbursements at $241 million as of June 30 and describes how proceeds are allocated to debt service."
     },
     "2026-09-21": {
       "label": "The Volare proposal",
@@ -558,17 +666,29 @@
       "label": "Volare · stabilisation update",
       "change": "The report documents stabilisation purchases through 22 October. Secondary-market transactions remain separate from the 300,000-share issuance announced on 13 October; no new capital raising is inferred from these purchases."
     },
+    "2026-10-29": {
+      "label": "Volare · earnings allocation",
+      "change": "The business update specifies when earnings accrue and how voyages in progress are split. Earlier pro forma figures, cash receipts and newbuild financing remain separate."
+    },
     "2026-11-03": {
       "label": "Volare · stabilisation ends",
-      "change": "Stabilisation purchases and the further option exercise are recorded separately. Issuance of the additional shares still awaits confirmation at this date."
+      "change": "Stabilisation purchases and the further option exercise are recorded separately. Issuance of the additional shares still awaits confirmation at this date. CVR also documents Trafigura’s conditional subscription and the commercial agreements tied to the purchase of two refineries."
     },
     "2026-11-04": {
       "label": "Volare · new shares registered",
       "change": "The issuer confirms issuance and registration of the option shares. The share count is not treated as net placement proceeds."
     },
+    "2026-11-06": {
+      "label": "Gran Tierra · balance and repayments",
+      "change": "The 10-Q distinguishes the facility limit, the September-end balance and principal repaid through deliveries since January."
+    },
     "2026-11-11": {
       "label": "Volare · additional acquisition subject to conditions",
       "change": "A $210 million vessel purchase agreement adds to the earlier fleet programme. Cash and lease financing are planned, with completion subject to financing and closing conditions."
+    },
+    "2026-12-08": {
+      "label": "Trafigura · annual report",
+      "change": "The annual report quantifies the gross proceeds of Volare’s placement and Trafigura’s resulting stake. The announced CVR support remains tied to completion of the acquisition."
     }
   }
 }

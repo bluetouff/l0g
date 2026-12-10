@@ -22,6 +22,23 @@ const credit = JSON.parse(readFileSync(new URL('../src/data/private-credit-atlas
 const oil = JSON.parse(readFileSync(new URL('../src/data/oil-financing-atlas.json', import.meta.url), 'utf8'));
 const documentaryRelation = ({ changed, ...relation }) => relation;
 
+test('new guarantee, merger and oil prepayment disclosures respect publication cutoffs', () => {
+  for (const [dataset, relationId, sourceId, previousDate, date] of [
+    [source, 'nvidia-sb-guarantee', 'nvda-10q-20261209', '2026-08-26', '2026-12-09'],
+    [credit, 'arcc-mfic-acquisition', 'arcc-mfic-ftc-20261203', '2026-11-25', '2026-12-03'],
+    [oil, 'trafigura-gabon-prepayment', 'gabon-final-circular-20260805', '2026-04-15', '2026-08-05'],
+  ]) {
+    const priorDay = new Date(`${date}T00:00:00Z`);
+    priorDay.setUTCDate(priorDay.getUTCDate() - 1);
+    const before = atlasAt(dataset, priorDay.toISOString().slice(0, 10));
+    const after = atlasAt(dataset, date);
+    assert.equal(before.relations.find(item => item.id === relationId).observation.publishedOn, previousDate);
+    assert.equal(before.sources.some(item => item.id === sourceId), false);
+    assert.equal(after.relations.find(item => item.id === relationId).observation.publishedOn, date);
+    assert.equal(after.sources.some(item => item.id === sourceId), true);
+  }
+});
+
 test('Shanghai collateral enters at the reporting date, with asset value distinct from unidentified loans', () => {
   const before = atlasAt(source, '2026-11-12');
   assert.deepEqual([before.nodes.length, before.relations.length, before.sources.length], [24, 30, 15]);
@@ -382,10 +399,12 @@ test('historical cuts exclude future actors, sources and revised interpretations
 test('reviewed proposals cannot enter a historical cut through an unreviewed revision', () => {
   const data = copy();
   const relation = data.relations.find(item => item.id === 'nvidia-sb-guarantee');
-  relation.observations.at(-1).review = 'proposed';
+  const proposal = relation.observations.at(-1);
+  const prior = relation.observations.at(-2);
+  proposal.review = 'proposed';
   assert.throws(() => assertAtlasDataset(data), /non relue/);
   assert.doesNotThrow(() => assertAtlasDataset(data, true));
-  assert.equal(atlasAt(data, '2026-08-26').relations.find(item => item.id === relation.id).observation.publishedOn, '2026-08-17');
+  assert.equal(atlasAt(data, proposal.publishedOn).relations.find(item => item.id === relation.id).observation.publishedOn, prior.publishedOn);
 });
 
 test('future evidence, missing references, backdating and ambiguous ordering fail closed', () => {

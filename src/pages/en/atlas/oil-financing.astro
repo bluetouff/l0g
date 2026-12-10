@@ -13,11 +13,14 @@ const latestDate = dataset.milestones.at(-1)!.date;
     language="en"
     dataset={dataset}
     subject="oil financing"
-    intro="Who pays the seller, who advances the money, and who receives the revenues? Follow a cargo, a trader’s financing, an oil-backed loan in Chad and the financing of Volare’s fleet."
-    boundary="Four documented cases from different periods. Arrows represent each record’s relationship, which is not always a payment. Volare’s additional option shares were registered on 4 November. Its 11 November vessel purchase agreement remains subject to financing and closing conditions. Shipbuilding guarantees, vessel leases, equity subscriptions and Trafigura’s corporate facilities remain separate. Glencore’s roles as buyer and creditor are also distinct."
-    selectedRelation="volare-fleet-programme"
+    intro="Follow a cargo payment, advances repaid through oil deliveries or their proceeds, trader credit facilities, and financing for ships and refineries."
+    boundary="Each arrow represents a documented relationship at a particular date. The records specify the scope of facility limits, payments and conditional commitments."
+    selectedRelation="trafigura-gabon-prepayment"
     hubs={['unicredit', 'trafigura', 'escrow']}
     entryPoints={[
+      { label: 'Gabon: amounts disbursed under the oil advance', relation: 'trafigura-gabon-prepayment', date: '2026-08-05' },
+      { label: 'Gran Tierra: repayment in crude deliveries', relation: 'trafigura-gran-tierra-prepayment', date: '2026-11-06' },
+      { label: 'CVR: refinery financing', relation: 'trafigura-cvr-support', date: latestDate },
       { label: 'How does Volare plan to finance its additional vessel?', relation: 'volare-fleet-programme', date: latestDate },
       { label: 'What is the status of Volare’s financing?', relation: 'investors-volare', date: latestDate },
       { label: 'How are the operating vessels financed?', relation: 'bocomm-volare-leasebacks', date: '2026-10-05' },
@@ -36,7 +39,7 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="oil-overview" aria-labelledby="oil-circuits-title">
-      <p><strong>Additions verified on <time datetime="2026-11-16">16 November 2026</time>.</strong> Volare announced the <a href="https://www.volareshipping.com/news/volare-shipping-ltd-end-of-stabilisation-period-and-exercise-of-greenshoe-option/">end of stabilisation on 3 November</a>, then confirmed <a href="https://www.volareshipping.com/news/volare-shipping-ltd-new-share-capital-registered-1/">issuance and registration of the option shares on 4 November</a>. Its <a href="https://www.volareshipping.com/news/volare-shipping-ltd-acquisition-of-vlcc-newbuild/">11 November vessel purchase agreement</a> adds an acquisition planned to be funded with cash and long-term leasing. Completion remains subject to financing and closing conditions. The earlier fleet programme, construction guarantees and Trafigura facilities retain their own evidence.</p>
+      <p><strong>Additions verified on <time datetime="2026-12-10">10 December 2026</time>.</strong> <a href="https://dgb-gabon.net/uploads/investisseurs/p6YcSjjWXj103kdQx2rcTJrxdGCvqDoP.pdf">Gabon’s offering circular</a> reports $241 million disbursed by June 30 under an advance repaid from cargo proceeds. <a href="https://www.sec.gov/Archives/edgar/data/1273441/000127344126000039/R13.htm">Gran Tierra’s quarterly filing</a> documents repayments made in crude deliveries. <a href="https://www.trafigura.com/media/miadal41/2026_trafigura_annual_report.pdf">Trafigura’s December 8 annual report</a> puts Volare’s gross placement proceeds at approximately $549 million and describes its proposed investment in CVR’s refining operations.</p>
       <details>
         <summary id="oil-circuits-title">Four ways to follow the financing</summary>
         <ol>

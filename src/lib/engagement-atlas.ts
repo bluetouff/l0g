@@ -39,6 +39,11 @@ const allowedOrigins = new Set([
   'https://fgw.sh.gov.cn',
 ]);
 const broadcomFinancingRelease = 'https://www.blackstone.com/news/press/bank-of-america-blackstone-citi-and-morgan-stanley-announce-landmark-63-billion-financing-structure-to-enable-ai-compute/';
+const exactSourceByOrigin = new Map([
+  ['https://www.ftc.gov', 'https://www.ftc.gov/legal-library/browse/early-termination-notices/20270280'],
+  ['https://dgb-gabon.net', 'https://dgb-gabon.net/uploads/investisseurs/p6YcSjjWXj103kdQx2rcTJrxdGCvqDoP.pdf'],
+  ['https://d1io3yog0oux5.cloudfront.net', 'https://d1io3yog0oux5.cloudfront.net/_b99908eeea79fb507cc96a8cb1a307f0/athene/db/2271/22574/pdf/Athene%27s_Role_in_Financing_AI-Related_Infrastructure_FINAL.pdf'],
+]);
 const reviewedPressSources = new Set([
   'https://ba.bloombergadria.com/tehnologija/ai/117069/kompanija-povezana-s-alice-huang-nabavljala-zabranjene-nvidia-cipove-u-kini/news',
   'https://www.taisounds.com/news/content/84/309645',
@@ -52,7 +57,9 @@ export function atlasSourceUrl(value: string): string {
   const partnersRelease = url.origin === 'https://www.partnersgroup.com'
     && url.pathname === '/news-and-views/press-releases/corporate-news/detail'
     && /^\?news_id=[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(url.search);
-  if (url.protocol !== 'https:' || !allowedOrigins.has(url.origin) || url.username || url.password || (url.search && !partnersRelease) || url.hash) throw new Error('Atlas : origine ou URL source refusée');
+  const exactSource = exactSourceByOrigin.get(url.origin);
+  if (url.protocol !== 'https:' || (!allowedOrigins.has(url.origin) && !exactSource) || url.username || url.password || (url.search && !partnersRelease) || url.hash) throw new Error('Atlas : origine ou URL source refusée');
+  if (exactSource && url.href !== exactSource) throw new Error('Atlas : document source refusé');
   if (url.origin === 'https://www.blackstone.com' && url.href !== broadcomFinancingRelease) throw new Error('Atlas : communiqué Broadcom refusé');
   if (shanghaiSourceOrigins.has(url.origin) && !reviewedPressSources.has(url.href) && url.href !== shanghaiRegistryRules) throw new Error('Atlas : source Shanghai refusée');
   if (url.origin === 'https://www.partnersgroup.com' && !partnersRelease) throw new Error('Atlas : communiqué Partners Group refusé');

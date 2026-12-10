@@ -13,9 +13,11 @@ const latestDate = dataset.milestones.at(-1)!.date;
     subject="crédit privé"
     intro="Qui apporte les capitaux, qui gère les fonds et qui emprunte ? Explorez les prêts aux entreprises autour d’Ares Capital et le crédit adossé à des actifs autour d’Apollo, d’Athene et d’ATLAS SP, jusqu’aux titrisations de Pagaya et aux feeders de Partners Group destinés aux assureurs."
     boundary="La carte couvre une sélection de relations publiées, principalement aux États-Unis. Un même acteur peut intervenir dans plusieurs circuits : cela n’établit pas qu’une banque finance un prêt précis, ni qu’elle garantit les autres participants. ATLAS SP désigne ici une société, distincte des atlas l0g."
-    selectedRelation="athene-credit-suisse-guarantees"
+    selectedRelation="arcc-mfic-acquisition"
     hubs={['arcc', 'atlas-sp', 'athene']}
     entryPoints={[
+      { label: 'ARCC et MFIC : fin du délai antitrust américain', relation: 'arcc-mfic-acquisition', date: '2026-12-03' },
+      { label: 'Apollo rachète des droits sur les commissions du gérant', relation: 'apollo-athene', date: latestDate },
       { label: 'Qui garantit le prix différé d’Atlas ?', relation: 'athene-credit-suisse-guarantees', date: latestDate },
       { label: 'Quels titres d’affiliés d’Atlas Athene détient-elle ?', relation: 'athene-atlas', date: latestDate },
       { label: 'Comment les assureurs investissent-ils via un feeder ?', relation: 'insurers-pg-rated-feeder', date: '2026-10-22' },
@@ -25,7 +27,6 @@ const latestDate = dataset.milestones.at(-1)!.date;
       { label: 'Comment ATLAS finance-t-il les prêts Pagaya ?', relation: 'atlas-pagaya-vfn', date: latestDate },
       { label: 'Comment ARCC se refinance-t-elle ?', relation: 'noteholders-arcc', date: latestDate },
       { label: 'Où interviennent les banques ?', relation: 'bnp-afb', date: latestDate },
-      { label: 'Comment l’assureur investit-il ?', relation: 'athene-atlas', date: latestDate },
       { label: 'Quelle entreprise reçoit un prêt ?', relation: 'arcc-hyland', date: latestDate },
     ]}
     outlinks={[
@@ -37,7 +38,7 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="credit-overview" aria-labelledby="credit-circuits-title">
-      <p class="credit-review"><strong>Ajouts vérifiés le <time datetime="2026-11-16">16 novembre 2026</time>.</strong> Le <a href="https://www.sec.gov/Archives/edgar/data/1527469/000152746926000085/ahl-20260930.htm">10-Q d’Athene du 5 novembre</a> chiffre à 6,5 milliards de dollars les titres d’affiliés d’Atlas détenus au 30 septembre. Il décrit aussi les garanties du prix différé dû par Atlas à Credit Suisse, représentées dans une relation distincte. Le <a href="https://www.sec.gov/Archives/edgar/data/1287750/000162828026067383/arcc-20260930.htm">rapport trimestriel d’ARCC</a> actualise l’encours de la facilité BNP. Les anciennes observations restent accessibles, avec leurs périodes propres pour les positions encore documentées au 30 juin.</p>
+      <p class="credit-review"><strong>Ajouts vérifiés le <time datetime="2026-12-10">10 décembre 2026</time>.</strong> La <a href="https://www.ftc.gov/legal-library/browse/early-termination-notices/20270280">FTC a mis fin par anticipation au délai d’attente américain</a> pour le projet de rachat de MFIC par Ares Capital. Le <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926132180/tm2629230d1_n148c.htm">dépôt préliminaire</a> détaille les autres conditions, dont le vote des actionnaires de MFIC. Dans un circuit distinct, <a href="https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm">Apollo annonce le rachat</a> d’une partie des droits économiques de James Belardi dans la maison mère d’ISG, qui gère des placements pour Athene.</p>
       <details>
       <summary id="credit-circuits-title">Comprendre les rôles dans le circuit du crédit privé</summary>
       <p>Dans les circuits présentés, ARCC prête aux entreprises tandis qu’ATLAS SP finance des portefeuilles de créances, dont des prêts personnels. Les banques restent présentes dans le financement des intermédiaires.</p>

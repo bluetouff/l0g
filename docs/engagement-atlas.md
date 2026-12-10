@@ -31,6 +31,14 @@ Chaque traduction porte `sourceSha256`, le SHA-256 du `JSON.stringify` du corpus
 
 ## Trois dates distinctes
 
+### Enrichissement revu le 10 décembre 2026
+
+- IA : le placement privé d’Anthropic est clôturé le 20 novembre selon son 8-K du 25. Pour SpaceX, les titres dont le prix a été fixé le 20 novembre, la valeur du matériel prévu dans le bail signé le 1er décembre et le principal attendu des loyers décrivent des étapes du même financement. Le 10-Q de Nvidia du 9 décembre inclut le plafond SB Energy dans l’exposition brute maximale publiée au 25 octobre.
+- Crédit privé : le dépôt préliminaire d’ARCC précise les conditions de la fusion avec MFIC. L’avis de la FTC du 3 décembre règle le délai d’attente américain. Le vote de MFIC et les autres conditions restent à suivre. Le 8-K d’Apollo du 9 décembre documente le rachat annoncé d’une partie des droits de James Belardi sur les commissions du gérant d’Athene.
+- Pétrole : les recettes de cargaisons affectées au préfinancement du Gabon se distinguent des remboursements en brut déclarés par Gran Tierra. Le rapport annuel de Trafigura précise le produit brut du placement Volare et décrit le projet d’investissement chez CVR, encore soumis à conditions.
+
+Les ajouts couvrent aussi les observations d’octobre déjà préparées sur ARCC, Pagaya, Athene et les recettes des navires de Volare. Leurs dates de revue sont conservées. Les origines FTC, DGB Gabon et le CDN d’Athene sont admis uniquement pour les trois documents cités dans les jeux de données.
+
 ### Enrichissement revu le 16 novembre 2026
 
 - Crédit privé : le 10-Q d’Athene du 5 novembre actualise le mandat d’Apollo, la détention indirecte d’Atlas via AAA/AAA Lux et les 6,5 milliards de dollars de titres d’affiliés détenus au 30 septembre. La note 12 documente séparément les garanties du prix différé de 2,5 milliards envers Credit Suisse. Le nœud Athene regroupe explicitement AHL et AARe pour cette relation, avec l’ordre contractuel Atlas, AAA, AAM, AHL et AARe. Les garanties successives couvrent la même obligation et ne sont pas additionnées. Le 10-Q d’ARCC du 27 octobre actualise seulement la capacité et le principal restant dû de la facilité BNP. Les autres positions gardent leur période documentaire.
