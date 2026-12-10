@@ -1,97 +1,55 @@
 ---
-title: "How to Read Volatility: VIX and MOVE, the market fear gauges"
-description: "A reference guide to implied-volatility indices: what VIX measures for equities and MOVE for bonds, how they are built, how to read levels and term structure, why VIX and MOVE sometimes diverge, common traps, and the 2026 regime in which both are low."
-summary: "VIX and MOVE are the two main fear gauges: VIX measures expected 30-day implied volatility for U.S. equities, while MOVE measures implied volatility for Treasuries. They look forward, not backward. Low volatility is not low risk; it is the price the market is currently willing to pay for protection."
+title: "Comparing the MOVE Index and the VIX"
+seoTitle: "MOVE Index vs VIX: bond and stock volatility | l0g"
+description: "Compare MOVE and VIX side by side. Learn why rates volatility is quoted in basis points, equity volatility in percent, and how to read a divergence."
+summary: "MOVE measures implied volatility in US rates using interest-rate swap options. VIX measures implied volatility in the S&P 500 using index options. Compare each reading with its own history to see where options are pricing larger moves."
 pubDate: 2026-07-08T08:00:00+02:00
-updatedDate: 2026-07-08T08:00:00+02:00
+updatedDate: 2026-12-10T12:00:00+01:00
 sourceGuide: "lire-la-volatilite-vix-move"
 sourceUpdatedDate: 2026-07-08T08:00:00+02:00
 tags: ["macro", "markets", "rates", "methodology"]
 category: marches
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
-*When commentators say fear is rising in markets, they usually mean the VIX, without saying what it measures. They also often forget its bond-market cousin, [MOVE](/en/glossary/move/), which can be more informative. These indices do not say what markets have done; they say what investors are paying to insure against what may happen next.*
+**The MOVE Index measures volatility in US interest rates. The VIX measures volatility in the S&P 500.** Both use option prices to estimate the size of moves over about a month. The distinction is in the units. MOVE uses basis points of yield volatility, while VIX uses a percentage of the equity index level. Compare each index with its own history to judge where volatility is unusually high.
 
-## Implied volatility: looking forward
+| | MOVE Index | VIX |
+| --- | --- | --- |
+| Market | US interest rates | US equities, as represented by the S&P 500 |
+| Options used | Over-the-counter options on US interest-rate swaps | Listed options on the S&P 500 index |
+| Horizon | One month | 30 calendar days |
+| Quoted unit | Annualized basis points of yield volatility | Annualized return volatility, in percent |
 
-Realized volatility measures past price movement. Implied volatility is extracted from option prices: it is the amount of movement the market prices for the future. Because an option is insurance, its price rises when investors demand protection.
+Sources: [ICE’s MOVE documentation](https://developer.ice.com/fixed-income-data-services/catalog/ice-data-indices-move-index), [ICE’s guide to interpreting the index](https://www.ice.com/insights/fixed-income-data/harley-bassman-a-bond-market-veteran-sees-opportunity-amid-the-higher-rates-backdrop) and [Cboe’s VIX methodology](https://cdn.cboe.com/resources/vix/VIX_Methodology.pdf), consulted December 10, 2026.
 
-VIX and MOVE are therefore forward-looking gauges of protection demand, not backward-looking descriptions. A rising VIX means the market is buying umbrellas; it does not necessarily mean it is already raining.
+## Implied volatility and its units
 
-## VIX: equity volatility
+Realized volatility measures how much prices have already moved. Implied volatility comes from option prices and describes the size of future moves those prices imply. It can change as traders revise their expectations and as demand for options shifts. [Cboe illustrates both effects in its breakdown of the VIX](https://www.cboe.com/insights/posts/the-vix-index-decomposition-a-heuristic-framework-to-unravel-unexpected-behaviors-in-the-vix-index).
 
-[VIX](/glossaire/vix/) measures expected 30-day implied volatility on the S&P 500. Cboe calculates it from a wide strip of S&P options, without relying on a single pricing model, and expresses it as an annualized percentage.
+Cboe uses S&P 500 options around the 30-day horizon to calculate VIX. To express that annualized number at the 30-day horizon, multiply it by √(30/365). The result is a measure of implied one-standard-deviation movement in either direction. Probabilities of specific gains or losses depend on the distribution of returns. [Cboe’s explanation of VIX and its 30-day horizon](https://www.cboe.com/insights/posts/what-the-vix-and-vix-1-d-indices-attempt-to-measure-and-how-they-differ/).
 
-A rough translation helps: divide the VIX by about 3.5 to estimate the one-month move the market is pricing. A VIX of 16 corresponds to roughly a 4.5% expected monthly move, up or down.
+MOVE describes yield volatility. To interpret it for a bond portfolio, check its [duration](/en/glossary/duration/), a measure of how sensitive prices are to yields. For the same small change in yields, a portfolio with longer duration will typically see a larger price move. MOVE helps put the rate move in context, while the [Treasury market guide](/en/guides/read-us-treasuries-market/) explains the mechanics of the underlying bond market.
 
-The VIX is asymmetric. It jumps when equities fall and protection demand spikes, then usually drifts lower during rallies. Its long-term average is around 19-20. Below 15 suggests complacency; above 30 signals stress; the largest shocks have sent it far higher, near 82 during March 2020.
+## When MOVE and VIX diverge
 
-<InfographicBars
-  title="VIX: from complacency to panic"
-  subtitle="VIX index level: current, long-run average and major shock."
-  max={82}
-  items={[
-    { label: "July 2026", value: 15.8, valueLabel: "15.8", tone: "signal" },
-    { label: "Long-run average", value: 19.5, valueLabel: "~19.5", tone: "muted" },
-    { label: "Covid crash peak", value: 82, valueLabel: "~82", tone: "amber" },
-  ]}
-  note="Below 15: complacency; above 30: stress; above 50: panic."
-  source="Sources: Cboe, FRED."
-  caption="At 15.8, the VIX prices little equity turbulence, far below major crisis peaks. Sources: Cboe, FRED."
-/>
+If MOVE rises while VIX stays steady, options are pricing a larger change in rates. Check where Treasury yields moved and whether the timing lines up with a Fed decision, an inflation release or a debt auction. If VIX rises on its own, start with the equity market and check whether the move was concentrated in a sector or broad across the S&P 500. The indices tell you where to look for an explanation.
 
-## MOVE: bond volatility
+Both can rise in a broad shock. During the March 2020 selloff, [Cboe recorded a VIX close of **82.69** on March 16](https://cdn.cboe.com/resources/government_relations/COVID-19-Handout-May-2020.pdf), in annualized percent. [ICE reported MOVE in the **160s** that month](https://www.ice.com/insights/market-pulse/fixed-income-with-harley-bassman-bad), in annualized basis points. ICE’s retrospective gives a monthly description, so an exact MOVE close for March 16 is unavailable in that source. The episode shows both markets repricing volatility during the same selloff.
 
-[MOVE](/glossaire/move/) is the VIX-like gauge for U.S. Treasuries. It measures one-month implied volatility in Treasury options, with maturities along the curve and a heavy weight on the ten-year sector. Unlike VIX, it is expressed in basis points of rate volatility.
+## VIX futures and VVIX
 
-Its reading grid is simple. Below 80, the bond market is calm. Between 80 and 120, volatility is moderate. Above 120, stress is significant. MOVE is also a rough gauge of uncertainty around the Fed, inflation and debt supply; when it rises, the [term premium](/glossaire/prime-de-terme/) often matters more.
+Compare VIX futures with one another across expiry dates. In *contango*, near-dated futures are cheaper than later contracts. In *backwardation*, the near-dated contracts cost more. The curve prices future VIX settlements, which is why a position in VIX futures can behave differently from the spot index. [Cboe’s guide to the futures curve](https://www.cboe.com/insights/posts/inside-volatility-trading-is-vix-backwardation-necessarily-a-sign-of-a-future-down-market).
 
-<InfographicBars
-  title="MOVE and its stress zones"
-  subtitle="MOVE index: current, stress threshold and recent crisis peak."
-  max={200}
-  items={[
-    { label: "July 2026", value: 65.8, valueLabel: "65.8", tone: "signal" },
-    { label: "Stress threshold", value: 120, valueLabel: "120", tone: "amber" },
-    { label: "Bank-crisis peak, March 2023", value: 198, valueLabel: "~198", tone: "muted" },
-  ]}
-  note="Below 80: calm Treasury market."
-  source="Sources: ICE BofA, MacroMicro."
-  caption="At 65.8, MOVE shows a calm Treasury market, far below the 2023 bank-stress peak. Sources: ICE BofA, MacroMicro."
-/>
+VVIX measures implied volatility in the 30-day forward price of VIX itself. When VIX is steady but VVIX rises, the options market is pricing larger swings in future VIX levels. [Cboe’s VVIX methodology and data](https://www.cboe.com/us/indices/dashboard/vvix/).
 
-## Term structure: the signal inside the signal
+## A reading checklist
 
-Level is not enough. The volatility term structure matters. VIX futures are normally in contango: three-month volatility is above spot volatility, because uncertainty grows with horizon. That is the normal calm state. When spot volatility moves above longer-dated volatility, the curve flips into backwardation: the market prices immediate stress that it expects to fade.
+Use changes over the same dates and comparable observation times. Then put each move in the context of its own index history. A quiet reading describes the current pricing of near-term volatility. To assess wider stress, compare it with [credit spreads](/en/guides/read-credit-spreads-oas/) and the [cross-currency basis](/en/guides/read-dollar-dxy-cross-currency-basis/), which provide evidence from different markets.
 
-VVIX adds another layer: the volatility of VIX options. A high VVIX with a low VIX can reveal nervousness under a calm surface, as investors buy protection against a volatility shock before spot volatility has moved.
+## Sources and revision
 
-## When VIX and MOVE diverge
+- [ICE, MOVE methodology and data coverage](https://developer.ice.com/fixed-income-data-services/catalog/ice-data-indices-move-index).
+- [Cboe, VIX historical daily closes](https://www.cboe.com/tradable-products/vix/vix-historical-data/) and [FRED’s VIXCLS series](https://fred.stlouisfed.org/series/VIXCLS).
 
-The two gauges do not always move together. In 2022-2023, aggressive Fed tightening pushed MOVE sharply above normal while VIX stayed more contained. The stress was in rates, not equities. Conversely, a stock-specific earnings shock can lift VIX without much movement in MOVE.
-
-Read together, they locate stress. MOVE rising alone points to Fed, inflation, [duration](/en/glossary/duration/) or debt-supply risk. VIX rising alone points to equity risk. Both rising together, as in March 2020, points to systemic stress.
-
-## Traps
-
-The first trap is confusing low volatility with low risk. Volatility is mean-reverting and short-horizon. It can stay low right before a shock. Calm markets often encourage leverage, making the system more fragile precisely because measured volatility is low.
-
-The second trap is thinking the VIX is directly investable. You cannot buy spot VIX; you can trade futures and products built on them. When the futures curve is in contango, roll costs erode long-volatility products. Short-volatility strategies earn small gains until one shock wipes them out, as in February 2018's “Volmageddon.”
-
-## 2026: a surface that is too calm
-
-In mid-2026 both gauges are low: [VIX around 15.8](https://fred.stlouisfed.org/series/VIXCLS) and [MOVE around 65.8](https://en.macromicro.me/charts/35584/us-treasury-move-index). Read alone, that says serenity. Read with the rest of the dashboard, it is more ambiguous: [credit spreads are at their tightest since 2007](/en/guides/read-credit-spreads-oas/) and dollar-funding plumbing still needs watching through the [cross-currency basis](/en/guides/read-dollar-dxy-cross-currency-basis/).
-
-The calm is therefore not a green light. It is a statement about the current price of protection. If protection is cheap while macro, credit and funding risks persist, the message is not “risk is gone”; it is “risk is not being paid much.”
-
-## How to use them
-
-Read VIX and MOVE as maps of perceived risk. The level tells how much protection costs versus history. The term structure says whether stress is immediate or deferred. The divergence between the two locates the stress in equities or rates. VVIX reveals nervousness below the surface.
-
-The golden rule: read volatility with spreads, funding, liquidity and positioning. Low volatility plus tight spreads and a strained basis is not a clean all-clear. It is often a warning that the market is underpricing the cost of being wrong.
-
----
-
-**Main sources:** Cboe VIX methodology; FRED VIX series; ICE MOVE Index documentation; MacroMicro MOVE Index data; Cboe VVIX materials; historical volatility-market episodes including March 2020 and February 2018.
+The **December 10, 2026** revision corrects the option inputs for MOVE and replaces the July market snapshot with the side-by-side comparison and dated March 2020 example.

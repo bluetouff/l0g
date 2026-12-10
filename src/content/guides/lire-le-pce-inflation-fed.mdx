@@ -3,7 +3,7 @@ title: "Lire le PCE : la mesure d'inflation que cible vraiment la Fed"
 description: "Guide de référence sur le Personal Consumption Expenditures Price Index : ce que le BEA mesure et pourquoi il est plus large que le CPI, la formule chaînée de Fisher qui capte les substitutions, le poids déterminant de la santé et le principe des dépenses faites pour le compte des ménages, la distinction entre PCE total, core PCE et PCE market-based, les mesures robustes de la Fed de Dallas et de Cleveland, et pourquoi la cible de 2 % porte sur cet indice et non sur le CPI. Avec le chiffre de mai 2026 comme cas d'école, où le core PCE dépasse le core CPI."
 summary: "Le PCE (Personal Consumption Expenditures Price Index) est l'indice des prix calculé par le BEA que la Réserve fédérale cible à 2 %. Plus large que le CPI, chaîné selon la formule de Fisher, il pèse la santé environ deux fois plus lourd et le logement environ deux fois moins. Le lire suppose de distinguer PCE total, core PCE et PCE market-based, de connaître les mesures robustes (trimmed mean de Dallas, médiane de Cleveland), et de comprendre pourquoi un même mois peut donner un core PCE au-dessus du core CPI."
 pubDate: 2026-07-08T08:00:00+02:00
-updatedDate: 2026-07-08T08:00:00+02:00
+updatedDate: 2026-12-10
 tags: ["macro", "inflation", "banques centrales"]
 category: macro
 draft: false
@@ -16,7 +16,7 @@ import InfographicBars from '../../components/infographic/InfographicBars.astro'
 
 Le Personal Consumption Expenditures Price Index est publié chaque mois par le Bureau of Economic Analysis (BEA), au sein du rapport « Personal Income and Outlays ». Il mesure la variation des prix de l'ensemble des biens et services consommés par les ménages américains, et c'est ce mot « ensemble » qui le distingue du [CPI](/guides/lire-le-cpi-inflation-us/). Là où le CPI ne retient que les dépenses payées directement par les ménages urbains, le PCE couvre toute la consommation, urbaine et rurale, y compris ce qui est acheté **pour le compte** des ménages par des tiers.
 
-Ce principe des dépenses faites pour le compte des ménages est la clé de voûte. Une large part des soins de santé américains est payée par les employeurs, via l'assurance maladie, ou par l'État, via Medicare et Medicaid. Le CPI ne voit que le reste à charge du patient ; le PCE compte la dépense totale, quelle qu'en soit la source de paiement. Résultat, la santé pèse environ deux fois plus dans le PCE que dans le CPI, tandis que le logement, à l'inverse, y pèse environ deux fois moins. Ce simple écart de pondération suffit à faire diverger les deux indices, comme on le verra sur le cas de mai 2026.
+Ce principe des dépenses faites pour le compte des ménages est la clé de voûte. Une large part des soins de santé américains est payée par les employeurs, via l'assurance maladie, ou par l'État, via Medicare et Medicaid. Les pondérations du CPI reflètent les dépenses à la charge des ménages, dont leurs primes d’assurance. Le PCE prend aussi en compte les dépenses engagées pour eux par des tiers. Résultat, la santé pèse environ deux fois plus dans le PCE que dans le CPI, tandis que le logement, à l'inverse, y pèse environ deux fois moins. Ce simple écart de pondération suffit à faire diverger les deux indices, comme on le verra sur le cas de mai 2026.
 
 <InfographicBars
   title="Le poids qui fait toute la différence"
@@ -28,7 +28,7 @@ Ce principe des dépenses faites pour le compte des ménages est la clé de voû
     { label: "Santé : PCE", value: 17, valueLabel: "~17 %", tone: "signal" },
     { label: "Santé : CPI", value: 8, valueLabel: "~8 %", tone: "amber" },
   ]}
-  note="Le PCE compte la santé payée par les employeurs et l'État ; le CPI, seulement le reste à charge."
+  note="Le PCE inclut les soins financés pour les ménages par l’employeur ou l’État."
   source="Sources : BEA, Federal Reserve Bank of Cleveland (comparaison CPI / PCE)."
   caption="Le logement domine le CPI, la santé pèse lourd dans le PCE. Ces deux poids opposés expliquent l'essentiel de l'écart entre les deux mesures. Sources : BEA, Fed de Cleveland."
 />
@@ -51,34 +51,34 @@ Le PCE ajoute une distinction qui lui est propre : le PCE market-based. Une part
 
 ## Les mesures robustes : trimmed mean et médiane
 
-Retirer l'alimentation et l'énergie est une façon grossière d'éliminer le bruit. Deux Réserves fédérales régionales proposent des filtres plus fins, spécifiques au PCE. La Fed de Dallas calcule le **trimmed mean PCE**, qui écarte chaque mois les composantes aux variations les plus extrêmes, dans le haut comme dans le bas de la distribution, plutôt que de toujours retirer les deux mêmes postes. La Fed de Cleveland publie la **médiane PCE**, la variation de la composante située au centre de la distribution. Ces mesures captent mieux la tendance durable, car elles ne sont pas polluées par un poste unique qui s'emballe.
+Retirer l'alimentation et l'énergie est une façon grossière d'éliminer le bruit. Deux Réserves fédérales régionales proposent des filtres plus fins, spécifiques au PCE. La Fed de Dallas calcule le **trimmed mean PCE**, qui écarte chaque mois les composantes aux variations les plus extrêmes, dans le haut comme dans le bas de la distribution, plutôt que de toujours retirer les deux mêmes postes. La Fed de Cleveland publie la **médiane PCE**, la variation au milieu de la distribution pondérée par les dépenses. Ces mesures captent mieux la tendance durable, car elles ne sont pas polluées par un poste unique qui s'emballe.
 
-Leur intérêt éclate quand elles divergent du core. En mai 2026, le core PCE ressort à [3,4 % sur un an](https://www.bea.gov/news/2026/personal-income-and-outlays-may-2026), son plus haut depuis octobre 2023, mais le [trimmed mean de Dallas tient à 2,35 %](https://www.dallasfed.org/research/pce) et la médiane de Cleveland à 2,83 %. Une partie de la hauteur du core PCE vient donc de composantes atypiques, et la tendance centrale est plus modérée que le chiffre vedette ne le suggère.
+En mai 2026, le core PCE ressort à [3,4 % sur un an](https://www.bea.gov/news/2026/personal-income-and-outlays-may-2026) dans le premier communiqué. Le [trimmed mean de Dallas est de 2,41 %](https://alfred.stlouisfed.org/release?rd=2026-06-25&rid=323) dans la publication du même jour. La série historique de Cleveland, consultée en décembre 2026, donne une médiane à 2,9 % pour mai. Les deux filtres situent l’inflation sous-jacente en deçà du core de la première publication.
 
 <InfographicBars
-  title="Ce que disent les mesures robustes (mai 2026)"
+  title="Quatre mesures de l’inflation PCE (mai 2026)"
   subtitle="Inflation PCE sur un an selon la mesure retenue, en %."
   max={4.2}
   items={[
     { label: "PCE total (headline)", value: 4.1, valueLabel: "4,1 %", tone: "amber" },
     { label: "Core PCE (hors alim. et énergie)", value: 3.4, valueLabel: "3,4 %", tone: "signal" },
-    { label: "Médiane PCE (Fed de Cleveland)", value: 2.83, valueLabel: "2,83 %", tone: "blue" },
-    { label: "Trimmed mean PCE (Fed de Dallas)", value: 2.35, valueLabel: "2,35 %", tone: "muted" },
+    { label: "Médiane PCE (Fed de Cleveland)", value: 2.9, valueLabel: "2,9 %", tone: "blue" },
+    { label: "Trimmed mean PCE (Fed de Dallas)", value: 2.41, valueLabel: "2,41 %", tone: "muted" },
   ]}
   note="Cible de la Fed : 2 % sur le PCE total."
   source="Sources : BEA, Federal Reserve Bank of Dallas, Federal Reserve Bank of Cleveland (mai 2026)."
-  caption="Plus on filtre les composantes extrêmes, plus l'inflation se rapproche de la cible : le trimmed mean à 2,35 % raconte une tendance de fond bien plus sage que le core PCE à 3,4 %. Sources : BEA, Fed de Dallas, Fed de Cleveland."
+  caption="PCE total, core et trimmed mean : publications du 25 juin. Médiane : série historique de Cleveland consultée en décembre 2026."
 />
 
 ## Mai 2026 : quand le core PCE dépasse le core CPI
 
-Le cas de mai 2026 condense la leçon. Le PCE total grimpe à 4,1 % sur un an, presque au niveau du [CPI headline de 4,2 %](https://www.bls.gov/news.release/cpi.nr0.htm), les deux tirés par la même flambée de l'énergie. Jusqu'ici, rien d'inhabituel. Mais sur le core, l'ordre s'inverse : le core PCE atteint 3,4 % quand le core CPI reste à 2,9 %. Le PCE, réputé courir sous le CPI, passe cette fois au-dessus.
+Le cas de mai 2026 condense la leçon. Le PCE total grimpe à 4,1 % sur un an, presque au niveau du [CPI headline de 4,2 %](https://www.bls.gov/news.release/archives/cpi_06102026.htm), les deux tirés par la même flambée de l'énergie. Jusqu'ici, rien d'inhabituel. Mais sur le core, l'ordre s'inverse : le core PCE atteint 3,4 % quand le core CPI reste à 2,9 %. Le PCE, réputé courir sous le CPI, passe cette fois au-dessus.
 
-L'explication tient entièrement aux pondérations. Le logement, qui pèse un tiers du CPI mais deux fois moins dans le PCE, refroidit depuis le pic de 2023 : sa décrue pèse donc lourdement à la baisse sur le core CPI, beaucoup moins sur le core PCE. À l'inverse, la santé, deux fois plus lourde dans le PCE, s'est mise à chauffer et pousse le core PCE vers le haut. Deux forces opposées, deux poids opposés, et un croisement des deux mesures. Qui ne lit que le gros titre du CPI conclut à une désinflation sous-jacente rassurante ; qui regarde le core PCE, celui qui compte pour la Fed, voit une inflation de fond plus tenace. Pour ne pas se tromper de fonction de réaction, il faut savoir lire les deux.
+Les pondérations expliquent une partie des écarts. Les périmètres et les prix retenus diffèrent également. Le logement, qui pèse un tiers du CPI mais deux fois moins dans le PCE, refroidit depuis le pic de 2023 : sa décrue pèse donc lourdement à la baisse sur le core CPI, beaucoup moins sur le core PCE. À l'inverse, la santé, deux fois plus lourde dans le PCE, s'est mise à chauffer et pousse le core PCE vers le haut. Deux forces opposées, deux poids opposés, et un croisement des deux mesures. Qui ne lit que le gros titre du CPI conclut à une désinflation sous-jacente rassurante ; qui regarde le core PCE, celui qui compte pour la Fed, voit une inflation de fond plus tenace. Pour ne pas se tromper de fonction de réaction, il faut savoir lire les deux.
 
 ## Lire le PCE en pratique
 
-Le rapport « Personal Income and Outlays » paraît vers la fin du mois, à 8 h 30 heure de l'Est, environ deux à trois semaines après le CPI du même mois : le PCE de mai 2026 a été publié le 26 juin 2026. La séquence de lecture efficace tient en quelques réflexes. Partir du core PCE, l'indicateur que la Fed cible en pratique, plutôt que du total, plus bruité par l'énergie. Croiser avec les mesures robustes, trimmed mean et médiane, pour voir si la hauteur du core vient de la tendance ou de quelques postes atypiques. Regarder le PCE market-based pour écarter les artefacts d'imputation. Et comparer avec le CPI du même mois, car l'écart entre les deux, surtout sur le core, révèle quelles composantes portent l'inflation.
+Le rapport « Personal Income and Outlays » paraît vers la fin du mois, à 8 h 30 heure de l'Est, environ deux à trois semaines après le CPI du même mois : le PCE de mai 2026 a été publié le 25 juin à 8 h 30 EDT. Partir du PCE total sur un an, auquel s’applique la cible de long terme de 2 %, puis regarder le core pour évaluer la persistance des hausses de prix. Croiser avec les mesures robustes, trimmed mean et médiane, pour voir si la hauteur du core vient de la tendance ou de quelques postes atypiques. Regarder le PCE market-based pour écarter les artefacts d'imputation. Et comparer avec le CPI du même mois, car l'écart entre les deux, surtout sur le core, révèle quelles composantes portent l'inflation.
 
 Ce chiffre n'a de sens que relié au reste de la mécanique monétaire. C'est sur sa trajectoire que la Fed cale ses taux, une fonction de réaction que l'on lit dans le [dot plot](/guides/lire-le-dot-plot-sep/) et dont les effets se déploient à travers le [bilan de la Fed](/guides/lire-h41-bilan-fed/) et la [liquidité du système](/guides/liquidite-tresor-dts-tga-rrp/). En mai 2026, la cause du sursaut est un choc d'offre énergétique venu du [conflit au Moyen-Orient et des tensions sur le détroit d'Ormuz](/posts/crise-ormuz-asie-impacts-economiques/), qui gonfle le total sans dénaturer la tendance de fond, laquelle se juge, elle, sur le core et les mesures robustes.
 
@@ -90,8 +90,8 @@ Bien lu, le PCE n'est pas un doublon du CPI mais son complément décisif. Le CP
 
 - [BEA, « Personal Income and Outlays, May 2026 »](https://www.bea.gov/news/2026/personal-income-and-outlays-may-2026) : PCE total +4,1 % sur un an (plus haut depuis avril 2023), core PCE +3,4 % (plus haut depuis octobre 2023), structure du rapport.
 - [BEA, Personal Consumption Expenditures Price Index](https://www.bea.gov/data/personal-consumption-expenditures-price-index) : définition, champ, formule chaînée de type Fisher, distinction PCE total, core et market-based.
-- [Federal Reserve Bank of Dallas, Trimmed Mean PCE Inflation Rate](https://www.dallasfed.org/research/pce) : mesure robuste écartant les composantes extrêmes, 2,35 % en mai 2026, méthodologie du trim.
-- [Federal Reserve Bank of Cleveland, Median PCE Inflation](https://www.clevelandfed.org/indicators-and-data/median-pce-inflation) : médiane PCE à 2,83 % en mai 2026, lecture de la tendance centrale.
+- [Federal Reserve Bank of Dallas, publication du 25 juin 2026 archivée par ALFRED](https://alfred.stlouisfed.org/release?rd=2026-06-25&rid=323) : trimmed mean de mai, 2,41 % sur douze mois.
+- [Federal Reserve Bank of Cleveland, Median PCE Inflation](https://www.clevelandfed.org/indicators-and-data/median-pce-inflation) : série historique consultée en décembre 2026, médiane de mai à 2,9 % sur douze mois.
 - [Federal Reserve Bank of Cleveland, « The CPI Versus the PCE Price Index »](https://www.clevelandfed.org/collections/infographics/2024/infogr-20241205-cpi-versus-pce-price-index) : différences de formule, de champ et de pondération, poids comparés du logement et de la santé, écart moyen d'environ 0,4 point depuis 2000.
 - [Federal Reserve Bank of Atlanta, « What Is PCE? Explaining the Fed's Preferred Inflation Measure »](https://www.atlantafed.org/what-we-study/inflation/2026/05/20/what-is-pce-explaining-the-feds-preferred-inflation-measure) : adoption du PCE comme cible en 2000 et 2012, cible de 2 % sur le PCE total.
-- [BLS, communiqué « Consumer Price Index, May 2026 »](https://www.bls.gov/news.release/cpi.nr0.htm) : CPI headline +4,2 % et core +2,9 % sur un an, points de comparaison avec le PCE du même mois.
+- [BLS, communiqué « Consumer Price Index, May 2026 »](https://www.bls.gov/news.release/archives/cpi_06102026.htm) : CPI headline +4,2 % et core +2,9 % sur un an, points de comparaison avec le PCE du même mois.

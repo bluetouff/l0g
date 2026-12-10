@@ -1,9 +1,9 @@
 ---
-title: "How to Read H.4.1: the Fed Balance Sheet, Line by Line"
+title: "The Fed’s H.4.1 Balance Sheet: Latest Release and Reading Guide"
 seoTitle: "Fed H.4.1 guide: reserves, TGA and reverse repos | l0g"
-description: "Read the Fed's assets, bank reserves, Treasury account, reverse repos and losses, with a reconciled numerical example and two explanatory diagrams."
+description: "Open the Fed’s latest H.4.1 release, then use Tables 5 and 1 to explain changes in assets, bank reserves, the Treasury account and reverse repos."
 pubDate: 2026-07-08T16:30:00+02:00
-updatedDate: 2026-11-11T12:00:00+01:00
+updatedDate: 2026-12-10T12:00:00+01:00
 sourceGuide: "lire-h41-bilan-fed"
 sourceUpdatedDate: 2026-11-11T12:00:00+01:00
 tags: ["macro", "central banks", "liquidity", "methodology"]
@@ -12,11 +12,13 @@ summary: "H.4.1 reports the accounts of the twelve Federal Reserve Banks. Table 
 draft: false
 ---
 
-A central bank's balance sheet links the assets it holds to the money and other liabilities issued against them. For the Federal Reserve, the starting document is **H.4.1**, normally published on Thursday at **4:30 p.m. New York time**, subject to the adjustments shown in the [official release calendar](https://www.federalreserve.gov/releases/h41/).
+Open the [Federal Reserve’s latest H.4.1 release](https://www.federalreserve.gov/releases/h41/Current/). Start with **Table 5** for the Fed’s consolidated Wednesday balance sheet. Use **Table 1** to trace the factors that affect bank reserves and keep weekly averages separate from Wednesday balances. The Fed usually publishes the release on Thursdays at 4:30 p.m. New York time, with exceptions listed in the [release calendar](https://www.federalreserve.gov/releases/h41/).
+
+In the [December 3, 2026 release](https://www.federalreserve.gov/releases/h41/20261203/), Table 5 puts total assets at **$6,737.773 billion** on Wednesday, December 2, up **$5.729 billion** from November 25. Bank reserves fell **$17.426 billion** to **$2,911.233 billion**. On the liability side, the Treasury General Account alone rose **$21.102 billion**. The increase in the Treasury’s cash balance helps reconcile a larger Fed balance sheet with fewer bank reserves. The Fed reports these amounts in millions of dollars. Here they are expressed in billions.
 
 Bank reserves belong on the liability side: they are balances the Fed owes to eligible depository institutions. They are distinct from banks' equity and from households' bank deposits. Reserves can increase while securities holdings fall if other liabilities shrink by more. The Fed's [balance-sheet guide](https://www.federalreserve.gov/monetarypolicy/bst_fedsbalancesheet.htm) sets out that accounting structure.
 
-**Checked on November 11, 2026:** the example uses the [November 5 release](https://www.federalreserve.gov/releases/h41/20261105/), including the Wednesday, November 4 observations. It was the most recent release listed in the calendar when this guide was revised. Its figures remain tied to that date; they are not a live balance-sheet counter.
+The line-by-line worked example below uses the [November 5, 2026 release](https://www.federalreserve.gov/releases/h41/20261105/), including the Wednesday, November 4 observations.
 
 ## Choose the table and observation convention
 
@@ -257,7 +259,7 @@ Table 1 reports a different change under a different convention. Reserve balance
 
 **Quantitative easing**, or QE, uses purchases to ease financial conditions. **Quantitative tightening**, or QT, reduces securities portfolios under the applicable sale or reinvestment decisions. Classifying a movement requires reading instructions from the **Federal Open Market Committee**, or FOMC, alongside the accounts. Lending, exchange rates and technical accounts also affect total assets.
 
-The [October 28, 2026 implementation note](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm), effective the following day, directs the Desk to roll over all Treasury principal payments at auction and reinvest all principal payments from agency securities into Treasury bills. When appropriate, it also permits bill purchases and, if needed, other short-maturity Treasury purchases to maintain ample reserves.
+The [December 9, 2026 implementation note](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm), effective December 10, directs the Desk to roll over Treasury principal payments at auction and reinvest principal payments from agency securities into Treasury bills. It also authorizes bill purchases and, if needed, purchases of other Treasuries with no more than three years to maturity to maintain ample reserves.
 
 Falling MBS holdings can therefore coexist with rising bill holdings. A change in portfolio composition is insufficient evidence of renewed QT. Purchases made to maintain reserve supply must likewise be read against their operational objective: a larger balance sheet alone does not establish a programme intended to lower long-term yields.
 
@@ -275,15 +277,19 @@ For every observation, retain the dated URL, table, exact line label, unit and c
 
 Quantities alone do not diagnose a funding shortage: their distribution across institutions and the rates actually traded matter as well. Our [repo-market and SOFR guide](/en/guides/read-repo-market-sofr/) adds that perspective. The [offshore dollar system](/en/analysis/eurodollars-the-offshore-dollar/) widens the perimeter beyond the United States. The [ECB balance-sheet guide](/en/guides/read-ecb-balance-sheet-target2/) shows how a different institutional structure uses the same accounting identity.
 
-## Sources and revision
+## Sources and revisions
+
+The **December 10, 2026** revision adds the official current-release link and explains the December 2 movements using the December 3 release. It also updates the portfolio instructions to the December 9 FOMC directive.
 
 The **November 11, 2026** revision checks amounts against the **November 5 release**, replaces the earlier October example, completes the liability reconciliation, and aligns the portfolio discussion with the **October 28 directive**. Wednesday observations, weekly averages and their respective changes remain separate.
 
 - [Fed, H.4.1 calendar and archives](https://www.federalreserve.gov/releases/h41/).
+- [Fed, December 3, 2026 release, Tables 1 and 5](https://www.federalreserve.gov/releases/h41/20261203/).
 - [Fed, November 5, 2026 release, tables and footnotes](https://www.federalreserve.gov/releases/h41/20261105/).
 - [Fed, scope of the release](https://www.federalreserve.gov/releases/h41/about.htm).
 - [Fed, guide to the balance-sheet tables](https://www.federalreserve.gov/monetarypolicy/bst_fedsbalancesheet.htm).
 - [Fed, liabilities and the Treasury account](https://www.federalreserve.gov/monetarypolicy/bst_frliabilities.htm).
+- [FOMC, December 9, 2026 implementation note](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a1.htm).
 - [FOMC, October 28, 2026 implementation note](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a1.htm).
 - [New York Fed, repo and reverse repo agreements](https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements).
 - [New York Fed, reverse-repo FAQ](https://www.newyorkfed.org/markets/rrp_faq.html).
