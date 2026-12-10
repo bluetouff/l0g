@@ -477,7 +477,9 @@
         "indexed": true,
         "google_canonical": "/en/guides/read-repo-market-sofr/",
         "referring_page": "/guides/lire-le-marche-du-repo-sofr/",
-        "approved_title": "SOFR and repo markets: rates, spreads and liquidity | l0g",
+        "approved_title": "SOFR–IORB spread: calculation and repo funding stress | l0g",
+        "decision_on": "2026-12-10",
+        "decision_note": "Le titre précise le spread SOFR–IORB, dont le calcul et un exemple daté ouvrent désormais le guide. Le titre approuvé le 15 octobre était « SOFR and repo markets: rates, spreads and liquidity | l0g ». Les relevés historiques conservent leur fenêtre d’origine. Ce correctif touche aussi le contenu et ne constitue pas un test de titre isolé.",
         "correction_served_at": null,
         "correction_recrawled_at": null
       }

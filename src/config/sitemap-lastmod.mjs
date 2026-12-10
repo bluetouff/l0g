@@ -23,13 +23,23 @@ function filesUnder(relativeDirectory, extensions = new Set(['.md', '.mdx'])) {
   return files.sort();
 }
 
-function loadCommittedModificationDates() {
+export function loadCommittedModificationDates(root = ROOT) {
+  const shallow = execFileSync('git', ['rev-parse', '--is-shallow-repository'], {
+    cwd: root,
+    encoding: 'utf8',
+  }).trim();
+  // A shallow boundary looks like a root commit and dates unchanged files.
+  if (shallow !== 'false') {
+    throw new Error('Un historique Git complet est nécessaire pour les dates lastmod du sitemap');
+  }
+
   const output = execFileSync(
     'git',
     [
       'log',
       '--format=@@%cI',
       '--name-only',
+      '--no-renames',
       '--',
       'src/pages',
       'src/content',
@@ -39,14 +49,14 @@ function loadCommittedModificationDates() {
       'src/components',
       'public',
     ],
-    { cwd: ROOT, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }
+    { cwd: root, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 }
   );
   const dates = new Map();
   let commitDate = '';
   for (const rawLine of output.split('\n')) {
     const line = rawLine.trim();
     if (line.startsWith('@@')) {
-      commitDate = line.slice(2);
+      commitDate = new Date(line.slice(2)).toISOString();
     } else if (line && commitDate && !dates.has(line)) {
       dates.set(line, commitDate);
     }

@@ -1,9 +1,73 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
-import { asiaHubContentSources, parseSitemapContentEntry, referenceEditorialLastmod, sitemapLastmod } from '../src/config/sitemap-lastmod.mjs';
+import { pathToFileURL } from 'node:url';
+import { asiaHubContentSources, loadCommittedModificationDates, parseSitemapContentEntry, referenceEditorialLastmod, sitemapLastmod } from '../src/config/sitemap-lastmod.mjs';
 import { treasuryBuybackReferenceFr, treasuryBuybackReferenceEn } from '../src/config/treasury-buyback-reference.ts';
+
+test("l’historique limité au SHA du build conserve les dates réelles sans télécharger les anciens blobs", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), 'l0g-lastmod-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const origin = join(directory, 'origin');
+  const checkout = join(directory, 'checkout');
+  const git = (cwd, args, env = process.env) => execFileSync('git', args, { cwd, env, encoding: 'utf8' }).trim();
+  const commit = (subject, date) => {
+    git(origin, ['add', '.']);
+    git(origin, ['-c', 'core.hooksPath=/dev/null', 'commit', '-qm', subject], {
+      ...process.env,
+      GIT_AUTHOR_DATE: date,
+      GIT_COMMITTER_DATE: date,
+    });
+    return git(origin, ['rev-parse', 'HEAD']);
+  };
+
+  git(directory, ['init', '-q', '--template=', '-b', 'main', origin]);
+  git(origin, ['config', 'user.name', 'Lastmod fixture']);
+  git(origin, ['config', 'user.email', 'lastmod@example.invalid']);
+  git(origin, ['config', 'commit.gpgSign', 'false']);
+  git(origin, ['config', 'uploadpack.allowFilter', 'true']);
+  git(origin, ['config', 'uploadpack.allowAnySHA1InWant', 'true']);
+  await mkdir(join(origin, 'src/pages'), { recursive: true });
+  await mkdir(join(origin, 'public'));
+  await writeFile(join(origin, 'src/pages/contact.astro'), 'Contact');
+  await writeFile(join(origin, 'src/pages/updated.astro'), 'Original');
+  await writeFile(join(origin, 'public/old.bin'), Buffer.from([1, 0, 2]));
+  commit('First import', '2026-12-01T11:00:00+01:00');
+  const deletedBlob = git(origin, ['rev-parse', 'HEAD:public/old.bin']);
+  git(origin, ['switch', '-qc', 'built']);
+  await writeFile(join(origin, 'public/transport.bin'), Buffer.from([3, 0, 4]));
+  const unrelatedCommit = commit('Independent binary transport', '2026-12-02T10:00:00Z');
+
+  git(origin, ['switch', '-q', 'main']);
+  await mkdir(join(origin, 'src/content/posts'), { recursive: true });
+  await writeFile(join(origin, 'src/content/posts/new.md'), 'New article');
+  await writeFile(join(origin, 'src/pages/updated.astro'), 'Revised');
+  await rm(join(origin, 'public/old.bin'));
+  const head = commit('Publish', '2026-12-10T12:13:46+01:00');
+
+  git(directory, ['clone', '-q', '--depth=1', '--no-tags', '--branch', 'main', pathToFileURL(origin).href, checkout]);
+  assert.throws(() => loadCommittedModificationDates(checkout), /historique Git complet/u);
+
+  git(checkout, ['fetch', '--no-tags', '--filter=blob:none', '--unshallow', 'origin', head]);
+  assert.equal(git(checkout, ['rev-parse', '--is-shallow-repository']), 'false');
+  const dates = loadCommittedModificationDates(checkout);
+  assert.equal(dates.get('src/pages/contact.astro'), '2026-12-01T10:00:00.000Z');
+  assert.equal(dates.get('src/pages/updated.astro'), '2026-12-10T11:13:46.000Z');
+  assert.equal(dates.get('src/content/posts/new.md'), '2026-12-10T11:13:46.000Z');
+  assert.equal(dates.has('public/transport.bin'), false);
+
+  for (const object of [deletedBlob, unrelatedCommit]) {
+    const result = spawnSync('git', ['cat-file', '-e', object], {
+      cwd: checkout,
+      env: { ...process.env, GIT_NO_LAZY_FETCH: '1' },
+    });
+    assert.ifError(result.error);
+    assert.ok(result.status > 0, 'un objet hors du périmètre a été téléchargé ou le contrôle a été interrompu');
+  }
+});
 
 for (const base of ['/publications/', '/en/publications/']) {
   test(`${base} gives paginated catalogue routes a source-backed lastmod`, () => {

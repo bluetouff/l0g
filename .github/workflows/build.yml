@@ -79,10 +79,18 @@ jobs:
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
-          # Only the checked commit is consumed; never fetch the binary built
-          # transport's history along with all branches and tags.
+          # The source history step fetches only the checked commit's
+          # history and excludes historical file contents.
           fetch-depth: 1
           persist-credentials: false
+
+      - name: Fetch source history for sitemap lastmod
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if test "$(git rev-parse --is-shallow-repository)" = true; then
+            git fetch --no-tags --filter=blob:none --unshallow origin "$GITHUB_SHA"
+          fi
+          test "$(git rev-parse --is-shallow-repository)" = false
 
       - name: Checkout append-only Black Box archive
         uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
@@ -183,6 +191,14 @@ jobs:
           test "$GITHUB_REF" = "refs/heads/main"
           git fetch --no-tags origin main:refs/remotes/origin/main
           test "$GITHUB_SHA" = "$(git rev-parse refs/remotes/origin/main)"
+
+      - name: Fetch source history for sitemap lastmod
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          if test "$(git rev-parse --is-shallow-repository)" = true; then
+            git fetch --no-tags --filter=blob:none --unshallow origin "$GITHUB_SHA"
+          fi
+          test "$(git rev-parse --is-shallow-repository)" = false
 
       - name: Fix deterministic build timestamp
         id: release_coordinates

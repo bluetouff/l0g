@@ -5,9 +5,9 @@ ogTitle: "Who really finances U.S. debt? Read the TIC data"
 description: "Use U.S. Treasury TIC flows and holdings without misreading custody bias. Track Japan, China, the UK, Belgium, the Caymans and foreign demand."
 summary: "TIC data are the U.S. Treasury's cross-border securities data. They show foreign holdings and flows into U.S. assets, including Treasuries. They are indispensable for reading who finances U.S. debt, but they are custody-based: securities are assigned to the country of the custodian, not necessarily to the final owner."
 pubDate: 2026-06-30T11:00:00+02:00
-updatedDate: 2026-09-08T14:47:23+02:00
+updatedDate: 2026-12-10
 sourceGuide: "lire-les-donnees-tic"
-sourceUpdatedDate: 2026-06-30T11:00:00+02:00
+sourceUpdatedDate: 2026-12-10
 tags: ["macro", "debt", "dedollarization"]
 category: fed
 draft: false
@@ -15,7 +15,7 @@ draft: false
 
 *The question returns at every [Treasury auction](/en/glossary/adjudication/) and every yield spike: if foreigners step back from U.S. debt, who buys, and at what yield? The reference source is the Treasury International Capital system. It tells how many Treasuries non-residents hold and where they are recorded. But it speaks in a language that must be learned: custody accounting, where Belgium can matter more than Saudi Arabia and a Cayman hedge fund can disappear into a domestic line.*
 
-## What TIC measures
+## The scope of TIC reporting
 
 Treasury International Capital is the set of reports maintained by the U.S. Treasury, with the New York Fed as agent, tracking portfolio capital movements between U.S. residents and non-residents. Two pieces matter for U.S. debt: monthly net purchases and sales of long-term U.S. securities by foreigners, and holdings data, especially the Major Foreign Holders table for Treasuries.
 
@@ -35,7 +35,9 @@ That last point matters for stability. [Federal Reserve research](https://www.fe
 
 Do not mix stock and flow. The holdings table gives a market-value stock at a date. Monthly flows show net purchases and sales. The two can diverge sharply because Treasury holdings are valued at market prices. If yields rise, bond prices fall and a country's reported holdings can decline even if it sold nothing.
 
-That is why headlines about a country “dumping Treasuries” often misread valuation effects. To judge appetite, compare the change in holdings with net monthly flows. The [Treasury release for March 2026, published on 18 May](https://home.treasury.gov/news/press-releases/sb0499), reports total net TIC inflows of **$182.7 billion** for February and **$150.7 billion** for March. These totals combine long-term securities, short-term securities and banking flows. They do not measure Treasury purchases alone; those require the separate bills, bonds and notes rows.
+The [March 2026 Treasury release, published May 18](https://home.treasury.gov/news/press-releases/sb0499), illustrates the different measures. Total net TIC inflows of **$150.7 billion** (line 30) combine long-term securities, short-term positions and banking flows. For Treasury notes and bonds, combine net private purchases of **$51.5 billion** (line 5) with net official sales of **$37.9 billion** (line 10) to get net purchases of **$13.6 billion**. Reported holdings of Treasury bills fell **$16.8 billion** (line 23). The published figures are not seasonally adjusted.
+
+Compare stocks and flows for the same instrument and month. Moves between custodians can shift the holdings attributed to a country. The Treasury also explains that [flows by country](https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/frequently-asked-questions-regarding/ticfaq2) can reflect where an intermediary executed the transaction for a customer based elsewhere.
 
 ## China, the UK and the shift away from official buyers
 
@@ -45,7 +47,7 @@ The second is the rise of custody centers and private buyers. In the [official a
 
 ## How to read TIC in practice
 
-The useful sequence is simple. Separate flows from holdings. Correct mentally for custody centers: Belgium, Luxembourg, Ireland, the Caymans and part of the UK are not straightforward national demand. Beware of valuation effects when yields move. Use the annual benchmark survey to refine the residency picture, while retaining the limits of custody-based attribution. TIC classifies investors by residency rather than nationality.
+The useful sequence is simple. Separate flows from holdings. Correct mentally for custody centers: Belgium, Luxembourg, Ireland, the Caymans and part of the UK are not straightforward national demand. Beware of valuation effects when yields move. Use the [annual benchmark survey](https://home.treasury.gov/data/treasury-international-capital-tic-system/us-liabilities-to-foreigners-from-holdings-of-us-securities) for its security-level reporting. Custody bias can persist when a foreign intermediary holds securities for a resident of another country. TIC classifies investors by residency rather than nationality.
 
 TIC should be read with the domestic side of debt ownership: the [Fed balance sheet](/en/guides/read-h41-fed-balance-sheet/), money-market funds, banks and now [stablecoin issuers buying T-bills](/en/guides/read-stablecoins-genius-act/). TIC gives the foreign window; it is not the full financing map.
 
@@ -57,6 +59,6 @@ The lesson is broader: transparency is not legibility. TIC gives precise numbers
 
 - [U.S. Treasury, Treasury International Capital system](https://home.treasury.gov/data/treasury-international-capital-tic-system): reporting architecture, custody basis and annual benchmark surveys.
 - [U.S. Treasury, Major Foreign Holders historical table](https://ticdata.treasury.gov/Publish/mfhhis01.txt): holdings by country, official and private totals, and the monthly history.
-- [U.S. Treasury, March 2026 TIC release](https://home.treasury.gov/news/press-releases/sb0499): February and March net flows and the official warning about custody-based attribution.
+- [U.S. Treasury, March 2026 TIC release](https://home.treasury.gov/news/press-releases/sb0499): lines 5, 10, 23 and 30 of the cross-border flows table, in billions of dollars, not seasonally adjusted.
 - [Congressional Research Service, *Foreign Holdings of Federal Debt*](https://www.congress.gov/crs-product/RS22331): foreign share of federal debt and the limits of assigning holdings by nationality.
 - [Federal Reserve, *The Cross-Border Trail of the Treasury Basis Trade*](https://www.federalreserve.gov/econres/notes/feds-notes/the-cross-border-trail-of-the-treasury-basis-trade-20251015.html): the estimated $1.4 trillion undercount of Cayman hedge-fund Treasury positions at the end of 2024.

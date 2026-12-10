@@ -1,10 +1,10 @@
 ---
-title: "How to Read the Repo Market: SOFR, the Rate Corridor and Reserve Scarcity"
-seoTitle: "SOFR and repo markets: rates, spreads and liquidity | l0g"
-description: "Understand Treasury repo, SOFR, the Fed’s policy rates and funding stress. Read spreads alongside collateral, market access and calendar effects."
-summary: "SOFR measures overnight Treasury repo funding. Read its construction, the Fed’s rate framework and the September 2019 stress episode, then compare spreads, trading volumes and access to central-bank facilities before diagnosing reserve scarcity."
+title: "The SOFR–IORB Spread and Repo Funding Pressure"
+seoTitle: "SOFR–IORB spread: calculation and repo funding stress | l0g"
+description: "Calculate SOFR minus IORB in basis points using a dated Fed example. Then check funding volumes, quarter-end effects and access to Fed repo operations."
+summary: "The SOFR–IORB spread compares the cost of overnight Treasury repo with the interest the Fed pays on reserve balances. Its size, persistence and distribution across repo trades help distinguish a temporary price move from broader funding pressure."
 pubDate: 2026-07-08T18:00:00+02:00
-updatedDate: 2026-10-15T14:39:00+02:00
+updatedDate: 2026-12-10T12:00:00+01:00
 sourceGuide: "lire-le-marche-du-repo-sofr"
 sourceUpdatedDate: 2026-10-15T14:39:00+02:00
 tags: ["macro", "central banks", "liquidity", "rates", "methodology"]
@@ -13,7 +13,11 @@ draft: false
 ---
 import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
-*Repo turns securities into short-term funding. This guide explains the transaction, SOFR’s construction and the Fed’s influence on overnight rates. The [September 2019 episode](https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html) shows why a rise in funding costs needs to be read alongside cash flows and intermediaries’ ability to lend.*
+The **SOFR–IORB spread** compares two overnight rates. SOFR, the Secured Overnight Financing Rate, measures the cost of borrowing cash against US Treasury securities. IORB is the interest the Fed pays on eligible institutions’ reserve balances. Subtract the IORB rate from SOFR for the same date and multiply the difference in percentage points by 100 to get basis points.
+
+On **September 30, 2024**, [SOFR was 4.96%](https://fred.stlouisfed.org/data/SOFR) and [IORB was 4.90%](https://www.federalreserve.gov/newsevents/pressreleases/monetary20240918a1.htm), both annualized rates. The spread was **4.96% − 4.90% = 0.06 percentage points, or +6 basis points**. Treasury-backed cash borrowing was more expensive than the interest earned on reserves. The spread was −6 basis points on September 27, +15 on October 1 and −5 on October 3, calculated from the same sources. Checking either side of quarter-end shows how quickly the sign can change.
+
+For a fresh calculation, match the effective date in the [New York Fed’s SOFR data](https://www.newyorkfed.org/markets/reference-rates/sofr) to the same date in the [Fed’s IORB series](https://fred.stlouisfed.org/series/IORB). SOFR normally appears on the following business day. If either observation is unavailable for the chosen date, the spread is unavailable for that date.
 
 ## Repo, the basic block of market funding
 
@@ -43,7 +47,7 @@ These are economic incentives with access conditions. They do not guarantee that
 
 ## Interpreting SOFR minus IORB
 
-A persistent rise in SOFR relative to IORB deserves investigation. It does not, by itself, identify a system-wide shortage of [bank reserves](/glossaire/reserves-bancaires/). Check whether the change affects the whole rate distribution, coincides with Treasury settlement or tax dates, and persists beyond a reporting date.
+A persistent rise in SOFR relative to IORB deserves investigation. Check whether funding costs rose across the rate distribution, whether the change coincided with Treasury settlement or tax dates and whether it outlasted the reporting date. Evidence of broader funding pressure is stronger when the rise persists across trades and days. The availability and distribution of [bank reserves](/glossaire/reserves-bancaires/) are part of that diagnosis.
 
 Access and balance-sheet costs also matter. A [New York Fed staff survey analysis](https://tellerwindow.newyorkfed.org/2026/05/14/surveys-suggest-improved-willingness-by-counterparties-to-use-standing-repo-operations/) finds that some counterparties require a spread above the standing-repo rate before using the facility. Respondents cite, among other factors, the inability to net those trades against customer activity. That helps explain why market rates can exceed a facility rate without every borrower immediately switching to the Fed.
 

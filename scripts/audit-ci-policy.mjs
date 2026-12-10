@@ -126,6 +126,22 @@ requireCondition(
     && [buildJob, validatePr].every((body) => /fetch-depth:\s*1/.test(body)),
   'les builds doivent utiliser un checkout peu profond sans aspirer les historiques binaires',
 );
+const sitemapHistoryStep = [
+  '      - name: Fetch source history for sitemap lastmod',
+  '        run: |',
+  '          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"',
+  '          if test "$(git rev-parse --is-shallow-repository)" = true; then',
+  '            git fetch --no-tags --filter=blob:none --unshallow origin "$GITHUB_SHA"',
+  '          fi',
+  '          test "$(git rev-parse --is-shallow-repository)" = false',
+].join('\n');
+requireCondition(
+  [buildJob, validatePr].every((body) => {
+    const position = body.indexOf(sitemapHistoryStep);
+    return position >= 0 && position < body.indexOf('npm run build:preflight');
+  }),
+  'le sitemap doit utiliser l’historique complet du seul SHA compilé, sans blobs historiques ni tags',
+);
 requireCondition(
   ['core.compression', 'pack.compression', 'pack.window', 'pack.depth']
     .every((key) => publicationJob.includes(`git config ${key} 0`))

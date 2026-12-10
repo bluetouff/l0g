@@ -3,59 +3,59 @@ title: "US debt: the awakening of the term premium"
 seoTitle: "US Treasury term premium: debt, yields and buyer risk | l0g"
 description: "The US term premium is positive again as federal debt and interest costs rise. See how Fed runoff, foreign demand and fiscal risk affect long-term yields."
 pubDate: 2026-07-13T15:22:00+02:00
-updatedDate: 2026-07-13T15:22:00+02:00
+updatedDate: 2026-12-10
 tags: ["macro", "debt", "rates", "us treasury", "risk"]
 draft: false
 sourceArticle: "dette-americaine-le-reveil-de-la-prime-de-terme"
-sourceUpdatedDate: 2026-07-07
+sourceUpdatedDate: 2026-12-10
 ---
 import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
-Some risks do not explode, they settle in. The US fiscal trajectory is one of them: slow, predictable, and for that very reason regularly ignored. Yet three developments converge in 2026 and deserve to be looked at together rather than separately. Debt crosses a historic threshold, the interest bill becomes a major spending item, and the market begins again to demand a premium to lend long term. This last point, technical in appearance, is the most important, because it touches the very price of the debt.
+The Congressional Budget Office projected in February 2026 that net interest would approach total federal discretionary spending by 2036. The cost of refinancing at ten years depends on expected short-term rates and on the term premium investors demand to hold longer-dated debt. A rising term premium can offset the effect of Fed rate cuts on long-term borrowing costs.
 
 ## The weight of the numbers
 
-Let us start with the base, relying on the projections of the Congressional Budget Office, Congress's independent budget body. The federal deficit for fiscal year 2026 is expected at $1.9 trillion, or 5.8% of gross domestic product, an unusual deficit level outside recession or war. Debt held by the public would go from 101% of GDP in 2026 to 120% in 2036, thus exceeding its previous record of 106%, reached in 1946 at the end of the Second World War.
+In its [February 2026 baseline](https://www.cbo.gov/publication/61882), the CBO projected a federal deficit of $1.9 trillion for fiscal year 2026, or 5.8% of GDP. In that projection, federal debt held by the public would rise from 101% of GDP in 2026 to 120% in 2036, above the 1946 level of 106%.
 
 <InfographicBars
-  title="The 1946 record, surpassed"
+  title="Federal debt in the 2036 projection"
   subtitle="Federal debt held by the public, as a percentage of GDP."
   items={[
     { label: "Post-war peak (1946)", value: 106, valueLabel: "106%", tone: "muted" },
-    { label: "Today (2026)", value: 101, valueLabel: "101%", tone: "signal" },
+    { label: "Projection (2026)", value: 101, valueLabel: "101%", tone: "signal" },
     { label: "Projection (2036)", value: 120, valueLabel: "120%", tone: "accent" },
   ]}
   note="The 2036 debt would exceed the post-war peak."
   source="Source: Congressional Budget Office, budget outlook 2026-2036."
-  caption="Debt held by the public, at **101%** of GDP in 2026, would exceed its 1946 record by 2036. Source: CBO."
+  caption="In the CBO’s February 2026 projection, debt held by the public exceeds its 1946 level by 2036."
 />
 
-The real regime change is elsewhere, in the interest bill. The [CBO](/en/glossary/cbo/) puts net interest at $1 trillion in 2026, or 3.3% of GDP, and projects it will reach $2.1 trillion, or 4.6% of GDP, in 2036. This interest now exceeds all defence spending, and would surpass total discretionary spending in 2038. In other words, a growing share of taxation serves not to fund services, but to pay creditors. It is the first gear: the higher debt and rates rise, the more the interest bill swells the deficit, which in turn feeds the debt.
+In the same baseline, net interest rises from $1 trillion in 2026 (3.3% of GDP) to $2.1 trillion in 2036 (4.6% of GDP). That puts it close to total federal discretionary spending, projected at 4.8% of GDP in 2036. As the Treasury refinances debt at higher rates, interest adds to the primary deficit, the gap between revenue and spending before interest.
 
 ## The term premium, that forgotten price of risk
 
 The yield on a ten-year bond breaks into two bricks. The first is the average of expected short rates over the security's life, what the Federal Reserve will do. The second is the [term premium](/en/glossary/prime-de-terme/), the extra yield an investor demands to tie up their money for a long time and bear the risk that rates, inflation or debt supply move unfavourably. The reference model, that of Adrian, Crump and Moench at the New York Federal Reserve, allows this premium to be estimated.
 
-And it has just woken up. Negative for the first time in the series in 2014, then staying zero or negative for a decade, the ten-year term premium has moved back into positive territory, around half a point in mid-2026, for the first time since 2023. At the end of April 2026, the model decomposed a ten-year yield of 4.45% into 3.72% of rate expectation and 0.73% of term premium.
+The [New York Fed’s monthly series](https://www.newyorkfed.org/medialibrary/media/research/data_indicators/acmPlot_data.csv) already showed a positive ten-year term premium at the end of October 2024. On April 30, 2026, the model fitted a ten-year yield of **4.45%**, with **3.73 percentage points** from expected short rates and **0.71 point** from the term premium.
 
 <InfographicBars
-  title="What a ten-year lender is paid"
-  subtitle="Decomposition of the 10-year Treasury yield, end April 2026, ACM model (New York Fed)."
+  title="The ten-year Treasury yield in the ACM model"
+  subtitle="Fitted yield and contributions in percentage points, April 30, 2026."
   items={[
     { label: "10-year yield", value: 4.45, valueLabel: "4.45%", tone: "signal" },
-    { label: "of which expected short rates", value: 3.72, valueLabel: "3.72%", tone: "muted" },
-    { label: "of which term premium", value: 0.73, valueLabel: "0.73%", tone: "accent" },
+    { label: "Expected short rates", value: 3.73, valueLabel: "3.73 pp", tone: "muted" },
+    { label: "Term premium", value: 0.71, valueLabel: "0.71 pp", tone: "accent" },
   ]}
-  note="The term premium stays below its 65-year median (1.41%): room to rise."
+  note="The components and total are rounded separately."
   source="Source: Federal Reserve Bank of New York, ACM model (Adrian, Crump, Moench)."
-  caption="The 10-year yield breaks down into expected rates (**3.72%**) and term premium (**0.73%**). This premium, back in positive territory, stays below its historical average. Source: New York Fed."
+  caption="The estimated premium was 0.71 point on April 30, 2026, against a month-end median of 1.39 points from June 1961 to April 2026. ACM series accessed December 10, 2026."
 />
 
-This point is decisive for two reasons. First, this level of 0.73 point stays modest against history, below the 1.41-point median over sixty-five years. The premium is therefore not at an extreme, it has simply turned positive again, which leaves room to rise if debt supply keeps swelling. Second, in a regime of positive term premium, Fed rate cuts no longer translate mechanically into an easing of long rates, because the premium can rise when rate expectation falls. The central bank's leverage over the real cost of the debt is thereby weakened.
+April’s estimated premium was below its historical median. It could rise if investors demand more compensation to absorb long-dated issuance. A Fed rate cut can then coincide with a flat or higher ten-year yield as the two components move independently.
 
 ## Who buys, now that the Fed and foreigners are retreating
 
-A price rises when demand weakens against supply. Yet the supply of Treasuries is abundant and the structure of demand is degrading. The Federal Reserve has stopped being a buyer with the end of quantitative tightening, a subject we treated in our coverage of the Fed's balance sheet under Warsh. Foreign holders, for their part, hold about $8.5 trillion of Treasuries, or 28 to 30% of the marketable debt, with Japan in the lead at $1.13 trillion, ahead of the United Kingdom and China. But while their holdings rise in dollars, their share is falling, because the debt grows faster than they do, a dynamic legible in the [TIC data](/en/guides/read-tic-data-us-debt/) and consistent with the gradual move of de-dollarisation.
+A price rises when demand weakens against supply. Yet the supply of Treasuries is abundant and the structure of demand is degrading. After ending quantitative tightening, the Fed [ordered purchases of Treasury bills to maintain ample bank reserves](https://www.federalreserve.gov/newsevents/pressreleases/monetary20251210a1.htm). Those purchases primarily support short maturities. Foreign holders, for their part, hold about $8.5 trillion of Treasuries, or 28 to 30% of the marketable debt, with Japan in the lead at $1.13 trillion, ahead of the United Kingdom and China. But while their holdings rise in dollars, their share is falling, because the debt grows faster than they do, a dynamic legible in the [TIC data](/en/guides/read-tic-data-us-debt/) and consistent with the gradual move of de-dollarisation.
 
 The clearest signal came from the agencies. In May 2025, Moody's stripped the United States of its last AAA rating, downgrading it to Aa1 and joining S&P and Fitch, citing gross debt of $36 trillion and an interest bill absorbing 18% of federal revenue. The thirty-year yield had then briefly exceeded 5%.
 
@@ -67,7 +67,7 @@ All these threads converge toward the same worry, [fiscal dominance](/en/glossar
 
 ## Why the worst is not written
 
-Rigour requires weighing the objections, and they are serious. The first is the exorbitant privilege of the dollar. The United States borrows in its own currency, which it issues, and therefore cannot default in the strict sense on debt denominated in dollars. The Treasury remains the safe-haven asset par excellence, bedrock of the global financial system, and the structural demand for safe dollar assets is immense. As long as this status holds, the tolerance threshold for US debt is higher than that of any other state.
+Rigour requires weighing the objections, and they are serious. The first is the exorbitant privilege of the dollar. Borrowing in dollars spares the United States from having to obtain foreign currency to service that debt. The [statutory debt ceiling](https://home.treasury.gov/policy-issues/financial-markets-financial-institutions-and-fiscal-service/debt-limit) can still constrain borrowing to meet obligations already incurred. The Treasury remains the safe-haven asset par excellence, bedrock of the global financial system, and the structural demand for safe dollar assets is immense. As long as this status holds, the tolerance threshold for US debt is higher than that of any other state.
 
 The second objection is that high debt does not mechanically entail a crisis. Japan has proven it for decades, with debt well above 200% of GDP without a major episode of distrust, because it is financed by abundant domestic savings. The third rests on the arithmetic of sustainability: as long as nominal growth exceeds the average interest rate paid on the debt, the debt-to-GDP ratio can stabilise without violent fiscal effort. Finally, the term premium, as we have seen, stays moderate, and auctions keep finding takers, with even a cautious return of foreign buyers in early 2026. The market has often wrongly announced the imminent revenge of the creditors.
 
@@ -81,7 +81,7 @@ The honest conclusion is measured. There is no programmed imminent crisis, and b
 
 ## Sources
 
-1. Congressional Budget Office, "The Budget and Economic Outlook: 2026 to 2036": 2026 deficit of $1.9 trillion (5.8% of GDP), net interest of $1 trillion in 2026 (3.3% of GDP) to $2.1 trillion in 2036 (4.6%), debt held by the public from 101% of GDP in 2026 to 120% in 2036, exceeding the 106% record of 1946, interest exceeding defence: https://www.cbo.gov/publication/62105
+1. [Congressional Budget Office, “The Budget and Economic Outlook: 2026 to 2036”](https://www.cbo.gov/publication/61882), February 2026. Chapter 1 covers debt and the deficit. Chapter 3 details the projections for net interest and discretionary spending.
 2. Federal Reserve Bank of New York, Treasury term premia (Adrian, Crump, Moench model): yield decomposition, premium back in positive territory: https://www.newyorkfed.org/research/data_indicators/term-premia-tabs
 3. FRED (Federal Reserve Bank of St. Louis), series THREEFYTP10, ten-year term premium: historical levels, turn negative in 2014, return to positive: https://fred.stlouisfed.org/series/THREEFYTP10
 4. Moody's Ratings, downgrade of the US sovereign rating from Aaa to Aa1, 16 May 2025: debt and interest bill cited, alignment with S&P and Fitch: https://ratings.moodys.com/ratings-news/443154

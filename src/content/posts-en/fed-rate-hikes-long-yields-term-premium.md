@@ -2,31 +2,35 @@
 title: Can a Fed rate hike bring long-term yields down?
 seoTitle: Can a Fed rate hike lower long-term Treasury yields? | l0g
 ogTitle: Why bond investors might welcome a Fed rate hike
-description: "Ahead of the September 16 FOMC, how rate hikes, the term premium and Treasury buybacks affect long yields. Fed, CME, BLS and Treasury data."
+description: "The Fed raised rates on September 16, 2026. Follow the ten-year Treasury yield through the decision and see how expectations and the term premium can pull it in either direction."
 tags: ["Federal Reserve", "Treasuries", "term premium", "inflation", "US debt", "Kevin Warsh", "Scott Bessent", "AI"]
 pubDate: "2026-09-14T11:17:01.997Z"
-updatedDate: "2026-09-14T11:17:01.997Z"
+updatedDate: "2026-12-10T11:15:10Z"
 draft: false
 sourceArticle: fed-hausses-taux-longs-prime-terme
 sourceUpdatedDate: "2026-09-14T11:17:01.997Z"
 ogImage: /illustrations/news/fed-taux-longs-v1.jpg
 ---
 
-*The Fed could raise its policy rate and still see ten-year Treasury yields fall. The key is what investors expect to happen next. A hike that reassures them about future inflation can make long bonds more attractive; one that signals a worsening problem can have the opposite effect. Ahead of the September 16 decision, the message about the years to come matters as much as the immediate rate change.*
+*A Fed rate hike can coincide with falling long-term yields when investors revise down the interest rates they expect over the coming years or accept less compensation for the risks of holding long bonds. The September 2026 meeting gives us a dated example of how quickly those yields can change direction.*
 
-The decision is approaching in an already uncomfortable market. The Federal Open Market Committee meets on **September 15–16**. Its target range remains **3.50–3.75%**, unchanged at the July 29 meeting. On Friday, September 11, Treasury's published curve showed **4.63% at two years, 4.96% at ten years and 5.35% at thirty years**. Those are nominal constant-maturity market yields, not coupons on a single bond and not live Monday quotes. <sup><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" aria-label="Source 1">[1]</a></sup> <sup><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm" aria-label="Source 2">[2]</a></sup> <sup><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve" aria-label="Source 9">[9]</a></sup>
+**September 16 decision.** The Fed [raised its target range by 25 basis points to 3.75–4.00%](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260916a.htm). The [ten-year constant-maturity Treasury yield](https://fred.stlouisfed.org/data/DGS10) was 5.00% on September 15, 5.01% on the 16th, 4.94% on the 17th and 5.01% on the 18th. These daily observations show a brief fall after the decision. Isolating the announcement’s effect would require accounting for other information that reached markets over the same period.
+
+The analysis below reconstructs the market’s starting point before the decision.
+
+Going into the **September 15–16** meeting, the Federal Open Market Committee’s target range was **3.50–3.75%**, unchanged at the July 29 meeting. On Friday, September 11, Treasury's published curve showed **4.63% at two years, 4.96% at ten years and 5.35% at thirty years**. Those are nominal constant-maturity market yields, not coupons on a single bond and not live Monday quotes. <sup><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" aria-label="Source 1">[1]</a></sup> <sup><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20260729a.htm" aria-label="Source 2">[2]</a></sup> <sup><a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?field_tdr_date_value=2026&type=daily_treasury_yield_curve" aria-label="Source 9">[9]</a></sup>
 
 The central bank sets the overnight price of money in a market where lending for longer already requires a higher return. It can raise the former without necessarily raising the latter. It can also leave the former alone and watch the latter climb.
 
 The apparent contradiction begins to disappear once two questions are separated: what does money cost today, and what return makes the next decade's risks worth taking?
 
-## Wednesday's decision is only part of Wednesday's information
+## Market expectations before the decision
 
-The **CME FedWatch** table, timestamped **September 14, 2026, at 06:00:36 Chicago time (11:00:36 UTC)**, assigns an **86.5% probability** to a 25-basis-point hike at the September 16 meeting and **13.5%** to an unchanged range. The hike outcome is a 3.75–4.00% target range. This is a dated market snapshot and can change before the decision. <sup><a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" aria-label="Source 3">[3]</a></sup>
+The **CME FedWatch** table, timestamped **September 14, 2026, at 06:00:36 Chicago time (11:00:36 UTC)**, assigned an **86.5% probability** to a 25-basis-point hike at the September 16 meeting and **13.5%** to an unchanged range. The hike scenario implied a 3.75–4.00% target range. <sup><a href="https://www.cmegroup.com/markets/interest-rates/cme-fedwatch-tool.html" aria-label="Source 3">[3]</a></sup>
 
 CME derives these probabilities from federal funds futures prices. Its methodology uses the monthly average effective overnight rate and policy moves in multiples of 25 basis points. The figures reflect market prices and modelling assumptions, rather than a survey of economists or a count of FOMC members’ intentions. <sup><a href="https://www.cmegroup.com/articles/2023/understanding-the-cme-group-fedwatch-tool-methodology.html" aria-label="Source 25">[25]</a></sup>
 
-In this observation, a hike is widely anticipated. Delivering it would therefore reveal less than an entirely unexpected tightening. Investors would also react to the accompanying explanation, the persistence of inflation and the likely sequence of decisions after September.
+By that morning, markets widely anticipated a hike. Delivering it would therefore reveal less than an entirely unexpected tightening. Investors would also react to the accompanying explanation, the persistence of inflation and the likely sequence of decisions after September.
 
 **One basis point is one hundredth of a percentage point.** A 25-basis-point increase would move the range to 3.75–4.00%. It would not mechanically move the ten-year yield from 4.96% to 5.21%. That calculation throws away the very information that matters: the market is pricing far more than Wednesday's overnight rate.
 
@@ -44,7 +48,7 @@ Nor does the Fed produce oil. Raising interest rates cannot immediately restore 
 
 That creates a genuine trade-off. A temporary disruption can justify patience. Evidence of lasting propagation can justify tighter policy. Neither one monthly print nor the oil price alone determines which description is right.
 
-## What a ten-year bond pays investors for
+## Expected short rates and the term premium
 
 Buying a ten-year bond means comparing it with alternatives. An investor could instead keep rolling short-dated instruments. They could hold a different asset. They could demand a higher return for taking risks that currently seem poorly rewarded.
 
@@ -227,7 +231,7 @@ Multiplying the entire debt stock by a change in the ten-year yield would theref
 
 Future debt supply can nevertheless affect today's yields. Investors price the risk they expect to absorb, not just the bonds being sold this afternoon. Yet a large borrowing requirement is not evidence that nobody wants Treasuries. It may mean buyers require a higher return. That is less dramatic than a buyers' strike, but economically important.
 
-## What Treasury buybacks do
+## Treasury buybacks and market liquidity
 
 On **August 19**, Treasury announced larger liquidity-support buybacks in the nominal **10–20-year and 20–30-year** sectors. Effective **September 9**, the $2 billion operation cap would become **at least $4 billion**, through the November 4 quarterly refunding. The announcement concerns maximum operation size, not a guaranteed minimum amount of purchases. <sup><a href="https://home.treasury.gov/news/press-releases/sb0607" aria-label="Source 21">[21]</a></sup>
 
@@ -281,7 +285,7 @@ An immediate fall in the ten-year yield would not, by itself, establish that cre
 
 The answer to the headline is therefore **yes, it is possible**. Higher short rates can lower long yields by changing expectations and the risks investors are willing to carry. They cannot give the Fed unrestricted control over the ten-year yield or erase Treasury's financing constraints.
 
-Wednesday’s press conference must help investors understand what comes next. Money can become more expensive overnight while investors require less to lend for a decade. That only works when the tightening makes the future look sufficiently less uncertain.
+After a decision, the rate statement and press conference help investors assess the path ahead. Even then, other news can move the ten-year yield before the next daily observation.
 
 
 ## Further reading
