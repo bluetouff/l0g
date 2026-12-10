@@ -844,6 +844,18 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
   {"slug": "financement-sans-recours", "sigle": "Non-recourse financing", "nom": "Lending against a project’s own cash flows and assets", "def": "Financing repaid primarily or exclusively from a project’s cash flows and assets, with lender recourse limited to that perimeter rather than shareholders’ general assets. Guarantees, exceptions and sponsor undertakings require examination of the contracts and applicable law. Lenders remain exposed to the project’s economic performance.", "guide": "/en/analysis/us-rare-earth-magnets-gm-vac-offtake-risk/", "sectionTitle": "Banking & balance-sheet management", "accent": "var(--color-topic-blue)", "robots": "noindex,follow", "atlas": {"articles": [{"label": "GM, VAC and financing the Sumter magnet factory", "href": "/en/analysis/us-rare-earth-magnets-gm-vac-offtake-risk/", "kind": "article"}], "sources": [{"label": "World Bank, Project Finance: Key Concepts", "href": "https://ppp.worldbank.org/financing/project-finance-concepts", "kind": "source"}], "related": ["offtake", "collateral"]}},
   {"slug": "forbearance", "sigle": "Forbearance", "nom": "Temporary suspension of specified lender remedies", "def": "An agreement under which lenders temporarily refrain from exercising specified remedies for identified defaults, subject to agreed conditions. e-VAC’s September 2026 agreement covers specified events of default while leaving the loan’s maturity and principal unchanged. The contractual scope and forbearance period determine the protection provided.", "guide": "/en/analysis/us-rare-earth-magnets-gm-vac-offtake-risk/", "sectionTitle": "Banking & balance-sheet management", "accent": "var(--color-topic-blue)", "robots": "noindex,follow", "atlas": {"articles": [{"label": "GM, VAC and financing the Sumter magnet factory", "href": "/en/analysis/us-rare-earth-magnets-gm-vac-offtake-risk/", "kind": "article"}], "sources": [{"label": "VAC / SEC, 2026 interim accounts, Note 19", "href": "https://www.sec.gov/Archives/edgar/data/1385849/000106299326005306/exhibit99-2.htm", "kind": "source"}], "related": ["covenant"]}},
   {
+    slug: 'cds', sigle: 'CDS', nom: 'Credit default swap',
+    def: 'A derivative in which a protection buyer pays a premium for a contingent payment if a specified credit event affects a borrower. The premium reflects how the market prices credit risk, among other factors such as liquidity. Its conversion to a default probability depends on assumptions about recovery and the pricing model.',
+    guide: '/en/analysis/fed-ai-credit-coreweave-oracle/',
+    sectionTitle: 'Markets & clearing', accent: 'var(--color-topic-blue)', robots: 'noindex,follow',
+    atlas: {
+      intuition: 'Protection against an issuer’s default has its own market price.',
+      articles: [{ label: 'The Fed raised rates. Who still lends to AI?', href: '/en/analysis/fed-ai-credit-coreweave-oracle/', kind: 'article' }],
+      sources: [{ label: 'BIS Data Portal, credit default swaps', href: 'https://data.bis.org/help/glossary?item=Credit+default+swaps', kind: 'source' }],
+      related: ['sofr'],
+    },
+  },
+  {
     slug: 'sofr', sigle: 'SOFR', nom: 'Secured Overnight Financing Rate',
     def: 'A rate published by the Federal Reserve Bank of New York measuring the cost of overnight cash borrowing secured by US Treasury securities. Term SOFR is a forward-looking benchmark for specified tenors derived from SOFR futures markets. A loan adds its contractual margin to the applicable reference rate.',
     guide: '/en/analysis/nebius-citi-364-day-gpu-credit/',

@@ -1520,7 +1520,11 @@ for (const [entry, href] of [
   assert.deepEqual(entry.atlas.related, ['wafer']);
 }
 assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('qualification-industrielle')), 'noindex,follow');
-assert.equal(glossaryAtlasEnBySlug.size, 480, 'Taille du corpus bilingue');
+assert.equal(glossaryAtlasEnBySlug.size, 481, 'Taille du corpus bilingue');
+assert.equal(glossaryEntries.find(item => item.slug === 'cds')?.guide, '/posts/fed-credit-ia-coreweave-oracle/');
+const cdsEn = glossaryAtlasEnBySlug.get('cds');
+assert.equal(cdsEn?.guide, '/en/analysis/fed-ai-credit-coreweave-oracle/');
+assert.equal(englishGlossaryRobots(cdsEn), 'noindex,follow');
 for (const [entry, article] of [
   [glossaryEntries.find(item => item.slug === 'chief-compliance-officer'), '/posts/nvidia-retour-jensen-huang-controle-conseil/'],
   [glossaryAtlasEnBySlug.get('chief-compliance-officer'), '/en/analysis/nvidia-jensen-huang-return-board-oversight/'],
