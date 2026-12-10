@@ -1123,6 +1123,7 @@ const rawGlossarySections: GlossarySourceSection[] = [
       {"sigle": "Erreur standard", "nom": "Incertitude estimée d’un résultat statistique", "def": "Mesure de l’incertitude d’une estimation statistique, exprimée dans la même unité que cette estimation. Le tableau 1 de l’étude de Bastani et ses collègues utilise des erreurs standards robustes regroupées par classe. La dispersion des scores individuels et les bornes d’un intervalle de confiance à 95 % correspondent à d’autres mesures.", "guide": "/posts/ia-apprentissage-juniors/"},
       {"sigle": "Continuité de service", "nom": "Maintien ou rétablissement d’une fonction utile", "def": "Capacité à maintenir ou rétablir une fonction utile pendant et après une perturbation, dans le périmètre prévu. Elle repose sur les personnes, les équipements, les procédures et les dépendances envers les partenaires. Son évaluation suit le service rendu aux utilisateurs, au-delà du fonctionnement de chaque composant pris séparément.", "guide": "/posts/blackout-heures-autonomie-financement/"},
       {"sigle": "Acquéreur de paiements", "nom": "Prestataire de paiement du commerçant", "def": "Prestataire qui traite les opérations par carte pour le commerçant et intervient dans le versement des fonds. Dans le circuit hors ligne décrit par la Riksbank, il reçoit les transactions conservées par le terminal à la reconnexion, paie le commerçant et est réglé par l’émetteur de la carte. Le calendrier de versement dépend des conditions applicables.", "guide": "/posts/blackout-heures-autonomie-financement/"},
+      { sigle: 'Contrôle d’âge', nom: 'Vérification, estimation ou inférence d’un âge', def: 'Ensemble de méthodes utilisées pour établir un âge ou déterminer si une personne atteint un seuil. Un justificatif peut servir à vérifier une date de naissance. Une estimation utilise des caractéristiques observées, tandis qu’une inférence s’appuie sur des informations déjà disponibles. Le choix de la méthode influe sur les erreurs près du seuil et les données personnelles nécessaires.', guide: '/posts/australie-reseaux-sociaux-mineurs-evaluation/' },
       { sigle: 'ZKP', nom: 'Preuve à divulgation nulle de connaissance', def: 'Méthode cryptographique permettant de démontrer la validité d’un énoncé sans révéler l’information secrète utilisée pour l’établir, au-delà de l’énoncé lui-même. Sa portée dépend de l’énoncé vérifié et du protocole. Elle ne certifie pas automatiquement la fiabilité d’une mesure biométrique ou le droit d’autoriser un paiement.', guide: '/posts/world-id-finance-preuve-humanite/' },
       { sigle: 'Calcul multipartite', nom: 'Secure multiparty computation (MPC)', def: 'Famille de protocoles permettant à plusieurs parties de calculer ensemble un résultat à partir de données privées sans se communiquer leurs données d’entrée complètes. La confidentialité dépend du modèle de sécurité, notamment des participants compromis admis. La répartition des calculs ne prouve pas, à elle seule, l’indépendance des opérateurs.', guide: '/posts/world-id-finance-preuve-humanite/' },
       {"sigle": "RTO", "nom": "Objectif de temps de reprise", "def": "Durée maximale d’indisponibilité retenue pour une ressource informatique avant un effet jugé inacceptable sur les autres ressources ou sur l’activité. Cet objectif de préparation doit normalement laisser, dans la durée tolérable pour le processus métier, le temps nécessaire au retraitement des données. Un délai obtenu lors d’un essai dépend de son scénario et de son périmètre.", "guide": "/posts/apres-cyberattaque-08-prix-reprise/"},
@@ -1175,7 +1176,7 @@ export const slugifyGlossary = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const glossaryUpdatedIso = '2026-12-03';
+export const glossaryUpdatedIso = '2026-12-10';
 
 const seenSlugs = new Map<string, number>();
 const glossaryReferenceCandidateSet = new Set(glossaryReferenceCandidateSlugs);
@@ -1418,6 +1419,13 @@ const treasuryRelated = [
 ];
 
 const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
+  'controle-d-age': {
+    articles: [{ label: 'Australie, réseaux sociaux et limite des 16 ans', href: '/posts/australie-reseaux-sociaux-mineurs-evaluation/', kind: 'article' }],
+    sources: [
+      { label: 'eSafety, guide de la limite d’âge', href: 'https://www.esafety.gov.au/sites/default/files/2025-09/eSafety-SMMA-Regulatory-Guidance.pdf', kind: 'source' },
+      { label: 'OAIC, protection des données dans le contrôle d’âge', href: 'https://www.oaic.gov.au/__data/assets/pdf_file/0025/257146/OAIC-SMMA-Privacy-Guidance.pdf', kind: 'source' },
+    ],
+  },
   "or-non-alloue": {
     articles: [{ label: "L’or argentin envoyé à Londres et le prix de sa couverture", href: "/posts/or-argentin-londres-couverture-bcra/", kind: 'article' }],
     sources: [{ label: "FMI, classement de l’or monétaire", href: "https://www.elibrary.imf.org/display/book/9781484304228/ch002.xml", kind: 'source' }],

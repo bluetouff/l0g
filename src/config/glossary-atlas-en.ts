@@ -210,6 +210,18 @@ const uraniumGuide: GlossaryGraphLink = { label: 'Reading the uranium market', h
 
 export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
   {
+    slug: 'controle-d-age', sigle: 'Age assurance', nom: 'Verifying, estimating or inferring age',
+    def: 'Methods used to establish a person’s age or decide whether they meet an age threshold. Verification may use evidence of a date of birth. Estimation uses observed characteristics, while inference draws on information already available. The choice of method affects errors near the threshold and the personal data needed to reach a decision.',
+    guide: '/en/analysis/australia-social-media-age-restrictions-evaluation/', sectionTitle: 'Digital economy & data', accent: 'var(--color-signal)',
+    atlas: {
+      articles: [{ label: 'Australia’s under-16 social media restrictions', href: '/en/analysis/australia-social-media-age-restrictions-evaluation/', kind: 'article' }],
+      sources: [
+        { label: 'eSafety, Social Media Minimum Age Regulatory Guidance', href: 'https://www.esafety.gov.au/sites/default/files/2025-09/eSafety-SMMA-Regulatory-Guidance.pdf', kind: 'source' },
+        { label: 'OAIC, Social Media Minimum Age Privacy Guidance', href: 'https://www.oaic.gov.au/__data/assets/pdf_file/0025/257146/OAIC-SMMA-Privacy-Guidance.pdf', kind: 'source' },
+      ],
+    },
+  },
+  {
     slug: 'reserves-obligatoires', sigle: 'Minimum reserves', nom: 'ECB minimum reserve requirements',
     def: 'The minimum average balance a covered euro area credit institution must hold at its national central bank during a maintenance period. The positive ratio on qualifying deposits and debt securities was 1% as of 19 November 2026. A €100,000 allowance applies to the requirement. Required reserves have earned 0% since 20 September 2023.',
     guide: '/en/guides/read-ecb-balance-sheet-target2/',
