@@ -1,0 +1,217 @@
+---
+interface Props {
+  lang?: 'fr' | 'en';
+  variant: 'timing' | 'support';
+}
+
+const { lang = 'fr', variant } = Astro.props;
+const timing = {
+  fr: {
+    title: 'Monarch, du chantier aux redevances',
+    description: 'Nscale engage des dépenses de personnel, de construction et de matériel avant de livrer chaque tranche de capacité. Après acceptation de la tranche, les prestations commencent et Anthropic doit les payer. Un retard peut repousser la facturation.',
+    stages: [
+      { title: 'Nscale engage les fonds', detail: 'Personnel, chantier, GPU' },
+      { title: 'Tranche livrée et acceptée', detail: 'Mise en service possible' },
+      { title: 'Anthropic paie le service', detail: 'Redevances de calcul' },
+    ],
+    consequence: 'Un retard peut repousser le début de la facturation.',
+    caption: 'Monarch, novembre–décembre 2026. Le contrat et le prospectus placent l’acceptation de la tranche avant le démarrage des prestations. L’ordre des étapes illustre le contrat, sans durée à l’échelle.',
+  },
+  en: {
+    title: 'From construction to fees at Monarch',
+    description: 'Nscale faces staffing, construction and hardware costs before it delivers each tranche of capacity. Service starts after acceptance, and Anthropic owes the fees. Delays can push back billing.',
+    stages: [
+      { title: 'Nscale spends upfront', detail: 'Staff, construction, GPUs' },
+      { title: 'Delivery and acceptance', detail: 'Capacity can enter service' },
+      { title: 'Anthropic pays for service', detail: 'Compute fees' },
+    ],
+    consequence: 'A delay can push back the start of billing.',
+    caption: 'Monarch, November–December 2026. The contract and Nscale’s prospectus describe service starting after acceptance of each tranche. The diagram shows the contractual sequence. Time is not to scale.',
+  },
+} as const;
+
+const support = {
+  fr: {
+    title: 'Deux soutiens possibles de Nvidia',
+    description: 'Nscale a annoncé une souscription supplémentaire de Nvidia, pour un milliard de dollars à une émission de titres de Nscale, dont la clôture reste à confirmer. Bloomberg rapporte qu’une garantie de Nvidia au prêteur du prêt relais de Monarch est envisagée. Le premier montage apporterait des fonds à Nscale à la clôture. Le second couvrirait le risque du prêteur selon le contrat, si un accord est signé.',
+    branches: [
+      { title: '1 Md$ annoncé', terms: 'Émission de Nscale', status: 'Clôture à confirmer', condition: 'Si l’émission se clôt', effect: 'Nscale reçoit les fonds' },
+      { title: 'Garantie envisagée', terms: 'Prêt relais de Monarch', status: 'Selon Bloomberg', condition: 'Si un accord est signé', effect: 'Protection du prêteur' },
+    ],
+    caption: 'Nvidia et Nscale, septembre–décembre 2026. L’apport annoncé irait à Nscale à la clôture. La garantie rapportée servirait au prêteur du projet Monarch, selon des conditions qui restent à obtenir.',
+  },
+  en: {
+    title: 'Two ways Nvidia could provide support',
+    description: 'Nscale announced that Nvidia would subscribe an additional one billion dollars to a securities issue. Closing remains unconfirmed. Bloomberg reports that Nvidia could guarantee a bridge loan for Monarch. The subscription would fund Nscale at closing. A signed guarantee would cover the lender on the agreed terms.',
+    branches: [
+      { title: '$1bn announced', terms: 'Nscale securities issue', status: 'Closing unconfirmed', condition: 'If the issue closes', effect: 'Nscale receives funds' },
+      { title: 'Possible guarantee', terms: 'Monarch bridge loan', status: 'Reported by Bloomberg', condition: 'If a deal is signed', effect: 'Protection for the lender' },
+    ],
+    caption: 'Nvidia and Nscale, September–December 2026. The announced investment would fund Nscale at closing. The reported guarantee would protect the lender on the Monarch project. The terms remain undisclosed.',
+  },
+} as const;
+
+const icons = {
+  construction: 'M-14 11H14 M-11 11V-9H-3V11 M-7-9V-14H9L14-9H-3 M-9-5H-5 M-9-1H-5 M-9 3H-5 M9-9V1h3v3h-5V1h2 M0 11V6h5v5',
+  acceptance: 'M-14-12H5V12H-14Z M-10-7H-2 M-10-2H-2 M-10 3H-5 M7-3l7 3v6c0 3-3.1 6-7 8-3.9-2-7-5-7-8V0Z M3.5 5.5l2.4 2.3L10.5 3',
+  fee: 'M-13-10H13V8H-13Z M-10-6q3 0 3-3 M7-9q0 3 3 3 M-10 4q3 0 3 3 M7 7q0-3 3-3 M3-1a3 3 0 1 1-6 0 3 3 0 1 1 6 0 M-9 12H12',
+  chip: 'M-9-9H9V9H-9Z M-4-4H4V4H-4Z M-5-9v-4 M0-9v-4 M5-9v-4 M-5 9v4 M0 9v4 M5 9v4 M-9-5h-4 M-9 0h-4 M-9 5h-4 M9-5h4 M9 0h4 M9 5h4',
+  issue: 'M-11-12H3l6 6V12h-20Z M3-12v6h6 M-7-4h5 M-7 0h5 M-7 4h3 M7 1a5 5 0 1 1 0 10 5 5 0 1 1 0-10 M7 4v4 M5 6h4',
+  lender: 'M-14-6 0-13 14-6H-14Z M-11-2v8 M-5-2v8 M1-2v8 M-13 9H3 M-15 12H3 M10-2l5 2v5c0 3-2.1 5.1-5 7-2.9-1.9-5-4-5-7V0Z M7.7 4.7l1.5 1.5L12 3.4',
+};
+
+const stageIcons = [icons.construction, icons.acceptance, icons.fee];
+const branchIcons = [icons.issue, icons.lender];
+const copy = variant === 'timing' ? timing[lang] : support[lang];
+const sourceIds = variant === 'timing' ? ['S01', 'S03', 'S04', 'S07'] : ['S03', 'S05', 'S06'];
+const number = variant === 'timing' ? '01' : '02';
+const figureId = `nv-monarch-${variant}-${lang}`;
+---
+
+<figure class="monarch-finance" id={figureId}>
+  {(['wide', 'narrow'] as const).map(layout => {
+    const narrow = layout === 'narrow';
+    const width = narrow ? 340 : 592;
+    const height = variant === 'timing' ? (narrow ? 280 : 236) : 278;
+    const middle = width / 2;
+    const id = `${figureId}-${layout}`;
+    return (
+      <div class:list={['scene', layout]}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" style="height:auto" viewBox={`0 0 ${width} ${height}`} role="img" aria-labelledby={`${id}-title ${id}-desc`} xml:lang={lang} data-variant={layout}>
+          <title id={`${id}-title`}>{copy.title}</title>
+          <desc id={`${id}-desc`}>{copy.description}</desc>
+          <rect class="frame" x=".6" y=".6" width={width - 1.2} height={height - 1.2} rx="5" />
+          <text class="heading" x="16" y="29">{copy.title}</text>
+          <path class="rule" d={`M16 43H${width - 16}`} />
+          {variant === 'timing' ? (() => {
+            const stages = timing[lang].stages;
+            const xPositions = narrow ? [40, 40, 40] : [102, 296, 490];
+            const yPositions = narrow ? [77, 146, 215] : [106, 106, 106];
+            const noteY = height - 31;
+            return (
+              <>
+                <g class="sequence">
+                  {narrow ? (
+                    <>
+                      <path class="connector amber" d="M40 101V121m-4-5 4 5 4-5" />
+                      <path class="connector signal" d="M40 170V190m-4-5 4 5 4-5" />
+                    </>
+                  ) : (
+                    <>
+                      <path class="connector amber" d="M131 106H266m-5-4 5 4-5 4" />
+                      <path class="connector signal" d="M325 106H460m-5-4 5 4-5 4" />
+                    </>
+                  )}
+                  {stages.map((stage, index) => {
+                    const x = xPositions[index];
+                    const y = yPositions[index];
+                    const textX = narrow ? 72 : x;
+                    return (
+                      <g class:list={['stage', index === 0 ? 'amber' : 'signal']}>
+                        <circle class="icon-guide" cx={x} cy={y} r={narrow ? 20 : 24} />
+                        <path class="icon" d={stageIcons[index]} transform={`translate(${x} ${y})`} />
+                        <g text-anchor={narrow ? 'start' : 'middle'}>
+                          <text class="label" x={textX} y={narrow ? y - 3 : y + 49}>{stage.title}</text>
+                          <text class="minor" x={textX} y={narrow ? y + 15 : y + 68}>{stage.detail}</text>
+                        </g>
+                      </g>
+                    );
+                  })}
+                </g>
+                <path class="rule" d={`M16 ${noteY}H${width - 16}`} />
+                <text class="note" x="16" y={noteY + 17}>{timing[lang].consequence}</text>
+              </>
+            );
+          })() : (() => {
+            const locations = narrow ? [87, 253] : [157, 435];
+            return (
+              <>
+                <g class="signal">
+                  <path class="icon" d={icons.chip} transform={`translate(${middle} 64)`} />
+                  <text class="label" x={middle} y="92" text-anchor="middle">Nvidia</text>
+                </g>
+                <path class="connector amber dotted" d={`M${middle} 100V111H${locations[0]}V126 M${middle} 111H${locations[1]}V126`} />
+                <path class="connector amber" d={`M${locations[0] - 4} 121l4 5 4-5M${locations[1] - 4} 121l4 5 4-5`} />
+                {support[lang].branches.map((branch, index) => {
+                  const x = locations[index];
+                  return (
+                    <g class="branch" text-anchor="middle">
+                      <path class="icon amber" d={branchIcons[index]} transform={`translate(${x} 143)`} />
+                      <text class="label branch-title" x={x} y="177">{branch.title}</text>
+                      <text class="minor" x={x} y="195">{branch.terms}</text>
+                      <text class="minor status" x={x} y="213">{branch.status}</text>
+                      <path class="rule" d={`M${x - (narrow ? 65 : 99)} 225H${x + (narrow ? 65 : 99)}`} />
+                      <text class="minor" x={x} y="243">{branch.condition}</text>
+                      <text class="effect" x={x} y="261">{branch.effect}</text>
+                    </g>
+                  );
+                })}
+              </>
+            );
+          })()}
+        </svg>
+      </div>
+    );
+  })}
+  <figcaption><span class="number">FIG. {number}</span>{' '}{copy.caption}{' '}
+    {sourceIds.map(id => <a href={`#source-${id}`} aria-label={`Source ${id}`}>[{id}]</a>)}
+  </figcaption>
+</figure>
+
+<style>
+  @font-face {
+    font-family: 'l0g Monarch Finance';
+    src: url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype');
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+  }
+  .monarch-finance {
+    width: 100%;
+    max-width: 37rem;
+    margin: 1.55rem auto 1.65rem;
+    padding-bottom: .85rem;
+    container-type: inline-size;
+  }
+  .scene { width: 100%; line-height: 0; }
+  .narrow { display: none; }
+  svg {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    font: 400 14px 'l0g Monarch Finance', Arial, sans-serif;
+    letter-spacing: normal;
+  }
+  .frame { fill: var(--color-surface); stroke: var(--color-line-strong); stroke-width: 1.1; }
+  .heading, .label, .effect { fill: var(--color-paper); }
+  .heading { font-size: 17px; }
+  .label { font-size: 13.5px; }
+  .branch-title { font-size: 15px; }
+  .narrow .branch-title { font-size: 14px; }
+  .minor, .note { fill: var(--color-muted); font-size: 12.5px; }
+  .narrow .minor, .narrow .note { font-size: 13px; }
+  .minor.status { fill: var(--color-amber); }
+  .effect { font-size: 13.5px; }
+  .narrow .effect { font-size: 13px; }
+  .rule, .icon, .icon-guide, .connector { fill: none; stroke-width: 1.15; stroke-linejoin: round; stroke-linecap: round; }
+  .rule { stroke: var(--color-line-strong); }
+  .signal { color: var(--color-signal); }
+  .amber { color: var(--color-amber); }
+  .icon, .icon-guide, .connector { stroke: currentColor; }
+  .icon-guide { stroke-opacity: .48; }
+  .dotted { stroke-dasharray: 4 4; }
+  figcaption { margin-top: .64rem; color: var(--color-muted); font: 400 .75rem/1.5 var(--font-read); }
+  .number { margin-right: .36rem; color: var(--color-signal); font: .6875rem var(--font-mono); letter-spacing: .08em; }
+  figcaption a { display: inline-block; margin-inline-end: .24rem; text-underline-offset: .18em; }
+  figcaption a:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  @container (max-width: 504px) {
+    .wide { display: none; }
+    .narrow { display: block; max-width: 21.25rem; margin-inline: auto; }
+  }
+  @media print {
+    .wide { display: block; }
+    .narrow { display: none; }
+    .monarch-finance { break-inside: avoid; }
+  }
+</style>
