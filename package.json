@@ -176,7 +176,10 @@
     "esbuild": "0.28.2",
     "http-cache-semantics": "4.3.0",
     "js-yaml": "5.5.0",
-    "svgo": "4.1.0",
+    "svgo": {
+      ".": "4.1.0",
+      "css-what": "8.1.0"
+    },
     "vite": "$vite",
     "volar-service-yaml": "0.0.71",
     "satori": {

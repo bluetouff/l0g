@@ -26,7 +26,7 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { ErrorCode, McpError } from '@modelcontextprotocol/sdk/types.js';
 // Keep the published MCP schemas and validation semantics on the versioned v3 API.
 import { z } from 'zod/v3';
-import { parse as parseHtml } from 'node-html-parser';
+import { html as html5, parse as parseHtml } from 'parse5';
 import { agentPrompts, renderAgentPrompt } from '../src/lib/agent-prompts.mjs';
 import { MCP_PROTOCOL_VERSION, MCP_VERSION } from '../src/config/agent-contract.mjs';
 import { SignalFreshnessSchema } from './schemas/signal-freshness.mjs';
@@ -234,8 +234,66 @@ function countToken(haystack, token) {
   }
   return count;
 }
+function* walkHtml(root, { htmlOnly = false } = {}) {
+  const pending = [root];
+  while (pending.length) {
+    const node = pending.pop();
+    if (htmlOnly && node.namespaceURI && node.namespaceURI !== html5.NS.HTML) continue;
+    yield node;
+    // Keep glossary definitions in excerpts while excluding template markup from section selection.
+    const children = (!htmlOnly && node.content?.childNodes) || node.childNodes || [];
+    for (let index = children.length - 1; index >= 0; index--) {
+      pending.push(children[index]);
+    }
+  }
+}
+
+function documentElements(html) {
+  let articleHeading, heading, title, pagefind, prose, article, main;
+  for (const node of walkHtml(parseHtml(html), { htmlOnly: true })) {
+    if (node.namespaceURI !== html5.NS.HTML) continue;
+
+    switch (node.tagName) {
+      case 'h1':
+        heading ??= node;
+        if (!articleHeading) {
+          for (let parent = node.parentNode; parent; parent = parent.parentNode) {
+            if (parent.tagName === 'article' && parent.namespaceURI === html5.NS.HTML) {
+              articleHeading = node;
+              break;
+            }
+          }
+        }
+        break;
+      case 'title':
+        title ??= node;
+        break;
+      case 'article':
+        article ??= node;
+        break;
+      case 'main':
+        main ??= node;
+        break;
+    }
+
+    if (!pagefind && node.attrs.some(({ name }) => name === 'data-pagefind-body')) {
+      pagefind = node;
+    }
+    if (!prose && node.attrs.some(({ name, value }) =>
+      name === 'class' && value.split(/[\t\n\f\r ]+/).includes('prose'))) {
+      prose = node;
+    }
+  }
+  return { heading: articleHeading ?? heading, title, pagefind, prose, article, main };
+}
+
 function textOf(node) {
-  return (node ? node.text : '').replace(/\s+/g, ' ').trim();
+  if (!node) return '';
+  const text = [];
+  for (const child of walkHtml(node)) {
+    if (child.nodeName === '#text') text.push(child.value);
+  }
+  return text.join('').replace(/\s+/g, ' ').trim();
 }
 function excerptFor(text, tokens, fallback) {
   const clean = String(text || '').replace(/\s+/g, ' ').trim();
@@ -327,11 +385,9 @@ async function readSearchDocument(dataDir, candidate) {
   let pageTitle = candidate.title;
   try {
     const html = await readText(dataDir, candidate.rel);
-    const root = parseHtml(html);
-    const titleEl = root.querySelector('article h1') || root.querySelector('h1') || root.querySelector('title');
-    const body = root.querySelector('[data-pagefind-body]') || root.querySelector('.prose') || root.querySelector('article') || root.querySelector('main');
-    pageTitle = textOf(titleEl) || candidate.title;
-    bodyText = textOf(body);
+    const elements = documentElements(html);
+    pageTitle = textOf(elements.heading ?? elements.title) || candidate.title;
+    bodyText = textOf(elements.pagefind ?? elements.prose ?? elements.article ?? elements.main);
   } catch {
     bodyText = '';
   }
@@ -1250,15 +1306,13 @@ export function buildServer(data, options = {}) {
     const allowedPath = /^(?:posts|guides|en\/analysis|en\/guides)\/[a-z0-9][a-z0-9-]*$/;
     if (!allowedPath.test(pathname)) resourceNotFound(type, clean);
     const html = await readFile(join(dataDir, pathname, 'index.html'), 'utf-8');
-    const root = parseHtml(html);
-    const titleEl = root.querySelector('article h1') || root.querySelector('h1');
-    const body = root.querySelector('.prose') || root.querySelector('[data-pagefind-body]') || root.querySelector('article');
-    const text = (body ? body.text : '').replace(/\s+/g, ' ').trim();
+    const elements = documentElements(html);
+    const text = textOf(elements.prose ?? elements.pagefind ?? elements.article);
     const chunk = articleChunk(text, options);
     return {
       ...record,
       type,
-      title: titleEl ? titleEl.text.replace(/\s+/g, ' ').trim() : record.title,
+      title: elements.heading ? textOf(elements.heading) : record.title,
       ...chunk,
       references: referencesForArticle(record),
     };

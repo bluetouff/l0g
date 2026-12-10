@@ -46,6 +46,44 @@ test('search caches remain bound to the release directory when a catalog object 
   assert.equal((await search(first.client)).structuredContent.results.length, 0);
 });
 
+test('HTML fallback search and reading keep their heading and body priorities', async t => {
+  const record = {
+    slug: 'test-article', language: 'fr', type: 'article',
+    url: 'https://l0g.fr/posts/test-article/', title: 'Catalog title',
+  };
+  const { client, dataDir } = await withClient(t, 'compact', {
+    catalog: { articles: [record], guides: [] }, searchIndex: {},
+  });
+  const dir = join(dataDir, 'posts/test-article');
+  await mkdir(dir, { recursive: true });
+  await writeFile(join(dir, 'index.html'), `
+    <!doctype html>
+    <title>Metadata title</title>
+    <h1>Page heading</h1>
+    <article>
+      <svg><foreignObject><h1>Figure heading</h1></foreignObject></svg>
+      <h1>Credit &amp; rates</h1>
+      <p class="prose-summary">Unselected summary</p>
+      <div class="content\tprose"><p>Obligations&nbsp;&amp; <strong>dettes</strong> &amp;lt; 5</p></div>
+      <div data-pagefind-body>Indexed yield &amp; duration<template> glossary definition</template></div>
+    </article>
+  `);
+
+  const read = await client.callTool({ name: 'get_document', arguments: { slug: record.url } });
+  assert.notEqual(read.isError, true);
+  assert.equal(read.structuredContent.title, 'Credit & rates');
+  assert.equal(read.structuredContent.text, 'Obligations & dettes &lt; 5');
+
+  const search = await client.callTool({
+    name: 'search_l0g',
+    arguments: { query: 'duration', language: 'fr', limit: 2 },
+  });
+  assert.notEqual(search.isError, true);
+  assert.equal(search.structuredContent.results.length, 1);
+  assert.equal(search.structuredContent.results[0].title, 'Credit & rates');
+  assert.equal(search.structuredContent.results[0].excerpt, 'Indexed yield & duration glossary definition');
+});
+
 for (const surface of ['compact', 'full']) {
   const tool = surface === 'compact' ? 'get_document' : 'get_article';
   test(`${tool}: head and sources cursors advance instead of repeating the first page`, async (t) => {

@@ -13,7 +13,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
-    "node-html-parser": "^9.0.10",
+    "parse5": "7.3.0",
     "zod": "^4.6.7"
   },
   "overrides": {
