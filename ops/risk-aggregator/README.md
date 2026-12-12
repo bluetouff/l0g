@@ -165,7 +165,9 @@ les anciennes lignes restent explicitement non versionnées.
 
 Le profil local fournit `L0G_RISK_DATA_DIR`, `L0G_US_PYTHON` et
 `L0G_US_PARQUET` et `L0G_RISK_ENV_FILE`. Le manifeste des révisions et empreintes des producteurs
-reste sur le serveur. Fournir son chemin par `L0G_RISK_PRODUCER_MANIFEST`
+reste sur le serveur. Le fichier public `producer-revisions.json` conserve
+les dépôts et révisions utilisés pour vérifier la provenance des observations.
+Fournir le chemin du manifeste local par `L0G_RISK_PRODUCER_MANIFEST`
 pour une première installation. Une mise à jour réutilise le manifeste de
 la release vérifiée qui tourne déjà. Transmettre ces variables au processus
 privilégié selon la procédure d’administration locale.

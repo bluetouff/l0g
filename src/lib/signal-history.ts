@@ -46,7 +46,7 @@ type ProducerDeployment = {
   revision?: string;
 };
 
-type ProducerDeploymentManifest = {
+type ProducerRevisions = {
   producers?: Partial<Record<SignalKey, ProducerDeployment>>;
 };
 
@@ -240,8 +240,8 @@ function readJson<T>(rel: string, fallback: T): T {
   }
 }
 
-const producerDeployment = readJson<ProducerDeploymentManifest>(
-  'ops/risk-aggregator/producer-deployment.json',
+const producerRevisions = readJson<ProducerRevisions>(
+  'ops/risk-aggregator/producer-revisions.json',
   { producers: {} },
 );
 
@@ -251,7 +251,7 @@ function verifiedProducerProvenance(
   revision: unknown,
   revisionStatus: unknown,
 ) {
-  const expected = producerDeployment.producers?.[key];
+  const expected = producerRevisions.producers?.[key];
   const meta = riskSignalMeta[key];
   if (
     revisionStatus !== 'reported'
