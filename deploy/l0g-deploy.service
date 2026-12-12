@@ -18,7 +18,8 @@ PrivateTmp=true
 PrivateDevices=true
 PrivateIPC=true
 ProtectSystem=strict
-ReadWritePaths=/var/www/html/l0g
+Environment=L0G_DEPLOY_BASE=@L0G_DEPLOY_BASE@
+ReadWritePaths=@L0G_DEPLOY_BASE@
 ProtectHome=true
 ProtectKernelTunables=true
 ProtectKernelModules=true

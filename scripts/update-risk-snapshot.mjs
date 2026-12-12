@@ -1,4 +1,5 @@
 import { renameSync, readFileSync, writeFileSync } from 'node:fs';
+import { publicDiagnosticText, publicOperationalData } from '../src/lib/public-operations.mjs';
 
 const RISK_PATH = 'public/risk.json';
 const DEBT_SNAPSHOT_PATH = 'public/debt-latest.json';
@@ -131,12 +132,12 @@ function atomicJsonWrite(path, value) {
   // Flux intentionnel : seuls deux producteurs HTTPS fixes alimentent des JSON
   // bornés, parsés et publiés comme données, jamais comme code exécutable.
   const temporary = `${path}.tmp-${process.pid}`;
-  writeFileSync(temporary, `${JSON.stringify(value, null, 2)}\n`, { encoding: 'utf8', flag: 'wx' });
+  writeFileSync(temporary, `${JSON.stringify(publicOperationalData(value), null, 2)}\n`, { encoding: 'utf8', flag: 'wx' });
   renameSync(temporary, path);
 }
 
 function safeError(error) {
-  return String(error?.message || error || 'erreur inconnue')
+  return publicDiagnosticText(String(error?.message || error || 'erreur inconnue'))
     .replace(/\s+/g, ' ')
     .replace(/(api[_-]?key|token|authorization)=?[^&\s]*/gi, '$1=[redacted]')
     .slice(0, 240);

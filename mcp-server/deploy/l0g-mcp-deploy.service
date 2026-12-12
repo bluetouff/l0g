@@ -3,9 +3,11 @@ Description=Deploy attested l0g.fr MCP release atomically
 Documentation=https://github.com/bluetouff/l0g/blob/main/docs/MCP-RELEASE.md
 After=network-online.target
 Wants=network-online.target
-ConditionPathIsDirectory=/opt/l0g-mcp-runtime
+ConditionPathIsDirectory=@L0G_MCP_BASE@
 
 [Service]
+Environment=L0G_MCP_BASE=@L0G_MCP_BASE@
+Environment=L0G_DEPLOY_BASE=@L0G_DEPLOY_BASE@
 Type=oneshot
 ExecStart=/usr/local/sbin/l0g-mcp-deploy
 TimeoutStartSec=12min
@@ -32,7 +34,7 @@ LockPersonality=yes
 SystemCallFilter=@system-service
 SystemCallErrorNumber=EPERM
 SystemCallArchitectures=native
-ReadWritePaths=/opt/l0g-mcp-runtime
+ReadWritePaths=@L0G_MCP_BASE@
 LimitNOFILE=4096
 LimitCORE=0
 MemoryMax=512M

@@ -13,7 +13,10 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REVISION="$1"
 SHORT_REVISION="${REVISION:0:12}"
-MANIFEST="${SCRIPT_DIR}/producer-deployment.json"
+MANIFEST="${L0G_RISK_PRODUCER_MANIFEST:-/usr/local/lib/l0g-risk/producer-deployment.json}"
+: "${L0G_RISK_DATA_DIR:?Répertoire local des données publiques requis}"
+: "${L0G_US_PYTHON:?Interpréteur du producteur US requis}"
+: "${L0G_US_PARQUET:?Fichier source du producteur US requis}"
 VERIFY_PRODUCERS="${SCRIPT_DIR}/verify-producer-deployment.py"
 VERIFY_OUTPUT="${SCRIPT_DIR}/verify-risk-output.py"
 RELEASE="/usr/local/lib/l0g-risk-${SHORT_REVISION}"
@@ -23,6 +26,7 @@ STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 BACKUP="/var/backups/l0g-risk-${STAMP}"
 WORK="$(mktemp -d)"
 ROLLED_BACK=0
+TIMER_WAS_ACTIVE=false
 
 cleanup() {
   rm -rf -- "$WORK"
@@ -30,7 +34,7 @@ cleanup() {
 trap cleanup EXIT
 
 for required in l0g-risk.py api-build.py risk_history.py backfill_history.py \
-  l0g-risk.service l0g-risk.timer producer-deployment.json \
+  l0g-risk.service l0g-risk.timer \
   verify-producer-deployment.py verify-risk-output.py; do
   if [ ! -f "${SCRIPT_DIR}/${required}" ]; then
     echo "Fichier de release absent : ${required}" >&2
@@ -42,6 +46,8 @@ if [ -e "$CURRENT_LINK" ] && [ ! -L "$CURRENT_LINK" ]; then
   echo "STOP : ${CURRENT_LINK} existe et n’est pas un lien symbolique." >&2
   exit 1
 fi
+
+python3 "${SCRIPT_DIR}/../../deploy/render-local-config.py" "${SCRIPT_DIR}/l0g-risk.service" >"${WORK}/l0g-risk.service"
 
 echo "1/6 Vérification des producteurs réellement activés"
 python3 "$VERIFY_PRODUCERS" "$MANIFEST"
@@ -59,8 +65,8 @@ for path in \
     : >"${BACKUP}/${label}.present"
   fi
 done
-if [ -d /var/www/l0g-data ]; then
-  cp -a /var/www/l0g-data "${BACKUP}/l0g-data"
+if [ -d "${L0G_RISK_DATA_DIR}" ]; then
+  cp -a "${L0G_RISK_DATA_DIR}" "${BACKUP}/l0g-data"
 fi
 
 OLD_LINK_TARGET=""
@@ -100,10 +106,11 @@ rollback() {
     rm -f -- "$CURRENT_LINK"
   fi
   if [ -d "${BACKUP}/l0g-data" ]; then
-    cp -a "${BACKUP}/l0g-data/." /var/www/l0g-data/
+    cp -a "${BACKUP}/l0g-data/." "${L0G_RISK_DATA_DIR}/"
   fi
   systemctl daemon-reload
   systemctl restart l0g-risk.service
+  if "$TIMER_WAS_ACTIVE"; then systemctl start l0g-risk.timer; fi
   echo "Restauration terminée. Sauvegarde : ${BACKUP}" >&2
   exit "$status"
 }
@@ -116,12 +123,14 @@ for executable in l0g-risk.py api-build.py risk_history.py backfill_history.py \
   verify-producer-deployment.py verify-risk-output.py; do
   install -o root -g root -m 0755 "${SCRIPT_DIR}/${executable}" "${STAGED_RELEASE}/${executable}"
 done
-install -o root -g root -m 0644 "$MANIFEST" "${STAGED_RELEASE}/producer-deployment.json"
+install -o root -g root -m 0640 "$MANIFEST" "${STAGED_RELEASE}/producer-deployment.json"
 # Les fichiers EnvironmentFile ont priorité sur Environment=, même dans un
 # drop-in tardif. La release fournit donc ses révisions dans un fichier lu en
-# dernier, sans modifier les autres paramètres de /etc/l0g-risk.env.
+# dernier, sans modifier les autres paramètres de la configuration locale de l’agrégateur.
 python3 "$VERIFY_PRODUCERS" "$MANIFEST" --env-file --aggregate-revision "$REVISION" >"${WORK}/revisions.env"
-install -o root -g root -m 0644 "${WORK}/revisions.env" "${STAGED_RELEASE}/revisions.env"
+printf 'L0G_RISK_DATA_DIR=%s\nL0G_US_PYTHON=%s\nL0G_US_PARQUET=%s\n' \
+  "$L0G_RISK_DATA_DIR" "$L0G_US_PYTHON" "$L0G_US_PARQUET" >>"${WORK}/revisions.env"
+install -o root -g root -m 0640 "${WORK}/revisions.env" "${STAGED_RELEASE}/revisions.env"
 PYTHONPYCACHEPREFIX="${WORK}/pycache" python3 -m py_compile \
   "${STAGED_RELEASE}/l0g-risk.py" \
   "${STAGED_RELEASE}/api-build.py" \
@@ -141,11 +150,20 @@ if [ -e "$RELEASE" ]; then
 else
   mv "$STAGED_RELEASE" "$RELEASE"
 fi
+if systemctl is-active --quiet l0g-risk.timer; then
+  TIMER_WAS_ACTIVE=true
+  systemctl stop l0g-risk.timer
+fi
+if [[ "$(systemctl show l0g-risk.service -p ActiveState --value)" =~ ^(active|activating|reloading|deactivating)$ ]]; then
+  if "$TIMER_WAS_ACTIVE"; then systemctl start l0g-risk.timer; fi
+  echo "Une collecte l0g est en cours. Relancer l’activation après la collecte." >&2
+  exit 1
+fi
 ln -sfn "$RELEASE" "${CURRENT_LINK}.next"
 mv -Tf "${CURRENT_LINK}.next" "$CURRENT_LINK"
 
 echo "3/6 Installation de l’unité et neutralisation des anciens ExecStartPost"
-install -o root -g root -m 0644 "${SCRIPT_DIR}/l0g-risk.service" /etc/systemd/system/l0g-risk.service
+install -o root -g root -m 0644 "${WORK}/l0g-risk.service" /etc/systemd/system/l0g-risk.service
 install -o root -g root -m 0644 "${SCRIPT_DIR}/l0g-risk.timer" /etc/systemd/system/l0g-risk.timer
 install -d -o root -g root -m 0755 "$DROPIN_DIR"
 python3 "$VERIFY_PRODUCERS" "$MANIFEST" --systemd --aggregate-revision "$REVISION" >"${WORK}/98-revisions.conf"
@@ -157,7 +175,7 @@ printf '%s\n' \
   'ExecStart=/usr/bin/python3 /usr/local/lib/l0g-risk/l0g-risk.py' \
   'ExecStartPost=' \
   'ExecStartPost=/usr/bin/python3 /usr/local/lib/l0g-risk/api-build.py' \
-  'ExecStartPost=/usr/bin/python3 /usr/local/lib/l0g-risk/risk_history.py /var/www/l0g-data' \
+  "ExecStartPost=/usr/bin/python3 /usr/local/lib/l0g-risk/risk_history.py ${L0G_RISK_DATA_DIR}" \
   >"${WORK}/99-versioned-paths.conf"
 install -o root -g root -m 0644 "${WORK}/99-versioned-paths.conf" "${DROPIN_DIR}/99-versioned-paths.conf"
 rm -f -- "${DROPIN_DIR}/override.conf"
@@ -174,15 +192,14 @@ systemctl enable --now l0g-risk.timer
 
 echo "5/6 Validation du contrat et du journal"
 python3 "${CURRENT_LINK}/verify-risk-output.py" \
-  --risk /var/www/l0g-data/risk.json \
-  --confluence /var/www/l0g-data/confluence.json \
-  --history /var/www/l0g-data/history.ndjson \
+  --risk "${L0G_RISK_DATA_DIR}/risk.json" \
+  --confluence "${L0G_RISK_DATA_DIR}/confluence.json" \
+  --history "${L0G_RISK_DATA_DIR}/history.ndjson" \
   --source "${CURRENT_LINK}/l0g-risk.py" \
   --manifest "${CURRENT_LINK}/producer-deployment.json" \
   --revision "$REVISION"
 
 echo "6/6 État final"
 systemctl show l0g-risk.service -p Result -p ExecMainStatus --no-pager
-systemctl cat l0g-risk.service --no-pager
 echo "Sauvegarde conservée : ${BACKUP}"
 trap - ERR

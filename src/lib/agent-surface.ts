@@ -2497,7 +2497,14 @@ export function buildOpenApiContract() {
             freshness: { type: 'object' },
             changes: { type: 'object' },
             limitations: { type: 'array', items: { type: 'string' } },
-            frameHash: { type: 'string', pattern: '^[a-f0-9]{64}$' },
+            frameHash: { type: 'string', pattern: '^[a-f0-9]{64}$', description: 'Empreinte d’origine utilisée pour le chaînage.' },
+            redaction: {
+              type: 'object', additionalProperties: false, required: ['publicContentSha256'],
+              description: 'Diagnostic interne expurgé. Les valeurs, dates et références d’origine sont conservées.',
+              properties: {
+                publicContentSha256: { type: 'string', pattern: '^[a-f0-9]{64}$', description: 'SHA-256 du JSON canonique sans frameHash ni redaction.' },
+              },
+            },
           },
         },
         BlackBoxArchivePolicy: {

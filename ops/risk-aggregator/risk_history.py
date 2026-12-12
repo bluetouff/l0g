@@ -171,9 +171,11 @@ def main():
     import argparse
 
     parser = argparse.ArgumentParser(description="Archive le snapshot de risque courant.")
-    parser.add_argument("data_dir", nargs="?", default="/var/www/l0g-data")
+    parser.add_argument("data_dir", nargs="?", default=os.environ.get("L0G_RISK_DATA_DIR"))
     parser.add_argument("--input", default=None)
     args = parser.parse_args()
+    if not args.data_dir or not os.path.isabs(args.data_dir):
+        parser.error("Répertoire local des données publiques requis")
     source = args.input or os.path.join(args.data_dir, "api-risk.json")
     with open(source, encoding="utf-8") as handle:
         risk = json.load(handle)

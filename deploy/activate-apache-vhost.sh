@@ -9,7 +9,11 @@ if [ "${EUID}" -ne 0 ]; then
 fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-SOURCE="${SCRIPT_DIR}/l0g.fr.apache.conf"
+VHOST_TEMPLATE="${SCRIPT_DIR}/l0g.fr.apache.conf"
+VHOST_WORK="$(mktemp -d)"
+trap 'rm -rf -- "$VHOST_WORK"' EXIT
+SOURCE="${VHOST_WORK}/l0g.fr.apache.conf"
+python3 "${SCRIPT_DIR}/render-local-config.py" "$VHOST_TEMPLATE" >"$SOURCE"
 AVAILABLE="/etc/apache2/sites-available"
 ENABLED="/etc/apache2/sites-enabled"
 TARGET="${AVAILABLE}/l0g.fr-hardened.conf"
@@ -17,7 +21,7 @@ ACTIVE="${ENABLED}/l0g.fr-hardened.conf"
 LEGACY_HTTP="${ENABLED}/l0g.fr.conf"
 LEGACY_HTTPS="${ENABLED}/l0g.fr-le-ssl.conf"
 APACHECTL="/usr/sbin/apache2ctl"
-HTPASSWD="/etc/apache2/l0g-stats.htpasswd"
+HTPASSWD="${L0G_STATS_AUTH_FILE:?Chemin du fichier d’authentification l0g requis}"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 BACKUP_DIR="/var/backups/l0g-apache-vhost-${STAMP}"
 BACKUP_READY=false
@@ -53,8 +57,8 @@ else
   echo "Topologie de vhost l0g inattendue; activation refusée" >&2
   exit 1
 fi
-[ -f /etc/letsencrypt/live/l0g.fr/fullchain.pem ]
-[ -f /etc/letsencrypt/live/l0g.fr/privkey.pem ]
+[ -f "${L0G_TLS_CERT_DIR}/fullchain.pem" ]
+[ -f "${L0G_TLS_CERT_DIR}/privkey.pem" ]
 [ -s "$HTPASSWD" ] || {
   echo "Fichier d'authentification stats absent ou vide: $HTPASSWD" >&2
   exit 1
@@ -67,8 +71,8 @@ fi
   echo "$HTPASSWD doit être en mode 0640" >&2
   exit 1
 }
-[ -s /var/www/l0g-data/human-traffic.json ] || {
-  echo "Rapport humain absent; exécuter d’abord: sudo deploy/install-human-traffic.sh" >&2
+[ -s "${L0G_RISK_DATA_DIR}/human-traffic.json" ] || {
+  echo "Rapport humain absent. Préparer le service de trafic avec le profil local l0g." >&2
   exit 1
 }
 

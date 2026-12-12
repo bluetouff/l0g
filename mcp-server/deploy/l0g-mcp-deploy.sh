@@ -5,7 +5,7 @@ umask 0077
 
 REPOSITORY="bluetouff/l0g"
 RELEASE_API="https://api.github.com/repos/${REPOSITORY}/releases?per_page=100"
-BASE="/opt/l0g-mcp-runtime"
+BASE="${L0G_MCP_BASE:?Racine de déploiement MCP requise}"
 RELEASES="${BASE}/releases"
 CURRENT="${BASE}/current"
 SERVICE="l0g-mcp.service"
@@ -210,7 +210,7 @@ node --check "$CANDIDATE/mcp-server/server.mjs"
 node --check "$CANDIDATE/src/lib/agent-prompts.mjs"
 
 MCP_HOST=127.0.0.1 MCP_PORT="$SMOKE_PORT" MCP_PATH=/mcp \
-L0G_DATA_DIR=/var/www/html/l0g/current L0G_SITE=https://l0g.fr \
+L0G_DATA_DIR="${L0G_DEPLOY_BASE:?Racine de déploiement l0g requise}/current" L0G_SITE=https://l0g.fr \
 MCP_ALLOWED_HOSTS=127.0.0.1,localhost MCP_ALLOWED_ORIGINS=https://l0g.fr \
 MCP_GIT_SHA="$GIT_SHA" MCP_RELEASE_ATTESTED=1 NODE_ENV=production \
   node "$CANDIDATE/mcp-server/server.mjs" >"${TMP}/smoke.log" 2>&1 &

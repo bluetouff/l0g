@@ -7,6 +7,7 @@ import {
   type RiskSignalKey,
 } from '../config/risk-signals.ts';
 import { loadBlackBoxArchive, type ArchiveFrame } from './black-box-archive.ts';
+import { publicDiagnosticText, publicSnapshotUrl } from './public-operations.mjs';
 
 const SITE = 'https://l0g.fr';
 const VERSION = '2';
@@ -378,6 +379,9 @@ function normalizeObservation(
       ? String(parsed.recordId)
       : null;
   const limitations = Array.isArray(parsed.limitations) ? parsed.limitations.map(String) : [];
+  if (frame?.redaction) {
+    limitations.push('Diagnostic technique expurgé dans la projection publique de la frame Black Box.');
+  }
   if (!methodologyVersion) {
     limitations.push('Point sans provenance méthodologique vérifiable pour cette observation ; il reste explicitement non versionné.');
   }
@@ -440,7 +444,7 @@ function normalizeObservation(
     sourceUrl: String(parsed.sourceUrl ?? meta.source),
     methodologyUrl: String(parsed.methodologyUrl ?? meta.methodology),
     methodologyChangelogUrl: identity.methodologyChangelog,
-    sourceSnapshotUrl: String(parsed.sourceSnapshotUrl ?? `${SITE}/api/v1/risk.json`),
+    sourceSnapshotUrl: publicSnapshotUrl(parsed.sourceSnapshotUrl) ?? `${SITE}/api/v1/risk.json`,
     calculatorRepo: parsed.calculatorRepo ? String(parsed.calculatorRepo) : null,
     calculatorRevision: parsed.calculatorRevision ? String(parsed.calculatorRevision) : null,
     snapshotHash: parsedHash,
@@ -451,7 +455,7 @@ function normalizeObservation(
     sourceStatus,
     qualityStatus,
     fallbackUsed: parsed.fallbackUsed === true,
-    fallbackReason: parsed.fallbackReason ? String(parsed.fallbackReason) : null,
+    fallbackReason: parsed.fallbackReason ? publicDiagnosticText(String(parsed.fallbackReason)) : null,
     pointInTime: chronologyValid && parsed.pointInTime !== false,
     backtestUsable: chronologyValid && Boolean(observedAt) && parsed.pointInTime !== false && parsed.backtestUsable !== false,
     limitations: uniqueStrings(limitations),

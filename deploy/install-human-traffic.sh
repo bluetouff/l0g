@@ -12,7 +12,11 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 INSTALL_ROOT="/usr/local/lib/l0g-human-traffic"
 UNIT_DIR="/etc/systemd/system"
-DATA_DIR="/var/www/l0g-data"
+DATA_DIR="${L0G_RISK_DATA_DIR:?Répertoire local des données publiques requis}"
+WORK="$(mktemp -d)"
+trap 'rm -rf -- "$WORK"' EXIT
+SERVICE_SOURCE="${WORK}/l0g-human-traffic.service"
+python3 "${SCRIPT_DIR}/render-local-config.py" "${SCRIPT_DIR}/l0g-human-traffic.service" >"$SERVICE_SOURCE"
 NODE_BIN="/opt/nodejs-lts/bin/node"
 
 for command in getent install mkdir systemctl; do
@@ -70,7 +74,7 @@ install -o root -g root -m 0644 \
   "${ROOT}/mcp-server/usage-telemetry.mjs" \
   "${INSTALL_ROOT}/mcp-server/usage-telemetry.mjs"
 install -o root -g root -m 0644 \
-  "${SCRIPT_DIR}/l0g-human-traffic.service" \
+  "$SERVICE_SOURCE" \
   "${UNIT_DIR}/l0g-human-traffic.service"
 install -o root -g root -m 0644 \
   "${SCRIPT_DIR}/l0g-human-traffic.timer" \
@@ -80,11 +84,11 @@ systemctl daemon-reload
 systemctl start l0g-human-traffic.service
 "$NODE_BIN" -e '
   const fs = require("node:fs");
-  const path = "/var/www/l0g-data/human-traffic.json";
+  const path = process.argv[1];
   const report = JSON.parse(fs.readFileSync(path, "utf8"));
   if (report.schema_version !== "1.1.0" || report.minimum_public_cohort !== 5 || !Array.isArray(report.daily)) process.exit(1);
   if (!report.traffic_classes || !report.traffic_classes.rolling_7_days) process.exit(1);
-'
+' "${DATA_DIR}/human-traffic.json"
 systemctl enable --now l0g-human-traffic.timer
 systemctl is-active --quiet l0g-human-traffic.timer
 

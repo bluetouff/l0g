@@ -4,6 +4,7 @@ import { mkdtemp, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { publicDiagnosticText, publicOperationalData } from '../src/lib/public-operations.mjs';
 
 const root = new URL('../', import.meta.url);
 const updater = new URL('scripts/update-risk-snapshot.mjs', root).href;
@@ -215,4 +216,20 @@ test('a failed static refresh retains dated filing observations without refreshi
   assert.equal(result.confluence.filingEvents.lastSuccessAt, filingEvents.lastSuccessAt);
   assert.equal(result.confluence.filingEvents.cursor, 7);
   assert.deepEqual(result.confluence.filingEvents.events, filingEvents.events);
+});
+
+
+test('public operational metadata discards local provenance and keeps public controls', () => {
+  const legitimate = { sourceSnapshotUrl: 'https://us.l0g.fr/snapshot.json', fallbackReason: 'Série officielle différée.' };
+  assert.equal(publicOperationalData(legitimate), legitimate);
+  const redacted = publicOperationalData({
+    value: 42, sourceSnapshotUrl: 'file:///srv/fixture/snapshot.parquet',
+    fallbackReason: 'Lecture de /srv/fixture/snapshot.parquet',
+    warnings: ['Série officielle différée.', 'Collecte http://replica.internal/data'],
+  });
+  assert.equal(redacted.value, 42);
+  assert.equal(redacted.sourceSnapshotUrl, null);
+  assert.equal(redacted.fallbackReason, 'Détail technique retiré de la publication.');
+  assert.deepEqual(redacted.warnings, ['Série officielle différée.', 'Détail technique retiré de la publication.']);
+  assert.equal(publicDiagnosticText('Lecture %2Fsrv%2Ffixture%2Finput'), redacted.fallbackReason);
 });

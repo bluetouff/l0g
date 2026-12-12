@@ -117,7 +117,8 @@ requireCondition(
 requireCondition(
   publicationJob.includes('sparse-checkout-cone-mode: false')
     && ['scripts/stage-ci-release.mjs', 'scripts/black-box-archive.mjs',
-      'scripts/black-box-contract.mjs', 'scripts/publish-static-assets.mjs']
+      'scripts/black-box-contract.mjs', 'scripts/publish-static-assets.mjs',
+      'src/lib/black-box-frame.mjs', 'src/lib/public-operations.mjs']
       .every(file => publicationJob.includes(`/${file}`)),
   'le publisher doit charger uniquement les scripts nécessaires à la vérification et au transport',
 );

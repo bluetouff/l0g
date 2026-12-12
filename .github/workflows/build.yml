@@ -356,6 +356,8 @@ jobs:
             /scripts/stage-ci-release.mjs
             /scripts/black-box-archive.mjs
             /scripts/black-box-contract.mjs
+            /src/lib/black-box-frame.mjs
+            /src/lib/public-operations.mjs
             /scripts/publish-static-assets.mjs
 
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5

@@ -26,10 +26,21 @@ grep -Fxq 'demo-package==1.2.3' "${TMP}/venv-inventory.txt"
 grep -Fq '/usr/local/libexec/zen-venv-inventory "$v"' \
   "${ROOT}/deploy/repair-zen-backup-manifest.sh"
 
-grep -Fq 'AuthUserFile /etc/apache2/l0g-stats.htpasswd' \
+grep -Fq 'AuthUserFile @L0G_STATS_AUTH_FILE@' \
   "${ROOT}/deploy/l0g.fr.apache.conf"
-grep -Fq 'Alias /api/v1/human-traffic.json /var/www/l0g-data/human-traffic.json' \
+grep -Fq 'Alias /api/v1/human-traffic.json @L0G_RISK_DATA_DIR@/human-traffic.json' \
   "${ROOT}/deploy/l0g.fr.apache.conf"
+L0G_DEPLOY_BASE="${TMP}/site" L0G_RISK_DATA_DIR="${TMP}/data" \
+L0G_STATS_DIR="${TMP}/stats" L0G_STATS_AUTH_FILE="${TMP}/stats-auth" \
+L0G_TLS_CERT_DIR="${TMP}/tls" python3 "${ROOT}/deploy/render-local-config.py" \
+  "${ROOT}/deploy/l0g.fr.apache.conf" >"${TMP}/rendered.conf"
+grep -Fq "Alias /api/v1/risk.json ${TMP}/data/api-risk.json" "${TMP}/rendered.conf"
+grep -Fq "AuthUserFile ${TMP}/stats-auth" "${TMP}/rendered.conf"
+if L0G_DEPLOY_BASE="relative" python3 "${ROOT}/deploy/render-local-config.py" \
+    "${ROOT}/deploy/l0g-deploy.service" >"${TMP}/rejected.conf" 2>/dev/null; then
+  exit 1
+fi
+test ! -s "${TMP}/rejected.conf"
 test "$(grep -Fc 'Protocols h2 http/1.1' "${ROOT}/deploy/l0g.fr.apache.conf")" -eq 2
 grep -Fq 'BrotliCompressionQuality 5' "${ROOT}/deploy/l0g.fr.apache.conf"
 grep -Fq 'AddOutputFilterByType BROTLI_COMPRESS' "${ROOT}/deploy/l0g.fr.apache.conf"

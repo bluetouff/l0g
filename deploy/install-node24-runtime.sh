@@ -80,6 +80,13 @@ trap 'rollback $?' ERR
 trap 'rollback 130' INT
 trap 'rollback 143' TERM
 
+cat >"${TMP}/mcp.conf.template" <<'EOF'
+[Service]
+ExecStart=
+ExecStart=/opt/nodejs-lts/bin/node @L0G_MCP_BASE@/current/mcp-server/server.mjs
+EOF
+python3 "$(dirname "${BASH_SOURCE[0]}")/render-local-config.py" "${TMP}/mcp.conf.template" >"${TMP}/mcp.conf"
+
 BEFORE_HEALTH="$(curl --fail --silent --show-error --max-time 10 http://127.0.0.1:8848/healthz)"
 BEFORE_ID="$(HEALTH="$BEFORE_HEALTH" /usr/bin/node -e '
   const h = JSON.parse(process.env.HEALTH);
@@ -138,11 +145,6 @@ mv -Tf -- "${NODE_LINK}.new.$$" "$NODE_LINK"
 [ "$("${NODE_LINK}/bin/node" --version)" = "v${NODE_VERSION}" ]
 
 install -d -o root -g root -m 0755 "$MCP_DROPIN_DIR" "$DEPLOY_DROPIN_DIR"
-cat >"${TMP}/mcp.conf" <<'EOF'
-[Service]
-ExecStart=
-ExecStart=/opt/nodejs-lts/bin/node /opt/l0g-mcp-runtime/current/mcp-server/server.mjs
-EOF
 cat >"${TMP}/deploy.conf" <<'EOF'
 [Service]
 Environment="PATH=/opt/nodejs-lts/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin"

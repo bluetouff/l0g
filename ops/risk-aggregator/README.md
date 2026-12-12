@@ -32,7 +32,7 @@ Ces avertissements ne garantissent pas une notification personnelle : leur
 lecture dépend du suivi du workflow.
 Le journal append-only conserve la méthode dette (schéma 5) ; les archives
 existantes ne sont pas réécrites et les variations ne franchissent pas une rupture
-de méthode. Les empreintes de `producer-deployment.json` sont les cibles à vérifier
+de méthode. Les empreintes du manifeste de déploiement sont les cibles à vérifier
 à l'activation, pas une preuve à elles seules de l'état actuellement servi.
 
 `generated` et `updated` datent l'assemblage. Ils ne prouvent pas la fraîcheur
@@ -138,7 +138,7 @@ python3 -m unittest ops/risk-aggregator/test_risk_aggregator.py
 
 ## Correspondance entre GitHub et le serveur
 
-`producer-deployment.json` relie chaque producteur à une révision Git complète
+Le manifeste de déploiement conservé sur le serveur relie chaque producteur à une révision Git complète
 et aux SHA-256 des fichiers réellement exécutés. Cette déclaration n'est pas
 prise sur confiance : `verify-producer-deployment.py` relit les fichiers sous
 `/opt` et bloque l'installation au premier écart. Une mise à jour de producteur
@@ -146,7 +146,7 @@ doit donc modifier ensemble sa révision et les empreintes de ses points d'entr�
 et dépendances locales.
 
 Avant tout arrêt de service ou remplacement de fichiers, l’activateur Euro
-contrôle `--published-risk /var/www/l0g-data/risk.json` avec les révisions cibles
+contrôle `--published-risk $L0G_RISK_DATA_DIR/risk.json` avec les révisions cibles
 des autres producteurs et la release Euro encore active. Il exige les cinq révisions publiées et leur
 statut `reported`, ainsi que la révision du snapshot Euro. Un changement limité
 au design peut modifier la révision annoncée sans modifier les empreintes des
@@ -163,6 +163,13 @@ les anciennes lignes restent explicitement non versionnées.
 
 ## Installation serveur
 
+Le profil local fournit `L0G_RISK_DATA_DIR`, `L0G_US_PYTHON` et
+`L0G_US_PARQUET` et `L0G_RISK_ENV_FILE`. Le manifeste des révisions et empreintes des producteurs
+reste sur le serveur. Fournir son chemin par `L0G_RISK_PRODUCER_MANIFEST`
+pour une première installation. Une mise à jour réutilise le manifeste de
+la release vérifiée qui tourne déjà. Transmettre ces variables au processus
+privilégié selon la procédure d’administration locale.
+
 Le script d'installation effectue une migration atomique et réversible :
 
 1. il vérifie les cinq producteurs avant d'annoncer leurs révisions ;
@@ -175,7 +182,7 @@ Le script d'installation effectue une migration atomique et réversible :
 5. il sauvegarde unités, drop-ins et données, puis restaure l'ensemble si
    systemd ou le contrat de sortie échoue.
 
-Le drop-in versionné lit `revisions.env` après `/etc/l0g-risk.env` : systemd
+Le drop-in versionné lit `revisions.env` après le fichier d’environnement local : systemd
 donne priorité aux fichiers `EnvironmentFile` sur les directives `Environment`,
 puis au dernier fichier pour une variable identique. Les paramètres privés du
 fichier historique restent chargés. La validation contrôle toujours la révision
@@ -188,8 +195,9 @@ Depuis un checkout propre correspondant au code à activer :
 git status --short
 revision=$(git rev-parse HEAD)
 sudo ops/risk-aggregator/verify-producer-deployment.py \
-  ops/risk-aggregator/producer-deployment.json
-sudo ops/risk-aggregator/install-server.sh "$revision"
+  "$L0G_RISK_PRODUCER_MANIFEST"
+sudo --preserve-env=L0G_RISK_DATA_DIR,L0G_US_PYTHON,L0G_US_PARQUET,L0G_RISK_ENV_FILE,L0G_RISK_PRODUCER_MANIFEST \
+  ops/risk-aggregator/install-server.sh "$revision"
 ```
 
 Sur Zen, lorsqu'énergie et dette sont préparés dans des répertoires de staging,
@@ -198,7 +206,8 @@ sauvegarde les fichiers actifs, relance chaque producteur, valide son JSON, puis
 appelle l'installateur de l'agrégateur :
 
 ```sh
-sudo ops/risk-aggregator/activate-zen.sh "$revision" \
+sudo --preserve-env=L0G_RISK_DATA_DIR,L0G_US_PYTHON,L0G_US_PARQUET,L0G_RISK_ENV_FILE,L0G_RISK_PRODUCER_MANIFEST \
+  ops/risk-aggregator/activate-zen.sh "$revision" \
   /chemin/stage/energie/builder.py \
   /chemin/stage/debt-risk-radar
 ```
@@ -212,7 +221,8 @@ root `L0G_ATTESTED_SHA`, exige un snapshot
 UTC de qualité nominale portant ce même SHA, puis active l'agrégateur :
 
 ```sh
-sudo ops/risk-aggregator/activate-euromacro-zen.sh "$revision" \
+sudo --preserve-env=L0G_RISK_DATA_DIR,L0G_US_PYTHON,L0G_US_PARQUET,L0G_RISK_ENV_FILE,L0G_RISK_PRODUCER_MANIFEST \
+  ops/risk-aggregator/activate-euromacro-zen.sh "$revision" \
   /chemin/stage/euromacro-release
 ```
 

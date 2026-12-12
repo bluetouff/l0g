@@ -375,8 +375,8 @@ Relis toujours le diff indexé avant le commit. À partir du push :
 ```bash
 systemctl status l0g-deploy.timer      # le timer tourne
 journalctl -u l0g-deploy.service -n 20 # logs du dernier déploiement
-cat /var/www/html/l0g/.last_source_sha # commit main attesté et actif
-cat /var/www/html/l0g/.last_built_sha  # commit de transport built actif
+cat "$L0G_DEPLOY_BASE/.last_source_sha" # commit main attesté et actif
+cat "$L0G_DEPLOY_BASE/.last_built_sha"  # commit de transport built actif
 ```
 
 ### Filet de sécurité

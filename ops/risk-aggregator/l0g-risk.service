@@ -8,16 +8,19 @@ Type=oneshot
 User=l0grisk
 Group=l0grisk
 SupplementaryGroups=usdashboard
-EnvironmentFile=-/etc/l0g-risk.env
+Environment=L0G_RISK_DATA_DIR=@L0G_RISK_DATA_DIR@
+Environment=L0G_US_PYTHON=@L0G_US_PYTHON@
+Environment=L0G_US_PARQUET=@L0G_US_PARQUET@
+EnvironmentFile=-@L0G_RISK_ENV_FILE@
 ExecStart=/usr/bin/python3 /usr/local/lib/l0g-risk/l0g-risk.py
 ExecStartPost=/usr/bin/python3 /usr/local/lib/l0g-risk/api-build.py
-ExecStartPost=/usr/bin/python3 /usr/local/lib/l0g-risk/risk_history.py /var/www/l0g-data
+ExecStartPost=/usr/bin/python3 /usr/local/lib/l0g-risk/risk_history.py @L0G_RISK_DATA_DIR@
 NoNewPrivileges=true
 CapabilityBoundingSet=
 AmbientCapabilities=
 ProtectSystem=strict
-ReadWritePaths=/var/www/l0g-data
-ReadOnlyPaths=/opt/macro_dashboard /var/lib/macro_dashboard /usr/local/lib/l0g-risk
+ReadWritePaths=@L0G_RISK_DATA_DIR@
+ReadOnlyPaths=-@L0G_US_PYTHON@ -@L0G_US_PARQUET@ /usr/local/lib/l0g-risk
 ProtectHome=true
 PrivateTmp=true
 PrivateDevices=true
