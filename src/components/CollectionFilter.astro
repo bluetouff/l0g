@@ -2,7 +2,7 @@
 interface Props { label: string; placeholder: string; lang?: 'fr' | 'en'; }
 const { label, placeholder, lang = 'fr' } = Astro.props;
 ---
-<form class="collection-filter" data-collection-filter data-lang={lang} data-pagefind-ignore role="search" hidden method="dialog" autocomplete="off">
+<form class="collection-filter" data-collection-filter data-lang={lang} data-pagefind-ignore role="search" method="dialog" autocomplete="off" hidden>
   <label><span>{label}</span><input type="search" placeholder={placeholder} maxlength="160" autocomplete="off" spellcheck="false" /></label>
   <button type="reset">{lang === 'en' ? 'Reset' : 'Réinitialiser'}</button>
   <p role="status" aria-live="polite"></p>
