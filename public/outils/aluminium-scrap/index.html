@@ -40,7 +40,7 @@
 <noscript><p class="notice">JavaScript est désactivé. Exemple fictif : 100 000 t entrantes, 70 % compatibles, 60 000 t de capacité, 80 000 t de débouchés équivalents et rendement de 90 % donnent 54 000 t de métal, 6 000 t de résidus et 40 000 t à réorienter. Aucun chiffre n’est une observation de marché.</p></noscript>
 <section aria-labelledby="presets-title"><h2 id="presets-title" data-t="presets">Trois points de départ fictifs</h2><div class="presets"><button type="button" data-preset="capacity" aria-pressed="true" data-t="preset_capacity">Capacité limitante</button><button type="button" data-preset="quality" aria-pressed="false" data-t="preset_quality">Qualité limitante</button><button type="button" data-preset="aligned" aria-pressed="false" data-t="preset_aligned">Chaîne alignée</button></div></section>
 <div class="layout">
-<form id="scenario" novalidate aria-labelledby="inputs-title">
+<form id="scenario" novalidate aria-labelledby="inputs-title" method="dialog" autocomplete="off">
 <h2 id="inputs-title" data-t="inputs">Vos hypothèses pour une année</h2>
 <p class="small" data-t="units">Capacité et débouchés : volumes supplémentaires, nets des engagements existants, exprimés en tonnes de déchets entrants équivalentes.</p>
 <div class="field"><label for="q" data-t="q_label">Déchets à orienter vers ce circuit (t)</label><input type="number" inputmode="decimal" id="q" name="q" min="0" max="100000000" step="1" value="100000" required aria-describedby="q_help"><p id="q_help" data-t="q_help">Ce volume est une hypothèse. Il ne représente pas le champ du futur règlement.</p></div>

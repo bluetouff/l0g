@@ -10,7 +10,7 @@ const metrics = ['share', 'comparative', 'contribution'] as const;
 <section class="inflation-basket-calculator" data-inflation-basket-calculator data-lang={lang} aria-labelledby={`${id}-title`}>
   <header><p class="inflation-basket-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="inflation-basket-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-bounds`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-bounds`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="inflation-basket-fields">{INFLATION_BASKET_CATEGORIES.map((row, index) => <label for={`${id}-${row.key}`}><span>{copy.categories[index]}</span><input id={`${id}-${row.key}`} name={row.key} type="text" inputmode="decimal" maxlength="10" value={INFLATION_BASKET_DEFAULTS[row.key as keyof typeof INFLATION_BASKET_DEFAULTS]} autocomplete="off" spellcheck="false" aria-describedby={`${id}-bounds ${id}-error`} required /></label>)}</div>
       <div class="inflation-basket-presets" role="group" aria-label={copy.presets}>{['reference', 'energy', 'food'].map((key, i) => <button type="button" data-basket-preset={key} aria-pressed={key === 'reference'}>{copy.presetLabels[i]}</button>)}</div>
       <button type="reset">{copy.reset}</button>

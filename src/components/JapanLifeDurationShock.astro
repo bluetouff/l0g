@@ -90,7 +90,7 @@ const signed = (n: number) => `${n > 0 ? '+' : ''}${fmt.format(n)}`;
   </header>
 
   <div class="jld-grid">
-    <form class="jld-controls" aria-label={copy.title}>
+    <form class="jld-controls" aria-label={copy.title} method="dialog" autocomplete="off">
       <label>
         <span>{copy.assets}<b>{copy.units}</b></span>
         <div>

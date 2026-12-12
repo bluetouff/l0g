@@ -9,7 +9,7 @@ const outputs = ['net', 'baseline', 'assisted', 'learning', 'other', 'sessions',
 <section class="learning-time-calculator" data-learning-time-calculator data-lang={lang} aria-labelledby={`${id}-title`}>
   <header><p class="learning-time-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="learning-time-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-bounds`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-bounds`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="learning-time-fields">{LEARNING_TIME_FIELDS.map((key, index) => <label for={`${id}-${key}`}><span>{copy.fields[index]}</span><input id={`${id}-${key}`} name={key} type="text" inputmode={key === 'cases' ? 'numeric' : 'decimal'} maxlength="10" value={LEARNING_TIME_DEFAULTS[key as keyof typeof LEARNING_TIME_DEFAULTS]} autocomplete="off" spellcheck="false" aria-describedby={`${id}-bounds ${id}-error`} required /></label>)}</div>
       <div class="learning-time-presets" role="group" aria-label={copy.presets}>{['0', '50', '100'].map((value, i) => <button type="button" data-learning-share={value} aria-pressed={value === '50'}>{copy.presetLabels[i]}</button>)}</div>
       <button type="reset">{copy.reset}</button>

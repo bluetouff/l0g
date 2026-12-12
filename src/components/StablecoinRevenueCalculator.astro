@@ -8,7 +8,7 @@ const copy = stablecoinRevenueCopy(lang), initial = calculateStablecoinRevenue(S
 <section class="stablecoin-revenue-calculator" data-stablecoin-revenue-calculator data-lang={lang} aria-labelledby={`${id}-title`}>
   <header><p class="revenue-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p><p class="revenue-principal">{copy.principalLabel} : <strong data-principal>{formatStablecoinMoney(initial.principal, lang)}</strong></p></header>
   <details class="revenue-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-bounds`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-bounds`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="revenue-fields">{STABLECOIN_REVENUE_FIELDS.map((key, index) => <label for={`${id}-${key}`}><span>{copy.fields[index]}</span><input id={`${id}-${key}`} name={key} type="text" inputmode="decimal" maxlength="13" value={STABLECOIN_REVENUE_DEFAULTS[key as keyof typeof STABLECOIN_REVENUE_DEFAULTS]} autocomplete="off" spellcheck="false" aria-describedby={`${id}-bounds ${id}-error`} required /></label>)}</div>
       <button type="reset">{copy.reset}</button>
     </fieldset><p class="revenue-bounds" id={`${id}-bounds`}>{copy.bounds}</p><p class="revenue-error" id={`${id}-error`} data-error hidden></p></form>

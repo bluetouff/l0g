@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { legacySurfaceRedirects } from '../src/config/legacy-surface-redirects.mjs';
 import { serializeInlineScriptData } from '../src/lib/security.ts';
 import { scanHtmlElements } from '../src/lib/html-utils.ts';
+import { assertLocalForms } from './form-security.mjs';
 import { assertNoMssqlResponseCollision } from './modsecurity-response-guards.mjs';
 
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
@@ -73,8 +74,8 @@ if (mcpPackage.engines?.node !== '>=22'
   fail('Le runtime MCP doit refuser les versions Node.js hors support antérieures à 22');
 }
 for (const invariant of [
-  'NODE_VERSION="24.18.1"',
-  'NODE_SHA256="d6c664df3f3f61458e8c277585571328522d705166723a7c7823a9253a4d15a0"',
+  'NODE_VERSION="24.24.0"',
+  'NODE_SHA256="e18f625c59096773a08eabc889e41a9b44a265478ca3ad36441b66f8216dde17"',
   "--proto '=https' --tlsv1.2",
   'sha256sum -c SHA256SUMS',
   'ExecStart=/opt/nodejs-lts/bin/node',
@@ -136,7 +137,11 @@ for (const file of cssFiles) {
     fail(`${relative(ROOT, file)}: police data: incompatible avec font-src 'self'`);
   }
 }
-const builtScriptFiles = await filesUnder(join(ROOT, 'dist/_astro'), new Set(['.js', '.mjs']));
+// Les outils autonomes sont copiés depuis public/ sans passer par le bundle Astro.
+const builtScriptFiles = [];
+for (const directory of ['_astro', 'outils', 'en/tools']) {
+  builtScriptFiles.push(...await filesUnder(join(ROOT, 'dist', directory), new Set(['.js', '.mjs'])));
+}
 for (const file of builtScriptFiles) {
   const script = await readFile(file, 'utf8');
   if (/(?:\.innerHTML\s*=|\.outerHTML\s*=|insertAdjacentHTML\s*\(|document\.write\s*\(|new\s+DOMParser\s*\(\)\.parseFromString\s*\()/i.test(script)) {
@@ -241,6 +246,7 @@ for (const file of htmlFiles) {
     fail(`${relativeFile}: faux positif Oracle bloqué par OWASP CRS 951100/951120 dans la réponse HTML`);
   }
   const elements = scanHtmlElements(html);
+  assertLocalForms(relativeFile, elements);
   const cspMeta = elements.find((element) => element.name === 'meta' &&
     element.attributes.get('http-equiv')?.toLowerCase() === 'content-security-policy');
   const refreshMeta = elements.some((element) => element.name === 'meta' &&

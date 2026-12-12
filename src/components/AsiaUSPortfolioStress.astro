@@ -119,7 +119,7 @@ const copy = isFr ? {
   </section>
 
   <div class="aus-layout">
-    <form class="aus-controls" aria-labelledby={`${id}-controls`}>
+    <form class="aus-controls" aria-labelledby={`${id}-controls`} method="dialog" autocomplete="off">
       <h3 id={`${id}-controls`}>{copy.holdings}</h3>
       {[
         ['equitiesUsdBn', copy.equities, 6000],

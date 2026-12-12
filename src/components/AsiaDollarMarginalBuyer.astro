@@ -41,7 +41,7 @@ const id='ad9-tool-'+lang;
 <section class="amb" data-marginal-buyer data-lang={lang} aria-labelledby={id}>
  <p class="amb-eye">{t.eye}</p><h3 id={id}>{t.title}</h3><p class="amb-dek">{t.dek}</p>
  <div class="amb-presets" aria-label={fr?'Cas illustratifs':'Illustrative cases'}>{t.presets.map((label,i)=><button type="button" data-preset={i} aria-pressed={i===1?'true':'false'} disabled>{label}</button>)}</div>
- <form class="amb-form">
+ <form class="amb-form" method="dialog" autocomplete="off">
   <fieldset disabled><legend class="amb-sr">{fr?'Hypothèses du scénario':'Scenario assumptions'}</legend>
   <div class="amb-controls">{controls.map(([name,label,unit,min,max,step])=><label><span>{label}</span><span class="amb-input-value"><output data-input-output={name}>{fmt(defaults[name])}</output> {unit}</span><input type="range" name={name} min={min} max={max} step={step} value={defaults[name]} /></label>)}</div>
   <details><summary>{t.advanced}</summary><div class="amb-controls">

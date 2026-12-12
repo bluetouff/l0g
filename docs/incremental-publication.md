@@ -95,7 +95,7 @@ le flux Asie, le sitemap et l'index de recherche.
 Sur cette machine sous Node 26.11.1, la phase Astro a pris 126,38 secondes
 avec réutilisation, contre 156,49 secondes avec `--force`. Ces mesures locales
 portent sur le rendu Astro ; elles ne prédisent pas la durée totale en CI,
-qui utilise Node 22.23.4. Le premier passage en CI remplit le nouveau cache.
+qui utilise Node 22.24.0. Le premier passage en CI remplit le nouveau cache.
 
 Après retrait des deux articles de test, les 1 797 pages admissibles initiales
 sont de nouveau identiques à leur référence. Les routes supprimées ont disparu

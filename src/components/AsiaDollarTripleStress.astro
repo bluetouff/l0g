@@ -54,7 +54,7 @@ const unit=(k:InputKey)=>['rate','spread'].includes(k)?(fr?'pb':'bp'):['cash','o
  <div class="ats-presets" aria-label={fr?'Scénarios':'Scenarios'}>{['fxOnly','combined','dollarUp','delayed'].map((key,i)=><button type="button" data-preset={key} aria-pressed={key==='combined'}>{c.presets[i]}</button>)}</div>
  <noscript><p>{c.noscript}</p></noscript>
  <div class="ats-grid">
- <form aria-label={c.inputs}>
+ <form aria-label={c.inputs} method="dialog" autocomplete="off">
   <fieldset><legend>{c.inputs}</legend>{primary.map(k=><div class="ats-control"><label for={`${id}-${k}`}><span>{c.labels[k]}</span><output data-input-output={k} for={`${id}-${k}`}>{DEFAULTS[k]} {unit(k)}</output></label><input id={`${id}-${k}`} name={k} type="range" min={LIMITS[k][0]} max={LIMITS[k][1]} step={['rate','spread'].includes(k)?10:1} value={DEFAULTS[k]} data-unit={unit(k)} aria-describedby={`${id}-${k}-hint`}/><small id={`${id}-${k}-hint`}>{c.hints[k]}</small></div>)}</fieldset>
   <details><summary>{c.advanced}</summary>{advanced.map(k=><div class="ats-control"><label for={`${id}-${k}`}><span>{c.labels[k]}</span><output data-input-output={k} for={`${id}-${k}`}>{DEFAULTS[k]} {unit(k)}</output></label><input id={`${id}-${k}`} name={k} type="range" min={LIMITS[k][0]} max={LIMITS[k][1]} step="1" value={DEFAULTS[k]} data-unit={unit(k)} aria-describedby={`${id}-${k}-hint`}/><small id={`${id}-${k}-hint`}>{c.hints[k]}</small></div>)}</details>
   <button class="ats-reset" type="reset">{c.reset}</button>

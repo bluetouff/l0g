@@ -45,7 +45,7 @@ const fmt = (date: Date) => date.toLocaleDateString(en ? 'en-GB' : 'fr-FR', { da
     </a>)}
   </nav>
 
-  <form class="search-bar" role="search" hidden data-guide-search>
+  <form class="search-bar" role="search" hidden data-guide-search method="dialog" autocomplete="off">
     <label for="guide-search" class="sr-only">{en ? 'Search guides' : 'Rechercher un guide'}</label>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m16 16 5 5" /></svg>
     <input id="guide-search" type="search" placeholder={en ? 'Search a topic, CPI, private credit…' : 'Une notion, CPI, crédit privé…'} autocomplete="off" aria-controls="guide-results" />

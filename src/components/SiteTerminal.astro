@@ -185,7 +185,7 @@ const jsonLd = {
         <p class="out muted">{t('tapez ', 'type ')}<span class="cmd">man</span>{t(' · historique avec ↑/↓ · autocomplétion avec Tab · clear avec Ctrl+L', ' · ↑/↓ for history · Tab to autocomplete · Ctrl+L to clear')}</p>
       </div>
 
-      <form class="terminal-input" id="terminal-form" autocomplete="off">
+      <form class="terminal-input" id="terminal-form" autocomplete="off" method="dialog">
         <label for="terminal-command" class="prompt">bluetouff@l0g:~$</label>
         <input
           id="terminal-command"

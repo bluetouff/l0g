@@ -11,7 +11,7 @@ const soldWidth = initial.saleShare*820;
 <section class="repo-lab" id="repo-lab-en" data-repo-lab="" data-lang="en" aria-labelledby="repo-title-en">
 <div class="lab-heading"><p class="eyebrow">THE REPO LAB</p><h2 id="repo-title-en">How much must be sold to restore funding?</h2><p>Change the price, haircut or cash buffer. The calculation tracks collateral removed by each sale.</p></div>
 <p class="lab-warning">An isolated position before hedging, at an assumed constant stressed price. This is not a simulation of the French market or a crisis probability.</p>
-<form novalidate autocomplete="off"><fieldset data-inputs="" disabled>
+<form novalidate autocomplete="off" method="dialog"><fieldset data-inputs="" disabled>
 <legend>Editable assumptions</legend><div class="lab-inputs">
 <div class="lab-field"><label for="repo-en-position">Initial bond position (€m)</label><input id="repo-en-position" name="position" type="number" inputmode="decimal" min="1" max="10000" step="1" value="100" required aria-describedby="repo-en-position-help"/><small id="repo-en-position-help">Market value before the shock.</small></div>
 <div class="lab-field"><label for="repo-en-haircutBefore">Initial collateral haircut (%)</label><input id="repo-en-haircutBefore" name="haircutBefore" type="number" inputmode="decimal" min="1" max="20" step="0.1" value="2" required aria-describedby="repo-en-haircutBefore-help"/><small id="repo-en-haircutBefore-help">Share not financed through the repo.</small></div>
@@ -39,7 +39,7 @@ const soldWidth = initial.saleShare*820;
 <section class="repo-lab" id="repo-lab-fr" data-repo-lab="" data-lang="fr" aria-labelledby="repo-title-fr">
 <div class="lab-heading"><p class="eyebrow">LE LABORATOIRE DU REPO</p><h2 id="repo-title-fr">Combien vendre pour respecter la décote ?</h2><p>Changez le prix, la décote ou la réserve. Le calcul suit la garantie retirée à chaque vente.</p></div>
 <p class="lab-warning">Modèle d’une position isolée avant couverture, au prix stressé supposé constant. Ce n’est pas une simulation du marché français ni une probabilité de crise.</p>
-<form novalidate autocomplete="off"><fieldset data-inputs="" disabled>
+<form novalidate autocomplete="off" method="dialog"><fieldset data-inputs="" disabled>
 <legend>Hypothèses modifiables</legend><div class="lab-inputs">
 <div class="lab-field"><label for="repo-fr-position">Position obligataire initiale (M€)</label><input id="repo-fr-position" name="position" type="number" inputmode="decimal" min="1" max="10000" step="1" value="100" required aria-describedby="repo-fr-position-help"/><small id="repo-fr-position-help">Valeur de marché avant le choc.</small></div>
 <div class="lab-field"><label for="repo-fr-haircutBefore">Décote de garantie initiale (%)</label><input id="repo-fr-haircutBefore" name="haircutBefore" type="number" inputmode="decimal" min="1" max="20" step="0.1" value="2" required aria-describedby="repo-fr-haircutBefore-help"/><small id="repo-fr-haircutBefore-help">Part des titres non financée par le repo.</small></div>

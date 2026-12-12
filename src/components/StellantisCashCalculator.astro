@@ -11,7 +11,7 @@ const sources = ['https://www.stellantis.com/en/news/press-releases/2026/october
 <section class="stellantis-cash-calculator" data-stellantis-cash-root data-stellantis-cash-lang={lang} data-valid="true" aria-labelledby={`${id}-title`}>
   <header><p class="stellantis-cash-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="stellantis-cash-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-error`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-error`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="stellantis-cash-inputs"><label for={`${id}-q4`}><span>{copy.label}</span><input id={`${id}-q4`} name="q4" type="number" min={STELLANTIS_CASH_LIMITS.min} max={STELLANTIS_CASH_LIMITS.max} step={STELLANTIS_CASH_LIMITS.step} value={STELLANTIS_CASH_DEFAULTS.q4} inputmode="decimal" required autocomplete="off" aria-describedby={`${id}-bounds ${id}-error`} /><small id={`${id}-bounds`}>{copy.bounds}</small></label></div>
       <div class="stellantis-cash-presets">{STELLANTIS_CASH_PRESETS.map((value, index) => <button type="button" data-stellantis-preset={value}>{copy.presets[index]}</button>)}</div><button type="reset">{copy.reset}</button>
     </fieldset><p class="stellantis-cash-error" id={`${id}-error`} data-error role="alert" hidden></p></form>

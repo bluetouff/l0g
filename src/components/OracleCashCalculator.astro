@@ -11,7 +11,7 @@ const primary = ['operating', 'fcf', 'outlay', 'balance'] as const;
 <section class="oracle-cash-calculator" data-oracle-cash-root data-oracle-cash-lang={lang} data-valid="true" aria-labelledby={`${id}-title`}>
   <header><p class="oracle-cash-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="oracle-cash-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-error`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-error`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="oracle-cash-inputs">{fields.map((field, index) => <label for={`${id}-${field}`}><span>{copy.labels[index]}</span><input id={`${id}-${field}`} name={field} type="number" min={ORACLE_CASH_LIMITS[field][0]} max={ORACLE_CASH_LIMITS[field][1]} step="1" value={ORACLE_CASH_DEFAULTS[field]} inputmode="numeric" required autocomplete="off" aria-describedby={`${id}-${field}-bounds ${id}-error`} /><small id={`${id}-${field}-bounds`}>{copy.bounds[index]}</small></label>)}</div>
       <button type="reset">{copy.reset}</button>
     </fieldset><p class="oracle-cash-error" id={`${id}-error`} data-error role="alert" hidden></p></form>

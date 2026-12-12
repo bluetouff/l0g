@@ -113,7 +113,7 @@ const jsonLd = {
         <p>The recorder shows the last snapshot published on or before that date, using UTC.
           If no snapshot was published that day, check the date on the result.</p>
       </div>
-      <form id="bb-replay-form" class="bb-form">
+      <form id="bb-replay-form" class="bb-form" method="dialog" autocomplete="off">
         <input id="bb-date" type="date" required aria-label="Snapshot date in UTC"
           min={recorder.coverage.firstFrameDate ?? undefined}
           max={recorder.coverage.lastFrameDate ?? undefined}

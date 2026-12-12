@@ -10,7 +10,7 @@ const columns = ['capital', 'loss', 'remaining'] as const;
 <section class="first-loss-calculator" data-first-loss-calculator data-lang={lang} aria-labelledby={`${id}-title`}>
   <header><p class="loss-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="loss-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-bounds`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-bounds`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="loss-fields">{FIRST_LOSS_FIELDS.map((key, index) => <label for={`${id}-${key}`}><span>{copy.fields[index]}</span><input id={`${id}-${key}`} name={key} type="text" inputmode="decimal" maxlength="13" value={FIRST_LOSS_DEFAULTS[key as keyof typeof FIRST_LOSS_DEFAULTS]} autocomplete="off" spellcheck="false" aria-describedby={`${id}-bounds ${id}-error`} required /></label>)}</div>
       <button type="reset">{copy.reset}</button>
     </fieldset><p id={`${id}-bounds`}>{copy.bounds}</p><p class="loss-error" id={`${id}-error`} data-error hidden></p></form>

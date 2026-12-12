@@ -78,7 +78,7 @@ const copy = isFr ? {
   <p class="incident-log__privacy"><strong>{isFr ? 'Confidentialité :' : 'Privacy:'}</strong> {copy.privacy}</p>
 
   <div class="incident-log__workspace">
-    <form class="incident-log__form" autocomplete="off" onsubmit="return false">
+    <form class="incident-log__form" autocomplete="off" method="dialog">
       <div class="incident-log__fields">
         <label>
           <span>{copy.direction}</span>
@@ -92,16 +92,16 @@ const copy = isFr ? {
         </label>
         <label>
           <span>{copy.reference}</span>
-          <input type="text" maxlength="80" placeholder={copy.referenceHint} data-field="reference" />
+          <input type="text" spellcheck="false" maxlength="80" placeholder={copy.referenceHint} data-field="reference" />
         </label>
         <label>
           <span>{copy.actor}</span>
-          <input type="text" maxlength="100" placeholder={copy.actorHint} data-field="actor" />
+          <input type="text" spellcheck="false" maxlength="100" placeholder={copy.actorHint} data-field="actor" />
         </label>
       </div>
       <label class="incident-log__symptom">
         <span>{copy.symptom}</span>
-        <textarea rows="3" maxlength="600" placeholder={copy.symptomHint} data-field="symptom"></textarea>
+        <textarea spellcheck="false" rows="3" maxlength="600" placeholder={copy.symptomHint} data-field="symptom"></textarea>
       </label>
 
       <fieldset>

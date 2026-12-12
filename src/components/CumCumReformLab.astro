@@ -10,7 +10,7 @@ const id = `cumcum-reform-lab-${lang}`;
   <header><p class="reform-lab-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p class="reform-lab-intro">{copy.intro}</p></header>
   <details class="reform-lab-controls"><summary>{copy.controlsTitle}</summary>
   <div class="reform-lab-presets" aria-label={copy.eyebrow}>{copy.presets.map((label, index) => <button type="button" data-preset={index} aria-pressed={index === 0 ? 'true' : 'false'} disabled>{label}</button>)}</div>
-  <form aria-describedby={`${id}-bounds`}>
+  <form aria-describedby={`${id}-bounds`} method="dialog" autocomplete="off">
     <fieldset disabled><legend>{copy.legend}</legend><div class="reform-lab-fields">{CUMCUM_REFORM_FIELDS.map((key, index) => <label for={`${id}-${key}`}><span>{copy.fields[index]}</span><input id={`${id}-${key}`} name={key} type="text" inputmode="decimal" maxlength="10" value={CUMCUM_REFORM_DEFAULTS[key as keyof typeof CUMCUM_REFORM_DEFAULTS]} autocomplete="off" spellcheck="false" aria-invalid="false" aria-describedby={`${id}-bounds ${id}-error`} required /></label>)}</div><button type="reset" class="reform-lab-reset">{copy.reset}</button></fieldset>
     <p class="reform-lab-bounds" id={`${id}-bounds`}>{copy.bounds}</p>
     <p class="reform-lab-error" id={`${id}-error`} data-error hidden></p>

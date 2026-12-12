@@ -62,7 +62,7 @@ const copy = isFr ? {
   </header>
 
   <div class="rp-grid">
-    <form class="rp-controls" aria-label={copy.title}>
+    <form class="rp-controls" aria-label={copy.title} method="dialog" autocomplete="off">
       <label>
         <span>{copy.returnPeriod}</span>
         <span class="rp-number"><input name="returnPeriod" type="number" min="2" max="10000" step="1" value={RETURN_PERIOD_DEFAULTS.returnPeriodYears} inputmode="numeric" /><b>{copy.years}</b></span>

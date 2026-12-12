@@ -10,7 +10,7 @@ const outputs = ['debt','cashTotal','gap','requiredEbitda'] as const;
 <section class="pik-calculator" data-pik-root data-pik-lang={lang} aria-labelledby={`${id}-title`}>
   <header><p class="pik-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="pik-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-error`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-error`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="pik-inputs">{fields.map((field,index) => <label for={`${id}-${field}`}><span>{copy.labels[index]}</span><input id={`${id}-${field}`} name={field} type="number" min={PIK_LIMITS[field][0]} max={PIK_LIMITS[field][1]} step={PIK_LIMITS[field][2] === 0 ? '1' : '0.1'} value={PIK_DEFAULTS[field]} inputmode={PIK_LIMITS[field][2] === 0 ? 'numeric' : 'decimal'} required autocomplete="off" aria-describedby={`${id}-${field}-bounds ${id}-error`} /><small id={`${id}-${field}-bounds`}>{copy.bounds[index]}</small></label>)}</div>
       <button type="reset">{copy.reset}</button>
     </fieldset><p class="pik-error" id={`${id}-error`} data-error hidden></p></form>

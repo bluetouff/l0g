@@ -14,7 +14,7 @@ const source = 'https://blog.cloudflare.com/pay-per-use/';
 <section class="cloudflare-revenue-calculator" data-cloudflare-revenue-root data-cloudflare-revenue-lang={lang} data-valid="true" aria-labelledby={`${id}-title`}>
   <header><p class="cloudflare-revenue-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="cloudflare-revenue-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-error`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-error`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="cloudflare-revenue-inputs">{fields.map((field, index) => <label for={`${id}-${field}`}><span>{copy.labels[index]}</span><input id={`${id}-${field}`} name={field} type="number" min={CLOUDFLARE_REVENUE_LIMITS[field].min} max={CLOUDFLARE_REVENUE_LIMITS[field].max} step={CLOUDFLARE_REVENUE_LIMITS[field].step} value={CLOUDFLARE_REVENUE_DEFAULTS[field]} inputmode="decimal" required autocomplete="off" aria-describedby={`${id}-${field}-bounds ${id}-error`} /><small id={`${id}-${field}-bounds`}>{copy.help[index]}</small></label>)}</div>
       <p>{copy.presetLabel}</p><div class="cloudflare-revenue-presets">{CLOUDFLARE_REVENUE_PRESETS.map((value, index) => <button type="button" data-cloudflare-revenue-preset={value}>{copy.presets[index]}</button>)}</div><button type="reset">{copy.reset}</button>
     </fieldset><p class="cloudflare-revenue-error" id={`${id}-error`} data-error role="alert" hidden></p></form>

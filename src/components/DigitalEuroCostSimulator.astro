@@ -244,7 +244,7 @@ const cents = (value: number) => `${decimal.format(value)} ${isFr ? 'c€' : '¢
   </p>
 
   <div class="de-sim__layout">
-    <form class="de-sim__controls" data-controls>
+    <form class="de-sim__controls" data-controls method="dialog" autocomplete="off">
       <div class="de-sim__section-heading">
         <span>01</span>
         <h4>{copy.controls}</h4>

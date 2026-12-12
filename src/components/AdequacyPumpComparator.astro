@@ -114,7 +114,7 @@ const copy = isFr
   </div>
 
   <div class="adequacy-tool__grid">
-    <form class="adequacy-tool__controls" data-adequacy-form>
+    <form class="adequacy-tool__controls" data-adequacy-form method="dialog" autocomplete="off">
       <fieldset>
         <legend>{copy.zone}</legend>
         <label><span>{copy.demand}</span><span class="adequacy-tool__input-unit"><input type="number" min="0" max="200000" step="50" value={ADEQUACY_PUMP_DEFAULTS.zoneDemandMw} data-input="zoneDemandMw"/><small>{copy.mw}</small></span></label>

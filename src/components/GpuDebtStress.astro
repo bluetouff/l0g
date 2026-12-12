@@ -11,7 +11,7 @@ const outputs = ['revenue', 'available', 'surplus', 'threshold', 'threshold135']
 <section class="gpu-debt-stress" data-gpu-debt-stress data-lang={lang} aria-labelledby={`${id}-title`}>
   <header><p class="gpu-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="gpu-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-bounds`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-bounds`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="gpu-inputs">{inputs.map((input, index) => <label for={`${id}-${input.key}`}><span>{copy.labels[index]}<output for={`${id}-${input.key}`} data-gpu-debt-readout={input.key} aria-live="off">{input.key === 'utilization' ? `${formatGpuDebtNumber(initialInputs[input.key], lang, 0)} %` : formatGpuDebtMoney(initialInputs[input.key], lang, input.key === 'price' ? 2 : 0)}</output></span><input id={`${id}-${input.key}`} name={input.key} type="range" min={input.min} max={input.max} step={input.step} value={GPU_DEBT_DEFAULTS[input.key]} aria-describedby={`${id}-bounds ${id}-error`} /></label>)}</div>
       <button type="reset">{copy.reset}</button>
     </fieldset><p id={`${id}-bounds`}>{copy.bounds}</p><p class="gpu-error" id={`${id}-error`} data-error hidden></p></form>

@@ -12,7 +12,7 @@ const source = 'https://www.sec.gov/Archives/edgar/data/937966/00011931252128774
 <section class="asml-productivity-calculator" data-asml-productivity-root data-asml-productivity-lang={lang} data-valid="true" aria-labelledby={`${id}-title`}>
   <header><p class="asml-productivity-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="asml-productivity-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-error`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-error`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="asml-productivity-inputs">{fields.map((field, index) => <label for={`${id}-${field}`}><span>{copy.labels[index]}</span><input id={`${id}-${field}`} name={field} type="number" min={ASML_PRODUCTIVITY_LIMITS[field][0]} max={ASML_PRODUCTIVITY_LIMITS[field][1]} step="0.001" value={ASML_PRODUCTIVITY_DEFAULTS[field]} inputmode="decimal" required autocomplete="off" aria-describedby={`${id}-${field}-bounds ${id}-error`} /><small id={`${id}-${field}-bounds`}>{copy.bounds[index]}</small></label>)}</div>
       <div class="asml-productivity-buttons"><button type="button" data-asml-full-use>{copy.preset}</button><button type="reset">{copy.reset}</button></div>
     </fieldset><p class="asml-productivity-error" id={`${id}-error`} data-error role="alert" hidden></p></form>

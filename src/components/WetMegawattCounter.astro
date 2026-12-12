@@ -86,7 +86,7 @@ const decimal = new Intl.NumberFormat(isFr ? 'fr-FR' : 'en-GB', { maximumFractio
   </header>
 
   <div class="wm-grid">
-    <form class="wm-controls" aria-labelledby={`${id}-assumption`}>
+    <form class="wm-controls" aria-labelledby={`${id}-assumption`} method="dialog" autocomplete="off">
       <h3 id={`${id}-assumption`}>{copy.assumption}</h3>
       <div class="wm-inputs">
         <input aria-labelledby={`${id}-assumption`} type="range" name="thermalShare-range" min="0" max="100" step="1" value={WET_MEGAWATT_DEFAULTS.thermalWaterCooledSharePct} />

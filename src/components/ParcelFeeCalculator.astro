@@ -9,7 +9,7 @@ const outputs = ['finalInclVat', 'initialInclVat', 'fee', 'passed', 'absorbed', 
 <section class="parcel-fee-calculator" data-parcel-fee-calculator data-lang={lang} aria-labelledby={`${id}-title`}>
   <header><p class="parcel-fee-eye">l0g / {copy.eyebrow}</p><h3 id={`${id}-title`}>{copy.title}</h3><p>{copy.intro}</p></header>
   <details class="parcel-fee-controls"><summary>{copy.controls}</summary>
-    <form aria-describedby={`${id}-bounds`}><fieldset disabled><legend>{copy.legend}</legend>
+    <form aria-describedby={`${id}-bounds`} method="dialog" autocomplete="off"><fieldset disabled><legend>{copy.legend}</legend>
       <div class="parcel-fee-fields">{PARCEL_FEE_FIELDS.map((key, index) => <label for={`${id}-${key}`}><span>{copy.fields[index]}</span><input id={`${id}-${key}`} name={key} type="text" inputmode="decimal" maxlength="9" value={PARCEL_FEE_DEFAULTS[key as keyof typeof PARCEL_FEE_DEFAULTS]} autocomplete="off" spellcheck="false" aria-describedby={`${id}-bounds ${id}-error`} required /></label>)}</div>
       <div class="parcel-fee-presets" role="group" aria-label={copy.presets}>{['0', '50', '100'].map((value, i) => <button type="button" data-pass-through={value} aria-pressed={value === '50'}>{copy.presetLabels[i]}</button>)}</div>
       <button type="reset">{copy.reset}</button>

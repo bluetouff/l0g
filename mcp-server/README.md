@@ -273,7 +273,7 @@ Les resources inexistantes renvoient une erreur protocolaire MCP, pas un documen
 sudo deploy/install-node24-runtime.sh
 ```
 
-Le script installe le binaire officiel Node.js 24.18.1 sous `/opt`, vérifie son SHA-256
+Le script installe le binaire officiel Node.js 24.24.0 sous `/opt`, vérifie son SHA-256
 figé, ne remplace pas le paquet Debian et bascule uniquement les services MCP via des
 drop-ins systemd. Il conserve l'identité du daemon actif et restaure la configuration
 précédente si le contrôle de santé échoue.

@@ -86,7 +86,7 @@ const trn = (v: number) => isFr ? `${number.format(v)} milliers de Md KRW` : `KR
   </header>
 
   <div class="kfx-grid">
-    <form class="kfx-controls" aria-labelledby={`${id}-inputs`}>
+    <form class="kfx-controls" aria-labelledby={`${id}-inputs`} method="dialog" autocomplete="off">
       <h3 id={`${id}-inputs`}>{copy.inputs}</h3>
       <label><span>{copy.assets}<b>{isFr ? 'milliers de Md KRW' : 'KRW tn'}</b></span><input name="foreignAssetsKrwTrn" type="number" min="0" max="1000" step="0.5" value={KOREA_FX_HEDGE_DEFAULTS.foreignAssetsKrwTrn} /></label>
       <label><span>{copy.gross}<b>%</b></span><input name="grossAssetYieldPct" type="number" min="-10" max="30" step="0.05" value={KOREA_FX_HEDGE_DEFAULTS.grossAssetYieldPct} /></label>

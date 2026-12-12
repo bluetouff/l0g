@@ -103,7 +103,7 @@ const currency = new Intl.NumberFormat(isFr ? 'fr-FR' : 'en-GB', {
   </header>
 
   <div class="ipc-grid">
-    <form class="ipc-controls" aria-labelledby={`${id}-inputs`}>
+    <form class="ipc-controls" aria-labelledby={`${id}-inputs`} method="dialog" autocomplete="off">
       <h3 id={`${id}-inputs`}>{copy.preset}</h3>
 
       <label class="ipc-field ipc-field--wide">
