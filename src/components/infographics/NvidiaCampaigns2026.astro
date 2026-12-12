@@ -1,0 +1,156 @@
+---
+interface Props {
+  lang: 'fr' | 'en';
+  mode?: 'seats' | 'calendar';
+}
+
+const { lang, mode = 'seats' } = Astro.props;
+const fr = lang === 'fr';
+const seats = mode === 'seats';
+const figure = `nv-campaigns-${mode}-${lang}`;
+const title = seats
+  ? (fr ? 'Les dons du PAC d’Anthropic' : 'Anthropic PAC contributions')
+  : (fr ? 'La vente déclarée par Khanna' : 'The trade Khanna disclosed');
+const description = seats
+  ? (fr ? 'Sur 24 membres, le PAC déclare avoir soutenu dix campagnes. Six recettes correspondantes ont été retrouvées. Une onzième contribution a été annulée.' : 'Of 24 members, ten had campaigns listed by the PAC with net contributions. We found six matching receipts. An eleventh donation was voided.')
+  : (fr ? 'La vente du trust a lieu le 9 novembre. Khanna interroge Huang le 1er décembre. Le formulaire indique une notification le 2 décembre. Le dépôt date du 10.' : 'The trust sold shares on November 9. Khanna questioned Huang on December 1. His disclosure lists notification on December 2 and was filed December 10.');
+const caption = seats
+  ? (fr ? 'Commission bancaire du Sénat au 12 décembre 2026. Dons en dollars américains arrêtés au 23 novembre. Les sièges sont regroupés par type de justificatif, indépendamment du placement en séance.' : 'Senate Banking membership on December 12, 2026. Contributions in US dollars through November 23. Seats are grouped by documentation, regardless of seating arrangements.')
+  : (fr ? 'Une graduation par jour, du 9 novembre au 10 décembre 2026. La date de notification vient de la déclaration de Ro Khanna.' : 'One tick per day from November 9 to December 10, 2026. The notification date comes from Ro Khanna’s filing.');
+const refs = seats ? ['S02', 'S06', 'S07', 'S08', 'S09'] : ['S16', 'S21'];
+const groups = [
+  { count: 6, tone: 'match', text: fr ? 'Recette retrouvée' : 'Matching receipt found', mark: 'M-4 0l3 3 5-6' },
+  { count: 4, tone: 'out', text: fr ? 'Recette à confirmer' : 'Only the PAC entry verified', mark: 'M-4 0h8M1-3l3 3-3 3' },
+  { count: 1, tone: 'voided', text: fr ? 'Contribution annulée' : 'Contribution voided', mark: 'M-3-3l6 6M-3 3l6-6' },
+  { count: 13, tone: 'none', text: fr ? 'Aucun don direct repéré' : 'No direct contribution found', mark: 'M-3 0h6' },
+];
+const benches = groups.flatMap(group => Array.from({ length: group.count }, () => group));
+const events = [
+  { day: 0, date: fr ? '9 novembre' : 'Nov. 9', text: fr ? 'Vente du trust' : 'Trust sells shares', icon: 'M-12-7H8v14h-20Z M-9-3h6 M-9 0h3 M2-2l5 5 7-9 M9-6h5v5' },
+  { day: 22, date: fr ? '1ᵉʳ décembre' : 'Dec. 1', text: fr ? 'Audition de Huang' : 'Huang testifies', icon: 'M-4-7a4 4 0 0 1 8 0v7a4 4 0 0 1-8 0Z M-8-1a8 8 0 0 0 16 0M0 7v4M-5 11H5M-4-5h3M-4-2h3' },
+  { day: 23, date: fr ? '2 décembre' : 'Dec. 2', text: fr ? 'Notification' : 'Notice reported', icon: 'M-11-7H11V7H-11Z M-11-7L0 1 11-7 M-11 7l7-9 M11 7l-7-9' },
+  { day: 31, date: fr ? '10 décembre' : 'Dec. 10', text: fr ? 'Dépôt public' : 'Report filed', icon: 'M-8-10H2l6 6V10H-8Z M2-10v6h6 M-4-1H4 M-4 3H4 M-4 6H0' },
+];
+---
+
+<figure class="nv-campaigns" id={figure}>
+  {(['wide', 'narrow'] as const).map(layout => {
+    const narrow = layout === 'narrow';
+    const width = narrow ? 320 : 560;
+    const height = seats ? (narrow ? 310 : 254) : 250;
+    const id = `${figure}-${layout}`;
+    const cx = narrow ? 160 : 153;
+    const cy = narrow ? 180 : 216;
+    const xAt = (day: number) => 28 + (width - 56) * day / 31;
+    return (
+      <div class:list={['scene', layout]}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" style="height:auto" role="img" viewBox={`0 0 ${width} ${height}`} aria-labelledby={`${id}-title ${id}-desc`} xml:lang={lang} data-layout={layout}>
+          <title id={`${id}-title`}>{title}</title>
+          <desc id={`${id}-desc`}>{description}</desc>
+          <rect class="frame" x=".7" y=".7" width={width - 1.4} height={height - 1.4} rx="6" />
+          <text class="heading" x="16" y="27">{title}</text>
+          <path class="rule" d={`M16 40H${width - 16}`} />
+          {seats ? (
+            <g>
+              {[68, 107].map(radius => <path class="rule" d={`M${cx - radius} ${cy}a${radius} ${radius} 0 0 1 ${2 * radius} 0`} />)}
+              {benches.map(({ tone, mark }, i) => {
+                const inside = i < 10;
+                const angle = Math.PI * ((inside ? i : i - 10) + .5) / (inside ? 10 : 14);
+                const r = inside ? 87 : 124;
+                const x = cx - Math.cos(angle) * r;
+                const y = cy - Math.sin(angle) * r;
+                return (
+                  <g class={tone} transform={`translate(${x} ${y})`}>
+                    <g transform={`rotate(${angle * 180 / Math.PI - 90})`}>
+                      <rect class="wash" x="-9" y="-10" width="18" height="17" rx="4" />
+                      <path class="pen" d="M-9 3v-9q0-4 4-4H5q4 0 4 4v9M-11 0v7h22v-7M-7 7v3M7 7v3" />
+                    </g>
+                    <path class="pen" d={mark} />
+                  </g>
+                );
+              })}
+              <g text-anchor="middle">
+                <text class="total" x={cx} y={cy - 22}>{fr ? '23 000 $' : '$23,000'}</text>
+                <text class="detail" x={cx} y={cy - 4}>{fr ? '10 sur 24' : '10 of 24'}</text>
+              </g>
+              {groups.map(({ count, tone, text, mark }, i) => (
+                <g transform={`translate(${narrow ? 35 : 318} ${narrow ? 205 + i * 27 : 79 + i * 44})`}>
+                  <g class={tone}>
+                    <circle class="wash" r="9" />
+                    <circle class="pen" r="9" />
+                    <path class="pen" d={mark} />
+                  </g>
+                  <text class="label" x="40" y="4.6" text-anchor="end">{count}</text>
+                  <text class="label" x="53" y="4.6">{text}</text>
+                </g>
+              ))}
+            </g>
+          ) : (
+            <g>
+              <path class="rule" d={`M28 144H${width - 28}`} />
+              {Array.from({ length: 32 }, (_, i) => (
+                <path class="rule" d={`M${xAt(i)} 144v${i % 7 === 0 ? 9 : 4}`} />
+              ))}
+              {events.map(({ day, date, text, icon }, i) => {
+                const top = i === 0 || i === 2;
+                const px = xAt(day);
+                const tx = (narrow ? [71, 93, 220, 244] : [98, 287, 394, 489])[i];
+                const py = top ? 87 : 206;
+                return (
+                  <g>
+                    <g class={top ? 'out' : 'match'}>
+                      <path class="pen" d={`M${px} 144v${top ? -10 : 15}L${tx} ${top ? 125 : 166}`} />
+                      <circle class="dot" cx={px} cy="144" r="3" />
+                      <path class="pen" transform={`translate(${tx} ${py - 26})`} d={icon} />
+                    </g>
+                    <text class="label" x={tx} y={py} text-anchor="middle">{date}</text>
+                    <text class="detail" x={tx} y={py + 18} text-anchor="middle">{text}</text>
+                  </g>
+                );
+              })}
+            </g>
+          )}
+        </svg>
+      </div>
+    );
+  })}
+  <figcaption>{caption}{' '}{refs.map(ref => <a href={`#source-${ref}`} aria-label={`Source ${ref}`}>[{ref}]</a>)}</figcaption>
+</figure>
+
+<style>
+  @font-face {
+    font-family: 'l0g NV Campaigns';
+    src: url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+  }
+  .nv-campaigns { width: 100%; max-width: 560px; margin: 1.5rem auto; padding-bottom: .85rem; container-type: inline-size; }
+  .scene { width: 100%; line-height: 0; }
+  .narrow { display: none; }
+  svg { display: block; width: 100%; max-width: 100%; height: auto; font: 400 14px 'l0g NV Campaigns', Arial, sans-serif; letter-spacing: normal; }
+  .frame { fill: var(--color-surface); stroke: var(--color-line-strong); }
+  .heading, .label, .total { fill: var(--color-paper); }
+  .heading { font-size: 17px; }
+  .total { font-size: 18px; }
+  .label { font-size: 14px; }
+  .detail { fill: var(--color-muted); font-size: 13px; }
+  .rule { fill: none; stroke: var(--color-line-strong); }
+  .match { color: var(--color-signal); }
+  .out { color: var(--color-amber); }
+  .voided { color: var(--color-accent); }
+  .none { color: var(--color-muted); }
+  .wash { fill: currentColor; fill-opacity: .09; }
+  .dot { fill: currentColor; }
+  .pen { stroke: currentColor; stroke-width: 1.2; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  figcaption { margin-top: .6rem; color: var(--color-muted); font: 400 .75rem/1.5 var(--font-read); }
+  figcaption a { display: inline-block; margin-inline-end: .25rem; text-underline-offset: .18em; }
+  @container (max-width: 504px) {
+    .wide { display: none; }
+    .narrow { display: block; max-width: 320px; margin-inline: auto; }
+  }
+  @media print {
+    .wide { display: block; }
+    .narrow { display: none; }
+    .nv-campaigns { break-inside: avoid; }
+  }
+</style>
