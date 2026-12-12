@@ -278,6 +278,9 @@ n'ouvre aucun port entrant. Le serveur ne possède aucun token GitHub permanent.
 Charger le profil local avant ces commandes. Il fournit `L0G_DEPLOY_BASE`,
 `L0G_RISK_DATA_DIR`, `L0G_TLS_CERT_DIR`, `L0G_STATS_DIR` et
 `L0G_STATS_AUTH_FILE`. Les valeurs restent dans la configuration du serveur.
+Avant d’activer le vhost, provisionner le certificat de l0g.fr et de son alias
+www dans le répertoire TLS du profil. Créer le fichier d’authentification
+s’il s’agit d’une première installation.
 
 ```bash
 # prérequis de vérification
@@ -302,7 +305,8 @@ sudo systemctl start l0g-deploy.service
 # Apache
 sudo a2enmod ssl headers deflate expires rewrite auth_basic authn_file
 sudo apt-get install apache2-utils
-sudo htpasswd -cB "$L0G_STATS_AUTH_FILE"
+read -r -p 'Compte de consultation des stats : ' stats_user
+sudo htpasswd -B "$L0G_STATS_AUTH_FILE" "$stats_user"
 sudo chown root:www-data "$L0G_STATS_AUTH_FILE"
 sudo chmod 0640 "$L0G_STATS_AUTH_FILE"
 # Agrégat quotidien des GET HTML filtrés, à installer avant le vhost qui publie son JSON
