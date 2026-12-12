@@ -11,6 +11,7 @@
   <rect x="1" y="1" width="478" height="1068" rx="14" fill="url(#models-bg-en)"></rect>
   <text x="24" y="38" fill="#f4f7fb" font-size="20" font-weight="750">COMPARING THE THREE MODELS</text>
   <text x="24" y="63" fill="#9fb1c5" font-size="12">Similar conclusions reached through different mechanisms</text>
+
   <g transform="translate(20 92)">
     <rect width="440" height="278" rx="13" fill="#172337" stroke="#7fa7ff" stroke-width="1.5"></rect>
     <text x="22" y="32" fill="#9bb9ff" font-size="12" font-weight="750">ECB 2025 · EURO AREA · IMMEDIATE SHOCK</text>
@@ -24,6 +25,7 @@
     <text x="22" y="236" fill="#ffffff" font-size="15" font-weight="700">9 hit the standard collateral constraint</text>
     <text x="22" y="262" fill="#aebed0" font-size="11">The central bank is part of the absorption mechanism.</text>
   </g>
+
   <g transform="translate(20 394)">
     <rect width="440" height="278" rx="13" fill="#152c31" stroke="#65d9c8" stroke-width="1.5"></rect>
     <text x="22" y="32" fill="#8ce9dc" font-size="12" font-weight="750">BUNDESBANK 2024 · GERMANY · SHORT TERM</text>
@@ -37,6 +39,7 @@
     <text x="22" y="236" fill="#ffffff" font-size="15" font-weight="700">if internal liquidity circulates efficiently</text>
     <text x="22" y="262" fill="#afcfc9" font-size="11">Group structure can offset retail exposure.</text>
   </g>
+
   <g transform="translate(20 696)">
     <rect width="440" height="306" rx="13" fill="#251d33" stroke="#d98bff" stroke-width="1.5"></rect>
     <text x="22" y="32" fill="#e4a9ff" font-size="12" font-weight="750">BUNDESBANK 2026 · GERMANY · LONG TERM</text>
@@ -51,4 +54,6 @@
     <text x="22" y="273" fill="#cdbed7" font-size="12">The shock is absorbable but permanently changes</text>
     <text x="22" y="293" fill="#cdbed7" font-size="12">the price and structure of bank funding.</text>
   </g>
+
+  <text x="24" y="1045" fill="#8199af" font-size="10.5">Bundesbank papers express the authors’ views.</text>
 </svg>

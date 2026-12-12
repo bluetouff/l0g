@@ -88,79 +88,7 @@
 <p>A field in the model is not necessarily visible to every actor. A field absent from the diagram may already exist in the PSP's own systems.</p>
 <p>The following map describes a typical online payment without claiming that every field follows the same route in every use case.</p>
 <figure class="infographic">
-<img src="../media/file7.svg" class="infographic-image" alt="The payer PSP knows the identity. Alias lookup resolves the account. The fraud mechanism calculates a score. DESP settles the amount using technical identifiers. The payee PSP knows its own customer." /><p><defs><marker id="flow-en-arrow" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#71859a"></path></marker></defs>
-<g class="flow-en-desktop">
-<rect width="760" height="600" rx="16" fill="#0b0f14">
-<text x="32" y="48" fill="#f7f9fc" font-size="24" font-weight="760">ONE ONLINE PAYMENT, FIVE VIEWS</text>
-<text x="32" y="76" fill="#94a3b8" font-size="14">Separation of roles replaces anonymity.</text>
-<rect x="28" y="116" width="112" height="152" rx="13" fill="#172337" stroke="#8fa9ff">
-<text x="84" y="147" text-anchor="middle" fill="#8fa9ff" font-size="13" font-weight="760">PAYER</text>
-<text x="43" y="179" fill="#f7f9fc" font-size="12">sees amount</text>
-<text x="43" y="199" fill="#f7f9fc" font-size="12">and payee</text>
-<text x="43" y="229" fill="#9fb0c0" font-size="11">local device</text>
-<rect x="156" y="116" width="132" height="152" rx="13" fill="#172337" stroke="#8fa9ff">
-<text x="222" y="147" text-anchor="middle" fill="#8fa9ff" font-size="13" font-weight="760">PAYER PSP</text>
-<text x="171" y="179" fill="#f7f9fc" font-size="12">real identity</text>
-<text x="171" y="199" fill="#f7f9fc" font-size="12">DEAN, alias</text>
-<text x="171" y="219" fill="#f7f9fc" font-size="12">amount, device</text>
-<text x="171" y="242" fill="#9fb0c0" font-size="11">KYC, AML, fraud</text>
-<rect x="304" y="116" width="132" height="152" rx="13" fill="#24202f" stroke="#d98bff">
-<text x="370" y="147" text-anchor="middle" fill="#d98bff" font-size="13" font-weight="760">SERVICES</text>
-<text x="319" y="179" fill="#f7f9fc" font-size="12">alias lookup</text>
-<text x="319" y="199" fill="#f7f9fc" font-size="12">SEPI token</text>
-<text x="319" y="219" fill="#f7f9fc" font-size="12">RFM score</text>
-<text x="319" y="242" fill="#bfaec7" font-size="11">civil identity absent</text>
-<rect x="452" y="116" width="132" height="152" rx="13" fill="#142b2c" stroke="#5eead4">
-<text x="518" y="147" text-anchor="middle" fill="#5eead4" font-size="13" font-weight="760">SETTLEMENT</text>
-<text x="467" y="179" fill="#f7f9fc" font-size="12">UETR, amount</text>
-<text x="467" y="199" fill="#f7f9fc" font-size="12">technical accounts</text>
-<text x="467" y="219" fill="#f7f9fc" font-size="12">time, status</text>
-<text x="467" y="242" fill="#a7c6c4" font-size="11">atomic transfer</text>
-<rect x="600" y="116" width="132" height="152" rx="13" fill="#172337" stroke="#8fa9ff">
-<text x="666" y="147" text-anchor="middle" fill="#8fa9ff" font-size="13" font-weight="760">PAYEE PSP</text>
-<text x="615" y="179" fill="#f7f9fc" font-size="12">customer identity</text>
-<text x="615" y="199" fill="#f7f9fc" font-size="12">amount received</text>
-<text x="615" y="219" fill="#f7f9fc" font-size="12">merchant terminal</text>
-<text x="615" y="242" fill="#9fb0c0" font-size="11">history, dispute</text>
-<line x1="140" y1="192" x2="152" y2="192" stroke="#71859a" stroke-width="2" marker-end="url(#flow-en-arrow)">
-<line x1="288" y1="192" x2="300" y2="192" stroke="#71859a" stroke-width="2" marker-end="url(#flow-en-arrow)">
-<line x1="436" y1="192" x2="448" y2="192" stroke="#71859a" stroke-width="2" marker-end="url(#flow-en-arrow)">
-<line x1="584" y1="192" x2="596" y2="192" stroke="#71859a" stroke-width="2" marker-end="url(#flow-en-arrow)">
-<rect x="28" y="305" width="704" height="214" rx="14" fill="#111923" stroke="#344556">
-<text x="48" y="339" fill="#f7f9fc" font-size="16" font-weight="760">EACH ACTOR’S DATA PERIMETER</text>
-<line x1="48" y1="357" x2="712" y2="357" stroke="#344556">
-<text x="48" y="389" fill="#8fa9ff" font-size="12" font-weight="720">CIVIL IDENTITY</text>
-<text x="236" y="389" fill="#f7f9fc" font-size="12">held by each PSP for its own customer</text>
-<text x="48" y="421" fill="#5eead4" font-size="12" font-weight="720">AMOUNT AND STATUS</text>
-<text x="236" y="421" fill="#f7f9fc" font-size="12">required for central settlement</text>
-<text x="48" y="453" fill="#d98bff" font-size="12" font-weight="720">FRAUD SIGNALS</text>
-<text x="236" y="453" fill="#f7f9fc" font-size="12">analysed under technical identifiers</text>
-<text x="48" y="485" fill="#ffb86b" font-size="12" font-weight="720">ITEMISED BASKET</text>
-<text x="236" y="485" fill="#f7f9fc" font-size="12">known to merchant; general central availability unproven</text>
-<text x="32" y="563" fill="#7f91a3" font-size="11">Synthetic flow. Visible and encrypted objects vary across P2P, POS and e-commerce.</text>
-</line></rect></line></line></line></line></rect></rect></rect></rect></rect></rect></g>
-<g class="flow-en-mobile" transform="scale(2.1714)">
-<rect width="350" height="276" rx="9" fill="#0b0f14">
-<text x="15" y="22" fill="#f7f9fc" font-size="14" font-weight="760">ONE ONLINE PAYMENT</text>
-<text x="15" y="36" fill="#94a3b8" font-size="8">Separation of roles replaces anonymity.</text>
-<rect x="14" y="49" width="322" height="35" rx="7" fill="#172337" stroke="#8fa9ff">
-<text x="24" y="64" fill="#8fa9ff" font-size="9" font-weight="760">1 · PAYER PSP</text><text x="326" y="64" text-anchor="end" fill="#f7f9fc" font-size="9">real identity</text>
-<text x="24" y="77" fill="#aab8c8" font-size="8">DEAN, alias, amount, device, KYC and AML</text>
-<rect x="14" y="91" width="322" height="35" rx="7" fill="#24202f" stroke="#d98bff">
-<text x="24" y="106" fill="#d98bff" font-size="9" font-weight="760">2 · ALIAS, SEPI, RFM</text><text x="326" y="106" text-anchor="end" fill="#f7f9fc" font-size="9">codes and score</text>
-<text x="24" y="119" fill="#c7b8ce" font-size="8">Routing, tokenisation and fraud analysis</text>
-<rect x="14" y="133" width="322" height="35" rx="7" fill="#142b2c" stroke="#5eead4">
-<text x="24" y="148" fill="#5eead4" font-size="9" font-weight="760">3 · DESP SETTLEMENT</text><text x="326" y="148" text-anchor="end" fill="#f7f9fc" font-size="9">civil identity absent</text>
-<text x="24" y="161" fill="#b2cdcb" font-size="8">UETR, amount, technical accounts, time and status</text>
-<rect x="14" y="175" width="322" height="35" rx="7" fill="#172337" stroke="#8fa9ff">
-<text x="24" y="190" fill="#8fa9ff" font-size="9" font-weight="760">4 · PAYEE PSP</text><text x="326" y="190" text-anchor="end" fill="#f7f9fc" font-size="9">own customer known</text>
-<text x="24" y="203" fill="#aab8c8" font-size="8">Amount received, terminal, history and dispute</text>
-<rect x="14" y="219" width="322" height="37" rx="7" fill="#111923" stroke="#344556">
-<text x="24" y="234" fill="#ffb86b" font-size="9" font-weight="760">ITEMISED BASKET</text>
-<text x="24" y="248" fill="#d5dee7" font-size="8">Known to merchant; general central availability unproven.</text>
-<text x="15" y="270" fill="#8295a7" font-size="8">Flow varies across P2P, POS and e-commerce.</text>
-</rect></rect></rect></rect></rect></rect></g>
-</p>
+<img src="../media/file7.svg" class="infographic-image" alt="The payer PSP knows the identity. Alias lookup resolves the account. The fraud mechanism calculates a score. DESP settles the amount using technical identifiers. The payee PSP knows its own customer." />
 <figcaption>The name remains at the PSP. References, amounts and statuses needed for payment continue through the technical infrastructure.</figcaption>
 </figure>
 </section>
@@ -262,68 +190,7 @@
 <p>Fraud can move money across several banks. Each provider sees only one fragment. A cross-provider system can identify patterns that no institution can observe alone.</p>
 <p>The same property creates concentration risk.</p>
 <figure class="infographic">
-<img src="../media/file8.svg" class="infographic-image" alt="The fraud mechanism can combine a payment reference, amount, time, PSP, IP range and score. Direct identity stays at the PSP, but correlation can produce a technical profile." /><p><defs><marker id="corr-en-arrow" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7f91a4"></path></marker></defs>
-<g class="corr-en-desktop">
-<rect width="760" height="520" rx="16" fill="#0b0f14">
-<text x="32" y="48" fill="#f7f9fc" font-size="24" font-weight="760">CORRELATION PRODUCES A PATTERN</text>
-<text x="32" y="76" fill="#94a3b8" font-size="14">Re-identification is not the only form of knowledge.</text>
-<rect x="32" y="112" width="188" height="288" rx="14" fill="#172337" stroke="#8fa9ff">
-<text x="52" y="145" fill="#8fa9ff" font-size="14" font-weight="760">AT THE PSP</text>
-<text x="52" y="178" fill="#f7f9fc" font-size="14">Civil identity</text>
-<text x="52" y="202" fill="#f7f9fc" font-size="14">Account and DEAN</text>
-<text x="52" y="226" fill="#f7f9fc" font-size="14">Customer history</text>
-<text x="52" y="250" fill="#f7f9fc" font-size="14">Known device</text>
-<line x1="52" y1="278" x2="200" y2="278" stroke="#3b4d70">
-<text x="52" y="307" fill="#aab8d8" font-size="12">Direct link:</text>
-<text x="52" y="330" fill="#8fa9ff" font-size="14" font-weight="720">yes</text>
-<text x="52" y="367" fill="#aab8d8" font-size="11">KYC, AML and</text>
-<text x="52" y="385" fill="#aab8d8" font-size="11">internal fraud controls</text>
-<rect x="286" y="112" width="188" height="288" rx="14" fill="#291d33" stroke="#d98bff">
-<text x="306" y="145" fill="#d98bff" font-size="14" font-weight="760">AT CENTRAL RFM</text>
-<text x="306" y="178" fill="#f7f9fc" font-size="14">Payment ID / UETR</text>
-<text x="306" y="202" fill="#f7f9fc" font-size="14">Amount and time</text>
-<text x="306" y="226" fill="#f7f9fc" font-size="14">Payer PSP</text>
-<text x="306" y="250" fill="#f7f9fc" font-size="14">Planned IP range</text>
-<line x1="306" y1="278" x2="454" y2="278" stroke="#594063">
-<text x="306" y="307" fill="#cbb9d3" font-size="12">Civil name:</text>
-<text x="306" y="330" fill="#d98bff" font-size="14" font-weight="720">not intended</text>
-<text x="306" y="367" fill="#cbb9d3" font-size="11">Final feature set</text>
-<text x="306" y="385" fill="#cbb9d3" font-size="11">not public yet</text>
-<rect x="540" y="112" width="188" height="288" rx="14" fill="#142b2c" stroke="#5eead4">
-<text x="560" y="145" fill="#5eead4" font-size="14" font-weight="760">OUTPUT PROFILE</text>
-<text x="560" y="178" fill="#f7f9fc" font-size="14">Repetition</text>
-<text x="560" y="202" fill="#f7f9fc" font-size="14">Flow velocity</text>
-<text x="560" y="226" fill="#f7f9fc" font-size="14">Cross-PSP network</text>
-<text x="560" y="250" fill="#f7f9fc" font-size="14">Anomalies</text>
-<line x1="560" y1="278" x2="708" y2="278" stroke="#365b59">
-<text x="560" y="307" fill="#b3cfcc" font-size="12">Result:</text>
-<text x="560" y="330" fill="#5eead4" font-size="14" font-weight="720">technical profile</text>
-<text x="560" y="367" fill="#b3cfcc" font-size="11">Useful against fraud,</text>
-<text x="560" y="385" fill="#b3cfcc" font-size="11">sensitive for privacy</text>
-<line x1="220" y1="256" x2="280" y2="256" stroke="#7f91a4" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#corr-en-arrow)">
-<line x1="474" y1="256" x2="534" y2="256" stroke="#7f91a4" stroke-width="2" marker-end="url(#corr-en-arrow)">
-<text x="250" y="241" text-anchor="middle" fill="#8295a7" font-size="10">separation</text>
-<text x="504" y="241" text-anchor="middle" fill="#8295a7" font-size="10">correlation</text>
-<rect x="32" y="435" width="696" height="48" rx="9" fill="#111923" stroke="#344556">
-<text x="52" y="465" fill="#e1e8ef" font-size="13">The identity key must remain outside the correlation domain.</text>
-</rect></line></line></line></rect></line></rect></line></rect></rect></g>
-<g class="corr-en-mobile" transform="scale(2.1714)">
-<rect width="350" height="239" rx="9" fill="#0b0f14">
-<text x="15" y="22" fill="#f7f9fc" font-size="14" font-weight="760">CORRELATION PRODUCES A PATTERN</text>
-<text x="15" y="36" fill="#94a3b8" font-size="8">A system can recognise behaviour under a pseudonym.</text>
-<rect x="14" y="49" width="322" height="47" rx="7" fill="#172337" stroke="#8fa9ff">
-<text x="24" y="65" fill="#8fa9ff" font-size="9" font-weight="760">PSP · DIRECT IDENTITY</text>
-<text x="24" y="80" fill="#d5deea" font-size="8">Name, account, history and customer device</text>
-<rect x="14" y="104" width="322" height="55" rx="7" fill="#291d33" stroke="#d98bff">
-<text x="24" y="120" fill="#d98bff" font-size="9" font-weight="760">RFM · TECHNICAL DATA</text>
-<text x="24" y="135" fill="#ded3e3" font-size="8">UETR, amount, time, PSP and planned IP range</text>
-<text x="24" y="149" fill="#ab98b4" font-size="8">The public final feature set remains incomplete.</text>
-<rect x="14" y="167" width="322" height="45" rx="7" fill="#142b2c" stroke="#5eead4">
-<text x="24" y="183" fill="#5eead4" font-size="9" font-weight="760">RESULT · TECHNICAL PROFILE</text>
-<text x="24" y="198" fill="#cbe0de" font-size="8">Repetition, velocity, networks and cross-PSP anomalies</text>
-<text x="15" y="231" fill="#8295a7" font-size="8">The identity key must remain outside the correlation domain.</text>
-</rect></rect></rect></rect></g>
-</p>
+<img src="../media/file8.svg" class="infographic-image" alt="The fraud mechanism can combine a payment reference, amount, time, PSP, IP range and score. Direct identity stays at the PSP, but correlation can produce a technical profile." />
 <figcaption>A fraud mechanism can create behavioural knowledge without directly receiving a civil name. Protection then depends on data scope, retention and separation of keys.</figcaption>
 </figure>
 <p>The <a href="https://www.ecb.europa.eu/euro/digital_euro/timeline/profuse/shared/pdf/ecb.derdgpr260702_Digital_euro_scheme_rulebook_v0.91_-_Annex_D2_-_Back-end_implementation_specifications_4_-_Risk_and_fraud.en.pdf">Risk and Fraud Management draft</a> places the central score on the critical path for P2P and e-commerce payments. The PSP must receive the result before finalising its decision. Some point-of-sale payments may proceed without waiting in order to meet latency limits.</p>
@@ -451,66 +318,7 @@
 <p>That is a meaningful difference.</p>
 <p>It still does not mean that no data exist.</p>
 <figure class="infographic">
-<img src="../media/file9.svg" class="infographic-image" alt="The PSP knows the funding event, the payment occurs locally between devices, and defunding or reconnection becomes visible again. Intermediate payment details should not be reported." /><p><defs><marker id="offline-en-arrow" markerwidth="8" markerheight="8" refx="6" refy="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#71859a"></path></marker></defs>
-<g class="offline-en-desktop">
-<rect width="760" height="540" rx="16" fill="#0b0f14">
-<text x="32" y="48" fill="#f7f9fc" font-size="24" font-weight="760">OFFLINE: PRIVATE IN THE MIDDLE, VISIBLE AT EDGES</text>
-<text x="32" y="76" fill="#94a3b8" font-size="14">The cash-like objective concerns local transaction details.</text>
-<rect x="34" y="120" width="202" height="266" rx="15" fill="#172337" stroke="#8fa9ff">
-<text x="54" y="154" fill="#8fa9ff" font-size="14" font-weight="760">1 · FUNDING</text>
-<text x="54" y="190" fill="#f7f9fc" font-size="14">PSP knows:</text>
-<text x="54" y="219" fill="#d9e2ed" font-size="13">identity</text>
-<text x="54" y="243" fill="#d9e2ed" font-size="13">amount</text>
-<text x="54" y="267" fill="#d9e2ed" font-size="13">date</text>
-<text x="54" y="291" fill="#d9e2ed" font-size="13">device</text>
-<line x1="54" y1="316" x2="216" y2="316" stroke="#3b4d70">
-<text x="54" y="346" fill="#9fb0c0" font-size="12">AML control at the</text>
-<text x="54" y="365" fill="#9fb0c0" font-size="12">system boundary</text>
-<rect x="279" y="120" width="202" height="266" rx="15" fill="#142b2c" stroke="#5eead4">
-<text x="299" y="154" fill="#5eead4" font-size="14" font-weight="760">2 · LOCAL PAYMENT</text>
-<text x="299" y="190" fill="#f7f9fc" font-size="14">Two devices:</text>
-<text x="299" y="219" fill="#d9ebe9" font-size="13">local amount</text>
-<text x="299" y="243" fill="#d9ebe9" font-size="13">keys and tokens</text>
-<text x="299" y="267" fill="#d9ebe9" font-size="13">balance update</text>
-<text x="299" y="291" fill="#d9ebe9" font-size="13">secure history</text>
-<line x1="299" y1="316" x2="461" y2="316" stroke="#365b59">
-<text x="299" y="346" fill="#a7c6c3" font-size="12">No central detail</text>
-<text x="299" y="365" fill="#a7c6c3" font-size="12">intended during payment</text>
-<rect x="524" y="120" width="202" height="266" rx="15" fill="#302418" stroke="#ffb86b">
-<text x="544" y="154" fill="#ffb86b" font-size="14" font-weight="760">3 · BACK ONLINE</text>
-<text x="544" y="190" fill="#f7f9fc" font-size="14">PSP sees again:</text>
-<text x="544" y="219" fill="#eadfd1" font-size="13">identity</text>
-<text x="544" y="243" fill="#eadfd1" font-size="13">amount returned</text>
-<text x="544" y="267" fill="#eadfd1" font-size="13">date</text>
-<text x="544" y="291" fill="#eadfd1" font-size="13">device</text>
-<line x1="544" y1="316" x2="706" y2="316" stroke="#665039">
-<text x="544" y="346" fill="#d2c0a9" font-size="12">Intermediate payments</text>
-<text x="544" y="365" fill="#d2c0a9" font-size="12">remain on the device</text>
-<line x1="236" y1="253" x2="273" y2="253" stroke="#71859a" stroke-width="2" marker-end="url(#offline-en-arrow)">
-<line x1="481" y1="253" x2="518" y2="253" stroke="#71859a" stroke-width="2" marker-end="url(#offline-en-arrow)">
-<rect x="34" y="421" width="692" height="78" rx="11" fill="#111923" stroke="#344556">
-<text x="52" y="450" fill="#ff9aae" font-size="12" font-weight="760">TRADE-OFF</text>
-<text x="150" y="450" fill="#e2e9f0" font-size="12">the more complete recovery is, the more the system must prove the balance.</text>
-<text x="52" y="477" fill="#d8e1e9" font-size="12">Double-spending resistance still depends on the final protocol and hardware.</text>
-</rect></line></line></line></rect></line></rect></line></rect></rect></g>
-<g class="offline-en-mobile" transform="scale(2.1714)">
-<rect width="350" height="249" rx="9" fill="#0b0f14">
-<text x="15" y="22" fill="#f7f9fc" font-size="13" font-weight="760">OFFLINE: VISIBLE AT THE EDGES</text>
-<text x="15" y="36" fill="#94a3b8" font-size="8">The local payment seeks cash-like privacy.</text>
-<rect x="14" y="49" width="322" height="45" rx="7" fill="#172337" stroke="#8fa9ff">
-<text x="24" y="65" fill="#8fa9ff" font-size="9" font-weight="760">1 · IDENTIFIED FUNDING</text>
-<text x="24" y="80" fill="#d5deea" font-size="8">PSP knows identity, amount, date and device.</text>
-<rect x="14" y="102" width="322" height="52" rx="7" fill="#142b2c" stroke="#5eead4">
-<text x="24" y="118" fill="#5eead4" font-size="9" font-weight="760">2 · DEVICE-TO-DEVICE PAYMENT</text>
-<text x="24" y="133" fill="#cbe0de" font-size="8">Balance, keys, tokens and history remain local.</text>
-<text x="24" y="146" fill="#91b5b2" font-size="8">No central detail intended during payment.</text>
-<rect x="14" y="162" width="322" height="45" rx="7" fill="#302418" stroke="#ffb86b">
-<text x="24" y="178" fill="#ffb86b" font-size="9" font-weight="760">3 · IDENTIFIED RETURN ONLINE</text>
-<text x="24" y="193" fill="#e1d6c8" font-size="8">PSP sees the amount; detailed history remains local.</text>
-<text x="15" y="222" fill="#ff9aae" font-size="8" font-weight="720">Loss, recovery and double spending remain trade-offs.</text>
-<text x="15" y="239" fill="#8295a7" font-size="8">Final offline architecture remains incomplete.</text>
-</rect></rect></rect></rect></g>
-</p>
+<img src="../media/file9.svg" class="infographic-image" alt="The PSP knows the funding event, the payment occurs locally between devices, and defunding or reconnection becomes visible again. Intermediate payment details should not be reported." />
 <figcaption>Cash-like privacy concerns the local transaction. Funding and defunding remain identified events at boundaries similar to withdrawing and depositing banknotes.</figcaption>
 </figure>
 </section>

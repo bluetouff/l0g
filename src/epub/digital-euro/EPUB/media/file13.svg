@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 650" width="100%" role="img" aria-labelledby="actors4-en-title actors4-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif">
+<svg viewBox="0 0 760 650" width="100%" role="img" aria-labelledby="actors4-en-title actors4-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title id="actors4-en-title">Allocation of powers around the digital euro</title>
 <desc id="actors4-en-desc">The legislature defines the money and its limits, the ECB supplies infrastructure within the law, PSPs develop services, users consent, and authorities or courts apply legal restrictions.</desc>
+
 <g class="actors4-en-desktop">
 <rect width="760" height="650" rx="16" fill="#0b0f14"></rect>
 <text x="32" y="46" fill="#f7f9fc" font-size="24" font-weight="760">WHO CAN DECIDE WHAT?</text>
@@ -45,7 +46,7 @@
 <text x="380" y="590" text-anchor="middle" fill="#ffca91" font-size="12" font-weight="720">ARTICLE 24 BINDS THE ECB’S TECHNICAL POWERS</text>
 <text x="380" y="607" text-anchor="middle" fill="#dce6ef" font-size="11.5">A substantive change would require a new legislative process.</text>
 </g>
-<g class="actors4-en-mobile" transform="scale(2.1714)">
+<g class="actors4-en-mobile" transform="scale(2.1714)" display="none">
 <rect width="350" height="299" rx="9" fill="#0b0f14"></rect>
 <text x="15" y="21" fill="#f7f9fc" font-size="13" font-weight="760">WHO CAN DECIDE WHAT?</text>
 <text x="15" y="34" fill="#94a3b8" font-size="7.4">Power is split among several authorities.</text>
@@ -70,4 +71,4 @@
 <rect x="12" y="271" width="326" height="19" rx="5" fill="#111923"></rect>
 <text x="175" y="284" text-anchor="middle" fill="#ffca91" font-size="7.2" font-weight="720">Expiry would require a new legislative procedure.</text>
 </g>
-</svg>
+<style>@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}</style></svg>

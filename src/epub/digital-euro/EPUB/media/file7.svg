@@ -1,5 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 600" width="100%" role="img" aria-labelledby="flow-en-title flow-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif">
+<svg viewBox="0 0 760 600" width="100%" role="img" aria-labelledby="flow-en-title flow-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title id="flow-en-title">Who sees what during an online digital euro payment</title>
 <desc id="flow-en-desc">The payer PSP knows the identity. Alias lookup resolves the account. The fraud mechanism calculates a score. DESP settles the amount using technical identifiers. The payee PSP knows its own customer.</desc>
-</svg>
+
+<defs><marker id="flow-en-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#71859a"></path></marker></defs>
+<g class="flow-en-desktop">
+<rect width="760" height="600" rx="16" fill="#0b0f14"></rect>
+<text x="32" y="48" fill="#f7f9fc" font-size="24" font-weight="760">ONE ONLINE PAYMENT, FIVE VIEWS</text>
+<text x="32" y="76" fill="#94a3b8" font-size="14">Separation of roles replaces anonymity.</text>
+<rect x="28" y="116" width="112" height="152" rx="13" fill="#172337" stroke="#8fa9ff"></rect>
+<text x="84" y="147" text-anchor="middle" fill="#8fa9ff" font-size="13" font-weight="760">PAYER</text>
+<text x="43" y="179" fill="#f7f9fc" font-size="12">sees amount</text>
+<text x="43" y="199" fill="#f7f9fc" font-size="12">and payee</text>
+<text x="43" y="229" fill="#9fb0c0" font-size="11">local device</text>
+<rect x="156" y="116" width="132" height="152" rx="13" fill="#172337" stroke="#8fa9ff"></rect>
+<text x="222" y="147" text-anchor="middle" fill="#8fa9ff" font-size="13" font-weight="760">PAYER PSP</text>
+<text x="171" y="179" fill="#f7f9fc" font-size="12">real identity</text>
+<text x="171" y="199" fill="#f7f9fc" font-size="12">DEAN, alias</text>
+<text x="171" y="219" fill="#f7f9fc" font-size="12">amount, device</text>
+<text x="171" y="242" fill="#9fb0c0" font-size="11">KYC, AML, fraud</text>
+<rect x="304" y="116" width="132" height="152" rx="13" fill="#24202f" stroke="#d98bff"></rect>
+<text x="370" y="147" text-anchor="middle" fill="#d98bff" font-size="13" font-weight="760">SERVICES</text>
+<text x="319" y="179" fill="#f7f9fc" font-size="12">alias lookup</text>
+<text x="319" y="199" fill="#f7f9fc" font-size="12">SEPI token</text>
+<text x="319" y="219" fill="#f7f9fc" font-size="12">RFM score</text>
+<text x="319" y="242" fill="#bfaec7" font-size="11">civil identity absent</text>
+<rect x="452" y="116" width="132" height="152" rx="13" fill="#142b2c" stroke="#5eead4"></rect>
+<text x="518" y="147" text-anchor="middle" fill="#5eead4" font-size="13" font-weight="760">SETTLEMENT</text>
+<text x="467" y="179" fill="#f7f9fc" font-size="12">UETR, amount</text>
+<text x="467" y="199" fill="#f7f9fc" font-size="12">technical accounts</text>
+<text x="467" y="219" fill="#f7f9fc" font-size="12">time, status</text>
+<text x="467" y="242" fill="#a7c6c4" font-size="11">atomic transfer</text>
+<rect x="600" y="116" width="132" height="152" rx="13" fill="#172337" stroke="#8fa9ff"></rect>
+<text x="666" y="147" text-anchor="middle" fill="#8fa9ff" font-size="13" font-weight="760">PAYEE PSP</text>
+<text x="615" y="179" fill="#f7f9fc" font-size="12">customer identity</text>
+<text x="615" y="199" fill="#f7f9fc" font-size="12">amount received</text>
+<text x="615" y="219" fill="#f7f9fc" font-size="12">merchant terminal</text>
+<text x="615" y="242" fill="#9fb0c0" font-size="11">history, dispute</text>
+<line x1="140" y1="192" x2="152" y2="192" stroke="#71859a" stroke-width="2" marker-end="url(#flow-en-arrow)"></line>
+<line x1="288" y1="192" x2="300" y2="192" stroke="#71859a" stroke-width="2" marker-end="url(#flow-en-arrow)"></line>
+<line x1="436" y1="192" x2="448" y2="192" stroke="#71859a" stroke-width="2" marker-end="url(#flow-en-arrow)"></line>
+<line x1="584" y1="192" x2="596" y2="192" stroke="#71859a" stroke-width="2" marker-end="url(#flow-en-arrow)"></line>
+<rect x="28" y="305" width="704" height="214" rx="14" fill="#111923" stroke="#344556"></rect>
+<text x="48" y="339" fill="#f7f9fc" font-size="16" font-weight="760">EACH ACTOR’S DATA PERIMETER</text>
+<line x1="48" y1="357" x2="712" y2="357" stroke="#344556"></line>
+<text x="48" y="389" fill="#8fa9ff" font-size="12" font-weight="720">CIVIL IDENTITY</text>
+<text x="236" y="389" fill="#f7f9fc" font-size="12">held by each PSP for its own customer</text>
+<text x="48" y="421" fill="#5eead4" font-size="12" font-weight="720">AMOUNT AND STATUS</text>
+<text x="236" y="421" fill="#f7f9fc" font-size="12">required for central settlement</text>
+<text x="48" y="453" fill="#d98bff" font-size="12" font-weight="720">FRAUD SIGNALS</text>
+<text x="236" y="453" fill="#f7f9fc" font-size="12">analysed under technical identifiers</text>
+<text x="48" y="485" fill="#ffb86b" font-size="12" font-weight="720">ITEMISED BASKET</text>
+<text x="236" y="485" fill="#f7f9fc" font-size="12">known to merchant; general central availability unproven</text>
+<text x="32" y="563" fill="#7f91a3" font-size="11">Synthetic flow. Visible and encrypted objects vary across P2P, POS and e-commerce.</text>
+</g>
+<g class="flow-en-mobile" transform="scale(2.1714)" display="none">
+<rect width="350" height="276" rx="9" fill="#0b0f14"></rect>
+<text x="15" y="22" fill="#f7f9fc" font-size="14" font-weight="760">ONE ONLINE PAYMENT</text>
+<text x="15" y="36" fill="#94a3b8" font-size="8">Separation of roles replaces anonymity.</text>
+<rect x="14" y="49" width="322" height="35" rx="7" fill="#172337" stroke="#8fa9ff"></rect>
+<text x="24" y="64" fill="#8fa9ff" font-size="9" font-weight="760">1 · PAYER PSP</text><text x="326" y="64" text-anchor="end" fill="#f7f9fc" font-size="9">real identity</text>
+<text x="24" y="77" fill="#aab8c8" font-size="8">DEAN, alias, amount, device, KYC and AML</text>
+<rect x="14" y="91" width="322" height="35" rx="7" fill="#24202f" stroke="#d98bff"></rect>
+<text x="24" y="106" fill="#d98bff" font-size="9" font-weight="760">2 · ALIAS, SEPI, RFM</text><text x="326" y="106" text-anchor="end" fill="#f7f9fc" font-size="9">codes and score</text>
+<text x="24" y="119" fill="#c7b8ce" font-size="8">Routing, tokenisation and fraud analysis</text>
+<rect x="14" y="133" width="322" height="35" rx="7" fill="#142b2c" stroke="#5eead4"></rect>
+<text x="24" y="148" fill="#5eead4" font-size="9" font-weight="760">3 · DESP SETTLEMENT</text><text x="326" y="148" text-anchor="end" fill="#f7f9fc" font-size="9">civil identity absent</text>
+<text x="24" y="161" fill="#b2cdcb" font-size="8">UETR, amount, technical accounts, time and status</text>
+<rect x="14" y="175" width="322" height="35" rx="7" fill="#172337" stroke="#8fa9ff"></rect>
+<text x="24" y="190" fill="#8fa9ff" font-size="9" font-weight="760">4 · PAYEE PSP</text><text x="326" y="190" text-anchor="end" fill="#f7f9fc" font-size="9">own customer known</text>
+<text x="24" y="203" fill="#aab8c8" font-size="8">Amount received, terminal, history and dispute</text>
+<rect x="14" y="219" width="322" height="37" rx="7" fill="#111923" stroke="#344556"></rect>
+<text x="24" y="234" fill="#ffb86b" font-size="9" font-weight="760">ITEMISED BASKET</text>
+<text x="24" y="248" fill="#d5dee7" font-size="8">Known to merchant; general central availability unproven.</text>
+<text x="15" y="270" fill="#8295a7" font-size="8">Flow varies across P2P, POS and e-commerce.</text>
+</g>
+<style>@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}</style></svg>

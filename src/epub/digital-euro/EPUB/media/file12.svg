@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 590" width="100%" role="img" aria-labelledby="blocked4-en-title blocked4-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif">
+<svg viewBox="0 0 760 590" width="100%" role="img" aria-labelledby="blocked4-en-title blocked4-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title id="blocked4-en-title">Four different legal reasons why a payment may be impossible</title>
 <desc id="blocked4-en-desc">A pre-authorisation, fraud refusal, sanctions freeze and judicial seizure can all stop a payment. Each targets a different object and relies on a different authority.</desc>
+
 <g class="blocked4-en-desktop">
 <rect width="760" height="590" rx="16" fill="#0b0f14"></rect>
 <text x="32" y="46" fill="#f7f9fc" font-size="24" font-weight="760">FOUR LEGAL PATHS TO A BLOCKED PAYMENT</text>
@@ -41,7 +42,7 @@
 <rect x="30" y="538" width="700" height="28" rx="8" fill="#111923"></rect>
 <text x="380" y="557" text-anchor="middle" fill="#dce6ef" font-size="12">None of these mechanisms requires euros carrying a spending category or expiry date.</text>
 </g>
-<g class="blocked4-en-mobile" transform="scale(2.1714)">
+<g class="blocked4-en-mobile" transform="scale(2.1714)" display="none">
 <rect width="350" height="272" rx="9" fill="#0b0f14"></rect>
 <text x="15" y="21" fill="#f7f9fc" font-size="12.5" font-weight="760">“PAYMENT IMPOSSIBLE”: WHICH LAW?</text>
 <text x="15" y="34" fill="#94a3b8" font-size="7.3">The legal basis locates the power.</text>
@@ -59,4 +60,4 @@
 <text x="21" y="238" fill="#d2c2d9" font-size="7.2">Authority or court, procedure and exemptions.</text>
 <text x="15" y="268" fill="#9fb0c0" font-size="7.2">Same practical block, four different legal bases.</text>
 </g>
-</svg>
+<style>@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}</style></svg>

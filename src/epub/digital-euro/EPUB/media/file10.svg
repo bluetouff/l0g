@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 650" width="100%" role="img" aria-labelledby="layers4-en-title layers4-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif">
+<svg viewBox="0 0 760 650" width="100%" role="img" aria-labelledby="layers4-en-title layers4-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title id="layers4-en-title">Six different places where a rule can act on a payment</title>
 <desc id="layers4-en-desc">A rule may target the monetary unit, payment instruction, reservation, instrument, account, or a person and their property. Only the first category directly constitutes programmable money.</desc>
+
 <g class="layers4-en-desktop">
 <rect width="760" height="650" rx="16" fill="#0b0f14"></rect>
 <text x="32" y="46" fill="#f7f9fc" font-size="24" font-weight="760">WHERE DOES THE RULE LIVE?</text>
@@ -57,7 +58,7 @@
 <rect x="30" y="576" width="700" height="45" rx="10" fill="#111923" stroke="#344556"></rect>
 <text x="50" y="604" fill="#dce6ef" font-size="13">Decisive test: does the restriction follow the euros after transfer?</text>
 </g>
-<g class="layers4-en-mobile" transform="scale(2.1714)">
+<g class="layers4-en-mobile" transform="scale(2.1714)" display="none">
 <rect width="350" height="299" rx="9" fill="#0b0f14"></rect>
 <text x="15" y="21" fill="#f7f9fc" font-size="13" font-weight="760">WHERE DOES THE RULE LIVE?</text>
 <text x="15" y="34" fill="#94a3b8" font-size="7.4">Only a restriction following the unit is programmable money.</text>
@@ -81,4 +82,4 @@
 <text x="21" y="277" fill="#bfd7c7" font-size="7.2">Law blocks the power to dispose of assets.</text>
 <text x="15" y="294" fill="#9fb0c0" font-size="7.4">Test: does the rule survive transfer?</text>
 </g>
-</svg>
+<style>@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}</style></svg>

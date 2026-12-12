@@ -1,5 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 520" width="100%" role="img" aria-labelledby="corr-en-title corr-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif">
+<svg viewBox="0 0 760 520" width="100%" role="img" aria-labelledby="corr-en-title corr-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title id="corr-en-title">The technical profile produced by the fraud engine</title>
 <desc id="corr-en-desc">The fraud mechanism can combine a payment reference, amount, time, PSP, IP range and score. Direct identity stays at the PSP, but correlation can produce a technical profile.</desc>
-</svg>
+
+<defs><marker id="corr-en-arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#7f91a4"></path></marker></defs>
+<g class="corr-en-desktop">
+<rect width="760" height="520" rx="16" fill="#0b0f14"></rect>
+<text x="32" y="48" fill="#f7f9fc" font-size="24" font-weight="760">CORRELATION PRODUCES A PATTERN</text>
+<text x="32" y="76" fill="#94a3b8" font-size="14">Re-identification is not the only form of knowledge.</text>
+<rect x="32" y="112" width="188" height="288" rx="14" fill="#172337" stroke="#8fa9ff"></rect>
+<text x="52" y="145" fill="#8fa9ff" font-size="14" font-weight="760">AT THE PSP</text>
+<text x="52" y="178" fill="#f7f9fc" font-size="14">Civil identity</text>
+<text x="52" y="202" fill="#f7f9fc" font-size="14">Account and DEAN</text>
+<text x="52" y="226" fill="#f7f9fc" font-size="14">Customer history</text>
+<text x="52" y="250" fill="#f7f9fc" font-size="14">Known device</text>
+<line x1="52" y1="278" x2="200" y2="278" stroke="#3b4d70"></line>
+<text x="52" y="307" fill="#aab8d8" font-size="12">Direct link:</text>
+<text x="52" y="330" fill="#8fa9ff" font-size="14" font-weight="720">yes</text>
+<text x="52" y="367" fill="#aab8d8" font-size="11">KYC, AML and</text>
+<text x="52" y="385" fill="#aab8d8" font-size="11">internal fraud controls</text>
+<rect x="286" y="112" width="188" height="288" rx="14" fill="#291d33" stroke="#d98bff"></rect>
+<text x="306" y="145" fill="#d98bff" font-size="14" font-weight="760">AT CENTRAL RFM</text>
+<text x="306" y="178" fill="#f7f9fc" font-size="14">Payment ID / UETR</text>
+<text x="306" y="202" fill="#f7f9fc" font-size="14">Amount and time</text>
+<text x="306" y="226" fill="#f7f9fc" font-size="14">Payer PSP</text>
+<text x="306" y="250" fill="#f7f9fc" font-size="14">Planned IP range</text>
+<line x1="306" y1="278" x2="454" y2="278" stroke="#594063"></line>
+<text x="306" y="307" fill="#cbb9d3" font-size="12">Civil name:</text>
+<text x="306" y="330" fill="#d98bff" font-size="14" font-weight="720">not intended</text>
+<text x="306" y="367" fill="#cbb9d3" font-size="11">Final feature set</text>
+<text x="306" y="385" fill="#cbb9d3" font-size="11">not public yet</text>
+<rect x="540" y="112" width="188" height="288" rx="14" fill="#142b2c" stroke="#5eead4"></rect>
+<text x="560" y="145" fill="#5eead4" font-size="14" font-weight="760">OUTPUT PROFILE</text>
+<text x="560" y="178" fill="#f7f9fc" font-size="14">Repetition</text>
+<text x="560" y="202" fill="#f7f9fc" font-size="14">Flow velocity</text>
+<text x="560" y="226" fill="#f7f9fc" font-size="14">Cross-PSP network</text>
+<text x="560" y="250" fill="#f7f9fc" font-size="14">Anomalies</text>
+<line x1="560" y1="278" x2="708" y2="278" stroke="#365b59"></line>
+<text x="560" y="307" fill="#b3cfcc" font-size="12">Result:</text>
+<text x="560" y="330" fill="#5eead4" font-size="14" font-weight="720">technical profile</text>
+<text x="560" y="367" fill="#b3cfcc" font-size="11">Useful against fraud,</text>
+<text x="560" y="385" fill="#b3cfcc" font-size="11">sensitive for privacy</text>
+<line x1="220" y1="256" x2="280" y2="256" stroke="#7f91a4" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#corr-en-arrow)"></line>
+<line x1="474" y1="256" x2="534" y2="256" stroke="#7f91a4" stroke-width="2" marker-end="url(#corr-en-arrow)"></line>
+<text x="250" y="241" text-anchor="middle" fill="#8295a7" font-size="10">separation</text>
+<text x="504" y="241" text-anchor="middle" fill="#8295a7" font-size="10">correlation</text>
+<rect x="32" y="435" width="696" height="48" rx="9" fill="#111923" stroke="#344556"></rect>
+<text x="52" y="465" fill="#e1e8ef" font-size="13">The identity key must remain outside the correlation domain.</text>
+</g>
+<g class="corr-en-mobile" transform="scale(2.1714)" display="none">
+<rect width="350" height="239" rx="9" fill="#0b0f14"></rect>
+<text x="15" y="22" fill="#f7f9fc" font-size="14" font-weight="760">CORRELATION PRODUCES A PATTERN</text>
+<text x="15" y="36" fill="#94a3b8" font-size="8">A system can recognise behaviour under a pseudonym.</text>
+<rect x="14" y="49" width="322" height="47" rx="7" fill="#172337" stroke="#8fa9ff"></rect>
+<text x="24" y="65" fill="#8fa9ff" font-size="9" font-weight="760">PSP · DIRECT IDENTITY</text>
+<text x="24" y="80" fill="#d5deea" font-size="8">Name, account, history and customer device</text>
+<rect x="14" y="104" width="322" height="55" rx="7" fill="#291d33" stroke="#d98bff"></rect>
+<text x="24" y="120" fill="#d98bff" font-size="9" font-weight="760">RFM · TECHNICAL DATA</text>
+<text x="24" y="135" fill="#ded3e3" font-size="8">UETR, amount, time, PSP and planned IP range</text>
+<text x="24" y="149" fill="#ab98b4" font-size="8">The public final feature set remains incomplete.</text>
+<rect x="14" y="167" width="322" height="45" rx="7" fill="#142b2c" stroke="#5eead4"></rect>
+<text x="24" y="183" fill="#5eead4" font-size="9" font-weight="760">RESULT · TECHNICAL PROFILE</text>
+<text x="24" y="198" fill="#cbe0de" font-size="8">Repetition, velocity, networks and cross-PSP anomalies</text>
+<text x="15" y="231" fill="#8295a7" font-size="8">The identity key must remain outside the correlation domain.</text>
+</g>
+<style>@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}</style></svg>

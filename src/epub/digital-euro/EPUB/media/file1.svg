@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 680" width="100%" role="img" aria-labelledby="balance-en-title balance-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif">
+<svg viewBox="0 0 760 680" width="100%" role="img" aria-labelledby="balance-en-title balance-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title id="balance-en-title">Conversion of one thousand euros from a bank deposit into digital euro</title>
 <desc id="balance-en-desc">Before conversion, the household holds a deposit, the bank owes it money and owns reserves. After conversion, the household holds digital euro, the bank’s deposit and reserves fall, and the Eurosystem replaces a liability to the bank with a liability to the public.</desc>
+
 <g class="balance-en-desktop">
 <rect width="760" height="680" rx="16" fill="#0b0f14"></rect>
 <text x="34" y="50" fill="#f7f9fc" font-size="24" font-weight="760">CONVERTING €1,000: THE DEBT MOVES</text>
@@ -39,7 +40,7 @@
 <text x="48" y="616" fill="#aebdca" font-size="13">The household changes debtor. The bank loses a deposit and reserves.</text>
 <text x="48" y="636" fill="#71869a" font-size="11">If the bank must rebuild reserves, replacement funding becomes the subject of part 2.</text>
 </g>
-<g class="balance-en-mobile" transform="scale(2.17)">
+<g class="balance-en-mobile" transform="scale(2.17)" display="none">
 <rect width="350" height="313" rx="10" fill="#0b0f14"></rect>
 <text x="15" y="22" fill="#f7f9fc" font-size="12.5" font-weight="760">CONVERTING €1,000</text>
 <text x="15" y="37" fill="#8fa3b7" font-size="8">Simplified case with reserves available</text>
@@ -59,4 +60,4 @@
 <text x="23" y="269" fill="#7fa7a1" font-size="7.5">Eurosystem: reserves -€1,000, digital euro +€1,000</text>
 <text x="15" y="304" fill="#71869a" font-size="7">The debtor changes. No euro disappears.</text>
 </g>
-</svg>
+<style>@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}</style></svg>

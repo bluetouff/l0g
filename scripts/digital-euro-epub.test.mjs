@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { dirname, join, normalize, relative, resolve } from 'node:path';
 import test from 'node:test';
+import { XMLValidator } from 'fast-xml-parser';
 
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
 const SOURCE = join(ROOT, 'src/epub/euro-numerique');
@@ -80,6 +81,11 @@ test('the English edition is complete, accessible and reproducible', () => {
   assert.equal(entries[0], 'mimetype');
   assert.equal(execFileSync('unzip', ['-p', EN_EPUB, 'mimetype'], { encoding: 'utf8' }), 'application/epub+zip');
   assert.deepEqual(entries.sort(), listFiles(EN_SOURCE).map((path) => relative(EN_SOURCE, path)).sort());
+  for (const chapter of entries.filter(name => name.endsWith('.xhtml'))) {
+    const markup = execFileSync('unzip', ['-p', EN_EPUB, chapter], { encoding: 'utf8' });
+    assert.equal(XMLValidator.validate(markup), true, chapter);
+    assert.equal(markup, readFileSync(join(EN_SOURCE, chapter), 'utf8'));
+  }
   const corpus = listFiles(EN_SOURCE).filter((path) => /\.(?:ncx|opf|svg|xhtml|xml)$/u.test(path)).map((path) => readFileSync(path, 'utf8')).join('\n');
   assert.equal((corpus.match(/id="article-[1-6]"/gu) ?? []).length, 6);
   assert.equal((corpus.match(/class="infographic-image"/gu) ?? []).length, 23);

@@ -15,6 +15,7 @@
   <text x="24" y="38" fill="#f4f7fb" font-size="20" font-weight="750">HOW THE MODEL CALCULATES</text>
   <text x="24" y="64" fill="#62d8c6" font-size="24" font-weight="800">€699bn</text>
   <text x="24" y="86" fill="#9fb1c5" font-size="12">Flight-to-safety, hypothetical €3,000 holding cap</text>
+
   <g transform="translate(20 116)">
     <rect width="440" height="112" rx="12" fill="#172337" stroke="#7fa7ff"></rect>
     <circle cx="34" cy="34" r="18" fill="#7fa7ff"></circle>
@@ -23,7 +24,9 @@
     <text x="24" y="64" fill="#dce6f0" font-size="13">The banking shock already exists.</text>
     <text x="24" y="87" fill="#dce6f0" font-size="13">The digital euro did not cause it.</text>
   </g>
+
   <path d="M240 234 V266" stroke="#62d8c6" stroke-width="3" marker-end="url(#outflow-arrow-en)"></path>
+
   <g transform="translate(20 282)">
     <rect width="440" height="126" rx="12" fill="#152c31" stroke="#62d8c6"></rect>
     <circle cx="34" cy="34" r="18" fill="#62d8c6"></circle>
@@ -33,7 +36,9 @@
     <text x="24" y="87" fill="#e2f1ee" font-size="13">Depositor counts and sight-balance</text>
     <text x="24" y="108" fill="#e2f1ee" font-size="13">distribution from DRDEPO.</text>
   </g>
+
   <path d="M240 414 V446" stroke="#62d8c6" stroke-width="3" marker-end="url(#outflow-arrow-en)"></path>
+
   <g transform="translate(20 462)">
     <rect width="440" height="126" rx="12" fill="#251d33" stroke="#d98bff"></rect>
     <circle cx="34" cy="34" r="18" fill="#d98bff"></circle>
@@ -43,7 +48,9 @@
     <text x="24" y="94" fill="#f0e8f4" font-size="13">tested cap and available sight balance</text>
     <text x="24" y="116" fill="#cdbed7" font-size="12">All depositors demand it simultaneously.</text>
   </g>
+
   <path d="M240 594 V626" stroke="#62d8c6" stroke-width="3" marker-end="url(#outflow-arrow-en)"></path>
+
   <g transform="translate(20 642)">
     <rect width="440" height="116" rx="12" fill="#332619" stroke="#ffb86b"></rect>
     <circle cx="34" cy="34" r="18" fill="#ffb86b"></circle>
@@ -52,6 +59,7 @@
     <text x="28" y="72" fill="#ffcf9a" font-size="20" font-weight="800">€500 : €156bn</text>
     <text x="28" y="100" fill="#ffcf9a" font-size="20" font-weight="800">€3,000 : €699bn</text>
   </g>
+
   <g transform="translate(20 790)">
     <rect width="136" height="112" rx="10" fill="#111b26" stroke="#3b5269"></rect>
     <text x="14" y="25" fill="#7fa7ff" font-size="11" font-weight="750">MAY OVERSTATE</text>
@@ -76,4 +84,6 @@
     <text x="14" y="85" fill="#d9e2ec" font-size="11">and other safe</text>
     <text x="14" y="102" fill="#d9e2ec" font-size="11">destinations.</text>
   </g>
+
+  <text x="24" y="924" fill="#8199af" font-size="10.5">Source: ECB, October 2025 technical report. l0g synthesis.</text>
 </svg>

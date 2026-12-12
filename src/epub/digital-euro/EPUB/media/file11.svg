@@ -1,5 +1,68 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" width="100%" role="img" aria-labelledby="settle4-en-title settle4-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif">
+<svg viewBox="0 0 760 570" width="100%" role="img" aria-labelledby="settle4-en-title settle4-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title id="settle4-en-title">Difference between conditional payment and programmable money before and after settlement</title>
 <desc id="settle4-en-desc">In a conditional payment, ordinary euros are reserved and become unrestricted at the beneficiary. With programmable money, the restriction remains attached to value after transfer.</desc>
-</svg>
+
+<defs><marker id="settle4-en-arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#62d8c6"></path></marker><marker id="settle4-en-arrow2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L9,4.5 L0,9 Z" fill="#ff7ea8"></path></marker></defs>
+<g class="settle4-en-desktop">
+<rect width="760" height="570" rx="16" fill="#0b0f14"></rect>
+<text x="32" y="46" fill="#f7f9fc" font-size="24" font-weight="760">BEFORE AND AFTER SETTLEMENT</text>
+<text x="32" y="74" fill="#94a3b8" font-size="14">The boundary appears when the beneficiary receives the funds.</text>
+<rect x="30" y="108" width="700" height="188" rx="14" fill="#14272d" stroke="#62d8c6"></rect>
+<text x="50" y="140" fill="#7ee5d6" font-size="16" font-weight="760">CONDITIONAL PAYMENT</text>
+<rect x="50" y="164" width="160" height="92" rx="10" fill="#101923" stroke="#3a5960"></rect>
+<text x="130" y="191" text-anchor="middle" fill="#f7f9fc" font-size="14" font-weight="720">€600 ordinary</text>
+<text x="130" y="215" text-anchor="middle" fill="#a9bec5" font-size="12">available balance</text>
+<text x="130" y="238" text-anchor="middle" fill="#a9bec5" font-size="12">then reserved</text>
+<path d="M225 210 H316" stroke="#62d8c6" stroke-width="3" marker-end="url(#settle4-en-arrow)"></path>
+<text x="270" y="194" text-anchor="middle" fill="#9adfd5" font-size="11">delivery</text>
+<text x="270" y="230" text-anchor="middle" fill="#9adfd5" font-size="11">confirmed</text>
+<rect x="332" y="164" width="160" height="92" rx="10" fill="#101923" stroke="#3a5960"></rect>
+<text x="412" y="191" text-anchor="middle" fill="#f7f9fc" font-size="14" font-weight="720">settlement</text>
+<text x="412" y="215" text-anchor="middle" fill="#a9bec5" font-size="12">condition ends</text>
+<text x="412" y="238" text-anchor="middle" fill="#a9bec5" font-size="12">on transfer</text>
+<path d="M507 210 H588" stroke="#62d8c6" stroke-width="3" marker-end="url(#settle4-en-arrow)"></path>
+<rect x="604" y="164" width="106" height="92" rx="10" fill="#18332f" stroke="#62d8c6"></rect>
+<text x="657" y="190" text-anchor="middle" fill="#7ee5d6" font-size="13" font-weight="760">€600 FREE</text>
+<text x="657" y="215" text-anchor="middle" fill="#c6ded9" font-size="11">at the</text>
+<text x="657" y="232" text-anchor="middle" fill="#c6ded9" font-size="11">beneficiary</text>
+<rect x="30" y="320" width="700" height="188" rx="14" fill="#2b1928" stroke="#ff7ea8"></rect>
+<text x="50" y="352" fill="#ff9abb" font-size="16" font-weight="760">PROGRAMMABLE MONEY</text>
+<rect x="50" y="376" width="160" height="92" rx="10" fill="#171019" stroke="#6a3a55"></rect>
+<text x="130" y="403" text-anchor="middle" fill="#f7f9fc" font-size="14" font-weight="720">€600 marked</text>
+<text x="130" y="427" text-anchor="middle" fill="#d6b6c3" font-size="12">“energy only”</text>
+<text x="130" y="450" text-anchor="middle" fill="#d6b6c3" font-size="12">until 31 December</text>
+<path d="M225 422 H316" stroke="#ff7ea8" stroke-width="3" marker-end="url(#settle4-en-arrow2)"></path>
+<text x="270" y="406" text-anchor="middle" fill="#f3a6c0" font-size="11">transfer</text>
+<text x="270" y="442" text-anchor="middle" fill="#f3a6c0" font-size="11">completed</text>
+<rect x="332" y="376" width="160" height="92" rx="10" fill="#171019" stroke="#6a3a55"></rect>
+<text x="412" y="403" text-anchor="middle" fill="#f7f9fc" font-size="14" font-weight="720">rule persists</text>
+<text x="412" y="427" text-anchor="middle" fill="#d6b6c3" font-size="12">it follows value</text>
+<text x="412" y="450" text-anchor="middle" fill="#d6b6c3" font-size="12">after settlement</text>
+<path d="M507 422 H588" stroke="#ff7ea8" stroke-width="3" marker-end="url(#settle4-en-arrow2)"></path>
+<rect x="604" y="376" width="106" height="92" rx="10" fill="#3a1f30" stroke="#ff7ea8"></rect>
+<text x="657" y="400" text-anchor="middle" fill="#ff9abb" font-size="12.5" font-weight="760">€600 LIMITED</text>
+<text x="657" y="425" text-anchor="middle" fill="#e3c6d1" font-size="11">even at the</text>
+<text x="657" y="442" text-anchor="middle" fill="#e3c6d1" font-size="11">beneficiary</text>
+<rect x="30" y="526" width="700" height="24" rx="8" fill="#111923"></rect>
+<text x="380" y="543" text-anchor="middle" fill="#dce6ef" font-size="12">The post-settlement state determines fungibility.</text>
+</g>
+<g class="settle4-en-mobile" transform="scale(2.1714)" display="none">
+<rect width="350" height="262" rx="9" fill="#0b0f14"></rect>
+<text x="15" y="21" fill="#f7f9fc" font-size="13" font-weight="760">BEFORE AND AFTER SETTLEMENT</text>
+<text x="15" y="34" fill="#94a3b8" font-size="7.4">Does the beneficiary receive unrestricted euros?</text>
+<rect x="12" y="46" width="326" height="93" rx="7" fill="#14272d" stroke="#62d8c6"></rect>
+<text x="22" y="61" fill="#7ee5d6" font-size="8.5" font-weight="760">CONDITIONAL PAYMENT</text>
+<text x="22" y="78" fill="#f7f9fc" font-size="8">€600 of ordinary money is reserved.</text>
+<text x="22" y="94" fill="#c6ded9" font-size="8">Delivery confirmed: the condition ends.</text>
+<rect x="22" y="105" width="306" height="23" rx="5" fill="#18332f"></rect>
+<text x="175" y="120" text-anchor="middle" fill="#7ee5d6" font-size="8.2" font-weight="720">The beneficiary receives unrestricted €600.</text>
+<rect x="12" y="151" width="326" height="93" rx="7" fill="#2b1928" stroke="#ff7ea8"></rect>
+<text x="22" y="166" fill="#ff9abb" font-size="8.5" font-weight="760">PROGRAMMABLE MONEY</text>
+<text x="22" y="183" fill="#f7f9fc" font-size="8">€600 carries “energy only”.</text>
+<text x="22" y="199" fill="#e3c6d1" font-size="8">The transfer occurs; the rule remains attached.</text>
+<rect x="22" y="210" width="306" height="23" rx="5" fill="#3a1f30"></rect>
+<text x="175" y="225" text-anchor="middle" fill="#ff9abb" font-size="8.2" font-weight="720">The beneficiary receives restricted €600.</text>
+<text x="15" y="257" fill="#9fb0c0" font-size="7.2">Legal test: does the rule survive transfer?</text>
+</g>
+<style>@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}</style></svg>

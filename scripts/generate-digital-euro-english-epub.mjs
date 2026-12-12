@@ -4,6 +4,7 @@ import { basename, join, resolve } from 'node:path';
 import { unified } from 'unified';
 import remarkParse from 'remark-parse';
 import remarkGfm from 'remark-gfm';
+import remarkMdx from 'remark-mdx';
 import remarkRehype from 'remark-rehype';
 import rehypeRaw from 'rehype-raw';
 import rehypeStringify from 'rehype-stringify';
@@ -68,12 +69,70 @@ function xhtmlDocument({ title, body, bodyType = 'bodymatter' }) {
 <!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><meta charset="utf-8" /><meta name="generator" content="l0g" /><title>${escapeXml(title)}</title><link rel="stylesheet" type="text/css" href="../styles/stylesheet1.css" /></head><body epub:type="${bodyType}">${body}</body></html>\n`;
 }
 
-function sanitizeSvg(svg, label) {
-  if (/<(?:script|foreignObject|iframe|object|embed)\b/iu.test(svg)) throw new Error(`${label}: contenu SVG actif interdit`);
-  if (/\son[a-z]+\s*=/iu.test(svg) || /(?:href|src)\s*=\s*["'](?:https?:|data:|javascript:)/iu.test(svg)) throw new Error(`${label}: charge utile SVG interdite`);
-  let clean = svg.replace(/\sstyle="padding-bottom:[^"]+"/gu, '');
-  if (!/\sxmlns=/u.test(clean)) clean = clean.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"');
-  return `<?xml version="1.0" encoding="UTF-8"?>\n${clean}\n`;
+function readyForReaders() {
+  // GFM emits HTML alignment attributes. EPUB readers expect CSS in XHTML.
+  function visit(node) {
+    if (node.tagName === 'th' || node.tagName === 'td') {
+      const { align } = node.properties;
+      if (['left', 'center', 'right'].includes(align)) {
+        node.properties.style = 'text-align:' + align;
+        delete node.properties.align;
+      }
+    }
+    if (node.tagName === 'figure' && node.properties.className?.includes('infographic')) {
+      delete node.properties.style;
+    }
+    node.children?.forEach(visit);
+  }
+  return visit;
+}
+
+const drawingTags = new Set(['svg', 'title', 'desc', 'g', 'rect', 'text', 'line', 'polygon', 'defs', 'linearGradient', 'stop', 'marker', 'path', 'circle']);
+const drawingAttributes = new Set([
+  'xmlns', 'viewBox', 'width', 'height', 'role', 'ariaLabelledBy', 'preserveAspectRatio', 'style', 'id', 'className',
+  'rx', 'fill', 'x', 'y', 'fontSize', 'fontWeight', 'stroke', 'x1', 'y1', 'x2', 'y2', 'transform', 'textAnchor',
+  'strokeWidth', 'strokeLineCap', 'points', 'offset', 'stopColor', 'markerWidth', 'markerHeight', 'refX', 'refY',
+  'orient', 'd', 'cx', 'cy', 'r', 'markerEnd', 'strokeDashArray',
+]);
+
+function inspectDrawing(node) {
+  if (node.type === 'text') return;
+  if (!drawingTags.has(node.tagName)) throw new Error('Unsupported digital euro SVG element');
+  for (const [key, value] of Object.entries(node.properties)) {
+    if (!drawingAttributes.has(key)) throw new Error('Unsupported digital euro SVG attribute');
+    if (key === 'style' && (node.tagName !== 'svg' || /[\\@]|\/\*|url\s*\(|expression\s*\(/iu.test(value))) {
+      throw new Error('Unsupported digital euro SVG style');
+    }
+    if (/url\s*\(/iu.test(String(value)) && !/^url\(#[\w.-]+\)$/u.test(String(value))) {
+      throw new Error('External SVG reference');
+    }
+  }
+  node.children.forEach(inspectDrawing);
+}
+
+function writeDrawing(source, fileName) {
+  const { children } = fromHtml(source, { fragment: true });
+  const svg = children[0];
+  if (children.length !== 1 || svg?.tagName !== 'svg') throw new Error('Expected one digital euro drawing');
+  inspectDrawing(svg);
+  svg.properties.xmlns = 'http://www.w3.org/2000/svg';
+  // The article uses MDX styles to alternate between two drawings. Readers
+  // without media queries must still show just one of them.
+  const groups = svg.children.filter(child => child.tagName === 'g');
+  const mobile = groups.find(child => child.properties.className?.some(name => name.endsWith('-mobile')));
+  if (mobile) {
+    const desktop = groups.find(child => child.properties.className?.some(name => name.endsWith('-desktop')));
+    if (!desktop) throw new Error('Missing desktop version of a digital euro figure');
+    mobile.properties.display = 'none';
+    svg.children.push({ type: 'element', tagName: 'style', properties: {}, children: [
+      { type: 'text', value: '@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}' },
+    ] });
+  }
+  const description = svg.children.find(node => node.tagName === 'desc') ?? svg.children.find(node => node.tagName === 'title');
+  if (!description || !toText(description).trim()) throw new Error('Missing digital euro figure description');
+  const xml = unified().use(rehypeStringify, { closeSelfClosing: true }).stringify(svg);
+  writeFileSync(join(MEDIA_ROOT, fileName), '<?xml version="1.0" encoding="UTF-8"?>\n' + xml + '\n');
+  return toText(description).trim();
 }
 
 function rewriteLinks(html) {
@@ -101,17 +160,27 @@ function sectionHeadings(html, articleNumber) {
   return { html: `${html.slice(0, matches[0].index)}${sections.map((section) => section.html).join('\n')}`, headings: sections };
 }
 
-function extractInfographics(html, articleNumber, offset) {
+function extractInfographics(markdown, offset) {
+  // Blank lines inside an SVG can end a Markdown HTML block. Use the MDX
+  // source positions to save the complete drawing before processing the prose.
+  const tree = unified().use(remarkParse).use(remarkGfm).use(remarkMdx).parse(markdown);
   let next = offset;
-  const rewritten = html.replace(/<svg\b[\s\S]*?<\/svg>/gu, (svg) => {
-    const fileName = `file${next}.svg`;
-    const title = plainText(svg.match(/<title[^>]*>([\s\S]*?)<\/title>/u)?.[1] ?? `Infographic ${next + 1}`);
-    const description = plainText(svg.match(/<desc[^>]*>([\s\S]*?)<\/desc>/u)?.[1] ?? svg.match(/aria-label="([^"]+)"/u)?.[1] ?? title);
-    writeFileSync(join(MEDIA_ROOT, fileName), sanitizeSvg(svg, `article ${articleNumber}, ${fileName}`));
-    next += 1;
-    return `<img src="../media/${fileName}" class="infographic-image" alt="${escapeXml(description)}" />`;
-  });
-  return { html: rewritten.replace(/<figure class="infographic" style="[^"]*">/gu, '<figure class="infographic">'), next };
+  let cursor = 0;
+  let body = '';
+  function visit(node) {
+    if ((node.type === 'mdxJsxFlowElement' || node.type === 'mdxJsxTextElement') && node.name === 'svg') {
+      const { start, end } = node.position;
+      const fileName = `file${next++}.svg`;
+      const description = writeDrawing(markdown.slice(start.offset, end.offset), fileName);
+      body += markdown.slice(cursor, start.offset);
+      body += `<img src="../media/${fileName}" class="infographic-image" alt="${escapeXml(description)}" />`;
+      cursor = end.offset;
+      return;
+    }
+    node.children?.forEach(visit);
+  }
+  visit(tree);
+  return { body: body + markdown.slice(cursor), next };
 }
 
 async function renderArticle(article, offset) {
@@ -120,9 +189,11 @@ async function renderArticle(article, offset) {
   const title = frontmatter(source, 'title');
   const description = frontmatter(source, 'description');
   if (!title || !description) throw new Error(`${basename(sourcePath)}: missing title or description`);
-  const rendered = String(await unified().use(remarkParse).use(remarkGfm).use(remarkRehype, { allowDangerousHtml: true }).use(rehypeRaw).use(rehypeStringify, { allowDangerousHtml: true }).process(markdownBody(source)));
-  const figures = extractInfographics(rendered, article.number, offset);
-  const sectioned = sectionHeadings(rewriteLinks(figures.html), article.number);
+  const figures = extractInfographics(markdownBody(source), offset);
+  const rendered = await unified().use(remarkParse).use(remarkGfm)
+    .use(remarkRehype, { allowDangerousHtml: true }).use(rehypeRaw).use(readyForReaders)
+    .use(rehypeStringify, { closeSelfClosing: true }).process(figures.body);
+  const sectioned = sectionHeadings(rewriteLinks(String(rendered)), article.number);
   const shortTitle = title.replace(/^Digital euro, \d\/6: /iu, '');
   const chapterTitle = `${shortTitle.charAt(0).toLocaleUpperCase('en-US')}${shortTitle.slice(1)}`;
   const body = `<section id="article-${article.number}" class="level1 article-chapter"><p class="chapter-kicker">Part ${article.number} of 6</p><h1>${escapeXml(chapterTitle)}</h1><p class="chapter-dek">${escapeXml(description)}</p><p class="chapter-meta">Published ${article.date} · <a href="${SITE}${article.route}">Canonical article on l0g.fr</a></p>${sectioned.html}</section>`;

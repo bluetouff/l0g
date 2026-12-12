@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="100%" role="img" aria-labelledby="forms-en-title forms-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif">
+<svg viewBox="0 0 760 560" width="100%" role="img" aria-labelledby="forms-en-title forms-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title id="forms-en-title">Three forms of one hundred euros and their debtors</title>
 <desc id="forms-en-desc">Comparison between a bank deposit, a banknote and the envisaged digital euro. The deposit is a commercial bank liability. The banknote and digital euro are Eurosystem liabilities, while digital euro access would remain managed by a payment service provider.</desc>
+
 <g class="forms-en-desktop">
 <rect width="760" height="560" rx="16" fill="#0b0f14"></rect>
 <text x="34" y="50" fill="#f7f9fc" font-size="25" font-weight="760">€100: SAME UNIT, THREE FORMS</text>
@@ -43,7 +44,7 @@
 <text x="34" y="526" fill="#d7e3ee" font-size="14">The debtor changes with the form of money.</text>
 <text x="34" y="548" fill="#71869a" font-size="11">Sources: European Commission, Council of the EU, ECB, EBA. Status on 13 August 2026.</text>
 </g>
-<g class="forms-en-mobile" transform="scale(2.17)">
+<g class="forms-en-mobile" transform="scale(2.17)" display="none">
 <rect width="350" height="258" rx="10" fill="#0b0f14"></rect>
 <text x="16" y="23" fill="#f7f9fc" font-size="13.5" font-weight="760">€100: WHO OWES IT TO YOU?</text>
 <text x="16" y="38" fill="#8fa3b7" font-size="8.5">Same unit, different debtors and access</text>
@@ -64,4 +65,4 @@
 <text x="23" y="217" fill="#7fa7a1" font-size="7.5">Holding cap planned, amount unknown</text>
 <text x="16" y="249" fill="#71869a" font-size="7">Commission · Council · ECB · EBA · 13.08.2026</text>
 </g>
-</svg>
+<style>@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}</style></svg>

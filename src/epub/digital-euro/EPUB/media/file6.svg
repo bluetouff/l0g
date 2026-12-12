@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 540" width="100%" role="img" aria-labelledby="terms-en-title terms-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif">
+<svg viewBox="0 0 760 540" width="100%" role="img" aria-labelledby="terms-en-title terms-en-desc" preserveAspectRatio="xMidYMid meet" style="width:100%;height:auto;display:block;background:#0b0f14;border:1px solid #3a4654;border-radius:16px;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,&#x27;Segoe UI&#x27;,sans-serif" xmlns="http://www.w3.org/2000/svg">
 <title id="terms-en-title">Four different protections for payment data</title>
 <desc id="terms-en-desc">Anonymisation, pseudonymisation, tokenisation and encryption remove different risks and provide different routes back to identity.</desc>
+
 <g class="terms-en-desktop">
 <rect width="760" height="540" rx="16" fill="#0b0f14"></rect>
 <text x="32" y="48" fill="#f7f9fc" font-size="24" font-weight="760">FOUR WORDS, FOUR PROTECTIONS</text>
@@ -57,7 +58,7 @@
 <rect x="30" y="470" width="699" height="43" rx="9" fill="#111923" stroke="#344556"></rect>
 <text x="48" y="497" fill="#dce6ef" font-size="13">Online use relies on pseudonymised data.</text>
 </g>
-<g class="terms-en-mobile" transform="scale(2.1714)">
+<g class="terms-en-mobile" transform="scale(2.1714)" display="none">
 <rect width="350" height="249" rx="9" fill="#0b0f14"></rect>
 <text x="15" y="22" fill="#f7f9fc" font-size="14" font-weight="760">FOUR DIFFERENT PROTECTIONS</text>
 <text x="15" y="36" fill="#94a3b8" font-size="8">A code in place of the name is not enough.</text>
@@ -75,4 +76,4 @@
 <text x="23" y="219" fill="#d8c9b8" font-size="8">Content is protected while metadata can remain visible.</text>
 <text x="15" y="241" fill="#9fb0c0" font-size="8">Online mode relies on pseudonymisation.</text>
 </g>
-</svg>
+<style>@media (max-width:640px){g[class$="-desktop"]{display:none}g[class$="-mobile"]{display:block}}</style></svg>
