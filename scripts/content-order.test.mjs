@@ -183,9 +183,15 @@ test("les index FR et EN classent par publication et transmettent les deux dates
   }
   for (const path of ["src/pages/en/analysis/index.astro", "src/pages/en/analysis/page/[page].astro"]) {
     const text = source(path);
-    assert.match(text, /pubDate: p\.data\.pubDate/, path);
-    assert.match(text, /updatedDate: p\.data\.updatedDate/, path);
+    assert.match(text, /const entries = buildDiscoveryCatalog\(all\.slice\(start, start \+ PAGE_SIZE\), 'en', originals\)/, path);
+    assert.match(text, /entries\.map\(\(entry, index\) => <DiscoveryCard entry=\{entry\}[^>]*lang="en"/, path);
   }
+  const catalog = source("src/lib/reading-discovery.ts");
+  assert.match(catalog, /published: p\.data\.pubDate\.toISOString\(\)/);
+  assert.match(catalog, /p\.data\.updatedDate \? \{ updated: p\.data\.updatedDate\.toISOString\(\) \} : \{\}/);
+  const card = source("src/components/DiscoveryCard.astro");
+  assert.match(card, /<PostCard [^>]*pubDate=\{new Date\(entry\.published\)\}/);
+  assert.match(card, /updatedDate=\{entry\.updated \? new Date\(entry\.updated\) : undefined\}/);
 });
 
 test("les cartes distinguent la publication des révisions strictement postérieures", () => {
