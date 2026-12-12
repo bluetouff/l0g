@@ -396,7 +396,11 @@ const rawGlossarySections: GlossarySourceSection[] = [
       { sigle: 'BoJ', nom: 'Bank of Japan', def: "Banque centrale du Japon. Fixe la politique monétaire japonaise, pilote les achats ou ventes d'actifs et peut agir comme agent opérationnel lors d'interventions de change décidées par le ministère des Finances." },
       { sigle: 'MoF', nom: 'Ministry of Finance Japan', def: "Ministère japonais des Finances. Autorité responsable de la politique de change et des décisions d'intervention sur le yen." },
       { sigle: 'Intervention de change', nom: 'FX intervention', def: "Achat ou vente de devises par une autorité publique pour peser sur le cours de sa monnaie. Au Japon, la décision revient au ministère des Finances, la BoJ exécute. Efficace pour casser une dynamique spéculative à court terme, rarement pour inverser une tendance portée par un écart de taux d'intérêt. Une intervention coordonnée entre plusieurs banques centrales a bien plus de poids qu'une action unilatérale.", guide: '/guides/lire-le-dollar-dxy-cross-currency-basis/' },
-      { sigle: 'JGB', nom: 'Japanese Government Bond', def: "Obligation d'État japonaise. Rapporté au PIB, le stock de dette souveraine le plus lourd du monde développé. Longtemps maintenu à des rendements proches de zéro par la BoJ, encore premier détenteur avec une part tout juste repassée sous les 50 % du marché début 2026. La remontée de ses taux longs rogne l'avantage du yen carry et peut rapatrier l'épargne japonaise placée à l'étranger." },
+      {
+        sigle: 'JGB', nom: 'Japanese Government Bond',
+        def: "Obligation émise par l’État japonais. Pour un titre à taux fixe, le coupon reste identique pendant toute sa vie. Son rendement varie avec le prix payé par l’acheteur. Les statistiques de détention du ministère distinguent les obligations des bons à court terme.",
+        guide: '/posts/japon-prix-dette/',
+      },
       { sigle: 'YCC', nom: 'Yield Curve Control', def: "Politique dans laquelle une banque centrale annonce une cible ou une bande de rendement sur une maturité et achète la quantité de titres nécessaire pour la défendre. À distinguer du QE, qui fixe plutôt un montant d'achats. La BoJ l'a appliquée au JGB à dix ans de 2016 à mars 2024 ; la Fed n'en applique pas en août 2026.", guide: '/posts/defaut-souverain-qui-paie-vraiment/' },
       { sigle: 'GPIF', nom: 'Government Pension Investment Fund', def: "Fonds public de pension japonais, l'un des plus gros investisseurs institutionnels du monde avec environ 293 000 milliards de yens d'actifs fin 2025, répartis à parts proches entre actions et obligations, domestiques et étrangères. Son allocation fait de lui un acheteur marginal capable de peser sur le marché des JGB ; toute incitation publique à charger de l'actif domestique relève de la répression financière." },
       { sigle: 'Honebuto', nom: 'Grandes lignes de la politique économique et budgétaire', def: "Littéralement « gros os » (骨太), nom usuel des orientations annuelles fixées par le cabinet japonais, qui cadrent budget et priorités économiques. L'édition 2026 a déclenché un « choc Honebuto » en abandonnant les cibles de consolidation et en renvoyant à la clause obligeant la BoJ à soutenir l'agenda de croissance du gouvernement, sans citer la clause d'indépendance." },
@@ -5369,6 +5373,18 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     signals: yenCarrySignals,
     sources: yenCarrySources,
     related: yenCarryRelated,
+  },
+  jgb: {
+    intuition: "Le Japon peut emprunter à un taux différent en remettant exactement la même obligation aux enchères. Les acheteurs ajustent le prix qu’ils sont prêts à payer.",
+    articles: [
+      { label: 'Qui fixe le prix de la dette japonaise ?', href: '/posts/japon-prix-dette/', kind: 'article' },
+      { label: 'Les obligations des assureurs-vie japonais', href: '/posts/japon-fin-argent-gratuit-bilans-assureurs-vie/', kind: 'article' },
+    ],
+    sources: [
+      { label: 'Ministère japonais des Finances, marché primaire', href: 'https://www.mof.go.jp/english/policy/jgbs/publication/debt_management_report/2026/esaimu2026-1-1.pdf#page=17', detail: 'Règles des adjudications et des réouvertures, rapport 2026.', kind: 'source' },
+      { label: 'Répartition des détenteurs de la dette japonaise', href: 'https://www.mof.go.jp/english/policy/jgbs/publication/newsletter/jgb2026_11e.pdf#page=16', detail: 'Bulletin de novembre 2026, ventilation des obligations et des bons à fin juin.', kind: 'source' },
+    ],
+    related: ['boj', 'adjudication', 'coupon-obligataire', 'reouverture-obligataire', 'future'],
   },
   boj: {
     intuition: "La BoJ fixe le prix de départ du carry en yen et influence la tolérance mondiale au financement bon marché.",

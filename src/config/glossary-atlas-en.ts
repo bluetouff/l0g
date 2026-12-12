@@ -6156,6 +6156,27 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     },
   },
   {
+    slug: 'jgb',
+    sigle: 'JGB',
+    nom: 'Japanese government bond',
+    def: 'A bond issued by the Japanese government. The coupon on a fixed-rate JGB stays the same throughout its life. The yield depends on the price the buyer pays. The Ministry of Finance reports holdings of bonds and short-term bills separately.',
+    guide: '/en/analysis/who-prices-japans-debt/',
+    ...macroSection,
+    robots: 'noindex,follow',
+    atlas: {
+      intuition: 'Japan can borrow at a different rate by auctioning more of the same bond. Buyers adjust the price they are willing to pay.',
+      articles: [
+        { label: 'Who sets the price of Japan’s debt?', href: '/en/analysis/who-prices-japans-debt/', kind: 'article' },
+        { label: 'Japanese life insurers and their bond portfolios', href: '/en/analysis/japan-end-free-money-life-insurer-balance-sheets/', kind: 'article' },
+      ],
+      sources: [
+        { label: 'Japan Ministry of Finance, primary market', href: 'https://www.mof.go.jp/english/policy/jgbs/publication/debt_management_report/2026/esaimu2026-1-1.pdf#page=17', detail: 'Auction and reopening rules in the 2026 report.', kind: 'source' },
+        { label: 'Holders of Japanese government debt', href: 'https://www.mof.go.jp/english/policy/jgbs/publication/newsletter/jgb2026_11e.pdf#page=16', detail: 'November 2026 newsletter, breakdown of bonds and bills at the end of June.', kind: 'source' },
+      ],
+      related: ['boj', 'adjudication', 'coupon-obligataire', 'reouverture-obligataire', 'future'],
+    },
+  },
+  {
     slug: 'boj',
     sigle: 'BoJ',
     nom: 'Bank of Japan',
