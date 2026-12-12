@@ -14,7 +14,7 @@ import tempfile
 import xml.sax.saxutils as sx
 
 
-DATA = os.environ.get("L0G_RISK_DATA_DIR", "/var/www/l0g-data")
+DATA = os.environ.get("L0G_RISK_DATA_DIR", "")
 SITE = "https://l0g.fr"
 META = {
     "us": {"label": "US Macro Dashboard", "source": "https://us.l0g.fr"},
@@ -165,6 +165,8 @@ def render_atom(store):
 
 
 def main():
+    if not os.path.isabs(DATA):
+        raise SystemExit("Répertoire de données publiques non configuré.")
     risk = load(os.path.join(DATA, "risk.json"))
     if not risk:
         raise SystemExit("risk.json introuvable ou illisible")

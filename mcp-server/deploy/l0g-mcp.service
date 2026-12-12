@@ -8,9 +8,9 @@ Wants=network-online.target
 Type=simple
 # Utilisateur ephemere sans privileges, cree a la volee par systemd.
 DynamicUser=yes
-WorkingDirectory=/opt/l0g-mcp-runtime/current/mcp-server
+WorkingDirectory=@L0G_MCP_BASE@/current/mcp-server
 # Adapter le chemin de node si besoin :  which node
-ExecStart=/usr/bin/node /opt/l0g-mcp-runtime/current/mcp-server/server.mjs
+ExecStart=/usr/bin/node @L0G_MCP_BASE@/current/mcp-server/server.mjs
 Restart=on-failure
 RestartSec=3
 TimeoutStartSec=45
@@ -21,8 +21,8 @@ UMask=0077
 Environment=MCP_HOST=127.0.0.1
 Environment=MCP_PORT=8848
 Environment=MCP_PATH=/mcp
-Environment=MCP_USAGE_PATH=/var/lib/l0g-mcp/usage.json
-Environment=L0G_DATA_DIR=/var/www/html/l0g/current
+Environment=MCP_USAGE_PATH=%S/l0g-mcp/usage.json
+Environment=L0G_DATA_DIR=@L0G_DEPLOY_BASE@/current
 Environment=L0G_SITE=https://l0g.fr
 Environment=MCP_ALLOWED_HOSTS=l0g.fr,127.0.0.1,localhost
 Environment=MCP_ALLOWED_ORIGINS=https://l0g.fr
@@ -34,7 +34,7 @@ Environment=MCP_KEEP_ALIVE_TIMEOUT=5000
 Environment=MCP_MAX_HEADERS_COUNT=64
 Environment=NODE_ENV=production
 Environment=NODE_OPTIONS=--max-old-space-size=384
-EnvironmentFile=-/opt/l0g-mcp-runtime/current/release.env
+EnvironmentFile=-@L0G_MCP_BASE@/current/release.env
 
 # --- Durcissement (le service ne fait que lire des fichiers et ecouter en local) ---
 NoNewPrivileges=yes
@@ -65,7 +65,7 @@ AmbientCapabilities=
 # Acces disque : corpus et runtime en lecture seule ; seul StateDirectory persiste
 # les compteurs MCP agrégés sans IP, cookie, session ni empreinte. Les libellés
 # normalisés `other` restent privés sept jours pour la maintenance de taxonomie.
-ReadOnlyPaths=/var/www/html/l0g /opt/l0g-mcp-runtime
+ReadOnlyPaths=@L0G_DEPLOY_BASE@ @L0G_MCP_BASE@
 # Limites de ressources
 LimitNOFILE=4096
 LimitCORE=0

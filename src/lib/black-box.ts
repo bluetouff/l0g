@@ -34,7 +34,7 @@ export function buildBlackBoxSurface(_posts: PostEntry[], _guides: GuideEntry[],
       layout: 'frames/*.json',
       appendOnly: true,
       hashAlgorithm: 'sha-256',
-      validation: 'Chaque frame hashée référence la frame précédente ; CI refuse modification, renommage ou suppression.',
+      validation: 'Chaque frame référence l’empreinte d’origine de la précédente. Pour une frame expurgée, redaction.publicContentSha256 couvre le contenu public sans frameHash ni redaction.',
     },
     inputs: {
       signals: `${AGENT_SITE}/api/v1/signals/history.json`,

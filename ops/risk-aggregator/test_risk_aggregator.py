@@ -184,6 +184,8 @@ class AggregatorContractTest(unittest.TestCase):
             stderr="",
         )
         with (
+            patch.object(RISK, "US_VENV", "/usr/bin/python3"),
+            patch.object(RISK, "US_PARQUET", "/srv/fixture/snapshot.parquet"),
             patch.object(RISK.subprocess, "run", return_value=result),
             patch.object(RISK.os.path, "getmtime", return_value=1_785_728_197),
         ):
@@ -191,6 +193,7 @@ class AggregatorContractTest(unittest.TestCase):
                 {"key": "us", "url": "file:///snapshot.parquet"},
                 "2026-08-03T08:00:00Z",
             )
+        self.assertIsNone(current["sourceSnapshotUrl"])
         self.assertEqual(current["rawValue"], 0.04)
         self.assertEqual(current["value"], 31)
         self.assertEqual(current["sourceStatus"], "ok")
@@ -208,6 +211,8 @@ class AggregatorContractTest(unittest.TestCase):
             stderr="",
         )
         with (
+            patch.object(RISK, "US_VENV", "/usr/bin/python3"),
+            patch.object(RISK, "US_PARQUET", "/srv/fixture/snapshot.parquet"),
             patch.object(RISK.subprocess, "run", return_value=result),
             patch.object(RISK.os.path, "getmtime", return_value=1796061600),
         ):
@@ -317,6 +322,35 @@ class AggregatorContractTest(unittest.TestCase):
         self.assertEqual(current["lastAttemptAt"], "2026-07-18T10:00:00Z")
         self.assertNotIn("secret", current["fallbackReason"])
         self.assertEqual(payload["status"], "degraded")
+
+    def test_public_diagnostics_drop_internal_locations_and_retain_safe_metadata(self):
+        source = {"key": "us", "type": "fixture"}
+        public_url = "https://us.l0g.fr/snapshot.json"
+        old = {
+            **item("us", 42),
+            "sourceSnapshotUrl": "file:///srv/fixture/snapshot.parquet",
+            "warnings": ["Lecture de /srv/fixture/report", "Donnée officielle différée"],
+        }
+        attempt = "2026-07-18T10:00:00Z"
+        payload = RISK.collect_indices({}, [source], {"fixture": lambda *_: {
+            **old, "sourceSnapshotUrl": public_url,
+            "fallbackReason": "Source indisponible sur http://cache.internal/report",
+        }}, attempt)
+        current = payload["indices"][0]
+        self.assertEqual(current["sourceSnapshotUrl"], public_url)
+        self.assertEqual(current["fallbackReason"], "Détail technique retiré de la publication.")
+        self.assertIn("Donnée officielle différée", current["warnings"])
+        self.assertNotIn("/srv/fixture", json.dumps(current))
+
+        def broken(*_):
+            raise FileNotFoundError("Lecture de /srv/fixture/snapshot.parquet")
+
+        payload = RISK.collect_indices({"us": old}, [source], {"fixture": broken}, attempt)
+        current = payload["indices"][0]
+        self.assertIsNone(current["sourceSnapshotUrl"])
+        self.assertEqual(current["value"], 42)
+        self.assertIn("Donnée officielle différée", current["warnings"])
+        self.assertNotIn("/srv/fixture", json.dumps(current))
 
     def test_missing_source_is_counted_without_fabricated_value(self):
         def broken(_source, _attempt):

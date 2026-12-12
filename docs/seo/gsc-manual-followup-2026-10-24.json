@@ -1480,11 +1480,11 @@
     },
     "baseline_sources": {
       "previous": {
-        "path": "/Users/bluetouff/Desktop/DEV/l0g/docs/seo/audience-followup-2026-10-23.json",
+        "path": "docs/seo/audience-followup-2026-10-23.json",
         "sha256": "2766c2b4daab8ec8a4e0180a3d9eef225758439c6c4f1e00ed2a03d656a70b48"
       },
       "oct8": {
-        "path": "/Users/bluetouff/Desktop/DEV/l0g/docs/seo/audience-baseline-2026-10-08.json",
+        "path": "docs/seo/audience-baseline-2026-10-08.json",
         "sha256": "af30291d9ec952cb7acb52b67becb8b595d8f2cd4eb4b06023296a15acb5a3a5"
       }
     },

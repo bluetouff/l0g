@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "producers": {
+    "us": {
+      "repository": "https://github.com/bluetouff/macro_dashboard",
+      "revision": "1e5ce9a394a3d8a1df0c34cc9e08070bde2138c0"
+    },
+    "eu": {
+      "repository": "https://github.com/bluetouff/euro-macro-dashboard",
+      "revision": "4ecf68b70c55a228ff587dfe08e5fd7b2f40ed2e"
+    },
+    "yen": {
+      "repository": "https://github.com/bluetouff/carry-yen-monitor",
+      "revision": "262f84446c1b6b486813e30334b6af7d7e403f27"
+    },
+    "energie": {
+      "repository": "https://github.com/bluetouff/energie-stress-monitor",
+      "revision": "f8990ea7f74eae30c237499eb0b9266f2a6d8618"
+    },
+    "debt": {
+      "repository": "https://github.com/bluetouff/debt-risk-radar",
+      "revision": "cf1da317d155fb1092aac70c11412ab008379861"
+    }
+  }
+}

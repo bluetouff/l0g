@@ -211,6 +211,12 @@ performance bloque une régression susceptible de provoquer du CLS.
 
 ## Déploiement (vue d'ensemble)
 
+Les chemins de déploiement sont définis dans le profil local du serveur.
+`L0G_DEPLOY_BASE` désigne la racine des releases statiques. L’activation
+Apache utilise aussi `L0G_RISK_DATA_DIR`, `L0G_TLS_CERT_DIR`, `L0G_STATS_DIR`
+et `L0G_STATS_AUTH_FILE`. Les scripts d’installation rendent les modèles avant
+leur validation et leur activation.
+
 ### Politique CI frugale
 
 - Aucun workflow GitHub Actions n'est planifié par cron.
@@ -269,6 +275,13 @@ n'ouvre aucun port entrant. Le serveur ne possède aucun token GitHub permanent.
 
 ## Mise en place serveur (une fois)
 
+Charger le profil local avant ces commandes. Il fournit `L0G_DEPLOY_BASE`,
+`L0G_RISK_DATA_DIR`, `L0G_TLS_CERT_DIR`, `L0G_STATS_DIR` et
+`L0G_STATS_AUTH_FILE`. Les valeurs restent dans la configuration du serveur.
+Avant d’activer le vhost, provisionner le certificat de l0g.fr et de son alias
+www dans le répertoire TLS du profil. Créer le fichier d’authentification
+s’il s’agit d’une première installation.
+
 ```bash
 # prérequis de vérification
 git --version
@@ -277,11 +290,13 @@ gh attestation verify --help >/dev/null
 
 # utilisateur dédié
 sudo useradd --system --create-home --shell /usr/sbin/nologin l0gdeploy
-sudo mkdir -p /var/www/html/l0g && sudo chown l0gdeploy:l0gdeploy /var/www/html/l0g
+sudo mkdir -p "$L0G_DEPLOY_BASE" && sudo chown l0gdeploy:l0gdeploy "$L0G_DEPLOY_BASE"
 
 # installation initiale des unités
 sudo install -m 0755 deploy/deploy.sh /usr/local/bin/l0g-deploy.sh
-sudo install -m 0644 deploy/l0g-deploy.service /etc/systemd/system/
+local_config_work=$(mktemp -d)
+python3 deploy/render-local-config.py deploy/l0g-deploy.service >"$local_config_work/l0g-deploy.service"
+sudo install -m 0644 "$local_config_work/l0g-deploy.service" /etc/systemd/system/
 sudo install -m 0644 deploy/l0g-deploy.timer /etc/systemd/system/
 sudo systemctl daemon-reload
 sudo systemctl enable --now l0g-deploy.timer
@@ -290,15 +305,18 @@ sudo systemctl start l0g-deploy.service
 # Apache
 sudo a2enmod ssl headers deflate expires rewrite auth_basic authn_file
 sudo apt-get install apache2-utils
-sudo htpasswd -cB /etc/apache2/l0g-stats.htpasswd bluetouff
-sudo chown root:www-data /etc/apache2/l0g-stats.htpasswd
-sudo chmod 0640 /etc/apache2/l0g-stats.htpasswd
+read -r -p 'Compte de consultation des stats : ' stats_user
+sudo htpasswd -B "$L0G_STATS_AUTH_FILE" "$stats_user"
+sudo chown root:www-data "$L0G_STATS_AUTH_FILE"
+sudo chmod 0640 "$L0G_STATS_AUTH_FILE"
 # Agrégat quotidien des GET HTML filtrés, à installer avant le vhost qui publie son JSON
-sudo deploy/install-human-traffic.sh
-sudo cp deploy/l0g.fr.apache.conf /etc/apache2/sites-available/
+sudo --preserve-env=L0G_RISK_DATA_DIR deploy/install-human-traffic.sh
+python3 deploy/render-local-config.py deploy/l0g.fr.apache.conf >"$local_config_work/l0g.fr.apache.conf"
+sudo install -m 0644 "$local_config_work/l0g.fr.apache.conf" /etc/apache2/sites-available/
 sudo a2ensite l0g.fr.apache.conf
-sudo certbot --apache -d l0g.fr -d www.l0g.fr   # ou certonly puis reload
+sudo apache2ctl configtest
 sudo systemctl reload apache2
+rm -r -- "$local_config_work"
 ```
 
 Pour migrer un serveur qui possède déjà l'ancien timer, utiliser plutôt le
@@ -307,7 +325,7 @@ premier déploiement attesté et restaure automatiquement l'ancien worker, les
 unités, le symlink courant et les marqueurs si l'activation échoue :
 
 ```bash
-sudo deploy/activate-worker.sh
+sudo --preserve-env=L0G_DEPLOY_BASE deploy/activate-worker.sh
 ```
 
 Installer le worker compatible GitHub Releases **avant** de fusionner la migration
@@ -318,8 +336,7 @@ checksum ou signature incorrecte empêche la bascule, sans repli vers un transpo
 moins vérifié. Voir [la migration du transport statique](docs/STATIC-RELEASE-TRANSPORT.md).
 
 Si la version Debian de `gh` ne fournit pas `attestation verify`, suivre le bloc
-d'installation depuis le dépôt officiel GitHub dans
-[`docs/MCP-RELEASE.md`](docs/MCP-RELEASE.md#migration-unique-de-zen). Tant que
+d'installation depuis [la documentation officielle de GitHub CLI](https://cli.github.com/manual/gh_attestation_verify). Tant que
 l'archive attestée ou l'outil de vérification manque, le script refuse la
 release et conserve le symlink courant.
 
@@ -329,9 +346,9 @@ Contrôles après le premier déploiement attesté :
 sudo systemctl start l0g-deploy.service
 sudo systemctl status l0g-deploy.service l0g-deploy.timer --no-pager
 sudo journalctl -u l0g-deploy.service -n 100 --no-pager
-cat /var/www/html/l0g/.last_source_sha
-cat /var/www/html/l0g/.last_built_sha
-readlink -f /var/www/html/l0g/current
+cat $L0G_DEPLOY_BASE/.last_source_sha
+cat $L0G_DEPLOY_BASE/.last_built_sha
+readlink -f $L0G_DEPLOY_BASE/current
 ```
 
 ## Mises à jour sans y penser

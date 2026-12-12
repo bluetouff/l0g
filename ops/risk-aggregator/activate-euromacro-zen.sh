@@ -13,7 +13,7 @@ fi
 REVISION="$1"
 EURO_STAGE="$2"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MANIFEST="${SCRIPT_DIR}/producer-deployment.json"
+MANIFEST="${L0G_RISK_PRODUCER_MANIFEST:?Manifeste local des producteurs requis}"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 BACKUP="/var/backups/euromacro-release-${STAMP}"
 WORK="$(mktemp -d)"
@@ -82,7 +82,7 @@ manifest["producers"]["eu"] = json.loads(current.read_text())["producers"]["eu"]
 output.write_text(json.dumps(manifest))
 PY
 python3 "${SCRIPT_DIR}/verify-producer-deployment.py" "$WORK/current-manifest.json" \
-  --published-risk /var/www/l0g-data/risk.json >"$WORK/preflight.json"
+  --published-risk "${L0G_RISK_DATA_DIR:?Répertoire local des données publiques requis}/risk.json" >"$WORK/preflight.json"
 
 install -d -o root -g root -m 0700 \
   "$BACKUP/opt/deploy" "$BACKUP/web"

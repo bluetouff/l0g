@@ -65,10 +65,10 @@ test('the sparse publisher contains the complete verifier dependency closure', (
   const minimal = path.join(f.root, 'minimal-publisher');
   for (const pattern of checkout.with['sparse-checkout'].trim().split('\n')) {
     const file = pattern.trim().replace(/^\//, '');
-    assert.match(file, /^(?:scripts|deploy)\/[a-z-]+\.(?:mjs|sh)$/);
+    assert.match(file, /^(?:(?:scripts|deploy)\/[a-z-]+\.(?:mjs|sh)|src\/lib\/(?:black-box-frame|public-operations)\.mjs)$/);
     write(path.join(minimal, file), fs.readFileSync(new URL(`../${file}`, import.meta.url)));
   }
-  assert.equal(fs.existsSync(path.join(minimal, 'src')), false);
+  assert.equal(fs.existsSync(path.join(minimal, 'src/content')), false);
   assert.equal(fs.existsSync(path.join(minimal, 'public')), false);
   execFileSync(process.execPath, ['--input-type=module', '-e',
     `const m = await import(${JSON.stringify(pathToFileURL(path.join(minimal, 'scripts/publish-static-assets.mjs')).href)}); if (typeof m.publishStaticAssets !== 'function') process.exit(1);`],

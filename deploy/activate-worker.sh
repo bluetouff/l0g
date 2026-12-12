@@ -10,12 +10,15 @@ fi
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 WORKER_SOURCE="${SCRIPT_DIR}/deploy.sh"
-SERVICE_SOURCE="${SCRIPT_DIR}/l0g-deploy.service"
+WORK="$(mktemp -d)"
+trap 'rm -rf -- "$WORK"' EXIT
+SERVICE_SOURCE="${WORK}/l0g-deploy.service"
+python3 "${SCRIPT_DIR}/render-local-config.py" "${SCRIPT_DIR}/l0g-deploy.service" >"$SERVICE_SOURCE"
 TIMER_SOURCE="${SCRIPT_DIR}/l0g-deploy.timer"
 WORKER_TARGET="/usr/local/bin/l0g-deploy.sh"
 SERVICE_TARGET="/etc/systemd/system/l0g-deploy.service"
 TIMER_TARGET="/etc/systemd/system/l0g-deploy.timer"
-BASE="/var/www/html/l0g"
+BASE="${L0G_DEPLOY_BASE:?Racine de déploiement l0g requise}"
 STAMP="$(date -u +%Y%m%dT%H%M%SZ)"
 BACKUP_DIR="/var/backups/l0g-deploy-worker-${STAMP}"
 BACKUP_READY=false

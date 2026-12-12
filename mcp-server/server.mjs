@@ -46,7 +46,7 @@ const PORT = parsePositiveInteger(process.env.MCP_PORT, 8848, { min: 1, max: 655
 const MCP_PATH = process.env.MCP_PATH || '/mcp';
 const MCP_COMPACT_PATH = process.env.MCP_COMPACT_PATH || `${MCP_PATH.replace(/\/$/, '')}/compact`;
 const MCP_USAGE_PATH = process.env.MCP_USAGE_PATH || '';
-const DATA_DIR = process.env.L0G_DATA_DIR || '/var/www/html/l0g/current';
+const DATA_DIR = process.env.L0G_DATA_DIR || fileURLToPath(new URL('../dist/', import.meta.url));
 const SITE = (process.env.L0G_SITE || 'https://l0g.fr').replace(/\/$/, '');
 const ALLOWED_HOSTS = new Set(
   (process.env.MCP_ALLOWED_HOSTS || 'l0g.fr,127.0.0.1,localhost')

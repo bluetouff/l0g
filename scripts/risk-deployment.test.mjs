@@ -4,37 +4,6 @@ import test from 'node:test';
 
 const root = new URL('../', import.meta.url);
 
-test('le manifeste relie cinq producteurs à des révisions et fichiers vérifiables', async () => {
-  const manifest = JSON.parse(await readFile(new URL('ops/risk-aggregator/producer-deployment.json', root), 'utf8'));
-  assert.equal(manifest.schemaVersion, 1);
-  assert.deepEqual(Object.keys(manifest.producers), ['us', 'eu', 'yen', 'energie', 'debt']);
-  const paths = [];
-  for (const [key, producer] of Object.entries(manifest.producers)) {
-    assert.match(producer.repository, /^https:\/\/github\.com\/bluetouff\//, `${key}: dépôt public absent`);
-    assert.match(producer.revision, /^[a-f0-9]{40}$/, `${key}: révision invalide`);
-    assert.ok(producer.files.length > 0, `${key}: fichier déployé absent`);
-    for (const file of producer.files) {
-      assert.ok(file.path.startsWith('/opt/'), `${key}: chemin actif non absolu`);
-      assert.match(file.sha256, /^[a-f0-9]{64}$/, `${key}: SHA-256 invalide`);
-      paths.push(file.path);
-    }
-  }
-  assert.equal(new Set(paths).size, paths.length, 'un fichier actif ne doit appartenir qu’à un producteur');
-  assert.ok(paths.includes('/opt/euromacro/build_snapshot.py'), 'le générateur Euro doit être attesté');
-  for (const path of [
-    '/opt/euromacro/catalog.py',
-    '/opt/euromacro/data.py',
-    '/opt/euromacro/snapshot_contract.py',
-    '/opt/euromacro/validate_snapshot.py',
-    '/opt/euromacro/requirements-prod.txt',
-    '/opt/euromacro/deploy/refresh.sh',
-    '/opt/euromacro/index.html',
-    '/opt/euromacro/deploy/euromacro-snapshot.service',
-  ]) {
-    assert.ok(paths.includes(path), `la dépendance Euro doit être attestée: ${path}`);
-  }
-});
-
 test('la configuration versionnée sert les fichiers vivants et neutralise les anciens scripts', async () => {
   const [apache, service, installer, outputVerifier, humanTrafficInstaller, activator, euroActivator, agentSurface, riskClient, riskBand, riskProvenance, radar, nowPage, topicPage, home] = await Promise.all([
     readFile(new URL('deploy/l0g.fr.apache.conf', root), 'utf8'),
@@ -54,12 +23,12 @@ test('la configuration versionnée sert les fichiers vivants et neutralise les a
     readFile(new URL('src/pages/[...page].astro', root), 'utf8'),
   ]);
   for (const alias of [
-    'Alias /risk.json /var/www/l0g-data/risk.json',
-    'Alias /confluence.json /var/www/l0g-data/confluence.json',
-    'Alias /api/v1/risk.json /var/www/l0g-data/api-risk.json',
-    'Alias /api/v1/risk.xml /var/www/l0g-data/risk-events.xml',
-    'Alias /api/v1/history.ndjson /var/www/l0g-data/history.ndjson',
-    'Alias /api/v1/history.csv /var/www/l0g-data/history.csv',
+    'Alias /risk.json @L0G_RISK_DATA_DIR@/risk.json',
+    'Alias /confluence.json @L0G_RISK_DATA_DIR@/confluence.json',
+    'Alias /api/v1/risk.json @L0G_RISK_DATA_DIR@/api-risk.json',
+    'Alias /api/v1/risk.xml @L0G_RISK_DATA_DIR@/risk-events.xml',
+    'Alias /api/v1/history.ndjson @L0G_RISK_DATA_DIR@/history.ndjson',
+    'Alias /api/v1/history.csv @L0G_RISK_DATA_DIR@/history.csv',
   ]) {
     assert.ok(apache.includes(alias), `Alias Apache absent: ${alias}`);
   }
@@ -84,7 +53,7 @@ test('la configuration versionnée sert les fichiers vivants et neutralise les a
     'le drop-in historique doit être retiré avant le rechargement systemd',
   );
   assert.ok(installer.indexOf('verify-producer-deployment.py') < installer.indexOf('systemctl restart l0g-risk.service'));
-  assert.ok(installer.includes('--confluence /var/www/l0g-data/confluence.json'));
+  assert.ok(installer.includes('--confluence "${L0G_RISK_DATA_DIR}/confluence.json"'));
   assert.ok(outputVerifier.includes('observedAtMethod'));
   assert.ok(outputVerifier.includes('un repli republie encore des lignes anciennes'));
   assert.ok(
@@ -100,7 +69,7 @@ test('la configuration versionnée sert les fichiers vivants et neutralise les a
   assert.ok(activator.includes('/var/www/html/energie/snapshot.json'));
   assert.ok(!activator.includes('/opt/energie/web/snapshot.json'));
   assert.ok(euroActivator.includes('RUNTIME_FILES=('), 'la release Euro doit être validée comme un lot');
-  assert.ok(euroActivator.includes('--published-risk /var/www/l0g-data/risk.json'),
+  assert.ok(euroActivator.includes('--published-risk "${L0G_RISK_DATA_DIR:?Répertoire local des données publiques requis}/risk.json"'),
     'les révisions publiées doivent être contrôlées même si les fichiers sont identiques');
   assert.ok(euroActivator.indexOf('--published-risk') < euroActivator.indexOf('install -d -o root'),
     'une révision publiée incompatible doit bloquer avant toute modification serveur');

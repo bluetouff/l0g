@@ -21,7 +21,7 @@ La version active, son SHA source et son statut d'attestation ne sont pas figés
 dans cette documentation. Ils sont publiés par la ressource
 `l0g://mcp/server` et vérifiables avec `scripts/verify-public-mcp-release.mjs`.
 Le daemon de production est servi depuis le runtime atomique
-`/opt/l0g-mcp-runtime/releases/`.
+`$L0G_MCP_BASE/releases/`.
 
 ## Réutilisation et licences
 
@@ -51,13 +51,13 @@ agent / client MCP
                                                      |
                                                      | lit (lecture seule)
                                                      v
-                          /var/www/html/l0g/current/agents.json
-                          /var/www/html/l0g/current/openapi.json
-                          /var/www/html/l0g/current/api/v1/*.json|*.ndjson
-                          /var/www/html/l0g/current/risk-events.json
-                          /var/www/html/l0g/current/confluence.json
-                          /var/www/html/l0g/current/posts|guides/<slug>/index.html
-                          /var/www/html/l0g/current/en/analysis|guides/<slug>/index.html
+                          $L0G_DEPLOY_BASE/current/agents.json
+                          $L0G_DEPLOY_BASE/current/openapi.json
+                          $L0G_DEPLOY_BASE/current/api/v1/*.json|*.ndjson
+                          $L0G_DEPLOY_BASE/current/risk-events.json
+                          $L0G_DEPLOY_BASE/current/confluence.json
+                          $L0G_DEPLOY_BASE/current/posts|guides/<slug>/index.html
+                          $L0G_DEPLOY_BASE/current/en/analysis|guides/<slug>/index.html
 ```
 
 - Le service Node **n'écoute qu'en 127.0.0.1**, jamais exposé directement.
@@ -265,12 +265,12 @@ Les resources inexistantes renvoient une erreur protocolaire MCP, pas un documen
 ## Déploiement atomique (Debian, serveur « zen »)
 
 > Hypothèses : Apache sert déjà l0g.fr en HTTPS, le site est déployé dans
-> `/var/www/html/l0g/current`. Node 22+ requis.
+> `$L0G_DEPLOY_BASE/current`. Node 22+ requis.
 
 ### 1. Installer Node 24 LTS pour les services MCP
 
 ```bash
-sudo deploy/install-node24-runtime.sh
+sudo --preserve-env=L0G_MCP_BASE deploy/install-node24-runtime.sh
 ```
 
 Le script installe le binaire officiel Node.js 24.24.0 sous `/opt`, vérifie son SHA-256
@@ -292,7 +292,7 @@ daemon n'ouvrent aucun port entrant de déploiement et n'utilisent aucun token G
 ### 3. Test à blanc d'une source locale
 
 ```bash
-L0G_DATA_DIR=/var/www/html/l0g/current \
+L0G_DATA_DIR=$L0G_DEPLOY_BASE/current \
 MCP_USAGE_PATH=/tmp/l0g-mcp-usage-test.json node server.mjs &
 curl -s http://127.0.0.1:8848/healthz       # -> versions MCP/Agent Surface, SHA et fraîcheur chargée
 node test-client.mjs                          # liste les tools et teste chaque appel
@@ -384,8 +384,8 @@ curl -fsS http://127.0.0.1:8848/_l0g/mcp-client-taxonomy
 | `MCP_HOST` | `127.0.0.1` | interface d'écoute |
 | `MCP_PORT` | `8848` | port local |
 | `MCP_PATH` | `/mcp` | chemin de l'endpoint |
-| `MCP_USAGE_PATH` | absent | fichier privé de compteurs agrégés ; `/var/lib/l0g-mcp/usage.json` en production |
-| `L0G_DATA_DIR` | `/var/www/html/l0g/current` | racine du site déployé (lecture) |
+| `MCP_USAGE_PATH` | absent | fichier privé de compteurs agrégés dans le répertoire d’état du service |
+| `L0G_DATA_DIR` | `$L0G_DEPLOY_BASE/current` | racine du site déployé (lecture) |
 | `L0G_SITE` | `https://l0g.fr` | base des URL renvoyées |
 | `MCP_ALLOWED_HOSTS` | `l0g.fr,127.0.0.1,localhost` | en-têtes Host acceptés |
 | `MCP_ALLOWED_ORIGINS` | `https://l0g.fr` | en-têtes Origin acceptés |

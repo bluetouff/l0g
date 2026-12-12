@@ -53,7 +53,7 @@ Documentation officielle :
 4. GitHub signe la provenance avec un certificat OIDC éphémère et publie les assets de release.
 5. Le timer `l0g-mcp-deploy.timer` détecte la nouvelle release. Le script vérifie d'abord
    SHA-256 et Sigstore, contrôle l'archive, la démarre sur un port de smoke test, puis bascule
-   `/opt/l0g-mcp-runtime/current` atomiquement.
+   `$L0G_MCP_BASE/current` atomiquement.
 6. Si le service ou `/healthz` ne renvoie pas la bonne version et le bon SHA, le lien revient
    immédiatement sur la release précédente.
 7. GitHub Actions observe la ressource publique `l0g://mcp/server`. Elle publie ensuite
@@ -79,114 +79,19 @@ git push origin "mcp-v${VERSION}"
 
 Le tag ne doit pas être déplacé. Une correction crée une nouvelle version SemVer.
 
-## Migration unique de zen
+## Configuration locale du service
 
-Prérequis : Node 22+, `curl`, GNU `tar`, `sha256sum`, `flock` et une version de GitHub CLI
-qui fournit `gh attestation verify`. Le checkout historique `/opt/l0g-mcp` sert une dernière fois
-à installer les unités ; il n'est plus lu par le daemon après la première release atomique.
+Conserver le profil de déploiement sur le serveur. Il fournit `L0G_MCP_BASE`
+et `L0G_DEPLOY_BASE`. Générer les unités `l0g-mcp.service` et
+`l0g-mcp-deploy.service` à partir des modèles de la version vérifiée depuis le checkout Git vérifié de la même version avec
+`python3 deploy/render-local-config.py <modèle>`. Vérifier les unités rendues
+avec `systemd-analyze verify` avant de les installer. Le timer ne déploie
+que des releases attestées et le service écrit ses statistiques dans le
+répertoire d’état créé par systemd.
 
-Sur Debian 13, installer le runtime LTS officiel dédié aux services MCP avant la migration :
-
-```bash
-sudo deploy/install-node24-runtime.sh
-```
-
-Ce script vérifie une archive officielle Node.js 24 par empreinte figée, préserve le paquet
-Debian et revient à la configuration systemd précédente si l'identité MCP change ou si le
-contrôle de santé échoue.
-
-Le paquet `gh` de Debian 13 est actuellement trop ancien et ne contient pas la commande
-`attestation`. Installer la CLI depuis le dépôt officiel GitHub, après vérification de son
-keyring public :
-
-```bash
-KEYRING="$(mktemp)"
-curl --proto '=https' --tlsv1.2 -fsSL \
-  https://cli.github.com/packages/githubcli-archive-keyring.gpg -o "$KEYRING"
-printf '%s  %s\n' \
-  '6084d5d7bd8e288441e0e94fc6275570895da18e6751f70f057485dc2d1a811b' "$KEYRING" \
-  | sha256sum -c -
-sudo install -d -m 0755 /etc/apt/keyrings /etc/apt/sources.list.d
-sudo install -m 0644 "$KEYRING" /etc/apt/keyrings/githubcli-archive-keyring.gpg
-printf 'deb [arch=%s signed-by=/etc/apt/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main\n' \
-  "$(dpkg --print-architecture)" \
-  | sudo tee /etc/apt/sources.list.d/github-cli.list >/dev/null
-sudo apt-get update
-sudo apt-get install -y gh
-rm -f "$KEYRING"
-gh --version
-gh attestation verify --help >/dev/null
-```
-
-Sauvegarder les anciennes unités et l'override manuel de SHA avant de les remplacer :
-
-```bash
-STAMP="$(date +%Y%m%d%H%M%S)"
-sudo install -d -m 0755 /opt/l0g-mcp-runtime/releases
-if [ ! -e /opt/l0g-mcp-runtime/current ]; then
-  sudo ln -s /opt/l0g-mcp /opt/l0g-mcp-runtime/current
-fi
-sudo install -m 0755 /opt/l0g-mcp/mcp-server/deploy/l0g-mcp-deploy.sh /usr/local/sbin/l0g-mcp-deploy
-sudo cp -a /etc/systemd/system/l0g-mcp.service "/etc/systemd/system/l0g-mcp.service.bak-${STAMP}"
-if [ -f /etc/systemd/system/l0g-mcp.service.d/override.conf ]; then
-  sudo cp -a /etc/systemd/system/l0g-mcp.service.d/override.conf \
-    "/etc/systemd/system/l0g-mcp.service.d/override.conf.bak-${STAMP}"
-  sudo rm -f /etc/systemd/system/l0g-mcp.service.d/override.conf
-fi
-sudo install -m 0644 /opt/l0g-mcp/mcp-server/deploy/l0g-mcp.service /etc/systemd/system/l0g-mcp.service
-sudo install -m 0644 /opt/l0g-mcp/mcp-server/deploy/l0g-mcp-deploy.service /etc/systemd/system/l0g-mcp-deploy.service
-sudo install -m 0644 /opt/l0g-mcp/mcp-server/deploy/l0g-mcp-deploy.timer /etc/systemd/system/l0g-mcp-deploy.timer
-sudo systemctl daemon-reload
-sudo systemctl restart l0g-mcp.service
-sudo systemctl enable --now l0g-mcp-deploy.timer
-sudo systemctl start l0g-mcp-deploy.service
-```
-
-Contrôles :
-
-```bash
-sudo systemctl status l0g-mcp.service l0g-mcp-deploy.timer --no-pager
-sudo journalctl -u l0g-mcp-deploy.service -n 100 --no-pager
-curl -fsS http://127.0.0.1:8848/healthz
-```
-
-La purge ne conserve que cinq releases, tout en protégeant la version courante et la cible de
-rollback. Un downgrade automatique est refusé.
-
-## Activation unique des statistiques anonymisées (1.20.2+)
-
-La release contient l'unité systemd déclarant une `StateDirectory` privée. Après que le poller a
-activé `1.20.2` ou une version ultérieure, installer cette unité une fois pour rendre l'agrégat
-persistant. Le corpus et le runtime restent en lecture seule ; seul `/var/lib/l0g-mcp/usage.json`
-est inscriptible par le `DynamicUser` du service.
-
-```bash
-STAMP="$(date +%Y%m%d%H%M%S)"
-sudo cp -a /etc/systemd/system/l0g-mcp.service \
-  "/etc/systemd/system/l0g-mcp.service.bak-${STAMP}"
-sudo install -m 0644 \
-  /opt/l0g-mcp-runtime/current/mcp-server/deploy/l0g-mcp.service \
-  /etc/systemd/system/l0g-mcp.service
-sudo systemctl daemon-reload
-sudo systemctl restart l0g-mcp.service
-sudo systemctl status l0g-mcp.service --no-pager
-
-READY=0
-for _ in $(seq 1 30); do
-  if curl -fsS http://127.0.0.1:8848/healthz >/dev/null 2>&1; then
-    READY=1
-    break
-  fi
-  sleep 1
-done
-test "$READY" -eq 1
-
-curl -fsS http://127.0.0.1:8848/healthz
-curl -fsS http://127.0.0.1:8848/mcp/usage
-```
-
-Le health doit annoncer `usage.enabled: true` et `storageHealthy: true`. Le rapport public ne
-doit contenir ni adresse réseau, ni user-agent, ni identifiant de session ou d'appelant.
+Après activation, contrôler `systemctl status l0g-mcp.service` et la réponse
+MCP publique. La procédure de publication habituelle conserve le retour
+vers la release précédente si le contrôle de santé échoue.
 
 ## Budget mémoire du daemon
 

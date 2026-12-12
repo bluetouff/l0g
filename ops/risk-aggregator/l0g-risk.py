@@ -15,16 +15,19 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import ipaddress
 import json
 import math
 import os
 import re
 import subprocess
 import tempfile
+import urllib.error
 import urllib.request
+from urllib.parse import unquote, urlsplit
 
 
-DATA_DIR = os.environ.get("L0G_RISK_DATA_DIR", "/var/www/l0g-data")
+DATA_DIR = os.environ.get("L0G_RISK_DATA_DIR", "")
 OUT = os.environ.get("L0G_RISK_OUT", os.path.join(DATA_DIR, "risk.json"))
 CONFLUENCE_OUT = os.environ.get(
     "L0G_CONFLUENCE_OUT", os.path.join(DATA_DIR, "confluence.json")
@@ -36,14 +39,11 @@ CONFLUENCE_URL = os.environ.get(
 CONFLUENCE_STALE_SECONDS = int(
     os.environ.get("L0G_CONFLUENCE_STALE_SECONDS", str(26 * 3600))
 )
-US_VENV = os.environ.get("L0G_US_PYTHON", "/opt/macro_dashboard/venv/bin/python")
-US_PARQUET = os.environ.get(
-    "L0G_US_PARQUET",
-    "/var/lib/macro_dashboard/snapshots/current_snapshot.parquet",
-)
+US_VENV = os.environ.get("L0G_US_PYTHON")
+US_PARQUET = os.environ.get("L0G_US_PARQUET")
 
 SOURCES = [
-    {"key": "us", "type": "us", "url": "file://" + US_PARQUET},
+    {"key": "us", "type": "us"},
     {
         "key": "eu",
         "type": "euro",
@@ -129,11 +129,59 @@ def parse_iso(value) -> datetime.datetime | None:
     return datetime.datetime.fromisoformat(normalized.replace("Z", "+00:00"))
 
 
+def _public_http_host(value):
+    if not isinstance(value, str) or re.search(r"[\s\\]", value):
+        return None
+    try:
+        url = urlsplit(value)
+        host = (url.hostname or "").rstrip(".")
+        if (url.scheme not in {"http", "https"} or url.username is not None
+                or url.password is not None or "." not in host
+                or host.endswith((".localhost", ".local", ".lan", ".internal", ".home.arpa"))):
+            return None
+    except ValueError:
+        return None
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        return host
+    return None
+
+
+PUBLIC_SNAPSHOT_HOSTS = {"l0g.fr", "us.l0g.fr", "euro.l0g.fr", "yct.l0g.fr", "energie.l0g.fr", "debt.l0g.fr"}
+
+
+def public_snapshot_url(value):
+    return value if _public_http_host(value) in PUBLIC_SNAPSHOT_HOSTS else None
+
+
+def public_warning(value):
+    diagnostic = re.sub(r"\\u002f|\\/|&#(?:x2f|47);", "/", unquote(value), flags=re.IGNORECASE)
+    if re.search(
+        r"\bfile\s*:|(?:^|[^\w:/])/(?:home|users|root|var|etc|opt|run|tmp|private|srv|mnt|usr)/\S+|\b[A-Z]:[\\/]\S+",
+        diagnostic, re.IGNORECASE,
+    ):
+        return "Détail technique retiré de la publication."
+    for url in re.findall(r"https?://[^\s<>\"']+", diagnostic, re.IGNORECASE):
+        if _public_http_host(url) is None:
+            return "Détail technique retiré de la publication."
+    return value
+
+
+def public_signal(item):
+    item = {**item, "sourceSnapshotUrl": public_snapshot_url(item.get("sourceSnapshotUrl"))}
+    if isinstance(item.get("fallbackReason"), str):
+        item["fallbackReason"] = public_warning(item["fallbackReason"])
+    if isinstance(item.get("warnings"), list):
+        item["warnings"] = list(dict.fromkeys(public_warning(warning) for warning in item["warnings"] if isinstance(warning, str)))
+    return item
+
+
 def safe_error(error: Exception) -> str:
-    text = str(error).replace("\n", " ").replace("\r", " ")
-    text = re.sub(r"(?i)(api[_-]?key|token|authorization)=?[^&\s]*", r"\1=[redacted]", text)
-    text = re.sub(r"https?://[^\s?]+\?[^\s]+", "URL?[redacted]", text)
-    return re.sub(r"\s+", " ", text).strip()[:240] or error.__class__.__name__
+    # Exceptions can include subprocess stderr, absolute paths and credentials.
+    if isinstance(error, urllib.error.HTTPError):
+        return f"Collecte amont indisponible (HTTP {error.code})."
+    return "Collecte amont indisponible."
 
 
 def tone_from_value(value):
@@ -276,7 +324,7 @@ def quality_fields(
                 "stale" if age_seconds is not None and age_seconds > seconds else
                 "fresh" if age_seconds is not None else "unknown"
             ),
-            "sourceSnapshotUrl": source_url,
+            "sourceSnapshotUrl": public_snapshot_url(source_url),
             "warnings": [],
             "producerRepository": PRODUCER_REPOSITORIES[key],
             "producerRevision": os.environ.get(f"L0G_{key.upper()}_REVISION") or None,
@@ -427,22 +475,23 @@ def _us_zscore_to_100(zscore):
 
 
 def idx_us(src, attempt_at):
+    if not US_VENV or not US_PARQUET:
+        raise RuntimeError("Sources locales du baromètre macro US non configurées.")
     code = (
-        "import json,pandas as pd;"
-        "df=pd.read_parquet(r'%s');"
+        "import json,sys,pandas as pd;"
+        "df=pd.read_parquet(sys.argv[1]);"
         "w=df['weight'];s=df['stress_final'];"
         "score=(s*w).sum()/w.sum() if w.sum()>0 else float('nan');"
         "dates=pd.to_datetime(df['date'],errors='coerce').dropna();"
         "delays=df['fred_valid_until'].dropna().tolist() if 'fred_valid_until' in df else [];"
         "print(json.dumps({'score':float(score),'oldest':dates.min().date().isoformat(),"
         "'newest':dates.max().date().isoformat(),'fredDelayDeadlines':delays}))"
-        % US_PARQUET
     )
     result = subprocess.run(
-        [US_VENV, "-c", code], capture_output=True, text=True, timeout=40
+        [US_VENV, "-c", code, US_PARQUET], capture_output=True, text=True, timeout=40
     )
     if result.returncode != 0 or not result.stdout.strip():
-        raise RuntimeError("lecture parquet us: " + (result.stderr.strip()[:200] or "vide"))
+        raise RuntimeError("Lecture du snapshot macro US indisponible.")
     snapshot = json.loads(result.stdout.strip())
     zscore = float(snapshot["score"])
     if zscore != zscore:
@@ -464,7 +513,7 @@ def idx_us(src, attempt_at):
         "us",
         attempt_at,
         modified,
-        src["url"],
+        None,
     )
     delays = snapshot.get("fredDelayDeadlines") or []
     if delays:
@@ -661,9 +710,9 @@ def fallback_item(previous, key, attempt_at, reason):
         "stale" if age is not None and age > STALE_AFTER[key][0] else
         "fresh" if age is not None else "unknown"
     )
-    warnings = list(item.get("warnings") or [])
+    warnings = [warning for warning in (item.get("warnings") or []) if isinstance(warning, str)]
     item["warnings"] = list(dict.fromkeys([reason] + warnings))[:10]
-    return item
+    return public_signal(item)
 
 
 def collect_indices(previous, sources=SOURCES, builders=BUILDERS, attempt_at=None):
@@ -672,7 +721,7 @@ def collect_indices(previous, sources=SOURCES, builders=BUILDERS, attempt_at=Non
     missing = []
     for src in sources:
         try:
-            indices.append(builders[src["type"]](src, attempt_at))
+            indices.append(public_signal(builders[src["type"]](src, attempt_at)))
         except Exception as error:
             reason = safe_error(error)
             fallback = fallback_item(previous.get(src["key"]), src["key"], attempt_at, reason)
@@ -1071,6 +1120,8 @@ def build_confluence(previous=None, attempt_at=None, output=None):
 
 
 def main():
+    if not os.path.isabs(DATA_DIR) or not US_VENV or not US_PARQUET:
+        raise SystemExit("Configuration locale de l’agrégateur incomplète.")
     attempt_at = now_z()
     payload = collect_indices(load_previous(), attempt_at=attempt_at)
     write_atomic(OUT, payload)

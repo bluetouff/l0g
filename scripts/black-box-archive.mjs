@@ -1,8 +1,9 @@
 #!/usr/bin/env node
-import { createHash } from 'node:crypto';
 import { closeSync, constants, existsSync, fstatSync, mkdirSync, openSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
 import { BLACK_BOX_FRAME_SUBJECTS } from './black-box-contract.mjs';
+import { hasValidFrameContent, sha256, stableStringify } from '../src/lib/black-box-frame.mjs';
+import { publicOperationalData } from '../src/lib/public-operations.mjs';
 
 const command = process.argv[2] || 'validate';
 const value = (name, fallback = '') => {
@@ -13,14 +14,7 @@ const archiveDir = resolve(value('archive', process.env.L0G_BLACK_BOX_ARCHIVE_DI
 const framesDir = join(archiveDir, 'frames');
 const distDir = resolve(value('dist', 'dist'));
 
-function stableStringify(input) {
-  if (input === null || typeof input !== 'object') return JSON.stringify(input);
-  if (Array.isArray(input)) return `[${input.map(stableStringify).join(',')}]`;
-  return `{${Object.keys(input).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(input[key])}`).join(',')}}`;
-}
-const sha256 = (input) => createHash('sha256').update(input).digest('hex');
 const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
-const core = ({ frameHash: _frameHash, ...frame }) => frame;
 function omitGenerated(input) {
   if (Array.isArray(input)) return input.map(omitGenerated);
   if (!input || typeof input !== 'object') return input;
@@ -53,8 +47,7 @@ function validate() {
     if (frame.schemaVersion !== '2') throw new Error(`${file}: schemaVersion invalide`);
     if (seen.has(frame.frameId)) throw new Error(`${file}: frameId dupliqué`);
     seen.add(frame.frameId);
-    const calculated = sha256(stableStringify(core(frame)));
-    if (calculated !== frame.frameHash) throw new Error(`${file}: frameHash ne correspond pas au contenu`);
+    if (!hasValidFrameContent(frame)) throw new Error(`${file}: frameHash ne correspond pas au contenu`);
     if (frame.previousFrameHash !== (previous?.frameHash ?? null)) throw new Error(`${file}: previousFrameHash rompt la chaîne`);
     if (!Array.isArray(frame.contemporaryHashes) || frame.contemporaryHashes.length === 0) throw new Error(`${file}: hashes contemporains absents`);
     previous = frame;
@@ -101,7 +94,7 @@ function append() {
   // Le préfixe maintient leur ordre append-only lors du passage aux dates UTC.
   const frameId = `utc-${computedAt.replace(/[-:.]/g, '')}-${gitSha.slice(0, 12)}${idSuffix ? `-${idSuffix}` : ''}`;
   if (loadFrames().some(({ frame }) => frame.frameId === frameId)) throw new Error(`frame déjà présente: ${frameId}`);
-  const frameCore = JSON.parse(JSON.stringify({
+  const frameCore = publicOperationalData(JSON.parse(JSON.stringify({
     schemaVersion: '2', frameId, date,
     observedAt: maxIso(observations.map((item) => item.observedAt)),
     retrievedAt: maxIso(observations.map((item) => item.retrievedAt)),
@@ -116,7 +109,7 @@ function append() {
       'La frame prouve les octets et métadonnées archivés, pas la vérité économique des modèles.',
       'Les claims restent canoniques en français ; les traductions pointent vers ces preuves sans duplication.',
     ],
-  }));
+  })));
   const frame = { ...frameCore, frameHash: sha256(stableStringify(frameCore)) };
   const path = join(framesDir, `${frameId}.json`);
   writeFileSync(path, `${JSON.stringify(frame, null, 2)}\n`, { flag: 'wx' });
