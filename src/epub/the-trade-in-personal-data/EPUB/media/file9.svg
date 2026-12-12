@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 414" style="width:100%;height:auto" role="img" aria-labelledby="traces04-en-1-title traces04-en-1-desc" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="480" height="414" fill="#0b0d10"/>
+<title id="traces04-en-1-title">GM: two different deliveries</title>
+<desc id="traces04-en-1-desc">GM sales in 2020–2024 as described in the California complaint of May 8, 2026. Verisk received identity and driving data without precise GPS; LexisNexis also received precise GPS but did not use it in driving scores. The complaint says insurers had not ordered reports on California drivers. Settled without admission.</desc>
+<rect x="0" y="0" width="480" height="414" fill="#0c0e10"/>
+<text x="20" y="32" font-size="24" fill="#f0f4fa" font-weight="500" text-anchor="start">GM: two different deliveries</text>
+<text x="20" y="62" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">2020–2024 sales · United States</text>
+<text x="20" y="110" font-size="23" fill="#72e5df" font-weight="500" text-anchor="start">GM → Verisk</text>
+<text x="20" y="139" font-size="21" fill="#f0f4fa" font-weight="400" text-anchor="start">Identity and driving data</text>
+<text x="20" y="168" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Precise GPS excluded</text>
+<line x1="20" y1="190" x2="460" y2="190" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="222" font-size="23" fill="#72e5df" font-weight="500" text-anchor="start">GM → LexisNexis</text>
+<text x="20" y="251" font-size="21" fill="#f0f4fa" font-weight="400" text-anchor="start">Identity, driving and precise GPS</text>
+<text x="20" y="280" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">GPS not used in scores</text>
+<line x1="20" y1="302" x2="460" y2="302" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="335" font-size="21" fill="#f2c875" font-weight="400" text-anchor="start">California investigation:</text>
+<text x="20" y="365" font-size="21" fill="#f0f4fa" font-weight="400" text-anchor="start">no reports ordered</text>
+<text x="20" y="394" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">by insurers on California drivers</text>
+</svg>

@@ -13,9 +13,9 @@ draft: false
 
 *Form 4 is the freshest insider data in the U.S. market: two business days, versus forty-five days for a 13F. But freshness is not signal. Most Form 4 lines are accounting noise: stock grants, option exercises, tax withholding, sales scheduled months earlier. The real signal is rarer and more expensive to fake: an open-market purchase.*
 
-## What Form 4 is
+## How insiders report a trade
 
-Form 4 is a filing that officers, directors and holders of more than **10%** of a class of registered equity securities must file with the [SEC](/glossaire/#sec) within **two business days** after a change in their holdings. It is governed by Section 16 of the Securities Exchange Act.
+Form 4 is a filing that officers, directors and holders of more than **10%** of a class of registered equity securities must file with the [SEC](/en/glossary/sec/) within **two business days** after a change in their holdings. It is governed by Section 16 of the Securities Exchange Act.
 
 The premise is simple: those closest to a company must show the market what they do with their own securities. The current two-day deadline was introduced after Sarbanes-Oxley in **2002**; before that, insiders could often wait until the tenth day of the following month. That change turned Form 4 into a near-real-time signal.
 
@@ -25,7 +25,7 @@ Three groups are covered: executive officers, directors and beneficial owners of
 
 A 2026 change widened the perimeter: on **February 27, 2026**, the SEC adopted a rule extending Section 16 to officers and directors of foreign private issuers, effective around **March 18, 2026**. For those foreign issuers, however, 10% shareholders remain outside the new regime. The filer universe therefore expanded in 2026.
 
-## What is inside a Form 4
+## Reading the transaction tables
 
 The filing has two tables. **Table I** covers non-derivative securities, mainly common stock. **Table II** covers derivatives: options, warrants, convertibles. Each line includes the transaction date, a one-letter transaction code, the amount, an acquisition or disposition marker, the price, and the number of securities owned after the transaction. A final column tells whether ownership is direct or indirect, for example through a trust or family vehicle.
 
@@ -55,7 +55,7 @@ The strongest filter is behavioral. Cohen, Malloy and Pomorski, in a 2012 *Journ
 
 ## How to read it on EDGAR
 
-Everything is public and free. Search the company on [EDGAR](/glossaire/#edgar), then filter for filing type `4`. Open both the readable filing and the XML source.
+Everything is public and free. Search the company on [EDGAR](/en/glossary/edgar/), then filter for filing type `4`. Open both the readable filing and the XML source.
 
 The workflow is simple. Identify the code: isolate P and S, set aside A, M and F. For sales, check the 10b5-1 box and the plan date. Read the filer's role: CEO and CFO purchases usually matter more than non-executive director purchases. Scale the transaction relative to the holder's remaining position. Finally, look for clusters: several insiders buying the same company within a short window is often the strongest pattern.
 

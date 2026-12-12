@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 900" width="100%" role="img" aria-labelledby="billing-en-title billing-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
+<title id="billing-en-title">ONE FREE CLICK, SEVERAL POSSIBLE PAYERS</title>
+<desc id="billing-en-desc">The citizen may not pay for the wallet, while the service, administration or company can bear identity costs and pass them on.</desc>
+<rect x="1" y="1" width="358" height="898" rx="16" fill="#0c0d10" stroke="#2b3038"/>
+<text x="18" y="40" fill="#f5f6f8" font-size="13.5" font-weight="700">ONE FREE CLICK</text>
+<text x="18" y="60" fill="#f5f6f8" font-size="13.5" font-weight="700">SEVERAL POSSIBLE PAYERS</text>
+<text x="18" y="82" fill="#8b909b" font-size="8.4">Simplified economics, not a standard invoice</text>
+<rect x="22" y="108" width="316" height="104" rx="12" fill="#10211f" stroke="#5eead4"/>
+<text x="38" y="136" fill="#5eead4" font-size="10.5" font-weight="700">1. CITIZEN</text>
+<text x="38" y="162" fill="#f5f6f8" font-size="10">Uses the wallet or FranceConnect+</text>
+<text x="38" y="184" fill="#aeb4bf" font-size="9">No documented direct bill</text>
+<path d="M180 212 V240" stroke="#5eead4" stroke-width="2"/>
+<path d="M174 232 L180 242 L186 232" fill="#5eead4"/>
+<rect x="22" y="246" width="316" height="122" rx="12" fill="#101319" stroke="#7aa2f7"/>
+<text x="38" y="274" fill="#7aa2f7" font-size="10.5" font-weight="700">2. ONLINE SERVICE</text>
+<text x="38" y="300" fill="#f5f6f8" font-size="10">Bank, platform or public body</text>
+<text x="38" y="322" fill="#aeb4bf" font-size="9">Integration, support and possible contracts</text>
+<text x="38" y="344" fill="#6f7580" font-size="8.4">The actual price is unpublished</text>
+<path d="M180 368 V396" stroke="#7aa2f7" stroke-width="2"/>
+<path d="M174 388 L180 398 L186 388" fill="#7aa2f7"/>
+<rect x="22" y="402" width="316" height="122" rx="12" fill="#1b1b14" stroke="#f5b13d"/>
+<text x="38" y="430" fill="#f5b13d" font-size="10.5" font-weight="700">3. IDENTITY PROVIDER</text>
+<text x="38" y="456" fill="#f5f6f8" font-size="10">Guarantees substantial or high assurance</text>
+<text x="38" y="478" fill="#aeb4bf" font-size="9">Consumption-based billing is possible</text>
+<text x="38" y="500" fill="#6f7580" font-size="8.4">DINUM: aggregate volumes</text>
+<path d="M180 524 V552" stroke="#f5b13d" stroke-width="2"/>
+<path d="M174 544 L180 554 L186 544" fill="#f5b13d"/>
+<rect x="22" y="558" width="316" height="122" rx="12" fill="#171217" stroke="#ff4d87"/>
+<text x="38" y="586" fill="#ff85ad" font-size="10.5" font-weight="700">4. FINAL PAYER</text>
+<text x="38" y="612" fill="#f5f6f8" font-size="10">Company, public budget or margin</text>
+<text x="38" y="634" fill="#aeb4bf" font-size="9">The cost may return through prices,</text>
+<text x="38" y="654" fill="#aeb4bf" font-size="9">taxes or reduced margins</text>
+<rect x="16" y="724" width="328" height="136" rx="12" fill="#15171b" stroke="#3a4049"/>
+<text x="32" y="752" fill="#f5f6f8" font-size="9.5" font-weight="700">WHAT THIS DOES NOT PROVE</text>
+<text x="32" y="780" fill="#aeb4bf" font-size="8.5">No unit price, no invoice for every login,</text>
+<text x="32" y="799" fill="#aeb4bf" font-size="8.5">and no DINUM commission are established.</text>
+<text x="32" y="828" fill="#6f7580" font-size="8">Source: FranceConnect+ partner documentation.</text>
+<text x="32" y="846" fill="#6f7580" font-size="8">Reviewed: 28 August 2026.</text>
+</svg>

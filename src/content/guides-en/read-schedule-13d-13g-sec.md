@@ -52,9 +52,9 @@ Parallel purchases or a shared investment view do not by themselves establish a 
 
 ## How to read the filings on EDGAR
 
-Everything is public on [EDGAR](/glossaire/#edgar). Search either the company or the reporting person, then filter for `SC 13D`, `SC 13G` and amended versions marked `/A`.
+Everything is public on [EDGAR](/en/glossary/edgar/). Search either the company or the reporting person, then filter for `SC 13D`, `SC 13G` and amended versions marked `/A`.
 
-The reading order is simple. First identify the filing type, eligibility category and stated intent. Then read Item 4 of the 13D to understand intent. Watch for conversions from 13G to 13D. Finally, reconstruct possible groups by looking at filings on the same issuer over a short window.
+Start with the type of filing, the investor’s eligibility and the stated purpose of the investment. Item 4 of Schedule 13D spells out the investor’s intentions. A switch from Schedule 13G to 13D deserves particular attention. Filings from several investors in the same company within a short period may also warrant a closer look for signs of coordinated action.
 
 ## Limits
 

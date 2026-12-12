@@ -1,58 +1,447 @@
 ---
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
-const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
-const cards = [
-  ['Point-in-time frames', 'Each frame records what was publicly available at a date: signals, sources, models, freshness and hashes.'],
-  ['No retroactive reconstruction', 'A missing date stays missing. The system does not fill historical gaps to make the record look cleaner.'],
-  ['Hashable surfaces', 'Integrity manifests expose SHA-256 hashes so a served artifact can be checked against the public snapshot.'],
-  ['Replay for audit', 'The Black Box is designed for audit, monitoring and backtest hygiene, not for pretending risk can be reduced to a prophecy.'],
+import TrustBar from '../../../components/TrustBar.astro';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { datasetCreatorEntity } from '../../../config/entities.ts';
+import { loadAgentContent } from '../../../lib/agent-content.ts';
+import { buildBlackBoxSurface } from '../../../lib/black-box.ts';
+import { serializeInlineScriptData } from '../../../lib/security.ts';
+
+const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
+
+function readRiskSnapshot() {
+  try {
+    return JSON.parse(readFileSync(join(process.cwd(), 'public/risk.json'), 'utf-8'));
+  } catch {
+    return null;
+  }
+}
+
+function formatDate(value: unknown) {
+  if (typeof value !== 'string') return 'n/a';
+  const date = new Date(value);
+  if (!Number.isFinite(date.getTime())) return 'n/a';
+  return date.toLocaleString('en-GB', {
+    day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit',
+    timeZone: 'Europe/Paris', timeZoneName: 'short',
+  });
+}
+
+const levels = new Map([
+  ['Très faible', 'Very low'], ['Faible', 'Low'], ['Modéré', 'Moderate'], ['Modérée', 'Moderate'],
+  ['Élevé', 'High'], ['Élevée', 'High'], ['Très élevé', 'Very high'], ['Critique', 'Critical'],
+  ['Extrême', 'Extreme'], ['Neutre', 'Neutral'], ['Tendu', 'Tight'], ['Vigilance', 'Watch'],
+]);
+
+// Use the very same archive and inputs as /api/v1/black-box.json. Its
+// publication dates and hashes belong to the original records in both editions.
+const { posts, guides } = await loadAgentContent();
+const recorder = buildBlackBoxSurface(posts, guides, readRiskSnapshot());
+const latest = recorder.frames.at(-1);
+const latestSignals = (latest?.signals ?? []).map(signal => ({
+  label: String(signal.label || signal.instrument || 'Indicator'),
+  sourceUrl: typeof signal.sourceUrl === 'string' ? signal.sourceUrl : null,
+  observedAt: formatDate(signal.observedAt),
+  value: typeof signal.value === 'number' && Number.isFinite(signal.value) ? signal.value : 'n/a',
+  scale: typeof signal.scale === 'number' && Number.isFinite(signal.scale) ? signal.scale : 'n/a',
+  level: typeof signal.level === 'string' ? levels.get(signal.level) ?? signal.level : 'n/a',
+}));
+const latestSources = [...new Map(latestSignals
+  .filter(signal => signal.sourceUrl)
+  .map(signal => [signal.sourceUrl, signal])).values()];
+
+const trustItems = [
+  { label: 'Snapshots and hashes', href: '/api/v1/black-box.json' },
+  { label: 'Historical readings', href: '/api/v1/signals/history.json' },
+  { label: 'File integrity', href: '/api/v1/integrity.json' },
+  { label: 'Change feed', href: '/api/v1/changes.json' },
 ];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  '@id': `${site}/en/black-box/#dataset`,
+  name: 'l0g Black Box Recorder',
+  description:
+    'Historical snapshots of l0g risk indicators, with their publication dates, sources, methods and SHA-256 hashes.',
+  url: `${site}/en/black-box/`,
+  inLanguage: 'en',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isAccessibleForFree: true,
+  creator: datasetCreatorEntity,
+  temporalCoverage: latest ? `${recorder.coverage.firstFrameDate}/${latest.date}` : undefined,
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: `${site}/api/v1/black-box.json`,
+    },
+  ],
+};
 ---
 
 <EnglishLayout
   title="Black Box Recorder"
   seoTitle="Black Box: replay l0g risk frames | l0g"
-  description="Black Box Recorder in English: point-in-time public risk frames, hashes, explicit gaps and replay rules for l0g risk signals."
+  description="Choose a date to see the last risk readings l0g published by then. Check the original sources, archived data and file hashes."
   alternateLinks={[
-    { hreflang: 'en', href: `${SITE}/en/black-box/` },
-    { hreflang: 'fr', href: `${SITE}/black-box/` },
-    { hreflang: 'x-default', href: `${SITE}/black-box/` },
+    { hreflang: 'en', href: `${site}/en/black-box/` },
+    { hreflang: 'fr', href: `${site}/black-box/` },
+    { hreflang: 'x-default', href: `${site}/black-box/` },
   ]}
 >
-  <article class="bb-page rise" data-pagefind-body>
-    <p class="mono-label glow" style="color: var(--color-signal)">// black box recorder</p>
-    <h1 class="bb-title font-display glow">The public flight recorder for risk.</h1>
-    <p class="bb-lede">
-      The Black Box Recorder preserves public l0g risk frames as they existed at the time. It is built to keep replay honest:
-      no look-ahead bias, no silent backfill, no fake continuity.
-    </p>
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
 
-    <div class="bb-links" data-pagefind-ignore>
-      <a href="/api/v1/black-box.json">black-box.json</a>
-      <a href="/black-box/">French live page</a>
-      <a href="/api/v1/integrity.json">integrity hashes</a>
-      <a href="/en/risk-diff/">Risk Diff</a>
-    </div>
+  <article class="black-box rise" data-pagefind-body>
+    <section class="bb-hero">
+      <p class="mono-label glow">// black box recorder</p>
+      <h1 class="bb-title font-display glow">Risk indicators as published</h1>
+      <p class="bb-lede">
+        Look up a past date to see which readings were available to readers at the time.
+        Each snapshot, or frame, preserves the readings alongside their sources, the methods in use
+        and a record of how recent the data was.
+      </p>
+      <TrustBar items={trustItems} ariaLabel="Archive data and verification" />
+      <div class="bb-links">
+        <a href="/en/series/">Explore the series</a>
+        <a href="/en/risk-diff/">Risk Diff</a>
+        <a href="/en/backtests/">Backtests</a>
+        <a href="/en/methodology/">Methodology</a>
+      </div>
+    </section>
 
-    <section class="bb-grid" aria-label="Black Box principles">
-      {cards.map(([title, text]) => (
-        <article class="bb-card">
-          <strong>{title}</strong>
-          <p>{text}</p>
-        </article>
-      ))}
+    <section class="bb-panel bb-replay" data-pagefind-ignore>
+      <div>
+        <p class="mono-label glow">// replay</p>
+        <h2>Choose a date</h2>
+        <p>The recorder shows the last snapshot published on or before that date, using UTC.
+          If no snapshot was published that day, check the date on the result.</p>
+      </div>
+      <form id="bb-replay-form" class="bb-form">
+        <input id="bb-date" type="date" required aria-label="Snapshot date in UTC"
+          min={recorder.coverage.firstFrameDate ?? undefined}
+          max={recorder.coverage.lastFrameDate ?? undefined}
+          value={recorder.coverage.lastFrameDate ?? undefined} />
+        <button type="submit">Replay</button>
+      </form>
+      <div id="bb-replay-result" class="bb-result" aria-live="polite">
+        {latest ? (
+          <>
+            <strong>Latest snapshot · {latest.date}</strong>
+            <span>{latest.signals.length} indicators · SHA-256 {latest.frameHash.slice(0, 16)}…</span>
+          </>
+        ) : (
+          <span>No public snapshots are available in this archive.</span>
+        )}
+      </div>
+      <noscript>To look up a date without JavaScript, download the <a href="/api/v1/black-box.json">JSON archive</a>.</noscript>
+    </section>
+
+    <section class="bb-grid" aria-label="Archive coverage">
+      <article class="bb-card">
+        <span class="mono-label">Snapshots</span>
+        <strong>{recorder.coverage.frames}</strong>
+        <p>{recorder.coverage.firstFrameDate ?? 'n/a'} → {recorder.coverage.lastFrameDate ?? 'n/a'}</p>
+      </article>
+      <article class="bb-card">
+        <span class="mono-label">Indicators</span>
+        <strong>{recorder.coverage.instruments.length}</strong>
+        <p>Distinct indicators in the archive</p>
+      </article>
+      <article class="bb-card">
+        <span class="mono-label">Archive policy</span>
+        <strong>{recorder.archive.appendOnly ? 'Append-only' : 'n/a'}</strong>
+        <p>New snapshots leave earlier readings intact.</p>
+      </article>
+    </section>
+
+    {latest && (
+      <section class="bb-split">
+        <div class="bb-panel">
+          <h2 class="mono-label glow">// latest snapshot</h2>
+          <ul>
+            <li><strong>Date (UTC)</strong><span>{latest.date}</span></li>
+            <li><strong>Snapshot hash</strong><span>{latest.frameHash}</span></li>
+            <li><strong>Git commit</strong><span>{latest.gitSha}</span></li>
+            <li><strong>Calculated</strong><span>{formatDate(latest.computedAt)}</span></li>
+          </ul>
+        </div>
+        <div class="bb-panel">
+          <h2 class="mono-label glow">// recorded readings</h2>
+          <ul>
+            {latestSignals.map(signal => (
+              <li>
+                <strong>{signal.label}</strong>
+                <span>{signal.value} / {signal.scale} · {signal.level} · Observed {signal.observedAt}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )}
+
+    <section class="bb-split">
+      <div class="bb-panel">
+        <h2 class="mono-label glow">// sources in the latest snapshot</h2>
+        <ul>
+          {latestSources.length ? latestSources.map(source => (
+            <li>
+              <strong>{source.label}</strong>
+              <span>{source.sourceUrl}</span>
+            </li>
+          )) : <li>No sources are available for this snapshot.</li>}
+        </ul>
+      </div>
+      <div class="bb-panel">
+        <h2 class="mono-label glow">// reading the archive</h2>
+        <ul>
+          <li>Replay begins with the first published snapshot.</li>
+          <li>Gaps stay visible. A replay uses only information published by the chosen date.</li>
+          <li>Compare SHA-256 hashes to check whether a file has changed. Each indicator has its own scale and measures risk rather than probability.</li>
+        </ul>
+      </div>
     </section>
   </article>
+  <script>
+    type Reading = { instrument: string; value?: number | null };
+    type Frame = { date: string; frameHash: string; signals: Reading[] };
+
+    function validDate(value: unknown): value is string {
+      return typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+        && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+    }
+
+    function validFrame(frame: unknown): frame is Frame {
+      if (!frame || typeof frame !== 'object') return false;
+      const item = frame as Partial<Frame>;
+      return validDate(item.date) && typeof item.frameHash === 'string' && /^[a-f0-9]{64}$/.test(item.frameHash)
+        && Array.isArray(item.signals) && item.signals.every(signal =>
+          signal && typeof signal.instrument === 'string' && (signal.value == null || Number.isFinite(signal.value))
+        );
+    }
+
+    async function readArchive(): Promise<Frame[]> {
+      const response = await fetch('/api/v1/black-box.json', { mode: 'same-origin', redirect: 'error' });
+      if (!response.ok) throw new Error('Archive request failed');
+      const data: unknown = await response.json();
+      if (!data || typeof data !== 'object' || !('frames' in data)
+        || !Array.isArray(data.frames) || !data.frames.every(validFrame)) {
+        throw new Error('Invalid snapshot data');
+      }
+      return data.frames;
+    }
+
+    const form = document.getElementById('bb-replay-form');
+    const input = document.getElementById('bb-date');
+    const result = document.getElementById('bb-replay-result');
+    if (form instanceof HTMLFormElement && input instanceof HTMLInputElement && result) {
+      let pending: Promise<Frame[]> | undefined;
+
+      function show(container: HTMLElement, title: string, ...lines: string[]) {
+        const heading = document.createElement('strong');
+        heading.textContent = title;
+        container.replaceChildren(heading);
+        for (const text of lines) {
+          const line = document.createElement('span');
+          line.textContent = text;
+          container.append(line);
+        }
+      }
+
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        const requested = input.value;
+        if (!validDate(requested)) {
+          show(result, 'Choose a valid date.');
+          return;
+        }
+
+        show(result, 'Loading the archive…');
+        try {
+          pending ??= readArchive();
+          const frames = await pending;
+          const frame = frames.filter(item => item.date <= requested).at(-1);
+          if (!frame) {
+            show(result, 'No matching snapshot', `No public snapshot was available on or before ${requested}.`);
+            return;
+          }
+          const signals = frame.signals.map(signal =>
+            `${signal.instrument === 'energie' ? 'energy' : signal.instrument}: ${signal.value ?? 'n/a'}`
+          );
+          show(result, `Snapshot · ${frame.date}`,
+            `${signals.length} ${signals.length === 1 ? 'indicator' : 'indicators'} · ${signals.join(' · ')}`,
+            `SHA-256 ${frame.frameHash}`);
+        } catch {
+          pending = undefined;
+          show(result, 'Archive unavailable', 'We couldn’t load the snapshots. Please try again.');
+        }
+      });
+    }
+  </script>
 </EnglishLayout>
 
 <style>
-  .bb-title { margin-top: .8rem; max-width: 54rem; font-size: clamp(2.05rem, 5vw, 3.9rem); line-height: 1.02; }
-  .bb-lede { margin-top: 1.15rem; max-width: 48rem; color: var(--color-paper); font-size: 1.05rem; line-height: 1.7; }
-  .bb-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.3rem; }
-  .bb-links a { border: 1px solid var(--color-line); border-radius: 999px; padding: .4rem .65rem; color: var(--color-signal); font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; text-decoration: none; }
-  .bb-grid { display: grid; gap: .9rem; margin-top: 2rem; }
-  .bb-card { border: 1px solid var(--color-line); border-radius: 10px; padding: 1rem; background: color-mix(in srgb, var(--color-surface) 64%, transparent); }
-  .bb-card strong { color: var(--color-bright); }
-  .bb-card p { color: var(--color-muted); line-height: 1.6; }
-  @media (min-width: 760px) { .bb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .black-box {
+    max-width: 1120px;
+  }
+
+  .bb-hero {
+    padding: 2rem 0 1rem;
+  }
+
+  .bb-title {
+    margin-top: .8rem;
+    max-width: 900px;
+    font-size: clamp(2.1rem, 5vw, 4rem);
+    line-height: .96;
+    letter-spacing: 0;
+  }
+
+  .bb-lede {
+    margin-top: 1.2rem;
+    max-width: 780px;
+    color: var(--color-paper);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .bb-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1rem;
+  }
+
+  .bb-links a,
+  .bb-card,
+  .bb-panel {
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-surface) 64%, transparent);
+  }
+
+  .bb-links a {
+    padding: .45rem .65rem;
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .bb-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .bb-card,
+  .bb-panel {
+    padding: 1rem;
+  }
+
+  .bb-card strong {
+    display: block;
+    margin-top: .5rem;
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: 2rem;
+  }
+
+  .bb-card p,
+  .bb-panel span,
+  .bb-panel li,
+  .bb-replay p {
+    color: var(--color-muted);
+  }
+
+  .bb-replay {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 1rem;
+    align-items: center;
+    margin-top: 2rem;
+  }
+
+  .bb-replay h2 {
+    margin-top: .5rem;
+    color: var(--color-bright);
+    font-size: 1.35rem;
+  }
+
+  .bb-form {
+    display: flex;
+    gap: .5rem;
+  }
+
+  .bb-form input,
+  .bb-form button {
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: var(--color-surface-2);
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    min-height: 2.5rem;
+    padding: .4rem .65rem;
+  }
+
+  .bb-form button {
+    color: var(--color-signal);
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+
+  .bb-result {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--color-line);
+    padding-top: .8rem;
+  }
+
+  .bb-result strong,
+  .bb-result span {
+    display: block;
+    overflow-wrap: anywhere;
+  }
+
+  .bb-result strong,
+  .bb-panel strong {
+    color: var(--color-bright);
+  }
+
+  .bb-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .bb-panel, .bb-card, .bb-form, .bb-form input { min-width: 0; overflow-wrap: anywhere; }\n\n  .bb-panel ul {
+    margin: .8rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .bb-panel li {
+    margin-top: .55rem;
+  }
+
+  .bb-panel span {
+    display: block;
+    margin-top: .15rem;
+    overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 860px) {
+    .bb-grid,
+    .bb-split,
+    .bb-replay {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bb-form {
+      flex-direction: column;
+    }
+  }
 </style>

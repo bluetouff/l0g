@@ -57,7 +57,7 @@ Two signals read there. The share of illiquid assets, first, harder to sell unde
 
 ## NAIC designations and private ratings
 
-Each security in the portfolio receives an NAIC designation, from 1 to 6, that sets its capital treatment: 1 and 2 correspond roughly to investment grade, 3 to 6 to rising risk up to default. The better the designation, the less capital the insurer must set aside. The stake is therefore to fit risky assets into the best boxes.
+Each security in the portfolio receives an NAIC designation, from 1 to 6, that sets its capital treatment: 1 and 2 correspond roughly to investment grade, 3 to 6 to rising risk up to default. The better the designation, the less capital the insurer must set aside. Insurers thus have a financial incentive to secure the most favourable designation possible for riskier holdings.
 
 That is the function of rated feeder notes: a feeder vehicle invests in a private credit fund and issues debt securities carrying a rating, most often a private one, disclosed only to the subscriber. The economic exposure is that of a fund interest; the capital treatment is that of a rated bond. The problem is the quality of those grades. The research relayed by the specialist press shows that, when a security moves from the in-house assessment of the NAIC's securities valuation office to a private rating, it is upgraded more than four times as often as it is downgraded, while the same move to a public rating produces as many upgrades as downgrades. The choice of rating channel then looks like an optimisation of capital, more than a measure of risk. To judge what a rating is worth, our guide dedicated to [reading a credit rating](/en/guides/read-credit-ratings/) details the difference between a public and a private grade.
 
@@ -98,11 +98,11 @@ All these dials read together in a concrete case. 777 Re, the Bermuda reinsurer 
 
 The pattern condenses the guide's signals: reinsurance ceded offshore, to an affiliate, loaded with illiquid assets tied to the shareholder, discovered by the regulator from the end of the chain. The difference between 777 Re and the sector's large players is one of scale and asset quality, not of structure. That is why reading these dials one by one, on a sound insurer as on a fragile one, is the only way to tell a robust model from one that has simply been lucky.
 
-## The reading grid
+## Five questions about a life insurer’s financial health
 
-Five questions sum up the guide. Is the RBC ratio at a comfortable distance from its thresholds, and how is it moving? Does Schedule BA reveal a high share of illiquid or affiliated assets? Are the ratings that carry the capital public or private, and does the private channel dominate? Is the reinsurance leverage high, and does the cession go to an offshore affiliate? Would the liability withstand a rate shock, or would surrenders accelerate?
+How far does the risk-based capital ratio sit above its thresholds, and is that margin growing or shrinking? How much does Schedule BA show in illiquid assets or investments in affiliates? Does the insurer rely mainly on public or private ratings to determine its capital requirements? How heavily does it use reinsurance, and how much goes to offshore affiliates? Finally, if rates jump, how many policyholders might surrender their policies, and could the insurer meet the payments?
 
-None of these dials is enough on its own, and none is visible in the financial-strength rating the insurer puts forward. A life insurer's soundness is not read in a single figure, but in the coherence between its capital, its assets, its ratings, its reinsurance and its liability. The day one of the five gives way, the other four reveal at once what they were hiding, and the story of 777 Re starts again, at another scale.
+The insurer’s headline financial strength rating leaves these details out. To see how the risks interact, compare the capital available with the assets backing the policies, the ratings on those assets, the reinsurance arrangements and the promises made to policyholders. The experience of 777 Re shows how trouble in one area can expose weaknesses elsewhere.
 
 ## Sources
 

@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import '../../../styles/weekly-magazine.css';
+import WeeklyMasthead from '../../../components/WeeklyMasthead.astro';
+import { weeklyAlternates, weeklyIllustrations, weeklyCoverTitle, weeklyCoverImage } from '../../../lib/weekly-presentation.ts';
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import WeeklyIssue from '../../../components/WeeklyIssue.astro';
+import { englishWeeklyEditions } from '../../../config/weekly-editions-en.ts';
+import { weeklySocialCard } from '../../../lib/weekly-social.ts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('postsEn');
+  const illustrations = weeklyIllustrations(posts, 'en');
+  const editions = englishWeeklyEditions(posts).sort((left, right) => left.publishedAt.localeCompare(right.publishedAt));
+  return editions.map((edition, index) => ({
+    params: { slug: edition.slug },
+    props: {
+      edition,
+      illustrations,
+      older: editions[index - 1],
+      newer: editions[index + 1],
+    },
+  }));
+}
+
+const { edition, older, newer, illustrations } = Astro.props;
+const social = weeklySocialCard(edition, weeklyCoverImage(edition, illustrations));
+---
+
+<EnglishGuidesLayout title={`${edition.title} · l0g Weekly`} description={edition.description} ogImage={social.image} ogImageAlt={social.alt} searchDate={edition.publishedAt} alternateLinks={weeklyAlternates(Astro.site, edition.slug)}>
+  <div class="weekly-magazine issue-page">
+    <WeeklyMasthead english />
+    <a class="back" href="/en/weekly/">← l0g Weekly</a>
+    <WeeklyIssue edition={edition} headingLevel="h1" illustrations={illustrations} />
+    <nav class="issue-navigation" aria-label="Browse l0g Weekly">
+      {older
+        ? <a href={`/en/weekly/${older.slug}/`} rel="prev"><span>Previous issue</span><strong>{String(older.issue).padStart(2, '0')} · {weeklyCoverTitle(older)}</strong></a>
+        : <span aria-hidden="true"></span>}
+      <a class="all" href="/en/weekly/">All issues</a>
+      {newer
+        ? <a href={`/en/weekly/${newer.slug}/`} rel="next"><span>Next issue</span><strong>{String(newer.issue).padStart(2, '0')} · {weeklyCoverTitle(newer)}</strong></a>
+        : <span aria-hidden="true"></span>}
+    </nav>
+  </div>
+</EnglishGuidesLayout>

@@ -1,0 +1,87 @@
+---
+import Layout from '../../layouts/EnglishGuidesLayout.astro';
+import { SITE_URL } from '../../config/entities.ts';
+import { englishCollectedEditions } from '../../config/english-collected-editions.mjs';
+import { serializeInlineScriptData } from '../../lib/security.ts';
+
+const book = englishCollectedEditions.find(entry => entry.key === 'auditer-opacite');
+if (!book) throw new Error('Missing English edition of Auditing the Unseen');
+const title = 'Auditing the Unseen, the book that gave rise to l0g';
+const description = 'How Bluetouff’s work on cybersecurity shaped an essay about hidden financial risks, and why he kept following the money after finishing the book.';
+const page = `${SITE_URL}/en/auditing-the-unseen/`;
+const french = `${SITE_URL}/auditer-l-opacite/`;
+const story = {
+  '@context': 'https://schema.org', '@type': 'WebPage', url: page, name: title,
+  description, inLanguage: 'en', translationOfWork: { '@type': 'WebPage', url: french, inLanguage: 'fr' },
+  about: { '@type': 'Book', '@id': `${SITE_URL}${book.path}#book`, name: book.title, url: `${SITE_URL}${book.path}` },
+};
+const parts = [
+  ['Crises, prices and value', 'How far can a price move from the value of the underlying asset? Who carries the risk while the two drift apart?'],
+  ['Private credit, shadow banking and insurance', 'A loan can leave a bank’s balance sheet and find its way into an investment fund or a life insurer’s portfolio. Follow the debt to its new home.'],
+  ['Decentralised finance, stablecoins and yield', 'Anyone can inspect public code. Finding out who controls a project or how much it has borrowed can be harder.'],
+  ['The dollar, the yen and US Treasury bonds', 'A rise in the cost of borrowing yen can trigger sales across the Pacific. The book follows the collateral and asks why regulators so often arrive late.'],
+  ['The limits of decentralisation', 'When a project promises to put users in charge, who can actually change its rules?'],
+];
+---
+<Layout title={title} description={description} canonical={page} ogImage={book.social}
+  ogImageAlt={book.title} alternateLinks={[
+    { hreflang: 'en', href: page },
+    { hreflang: 'fr', href: french },
+    { hreflang: 'x-default', href: french },
+  ]}>
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(story)} />
+  <article class="origin rise" data-pagefind-body>
+    <header>
+      <img src={book.cover} srcset={[320, 640, 960].map(width => `${book.cover.replace('.jpg', `-${width}.webp`)} ${width}w`).join(', ')}
+        sizes="(max-width: 640px) 50vw, 240px" alt={book.coverAlt} width="1024" height="1638" decoding="async" loading="eager" fetchpriority="high" />
+      <div>
+        <p class="mono-label glow">// The book behind l0g · Spring 2026</p>
+        <h1>{book.title}</h1>
+        <p class="subtitle">{book.subtitle}</p>
+        <p>Bluetouff was writing an essay on the blind spots of finance when the idea for l0g took shape. As the markets he described kept changing, how could readers keep track of the risks?</p>
+        <a href={book.epub} download>Download the free English EPUB</a>
+      </div>
+    </header>
+    <section>
+      <h2>From the manuscript to l0g</h2>
+      <p>The essay owes a debt to <em lang="fr">La Crise de Valeur(s)</em> by Phil Roux. Roux explored the gap between value and truth. Bluetouff wanted to see how that gap opened up in modern finance.</p>
+      <p>His years in cybersecurity and free software gave him a starting point. When a system is hard to understand, find out which parts depend on each other and trace the data as it moves between them. The same questions work surprisingly well when you follow money through a financial system.</p>
+      <p>A book captures a moment. Every new set of accounts, every change in the rules can alter the picture. That’s why l0g publishes the data behind its reporting and explains how its indicators work, so readers can revisit an argument as the evidence changes.</p>
+      <a href="/en/about/">About Bluetouff and l0g</a>
+    </section>
+    <section>
+      <h2>How trouble travels</h2>
+      <p>Which institutions would feel the strain if a borrower stopped paying? <em>{book.title}</em> traces the connections that could carry losses from one balance sheet to the next. You can learn a great deal from those connections even in quiet markets, long before anyone can put a date on the next crisis.</p>
+      <h2>Thirteen chapters in five parts</h2>
+      <ol>{parts.map(([name, detail]) => <li><h3>{name}</h3><p>{detail}</p></li>)}</ol>
+    </section>
+    <section>
+      <h2>Following the story on l0g</h2>
+      <p>Try the <a href="/en/radar/">risk radar</a> to explore how geopolitical shocks can affect energy prices, inflation, borrowing costs and access to credit. The <a href="/en/now/">latest risk signals</a> show recent movements and explain how to read a score or an alert.</p>
+      <p>Our <a href="/en/methodology/">methodology</a> gives the sources, formulas and thresholds behind each indicator, along with update intervals and known limitations. The <a href="/en/black-box/">Black Box</a> lets you check the publication record itself.</p>
+    </section>
+    <footer>
+      <h2>Read the full essay</h2>
+      <p>The <a href={book.path}>free English edition</a> includes the preface, all thirteen chapters, the bibliography and a glossary. You can also <a href="https://bluetouff.com/auditer-l-opacite.html" hreflang="fr">read the original French text on the author’s website</a>.</p>
+    </footer>
+  </article>
+</Layout>
+<style>
+  .origin { margin: 0 auto; max-width: 55rem; overflow-wrap: anywhere; }
+  header, section, footer { padding-block: clamp(1.7rem, 4vw, 3.2rem); }
+  header { display: grid; grid-template-columns: minmax(0, 29%) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem, 5vw, 4rem); }
+  img { width: min(100%, 240px); height: auto; margin: auto; border-radius: .2rem .55rem .55rem .2rem; box-shadow: .6rem 1rem 2rem #0003; }
+  section, footer { border-top: 1px solid var(--color-line); }
+  h1, h2, h3 { line-height: 1.15; text-wrap: balance; letter-spacing: -.025em; }
+  h1 { margin: .8rem 0; font-size: clamp(2.2rem, 5vw, 4rem); }
+  h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 0 0 1.2rem; }
+  p + h2 { margin-top: 2rem; }
+  h3 { font-size: 1.12rem; margin-bottom: .35rem; }
+  p { line-height: 1.75; max-width: 72ch; margin: 0 0 1rem; }
+  .subtitle { font-size: 1.2rem; }
+  ol { padding-left: 1.8rem; list-style: upper-roman; }
+  li { padding-left: .4rem; }
+  li::marker { color: var(--color-signal); }
+  a { color: var(--color-signal); text-decoration: underline; text-underline-offset: .2em; }
+  @media (max-width: 640px) { header { grid-template-columns: 1fr; } img { width: min(50vw, 200px); } }
+</style>

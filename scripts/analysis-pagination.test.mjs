@@ -65,13 +65,10 @@ for (const lang of ['fr', 'en']) {
   });
 }
 
-test('English pagination omits French-only editions and preserves the complete final slice', () => {
+test('English pagination includes every French title and preserves the complete final slice', () => {
   const fr = publicationEntries('fr').map((entry) => entry.id);
   const en = publicationEntries('en').map((entry) => entry.id);
-  for (const id of ['commerce-traces', 'digital-identity', 'auditer-opacite']) {
-    assert.ok(fr.includes(id));
-    assert.ok(!en.includes(id));
-  }
+  assert.deepEqual(en, fr);
   const { totalPages } = publicationPage('en');
   const last = publicationPage('en', totalPages);
   assert.deepEqual(last.items.map((entry) => entry.id), en.slice((totalPages - 1) * PUBLICATIONS_PER_PAGE));

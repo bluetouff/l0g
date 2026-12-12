@@ -15,7 +15,7 @@ draft: false
 
 ## A money market fund, in brief
 
-A [money market fund](/glossaire/mmf/) is a pooled vehicle that invests only in very short-term, high-quality instruments: Treasury bills, [repo](/en/glossary/repo/), agency debt, commercial paper from solid issuers. Its promise is three words: safety, liquidity, yield. You park cash there as in an account, you can withdraw it any time, and it earns interest close to short-term market rates. It is the waiting vehicle par excellence, where corporate treasurers, managers and households park their cash between two uses.
+A [money market fund](/en/glossary/mmf/) is a pooled vehicle that invests only in very short-term, high-quality instruments: Treasury bills, [repo](/en/glossary/repo/), agency debt, commercial paper from solid issuers. Its promise is three words: safety, liquidity, yield. You park cash there as in an account, you can withdraw it any time, and it earns interest close to short-term market rates. It is the waiting vehicle par excellence, where corporate treasurers, managers and households park their cash between two uses.
 
 This convenience rests on a useful fiction: the stable one-dollar net asset value. Where an equity fund's price moves constantly, a money fund strives to keep each share at exactly one dollar, so the saver feels they hold cash, not a risky investment. The whole regulatory edifice aims to keep that fiction workable. And all the danger arises the day it no longer is.
 
@@ -45,17 +45,17 @@ Money market funds are not all alike. Three families differ by what they hold, a
 <figcaption><strong>Government</strong> funds hold only state debt and repo, hence their safety and stable NAV. <strong>Prime</strong> funds add short private debt, higher-paying and riskier. <strong>Municipal</strong> funds target the tax advantage. Sources: SEC, ICI.</figcaption>
 </figure>
 
-The distinction between government and [prime](/glossaire/fonds-prime/) matters most. A government fund can hardly default, since it lends only to the state and against state collateral. A prime fund holds [commercial paper](/glossaire/billet-de-tresorerie/) and certificates of deposit from companies and banks, which pay more but can lose value, or even become unsellable under stress. It is this prime family that broke the buck in 2008 and suffered the runs of 2020, while government funds saw money pour in seeking safety.
+The distinction between government and [prime](/en/glossary/fonds-prime/) matters most. A government fund can hardly default, since it lends only to the state and against state collateral. A prime fund holds [commercial paper](/en/glossary/billet-de-tresorerie/) and certificates of deposit from companies and banks, which pay more but can lose value, or even become unsellable under stress. It is this prime family that broke the buck in 2008 and suffered the runs of 2020, while government funds saw money pour in seeking safety.
 
 ## Rule 2a-7: the regulatory corset
 
-For a fund to promise a stable value, the SEC imposes a precise corset, [Rule 2a-7](/glossaire/2a-7/). It limits what it can hold and how. Credit quality must be high. The portfolio's weighted average maturity cannot exceed sixty days, bounding interest-rate risk. Above all, the fund must keep buffers of immediately mobilizable assets: since the 2023 reform, at least 25% in daily liquid assets and 50% in weekly ones. These buffers are its first line of defence against redemptions.
+For a fund to promise a stable value, the SEC imposes a precise corset, [Rule 2a-7](/en/glossary/2a-7/). It limits what it can hold and how. Credit quality must be high. The portfolio's weighted average maturity cannot exceed sixty days, bounding interest-rate risk. Above all, the fund must keep buffers of immediately mobilizable assets: since the 2023 reform, at least 25% in daily liquid assets and 50% in weekly ones. These buffers are its first line of defence against redemptions.
 
 The rule also distinguishes two types of valuation. Government and retail funds keep a stable one-dollar [NAV](/en/glossary/nav/), rounded. Institutional prime funds, since the 2016 reform, must show a floating NAV that varies at the fourth decimal with the portfolio's real market value. The idea was to wean large investors off the illusion of the fixed dollar, and to make panic withdrawals less mechanical. The result was mixed, as we will see.
 
 ## Breaking the buck: the dread
 
-A money fund's nightmare has a name, [breaking the buck](/glossaire/break-the-buck/): seeing its NAV fall below one dollar, precisely below 0.995, which materializes a loss. It is exceedingly rare, but devastating, because the fund's very structure encourages flight. The first to leave is repaid at par, at one dollar; those who stay inherit the losses. This first-mover advantage turns the slightest doubt into a run, a dynamic identical to that which threatens a bank, but on a vehicle meant to be risk-free.
+A money fund's nightmare has a name, [breaking the buck](/en/glossary/break-the-buck/): seeing its NAV fall below one dollar, precisely below 0.995, which materializes a loss. It is exceedingly rare, but devastating, because the fund's very structure encourages flight. The first to leave is repaid at par, at one dollar; those who stay inherit the losses. This first-mover advantage turns the slightest doubt into a run, a dynamic identical to that which threatens a bank, but on a vehicle meant to be risk-free.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 300" role="img" aria-label="The run mechanism when a money fund breaks the buck" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -94,7 +94,7 @@ The 2023 reform learned the lesson. It removed the gates, raised the liquidity b
 
 ## The systemic role: a tap of T-bills and repo
 
-Beyond their internal mechanics, money funds matter because they are huge and concentrated on a precise segment. With nearly $8 trillion in assets, a record reached in May 2026 amid a flight to safety, they are one of the leading buyers of [Treasury bills](/glossaire/t-bill/) and a pillar of the [repo](/en/guides/read-repo-market-sofr/) market. What they do with their cash irrigates the whole plumbing of short-term funding.
+Beyond their internal mechanics, money funds matter because they are huge and concentrated on a precise segment. With nearly $8 trillion in assets, a record reached in May 2026 amid a flight to safety, they are one of the leading buyers of [Treasury bills](/en/glossary/t-bill/) and a pillar of the [repo](/en/guides/read-repo-market-sofr/) market. What they do with their cash irrigates the whole plumbing of short-term funding.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 290" role="img" aria-label="Money market fund assets and role in short-term funding" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -122,7 +122,7 @@ Beyond their internal mechanics, money funds matter because they are huge and co
 <figcaption>At <strong>$8 trillion</strong>, money funds are a leading buyer of short government debt, just as the Treasury issues record amounts. The draining of the <strong>RRP</strong> facility pushed them toward T-bills and market repo. Sources: ICI, Fed.</figcaption>
 </figure>
 
-Their behaviour carries two signals. First, the Fed's reverse repo facility, the [RRP](/glossaire/rrp/), where they parked spare cash, went from over $2.5 trillion in 2023 to near zero in 2025: that money went to seek yield elsewhere, notably in T-bills, absorbing part of the record issuance we described in our article on [Treasury auctions](/posts/adjudications-record-referendum-dette-americaine/). Second, the size of money funds is a barometer of risk aversion: when it swells fast, as in 2026, it often means investors prefer the paid safety of cash funds to the uncertainty of risk assets. Finally, a cousin was born of the same logic, payment [stablecoins](/en/glossary/stablecoin/), whose short Treasury-bill reserves make them money funds that dare not speak their name, as our [stablecoins guide](/en/guides/read-stablecoins-genius-act/) shows.
+Their behaviour carries two signals. First, the Fed's reverse repo facility, the [RRP](/en/glossary/rrp/), where they parked spare cash, went from over $2.5 trillion in 2023 to near zero in 2025: that money went to seek yield elsewhere, notably in T-bills, absorbing part of the record issuance we described in our article on [Treasury auctions](/en/analysis/record-treasury-auctions-debt-referendum/). Second, the size of money funds is a barometer of risk aversion: when it swells fast, as in 2026, it often means investors prefer the paid safety of cash funds to the uncertainty of risk assets. Finally, a cousin was born of the same logic, payment [stablecoins](/en/glossary/stablecoin/), whose short Treasury-bill reserves make them money funds that dare not speak their name, as our [stablecoins guide](/en/guides/read-stablecoins-genius-act/) shows.
 
 ## Reading money market funds in practice
 
@@ -136,6 +136,6 @@ One caveat, finally. A money fund's advertised stability is a contract of trust,
 - [Investment Company Institute, weekly money market fund statistics](https://www.ici.org/research/stats/mmf): assets by fund family.
 - [U.S. SEC, money market fund statistics](https://www.sec.gov/data-research/statistics-data-visualizations/money-market-fund-statistics): portfolio composition and maturity.
 - Bloomberg, money market fund assets at a record $8.3 trillion in May 2026.
-- l0g, [Record auctions: the weekly referendum on U.S. debt](/posts/adjudications-record-referendum-dette-americaine/).
+- l0g, [Record auctions: the weekly referendum on U.S. debt](/en/analysis/record-treasury-auctions-debt-referendum/).
 - Related guides: [Reading net liquidity: reserves, TGA, RRP](/en/guides/read-net-liquidity-tga-rrp/), [Reading the repo market and SOFR](/en/guides/read-repo-market-sofr/) and [Reading stablecoins and the GENIUS Act](/en/guides/read-stablecoins-genius-act/).
 </content>

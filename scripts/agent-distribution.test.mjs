@@ -54,3 +54,24 @@ test('les deux mesures publiques déclarent leur seuil et leurs exclusions', asy
   assert.match(human, /CRAWLER_USER_AGENT/);
   assert.match(apache, /Alias \/api\/v1\/human-traffic\.json/);
 });
+
+test('English guides keep the same MCP paths, public metrics and API datasets as the French guides', async () => {
+  const [fr, en, docsFr, docsEn] = await Promise.all([
+    text('src/pages/agents.astro'), text('src/pages/en/agents/index.astro'),
+    text('src/pages/donnees/agents.astro'), text('src/pages/en/agent-surface.astro'),
+  ]);
+  for (const guide of [fr, en]) {
+    assert.ok(guide.includes("new URL('/en/agents/', Astro.site)"));
+    assert.ok(guide.includes("new URL('/agents/', Astro.site)"));
+    assert.ok(guide.includes('data-mcp-usage') && guide.includes('data-human-traffic') && guide.includes('data-http-traffic'));
+    assert.ok(guide.includes('scripts/agent-usage.ts'));
+    assert.ok(guide.includes('https://l0g.fr/api/mcp/usage'));
+    assert.ok(guide.includes('MCP_COMPACT_PUBLIC_PATH'));
+    assert.doesNotMatch(guide, /\/en\/en\/|\/api\/en\//u);
+  }
+  for (const [, path] of fr.matchAll(/endpoint: '(.*?)'/gu)) assert.ok(en.includes("endpoint: '" + path + "'"), path);
+  for (const [, path] of docsFr.matchAll(/path: '(.*?)'/gu)) {
+    const target = ({ '/series/': '/en/series/', '/ressources-journalistes/': '/en/press-resources/' })[path] ?? path;
+    assert.ok(docsEn.includes("['" + target + "'"), target);
+  }
+});

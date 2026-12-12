@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 890" width="100%" role="img" aria-labelledby="flow-en-title flow-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
+<title id="flow-en-title">A DATE OF BIRTH BECOMES A DECISION</title>
+<desc id="flow-en-desc">Documented France Identité and ÉduConnect age-proof chain</desc>
+<rect x="1" y="1" width="358" height="888" rx="16" fill="#0c0d10" stroke="#2b3038"/>
+<text x="18" y="40" fill="#f5f6f8" font-size="13.5" font-weight="700">A DATE OF BIRTH BECOMES</text>
+<text x="18" y="60" fill="#f5f6f8" font-size="13.5" font-weight="700">A DECISION</text>
+<text x="18" y="82" fill="#8b909b" font-size="8.5">Documented France Identité + ÉduConnect path</text>
+<rect x="22" y="108" width="316" height="116" rx="12" fill="#101319" stroke="#7aa2f7"/>
+<text x="38" y="136" fill="#7aa2f7" font-size="10.5" font-weight="700">1. SOURCE</text>
+<text x="38" y="162" fill="#f5f6f8" font-size="10">ÉduConnect</text>
+<text x="38" y="184" fill="#aeb4bf" font-size="9">Name, birth date and email</text>
+<text x="38" y="204" fill="#6f7580" font-size="8.5">Establishes school eligibility</text>
+<path d="M180 224 V252" stroke="#7aa2f7" stroke-width="2"/>
+<path d="M174 244 L180 254 L186 244" fill="#7aa2f7"/>
+<rect x="22" y="258" width="316" height="116" rx="12" fill="#10211f" stroke="#5eead4"/>
+<text x="38" y="286" fill="#5eead4" font-size="10.5" font-weight="700">2. ISSUER</text>
+<text x="38" y="312" fill="#f5f6f8" font-size="10">ANTS / France Identité</text>
+<text x="38" y="334" fill="#aeb4bf" font-size="9">Creates a 15+ threshold credential</text>
+<text x="38" y="354" fill="#6f7580" font-size="8.5">Source identity data then deleted</text>
+<path d="M180 374 V402" stroke="#5eead4" stroke-width="2"/>
+<path d="M174 394 L180 404 L186 394" fill="#5eead4"/>
+<rect x="22" y="408" width="316" height="116" rx="12" fill="#181527" stroke="#a78bfa"/>
+<text x="38" y="436" fill="#c4b5fd" font-size="10.5" font-weight="700">3. LOCAL APP</text>
+<text x="38" y="462" fill="#f5f6f8" font-size="10">Attestation stored on the device</text>
+<text x="38" y="484" fill="#aeb4bf" font-size="9">Presented at the user's initiative</text>
+<text x="38" y="504" fill="#6f7580" font-size="8.5">A single active device may be required</text>
+<path d="M180 524 V552" stroke="#a78bfa" stroke-width="2"/>
+<path d="M174 544 L180 554 L186 544" fill="#a78bfa"/>
+<rect x="22" y="558" width="316" height="116" rx="12" fill="#101319" stroke="#f5b13d"/>
+<text x="38" y="586" fill="#f5b13d" font-size="10.5" font-weight="700">4. VERIFIER</text>
+<text x="38" y="612" fill="#f5f6f8" font-size="10">Gets the threshold, not full identity</text>
+<text x="38" y="634" fill="#aeb4bf" font-size="9">May request an additional check</text>
+<text x="38" y="654" fill="#6f7580" font-size="8.5">Makes the final access decision</text>
+<path d="M180 674 V702" stroke="#f5b13d" stroke-width="2"/>
+<path d="M174 694 L180 704 L186 694" fill="#f5b13d"/>
+<rect x="22" y="708" width="316" height="104" rx="12" fill="#171217" stroke="#ff4d87"/>
+<text x="38" y="736" fill="#ff85ad" font-size="10.5" font-weight="700">5. DECISION</text>
+<text x="38" y="762" fill="#f5f6f8" font-size="10">Access granted or refused</text>
+<text x="38" y="784" fill="#aeb4bf" font-size="9">A “yes” creates no automatic right</text>
+<rect x="14" y="836" width="332" height="38" rx="8" fill="#15171b" stroke="#3a4049"/>
+<text x="26" y="852" fill="#aeb4bf" font-size="7.8">Sources: ÉduConnect terms and privacy notice.</text>
+<text x="26" y="866" fill="#6f7580" font-size="7.8">Protocol and accepting services remain to be established.</text>
+</svg>

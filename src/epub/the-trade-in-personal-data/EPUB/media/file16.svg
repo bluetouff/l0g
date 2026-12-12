@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 396" style="width:100%;height:auto" role="img" aria-labelledby="traces06-en-2-title traces06-en-2-desc" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="480" height="396" fill="#0b0d10"/>
+<title id="traces06-en-2-title">From closure to payments</title>
+<desc id="traces06-en-2-desc">January 2020: Jumpshot closure reported by Avast. 26 June 2024: final settlement requires a 16.5 million dollar payment. 2 December 2025: the FTC announces nearly 15.3 million dollars being sent to 103,152 customers. Event spacing is not proportional to elapsed time.</desc>
+<rect x="0" y="0" width="480" height="396" fill="#0c0e10"/>
+<text x="20" y="32" font-size="23" fill="#f0f4fa" font-weight="500" text-anchor="start">From closure to payments</text>
+<text x="20" y="62" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Avast / Jumpshot · 2020–2025</text>
+<text x="20" y="105" font-size="22" fill="#72e5df" font-weight="500" text-anchor="start">January 2020</text>
+<text x="20" y="136" font-size="21" fill="#f0f4fa" font-weight="400" text-anchor="start">Jumpshot closed, Avast says</text>
+<text x="20" y="183" font-size="22" fill="#72e5df" font-weight="500" text-anchor="start">26 June 2024</text>
+<text x="20" y="214" font-size="21" fill="#f0f4fa" font-weight="400" text-anchor="start">$16.5m required by settlement</text>
+<text x="20" y="263" font-size="22" fill="#72e5df" font-weight="500" text-anchor="start">2 December 2025</text>
+<text x="20" y="294" font-size="21" fill="#f0f4fa" font-weight="400" text-anchor="start">Nearly $15.3m sent</text>
+<text x="20" y="325" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">103,152 customer recipients</text>
+<line x1="20" y1="153" x2="460" y2="153" stroke="#344352" stroke-width="1.5"/>
+<line x1="20" y1="231" x2="460" y2="231" stroke="#344352" stroke-width="1.5"/>
+</svg>

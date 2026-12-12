@@ -1,0 +1,195 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import '../../../styles/evidence-page.css';
+import { serializeInlineScriptData } from '../../../lib/security.ts';
+import { evidenceSnapshot, fileMeta } from '../../../lib/site-evidence.ts';
+import FreshnessBadge from '../../../components/FreshnessBadge.astro';
+import TrustBar from '../../../components/TrustBar.astro';
+
+const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
+const buildTime = new Date();
+
+function bytes(n: number | null) {
+  if (n == null) return 'n/a';
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KiB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MiB`;
+}
+
+function dateInParis(value?: string | Date | null) {
+  if (!value) return 'n/a';
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return 'n/a';
+  return d.toLocaleString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Paris',
+  });
+}
+
+const { risk, confluence, events, pkg, commits, latestCommit } = evidenceSnapshot();
+
+const artefacts = [
+  fileMeta('public/risk.json', '/api/v1/risk.json', 'risk.json', 'Risk indicators in JSON, each on its own scale.'),
+  fileMeta('public/confluence.json', '/confluence.json', 'confluence.json', 'Public 13FLOW snapshot.'),
+  fileMeta('public/risk-events.json', '/risk-events.json', 'risk-events.json', 'Record of changes in risk levels.'),
+  fileMeta('public/.well-known/security.txt', '/.well-known/security.txt', 'security.txt', 'How to report a security vulnerability.'),
+  fileMeta('package-lock.json', 'https://github.com/bluetouff/l0g/blob/main/package-lock.json', 'package-lock.json', 'Check the exact versions of software dependencies.'),
+  fileMeta('deploy/l0g.fr.apache.conf', 'https://github.com/bluetouff/l0g/blob/main/deploy/l0g.fr.apache.conf', 'Apache virtual host', 'CSP and HSTS headers and static site safeguards.'),
+  fileMeta('LICENSE', 'https://github.com/bluetouff/l0g/blob/main/LICENSE', 'Licences', 'MIT for code and CC BY 4.0 for text, data and editorial material.'),
+  fileMeta('CITATION.cff', 'https://github.com/bluetouff/l0g/blob/main/CITATION.cff', 'CITATION.cff', 'Author, title, version and citation details for the l0g Editorial Protocol.'),
+  fileMeta('releases/l0g-editorial-protocol-1.0.0/SPECIFICATION.md', 'https://github.com/bluetouff/l0g/tree/main/releases/l0g-editorial-protocol-1.0.0', 'Protocol 1.0', 'Specification, schemas, example, supporting evidence, tests and file hashes.'),
+];
+
+const guarantees = [
+  {
+    label: 'Static site',
+    value: 'Astro generates static HTML. The site runs without PHP or server sessions.',
+    href: '/en/status/',
+  },
+  {
+    label: 'Pinned dependencies',
+    value: `Security overrides in effect: ${Object.entries(pkg.overrides ?? {}).map(([k, v]) => `${k}@${v}`).join(', ') || 'n/a'}.`,
+    href: 'https://github.com/bluetouff/l0g/blob/main/package.json',
+  },
+  {
+    label: 'Public data',
+    value: 'Cite dated snapshots, JSON endpoints, Atom and RSS feeds or the text collection for language models.',
+    href: '/en/data/',
+  },
+  {
+    label: 'Privacy',
+    value: 'The site uses no application cookies or behavioural analytics and loads no third-party resources automatically.',
+    href: '/en/privacy/',
+  },
+  {
+    label: 'Release provenance',
+    value: "The build publishes an archive with an attestation and identifiers. Once the server uses the new deployment system, it rejects releases that fail verification.",
+    href: 'https://github.com/bluetouff/l0g/blob/main/deploy/deploy.sh',
+  },
+];
+
+const dataFreshness = [
+  { label: 'risk.json', date: risk.updated ? new Date(risk.updated) : null },
+  { label: 'confluence.json', date: confluence.updated ? new Date(confluence.updated) : null },
+  { label: 'risk-events.json', date: events.updated ? new Date(events.updated) : null },
+  { label: 'build', date: buildTime },
+];
+
+const trustItems = [
+  { label: 'Git history', href: 'https://github.com/bluetouff/l0g/commits/main' },
+  { label: 'npm dependencies', href: 'https://github.com/bluetouff/l0g/blob/main/package-lock.json' },
+  { label: 'security.txt', href: '/.well-known/security.txt' },
+  { label: 'site status', href: '/en/status/' },
+  { label: 'Protocol 1.0', href: '/en/editorial-protocol/' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${site}/en/evidence/#changelog`,
+  name: 'l0g evidence and change history',
+  description:
+    'Recent commits, public downloads, security files, data snapshots and links to the original records.',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  publisher: { '@id': `${site}/#org` },
+  dateModified: latestCommit?.date,
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: commits.map((commit, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      url: `https://github.com/bluetouff/l0g/commit/${commit.hash}`,
+      name: commit.subject,
+    })),
+  },
+};
+---
+
+<EnglishGuidesLayout
+  title="Site history and evidence"
+  description="Check recent commits, public data files, deployment safeguards and the age of the snapshots l0g publishes."
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/preuves/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/evidence/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/preuves/', Astro.site).toString() },
+  ]}
+>
+  <div class="service-evidence">
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
+
+  <article class="proof-page rise" data-pagefind-body>
+    <section class="proof-hero">
+      <p class="mono-label glow">// evidence</p>
+      <h1 class="proof-title font-display glow">Check the files behind l0g</h1>
+      <p class="proof-lede">
+        Browse recent changes on GitHub, inspect public files and security settings, and check how old each data snapshot is. Commit messages appear in their original language. Times are shown in Paris time.
+      </p>
+      <TrustBar items={trustItems} ariaLabel="Related records" />
+      <p class="proof-build mono-label">
+        Site generated <time datetime={buildTime.toISOString()}>{dateInParis(buildTime)}</time>
+        {latestCommit && <> · latest commit <a href={`https://github.com/bluetouff/l0g/commit/${latestCommit.hash}`}>{latestCommit.shortHash}</a></>}
+      </p>
+    </section>
+
+    <section class="proof-section split">
+      <div>
+        <p class="mono-label glow">// recent commits</p>
+        <div class="commit-list">
+          {commits.length > 0 ? commits.map((commit) => (
+            <a class="commit-row" href={`https://github.com/bluetouff/l0g/commit/${commit.hash}`}>
+              <span class="commit-hash">{commit.shortHash}</span>
+              <strong>{commit.subject}</strong>
+              <time datetime={commit.date}>{commit.date}</time>
+            </a>
+          )) : (
+            <p class="empty">Git history was unavailable when the site was generated.</p>
+          )}
+        </div>
+      </div>
+
+      <div>
+        <p class="mono-label glow">// last updates</p>
+        <div class="fresh-list">
+          {dataFreshness.map((item) => (
+            <div class="fresh-row">
+              <span>{item.label}</span>
+              {item.date ? <FreshnessBadge locale="en" date={item.date} compact /> : <em>n/a</em>}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-section">
+      <p class="mono-label glow">// files to inspect</p>
+      <div class="artefact-grid">
+        {artefacts.map((artefact) => (
+          <a class="artefact-card" href={artefact.href}>
+            <span class={`proof-dot ${artefact.ok ? 'ok' : 'warn'}`} aria-hidden="true"></span>
+            <strong>{artefact.label}</strong>
+            <span>{artefact.role}</span>
+            <em>{artefact.ok ? `${bytes(artefact.size)} · ${dateInParis(artefact.mtime)}` : 'missing'}</em>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="proof-section">
+      <p class="mono-label glow">// site safeguards</p>
+      <div class="guarantee-grid">
+        {guarantees.map((item) => (
+          <a class="guarantee-card" href={item.href}>
+            <span>{item.label}</span>
+            <p>{item.value}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+  </article>
+  </div>
+</EnglishGuidesLayout>

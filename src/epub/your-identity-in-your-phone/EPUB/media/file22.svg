@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 1060" width="100%" role="img" aria-labelledby="audit-en-title audit-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
+<title id="audit-en-title">THE L0G TEST BENCH</title>
+<desc id="audit-en-desc">Eight European wallet safeguards are classified as established law, visible French preparation, evidence still awaited or unresolved financial responsibility.</desc>
+<rect x="1" y="1" width="358" height="1058" rx="16" fill="#0c0d10" stroke="#2b3038"/>
+<text x="18" y="38" fill="#f5f6f8" font-size="13.5" font-weight="700">THE L0G TEST BENCH</text>
+<text x="18" y="62" fill="#8b909b" font-size="8.6">Law, public evidence and open questions</text>
+
+<rect x="18" y="94" width="324" height="84" rx="11" fill="#10211f" stroke="#5eead4"/>
+<text x="32" y="122" fill="#5eead4" font-size="10" font-weight="700">1. PUBLIC REGISTRY</text>
+<rect x="232" y="106" width="96" height="22" rx="6" fill="#0c0d10" stroke="#5eead4"/>
+<text x="280" y="121" text-anchor="middle" fill="#5eead4" font-size="8.1" font-weight="700">LAW</text>
+<text x="32" y="146" fill="#f5f6f8" font-size="9.3">Website + common API from 24 December 2026</text>
+
+
+<rect x="18" y="190" width="324" height="84" rx="11" fill="#10211f" stroke="#5eead4"/>
+<text x="32" y="218" fill="#5eead4" font-size="10" font-weight="700">2. OVERASKING WARNING</text>
+<rect x="232" y="202" width="96" height="22" rx="6" fill="#0c0d10" stroke="#5eead4"/>
+<text x="280" y="217" text-anchor="middle" fill="#5eead4" font-size="8.1" font-weight="700">LAW</text>
+<text x="32" y="242" fill="#f5f6f8" font-size="9.3">Certificate comparison and explicit consent</text>
+
+
+<rect x="18" y="286" width="324" height="84" rx="11" fill="#10211f" stroke="#5eead4"/>
+<text x="32" y="314" fill="#5eead4" font-size="10" font-weight="700">3. FAILURE LOG</text>
+<rect x="232" y="298" width="96" height="22" rx="6" fill="#0c0d10" stroke="#5eead4"/>
+<text x="280" y="313" text-anchor="middle" fill="#5eead4" font-size="8.1" font-weight="700">LAW</text>
+<text x="32" y="338" fill="#f5f6f8" font-size="9.3">Requester, data and reason for failure</text>
+
+
+<rect x="18" y="382" width="324" height="84" rx="11" fill="#10211f" stroke="#5eead4"/>
+<text x="32" y="410" fill="#5eead4" font-size="10" font-weight="700">4. ERASURE AND REPORTING</text>
+<rect x="232" y="394" width="96" height="22" rx="6" fill="#0c0d10" stroke="#5eead4"/>
+<text x="280" y="409" text-anchor="middle" fill="#5eead4" font-size="8.1" font-weight="700">LAW</text>
+<text x="32" y="434" fill="#f5f6f8" font-size="9.3">Functions required in the common dashboard</text>
+
+
+<rect x="18" y="478" width="324" height="96" rx="11" fill="#141a28" stroke="#7aa2f7"/>
+<text x="32" y="506" fill="#7aa2f7" font-size="10" font-weight="700">5. FRENCH INTEGRATION</text>
+<rect x="232" y="490" width="96" height="22" rx="6" fill="#0c0d10" stroke="#7aa2f7"/>
+<text x="280" y="505" text-anchor="middle" fill="#7aa2f7" font-size="8.1" font-weight="700">OBSERVED</text>
+<text x="32" y="530" fill="#f5f6f8" font-size="9.3">OIDC, OID4VP and Playground published</text>
+<text x="32" y="552" fill="#aeb4bf" font-size="8.4">The Playground remains a test environment</text>
+
+
+<rect x="18" y="586" width="324" height="96" rx="11" fill="#1b1b14" stroke="#f5b13d"/>
+<text x="32" y="614" fill="#f5b13d" font-size="10" font-weight="700">6. OPEN MOBILE CODE</text>
+<rect x="232" y="598" width="96" height="22" rx="6" fill="#0c0d10" stroke="#f5b13d"/>
+<text x="280" y="613" text-anchor="middle" fill="#f5b13d" font-size="8.1" font-weight="700">TO PROVE</text>
+<text x="32" y="638" fill="#f5f6f8" font-size="9.3">EUDI obligation, French publication pending</text>
+<text x="32" y="660" fill="#aeb4bf" font-size="8.4">Official page still says “forthcoming”</text>
+
+
+<rect x="18" y="694" width="324" height="112" rx="11" fill="#1b1b14" stroke="#f5b13d"/>
+<text x="32" y="722" fill="#f5b13d" font-size="10" font-weight="700">7. CURRENT ACCESSIBILITY</text>
+<rect x="232" y="706" width="96" height="22" rx="6" fill="#0c0d10" stroke="#f5b13d"/>
+<text x="280" y="721" text-anchor="middle" fill="#f5b13d" font-size="7.6" font-weight="700">UPDATE NEEDED</text>
+<text x="32" y="746" fill="#f5f6f8" font-size="9.3">Latest quantified audit: pre-production</text>
+<text x="32" y="768" fill="#aeb4bf" font-size="8.4">iOS 35.14%, Android 36.11%</text>
+<text x="32" y="788" fill="#aeb4bf" font-size="8.4">No newer public audit found</text>
+
+
+<rect x="18" y="818" width="324" height="96" rx="11" fill="#10211f" stroke="#5eead4"/>
+<text x="32" y="846" fill="#5eead4" font-size="10" font-weight="700">8. OPEN STATISTICS</text>
+<rect x="232" y="830" width="96" height="22" rx="6" fill="#0c0d10" stroke="#5eead4"/>
+<text x="280" y="845" text-anchor="middle" fill="#5eead4" font-size="8.1" font-weight="700">LAW</text>
+<text x="32" y="870" fill="#f5f6f8" font-size="9.3">Complaints, outages, breaches and users hit</text>
+<text x="32" y="892" fill="#aeb4bf" font-size="8.4">French format and first series to monitor</text>
+
+
+<rect x="18" y="926" width="324" height="90" rx="11" fill="#21151c" stroke="#ff4d87"/>
+<text x="32" y="954" fill="#ff85ad" font-size="10" font-weight="700">FINAL QUESTION: WHO REMEDIES?</text>
+<rect x="232" y="938" width="96" height="22" rx="6" fill="#0c0d10" stroke="#ff4d87"/>
+<text x="280" y="953" text-anchor="middle" fill="#ff85ad" font-size="8.1" font-weight="700">UNKNOWN</text>
+<text x="32" y="978" fill="#f5f6f8" font-size="9.3">The receipt documents the failure</text>
+<text x="32" y="1000" fill="#aeb4bf" font-size="8.4">Compensation remains to be allocated</text>
+
+
+<text x="180" y="1040" text-anchor="middle" fill="#f5f6f8" font-size="8.7" font-weight="700">DO NOT TRUST. VERIFY.</text>
+</svg>

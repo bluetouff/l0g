@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 468" style="width:100%;height:auto" role="img" aria-labelledby="traces03-en-contrat-title traces03-en-contrat-desc" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="480" height="468" fill="#0b0d10"/>
+<title id="traces03-en-contrat-title">From traces to derived revenue</title>
+<desc id="traces03-en-contrat-desc">August 2018 Jumpshot–Lotame contract described in the FTC complaint: data and permissions for Lotame, combination and modelling, provision for licensing derived products to customers and sharing revenue with Jumpshot. Percentage undisclosed. Not proof of payment or current operations.</desc>
+<rect x="0" y="0" width="480" height="468" fill="#0c0e10"/>
+<text x="20" y="32" font-size="24" fill="#f0f4fa" font-weight="500" text-anchor="start">From traces to derived revenue</text>
+<text x="20" y="62" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">August 2018 · 2024 FTC complaint</text>
+<text x="62" y="110" font-size="23" fill="#f0f4fa" font-weight="500" text-anchor="start">Jumpshot</text>
+<text x="62" y="139" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Browsing data and usage rights</text>
+<line x1="32" y1="105" x2="32" y2="179" stroke="#72e5df" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="28,173 32,179 36,173" fill="none" stroke="#72e5df" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="62" y="198" font-size="23" fill="#f0f4fa" font-weight="500" text-anchor="start">Lotame</text>
+<text x="62" y="227" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Combines and models</text>
+<line x1="32" y1="193" x2="32" y2="267" stroke="#72e5df" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="28,261 32,267 36,261" fill="none" stroke="#72e5df" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="62" y="286" font-size="23" fill="#f0f4fa" font-weight="500" text-anchor="start">Lotame customers</text>
+<text x="62" y="315" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Licences of derivatives envisaged</text>
+<line x1="20" y1="337" x2="460" y2="337" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="374" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Lotame</text>
+<text x="460" y="374" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="end">Jumpshot</text>
+<line x1="128" y1="366" x2="338" y2="366" stroke="#72e5df" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="332,362 338,366 332,370" fill="none" stroke="#72e5df" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="20" y="407" font-size="21" fill="#72e5df" font-weight="400" text-anchor="start">Revenue share, rate not disclosed</text>
+<text x="20" y="447" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Contract performance not verified</text>
+</svg>

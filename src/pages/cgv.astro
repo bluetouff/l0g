@@ -1,17 +1,22 @@
 ---
+import '../styles/watch-terms-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { consumerMediatorContractActive, commercialReady } from '../config/watch-terms.ts';
 
 const updated = '31 juillet 2026';
-const consumerMediatorContractActive = true;
-const salesActivationApproved = true;
-const commercialReady = consumerMediatorContractActive && salesActivationApproved;
 ---
 
 <BaseLayout
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/cgv/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/watch-terms/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/cgv/', Astro.site).toString() },
+  ]}
   robots="noindex,follow"
   title="Conditions générales de vente et d’utilisation de l0g Watch"
   description="Conditions contractuelles de l’abonnement l0g Watch : service, prix, paiement, rétractation, résiliation, conformité, données et règlement des litiges."
 >
+  <div class="service-watch-terms">
   <article
     class="legal-page rise"
     data-pagefind-body
@@ -294,197 +299,5 @@ const commercialReady = consumerMediatorContractActive && salesActivationApprove
     </footer>
   </article>
 
-  <style>
-    .legal-page {
-      width: min(100%, 52rem);
-      margin-inline: auto;
-    }
-    .legal-hero {
-      padding: clamp(1rem, 4vw, 2.5rem) 0;
-    }
-    .legal-hero h1 {
-      max-width: 48rem;
-      margin-top: 0.8rem;
-      color: var(--color-bright);
-      font-size: clamp(2.2rem, 7vw, 4.8rem);
-      line-height: 0.98;
-    }
-    .legal-hero > p:not(.mono-label) {
-      max-width: 44rem;
-      margin-top: 1.4rem;
-      color: var(--color-paper);
-      font-size: 1.05rem;
-      line-height: 1.75;
-    }
-    .legal-hero > span {
-      display: inline-block;
-      margin-top: 1rem;
-      color: var(--color-muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-    }
-    .legal-page a {
-      color: var(--color-signal);
-      text-decoration: underline;
-      text-underline-offset: 0.18em;
-    }
-    .legal-gate {
-      border: 1px solid color-mix(in srgb, var(--color-amber) 52%, var(--color-line));
-      border-radius: 10px 3px 10px 10px;
-      padding: 1rem 1.1rem;
-      background: color-mix(in srgb, var(--color-amber) 8%, transparent);
-    }
-    .legal-gate strong {
-      color: var(--color-amber);
-      font-family: var(--font-mono);
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-    }
-    .legal-gate p {
-      margin-top: 0.45rem;
-      color: var(--color-paper);
-      line-height: 1.65;
-    }
-    .legal-index {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-      margin-top: 1.4rem;
-    }
-    .legal-index a {
-      border: 1px solid var(--color-line);
-      border-radius: 999px;
-      padding: 0.35rem 0.7rem;
-      color: var(--color-muted);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      text-decoration: none;
-    }
-    .legal-section {
-      border-top: 1px solid var(--color-line);
-      margin-top: 3.2rem;
-      padding-top: 2rem;
-      scroll-margin-top: 2rem;
-    }
-    .legal-section h2 {
-      max-width: 44rem;
-      margin-top: 0.65rem;
-      color: var(--color-bright);
-      font-family: var(--font-display);
-      font-size: var(--section-title-size);
-      line-height: 1.08;
-    }
-    .legal-section > p,
-    .legal-section > ol {
-      max-width: 46rem;
-      margin-top: 1rem;
-      color: var(--color-paper);
-      line-height: 1.75;
-    }
-    .legal-specs {
-      border: 1px solid var(--color-line);
-      border-radius: 10px;
-      margin-top: 1.2rem;
-      padding: 0.25rem 1rem;
-    }
-    .legal-specs > div {
-      display: grid;
-      grid-template-columns: 8rem 1fr;
-      gap: 1rem;
-      border-bottom: 1px solid var(--color-line);
-      padding: 0.7rem 0;
-    }
-    .legal-specs > div:last-child {
-      border-bottom: 0;
-    }
-    .legal-specs dt {
-      color: var(--color-muted);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .legal-specs dd {
-      color: var(--color-paper);
-    }
-    .legal-note,
-    .legal-source {
-      border-left: 2px solid var(--color-signal);
-      padding-left: 1rem;
-    }
-    .legal-price-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.8rem;
-      margin-top: 1.2rem;
-    }
-    .legal-price-grid article {
-      border: 1px solid var(--color-line);
-      border-radius: 10px;
-      padding: 1rem;
-      background: color-mix(in srgb, var(--color-surface) 82%, transparent);
-    }
-    .legal-price-grid span {
-      color: var(--color-muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      text-transform: uppercase;
-    }
-    .legal-price-grid strong {
-      display: block;
-      margin-top: 0.25rem;
-      color: var(--color-bright);
-      font-size: 2rem;
-    }
-    .legal-price-grid p {
-      margin-top: 0.35rem;
-      color: var(--color-muted);
-      line-height: 1.5;
-    }
-    .legal-steps {
-      padding-left: 1.25rem;
-    }
-    .legal-steps li + li {
-      margin-top: 0.55rem;
-    }
-    .withdrawal-model {
-      border: 1px dashed color-mix(in srgb, var(--color-signal) 52%, var(--color-line));
-      border-radius: 10px;
-      margin-top: 1.2rem;
-      padding: 1rem 1.1rem;
-      background: color-mix(in srgb, var(--color-signal) 5%, transparent);
-    }
-    .withdrawal-model strong {
-      color: var(--color-bright);
-    }
-    .withdrawal-model p {
-      margin-top: 0.55rem;
-      color: var(--color-paper);
-      line-height: 1.65;
-    }
-    .legal-source {
-      color: var(--color-muted) !important;
-      font-size: 0.88rem;
-    }
-    .legal-footer {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem 1rem;
-      border-top: 1px solid var(--color-line);
-      margin-top: 3.5rem;
-      padding-top: 1.2rem;
-      color: var(--color-muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-    }
-    @media (max-width: 560px) {
-      .legal-specs > div,
-      .legal-price-grid {
-        grid-template-columns: 1fr;
-      }
-      .legal-specs > div {
-        gap: 0.2rem;
-      }
-    }
-  </style>
+  </div>
 </BaseLayout>

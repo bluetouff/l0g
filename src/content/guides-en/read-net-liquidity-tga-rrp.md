@@ -17,7 +17,7 @@ The formula comes first because it is the one everyone quotes. Net liquidity is 
 
 ## The three taps
 
-The first tap is the stock of bank reserves: deposits that banks hold at the Federal Reserve. They are the ultimate settlement liquidity, the fuel banks use to settle with each other. When the Fed buys securities, it credits reserves and injects liquidity; when it lets securities mature without reinvestment, it withdraws it. That is the mechanism behind [QE](/glossaire/#qe) and [QT](/glossaire/#qt).
+The first tap is the stock of bank reserves: deposits that banks hold at the Federal Reserve. They are the ultimate settlement liquidity, the fuel banks use to settle with each other. When the Fed buys securities, it credits reserves and injects liquidity; when it lets securities mature without reinvestment, it withdraws it. That is the mechanism behind [QE](/en/glossary/qe/) and [QT](/en/glossary/qt/).
 
 The second tap is the Treasury General Account, or [TGA](/en/glossary/tga/): the federal government’s checking account at the Fed. Its mechanics are counterintuitive but decisive. When Treasury issues debt and builds cash, that cash leaves the banking system and sits in the TGA, draining reserves. When Treasury spends, it reinjects cash. A TGA rebuild after a debt-ceiling standoff is therefore a powerful liquidity drain, often underestimated.
 
@@ -47,11 +47,11 @@ The leading indicators are well known: an effective fed funds rate moving toward
 
 ## Why markets care
 
-The issue is not technical trivia. A liquidity drain, whether from a TGA rebuild or an issuance shock, first transmits through funding markets, then through risk assets, via the cost and availability of collateral. This is also where public debt and private money meet: [stablecoin](/guides/stablecoins-genius-act/) issuers, now large buyers of Treasury bills, add a new source of demand at the short end, while a massive TGA rebuild can drain the system at the worst moment. Following liquidity is not about finding a buy signal. It is about knowing the calendar of major cash movements—debt ceiling, tax dates, quarter-ends—so you do not mistake a plumbing stress for a monetary-policy turn.
+When the Treasury rebuilds its cash balance or sharply increases issuance, the cost of borrowing against collateral can change first. That can affect how much risk investors take elsewhere. Demand for bills also comes from [stablecoin](/en/guides/read-stablecoins-genius-act/) issuers. Keep the debt ceiling, tax dates and quarter-ends on your calendar. A jump in funding costs around one of those dates can easily look like a shift in monetary policy.
 
 ## Reading the risk, step by step
 
-A few habits are enough. Follow the TGA daily through the Daily Treasury Statement and anticipate rebuilds after debt-ceiling deals. Read RRP and reserves in the weekly H.4.1 to locate the remaining buffer. Watch the gap between repo rates and the reserve rate, as well as effective fed funds, as scarcity thermometers. Mark quarter-ends and major tax dates, classic stress windows. And keep the net-liquidity formula for what it is: a trend compass, never a trading trigger. The [FOMC](/glossaire/#fomc) steers rates, but the plumbing is read in these three accounts.
+A few habits are enough. Follow the TGA daily through the Daily Treasury Statement and anticipate rebuilds after debt-ceiling deals. Read RRP and reserves in the weekly H.4.1 to locate the remaining buffer. Watch the gap between repo rates and the reserve rate, as well as effective fed funds, as scarcity thermometers. Mark quarter-ends and major tax dates, classic stress windows. And keep the net-liquidity formula for what it is: a trend compass, never a trading trigger. The [FOMC](/en/glossary/fomc/) steers rates, but the plumbing is read in these three accounts.
 
 ## Methodology
 

@@ -1,7 +1,7 @@
 ---
-title: "Reading a bank's soundness: capital, liquidity and hidden losses"
-description: "A reference guide to judging a bank's soundness: the difference between solvency and liquidity, capital ratios (CET1, leverage ratio) and liquidity ratios (LCR, NSFR), the trap of unrealized losses buried in a held-to-maturity portfolio, the fragility of the liability side and uninsured deposits, and why a profitable bank can vanish in 48 hours. With the collapse of Silicon Valley Bank as the case study."
-summary: "Judging a bank's soundness means reading two distinct things: its solvency, the capital it has to absorb losses (CET1 ratio, leverage ratio), and its liquidity, its ability to honour withdrawals (LCR, NSFR). A bank can die of either. The SVB case in 2023 shows the trap: unrealized losses hidden in a held-to-maturity portfolio, a liability base concentrated in uninsured deposits, and a fatal digital run in 48 hours. Reading a bank therefore requires cross-checking capital, liquidity, unrealized losses and deposit structure."
+title: "How to assess a bank’s financial health"
+description: "Silicon Valley Bank failed in 48 hours. Learn how to compare capital and liquidity ratios, spot unrealized losses and assess the risks of uninsured deposits."
+summary: "A bank can fail if its capital cannot absorb losses or if it runs out of cash to meet withdrawals. Silicon Valley Bank faced both risks in 2023. Compare CET1 and leverage ratios with liquidity measures such as the LCR and NSFR. Then check unrealized losses on bonds and how much funding comes from uninsured deposits."
 pubDate: 2026-07-10T14:00:00+02:00
 updatedDate: 2026-07-10T14:00:00+02:00
 sourceGuide: "lire-la-solidite-d-une-banque"
@@ -11,19 +11,19 @@ category: fed
 draft: false
 ---
 
-*A bank is not a company like the others. It can post record profits the quarter before it disappears, because its raw material is not a product but trust, and trust evaporates in hours, not years. In March 2023, Silicon Valley Bank went from "well capitalized" to placed under receivership in two days. Understanding how that happens means learning to read four things: capital, liquidity, the losses the balance sheet does not show, and the nature of the deposits. This guide takes them one at a time, with SVB as the thread.*
+*In March 2023, Silicon Valley Bank went from “well capitalized” under regulatory rules to receivership in two days. How could a bank with apparently ample capital run short of cash so quickly? The answer lies in the losses on its bond portfolio and the speed at which its depositors could move their money.*
 
-## Solvency and liquidity, two ways to die
+## Solvency and liquidity
 
-The first distinction to master is between solvency and liquidity, because a bank can die of each, for opposite reasons. Solvency is a question of capital: does the bank have enough equity to absorb its losses before they swallow depositors' money? Liquidity is a question of cash: can it honour the withdrawals demanded of it, here and now, without dumping its assets?
+Solvency depends on how much equity the bank has to absorb losses before depositors’ money is at risk. Liquidity is about timing. If customers demand their money today, can the bank pay them without selling assets at a steep discount?
 
-The two do not coincide. A bank that is solvent on paper, with assets exceeding liabilities, can be killed by a run if it cannot raise cash fast enough. This is a liquidity crisis, and it is almost always how banks die: not through an accounting hole found in the cold, but through a funding flight felt in the heat of the moment. Solvency wears a bank down slowly; liquidity kills it fast. Reading a bank therefore means watching both dials at once.
+A bank may own assets worth more than its liabilities and still fail during a run. Some assets take time to sell. Depositors can withdraw their funds in hours, forcing the bank to accept lower prices. Selling at a loss then eats into capital and a liquidity crisis can turn into a solvency crisis.
 
 ## Capital: how much loss a bank can absorb
 
-Capital is the loss-absorption cushion. The headline measure is the [CET1](/glossaire/cet1/) ratio, for Common Equity Tier 1: the hardest form of equity, essentially common shares and retained earnings, divided by [risk-weighted assets](/glossaire/apr/). That weighting is crucial: a loan to a fragile company counts for more than a government bond deemed risk-free, so two banks with the same balance-sheet size can face very different capital needs.
+Capital is the loss-absorption cushion. The headline measure is the [CET1](/en/glossary/cet1/) ratio, for Common Equity Tier 1: the highest quality capital, essentially common shares and retained earnings, divided by [risk-weighted assets](/en/glossary/apr/). That weighting is crucial: a loan to a fragile company counts for more than a government bond deemed risk-free, so two banks with the same balance-sheet size can face very different capital needs.
 
-The [Basel III](/glossaire/bale-iii/) framework stacks several requirements. The CET1 minimum is 4.5% of risk-weighted assets, to which a 2.5% conservation buffer is added, lifting the effective floor to 7%. Systemically important banks ([G-SIBs](/glossaire/g-sib/)) carry an additional surcharge of 1 to 3.5 points, and large banks hold a management buffer above that in practice.
+The [Basel III](/en/glossary/bale-iii/) framework stacks several requirements. The CET1 minimum is 4.5% of risk-weighted assets, to which a 2.5% conservation buffer is added, lifting the effective floor to 7%. Systemically important banks ([G-SIBs](/en/glossary/g-sib/)) carry an additional surcharge of 1 to 3.5 points, and large banks hold a management buffer above that in practice.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 320" role="img" aria-label="CET1 capital requirement levels under Basel III" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -51,17 +51,17 @@ The [Basel III](/glossaire/bale-iii/) framework stacks several requirements. The
 <figcaption>From the <strong>4.5%</strong> minimum to the <strong>7%</strong> effective floor once the conservation buffer is added, up to <strong>10.5%</strong> for systemic banks. Large banks hold an extra cushion in practice. Sources: Basel Committee, Fed.</figcaption>
 </figure>
 
-A second safeguard completes the setup, the [leverage ratio](/glossaire/ratio-de-levier/). It divides equity by total exposures without weighting them by risk, which stops a bank from looking sound by holding only assets the models deem "risk-free." A bank that scores well on CET1 but poorly on leverage holds little capital relative to its gross size: the dual view is essential.
+A second safeguard is the [leverage ratio](/en/glossary/ratio-de-levier/). It divides equity by total exposures without weighting them by risk, which stops a bank from looking sound by holding only assets the models deem "risk-free." A bank that scores well on CET1 but poorly on leverage holds little capital relative to its gross size: the dual view is essential.
 
 ## Liquidity: surviving a run
 
-Capital is useless if the bank cannot pay its depositors tomorrow morning. That is the purpose of the liquidity ratios, also from Basel III. The [LCR](/glossaire/lcr/), or Liquidity Coverage Ratio, requires a bank to hold enough [high-quality liquid assets](/glossaire/hqla/), central-bank reserves and Treasuries first, to cover its net cash outflows in a 30-day stress scenario. It must stay above 100%. The [NSFR](/glossaire/nsfr/) extends the logic over a year: it checks that illiquid assets are backed by stable resources, not by wholesale funding that can evaporate.
+Capital is useless if the bank cannot pay its depositors tomorrow morning. That is the purpose of the liquidity ratios, also from Basel III. The [LCR](/en/glossary/lcr/), or Liquidity Coverage Ratio, requires a bank to hold enough [high-quality liquid assets](/en/glossary/hqla/), central-bank reserves and Treasuries first, to cover its net cash outflows in a 30-day stress scenario. It must stay above 100%. The [NSFR](/en/glossary/nsfr/) extends the logic over a year: it checks that illiquid assets are backed by stable resources, not by wholesale funding that can evaporate.
 
-These ratios have a limit, exposed in 2023: they assume a 30-day stress and outflow rates calibrated before the age of banking apps. A digital run, where billions leave in a few hours at the swipe of a finger, moves faster than the LCR anticipated. Regulators drew the lessons, as we detailed in our article on [the regional-bank liquidity reform](/posts/banques-regionales-us-liquidite-lcr/).
+These ratios have a limit, exposed in 2023: they assume a 30-day stress and outflow rates calibrated before the age of banking apps. A digital run, where billions leave in a few hours at the swipe of a finger, moves faster than the LCR anticipated. Regulators drew the lessons, as we detailed in our article on [the regional-bank liquidity reform](/en/analysis/us-regional-banks-liquidity-lcr/).
 
 ## The trap of unrealized losses: HTM, AFS and AOCI
 
-Here is the subtlest and most dangerous mechanism. When a bank buys bonds and interest rates rise, the market value of those bonds falls. But whether that fall appears in its accounts depends on an accounting choice. Securities classified "available-for-sale" ([AFS](/glossaire/htm-afs/)) are marked to market, and their losses flow through an equity line called [AOCI](/glossaire/aoci/). Securities classified "held-to-maturity" ([HTM](/glossaire/htm-afs/)) stay recorded at purchase cost: their unrealized loss appears nowhere on the balance sheet, as long as the bank does not sell them.
+When a bank buys bonds and interest rates rise, the market value of those bonds falls. But whether that fall appears in its accounts depends on an accounting choice. Securities classified "available-for-sale" ([AFS](/en/glossary/htm-afs/)) are marked to market, and their losses flow through an equity line called [AOCI](/en/glossary/aoci/). Securities classified "held-to-maturity" ([HTM](/en/glossary/htm-afs/)) stay recorded at purchase cost: their unrealized loss appears nowhere on the balance sheet, as long as the bank does not sell them.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 300" role="img" aria-label="Unrealized losses hidden in a held-to-maturity portfolio" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -85,17 +85,17 @@ Here is the subtlest and most dangerous mechanism. When a bank buys bonds and in
 <figcaption>The portfolio stays recorded at its <strong>book value</strong>, well above its <strong>market value</strong>. The gap, the unrealized loss, hits equity only when the bank sells. At SVB it was around <strong>$15 billion</strong>, roughly the size of its equity. Source: Federal Reserve.</figcaption>
 </figure>
 
-This treatment creates a time bomb. A bank can display a comfortable CET1 while carrying unrealized losses that, once realized, would wipe out much of its equity. A U.S. exemption also let mid-sized banks exclude AOCI from their CET1, inflating their apparent solvency. The "Basel III endgame" reform, re-proposed in March 2026, corrects exactly this by requiring more banks to include AOCI, with a five-year transition. When you read a bank, the question is not only "what is its CET1," but "what would its CET1 be if all its securities were marked to market."
+A bank can report a comfortable CET1 ratio while carrying unrealized losses that, once realized, would wipe out much of its equity. A U.S. exemption also let mid-sized banks exclude AOCI from their CET1, inflating their apparent solvency. The "Basel III endgame" reform, re-proposed in March 2026, corrects exactly this by requiring more banks to include AOCI, with a five-year transition. When you read a bank, the question is not only "what is its CET1," but "what would its CET1 be if all its securities were marked to market."
 
 ## The liability side: where the money comes from, and how fast it leaves
 
-People often look at a bank's assets, its loans and securities. Its vulnerability, though, sits on the right of the balance sheet, in its liabilities, that is, in the nature of its funding. Not all deposits are equal. A deposit covered by federal insurance, under the $250,000 cap, is stable: its holder has no reason to flee, since they are protected even in a failure. An uninsured deposit, above that cap, is volatile: at the first doubt, its holder has every incentive to be first out.
+After reviewing the loans and securities a bank owns, look at how it funds them. Not all deposits are equal. A deposit covered by federal insurance, under the $250,000 cap, is stable: its holder has no reason to flee, since they are protected even in a failure. An uninsured deposit, above that cap, is volatile: at the first doubt, its holder has every incentive to be first out.
 
 The share of uninsured deposits is therefore a first-order fragility indicator, as is their concentration. A bank whose depositors are few, connected and alike, as SVB's start-ups and venture funds were, faces a herd-run risk: they hear the same rumour, draw the same conclusion and flee at the same instant. A retail bank with millions of small insured depositors, by contrast, has far stickier funding. Reading the liability side means measuring not only how much the bank owes, but how fast that money can leave.
 
 ## The textbook case: Silicon Valley Bank
 
-Silicon Valley Bank combined every fragility at once, which makes it the perfect case study. On paper, it was "well capitalized" in the regulatory sense. In reality, three flaws stacked up: a massive bond portfolio carrying about $15 billion of unrealized HTM losses, close to its equity; a liability base roughly 94% uninsured; and a depositor base ultra-concentrated in the tech ecosystem, connected in real time.
+Silicon Valley Bank met the regulatory definition of “well capitalized”. Yet unrealized losses on bonds held to maturity amounted to about $15 billion, nearly as much as its equity. Roughly 94% of deposits were uninsured. Many depositors were technology start-ups or venture capital funds that shared information in real time.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 300" role="img" aria-label="Silicon Valley Bank's fatal metrics in March 2023" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -123,11 +123,11 @@ Silicon Valley Bank combined every fragility at once, which makes it the perfect
 <figcaption>Compliant regulatory capital stopped nothing: <strong>94%</strong> uninsured deposits, <strong>$15 billion</strong> of hidden losses and <strong>over $40 billion</strong> of withdrawals in one day were enough. Solvency did not save liquidity. Source: Federal Reserve.</figcaption>
 </figure>
 
-The sequence was blinding. To meet the first withdrawals, SVB had to sell securities, realizing its unrealized losses and confirming the doubt about its solvency. The news spread within hours in a hyper-connected community, and on 9 March 2023 customers sought to withdraw more than $40 billion in a single day, with some $100 billion more expected the next day. No bank survives that. SVB fell on 10 March, a victim not of a credit default but of a liquidity crisis triggered by a solvency flaw its balance sheet masked. The Fed responded with the [BTFP](/glossaire/btfp/), a facility lending against securities valued at par to neutralize precisely those unrealized losses.
+The sequence was blinding. To meet the first withdrawals, SVB had to sell securities, realizing its unrealized losses and confirming the doubt about its solvency. The news spread within hours in a hyper-connected community, and on 9 March 2023 customers sought to withdraw more than $40 billion in a single day, with some $100 billion more expected the next day. No bank survives that. SVB fell on 10 March, a victim not of a credit default but of a liquidity crisis triggered by a solvency flaw its balance sheet masked. The Fed responded with the [BTFP](/en/glossary/btfp/), a facility lending against securities valued at par to neutralize precisely those unrealized losses.
 
-## Reading a bank in practice
+## Checking a bank’s accounts
 
-Judging a bank's soundness therefore means cross-checking several dials rather than trusting one. CET1 says how much loss it can absorb, but it must be read net of the unrealized losses hidden in HTM, not just as reported. The leverage ratio corrects the illusion of a balance sheet padded with supposedly risk-free assets. The LCR and NSFR say whether it can withstand a funding shock, keeping in mind that a digital run moves faster than their assumptions. And the structure of the liabilities, the share of uninsured deposits and the concentration of the client base, says how fast the money can flee.
+Compare the reported CET1 ratio with the losses the bank might face if it had to sell bonds held to maturity. The leverage ratio gives a second perspective because it ignores the risk weights assigned to assets. Use the LCR and NSFR to assess funding pressures, bearing in mind how quickly customers can move money online. A high share of uninsured deposits from a small group of connected customers can leave even a well-capitalized bank vulnerable to sudden withdrawals.
 
 None of these numbers is enough on its own. A bank can be solvent and illiquid, well capitalized in the regulatory sense yet fragile because its losses are off balance sheet and its depositors nervous. A bank's soundness is not a number, it is the coherence between these dials. And the last one, the hardest to quantify, remains trust: it appears in no ratio, but it is always the first to leave.
 
@@ -137,6 +137,6 @@ None of these numbers is enough on its own. A bank can be solvent and illiquid, 
 - [Basel Committee on Banking Supervision, the Basel III framework](https://www.bis.org/bcbs/basel3.htm): capital minimums, LCR and NSFR.
 - [Basel Committee, report on the 2023 banking turmoil](https://www.bis.org/bcbs/publ/d555.pdf): lessons from the 2023 failures.
 - Federal Reserve, OCC and FDIC, "Basel III endgame" re-proposal, March 2026: broader inclusion of AOCI in CET1.
-- l0g, [U.S. regional banks: from the 2023 panic to the liquidity reform](/posts/banques-regionales-us-liquidite-lcr/).
+- l0g, [U.S. regional banks: from the 2023 panic to the liquidity reform](/en/analysis/us-regional-banks-liquidity-lcr/).
 - Related guides: [Reading net liquidity: reserves, TGA, RRP](/en/guides/read-net-liquidity-tga-rrp/) and [Reading the Fed's H.4.1 balance sheet](/en/guides/read-h41-fed-balance-sheet/).
 </content>

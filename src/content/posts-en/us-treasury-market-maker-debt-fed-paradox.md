@@ -64,15 +64,15 @@ The 19 August effect cannot therefore be attributed to dollars already injected 
 
 ## Treasury holds only one side of the book
 
-A [market maker](/glossaire/teneur-de-marche/) displays bid and ask prices, responds continuously to orders and carries an inventory whose risk it manages. Treasury meets none of those criteria.
+A [market maker](/en/glossary/teneur-de-marche/) displays bid and ask prices, responds continuously to orders and carries an inventory whose risk it manages. Treasury meets none of those criteria.
 
-In a [Treasury buyback](/glossaire/treasury-buyback/), primary dealers and other eligible counterparties offer securities to Treasury in a reverse auction. Treasury selects the prices and issues it accepts. Repurchased bonds are [retired at settlement](https://www.treasurydirect.gov/help-center/faqs/buyback-faqs/); they do not become an inventory for resale. The New York Fed runs the operation as [fiscal agent of the United States](https://www.newyorkfed.org/markets/treasury-debt-auctions-and-buybacks-as-fiscal-agent), acting on Treasury instructions.
+In a [Treasury buyback](/en/glossary/treasury-buyback/), primary dealers and other eligible counterparties offer securities to Treasury in a reverse auction. Treasury selects the prices and issues it accepts. Repurchased bonds are [retired at settlement](https://www.treasurydirect.gov/help-center/faqs/buyback-faqs/); they do not become an inventory for resale. The New York Fed runs the operation as [fiscal agent of the United States](https://www.newyorkfed.org/markets/treasury-debt-auctions-and-buybacks-as-fiscal-agent), acting on Treasury instructions.
 
 The infrastructure can cause confusion. The same Federal Reserve Bank executes operations for Treasury and monetary-policy operations decided by the FOMC. The authority, objective and balance sheet are nevertheless different.
 
 Market maker is therefore the wrong technical label. A more accurate description is a **scheduled, one-sided public buyer**. That role still matters:
 
-- it creates a liquidity window for less actively traded [off-the-run](/glossaire/off-the-run/) securities;
+- it creates a liquidity window for less actively traded [off-the-run](/en/glossary/off-the-run/) securities;
 - it gives dealers an opportunity to reduce selected inventories;
 - it produces price information through an auction;
 - it can improve quote quality between operations.

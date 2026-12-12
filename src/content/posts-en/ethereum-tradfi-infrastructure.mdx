@@ -66,7 +66,7 @@ The fourth reason is more discreet: operational experimentation. [Visa](https://
 
 **4. The L1 is expensive by design.** Ethereum L1 maximises security and verifiability rather than raw user throughput. That is the reason for the rollup-centric strategy: everyday execution migrates to L2s, while Ethereum keeps the role of settlement, data availability and finality.
 
-**5. Rollups are not ordinary sidechains.** A rollup executes transactions off L1, groups the results, then publishes to Ethereum the necessary data and commitments. [Ethereum.org](https://ethereum.org/roadmap/scaling/) describes rollups as the central scaling method: they group transactions and send the results to Ethereum. The stake is that user cost falls without breaking the security link with the L1.
+**5. Rollups process transactions away from the main Ethereum network.** A rollup executes transactions off L1, then posts the necessary data and commitments to Ethereum in batches. [Ethereum.org](https://ethereum.org/roadmap/scaling/) explains the role of batching in scaling Ethereum. The aim is to lower costs for users while preserving the security link to L1 that distinguishes rollups from ordinary sidechains.
 
 **6. Blobs are a data corridor for rollups.** [EIP-4844](https://eips.ethereum.org/EIPS/eip-4844) introduced blob transactions, packets of data not accessible to EVM execution but available to verify rollups. The EIP specifies a target of about **0.375 MB per block** and a limit of about **0.75 MB** in this stopgap toward full sharding. Blobs cost less than calldata because they are not kept indefinitely by execution.
 
@@ -281,11 +281,11 @@ The eighth risk is the illusion of economic finality. A transaction finalised on
 
 **Scenario 5: a confidence shock.** A large stablecoin, a bridge, a rollup, a tokenised fund or a systemic protocol suffers an incident. Institutional adoption slows, regulators harden, private infrastructures gain ground. Ethereum has already been through crises, but TradFi's entry raises the political cost of a failure.
 
-## 11. What must be understood in the end
+## 11. Why financial institutions are testing Ethereum for settlement
 
-Ethereum matters for TradFi for a simple reason: it turns settlement into a computing environment. In the historical rails, assets often circulate through messages, confirmations, reconciliations and separate settlements. On Ethereum, an asset can be a program, and a program can settle a transfer. This property is not enough to govern global finance, but it changes the terrain.
+Traditional financial institutions often exchange messages, confirm the terms of a trade and reconcile their records before settling it in a separate step. On Ethereum, the code that represents an asset can also carry out the transfer.
 
-Ethereum is not important because it would already be safer than a central bank, more compliant than a bank, faster than a database or more stable than a clearing house. It is important because it concentrates, in a public and liquid system, the experiments that traditional finance seeks to internalise: tokenisation, atomic settlement, collateral mobility, 24/7 markets, composability, auditability and account programming.
+Banks can study how these arrangements work on a public network where assets already trade. Among the features they want to adapt for their own use are tokenisation, atomic settlement, collateral transfers, 24/7 trading, interoperability between applications, audit trails and programmable accounts.
 
 The Ethereum roadmap tries to resolve a contradiction: keep a verifiable and decentralised L1, while serving a much larger economy. Rollups, blobs, PeerDAS, account abstraction, PBS and faster finality are answers to this contradiction. The technical details matter because they determine whether Ethereum stays a costly laboratory or becomes a settlement infrastructure usable at scale.
 

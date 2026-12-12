@@ -1,64 +1,513 @@
 ---
+import { getCollection } from 'astro:content';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
-const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
-const items = [
-  ['Signals', 'Which risk signals rose or fell across 1, 7 and 30-day windows.'],
-  ['Sources', 'Which source families became fresh, stale or unavailable.'],
-  ['Claims', 'Which claim-source relations were added, reviewed or corrected.'],
-  ['Models', 'Whether methodology or model files changed in the public surface.'],
-  ['Confidence', 'Whether the diff is usable or weakened by missing public history.'],
+import { editorialChangelog } from '../../../config/editorial.ts';
+import { editorialChangelogEn } from '../../../config/editorial-changelog-en.ts';
+import { signalNamesEn } from '../../../lib/signal-series-en.ts';
+import { serializeInlineScriptData } from '../../../lib/security.ts';
+import TrustBar from '../../../components/TrustBar.astro';
+import { datasetCreatorEntity } from '../../../config/entities.ts';
+import { sortGuides, sortPosts } from '../../../lib/agent-surface.ts';
+import { buildRiskDiffSurface } from '../../../lib/risk-diff.ts';
+
+const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
+
+function readRiskSnapshot() {
+  try {
+    return JSON.parse(readFileSync(join(process.cwd(), 'public/risk.json'), 'utf-8'));
+  } catch {
+    return null;
+  }
+}
+
+function formatDate(value?: string | null) {
+  if (!value) return 'n/a';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return 'n/a';
+  return date.toLocaleString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Paris',
+    timeZoneName: 'short',
+  });
+}
+
+function signed(value: number | null) {
+  if (value == null) return 'n/a';
+  return `${value > 0 ? '+' : ''}${value.toFixed(1)}`;
+}
+
+const posts = sortPosts(await getCollection('posts', ({ data }) => !data.draft));
+const guides = sortGuides(await getCollection('guides', ({ data }) => !data.draft));
+const diff = buildRiskDiffSurface(posts, guides, readRiskSnapshot());
+const selected = diff.windows.find((window) => window.window === '7d') ?? diff.windows[0];
+
+// Use the same records as /risk-diff/. Adding translated articles to the
+// calculation would count each publication twice and shift the sample.
+const translations = new Map((await getCollection('postsEn', ({ data }) => !data.draft))
+  .map(post => [post.data.sourceArticle, { title: post.data.title, url: `/en/analysis/${post.id}/` }] as const));
+
+function analysis(slug: string, title: string) {
+  return translations.get(slug) ?? { title: `${title} (in French)`, url: `/posts/${slug}/` };
+}
+
+const labels = new Map([
+  ['haut', 'High'], ['moyen', 'Moderate'], ['limité', 'Limited'],
+  ['fait', 'Fact'], ['estimation', 'Estimate'], ['inférence', 'Inference'], ['scénario', 'Scenario'],
+  ['article-published', 'Published'], ['article-revised', 'Revised'],
+  ['Très faible', 'Very low'], ['Faible', 'Low'], ['Modéré', 'Moderate'], ['Modérée', 'Moderate'],
+  ['Élevé', 'High'], ['Élevée', 'High'], ['Très élevé', 'Very high'], ['Critique', 'Critical'],
+  ['Extrême', 'Extreme'], ['Neutre', 'Neutral'], ['Tendu', 'Tight'], ['Vigilance', 'Watch'],
+]);
+
+function label(value?: string | null) {
+  return value ? labels.get(value) ?? value : 'n/a';
+}
+
+const periods = { '1d': 'Last 24 hours', '7d': 'Last 7 days', '30d': 'Last 30 days' };
+const indicatorNames = new Map(Object.entries(signalNamesEn).map(([key, value]) => [key, value.shortName]));
+const changes = new Map(editorialChangelog.map((entry, index) => [entry.title, editorialChangelogEn[index]]));
+
+function calendarDate(iso?: string | null, precision = 'day') {
+  if (!iso) return 'Date unavailable';
+  const date = new Date(iso);
+  if (!Number.isFinite(date.getTime())) return 'Date unavailable';
+  if (precision === 'year') return String(date.getUTCFullYear());
+  if (precision === 'quarter') return `Q${Math.floor(date.getUTCMonth() / 3) + 1} ${date.getUTCFullYear()}`;
+  return date.toLocaleDateString('en-GB', {
+    day: precision === 'month' ? undefined : 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
+  });
+}
+
+const additions = selected.claims.added.slice(0, 8).map(claim => ({
+  ...analysis(claim.articleSlug, claim.articleTitle),
+  kind: label(claim.kind),
+  date: claim.observationStart && claim.observationEnd && claim.temporalPrecision === 'range'
+    ? `${calendarDate(claim.observationStart)} to ${calendarDate(claim.observationEnd)}`
+    : claim.observationDate
+      ? calendarDate(claim.observationDate, claim.temporalPrecision)
+      : `Published ${calendarDate(claim.claimDate ?? claim.date)}`,
+}));
+
+const articles = selected.articles.map(article => ({
+  ...analysis(article.slug, article.title), date: article.date, type: label(article.type),
+}));
+const models = selected.models.modified.map(entry => changes.get(entry.title));
+
+const trustItems = [
+  { label: 'Historical readings', href: '/api/v1/signals/history.json' },
+  { label: 'Claims and sources', href: '/api/v1/claims.json' },
+  { label: 'Change feed', href: '/api/v1/changes.json' },
+  { label: 'Risk Diff JSON', href: '/api/v1/risk-diff.json' },
 ];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  '@id': `${site}/en/risk-diff/#dataset`,
+  name: 'l0g Risk Diff',
+  description:
+    'Changes in l0g risk indicators, source dates, claims, methods and publications over 24 hours, 7 days and 30 days.',
+  url: `${site}/en/risk-diff/`,
+  inLanguage: 'en',
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  isAccessibleForFree: true,
+  creator: datasetCreatorEntity,
+  temporalCoverage: `${selected.since}/${selected.until}`,
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: `${site}/api/v1/risk-diff.json`,
+    },
+  ],
+};
 ---
 
 <EnglishLayout
   title="Risk Diff"
   seoTitle="Risk Diff: track changes in l0g signals | l0g"
-  description="Risk Diff in English: what changed in l0g risk signals, sources, claims, models and confidence across public time windows."
+  description="Compare changes in l0g risk indicators over 24 hours, 7 days and 30 days. Check the underlying sources, editorial reviews and confidence scores."
   alternateLinks={[
-    { hreflang: 'en', href: `${SITE}/en/risk-diff/` },
-    { hreflang: 'fr', href: `${SITE}/risk-diff/` },
-    { hreflang: 'x-default', href: `${SITE}/risk-diff/` },
+    { hreflang: 'fr', href: new URL('/risk-diff/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/risk-diff/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/risk-diff/', Astro.site).toString() },
   ]}
 >
-  <article class="risk-page rise" data-pagefind-body>
-    <p class="mono-label glow" style="color: var(--color-signal)">// risk diff</p>
-    <h1 class="risk-title font-display glow">What changed in the risk picture?</h1>
-    <p class="risk-lede">
-      Risk Diff is the change layer of l0g. It does not pretend to know the future; it compares public frames and explains what moved:
-      signals, sources, claims, model files, related articles and the confidence of the comparison itself.
-    </p>
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
 
-    <div class="risk-links" data-pagefind-ignore>
-      <a href="/api/v1/risk-diff.json">risk-diff.json</a>
-      <a href="/risk-diff/">French live page</a>
-      <a href="/en/black-box/">Black Box</a>
-      <a href="/en/api/">API documentation</a>
-    </div>
+  <article class="risk-diff rise" data-pagefind-body>
+    <section class="rd-hero">
+      <p class="mono-label glow">// risk diff</p>
+      <h1 class="rd-title font-display glow">Changes in risk indicators</h1>
+      <p class="rd-lede">
+        Compare the latest readings with those available a day, a week and a month earlier.
+        The confidence score reflects how much evidence supports each comparison.
+        The seven-day breakdown below shows which indicators moved and how recent the source data is.
+      </p>
+      <TrustBar items={trustItems} ariaLabel="Download the underlying data" />
+      <div class="rd-links">
+        <a href="/risk-diff/" hreflang="fr">French edition</a>
+        <a href="/en/black-box/">Black Box</a>
+        <a href="/en/api/">API documentation</a>
+        <a href="/en/methodology/">Methodology</a>
+      </div>
+    </section>
 
-    <section class="risk-grid" aria-label="Risk Diff fields">
-      {items.map(([title, text]) => (
-        <article class="risk-card">
-          <strong>{title}</strong>
-          <p>{text}</p>
+    <section class="rd-grid" aria-label="Comparison periods">
+      {diff.windows.map((window) => (
+        <article class="rd-card">
+          <div class="rd-card-head">
+            <span class="mono-label">{window.window}</span>
+            <strong>{label(window.confidence.label)}</strong>
+          </div>
+          <h2>{periods[window.window]}</h2>
+          <p>
+            <time datetime={window.since}>{formatDate(window.since)}</time>
+            <span> → </span>
+            <time datetime={window.until}>{formatDate(window.until)}</time>
+          </p>
+          <div class="rd-metrics">
+            <span><b>{window.signalMoves.rising.length}</b> rising</span>
+            <span><b>{window.signalMoves.falling.length}</b> falling</span>
+            <span><b>{window.sources.newData.length}</b> updated sources</span>
+            <span><b>{window.claims.counts.added}</b> claims</span>
+          </div>
+          <div class="rd-confidence">
+            <span style={`width:${window.confidence.score}%`}></span>
+          </div>
+          <em>Confidence {window.confidence.score}/100</em>
         </article>
       ))}
     </section>
 
-    <p class="risk-note">
-      Missing history is not filled in. If l0g cannot replay a date, the gap remains visible. That rule matters more than a smooth chart.
-    </p>
+    <section class="rd-section">
+      <p class="mono-label glow">// Rising indicators over seven days</p>
+      <div class="rd-list">
+        {selected.signalMoves.rising.length ? selected.signalMoves.rising.map((move) => (
+          <a class="rd-row up" href={move.methodology?.replace('/methodologie/', '/en/methodology/') ?? move.source ?? '/en/methodology/'}>
+            <span>{indicatorNames.get(move.instrument) ?? move.label}</span>
+            <strong>{signed(move.delta)}</strong>
+            <em>{label(move.baseline?.level)} → {label(move.current?.level)}</em>
+          </a>
+        )) : <p class="rd-empty">No comparable indicator rose by more than half a point over seven days.</p>}
+      </div>
+    </section>
+
+    <section class="rd-section">
+      <p class="mono-label glow">// Falling indicators over seven days</p>
+      <div class="rd-list">
+        {selected.signalMoves.falling.length ? selected.signalMoves.falling.map((move) => (
+          <a class="rd-row down" href={move.methodology?.replace('/methodologie/', '/en/methodology/') ?? move.source ?? '/en/methodology/'}>
+            <span>{indicatorNames.get(move.instrument) ?? move.label}</span>
+            <strong>{signed(move.delta)}</strong>
+            <em>{label(move.baseline?.level)} → {label(move.current?.level)}</em>
+          </a>
+        )) : <p class="rd-empty">No comparable indicator fell by more than half a point over seven days.</p>}
+      </div>
+    </section>
+
+    <section class="rd-split">
+      <div class="rd-panel">
+        <p class="mono-label glow">// Updated sources</p>
+        <ul>
+          {selected.sources.newData.length ? selected.sources.newData.map((source) => (
+            <li>
+              <strong>{source.name}</strong>
+              <span>Metrics: {source.metrics ?? 'n/a'} · Latest data: {formatDate(source.latestDate)}</span>
+            </li>
+          )) : <li>No Debt Risk source reported data dated within these seven days.</li>}
+        </ul>
+      </div>
+      <div class="rd-panel">
+        <p class="mono-label glow">// Outdated or undated sources</p>
+        <ul>
+          {selected.sources.stale.length ? selected.sources.stale.map((source) => (
+            <li>
+              <strong>{source.name}</strong>
+              <span>{source.latestDate ? `${source.ageDays} days old` : 'Date unavailable'}</span>
+            </li>
+          )) : <li>Every dated observation meets the freshness criteria.</li>}
+          {selected.sources.futureDated.length ? (
+            <li>
+              <strong>Excluded forecasts</strong>
+              <span>{selected.sources.futureDated.map((source) => source.name).join(', ')}</span>
+            </li>
+          ) : null}
+        </ul>
+      </div>
+    </section>
+
+    <section class="rd-split">
+      <div class="rd-panel">
+        <p class="mono-label glow">// New claims</p>
+        <ul>
+          {additions.length ? additions.map((claim) => (
+            <li>
+              <a href={claim.url}>{claim.title}</a>
+              <span>{claim.kind} · {claim.date}</span>
+            </li>
+          )) : <li>No new claims were recorded during these seven days.</li>}
+        </ul>
+      </div>
+      <div class="rd-panel">
+        <p class="mono-label glow">// Corrections and reviews</p>
+        <ul>
+          {selected.claims.corrected.length ? selected.claims.corrected.slice(0, 8).map((claim) => (
+            <li>
+              <strong>{claim.claimId}</strong>
+              <span>{label(claim.kind)} · {formatDate(claim.reviewedAt)}</span>
+            </li>
+          )) : <li>No corrections were recorded during these seven days.</li>}
+          {selected.claims.counts.reviewedInWindow ? (
+            <li>
+              <strong>Claims reviewed: {selected.claims.counts.reviewedInWindow}</strong>
+              <span>We count reviews separately from corrections.</span>
+            </li>
+          ) : null}
+        </ul>
+      </div>
+    </section>
+
+    <section class="rd-split">
+      <div class="rd-panel">
+        <p class="mono-label glow">// Changes to models and methods</p>
+        <ul>
+          {models.length ? models.map((model) => (
+            <li>
+              <a href={model ? `/en/editorial-changelog/#${model.id}` : '/en/editorial-changelog/'}>{model?.title ?? 'Editorial change'}</a>
+              <span>{model?.summary}</span>
+            </li>
+          )) : <li>No changes to models or methods appear in the public record for these seven days.</li>}
+        </ul>
+      </div>
+      <div class="rd-panel">
+        <p class="mono-label glow">// Published and revised articles</p>
+        <ul>
+          {articles.length ? articles.map((article) => (
+            <li>
+              <a href={article.url}>{article.title}</a>
+              <span>{article.type} · {formatDate(article.date)}</span>
+            </li>
+          )) : <li>No articles were published or updated during these seven days.</li>}
+        </ul>
+      </div>
+    </section>
+
+    <section class="rd-section rd-note">
+      <p class="mono-label glow">// How to read the comparison</p>
+      <ul>
+        <li>Model changes cover published articles, guides and methodology notes. The public record does not track individual lines of calculation code.</li>
+        <li>Each comparison uses the latest reading on or before the start date. Gaps in the baseline or changes in method rule out a comparison. Only moves greater than half a point in either direction appear above.</li>
+        <li>Debt Risk uses dates from published snapshots. A source counts as stale if its latest data is more than 45 days old or undated.</li>
+        <li>Dates after the snapshot count as forecasts and are excluded from updates.</li>
+        <li>Claim dates come from the observation or publication dates recorded in claims.json. Reviews and corrections use the review date.</li>
+        <li>Article dates refer to the French originals. Links open the English editions where available. The comparison counts up to 18 new claims per period and lists up to eight here.</li>
+      </ul>
+    </section>
   </article>
 </EnglishLayout>
 
 <style>
-  .risk-title { margin-top: .8rem; max-width: 54rem; font-size: clamp(2.05rem, 5vw, 3.9rem); line-height: 1.02; }
-  .risk-lede { margin-top: 1.15rem; max-width: 48rem; color: var(--color-paper); font-size: 1.05rem; line-height: 1.7; }
-  .risk-links { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.3rem; }
-  .risk-links a { border: 1px solid var(--color-line); border-radius: 999px; padding: .4rem .65rem; color: var(--color-signal); font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; text-decoration: none; }
-  .risk-grid { display: grid; gap: .9rem; margin-top: 2rem; }
-  .risk-card { border: 1px solid var(--color-line); border-radius: 10px; padding: 1rem; background: color-mix(in srgb, var(--color-surface) 64%, transparent); }
-  .risk-card strong { color: var(--color-bright); }
-  .risk-card p, .risk-note { color: var(--color-muted); line-height: 1.6; }
-  .risk-note { margin-top: 1.5rem; max-width: 44rem; }
-  @media (min-width: 760px) { .risk-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .risk-diff {
+    max-width: 1120px;
+    overflow-wrap: anywhere;
+  }
+
+  .rd-hero {
+    padding: 2rem 0 1rem;
+  }
+
+  .rd-title {
+    margin-top: .8rem;
+    max-width: 900px;
+    font-size: clamp(2.1rem, 5vw, 4rem);
+    line-height: .96;
+    letter-spacing: 0;
+  }
+
+  .rd-lede {
+    margin-top: 1.2rem;
+    max-width: 760px;
+    color: var(--color-paper);
+    font-size: 1.05rem;
+    line-height: 1.7;
+  }
+
+  .rd-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .65rem;
+    margin-top: 1rem;
+  }
+
+  .rd-links a,
+  .rd-row,
+  .rd-card,
+  .rd-panel {
+    border: 1px solid var(--color-line);
+    border-radius: 8px;
+    background: color-mix(in srgb, var(--color-surface) 64%, transparent);
+  }
+
+  .rd-links a {
+    padding: .45rem .65rem;
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .rd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .rd-card {
+    padding: 1rem;
+  }
+
+  .rd-card-head,
+  .rd-metrics,
+  .rd-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+  }
+
+  .rd-card-head strong {
+    color: var(--color-amber);
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    text-transform: uppercase;
+  }
+
+  .rd-card h2 {
+    margin: .8rem 0 .2rem;
+    color: var(--color-bright);
+    font-size: 1.15rem;
+  }
+
+  .rd-card p,
+  .rd-card em,
+  .rd-empty,
+  .rd-panel span,
+  .rd-note li {
+    color: var(--color-muted);
+  }
+
+  .rd-metrics {
+    flex-wrap: wrap;
+    margin-top: .9rem;
+    justify-content: flex-start;
+  }
+
+  .rd-metrics span {
+    min-width: 7.5rem;
+    color: var(--color-paper);
+    font-family: var(--font-mono);
+    font-size: .75rem;
+  }
+
+  .rd-metrics b {
+    color: var(--color-signal);
+  }
+
+  .rd-confidence {
+    height: 4px;
+    margin-top: 1rem;
+    background: var(--color-surface-2);
+    overflow: hidden;
+  }
+
+  .rd-confidence span {
+    display: block;
+    height: 100%;
+    background: var(--color-signal);
+  }
+
+  .rd-section,
+  .rd-split {
+    margin-top: 2.2rem;
+  }
+
+  .rd-list {
+    display: grid;
+    gap: .65rem;
+    margin-top: .8rem;
+  }
+
+  .rd-row {
+    min-height: 3.6rem;
+    padding: .8rem 1rem;
+    text-decoration: none;
+  }
+
+  .rd-row span,
+  .rd-panel strong,
+  .rd-panel a {
+    color: var(--color-bright);
+  }
+
+  .rd-row strong {
+    color: var(--color-signal);
+    font-family: var(--font-mono);
+  }
+
+  .rd-row.down strong {
+    color: var(--color-accent);
+  }
+
+  .rd-split {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .rd-panel {
+    padding: 1rem;
+  }
+
+  .rd-panel ul,
+  .rd-note ul {
+    margin: .8rem 0 0;
+    padding-left: 1.1rem;
+  }
+
+  .rd-panel li {
+    margin-top: .55rem;
+  }
+
+  .rd-panel span {
+    display: block;
+    margin-top: .15rem;
+    font-size: .88rem;
+  }
+
+  .rd-note {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.2rem;
+  }
+
+  @media (max-width: 860px) {
+    .rd-grid,
+    .rd-split {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rd-row {
+      align-items: flex-start;
+      flex-direction: column;
+    }
+  }
 </style>

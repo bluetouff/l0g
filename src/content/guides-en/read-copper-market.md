@@ -15,13 +15,13 @@ draft: false
 
 ## Dr. Copper, barometer of the economy
 
-The nickname [Dr. Copper](/glossaire/dr-copper/) comes from a simple intuition: because copper goes into almost every industrial chain, its demand tracks the economic cycle, and its price often anticipates turning points before official indicators. When global industry accelerates, copper rises; when it slows, copper falls. For a long time, following copper meant taking the pulse of growth, Chinese growth in particular.
+The nickname [Dr. Copper](/en/glossary/dr-copper/) comes from a simple intuition: because copper goes into almost every industrial chain, its demand tracks the economic cycle, and its price often anticipates turning points before official indicators. When global industry accelerates, copper rises; when it slows, copper falls. For a long time, following copper meant taking the pulse of growth, Chinese growth in particular.
 
-That reading still holds, but it is now blurred by a second, more structural force. The electrification of the economy is intensely copper-hungry: an electric vehicle contains about three to four times more than a combustion car, a wind or solar farm far more than a conventional plant, and the rise of data centers for artificial intelligence adds new demand for cabling and transformers. Copper is no longer just the thermometer of the cycle, it is also the bet on the energy transition. These two engines, cyclical and structural, can pull the same way or contradict each other, which complicates the reading.
+Copper still responds to the business cycle. Electrification also creates demand that can outlast an industrial slowdown. An electric vehicle uses about three to four times as much copper as a car with a combustion engine. Wind and solar farms use far more than conventional power plants, and AI data centers need copper for cabling and transformers. When these forces pull in opposite directions, a change in the copper price can be hard to interpret.
 
 ## Where the price is set: London, New York, Shanghai
 
-The world price of copper is set first at the [London Metal Exchange](/glossaire/london-metal-exchange/), the LME, the base-metals exchange. It quotes a cash price and a three-month price, and runs a network of approved warehouses whose stocks are watched as a tightness barometer: dwindling stocks signal a tight physical market. Alongside the LME, two other venues matter: New York's [COMEX](/glossaire/comex/), the US benchmark, and Shanghai's SHFE, a mirror of Chinese demand. In normal times, these three prices move together, give or take gaps that reflect transport and taxes.
+The world price of copper is set first at the [London Metal Exchange](/en/glossary/london-metal-exchange/), the LME, the base-metals exchange. It quotes a cash price and a three-month price, and runs a network of approved warehouses whose stocks are watched as a tightness barometer: dwindling stocks signal a tight physical market. Alongside the LME, two other venues matter: New York's [COMEX](/en/glossary/comex/), the US benchmark, and Shanghai's SHFE, a mirror of Chinese demand. In normal times, these three prices move together, give or take gaps that reflect transport and taxes.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 290" role="img" aria-label="The refined copper deficit expected in 2026 by institution" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -49,7 +49,7 @@ This neat three-price balance shattered in 2025. The reason is not geological, i
 
 ## The 2026 split: the tariff that cuts the price in two
 
-In 2025, Washington invoked [Section 232](/glossaire/section-232/) of its trade law, the one that allows tariffs on imports deemed a threat to national security, to target copper. The announcement of a coming tariff triggered a rush: traders front-loaded cargoes to the United States before it took effect, swelling COMEX stocks to a record of about 650,000 tonnes and pushing the New York price well above the London one.
+In 2025, Washington invoked [Section 232](/en/glossary/section-232/) of its trade law, the one that allows tariffs on imports deemed a threat to national security, to target copper. The announcement of a coming tariff triggered a rush: traders front-loaded cargoes to the United States before it took effect, swelling COMEX stocks to a record of about 650,000 tonnes and pushing the New York price well above the London one.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 290" role="img" aria-label="The price gap between New York's COMEX and London's LME" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -77,11 +77,11 @@ This split is instructive. It reminds us that copper is not a single price but a
 
 Beneath the price turbulence, the underlying constraint is geological and slow. Copper mine production is concentrated in a few countries, Chile, Peru, the Democratic Republic of Congo, Indonesia, exposed to political, social and climatic hazards. Opening a new mine takes ten to twenty years from discovery to first production, which leaves supply unable to respond quickly to a demand shock. And the grade of the ore mined is trending down: more and more rock must be moved for the same amount of metal, raising costs and energy and water use.
 
-In 2026, these fragilities materialized as disruptions across several major producers, feeding the expected deficit. We described these tensions, worsened by cyclical factors such as the Strait of Hormuz and El Niño, in our article on [the copper shortage](/posts/cuivre-shortage-ormuz-el-nino-2026/). Copper supply cannot be decreed; it is built over a decade, and the world did not invest enough in the last one.
+In 2026, these fragilities materialized as disruptions across several major producers, feeding the expected deficit. We described these tensions, worsened by cyclical factors such as the Strait of Hormuz and El Niño, in our article on [the copper shortage](/en/analysis/copper-shortage-hormuz-el-nino/). Copper supply cannot be decreed; it is built over a decade, and the world did not invest enough in the last one.
 
 ## The smelters' signal: TC/RCs
 
-There is a leading tightness indicator that insiders watch closely, invisible to the public: [TC/RCs](/glossaire/tc-rc/), treatment and refining charges. These are the sums smelters charge mines to turn copper concentrate, the crushed and enriched rock that leaves the mine, into usable refined metal. Their level tells the balance of power between mines and smelters.
+There is a leading tightness indicator that insiders watch closely, invisible to the public: [TC/RCs](/en/glossary/tc-rc/), treatment and refining charges. These are the sums smelters charge mines to turn copper concentrate, the crushed and enriched rock that leaves the mine, into usable refined metal. Their level tells the balance of power between mines and smelters.
 
 When concentrate is plentiful, smelters hold the upper hand and charge dearly: TC/RCs are high. When concentrate grows scarce, smelters fight to secure supply and cut their charges, sometimes to the point of working at a loss. In 2025-2026, TC/RCs fell into negative territory, an unheard-of sustained event: a sign of concentrate scarcity at the source, coupled with smelter overcapacity, notably Chinese. It is one of the most reliable signals that copper tightness truly comes from deep in the mine, not just from trading floors.
 
@@ -117,7 +117,7 @@ One analyst's caveat, so as not to slip into the tale of the inevitable super-cy
 
 ## Reading the copper market in practice
 
-Reading copper means combining several dials. The LME price and curve give the world reference, and the slope, [contango](/glossaire/contango/) or [backwardation](/glossaire/backwardation/), says whether the market is abundant or tight in the near term. Warehouse stocks at the LME, COMEX and SHFE measure physical availability. The COMEX-LME gap, now, reveals the effect of the US tariff more than the fundamental balance, a trap to avoid. TC/RCs signal tightness at the source, at the concentrate level. And Chinese demand data, imports and activity, remain the leading cyclical driver.
+Reading copper means combining several dials. The LME price and curve give the world reference, and the slope, [contango](/en/glossary/contango/) or [backwardation](/en/glossary/backwardation/), says whether the market is abundant or tight in the near term. Warehouse stocks at the LME, COMEX and SHFE measure physical availability. The COMEX-LME gap, now, reveals the effect of the US tariff more than the fundamental balance, a trap to avoid. TC/RCs signal tightness at the source, at the concentrate level. And Chinese demand data, imports and activity, remain the leading cyclical driver.
 
 One last caution about the famous Dr. Copper signal. Copper remains a valuable barometer of industry, but its message is now distorted: by tariff-related flows, by electrification demand that partly disconnects it from the short cycle, and by financial positions on COMEX. Rising copper no longer necessarily means the economy is accelerating; it may reflect a mine shortage, tariff stockpiling or a bet on the transition. The doctor still examines the world economy, but its diagnosis must now be read with more caution than before.
 
@@ -127,6 +127,6 @@ One last caution about the famous Dr. Copper signal. Copper remains a valuable b
 - [London Metal Exchange, copper price and stocks](https://www.lme.com/en/metals/non-ferrous/lme-copper): the world reference for price and warehouses.
 - Goldman Sachs Research and ING, analyses of the US tariff (Section 232) impact on the COMEX-LME gap, 2026.
 - Morgan Stanley, J.P. Morgan and ICSG, estimates of the refined copper market deficit in 2026 (150,000 to 600,000 tonnes).
-- l0g, [Copper: the shortage arriving via Hormuz and El Niño](/posts/cuivre-shortage-ormuz-el-nino-2026/).
+- l0g, [Copper: the shortage arriving via Hormuz and El Niño](/en/analysis/copper-shortage-hormuz-el-nino/).
 - Related guides: [Reading the gold market](/en/guides/read-gold-market/), [Reading the uranium market](/en/guides/read-uranium-market/) and [Reading the oil market](/en/guides/read-oil-market/).
 </content>

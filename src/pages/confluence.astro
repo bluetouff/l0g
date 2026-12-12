@@ -1,10 +1,22 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EnglishGuidesLayout from '../layouts/EnglishGuidesLayout.astro';
+
+interface Props { english?: boolean; }
+const { english = false } = Astro.props;
+const Layout = english ? EnglishGuidesLayout : BaseLayout;
+const t = (fr: string, en: string) => english ? en : fr;
+const method = t('/methodologie/13flow/', '/en/methodology/13flow/');
 ---
 
-<BaseLayout
-  title="Confluence 13F x Form 4"
-  description="Les titres où fonds et dirigeants achètent dans la même fenêtre, repris de 13FLOW avec dates de récupération, état du cache et limites de fraîcheur EDGAR."
+<Layout
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/confluence/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/confluence/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/confluence/', Astro.site).toString() },
+  ]}
+  title={t("Confluence 13F x Form 4", "13F and Form 4 overlap")}
+  description={t("Les titres où fonds et dirigeants achètent dans la même fenêtre, repris de 13FLOW avec dates de récupération, état du cache et limites de fraîcheur EDGAR.", "See which stocks attract both institutional investors and corporate insiders. Compare 13FLOW rankings, filing revisions and SEC source dates.")}
   sidebar={false}
 >
   <section>
@@ -13,17 +25,13 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       13F <span style="color: var(--color-accent)">&times;</span> Form 4
     </h1>
     <p class="mt-4 max-w-2xl text-paper">
-      Les titres où deux populations indépendantes misent dans le même sens : des fonds qui
-      accumulent (déclarations 13F) et des dirigeants qui achètent leurs propres actions
-      (Form 4). Classement repris de{' '}
+      {t("Les titres où deux populations indépendantes misent dans le même sens : des fonds qui accumulent (déclarations 13F) et des dirigeants qui achètent leurs propres actions (Form 4). Classement repris de", "Which stocks are attracting both funds and company insiders? We compare increases in the holdings that funds report on Form 13F with purchases that insiders disclose on Form 4. We regularly update these rankings from")}{' '}
       <a href="https://13flow.eu" target="_blank" rel="noopener" class="link-term" style="color: var(--color-signal)">13FLOW</a>,
-      code <a href="https://github.com/bluetouff/13flow" target="_blank" rel="noopener" class="link-term" style="color: var(--color-signal)">public</a>,
-      interrogé périodiquement par l0g. L'heure affichée date la dernière récupération réussie,
-      pas nécessairement une nouvelle publication SEC EDGAR. Détail du calcul sur la{' '}
-      <a href="/methodologie/13flow/" class="link-term" style="color: var(--color-signal)">fiche méthodologique 13FLOW</a>.
+      {t("code", "which publishes its")}{' '}<a href="https://github.com/bluetouff/13flow" target="_blank" rel="noopener" class="link-term" style="color: var(--color-signal)">{t("public", "source code")}</a>{t(", interrogé périodiquement par l0g. L'heure affichée date la dernière récupération réussie, pas nécessairement une nouvelle publication SEC EDGAR. Détail du calcul sur la", ". The timestamp below records when l0g last retrieved the data. A successful update can include previously published EDGAR filings. For details, see the")}{' '}
+      <a href={method} class="link-term" style="color: var(--color-signal)">{t("fiche méthodologique 13FLOW", "13FLOW methodology")}</a>.
     </p>
     <p class="mono-label mt-3 text-muted conf-provenance" data-conf-updated>
-      Fraîcheur et provenance en cours de contrôle…
+      {t("Fraîcheur et provenance en cours de contrôle…", "Checking the source and date of the latest figures…")}
     </p>
   </section>
 
@@ -35,76 +43,62 @@ import BaseLayout from '../layouts/BaseLayout.astro';
           <th class="sortable text-left"  data-key="ticker"   data-type="str">ticker</th>
           <th class="sortable text-left"  data-key="score"    data-type="num" data-active="desc">score</th>
           <th class="text-left">quadrant</th>
-          <th class="sortable text-right" data-key="funds"    data-type="num">fonds +</th>
-          <th class="sortable text-right" data-key="trimming" data-type="num">fonds -</th>
-          <th class="sortable text-right" data-key="insiders" data-type="num">initiés</th>
+          <th class="sortable text-right" data-key="funds"    data-type="num">{t("fonds +", "funds +")}</th>
+          <th class="sortable text-right" data-key="trimming" data-type="num">{t("fonds -", "funds -")}</th>
+          <th class="sortable text-right" data-key="insiders" data-type="num">{t("initiés", "insiders")}</th>
           <th class="sortable text-right" data-key="csuite"   data-type="num">c-suite</th>
-          <th class="sortable text-right" data-key="age"      data-type="num">âge moy. (j)</th>
+          <th class="sortable text-right" data-key="age"      data-type="num">{t("âge moy. (j)", "avg. age (days)")}</th>
         </tr>
       </thead>
       <tbody data-conf-body>
-        <tr><td colspan="9" class="px-3 py-6 text-center text-muted">Chargement…</td></tr>
+        <tr><td colspan="9" class="px-3 py-6 text-center text-muted">{t("Chargement…", "Loading…")}</td></tr>
       </tbody>
     </table>
   </div>
 
   <p class="mt-4 max-w-2xl text-xs leading-relaxed text-muted" data-pagefind-ignore>
-    Fonds + : nombre de fonds suivis qui accumulent le titre. Fonds - : qui allègent.
-    Initiés : dirigeants ayant acheté au prix du marché sur la fenêtre, dont c-suite (PDG,
-    directeur financier...). Âge moyen : ancienneté moyenne des achats d'initiés, en jours
-    (plus c'est bas, plus le signal est frais). Un score élevé n'implique pas une conviction :
-    le quadrant qualifie la nature du signal, le score son intensité.
+    {t("Fonds + : nombre de fonds suivis qui accumulent le titre. Fonds - : qui allègent. Initiés : dirigeants ayant acheté au prix du marché sur la fenêtre, dont c-suite (PDG, directeur financier...). Âge moyen : ancienneté moyenne des achats d'initiés, en jours (plus c'est bas, plus le signal est frais). Un score élevé n'implique pas une conviction : le quadrant qualifie la nature du signal, le score son intensité.", "The two fund columns count managers who increased (+) or reduced (-) their holdings. Insiders are company officials who bought shares on the open market during the period. The C-suite column counts senior executives among them, such as the CEO or CFO. Average age shows how many days have passed since these purchases, on average. The quadrant describes the pattern of buying and selling. The score measures its strength, so a high score can reflect selling as well as buying.")}
   </p>
   <p class="mt-3 text-xs" style="color: var(--color-accent)" data-pagefind-ignore>
-    Ceci n'est pas un conseil en investissement.
+    {t("Ceci n'est pas un conseil en investissement.", "This is not investment advice.")}
   </p>
 
   <section class="filing-journal mt-10" aria-labelledby="filing-journal-title" data-filing-events>
-    <p class="mono-label text-muted">// mémoire des déclarations</p>
-    <h2 id="filing-journal-title" class="mt-3 font-display text-2xl">Ce qui a changé dans les 13F</h2>
+    <p class="mono-label text-muted">{t("// mémoire des déclarations", "// filing history")}</p>
+    <h2 id="filing-journal-title" class="mt-3 font-display text-2xl">{t("Historique des révisions 13F", "Changes to 13F filings")}</h2>
     <p class="mt-3 max-w-2xl text-paper">
-      Un amendement peut compléter ou remplacer une déclaration. Ce journal conserve
-      les états observés par 13FLOW, leurs sources SEC et la date de réception par l0g.
-      Ouvrez une observation pour comparer l'avant et l'après.
+      {t("Un amendement peut compléter ou remplacer une déclaration. Ce journal conserve les états observés par 13FLOW, leurs sources SEC et la date de réception par l0g. Ouvrez une observation pour comparer l'avant et l'après.", "An amendment can add holdings to an existing filing or replace it. Open an entry to compare the versions 13FLOW recorded, check the original SEC filings and see when l0g received each update.")}
     </p>
     <p class="mt-3 text-xs leading-relaxed text-muted">
-      Le journal commence à son installation. Un « état initial » décrit les données
-      présentes à cette date ; il ne reconstitue pas ce que l0g savait auparavant.
-      Les dates de déclaration ne sont pas des dates de transaction. Une composition
-      complète ne garantit ni la qualité globale du fonds ni l'intérêt d'un investissement.
+      {t("Le journal commence à son installation. Un « état initial » décrit les données présentes à cette date ; il ne reconstitue pas ce que l0g savait auparavant. Les dates de déclaration ne sont pas des dates de transaction. Une composition complète ne garantit ni la qualité globale du fonds ni l'intérêt d'un investissement.", "The log starts on the day tracking began. The first entry records the holdings available then. Earlier versions may be missing. Filing dates differ from trading dates. Even a complete record tells you little about the quality of a fund or whether to invest.")}
     </p>
     <div data-pagefind-ignore>
-      <p class="mt-4 text-xs leading-relaxed text-muted" role="status" data-filing-status>Journal en cours de lecture…</p>
+      <p class="mt-4 text-xs leading-relaxed text-muted" role="status" data-filing-status>{t("Journal en cours de lecture…", "Loading the filing history…")}</p>
       <div class="mt-4" data-filing-list></div>
     </div>
-    <noscript><p class="mt-3">Le journal dynamique nécessite JavaScript. Les exemples sourcés ci-dessous restent consultables.</p></noscript>
+    <noscript><p class="mt-3">{t("Le journal dynamique nécessite JavaScript. Les exemples sourcés ci-dessous restent consultables.", "Enable JavaScript to load the filing history. You can still read the examples below and check the original filings.")}</p></noscript>
   </section>
 
   <section class="mt-10" aria-labelledby="filing-examples-title">
-    <h2 id="filing-examples-title" class="font-display text-2xl">Deux amendements, deux lectures</h2>
+    <h2 id="filing-examples-title" class="font-display text-2xl">{t("Deux amendements, deux lectures", "Adding holdings or replacing a filing")}</h2>
     <p class="mt-3 max-w-2xl text-paper">
-      Ces exemples documentaires expliquent le traitement des révisions. Ils ne constituent
-      pas des observations historiques du nouveau journal.
+      {t("Ces exemples documentaires expliquent le traitement des révisions. Ils ne constituent pas des observations historiques du nouveau journal.", "These examples illustrate how 13FLOW handles amendments. They are separate from the filing history above.")}
     </p>
     <div class="filing-examples mt-4">
       <article class="filing-example">
-        <h3>JANA Partners : compléter</h3>
-        <p>Pour le trimestre clos le 31 mars 2026, l'amendement n° 1 coche
-          « adds new holdings entries ». Ces lignes s'ajoutent au dépôt initial :
-          ce dépôt partiel ne représente pas, à lui seul, le portefeuille déclaré du trimestre.</p>
-        <a class="link-term" href="https://www.sec.gov/Archives/edgar/data/1998597/000090266426002957/xslForm13F_X02/primary_doc.xml">Lire la couverture SEC de JANA</a>
+        <h3>{t("JANA Partners : compléter", "JANA Partners adds positions")}</h3>
+        <p>{t("Pour le trimestre clos le 31 mars 2026, l'amendement n° 1 coche « adds new holdings entries ». Ces lignes s'ajoutent au dépôt initial : ce dépôt partiel ne représente pas, à lui seul, le portefeuille déclaré du trimestre.", "In amendment 1 for the quarter ended 31 March 2026, JANA checked “adds new holdings entries”. Read those positions alongside the original filing to see the full portfolio reported for the quarter.")}</p>
+        <a class="link-term" href="https://www.sec.gov/Archives/edgar/data/1998597/000090266426002957/xslForm13F_X02/primary_doc.xml">{t("Lire la couverture SEC de JANA", "Read JANA’s SEC cover page")}</a>
       </article>
       <article class="filing-example">
-        <h3>Oaktree : remplacer</h3>
-        <p>Pour le même trimestre, l'amendement n° 2 coche « is a restatement ».
-          Sa table remplace la déclaration précédente ; additionner les deux tables
-          compterait à nouveau les positions reprises.</p>
-        <a class="link-term" href="https://www.sec.gov/Archives/edgar/data/949509/000094950926000004/xslForm13F_X02/primary_doc.xml">Lire la couverture SEC d'Oaktree</a>
+        <h3>{t("Oaktree : remplacer", "Oaktree replaces its filing")}</h3>
+        <p>{t("Pour le même trimestre, l'amendement n° 2 coche « is a restatement ». Sa table remplace la déclaration précédente ; additionner les deux tables compterait à nouveau les positions reprises.", "For the same quarter, Oaktree checked “is a restatement” in amendment 2. Its table replaces the previous one. Adding the two tables together would count some holdings twice.")}</p>
+        <a class="link-term" href="https://www.sec.gov/Archives/edgar/data/949509/000094950926000004/xslForm13F_X02/primary_doc.xml">{t("Lire la couverture SEC d'Oaktree", "Read Oaktree’s SEC cover page")}</a>
       </article>
     </div>
     <p class="mt-4 text-xs text-muted">
-      Règle de lecture : <a class="link-term" href="https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/frequently-asked-questions-about-form-13f">FAQ officielle SEC sur les amendements 13F</a>.
-      Voir aussi la <a class="link-term" href="/methodologie/13flow/">méthodologie 13FLOW</a>.
+      {t("Règle de lecture :", "Further reading ·")} <a class="link-term" href="https://www.sec.gov/rules-regulations/staff-guidance/division-investment-management-frequently-asked-questions/frequently-asked-questions-about-form-13f">{t("FAQ officielle SEC sur les amendements 13F", "SEC guidance on amendments to Form 13F")}</a>.
+      {t("Voir aussi la", "See also the")} <a class="link-term" href={method}>{t("méthodologie 13FLOW", "13FLOW methodology")}</a>.
     </p>
   </section>
 
@@ -189,8 +183,8 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 
     /* Numériques alignés à droite */
     .conf-table .num { text-align: right; font-variant-numeric: tabular-nums; }
-    .conf-table .cf-pos { color: #5ec98b; }   /* fonds + : accumulation */
-    .conf-table .cf-neg { color: #f5876b; }   /* fonds - : réduction */
+    .conf-table .cf-pos { color: #5ec98b; }   /* {t("fonds +", "funds +")} : accumulation */
+    .conf-table .cf-neg { color: #f5876b; }   /* {t("fonds -", "funds -")} : réduction */
     .conf-table .cf-sig { color: var(--color-bright); font-weight: 600; } /* initiés / c-suite actifs */
     .conf-table .cf-muted { color: var(--color-muted); }
 
@@ -201,4 +195,4 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     .conf-table .sortable[data-active]::after { content: " ↓"; }
     .conf-table .sortable[data-active="asc"]::after { content: " ↑"; }
   </style>
-</BaseLayout>
+</Layout>

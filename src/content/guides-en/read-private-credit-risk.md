@@ -13,7 +13,7 @@ draft: false
 
 *[Private credit](/en/glossary/credit-prive/) has become one of the largest blind spots in the financial system: roughly $1.3 trillion in the United States, more globally, lent outside public markets, without daily prices and with limited mandatory transparency. This guide does not predict a crash. It teaches how to read what the usual market data cannot show.*
 
-## What private credit is
+## How private lending works
 
 Private credit is lending made directly by nonbank asset managers to companies, usually without a public quote or active secondary market. The manager raises capital from investors, lends to companies, often middle-market borrowers, and holds the risk outside bank balance sheets.
 
@@ -45,7 +45,7 @@ Fourth: **liquidity mismatch**. Semi-liquid vehicles promise periodic redemption
 
 ## Vehicles: from readable to dangerous
 
-The wrapper matters. A listed [BDC](/glossaire/#bdc) trades on an exchange and files with the SEC: it is the most transparent form. A non-traded [BDC](/en/glossary/bdc/), whose assets have grown above **$200 billion**, offers periodic valuations and capped redemptions. Interval and evergreen funds operate similarly. A classic closed-end fund locks capital for years and does not pretend otherwise. The trap is the semi-liquid wrapper that sells illiquid credit as if it were nearly liquid.
+The wrapper matters. A listed [BDC](/en/glossary/bdc/) trades on an exchange and files with the SEC: it is the most transparent form. A non-traded [BDC](/en/glossary/bdc/), whose assets have grown above **$200 billion**, offers periodic valuations and capped redemptions. Interval and evergreen funds operate similarly. A classic closed-end fund locks capital for years and does not pretend otherwise. The trap is the semi-liquid wrapper that sells illiquid credit as if it were nearly liquid.
 
 ## The 2025-2026 stress sequence
 
@@ -57,7 +57,7 @@ The counterpoint matters. Losses remained contained, and Cliffwater's private de
 
 ## How to read the risk
 
-The good news: BDCs, listed and non-listed, file with the SEC on [EDGAR](/glossaire/#edgar). Read them for the four red flags. Measure PIK as a share of interest income. Watch interest coverage, non-accrual loans, NAV leverage and valuation methodology. Compare distributions with cash flows and redemption queues. Look for sector concentration, especially software, tech and AI-linked borrowers.
+The good news: BDCs, listed and non-listed, file with the SEC on [EDGAR](/en/glossary/edgar/). Read them for the four red flags. Measure PIK as a share of interest income. Watch interest coverage, non-accrual loans, NAV leverage and valuation methodology. Compare distributions with cash flows and redemption queues. Look for sector concentration, especially software, tech and AI-linked borrowers.
 
 Private credit should also be read against public [credit spreads](/en/guides/read-credit-spreads-oas/). Public credit reprices daily; private credit reprices slowly. When public spreads move sharply and private marks do not, the gap may be delayed recognition, not an opportunity.
 

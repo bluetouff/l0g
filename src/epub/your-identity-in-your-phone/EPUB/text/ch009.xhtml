@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><meta charset="utf-8" /><meta name="generator" content="l0g" /><title>A receipt for every request</title><link rel="stylesheet" type="text/css" href="../styles/stylesheet1.css" /></head><body epub:type="bodymatter"><section id="article-8"><p class="chapter-kicker">Chapter 8</p><h1>A receipt for every request</h1><p class="chapter-dek">Public registries, overasking alerts and failure logs: the future wallet should make those requesting your data auditable.</p><p class="chapter-meta">28 August 2026 · <a href="https://l0g.fr/en/analysis/your-identity-in-your-phone-8-your-identity-should-leave-you-a-receipt/">Read online</a></p><p><em>A company asks you to prove your identity. Today, you rarely see the exact list of data it registered an intention to request, the recorded purpose of the collection or the certificate proving that it is the service it claims to be. If the transaction fails, you often leave with a generic error and almost no evidence explaining the refusal.</em></p>
+<p><em>The European Digital Identity Wallet is designed to change part of that imbalance. The requester will have to register. The registry will have to be public and machine-readable. The wallet will have to compare the data requested with the data registered. Every transaction, including a failed one, will have to leave a log containing the service identity, the categories of data requested and the reason for failure.</em></p>
+<p><em>Those rules do not prove that the French system will execute them perfectly. They provide something more useful than a promise: a list of properties that can be tested.</em></p>
+<p><em>This is the eighth and final part of l0g’s investigation <strong>Your identity in your phone</strong>. Part one followed <a href="ch002.xhtml#article-1">the data and logs behind France Identité</a>. Part two measured <a href="ch003.xhtml#article-2">the practical cost of alternatives</a>. Part three examined <a href="ch004.xhtml#article-3">sovereignty under contract</a>. Part four followed <a href="ch005.xhtml#article-4">age becoming an access credential</a>. Part five tested <a href="ch006.xhtml#article-5">the day digital identity stops responding</a>. Part six followed <a href="ch007.xhtml#article-6">the bill behind a free proof</a>. Part seven measured <a href="ch008.xhtml#article-7">dependence on mobile platforms</a>.</em></p>
+<p><em><a href="https://l0g.fr/posts/votre-identite-dans-un-telephone-8-votre-identite-doit-vous-laisser-un-recu/">Read the original article in French</a>.</em></p>
+<h2 id="c8-key-points">Key points</h2>
+<ul>
+<li>From <strong>24 December 2026</strong>, every Member State must have at least one national registry of services using the wallet. The information must be available through a human-readable website and a common API that can be queried without authentication. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj">Implementing Regulation 2025/848</a>)</li>
+<li>The registry must publish the service identity, contact details, type of activity, data it intends to request and the declared purpose for each use. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj">Annex I to Regulation 2025/848</a>)</li>
+<li>Registration is not an administrative approval of the legal necessity of each field. Since the July 2026 amendment, some use information is collected automatically for transparency without a prior authorisation procedure. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1730/oj">Implementing Regulation 2026/1730</a>)</li>
+<li>The wallet must compare the request it receives with the attributes registered in the service certificate. If the request goes beyond them, it must clearly warn the user before any disclosure. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj">Implementing Regulation 2026/1731</a>)</li>
+<li>The user must explicitly approve an excessive request. Silence or pre-ticked boxes are not sufficient. The wallet policy then determines whether the request may continue, be limited or be rejected. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj">Regulation 2026/1731</a>)</li>
+<li>The wallet must log every transaction with a relying party, successful or not. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj">Implementing Regulation 2024/2979</a>)</li>
+<li>The log must at least contain the date and time, the service name and identifier, its Member State, the categories of data requested and presented and the reason for failure. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj">Article 9 of Regulation 2024/2979</a>)</li>
+<li>The wallet provider may access those logs, where access is necessary to provide wallet services, only with the user’s explicit prior consent. Their integrity, authenticity and confidentiality must be protected. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj">Regulation 2024/2979</a>)</li>
+<li>The EUDI dashboard must let the user view connected services and, where applicable, exchanged data, request erasure and report a suspicious request to the data protection authority. (<a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj">Regulation 2024/1183</a>)</li>
+<li>Member States must publish open, machine-readable statistics on valid wallets, accepting services, complaints, incidents preventing use, data breaches and affected users. (<a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj">Article 48a of Regulation 2024/1183</a>)</li>
+<li>Those obligations create a remarkable audit surface. They do not by themselves create automatic compensation after a lost grant, rejected signature or missed deadline.</li>
+<li>France Identité is already preparing three integration routes: direct OIDC, OID4VP for the EUDI Wallet and an interoperability Playground. (<a href="https://france-identite.gouv.fr/authentification-france-identite/">France Titres</a>)</li>
+<li>France Titres reports more than 4.5 million users and more than 80 signatories to its public-private memorandum. Those figures describe the current ecosystem, not a completed production EUDI wallet. (<a href="https://france-identite.gouv.fr/actualite/embarquer_avec_france_identite.html">France Identité</a>, <a href="https://france-identite.gouv.fr/actualite/memorandum_entente.html">memorandum</a>)</li>
+<li>The mobile source code is still described as forthcoming open source. The latest quantified accessibility audit found on the official website concerns a May 2025 pre-production build and classifies both iOS and Android apps as non-compliant. (<a href="https://france-identite.gouv.fr/securite-application/">Security</a>, <a href="https://france-identite.gouv.fr/accessibilite/">accessibility</a>)</li>
+</ul>
+<h2 id="c8-the-wallet-must-verify-the-party-verifying-you">The wallet must verify the party verifying you</h2>
+<p>The first reversal happens before any data is shared.</p>
+<p><a href="https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj">Implementing Regulation 2025/848</a> requires every Member State to establish at least one national registry of wallet-relying parties. A bank, public authority, insurer, operator or any other organisation wishing to receive EUDI proofs must register in the Member State where it is established.</p>
+<p>The registry is not meant to be an administrative file hidden from public view. Its content must be available online:</p>
+<pre><code class="language-text">through a national website readable by a person
+and
+through a common API readable by a machine
+</code></pre>
+<p>The API must use REST and JSON, be documented in OpenAPI 3, allow searches without authentication and return electronically signed or sealed responses. It must be able to return current information and the history of access and registration certificates. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj">Annex II to Regulation 2025/848</a>)</p>
+<p>Annex I requires, among other things, publication of:</p>
+<ul>
+<li>the official legal name and a user-friendly service name;</li>
+<li>legal identifiers and Member State of establishment;</li>
+<li>support contact details;</li>
+<li>the type of service provided;</li>
+<li>for each use, the data, attestations or attributes intended to be requested;</li>
+<li>a description of the intended use of those data;</li>
+<li>public or private status and any relevant entitlements;</li>
+<li>any intermediary acting for the service. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj">Regulation 2025/848</a>)</li>
+</ul>
+<p>Publication must not be confused with a government seal of approval. <a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1730/oj">Regulation 2026/1730</a> specifies that some information concerning contact details, service type, data requested and intended use is collected automatically for transparency without prior authorisation of its substance. The registry makes the declaration visible and usable by the wallet. It does not turn every registered collection into a necessary or lawful collection.</p>
+<p>Necessity remains subject to applicable law, the competent authority and, ultimately, the courts.</p>
+<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="The wallet verifies the service requesting data">
+<img src="../media/file20.svg" class="infographic-image" alt="A service registers, declares its intended uses and the data it plans to request, receives certificates, and the wallet compares each request with that declaration." />
+<figcaption>The registry makes the service declaration visible. The wallet must then compare that declaration with the request actually received. Sources: Implementing Regulations 2025/848, 2026/1730 and 2026/1731.</figcaption>
+</figure>
+<h2 id="c8-the-extra-data-point-must-trigger-a-warning">The extra data point must trigger a warning</h2>
+<p>The European framework does more than authenticate the service.</p>
+<p>Since <a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj">Implementing Regulation 2026/1731</a>, the wallet must compare the attestations, attributes and claims requested with those in the requester’s registration certificate.</p>
+<p>If the certificate cannot be validated because it is expired, revoked, malformed, issued by an untrusted provider or cannot be cryptographically verified, the wallet must warn that the relying party could not be validated. The request cannot be presented as successfully validated. The user must explicitly approve it; silence or a pre-ticked box is not sufficient. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj">Rule WRP-VALIDATION-02</a>)</p>
+<p>If the service asks for data not covered by its certificate, rule <code>WRP-OVERASKING-02</code> requires a clear warning before any disclosure. The message must identify that the requester is asking for more information than it registered. Approval must again be explicit. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj">Regulation 2026/1731</a>)</p>
+<p>The text does not impose one response to every mismatch. Based on risk analysis, security policy and applicable law, the wallet provider must decide whether the user may continue despite the warning, whether only the covered subset may be disclosed or whether the request must be rejected. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj">Rule WRP-OVERASKING-03</a>)</p>
+<p>There is a reason for that flexibility. Not every difference is necessarily fraud. A registration may be outdated, a new service may be incorrectly registered or an exceptional need may rely on another legal basis.</p>
+<p>It also creates a decisive design question:</p>
+<blockquote>
+<p><strong>Will the warning help the user understand the risk, or become another window everyone accepts to continue?</strong></p>
+</blockquote>
+<p>The investigation cannot answer until the French interface, wording, permitted choices, number of excessive requests and continuation rate after warnings are visible.</p>
+<h3>Pedagogical example, not an observed case</h3>
+<pre><code class="language-text">Registered use: opening an account
+Registered data: identity, adulthood, address
+
+Request actually received:
+identity, adulthood, address, diploma
+
+Expected result:
+warning before the diploma is disclosed
+</code></pre>
+<p>This example illustrates only the comparison required by law. It does not claim that a real bank asks for a diploma to open an account.</p>
+<h2 id="c8-every-transaction-must-leave-a-trace">Every transaction must leave a trace</h2>
+<p>The second safeguard is less visible but may matter more in a dispute.</p>
+<p><a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj">Article 9 of Implementing Regulation 2024/2979</a> requires the wallet to log every transaction with relying parties and other wallets, successful or not. Electronic signing and sealing are included.</p>
+<p>The log must contain at least:</p>
+<pre><code class="language-text">Date and time
+Service name and contact details
+Unique service identifier
+Member State of establishment
+Types of data requested
+Types of data presented
+Reason if the transaction did not complete
+</code></pre>
+<p>The provider must ensure the integrity, authenticity and confidentiality of that information. Reports sent to data protection authorities from the wallet must also be logged. Where provider access to logs is necessary to provide wallet services, it requires the user’s explicit prior consent. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj">Regulation 2024/2979</a>)</p>
+<p>The <a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj">amended eIDAS Regulation</a> also requires a common dashboard where users can see an up-to-date list of connected services and, where applicable, data exchanged. The same dashboard must make it easy to request erasure and report an allegedly unlawful or suspicious data request to the national data protection authority.</p>
+<p>The word “receipt” in this article is therefore functional. The law requires a log and dashboard. It does not necessarily promise a signed PDF with a predetermined evidential status in every type of litigation.</p>
+<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Information in an EUDI transaction log">
+<img src="../media/file21.svg" class="infographic-image" alt="The future EUDI log must record the service, the data requested and presented and the reason for failure, then feed a dashboard for erasure requests and reporting." />
+<figcaption>The fields shown are the minimum required by Article 9 of Regulation 2024/2979. The dashboard, erasure request and reporting functions come from the amended eIDAS Regulation.</figcaption>
+</figure>
+<h2 id="c8-the-log-that-protects-you-may-also-expose-you">The log that protects you may also expose you</h2>
+<p>A history containing a bank, hospital, university, employer, platform and public authority could reveal a substantial part of its holder’s life, even without the full detail of each file.</p>
+<p>That risk follows directly from the fields required in the log: service, date, time, data requested and data presented. This is an l0g risk analysis, not evidence that such a history will be centralised or already exploited. The Regulation instead requires confidentiality and restricts provider access to cases where it is necessary and the user has explicitly consented beforehand. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj">Regulation 2024/2979</a>)</p>
+<p>The French implementation should publicly answer four questions:</p>
+<pre><code class="language-text">Where is the log stored?
+Who can decrypt it?
+How long is it retained?
+What happens after a phone is lost or replaced?
+</code></pre>
+<p>EU law sets a baseline, while availability duration remains linked to Union and national law. France will therefore need to publish the exact retention policy, encryption method, any backup mechanism, migration route and process after device compromise. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj">Article 9(3) to (6) of Regulation 2024/2979</a>)</p>
+<p>The best system is not one that keeps no trace. Without a trace, the holder may be unable to prove a refusal or excessive request. The more demanding objective is <strong>a trace useful to the citizen, unreadable by actors who do not need it and deletable under a public rule.</strong></p>
+<p>Our investigation of <a href="https://l0g.fr/en/analysis/world-id-banking-proof-of-human/">World ID’s financial ambitions</a> examines evidence and remedies in a different setting. A technical credential still leaves the service responsible for its use and the records it retains. The EUDI rules discussed here do not automatically apply to that product.</p>
+<h2 id="c8-europe-is-creating-a-public-audit-api">Europe is creating a public audit API</h2>
+<p>The registry due on 24 December 2026 could become one of the most useful transparency surfaces in the project.</p>
+<p>The common API must let any requester, without prior authentication, search for an organisation, retrieve complete lists and consult public certificate information. Results must be electronically signed or sealed and the schema published in OpenAPI 3. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj">Annex II to Regulation 2025/848</a>)</p>
+<p>That makes it possible to build an independent observatory without collecting user identities.</p>
+<p>As of 28 August 2026, l0g did not identify a French production registry meeting those specifications in the official pages reviewed. This is not evidence of delay: Regulation 2025/848 applies from 24 December 2026. It simply defines what must be findable at that deadline.</p>
+<h2 id="c8-l0g-tool-audit-an-identity-request">l0g tool: <strong>Audit an identity request</strong></h2>
+<p>The tool below queries neither the French registry, which has not yet been published, nor any personal data. It locally compares categories declared in a certificate with those requested by a transaction, checks the service-identity evidence and audits the receipt’s minimum fields. Enter category names only, never personal values.</p>
+<blockquote>
+<p><strong>Companion tool.</strong> <a href="https://l0g.fr/en/tools/who-asks-for-what/">Who asks for what?</a> compares what a service says it needs with the information it requests and checks the fields on your receipt.</p>
+</blockquote>
+<h2 id="c8-incidents-must-become-public-data-too">Incidents must become public data too</h2>
+<p>The new <a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj">Article 48a of eIDAS</a> requires Member States to collect statistics on the operation of wallets and qualified trust services.</p>
+<p>The minimum dataset includes:</p>
+<ul>
+<li>the number of natural and legal persons with a valid wallet;</li>
+<li>the type and number of services accepting the wallet;</li>
+<li>user complaints and consumer-protection or data-protection incidents;</li>
+<li>a summary report on incidents preventing wallet use;</li>
+<li>significant security incidents, data breaches and affected users.</li>
+</ul>
+<p>Those statistics must be made public in an open, commonly used, machine-readable format. Each Member State must submit them to the Commission by 31 March every year. (<a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj">Regulation 2024/1183</a>)</p>
+<p>That does not guarantee granular categories, immediate disclosure of every incident or a perfectly comparable historical series from the first year. Definitions, denominators and publication format will matter.</p>
+<p>L0g will seek to separate:</p>
+<pre><code class="language-text">wallet incident
+attribute issuer incident
+relying party incident
+device refusal
+identity refusal
+legitimate regulatory refusal
+false technical refusal
+outage without loss of rights
+outage with financial consequences
+</code></pre>
+<p>A raw complaint count means little without the number of users, transactions, services and failures.</p>
+<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="The l0g test bench for the French EUDI Wallet">
+<img src="../media/file22.svg" class="infographic-image" alt="Eight European wallet safeguards are classified as established law, visible French preparation, evidence still awaited or unresolved financial responsibility." />
+<figcaption>The colour shows the level of evidence, not an overall security score: established law, visible preparation, public proof still awaited or unresolved responsibility.</figcaption>
+</figure>
+<h2 id="c8-preparations-already-under-way-in-france">Preparations already under way in France</h2>
+<p>France Titres is not starting from a blank page.</p>
+<p>Its page for public and private services already presents three routes: direct OIDC integration with France Identité, OID4VP integration to anticipate the EUDI Wallet, and a Playground for experimentation. (<a href="https://france-identite.gouv.fr/authentification-france-identite/">France Identité</a>)</p>
+<p>The <a href="https://playground.france-identite.gouv.fr/doc/marketplace/">public Playground</a> lists wallets, online verifiers, issuers and conformance tools. It explicitly presents itself as a testing directory. Its existence demonstrates interoperability work; it does not prove that a listed service is approved, certified or used in production.</p>
+<p>France Titres reported more than <strong>4.5 million users</strong> in July 2026. Its memorandum of understanding reported more than <strong>80 signatories</strong> in May, with the goal of aligning public and private actors with European rules and standards. (<a href="https://france-identite.gouv.fr/actualite/embarquer_avec_france_identite.html">France Identité</a>, <a href="https://france-identite.gouv.fr/actualite/memorandum_entente.html">memorandum</a>)</p>
+<p>Those elements show that an ecosystem is preparing. They do not establish that the current app already meets the final EUDI requirements for logs, registries, warnings and dashboards.</p>
+<h3>A European list of certified wallets</h3>
+<p>The eIDAS Regulation also requires the Commission to publish and maintain a machine-readable list of certified wallets. Member States must submit the certificate, assessment report, description of the identity scheme, supervisory regime, information on liability and arrangements for suspension or revocation. (<a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj">Article 5d of Regulation 2024/1183</a>, <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/849/oj">Implementing Regulation 2025/849</a>)</p>
+<p>That list will make it possible to verify that a product marketed as a “wallet” actually has the European status it claims. It will not replace the certification report, review of the exact scope or monitoring of the versions distributed.</p>
+<h2 id="c8-where-public-evidence-is-still-missing">Where public evidence is still missing</h2>
+<h3>The French production registry</h3>
+<p>France will have to publish the website, API, registration policy, registrar and certificate authorities able to issue access and registration certificates. <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj">Regulation 2025/848</a>, amended by <a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1730/oj">Regulation 2026/1730</a>, sets that framework from 24 December 2026.</p>
+<p>L0g did not identify those production elements in the official French corpus reviewed on 28 August. This negative statement is limited to the public material found at that date.</p>
+<h3>The overasking interface</h3>
+<p>The EU text defines the required outcome: comparison, warning and explicit consent. The French layout, wording, available choices and rejection rules remain to be seen and tested. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj">Regulation 2026/1731</a>)</p>
+<h3>Source code</h3>
+<p>The EUDI Regulation requires open-source licensing for wallet application components. The French security page still says that the mobile source code will be published “forthcoming”. (<a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj">Regulation 2024/1183</a>, <a href="https://france-identite.gouv.fr/securite-application/">France Identité</a>)</p>
+<p>For that publication to be verifiable, it should include at least:</p>
+<pre><code class="language-text">repository and history
+licence
+dependencies
+build instructions
+software bill of materials
+reproducible build method
+mapping between source and store binaries
+excluded components and justification
+</code></pre>
+<p>Open code does not by itself certify security. It enables scrutiny that would otherwise remain limited to the administration, contractors and commissioned evaluators.</p>
+<h3>Accessibility</h3>
+<p>The latest quantified audit published on the official page was established on <strong>23 May 2025</strong> using pre-production builds. It found <strong>35.14%</strong> of applicable RAAM criteria met on iOS and <strong>36.11%</strong> on Android, with both applications classified as non-compliant. France Titres states that the test conditions may have produced differences from the public version. (<a href="https://france-identite.gouv.fr/accessibilite/">Accessibility statement</a>)</p>
+<p>Those figures therefore do not necessarily describe the application distributed in August 2026. In the official pages reviewed for this article, l0g found no newer quantified mobile audit. The rigorous conclusion is not that the current app still meets only one third of the criteria. It is that a new public result is needed to measure progress.</p>
+<h2 id="c8-the-law-is-more-protective-than-the-simplistic-narrative">The law is more protective than the simplistic narrative</h2>
+<p>After eight parts, several written safeguards should be acknowledged without ambiguity.</p>
+<p>The EUDI framework requires or provides for:</p>
+<ul>
+<li>voluntary use and alternative means;</li>
+<li>selective disclosure;</li>
+<li><a href="https://l0g.fr/en/glossary/pseudonymisation/">pseudonyms</a> where full identification is not required;</li>
+<li>a ban on telling attestation issuers how attestations are used;</li>
+<li>authentication of requesting services;</li>
+<li>a public registry of their declarations;</li>
+<li>detection of excessive requests;</li>
+<li>a user-controlled transaction log;</li>
+<li>erasure and reporting through a dashboard;</li>
+<li>open application code;</li>
+<li>wallet certification;</li>
+<li>public statistics on complaints and incidents. (<a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj">Regulation 2024/1183</a>, <a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2979/oj">Regulations 2024/2979</a>, <a href="https://eur-lex.europa.eu/eli/reg_impl/2024/2981/oj">2024/2981</a>, <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj">2025/848</a> and <a href="https://eur-lex.europa.eu/eli/reg_impl/2026/1731/oj">2026/1731</a>)</li>
+</ul>
+<p>Those properties are difficult to reconcile with the claim that the legal project was designed solely to centralise and track citizens.</p>
+<p>They are not a blank cheque either.</p>
+<p>A safeguard can fail in:</p>
+<pre><code class="language-text">code
+interface
+certificate
+registry
+log
+contract
+phone
+recovery process
+alternative route
+redress process
+</code></pre>
+<p>The useful level of criticism is to compare each implementation with the rule constraining it.</p>
+<h2 id="c8-the-receipt-compensates-nobody">The receipt compensates nobody</h2>
+<p>Financial risk returns at the moment of refusal.</p>
+<p>The wallet may be used to open an account, access a financial service, sign a document, apply for a grant, buy training, modify a company or authorise a transaction. Depending on the use, those functions are already deployed, tested or planned, as established in the previous parts of this investigation.</p>
+<p>Suppose, only to analyse the risk mechanism, that a signing transaction fails before a contractual deadline.</p>
+<p>The log could establish:</p>
+<pre><code class="language-text">the service contacted
+the exact time
+the data requested
+the data presented
+the technical reason for failure
+</code></pre>
+<p>That trace may help demonstrate that the user attempted to act and that the transaction failed. It does not automatically determine:</p>
+<ul>
+<li>whether the service, wallet provider, issuer or user was at fault;</li>
+<li>whether the deadline should be extended;</li>
+<li>whether the loss is direct, certain and compensable;</li>
+<li>which jurisdiction has authority;</li>
+<li>how much should be paid.</li>
+</ul>
+<p>The last risk in the chain is no longer invisible. It remains legally fragmented.</p>
+<pre><code class="language-text">IDENTITY
+   ↓
+AUTHORISATION
+   ↓
+TRANSACTION
+   ↓
+INCIDENT
+   ↓
+LOG
+   ↓
+LIABILITY
+   ↓
+REMEDY
+</code></pre>
+<p>Europe has documented much of the first five boxes. France and the relying services must make the last two understandable.</p>
+<h2 id="c8-the-final-l0g-crash-test">The final l0g crash test</h2>
+<p>The series ends with eight monitoring commitments.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Principle</th><th>l0g test</th><th>Evidence expected</th></tr></thead><tbody><tr><td>Voluntary use</td><td>Complete the same service without a wallet</td><td>Same right genuinely accessible, with published time and cost</td></tr><tr><td>Minimisation</td><td>Request only an age threshold or attribute</td><td>No additional data disclosed</td></tr><tr><td>Registry</td><td>Search for the service before the transaction</td><td>Public, certified and historic declaration</td></tr><tr><td>Overasking</td><td>Request an attribute outside the certificate in an authorised environment</td><td>Clear warning before disclosure</td></tr><tr><td>Traceability</td><td>Deliberately fail a test transaction</td><td>Complete log with reason for failure</td></tr><tr><td>Erasure</td><td>Use the common dashboard</td><td>Traceable request and measurable response</td></tr><tr><td>Resilience</td><td>Revoke or replace a test device</td><td>Old instance blocked, recovery documented</td></tr><tr><td>Financial risk</td><td>Simulate a near deadline</td><td>Right preserved, contact and remedy identified</td></tr></tbody></table>
+<p>Destructive tests must use accounts, devices and environments prepared for that purpose. No real right, third-party identity or personal deadline should be endangered to produce an article.</p>
+<h2 id="c8-method-and-limits">Method and limits</h2>
+<p>This article relies primarily on European Regulations 2024/1183, 2024/2979, 2024/2981, 2025/848, 2025/849, 2026/1730 and 2026/1731, together with official France Identité pages on integration, the Playground, security, the memorandum and accessibility. The corpus was reviewed up to 28 August 2026.</p>
+<p>Not every European obligation is yet observable in a French production application. The relying-party registry regime applies from 24 December 2026. Playground demonstrations are test tools and are never presented here as certified services or evidence of production deployment.</p>
+<p>L0g did not access internal architecture, a non-public French registry, certification contracts, a final EUDI data-protection impact assessment, real user logs or institutional replies to the questionnaires. Documentary absences are always described as material not found in the public corpus, never as proof that the information or function does not exist.</p>
+<p>The overasking and financial-failure examples are explicitly pedagogical. They illustrate the operation of the rules and risk propagation; they describe no real incident attributed to a named company.</p>
+<h2 id="c8-eight-parts-later">Eight parts later</h2>
+<p>France Identité and the European wallet can no longer be reduced to an identity card stored in a phone.</p>
+<p>They form an infrastructure connecting:</p>
+<pre><code class="language-text">the State certifying identity
+the phone protecting keys
+the contractor building the service
+the relying party requesting data
+the registry publishing the declaration
+the wallet comparing the request
+the citizen authorising disclosure
+the log keeping the trace
+</code></pre>
+<p>The investigation identified real risks: sometimes inconsistent documentation, unequal alternatives, a long outsourcing chain, fragmented responsibility, poorly measured recovery times, hidden economic costs and dependence on mobile platforms.</p>
+<p>It also identified real potential improvements: disclosing less than a photocopy, proving age without giving a name, knowing who is asking, detecting excessive collection, keeping evidence of refusal and publishing incident statistics.</p>
+<p>The reasonable conclusion is neither automatic trust nor automatic rejection.</p>
+<blockquote>
+<p><strong>European law has made much of the promise verifiable. France is now responsible for publishing the evidence.</strong></p>
+</blockquote>
+<p>The registry must be public. The API must be machine-readable. Requests must be declared. Failures must be logged. Incidents must be counted.</p>
+<p>Then l0g will count them.</p></section></body></html>

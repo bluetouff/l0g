@@ -1,4 +1,5 @@
 ---
+import { pairedPages } from '../../lib/edition-links.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CitationBox from '../../components/CitationBox.astro';
 import FreshnessBadge from '../../components/FreshnessBadge.astro';
@@ -60,7 +61,7 @@ const trustItems = [
 ];
 ---
 
-<BaseLayout title={page.title} description={page.description}>
+<BaseLayout alternateLinks={pairedPages(`/methodologie/${page.slug}/`, `/en/methodology/${page.slug}/`, Astro.site)} title={page.title} description={page.description}>
   <script type="application/ld+json" is:inline set:html={safeJsonLd} />
 
   <article class="method-page" style={`--a:${accentVar[page.accent]}`}>

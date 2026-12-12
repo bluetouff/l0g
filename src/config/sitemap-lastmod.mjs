@@ -269,23 +269,42 @@ export function sitemapLastmod(pageUrl) {
   } else if (pathname === '/en/glossary/' || pathname.startsWith('/en/glossary/')) {
     paths.add('src/config/glossary.ts');
     paths.add('src/config/glossary-atlas-en.ts');
+    paths.add('src/config/glossary-terms-en.ts');
+    if (['/en/glossary/slar/', '/en/glossary/megawatt-humide/', '/en/glossary/valeur-d-usage-de-l-eau/'].includes(pathname)) {
+      paths.add('src/lib/glossary-reading-en.ts');
+    }
     if (pathname !== '/en/glossary/') paths.add('src/pages/en/glossary/[slug].astro');
+  } else if (pathname.startsWith('/en/subjects/')) {
+    paths.add('src/config/subjects-en.ts');
+    paths.add('src/config/topics.ts');
+    paths.add('src/lib/subject-pages-en.ts');
+    postsEn.forEach((path) => paths.add(path));
+    if (pathname !== '/en/subjects/') paths.add('src/pages/en/subjects/[slug].astro');
+  } else if (pathname.startsWith('/en/methodology/') || pathname.startsWith('/en/sources/')) {
+    const section = pathname.split('/')[2];
+    paths.add('src/components/EnglishReferencePage.astro');
+    paths.add(section === 'sources' ? 'src/config/primary-sources-en.ts' : 'src/config/methodology-en.ts');
+    if (pathname !== `/en/${section}/`) paths.add(`src/pages/en/${section}/[slug].astro`);
   } else if (pathname === '/methodologie/' || pathname.startsWith('/methodologie/')) {
     paths.add('src/config/methodology.ts');
     if (pathname !== '/methodologie/') paths.add('src/pages/methodologie/[slug].astro');
   } else if (pathname === '/sources/' || pathname.startsWith('/sources/')) {
     paths.add('src/config/primary-sources.ts');
     if (pathname !== '/sources/') paths.add('src/pages/sources/[slug].astro');
-  } else if (pathname === '/series/' || pathname.startsWith('/series/')) {
+  } else if (pathname.startsWith('/series/') || pathname.startsWith('/en/series/')) {
+    const english = pathname.startsWith('/en/');
+    const section = english ? '/en/series/' : '/series/';
+    if (english) paths.add('src/lib/signal-series-en.ts');
+    paths.add(pathname === section ? 'src/components/SignalSeriesIndex.astro' : 'src/components/SignalSeriesPage.astro');
     paths.add('src/config/risk-signals.ts');
     paths.add('src/lib/signal-history.ts');
     signalData.forEach((path) => paths.add(path));
-    if (pathname !== '/series/') paths.add('src/pages/series/[slug].astro');
-  } else if (['/black-box/', '/risk-diff/', '/backtests/'].includes(pathname)) {
+    if (pathname !== section) paths.add(`src/pages${section}[slug].astro`);
+  } else if (['/black-box/', '/risk-diff/', '/backtests/', '/en/backtests/', '/en/black-box/', '/en/risk-diff/'].includes(pathname)) {
     signalData.forEach((path) => paths.add(path));
     posts.forEach((path) => paths.add(path));
     guides.forEach((path) => paths.add(path));
-  } else if (['/donnees/', '/preuves/', '/status/'].includes(pathname)) {
+  } else if (['/donnees/', '/preuves/', '/status/', '/en/data/', '/en/evidence/', '/en/status/'].includes(pathname)) {
     [
       ...signalData,
       'public/confluence.json',

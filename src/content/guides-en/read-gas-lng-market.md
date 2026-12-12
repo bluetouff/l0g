@@ -1,7 +1,7 @@
 ---
-title: "Reading the gas and LNG market: the three benchmarks and inter-basin arbitrage"
-description: "A reference guide to the world natural-gas market: why there is no single price but three regional benchmarks (Henry Hub in the US, TTF in Europe, JKM in Asia), the LNG chain from liquefaction to regasification, the units and their conversions, the arbitrage of cargoes between basins, the role of European storage and chokepoints like Hormuz, and the signals to watch. With the 2026 Hormuz crisis as the thread."
-summary: "Natural gas has no single world price like oil, but three regional benchmarks: the American Henry Hub (the cheapest, physical delivery in Louisiana), the Dutch TTF (Europe's reference, quoted in euros per megawatt-hour) and the Asian JKM (the spot price for LNG delivered to Northeast Asia). Liquefied natural gas (LNG) connects these basins: cooled to −162°C, shipped by carrier, then regasified, with an energy loss of about 10 to 15%. The spread between the benchmarks, net of shipping costs, governs the direction of cargoes. Reading this market means following the three prices, European storage, chokepoints like Hormuz and export capacity."
+title: "How LNG cargoes move between the US, Europe and Asia"
+description: "Compare Henry Hub, TTF and JKM prices, convert their units and see how shipping costs, storage and the 2026 Hormuz crisis affected the trade in natural gas."
+summary: "Natural gas trades at different prices in Louisiana, the Netherlands and Northeast Asia. Liquefied natural gas (LNG) connects those markets. Chilling the gas to −162°C, transporting it and turning it back into gas uses about 10 to 15% of its energy. Shipping costs, export capacity, European storage and access to routes through Hormuz all influence where a cargo can earn the best return."
 pubDate: 2026-07-16T18:20:00+02:00
 updatedDate: 2026-07-16T18:20:00+02:00
 sourceGuide: "lire-le-marche-du-gaz-et-du-gnl"
@@ -11,13 +11,13 @@ category: marches
 draft: false
 ---
 
-*Gas reads as the mirror image of oil. Oil has a world price, give or take a few quality differentials, because a barrel travels easily anywhere. Gas stays long a prisoner of its pipes: without a pipeline, it must be liquefied to be moved, a costly operation that fragments the market into three great regions with distinct prices. To understand gas is first to accept that it has no single price, but three, and that the essential plays out in the spread between them. This guide lays out the benchmarks, the LNG chain, the units, the arbitrage and the signals, with the 2026 Hormuz crisis as the thread, alongside our [oil market guide](/en/guides/read-oil-market/).*
+*Shipping natural gas across an ocean means cooling it into a liquid, loading it onto a tanker and turning it back into gas at the other end. Moving oil is much simpler, as our [oil market guide](/en/guides/read-oil-market/) explains. The extra cost of transporting gas helps explain why prices differ across the US, Europe and Asia. The 2026 Hormuz crisis showed how quickly those gaps can widen.*
 
-## Three benchmarks structure the gas market
+## Three benchmarks for three regional markets
 
-The world gas market is organised around three references. Henry Hub is a physical delivery point in Louisiana, the benchmark for US gas and the base of most US LNG export contracts. [TTF](/en/glossary/ttf/), the Title Transfer Facility, is a Dutch virtual trading point that has become Europe's reference, quoted in euros per megawatt-hour. JKM, the Japan-Korea Marker published by S&P Global Platts, is the benchmark for spot LNG delivered to Northeast Asia.
+Three prices dominate international gas trading. Henry Hub is a physical delivery point in Louisiana, the benchmark for US gas and the basis for most US LNG export contracts. [TTF](/en/glossary/ttf/), the Title Transfer Facility, is a Dutch virtual trading point that has become Europe's benchmark, quoted in euros per megawatt-hour. JKM, the Japan-Korea Marker published by S&P Global Platts, is the benchmark for spot LNG delivered to Northeast Asia.
 
-These three prices do not align, and their hierarchy has a logic. Henry Hub is structurally the cheapest, because the United States produces abundant gas it long struggled to export. TTF and JKM trade higher, because they embed the cost of bringing liquefied gas to them. According to the [LNG association](https://liquefiednaturalgas.org/market/pricing/), TTF and JKM sustain a premium of $5 to $10 per MMBtu over Henry Hub, precisely to cover liquefaction, shipping and the relative scarcity of supply in Asia and Europe.
+Henry Hub tends to be the cheapest of the three because the United States produces abundant gas it long struggled to export. TTF and JKM tend to trade higher because importers also pay to transport the gas. According to the [LNG association](https://liquefiednaturalgas.org/market/pricing/), TTF and JKM sustain a premium of $5 to $10 per MMBtu over Henry Hub, precisely to cover liquefaction, shipping and the relative scarcity of supply in Asia and Europe.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 300" role="img" aria-label="The three natural-gas benchmarks and the premium of LNG delivered over Henry Hub" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -40,11 +40,11 @@ These three prices do not align, and their hierarchy has a logic. Henry Hub is s
 <figcaption>Henry Hub serves as the base; TTF and JKM add the cost of the voyage. The spread between them, more than their level, governs the market. Sources: LNG Allies, LNGPriceIndex.</figcaption>
 </figure>
 
-## The LNG chain: what connects the basins
+## How tankers connect regional markets
 
-What turns three siloed markets into a connected system is liquefied natural gas, LNG. The principle has three steps. The gas is cooled to about −162°C to liquefy it, which cuts its volume by more than six hundred and makes it transportable by carrier. It is shipped by sea toward the best-paying basin. It is regasified on arrival, at an import terminal, to inject it into the grid. According to the [LNG association](https://liquefiednaturalgas.org/market/), world trade reached about 400 million tonnes in 2024.
+Shipping liquefied natural gas (LNG) involves three steps. The gas is cooled to about −162°C to liquefy it, reducing its volume by a factor of more than six hundred so it fits into a tanker. The tanker sails to the most profitable market available under the contract. At the import terminal, operators convert the liquid back into gas and feed it into the grid. According to the [LNG association](https://liquefiednaturalgas.org/market/), world trade reached about 400 million tonnes in 2024.
 
-This chain has an energy cost, often forgotten. Liquefying, shipping and regasifying consume between 10 and 15% of the gas's initial energy content. It is this cost, added to freight and margin, that explains the premium of the import benchmarks over Henry Hub. It also explains why LNG does not redirect instantly: a carrier takes weeks to switch basins, and liquefaction plants are built over years. LNG's flexibility is real but slow, which lets price spreads persist longer than in oil.
+Liquefaction, shipping and regasification consume between 10 and 15% of the gas’s original energy. That cost, freight charges and suppliers’ margins help explain why imported LNG commands a premium over Henry Hub. Redirecting a tanker to another ocean takes weeks. Building a liquefaction plant takes years. That leaves room for regional price gaps to persist longer than in oil markets.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 240" role="img" aria-label="The three steps of the LNG chain and the associated energy loss" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -69,27 +69,27 @@ This chain has an energy cost, often forgotten. Liquefying, shipping and regasif
 <figcaption>Liquefaction makes gas transportable but costs it part of its energy and weeks of travel. This slowness is what lets price spreads between basins persist. Source: LNG Allies.</figcaption>
 </figure>
 
-## The units, a trap to avoid
+## Comparing prices in the same units
 
-Comparing the three benchmarks requires handling their units, and that is where errors creep in. Henry Hub and JKM are quoted in dollars per MMBtu, the million British thermal units. TTF is quoted in euros per megawatt-hour. Yet a MWh is worth about 3.412 MMBtu, and the euro must still be converted to the dollar. A TTF at 40 euros a MWh therefore does not compare directly to a JKM at 13 dollars a MMBtu without going through these conversions. Many hasty comparisons conclude to an arbitrage that does not exist, for lack of aligning the units. The rule is simple: bring the three prices to dollars per MMBtu before any comparison.
+Henry Hub and JKM prices are quoted in dollars per million British thermal units (MMBtu). TTF prices are quoted in euros per megawatt-hour. One MWh represents about 3.412 MMBtu. To compare TTF at 40 euros per MWh with JKM at 13 dollars per MMBtu, divide the TTF price by 3.412 and convert euros to dollars. An apparent arbitrage opportunity can disappear once both prices are in dollars per MMBtu.
 
-## The arbitrage: who captures the cargo
+## Where will the next cargo go?
 
-Once the prices are aligned, the mechanics become clear. A cargo of LNG not committed under a long-term contract goes to the basin that pays it best, net of costs. Concretely, if Asian JKM exceeds European TTF by more than the shipping cost and the boil-off en route, cargoes divert from Europe to Asia, and vice versa. The TTF-JKM spread is thus the market's compass: it says not only which basin is more expensive, but where the next ships will go.
+A trader who can choose where to deliver an LNG cargo compares the proceeds after costs. If JKM in Asia exceeds TTF in Europe by enough to cover extra freight and the value of the gas that evaporates on the voyage, the trader has an incentive to send the tanker to Asia. Reverse the price gap and Europe becomes the more attractive destination.
 
 This arbitrage has a political consequence. In a shock, Europe and Asia compete for the same cargoes, and the marginal price rises for whoever has to outbid. That is what happened during the [2026 Hormuz crisis](/en/analysis/hormuz-crisis-asia-economic-toll/), when the suspension of part of Qatari production removed at a stroke nearly a fifth of world LNG supply, sending TTF above 60 euros a megawatt-hour in a single session. Record US export volumes only partly offset it, because LNG often sets the marginal price in Europe.
 
 ## Storage and chokepoints: the shock absorbers
 
-Two variables cushion or amplify these shocks. Storage, first, especially European: the fill levels of gas reserves before winter determine Europe's margin against a rupture. Full storage can absorb a cut for a few weeks; low storage turns the slightest incident into a spike. Following the fill rate of European storage is therefore one of the most predictive signals for TTF.
+A European supply disruption matters most when storage sites are running low. Full stores can cushion the loss of supply for a few weeks. With little gas in reserve, even a minor incident can drive up prices. The volume in storage before winter is therefore particularly useful for assessing the risk of a spike in TTF.
 
-Maritime [chokepoints](/en/glossary/chokepoint/), next. A major share of world LNG depends on a few narrow passages, first among them the Strait of Hormuz, through which almost all Qatari exports transit. We documented in [the Hormuz supply chain](/en/analysis/hormuz-supply-chain-the-bill-is-already-here/) how a disruption of this corridor, aggravated by the absence of an alternative route for gas unlike oil, transmits directly to TTF and JKM. Gas is more vulnerable than oil to these chokepoints, because it has neither a bypass pipeline of the right scale nor a spot market as fluid.
+Maritime [chokepoints](/en/glossary/chokepoint/) can magnify the shock. A major share of world LNG depends on a few narrow passages, first among them the Strait of Hormuz, through which almost all Qatari exports transit. We documented in [the Hormuz supply chain](/en/analysis/hormuz-supply-chain-the-bill-is-already-here/) how a disruption of this corridor, aggravated by the absence of an alternative route for gas unlike oil, transmits directly to TTF and JKM. Gas is more vulnerable than oil to these chokepoints, because it has neither a bypass pipeline of the right scale nor a spot market as fluid.
 
 ## The signals to watch
 
-Five needles concentrate the information on this market. The three benchmarks brought to a single unit, dollars per MMBtu, to read the hierarchy and its distortion. The TTF-JKM spread, to anticipate the direction of cargoes. The fill rate of European storage, a barometer of resilience to a shock. US export capacity and the feedgas of liquefaction plants, which cap flexible supply. And the state of maritime chokepoints, Hormuz first, on which access to Gulf gas depends.
+Start by comparing all three benchmarks in dollars per MMBtu. The gap between TTF and JKM helps predict where cargoes will go. European storage levels show how long buyers can weather a disruption. US export capacity and the gas flowing into liquefaction plants limit the extra supply available. Finally, check shipping conditions at Hormuz and other narrow passages on the routes out of the Gulf.
 
-Gas is a market of pipes and ships before it is a market of prices. Its fragmentation into three basins, the slowness of its arbitrage and its dependence on a few narrow passages make it an asset where geography counts as much as supply and demand. Reading gas means following not a figure but a spread, and remembering that what costs the most is not the gas, but the voyage it must make to reach where it is scarce.
+If gas prices spike in Europe, how quickly can another ship deliver a cargo there? The answer depends on the price available in Asia, the time the voyage takes and whether the route is open. Geography helps explain why a regional shortage can persist even when producers elsewhere have gas to sell.
 
 ## Sources
 

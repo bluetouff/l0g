@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><meta charset="utf-8" /><meta name="generator" content="l0g" /><title>How much does the alternative cost?</title><link rel="stylesheet" type="text/css" href="../styles/stylesheet1.css" /></head><body epub:type="bodymatter"><section id="article-2"><p class="chapter-kicker">Chapter 2</p><h1>How much does the alternative cost?</h1><p class="chapter-dek">Training, housing grants, company filings and voting proxies: delays, letters, certificates and travel across four official alternatives to FranceConnect+.</p><p class="chapter-meta">28 August 2026 · <a href="https://l0g.fr/en/analysis/your-identity-in-your-phone-2-optional-but-at-what-cost/">Read online</a></p><p><em>To buy training through France’s personal training account without FranceConnect+, Mon Compte Formation announces a manual identity check taking about four weeks. To create a France Rénov’ account without FranceConnect+, the postal check may take two weeks. To amend or close a company, the alternative requires an advanced electronic signature based on a qualified certificate. To establish a voting proxy, it still requires an in-person identity check.</em></p>
+<p><em>France Identité remains optional. Alternatives exist. The more useful question is now measurable: how much extra time, paperwork, travel and technical skill must a person provide to exercise the same right without a mobile digital identity?</em></p>
+<p><em>This is part two of <strong>Your identity in your phone</strong>. The first article followed <a href="ch002.xhtml#article-1">the data, servers and logs behind France Identité</a>.</em></p>
+<p><em><a href="https://l0g.fr/posts/votre-identite-dans-un-telephone-2-facultative-mais-a-quel-prix/">Read the original article in French</a>.</em></p>
+<h2 id="c2-key-points">Key points</h2>
+<ul>
+<li>The consolidated eIDAS regulation says that use of the European Digital Identity Wallet must remain voluntary. People who do not use it must not be disadvantaged and other identification and authentication means must remain available.</li>
+<li>FranceConnect’s own integration documentation already says that FranceConnect and FranceConnect+ are optional and that connected services must provide an alternative with an equivalent level of security.</li>
+<li>France’s Conseil d’État has not created a general right to paper procedures. A mandatory online service can be lawful if normal access to public services and the effective exercise of rights are guaranteed. Complex or sensitive procedures may require a substitute route.</li>
+<li>Mon Compte Formation announces about four weeks for its manual identity check. Its paper procedure can extend the delay further.</li>
+<li>France Rénov’ recommends FranceConnect+, but allows account creation by email followed by a postal identity check that can take two weeks.</li>
+<li>France’s INPI company portal allows FranceConnect+ to be replaced by an advanced electronic signature based on a qualified certificate, requiring the PDF to be downloaded, signed outside the portal and uploaded again.</li>
+<li>A voting proxy can still be established without France Identité, but the fully digital route removes the physical identity check.</li>
+<li>In the latest quantified audits found on the official page, both France Identité apps were declared non-compliant with the RAAM mobile accessibility framework. Those audits were dated 23 May 2025, covered pre-production builds and do not necessarily describe the public versions available in August 2026.</li>
+<li>The issue is not whether every route is identical. The red line is crossed when the delay or complexity of an alternative causes a person to lose the right that route is supposed to preserve.</li>
+</ul>
+<h2 id="c2-mon-compte-formation-about-four-weeks-of-manual-review">Mon Compte Formation: about four weeks of manual review</h2>
+<p>The alternative exists. It begins with a wait.</p>
+<p>To buy a course through the French personal training account, a user can authenticate through FranceConnect+ with either La Poste’s digital identity or a certified France Identité identity. Mon Compte Formation also provides a route for people who do not meet the eligibility conditions for either solution.</p>
+<p>The official page is explicit: the manual identity check requires <a href="https://www.moncompteformation.gouv.fr/espace-public/je-ne-remplis-pas-les-conditions-pour-utiliser-franceconnect">about four weeks of processing time</a>. The user must first create and activate an account, then start an online verification. The postal address must be accurate because a registered letter may be used to establish identity.</p>
+<p>If the online verification fails, a paper procedure remains available. It requires a form, a copy of an identity document, a copy of the French health card or a social-security certificate, and a postal submission. The envelope is postage-free, but the site warns that this route can considerably extend processing time. Once the file has been received and reviewed, a registered letter must still be delivered at home or collected at a post office. The final notification may arrive up to ten days after that verification.</p>
+<p>The contrast is immediate:</p>
+<pre><code class="language-text">FranceConnect+
+strong digital identity
+→ authentication
+→ training purchase route
+
+Published alternative
+active account
+→ manual check
+→ possible registered letter
+→ about four weeks
+→ an even longer paper route if online verification fails
+</code></pre>
+<p>This comparison does not establish that every FranceConnect+ transaction is instantaneous, or that every manual check takes exactly 28 days. It establishes an official asymmetry: the published time for the alternative is measured in weeks.</p>
+<p>The decisive question is missing from the public documentation. What happens when the training session begins before verification is complete? Does the date of the initial request preserve a place, funding or price? What are the median delay, the 90th percentile, the incomplete-file rate and the abandonment rate?</p>
+<p>Mon Compte Formation publishes the procedure. It does not publish the performance of that route on this page.</p>
+<h2 id="c2-european-protection-against-disadvantage">European protection against disadvantage</h2>
+<p>The European principle is strong.</p>
+<p>Article 5a(15) of the consolidated eIDAS regulation states that use of European Digital Identity Wallets must be voluntary. Access to public and private services, the labour market and freedom to conduct a business must not be restricted or made disadvantageous for people who choose not to use the wallet. Existing means of identification and authentication must remain accessible. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018">The consolidated text is available on EUR-Lex</a>.</p>
+<p>That rule concerns the EUDI wallet. The FranceConnect+ routes examined here are existing services and do not, by themselves, constitute the complete European wallet.</p>
+<p>Two French safeguards already exist.</p>
+<p>In December 2021, France’s data-protection authority, the CNIL, wrote that creation and use of SGIN, the system behind France Identité, had to remain optional. It could not be imposed as the condition for accessing public or private services. Other electronic identification methods had to remain available and public services also had to preserve a physical counter in order to guarantee equal access. <a href="https://france-identite.gouv.fr/assets/files/CNIL-D%C3%A9lib%C3%A9ration-2021-151_SGIN-France-Identit%C3%A9-1.pdf">CNIL decision 2021-151 states this in paragraphs 5 and 6</a>.</p>
+<p>The documentation for FranceConnect integrators is just as clear: FranceConnect and FranceConnect+ are optional for users. Services that integrate them must provide <a href="https://docs.partenaires.franceconnect.gouv.fr/fi/general/fi-general-presentation/">an alternative offering an equivalent level of security</a>.</p>
+<p>The decisive word is <strong>security</strong>.</p>
+<p>The documentation does not say that the alternative must require the same number of clicks, take the same time, cost the same amount, avoid the same journeys or provide the same level of assistance. A postal check can offer robust identity assurance while adding two or four weeks. A qualified certificate can provide strong evidence while requiring a provider, software and an external procedure.</p>
+<p>Legal voluntariness and practical equivalence are therefore not the same thing.</p>
+<figure class="infographic infographic-readable" style="padding-bottom:1.5rem" tabindex="0" aria-label="Comparison of FranceConnect+ routes and official alternatives">
+<img src="../media/file2.svg" class="infographic-image" alt="Four services are compared. Depending on the service, alternative routes add weeks of waiting, an external signature or an in-person visit." />
+<figcaption>The delays are those displayed by the services. l0g presents them neither as observed averages nor as guaranteed maximums.</figcaption>
+</figure>
+<h2 id="c2-the-legal-framework-for-mandatory-online-services">The legal framework for mandatory online services</h2>
+<p>Another shortcut must be avoided. French law does not guarantee that a paper version of every administrative process will remain available.</p>
+<p>On 3 June 2022, the Conseil d’État held that the government may require an online service for an administrative procedure. No constitutional principle prevents that in itself. The power is constrained: the administration must guarantee normal access to the public service and the effective exercise of rights. It must consider the complexity of the procedure, the characteristics of the digital tool and the difficulties faced by the relevant public. For certain particularly complex or sensitive procedures, a substitute route must be available when the user cannot use the online service despite the assistance provided. <a href="https://www.conseil-etat.fr/actualites/demarches-administratives-en-ligne-le-conseil-d-etat-fixe-un-cadre-general-et-se-prononce-sur-les-demandes-de-titre-de-sejour">The Conseil d’État publishes both the judgment and an accessible summary</a>.</p>
+<p>The useful test is therefore broader than the existence of a printable form. It asks whether the right remains effectively accessible:</p>
+<pre><code class="language-text">Is the delay compatible with the deadline?
+Is the alternative free?
+Can it be completed without extra equipment?
+Does it require travel or an outside intermediary?
+Is competent human assistance available?
+Does a technical failure suspend or destroy the request?
+Does the initial filing date protect the user during review?
+</code></pre>
+<p>This framework changes the debate. An alternative may be entirely digital. It may also be slower or require more evidence. The legal and democratic problem begins when it stops being an effective means of exercising the right.</p>
+<h2 id="c2-france-rénov-two-weeks-by-post">France Rénov’: two weeks by post</h2>
+<p>Since 17 August 2026, France Rénov’ has become the common account gateway for MaPrimeRénov’, MaPrimeAdapt’ and Ma Prime Logement Décent, France’s main home-renovation and adaptation grant programmes. The National Housing Agency, Anah, presents the unified account as a simpler route and stronger protection against identity fraud. Existing account holders can secure their account through FranceConnect+ or by post. <a href="https://www.anah.gouv.fr/presse/compter-du-17-aout-2026-france-renov-renforce-son-offre-de-services-avec-un-compte-personnel">Anah described the change before launch</a>.</p>
+<p>The current portal is more precise. FranceConnect+ is described as “recommended”, not mandatory. A person who does not wish to use it, or cannot use it, can create an account with an email address. France Rénov’ must then verify identity by post and says <a href="https://authentification.france-renov.gouv.fr/">this step can take two weeks</a>.</p>
+<pre><code class="language-text">FranceConnect+
+→ secured account
+→ access to the grant route
+
+Email address
+→ account creation
+→ postal identity check
+→ published delay of up to two weeks
+</code></pre>
+<p>This is the official published alternative. It preserves a route for people without a high-assurance mobile identity.</p>
+<p>It also raises concrete questions. Is two weeks an estimate, a target or a maximum? Can a file be prepared before the check is complete? Does the account-creation date preserve eligibility when rules or funding envelopes change? What happens if the letter never arrives, or if the applicant is temporarily housed, mobile or lacks a stable postal address?</p>
+<p>The public documentation explains how to enter the route. It does not yet publish how many accounts use postal verification, the observed processing time, the non-delivery rate or the abandonment rate.</p>
+<h2 id="c2-inpi-an-external-certificate-to-amend-or-close-a-company">INPI: an external certificate to amend or close a company</h2>
+<p>France’s single business-formalities portal provides a third model.</p>
+<p>For a company creation, ticking a box is enough to sign the declaration. For an amendment, closure or annual-account filing, INPI requires an advanced electronic signature based on a qualified certificate so that the signer’s identity can be verified. FranceConnect+ can replace that requirement free of charge. <a href="https://www.inpi.fr/faq/890">INPI’s FAQ describes both routes</a>.</p>
+<p>With FranceConnect+, the user downloads and checks the summary, confirms that the information is correct and clicks the signature button.</p>
+<p>Without FranceConnect+, the user must:</p>
+<ol>
+<li>sign in through ordinary FranceConnect or INPIConnect;</li>
+<li>download the non-editable summary PDF;</li>
+<li>use an advanced electronic-signature provider;</li>
+<li>sign the document outside the portal;</li>
+<li>upload the signed PDF again;</li>
+<li>complete the filing.</li>
+</ol>
+<p>The alternative is real. It meets a strong security standard. It is also more technical and depends on an outside provider.</p>
+<p>INPI’s FAQ publishes neither a tariff nor an average time for obtaining and using the certificate. l0g therefore assigns no typical cost and does not turn heterogeneous commercial offers into a market average.</p>
+<p>A second documentary limitation deserves notice. <a href="https://www.inpi.fr/faq/890">The tutorial included in INPI’s FAQ</a> still mentions only La Poste’s digital identity, while <a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/fs-pilotage-fi/">FranceConnect says France Identité is available through FranceConnect+ and that a service cannot restrict the provider list</a>. The discrepancy may reflect an outdated page. It does not prove that France Identité is technically rejected by the business portal.</p>
+<p>The established point is narrower: a mobile identity turns an external signature into a confirmation box. Without it, the burden of finding, obtaining and operating a suitable certificate returns to the entrepreneur.</p>
+<h2 id="c2-voting-proxy-an-in-person-check-without-a-certified-identity">Voting proxy: an in-person check without a certified identity</h2>
+<p>The voting-proxy procedure provides the most balanced case.</p>
+<p>Since November 2025, a person with a certified France Identité identity can establish or revoke a proxy entirely online. The voter completes the request through Maprocuration and authenticates with the certified identity. No visit to a police station, gendarmerie, consulate or embassy is required. <a href="https://www.service-public.gouv.fr/particuliers/actualites/A18658?lang=en">France’s official public-service portal describes the route and its extension to all elections</a>.</p>
+<p>Without a certified identity, two routes remain:</p>
+<ul>
+<li>file the request online, then attend an authorised authority for an in-person identity check;</li>
+<li>use the paper form and complete the required check.</li>
+</ul>
+<p>A person unable to travel for a serious reason may, under the published conditions, request a visit by a police officer or gendarme.</p>
+<p>The right to appoint a proxy is therefore not conditional on France Identité. The fully online route removes the physical identity check. The reviewed source publishes no average comparative delay from which to quantify the time saved.</p>
+<p>That difference is not illegitimate in itself. A digital service is useful precisely because it simplifies a procedure. The remaining route must instead be tested for robustness: availability of locations, opening hours, time before the election, physical accessibility and the practical ability to obtain an officer’s visit when needed.</p>
+<p>Voluntariness does not require the innovation to be useless. It requires the traditional path not to become impracticable.</p>
+<h2 id="c2-the-two-franceconnect-identity-providers">The two FranceConnect+ identity providers</h2>
+<p>Ordinary FranceConnect relies on several identity providers. FranceConnect+ currently offers only two:</p>
+<ul>
+<li>La Poste’s Digital Identity;</li>
+<li>France Identité.</li>
+</ul>
+<p>FranceConnect documentation announces possible additions. TrustMe is described as being in discussions with the French cybersecurity agency ANSSI, and the digital health card may also join. As of 28 August 2026, <a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/fs-pilotage-fi/">only the two mobile identity providers are listed as available</a>.</p>
+<p>That limited number does not make either particular application legally mandatory. A user may choose the other provider or the service-specific alternative.</p>
+<p>It does create a common practical dependency: both FranceConnect+ identities use a mobile device and an individual enrolment process. <a href="https://france-identite.gouv.fr/">France Identité currently requires adulthood, the new bank-card-sized French national identity card and a compatible smartphone</a>. <a href="https://lidentitenumerique.laposte.fr/comment-lobtenir">La Poste’s Digital Identity also requires adulthood, an accepted identity document, a compatible smartphone and an eligible mobile number</a>.</p>
+<p>A user excluded from both solutions does not encounter one national fallback. The alternative changes by service: manual review for training, post for France Rénov’, a certificate for INPI, and travel for a voting proxy.</p>
+<p>Across these four cases, voluntariness is organised service by service. The reviewed pages use no common measure of delay, cost, complexity or assistance.</p>
+<h2 id="c2-the-latest-public-scores-for-the-mobile-apps">The latest public scores for the mobile apps</h2>
+<p>The issue becomes more sensitive when the obstacle is not a choice but a physical impossibility.</p>
+<p>France Identité’s official accessibility page publishes two audits dated 23 May 2025. They cover pre-production versions and use France’s Mobile Application Accessibility Framework, RAAM 1.0. The iOS audit found that 35.14% of applicable criteria were met. The Android audit found 36.11%. Both applications were declared non-compliant. <a href="https://france-identite.gouv.fr/accessibilite/">France Titres publishes the results and their qualifications</a>.</p>
+<p>Those figures do not mean that only 35 or 36% of users can operate the application. They measure the share of applicable framework criteria met in the tested builds.</p>
+<p>Nor should they be presented as a certain measure of the public applications available in August 2026. France Titres says some functions used test environments, the rail-code function was not operational and behaviour could differ from the public release. The page reviewed by l0g does not display a newer quantified mobile-app audit.</p>
+<figure class="infographic infographic-readable" style="padding-bottom:1.5rem" tabindex="0" aria-label="Latest quantified accessibility audits published for France Identité apps">
+<img src="../media/file3.svg" class="infographic-image" alt="The 23 May 2025 audits covered pre-production builds. iOS met 35.14 percent of applicable criteria and Android met 36.11 percent." />
+<figcaption>The percentages apply to RAAM framework criteria. They do not measure the share of the population capable of using the app.</figcaption>
+</figure>
+<p>The defects identified in 2025 went beyond graphic comfort. The declaration listed code keypads that could not be used with a screen reader, digits announced only as “buttons”, identity values that were not read correctly, error messages not announced aloud, controls unreachable by keyboard, and content that was clipped or overlapped when text size was increased to 200%.</p>
+<p>The document also identifies a more fundamental limit. NFC reading, camera scanning and verifier mode require the user to move the phone and hold it in a particular position. France Titres recognises that this action is physically impossible for some people and that no satisfactory substitute for NFC reading is currently available. The relevant functions are exempted in the declaration.</p>
+<p>That transparency is useful. It leads directly to the question of the replacement route.</p>
+<p>When a central function of an identity system cannot be used by some people, the alternative cannot simply be “use the app differently”. It must exist outside the inaccessible gesture: another identity provider, human assistance, assisted enrolment, a postal procedure or a physical counter.</p>
+<p>The EUDI framework requires wallets to be accessible to people with disabilities on an equal basis with other users. A current audit is therefore essential evidence of the real trajectory, rather than merely of the promised compliance.</p>
+<h2 id="c2-the-groups-concerned-by-digital-assistance">The groups concerned by digital assistance</h2>
+<p>No general statistic measures exactly who can create and operate France Identité. Digital-skills indicators must therefore not be converted into an app-ineligibility rate.</p>
+<p>They do show the scale of the assistance requirement.</p>
+<p>In 2025, France’s statistical institute estimated that <a href="https://www.insee.fr/fr/statistiques/8739245">34% of people aged 16 to 74</a> were digitally excluded or had weak digital skills. Among people aged 60 to 74, 17% were digitally excluded and 38% had weak skills.</p>
+<p>That does not mean that 34% of adults are unable to read an identity card through NFC. The indicator combines several fields, from finding information to using software. Conversely, a highly skilled user may still be blocked by a motor disability, a screen reader, an incompatible phone, an older identity card, an ineligible residence permit or an inconsistency in civil-status records.</p>
+<p>The French Rights Defender’s 2024 access-to-rights survey, published in 2025, offers another view. <a href="https://www.defenseurdesdroits.fr/enquete-sur-lacces-aux-droits-sur-les-relations-des-usagers-avec-les-services-publics-que-retenir">Thirty-six per cent of respondents said they needed occasional help</a>, 8% could not complete online procedures alone and 7% avoided them. The same research programme reports that 23% had given up a right in the previous five years, with procedural complexity the leading reason cited.</p>
+<p>These data do not prove that FranceConnect+ delays have caused that non-take-up. They explain why alternatives must be treated as first-class infrastructure rather than an exception for a marginal population.</p>
+<h2 id="c2-the-current-scope-of-france-services">The current scope of France Services</h2>
+<p>The France Services network provides part of the answer. It lists 2,800 fixed locations and 144 mobile buses, within 20 minutes of users, offering free assistance without an appointment. Advisers support users through administrative procedures and provide access to a digital workspace. For identity cards, the FAQ says they can help with the online pre-application and review the list of documents before the town-hall appointment. <a href="https://www.france-services.gouv.fr/">The network describes this scope on its official site</a>.</p>
+<p>This human presence matters. It does not automatically solve every FranceConnect+ problem.</p>
+<p><a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/fs-pilotage-fi/">Official documentation lists Aidants Connect as an additional identity provider for ordinary FranceConnect</a>, intended for professional helpers. It does not list it among the two providers available through FranceConnect+.</p>
+<p>The public pages reviewed do not state whether every France Services location is trained and authorised to:</p>
+<ul>
+<li>assist with NFC reading of the identity card;</li>
+<li>help create a France Identité or La Poste identity;</li>
+<li>resolve a certification failure;</li>
+<li>start Mon Compte Formation’s alternative review;</li>
+<li>track a missing France Rénov’ letter;</li>
+<li>help obtain a qualified certificate for an INPI filing.</li>
+</ul>
+<p>The France Services site says that an adviser can assist with an identity-card pre-application without renewing the document. The page therefore documents the boundary for that specific case. It does not publish an equivalent map for creating or certifying France Identité.</p>
+<h2 id="c2-tool-compare-the-alternative-routes">Tool: compare the alternative routes</h2>
+<p>The four expandable cards below do not produce an opaque score. They keep delay, evidence, travel, equipment and outside intermediaries separate. They describe official conditions published on 28 August 2026, not completion times measured on a sample of users.</p>
+<div class="alt-tool" aria-label="Interactive comparison of official alternative routes">
+<section>
+<p class="reading-box-title">Mon Compte Formation: manual review</p>
+<div>
+<p><strong>Published delay:</strong> about four weeks. The paper route may extend it; after identity is checked through registered mail, final notification may take up to ten more days.</p>
+<p><strong>Evidence:</strong> active account and identity details; on paper, a copy of the identity document and health card or social-security certificate.</p>
+<p><strong>Travel:</strong> the registered letter may have to be collected at a post office.</p>
+<p><strong>Unpublished question:</strong> is access to the course protected if the session starts during review?</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">France Rénov’: postal verification</p>
+<div>
+<p><strong>Published delay:</strong> the step may take two weeks.</p>
+<p><strong>Evidence:</strong> account creation with an email address, followed by an identity check by post.</p>
+<p><strong>Travel:</strong> none is stated as necessary in the published route.</p>
+<p><strong>Unpublished question:</strong> does the initial date protect the applicant if a rule or funding envelope changes during the wait?</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">INPI business portal: external signature</p>
+<div>
+<p><strong>Published delay:</strong> the FAQ gives no average time for obtaining and using the certificate.</p>
+<p><strong>Equipment:</strong> access to the PDF, an advanced electronic-signature solution, download and re-upload.</p>
+<p><strong>Intermediary:</strong> a trusted certificate or signature provider.</p>
+<p><strong>Cost:</strong> the FAQ publishes no tariff; l0g does not calculate an average from heterogeneous commercial offers.</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">Voting proxy: in-person identity check</p>
+<div>
+<p><strong>Published delay:</strong> there is no single delay; the request must be made early enough to reach the municipality.</p>
+<p><strong>Travel:</strong> police station, gendarmerie, consulate or embassy after the online request or paper form. In cases of serious illness or disability, an officer visit may be requested under the published conditions.</p>
+<p><strong>France Identité benefit:</strong> removal of that physical check in the fully online route.</p>
+<p><strong>Question to measure:</strong> territorial availability and opening hours near an election.</p>
+</div>
+</section>
+</div>
+<h2 id="c2-six-criteria-for-measuring-an-alternative-route">Six criteria for measuring an alternative route</h2>
+<p>A digital identity can remain voluntary without providing a strictly identical route for every person. To avoid an arbitrary verdict, l0g keeps six dimensions separate.</p>
+<figure class="infographic infographic-readable" style="padding-bottom:1.5rem" tabindex="0" aria-label="The l0g test for real voluntariness of a digital identity">
+<img src="../media/file4.svg" class="infographic-image" alt="Six dimensions are examined separately: access, delay, cost, complexity, assistance and preservation of the right." />
+<figcaption>The protocol keeps each dimension separate instead of reducing them to a single score that cannot be justified.</figcaption>
+</figure>
+<h3>1. Access</h3>
+<p>Does a person without a smartphone, without the new identity card, or with a disability that prevents the central gesture have another complete path?</p>
+<h3>2. Delay</h3>
+<p>Is the additional time published, measured and compatible with the deadline attached to the right? A four-week wait has a different effect on an open-ended process than on a course starting in ten days.</p>
+<h3>3. Cost</h3>
+<p>Does the alternative add postage, travel, a certificate, a provider or extra equipment? The costs should be identified even when no defensible single tariff can be calculated.</p>
+<h3>4. Complexity</h3>
+<p>How many stages, documents and interfaces are added? Security may justify friction. It does not remove the need to measure it.</p>
+<h3>5. Assistance</h3>
+<p>Is there a person capable of taking the user through to effective filing without requiring the user to disclose authentication secrets?</p>
+<h3>6. Preservation of the right</h3>
+<p>Is the date of the first request preserved? Can an outage, a lost letter or a verification delay cause the user to miss training, a grant, a company filing or an election?</p>
+<p>The sixth criterion is the red line. Voluntariness becomes fictional when the substitute route exists formally but arrives too late to have its intended effect.</p>
+<h2 id="c2-the-operational-data-to-publish">The operational data to publish</h2>
+<p>The debate would be more precise with a public register of FranceConnect+ alternatives.</p>
+<p>For each service, it should state:</p>
+<pre><code class="language-text">Service provider
+Procedure concerned
+Official alternative
+Announced delay
+Observed median delay
+90th percentile
+Additional documents
+Travel required
+Possible cost
+Assistance available
+Failure rate
+Abandonment rate
+Rule protecting the filing date
+Appeal route
+Last verification date
+</code></pre>
+<p>The proposed fields concern route outcomes, not technical secrets. Publishing them would allow users to make an informed choice and regulators to compare whether alternatives work in practice.</p>
+<p>It would also provide evidence for testing the European non-disadvantage rule when the full EUDI wallet becomes operational.</p>
+<h2 id="c2-the-answers-still-missing">The answers still missing</h2>
+<p>l0g has prepared precise questions for France Titres, the French interministerial digital directorate, the Caisse des Dépôts, Anah, INPI, the CNIL and the Rights Defender.</p>
+<h3>France Titres</h3>
+<ul>
+<li>Has a new RAAM audit of the iOS and Android applications been completed since May 2025?</li>
+<li>Which screen-reader and keyboard-blocking defects have been fixed?</li>
+<li>What route exists for a person unable to perform or maintain the NFC gesture?</li>
+<li>Does France Services have a national protocol for assisting creation and certification?</li>
+</ul>
+<h3>FranceConnect and DINUM</h3>
+<ul>
+<li>What exactly is covered by the requirement for an equivalent level of security?</li>
+<li>Does service integration also assess the delay, cost and accessibility of the alternative?</li>
+<li>Is there an inventory of substitute routes?</li>
+<li>What is the timetable for a third FranceConnect+ identity provider?</li>
+</ul>
+<h3>Mon Compte Formation</h3>
+<ul>
+<li>What are the median and 90th-percentile processing times for manual review?</li>
+<li>How many requests use that route and how many are abandoned?</li>
+<li>Does the initial request preserve a place or funding during verification?</li>
+</ul>
+<h3>France Rénov’</h3>
+<ul>
+<li>Is two weeks a target, an average or a maximum?</li>
+<li>How many letters are not delivered and how is the user informed?</li>
+<li>Does the account-creation date preserve rights during the wait?</li>
+</ul>
+<h3>INPI</h3>
+<ul>
+<li>Can France Identité be used for every procedure accessible through FranceConnect+?</li>
+<li>How many users choose the qualified-certificate route and what is their failure rate?</li>
+<li>Does INPI monitor the costs users bear for that alternative?</li>
+</ul>
+<p>These questions assume neither illegality nor discrimination. They seek the data needed to test the promise.</p>
+<h2 id="c2-l0g-methodology">l0g methodology</h2>
+<p>This article uses a deliberately restrictive protocol.</p>
+<h3>Scope</h3>
+<p>l0g selected four operational procedures that use FranceConnect+ or France Identité and for which an official alternative is published: training purchases through the personal training account, the France Rénov’ account, INPI company filings and voting proxies.</p>
+<h3>Sources</h3>
+<p>The factual claims rely on primary or institutional sources: the consolidated regulation on EUR-Lex, the CNIL, the Conseil d’État, FranceConnect, Mon Compte Formation, Anah, INPI, Service-Public, France Identité, INSEE, the Rights Defender and France Services. No commercial signature-provider tariff is turned into a purported market average.</p>
+<h3>Observation date</h3>
+<p>Pages and conditions were reviewed on <strong>28 August 2026</strong>. Digital routes can change quickly. Every number is tied to a date or to the administration’s exact formulation.</p>
+<h3>Nature of the measurements</h3>
+<p>The two-week and four-week figures are delays <strong>published by the services</strong>, not durations measured by l0g. The absence of public statistics is not treated as evidence of poor performance. It is identified as missing data.</p>
+<h3>Limits</h3>
+<p>l0g did not buy a course, file a housing-grant application, close a company or establish a voting proxy for this article. No sample of users has yet been timed. Abandonment, failure and lost-right rates remain unknown until the administrations publish them or a field protocol measures them.</p>
+<h3>Editorial rule</h3>
+<p>The existence of friction proves neither a hidden obligation nor a breach of law. Conversely, the existence of an “other method” link does not by itself prove an effective alternative. The article separates three levels:</p>
+<pre><code class="language-text">ESTABLISHED
+The procedure and delay published by an official source.
+
+UNKNOWN
+The observed delay, failure rate, abandonment or effect on rights.
+
+TO BE TESTED
+Whether the alternative is practically compatible with the deadline and user profile.
+</code></pre>
+<h2 id="c2-the-conditions-for-an-effective-choice">The conditions for an effective choice</h2>
+<p>The four cases do not show the disappearance of alternatives. They show that public bodies have built exits.</p>
+<p>Mon Compte Formation provides manual review and a paper procedure. France Rénov’ checks identity by post. INPI accepts a signature based on a qualified certificate. The voting-proxy process preserves a physical identity check.</p>
+<p>Those solutions do not share the same duration, difficulty, documented cost or level of assistance. Among the institutional pages reviewed, l0g found no cross-service register allowing their real performance to be compared.</p>
+<p>France Identité may legitimately provide the fastest route. That is one of its purposes. Its success should not, however, be measured only by the number of users recruited or clicks removed. It should also be measured by the quality of the path left to people who do not want it, do not yet have it, lack the right equipment or cannot physically use it.</p>
+<p>The European regulation chose a demanding formula: the wallet is voluntary and non-users must not be disadvantaged.</p>
+<p>The word “voluntary” is therefore tested less on the install button than on the day a person declines to use it.</p>
+<blockquote>
+<p><strong>An alternative is real when it arrives in time.</strong></p>
+</blockquote>
+<h2 id="c2-primary-sources">Primary sources</h2>
+<ul>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1183">Regulation (EU) 2024/1183 amending eIDAS</a></li>
+<li><a href="https://france-identite.gouv.fr/assets/files/CNIL-D%C3%A9lib%C3%A9ration-2021-151_SGIN-France-Identit%C3%A9-1.pdf">CNIL decision 2021-151 on SGIN and France Identité</a></li>
+<li><a href="https://docs.partenaires.franceconnect.gouv.fr/fi/general/fi-general-presentation/">FranceConnect: optional use and equivalent-security alternative</a></li>
+<li><a href="https://www.conseil-etat.fr/actualites/demarches-administratives-en-ligne-le-conseil-d-etat-fixe-un-cadre-general-et-se-prononce-sur-les-demandes-de-titre-de-sejour">Conseil d’État: framework for online administrative procedures</a></li>
+<li><a href="https://www.moncompteformation.gouv.fr/espace-public/je-ne-remplis-pas-les-conditions-pour-utiliser-franceconnect">Mon Compte Formation: manual identity review</a></li>
+<li><a href="https://www.anah.gouv.fr/presse/compter-du-17-aout-2026-france-renov-renforce-son-offre-de-services-avec-un-compte-personnel">Anah: France Rénov’ personal account from 17 August 2026</a></li>
+<li><a href="https://authentification.france-renov.gouv.fr/">France Rénov’: FranceConnect+ or postal verification</a></li>
+<li><a href="https://www.inpi.fr/faq/890">INPI: signing business filings and the FranceConnect+ route</a></li>
+<li><a href="https://www.service-public.gouv.fr/particuliers/actualites/A18658?lang=en">Service-Public: fully online voting proxies</a></li>
+<li><a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/fs-pilotage-fi/">FranceConnect: available identity providers</a></li>
+<li><a href="https://france-identite.gouv.fr/">France Identité: technical requirements</a></li>
+<li><a href="https://lidentitenumerique.laposte.fr/comment-lobtenir">La Poste Digital Identity: eligibility requirements</a></li>
+<li><a href="https://france-identite.gouv.fr/accessibilite/">France Identité: accessibility statement and mobile audits</a></li>
+<li><a href="https://www.insee.fr/fr/statistiques/8739245">INSEE: digital skills in 2025</a></li>
+<li><a href="https://www.defenseurdesdroits.fr/enquete-sur-lacces-aux-droits-sur-les-relations-des-usagers-avec-les-services-publics-que-retenir">French Rights Defender: survey on relations with public services</a></li>
+<li><a href="https://www.france-services.gouv.fr/">France Services: mission, network and assistance</a></li>
+</ul></section></body></html>

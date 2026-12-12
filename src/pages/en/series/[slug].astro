@@ -1,0 +1,12 @@
+---
+import SignalSeriesPage from '../../../components/SignalSeriesPage.astro';
+import type { GetStaticPaths } from 'astro';
+import { signalSeriesRegistry } from '../../../lib/signal-history.ts';
+
+export const getStaticPaths = (() =>
+  signalSeriesRegistry().map((series) => ({
+    params: { slug: series.slug },
+    props: { key: series.key },
+  }))) satisfies GetStaticPaths;
+---
+<SignalSeriesPage english signal={Astro.props.key} />

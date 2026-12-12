@@ -13,7 +13,7 @@ import {
   glossaryReferenceWordCount,
 } from '../src/config/glossary-reference-fr.ts';
 import { glossaryRedirects } from '../src/config/glossary-redirects.mjs';
-import { glossaryAtlasEn, glossaryAtlasEnBySlug, englishGlossaryRobots } from '../src/config/glossary-atlas-en.ts';
+import { glossaryEntriesEn, glossaryAtlasEn, glossaryAtlasEnBySlug, englishGlossaryRobots } from '../src/config/glossary-atlas-en.ts';
 import { glossaryReferenceEnBySlug } from '../src/config/treasury-buyback-reference.ts';
 import { glossarySearchText, textContainsGlossaryToken } from '../src/lib/glossary-matching.mjs';
 
@@ -1533,7 +1533,14 @@ for (const [entry, article] of [
   assert.deepEqual(entry.atlas.related, ['boj', 'adjudication', 'coupon-obligataire', 'reouverture-obligataire', 'future']);
 }
 assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('jgb')), 'noindex,follow');
-assert.equal(glossaryAtlasEnBySlug.size, 483, 'Taille du corpus bilingue');
+assert.equal(glossaryAtlasEn.length, 483, 'Taille de l’atlas bilingue');
+assert.equal(glossaryEntriesEn.length, glossaryEntries.length, 'Nombre de définitions FR/EN');
+assert.equal(glossaryAtlasEnBySlug.size, glossaryEntriesEn.length, 'Identifiants anglais uniques');
+for (const fr of glossaryEntries) {
+  const en = glossaryAtlasEnBySlug.get(fr.slug);
+  assert(en?.nom.trim() && en.sigle.trim() && en.def.trim(), `Définition anglaise absente : ${fr.slug}`);
+  if (!fr.atlas && fr.guide) assert.match(en.guide, /^\/en\/(guides|analysis)\//);
+}
 assert.equal(glossaryEntries.find(item => item.slug === 'cds')?.guide, '/posts/fed-credit-ia-coreweave-oracle/');
 const cdsEn = glossaryAtlasEnBySlug.get('cds');
 assert.equal(cdsEn?.guide, '/en/analysis/fed-ai-credit-coreweave-oracle/');

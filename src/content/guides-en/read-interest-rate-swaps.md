@@ -15,7 +15,7 @@ draft: false
 
 ## An interest rate swap, in one transaction
 
-An [interest rate swap](/glossaire/swap-de-taux/) is an agreement in which two parties exchange interest flows calculated on the same reference amount, the [notional](/glossaire/notionnel/). One pays a fixed rate, set at the outset; the other pays a floating rate, recalculated each period on a market rate such as SOFR. The counter-intuitive point is that the notional principal is never exchanged: only the interest flows circulate, and most often only the net difference between the two legs is settled.
+An [interest rate swap](/en/glossary/swap-de-taux/) is an agreement in which two parties exchange interest flows calculated on the same reference amount, the [notional](/en/glossary/notionnel/). One pays a fixed rate, set at the outset; the other pays a floating rate, recalculated each period on a market rate such as SOFR. The counter-intuitive point is that the notional principal is never exchanged: only the interest flows circulate, and most often only the net difference between the two legs is settled.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 300" role="img" aria-label="Mechanics of an interest rate swap, exchanging fixed for floating flows" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -50,19 +50,19 @@ Linking the swap rates of all maturities gives the swap curve, a benchmark paral
 
 ## OIS: the risk-free rate and bets on the central bank
 
-One family of swaps deserves special attention, the [OIS](/glossaire/ois/), for Overnight Index Swap. Its floating leg is not a three-month rate but the overnight rate compounded over the period, SOFR in the United States. Because that overnight rate tracks the central bank's policy rate very closely, an OIS quote directly reveals what the market expects of monetary policy. Reading the OIS curve means reading the bets on coming rate hikes and cuts, central-bank meeting by meeting.
+One family of swaps deserves special attention, the [OIS](/en/glossary/ois/), for Overnight Index Swap. Its floating leg is not a three-month rate but the overnight rate compounded over the period, SOFR in the United States. Because that overnight rate tracks the central bank's policy rate very closely, an OIS quote directly reveals what the market expects of monetary policy. Reading the OIS curve means reading the bets on coming rate hikes and cuts, central-bank meeting by meeting.
 
 The OIS plays a second role, more technical but fundamental: it serves as the "risk-free" rate for discounting the future flows of derivatives. Since the 2008 crisis, which showed that banks were not risk-free among themselves, the market has abandoned LIBOR in favour of OIS discounting. It is invisible plumbing, but it underpins the valuation of trillions of contracts.
 
 ## From LIBOR to SOFR: the great shift
 
-For decades, the floating leg of swaps was indexed to [LIBOR](/glossaire/libor/), an interbank rate calculated from banks' submissions. The scandal over its manipulation, revealed after 2008, sealed its fate. For the dollar, LIBOR stopped being published at the end of June 2023, replaced by [SOFR](/glossaire/sofr/), a rate backed by actual [repo](/en/glossary/repo/) transactions on Treasuries, hence far harder to rig. We detail how it is built in our [repo and SOFR guide](/en/guides/read-repo-market-sofr/).
+For decades, the floating leg of swaps was indexed to [LIBOR](/en/glossary/libor/), an interbank rate calculated from banks' submissions. The scandal over its manipulation, revealed after 2008, sealed its fate. For the dollar, LIBOR stopped being published at the end of June 2023, replaced by [SOFR](/en/glossary/sofr/), a rate backed by actual [repo](/en/glossary/repo/) transactions on Treasuries, hence far harder to rig. We detail how it is built in our [repo and SOFR guide](/en/guides/read-repo-market-sofr/).
 
 The shift is not just a change of name. LIBOR embedded a bank-risk premium and existed for several maturities; SOFR is an overnight, secured rate with no credit premium. The whole edifice of swaps had to be rebuilt on this new foundation, and once-common instruments, such as forward rate agreements, have virtually disappeared in the post-LIBOR world. It is one of the largest market overhauls ever undertaken, and it happened almost without a hitch.
 
 ## The swap spread: swaps and Treasuries
 
-Back to the gap between the swap curve and the government-bond curve. This [swap spread](/glossaire/swap-spread/) is the difference between the swap rate and the Treasury yield of the same maturity. Long positive, it reflected a logical premium: a swap with a bank is deemed slightly riskier than a government bond. Since 2015, however, the long-maturity swap spread has turned negative, an apparent anomaly where the swap rate is below the government yield.
+Back to the gap between the swap curve and the government-bond curve. This [swap spread](/en/glossary/swap-spread/) is the difference between the swap rate and the Treasury yield of the same maturity. Long positive, it reflected a logical premium: a swap with a bank is deemed slightly riskier than a government bond. Since 2015, however, the long-maturity swap spread has turned negative, an apparent anomaly where the swap rate is below the government yield.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 300" role="img" aria-label="The swap spread and its sign flipping by maturity" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -88,17 +88,17 @@ Back to the gap between the swap curve and the government-bond curve. This [swap
 <figcaption>At <strong>short maturities</strong>, the swap rate exceeds the Treasury yield, a classic positive spread. At <strong>long</strong> ones, the relationship has flipped since 2015: holding a Treasury costs balance sheet for banks, depressing its price against the swap. The sign of the spread has become a thermometer of regulatory constraints.</figcaption>
 </figure>
 
-This inversion is not a market error, it is a signal. Holding a physical Treasury consumes balance sheet and regulatory capital for a bank, whereas a swap, off balance sheet, consumes almost none. When the balance-sheet constraint tightens, investors prefer the synthetic exposure of the swap to the physical security, pushing the swap rate below the government yield. The swap spread has thus become a barometer of balance-sheet and bank-regulation pressures, as much as of credit risk. A sharp tightening or widening can also betray the unwind of a leveraged arbitrage, like the roughly $60 billion of positions unwound in April 2025, an episode we tied to the [basis trade in our dedicated article](/posts/basis-trade-fed-radiographie-pari-record/).
+This inversion is not a market error, it is a signal. Holding a physical Treasury consumes balance sheet and regulatory capital for a bank, whereas a swap, off balance sheet, consumes almost none. When the balance-sheet constraint tightens, investors prefer the synthetic exposure of the swap to the physical security, pushing the swap rate below the government yield. The swap spread has thus become a barometer of balance-sheet and bank-regulation pressures, as much as of credit risk. A sharp tightening or widening can also betray the unwind of a leveraged arbitrage, like the roughly $60 billion of positions unwound in April 2025, an episode we tied to the [basis trade in our dedicated article](/en/analysis/the-fed-on-the-basis-trade/).
 
 ## Clearing and margin: the safeguard that can bite
 
-After 2008, regulators sought to reduce the risk that a counterparty default on a swap would spread. The answer was central clearing: most standardized swaps now pass through a clearing house, a [central counterparty](/glossaire/ccp/) that steps between the two parties and guarantees the flows. In exchange, it demands margin: an initial margin posted as collateral, and a variation margin marked to market every day.
+After 2008, regulators sought to reduce the risk that a counterparty default on a swap would spread. The answer was central clearing: most standardized swaps now pass through a clearing house, a [central counterparty](/en/glossary/ccp/) that steps between the two parties and guarantees the flows. In exchange, it demands margin: an initial margin posted as collateral, and a variation margin marked to market every day.
 
 This setup makes the system safer in normal times, but it introduces a fragility channel. When rates move violently, variation-margin calls explode, and participants must find cash immediately to meet them. If they do not have it on hand, they sell assets, often the most liquid ones, which can amplify the initial shock. Margin protects against counterparty risk, but it transmits liquidity risk. This is exactly the mechanism that nearly took down the UK debt market.
 
 ## When swaps break: the UK LDI spiral
 
-In 2022, British pension funds heavily practised liability-driven investment, or [LDI](/glossaire/ldi/): to hedge their very long-term obligations, they held gilts and leveraged interest rate swaps. As long as rates rose slowly, all was well. On 23 September 2022, an unfunded budget sent gilt yields soaring at an unprecedented pace.
+In 2022, British pension funds heavily practised liability-driven investment, or [LDI](/en/glossary/ldi/): to hedge their very long-term obligations, they held gilts and leveraged interest rate swaps. As long as rates rose slowly, all was well. On 23 September 2022, an unfunded budget sent gilt yields soaring at an unprecedented pace.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 320" role="img" aria-label="The spiral of the 2022 UK LDI crisis" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -130,7 +130,7 @@ In 2022, British pension funds heavily practised liability-driven investment, or
 <figcaption>Each rise in yields triggered margin calls, which forced gilt sales, which pushed yields higher still. The <strong>Bank of England</strong> broke the loop on 28 September 2022 with a backstop of up to £65 billion in purchases. Source: BoE.</figcaption>
 </figure>
 
-The loop was under way: rising yields, margin calls on leveraged positions, gilt sales to find cash, further yield rises. Within days, a pension-hedging problem threatened the country's financial stability. The Bank of England had to intervene in emergency on 28 September 2022, buying gilts to break the spiral. This episode remains the textbook case of the risk that leveraged swaps pose to sovereign debt, a risk the UK regulator is still trying to defuse, as we described in our article on [deleveraging the gilt market](/posts/gilts-repo-levier-banque-angleterre/).
+The loop was under way: rising yields, margin calls on leveraged positions, gilt sales to find cash, further yield rises. Within days, a pension-hedging problem threatened the country's financial stability. The Bank of England had to intervene in emergency on 28 September 2022, buying gilts to break the spiral. This episode remains the textbook case of the risk that leveraged swaps pose to sovereign debt, a risk the UK regulator is still trying to defuse, as we described in our article on [deleveraging the gilt market](/en/analysis/gilts-repo-leverage-bank-of-england/).
 
 ## Reading swaps in practice
 
@@ -144,6 +144,6 @@ One last caution guards against a misleading figure. The size of the swap market
 - [Bank for International Settlements, "Beyond LIBOR: a primer on the new benchmark rates"](https://www.bis.org/publ/qtrpdf/r_qt1903e.pdf): the transition to risk-free rates.
 - [Federal Reserve Bank of New York, Secured Overnight Financing Rate (SOFR)](https://www.newyorkfed.org/markets/reference-rates/sofr): the reference rate for dollar swaps.
 - [Bank of England, gilt market operation, 28 September 2022](https://www.bankofengland.co.uk/news/2022/september/bank-of-england-announces-gilt-market-operation): the response to the LDI crisis.
-- l0g, [Gilts: deleveraging before the next accident](/posts/gilts-repo-levier-banque-angleterre/) and [Basis trade: at its peak per the Fed, moribund per the market](/posts/basis-trade-fed-radiographie-pari-record/).
+- l0g, [Gilts: deleveraging before the next accident](/en/analysis/gilts-repo-leverage-bank-of-england/) and [Basis trade: at its peak per the Fed, moribund per the market](/en/analysis/the-fed-on-the-basis-trade/).
 - Related guides: [Reading the repo market and SOFR](/en/guides/read-repo-market-sofr/) and [Reading the Treasury market](/en/guides/read-us-treasuries-market/).
 </content>

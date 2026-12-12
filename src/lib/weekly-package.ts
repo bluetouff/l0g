@@ -1,4 +1,5 @@
 import type { WeeklyEdition } from '../config/weekly-editions.ts';
+import { weeklyDate } from './weekly-presentation.ts';
 import { buildWeeklyThread } from './weekly-generation.ts';
 
 function escapeXml(value: string) {
@@ -40,6 +41,11 @@ export function buildWeeklyCsv(edition: WeeklyEdition) {
 }
 
 export function buildWeeklyCitationText(edition: WeeklyEdition) {
+  if (edition.lang === 'en') {
+    const published = weeklyDate(edition.publishedAt, false, 'en');
+    const review = edition.editorial ? `, reviewed ${weeklyDate(edition.editorial.reviewedAt, false, 'en')}` : '';
+    return `l0g.fr, “${edition.title}”, l0g Weekly no. ${edition.issue}, ${published}${review}, https://l0g.fr/en/weekly/${edition.slug}/, CC BY 4.0.`;
+  }
   const date = new Intl.DateTimeFormat('fr-FR', {
     day: '2-digit',
     month: 'long',
@@ -51,6 +57,7 @@ export function buildWeeklyCitationText(edition: WeeklyEdition) {
 }
 
 export function buildWeeklyLinkedInText(edition: WeeklyEdition) {
+  if (edition.lang === 'en') return `${edition.linkedin}\n`;
   if (edition.editorial) return `${[
     edition.title,
     ...edition.editorial.opening,
@@ -66,6 +73,7 @@ export function buildWeeklyLinkedInText(edition: WeeklyEdition) {
 }
 
 export function buildWeeklyThreadText(edition: WeeklyEdition) {
+  if (edition.lang === 'en') return `${edition.threadX.join('\n\n')}\n`;
   if (edition.editorial) return `${buildWeeklyThread([
     `${edition.title}. ${edition.editorial.takeaway}`,
     ...edition.editorial.readings.flatMap((reading) => [`${reading.title}. ${reading.fact}`, `La limite : ${reading.uncertainty}`]),
@@ -112,13 +120,13 @@ export function buildWeeklyChartSvg(edition: WeeklyEdition) {
   <desc id="desc">${escapeXml(edition.chart.subtitle)} ${escapeXml(edition.chart.note)}</desc>
   <rect width="${width}" height="${height}" fill="#0b0f14"/>
   <path d="M0 0H1200" stroke="#5eead4" stroke-width="8"/>
-  <text x="62" y="72" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">// l0g · hebdo no ${edition.issue}</text>
+  <text x="62" y="72" fill="#5eead4" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">// l0g · ${edition.lang === 'en' ? 'Weekly no.' : 'hebdo no'} ${edition.issue}</text>
   <text x="62" y="116" fill="#f5f6f8" font-family="Inter, Arial, sans-serif" font-size="34" font-weight="750">${escapeXml(edition.chart.title)}</text>
   <text x="62" y="146" fill="#8b909b" font-family="Inter, Arial, sans-serif" font-size="17">${escapeXml(edition.chart.subtitle)}</text>
   <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace">${bars}</g>
   <rect x="62" y="${calloutY}" width="1076" height="82" rx="10" fill="#21131a" stroke="#ff4d87" stroke-opacity="0.55"/>
   <text x="88" y="${calloutY + 33}" fill="#ff4d87" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">${escapeXml(edition.chart.calloutLabel ?? 'NE PAS ADDITIONNER')}</text>
   <text x="88" y="${calloutY + 60}" fill="#d6d9df" font-family="Inter, Arial, sans-serif" font-size="16">${escapeXml(edition.chart.note)}</text>
-  <text x="62" y="${height - 26}" fill="#8b909b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">Source : ${escapeXml(edition.chart.sourceLabel)} · Graphique l0g.fr · CC BY 4.0</text>
+  <text x="62" y="${height - 26}" fill="#8b909b" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">${edition.lang === 'en' ? 'Source:' : 'Source :'} ${escapeXml(edition.chart.sourceLabel)} · ${edition.lang === 'en' ? 'Chart by' : 'Graphique'} l0g.fr · CC BY 4.0</text>
 </svg>`;
 }

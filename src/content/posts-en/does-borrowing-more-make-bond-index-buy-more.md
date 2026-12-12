@@ -78,7 +78,7 @@ A candidate bond must, among other criteria:
 
 - be US dollar-denominated corporate credit;
 - have cash flows that can be determined in advance, with several security types excluded;
-- carry an average [investment-grade](/glossaire/investment-grade/) rating, at least BBB- or Baa3 depending on the agency;
+- carry an average [investment-grade](/en/glossary/investment-grade/) rating, at least BBB- or Baa3 depending on the agency;
 - have at least **$750 million** of face value outstanding;
 - come from an issuer with at least **$2 billion** of qualifying US dollar debt in the broader universe;
 - have at least three years of expected remaining life, or three and a half years for a new insertion.

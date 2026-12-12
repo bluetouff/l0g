@@ -65,8 +65,8 @@ const contactPageJsonLd = {
       kicker="direct contact"
       title="Contact"
       highlight="l0g"
-      description="One entry point for the newsroom, press requests, public data, the API, the MCP server and collaborations."
-      secondary="No third-party form, cookie or intermediary: messages go directly to Olivier Laurelli."
+      description="Send a correction, request an interview or ask about our data, API or MCP server. We also welcome research proposals."
+      secondary="Your message goes straight to Olivier Laurelli. There are no forms or third-party cookies."
       glyph="retrieve"
       stats={[
         { value: 'FR · EN', label: 'languages' },
@@ -78,7 +78,7 @@ const contactPageJsonLd = {
     <section class="contact-direct instrument-plate" aria-labelledby="direct-title">
       <div>
         <p class="mono-label glow">// contact details</p>
-        <h2 id="direct-title">Write or call.</h2>
+        <h2 id="direct-title">Write or call</h2>
         <p>
           Include the relevant URL and the purpose of your request. For a correction, attach
           the source needed to verify the point you are raising.
@@ -101,7 +101,7 @@ const contactPageJsonLd = {
         </p>
         <div class="card-links">
           <a href={`mailto:${email}?subject=l0g%20correction%20or%20source`}>report an issue</a>
-          <a href="/changelog-editorial/">correction log</a>
+          <a href="/en/editorial-changelog/">correction log</a>
         </div>
       </section>
 
@@ -109,8 +109,8 @@ const contactPageJsonLd = {
         <p class="card-index">02</p>
         <h2 id="press-title">Press and reuse</h2>
         <p>
-          Request context, a methodology check or a reusable format. Public charts, series
-          and attribution rules are already available without registration.
+          Ask us how we calculated a figure, where it came from or how to reuse it.
+          You can access charts, data and attribution guidelines without signing up.
         </p>
         <div class="card-links">
           <a href={`mailto:${email}?subject=l0g%20press%20request`}>press request</a>
@@ -122,8 +122,8 @@ const contactPageJsonLd = {
         <p class="card-index">03</p>
         <h2 id="api-title">Data, API and MCP</h2>
         <p>
-          Document an integration, propose a use case or report a technical defect. Public
-          access remains open without registration, with the limits of each dataset visible.
+          Tell us how you use the API, suggest a new use or report a bug.
+          You can explore the data and check the limitations of each dataset without signing up.
         </p>
         <div class="card-links">
           <a href={`mailto:${email}?subject=l0g%20API%20or%20MCP`}>integration question</a>
@@ -137,8 +137,8 @@ const contactPageJsonLd = {
         <p class="card-index">04</p>
         <h2 id="collaboration-title">Collaboration and research</h2>
         <p>
-          Propose a documented study, tool, briefing or applied research project. A
-          collaboration does not grant control over editorial conclusions.
+          Send a proposal for a study, a tool, a briefing or a research project, with supporting material.
+          l0g retains full editorial independence.
         </p>
         <div class="card-links">
           <a href={`mailto:${email}?subject=Collaboration%20with%20l0g`}>outline the request</a>
@@ -149,9 +149,9 @@ const contactPageJsonLd = {
 
     <section class="contact-boundary" aria-labelledby="boundary-title">
       <p class="mono-label glow">// response and confidentiality</p>
-      <h2 id="boundary-title">What this channel guarantees.</h2>
+      <h2 id="boundary-title">Response times and confidentiality</h2>
       <p>
-        Every message can be read, but no response time or publication schedule is guaranteed.
+        Response times vary and there is no guarantee of publication.
         Do not send secrets, sensitive personal data or access credentials by email. For a
         security report, use the details and public key listed in{' '}
         <a href="/.well-known/security.txt">security.txt</a>.

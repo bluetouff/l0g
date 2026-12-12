@@ -1,28 +1,28 @@
 ---
-title: "Who buys the bill deluge? The US Treasury's new marginal buyer"
+title: "Who will buy the US Treasury’s next round of bills?"
 seoTitle: "Who buys Treasury bills after reverse repo drains? | l0g"
-description: "The Treasury plans $671bn of net issuance while reverse repo is nearly empty. Map demand from money funds, stablecoins, foreigners and banks."
+description: "The Treasury expected to borrow $671 billion in the third quarter of 2026. How much demand could come from money market funds, stablecoin issuers and banks?"
 pubDate: 2026-07-23T09:48:00+02:00
 updatedDate: 2026-07-23T09:48:00+02:00
 tags: ["us treasury", "bonds", "stablecoins", "money market funds", "macro", "markets"]
 draft: false
 sourceArticle: "qui-achete-le-deluge-de-bons-tresor-acheteur-marginal"
-sourceUpdatedDate: 2026-07-22
+sourceUpdatedDate: 2026-07-23T09:48:00+02:00
 ---
 
-*A debt issuance always reads at two ends: how much the state sells, and who buys. We described the first end in our analysis of the [drained liquidity cushion](/en/analysis/fed-rrp-drained-tga-rebuild-reserves-liquidity-2026/): the US Treasury is borrowing $671 billion net this quarter, largely through short-term bills, while the reverse repo facility, the window where money funds parked their cash and out of which the money came to buy bills, has fallen to $1.2 billion. The shock absorber is gone. That leaves the second end, less commented on yet decisive: who now absorbs the deluge? The answer traces an order book that has changed composition, and it is that composition, more than the volume, that deserves attention.*
+*The US Treasury [expected to borrow $671 billion net](https://home.treasury.gov/news/press-releases/sb0485) from private investors between July and September 2026. In earlier rounds of borrowing, money market funds had a ready source of cash. They could pull funds out of the Federal Reserve’s overnight reverse repo facility and buy Treasury bills instead. By July, as we reported in our [analysis of that shrinking cash reserve](/en/analysis/fed-rrp-drained-tga-rebuild-reserves-liquidity-2026/), the balance had fallen to $1.2 billion. Where would buyers find the money this time?*
 
-## The first buyer, and its limit
+## Money market funds have a choice
 
-The largest taker of Treasury bills remains, by far, money market funds. Their assets reached a record of about **$7,890 billion** in the week of 15 July 2026, [per the Investment Company Institute](https://www.ici.org/research/stats/mmf), with government-securities funds making up the bulk. Such a mass constantly seeks short paper to remunerate, and Treasury bills are its natural vehicle, as our guide to [money market funds](/en/guides/read-money-market-funds/) details.
+US money market funds held about **$7,890 billion** in the week of 15 July 2026, according to the [Investment Company Institute](https://www.ici.org/research/stats/mmf). Government funds accounted for most of those assets. Treasury bills are a natural fit for [money market funds](/en/guides/read-money-market-funds/), which need short maturities and investments they can sell quickly.
 
-The limit lies in one word: appetite varies. Those same funds saw their assets fall by nearly $60 billion in the week of 15 July, and their preference swings continuously between bills and repo, depending on the relative yield of the two. When repo pays better, cash leaves bills for the pledged loan. The first buyer is therefore vast, but it is not a captive acquirer: it compares, and it can turn away from the Treasury's window without notice.
+Even a pool that large can shrink. Investors withdrew nearly $60 billion on balance that week. And managers have another use for their cash. They can lend it against collateral in the repo market. When those loans pay more than bills, the Treasury faces competition for the next dollar.
 
-## The new entrant the law compels
+## Where stablecoin issuers put their reserves
 
-Alongside this fickle giant, a buyer of an unprecedented kind has entered: stablecoin issuers. The market for dollar-pegged tokens passed **$300 billion** in 2026, and the [GENIUS Act](/en/guides/map-genius-act-stablecoin-regulators/), in force since 2025, requires domestic issuers to hold full backing in high-quality liquid assets, essentially Treasury bills and overnight repo, with no ability to pass the yield to holders. In practice, every additional dollar of [stablecoin](/en/glossary/stablecoin/) mechanically translates into a purchase of short-term government debt.
+The market for dollar-pegged tokens passed **$300 billion** in 2026. The [GENIUS Act](/en/guides/map-genius-act-stablecoin-regulators/), signed in 2025, sets out a framework for backing payment stablecoins in full with liquid reserves. [Section 4 of the law](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) allows several eligible assets, including bank deposits, short-term Treasuries and qualifying repos. Demand for a [stablecoin](/en/glossary/stablecoin/) can therefore generate demand for bills either directly or through an intermediary. How much reaches a Treasury auction depends on the issuer’s choices.
 
-The amounts are becoming significant. [Tether](/en/glossary/usdt/) reports more than **$141 billion** of Treasury exposure, ranking it among the twenty largest holders of US government debt worldwide; Circle parks about 80% of USDC reserves in a BlackRock-managed government money fund that buys only bills and repo. This is a buyer structurally insensitive to price, bound by law to buy whatever the yield, exactly the mechanic we described in our piece on [stablecoins as the marginal buyer of US Treasuries](/en/analysis/stablecoins-the-marginal-buyer-of-us-treasuries/). Still small against the $7,890 billion of money funds, but growing, and above all captive, where the rest of the book is not.
+[Tether](/en/glossary/usdt/) reported more than **$141 billion** in Treasury exposure. Circle held about 80% of USDC reserves in a government money market fund managed by BlackRock. That fund invests in bills and repo. As our [analysis of stablecoin demand for Treasuries](/en/analysis/stablecoins-the-marginal-buyer-of-us-treasuries/) explains, some of the money backing tokens is already in the money fund totals. Adding the two would double-count it.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 310" role="img" aria-label="The main demand pools for US Treasury debt in 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -39,18 +39,18 @@ The amounts are becoming significant. [Tether](/en/glossary/usdt/) reports more 
   <text x="222" y="198" fill="#d6d9df" font-size="12" text-anchor="end">Stablecoins</text>
   <text x="250" y="198" fill="#f5b13d" font-size="13" font-weight="700">0.3 (Tether 0.14)</text>
   <rect x="230" y="218" width="4" height="36" fill="#ff4d87"/>
-  <text x="222" y="242" fill="#d6d9df" font-size="12" text-anchor="end">Reverse repo (ex-cushion)</text>
+  <text x="222" y="242" fill="#d6d9df" font-size="12" text-anchor="end">Overnight reverse repo</text>
   <text x="242" y="242" fill="#ff4d87" font-size="13" font-weight="700">~0 (2022 peak: ~2.5)</text>
-  <text x="32" y="288" fill="#8b909b" font-size="12" textLength="682" lengthAdjust="spacingAndGlyphs">The reverse repo cushion is gone; demand must come from the other three pools, with uneven appetites.</text>
+  <text x="32" y="288" fill="#8b909b" font-size="12" textLength="682" lengthAdjust="spacingAndGlyphs">These balances overlap. Only part of each portfolio can fund new purchases.</text>
 </svg>
-<figcaption>Money funds and foreign holders remain the two dominant reservoirs; stablecoins add a captive but small demand. The pool that cushioned, reverse repo, has melted. Sources: ICI (money funds); Treasury, TIC data (foreign); attestations and press (stablecoins).</figcaption>
+<figcaption>The bars give a sense of scale. Foreign Treasury holdings, total money fund assets, stablecoins in circulation and cash at the Fed measure different things and can overlap. Sources: ICI, US Treasury, issuer disclosures and Federal Reserve.</figcaption>
 </figure>
 
-## Foreign demand is changing in nature
+## A change in the overseas investor base
 
-The third reservoir, foreign holders, whose total stood above **$9,500 billion** in early 2026, up 6% year on year. But composition matters more than the total. The Treasury's [TIC data](/en/guides/read-tic-data-us-debt/) put Japan first at end-2025 with **$1,186 billion**, followed by the United Kingdom at **$863 billion** and China at **$684 billion**. The ranking tells of a shift: the United Kingdom has moved ahead of China, not because London saves more, but because the hedge funds domiciled on its market book the [basis trade](/en/analysis/the-treasury-basis-trade/) there, that highly leveraged bet on the gap between the cash and futures price of Treasuries.
+Overseas investors held more than **$9,500 billion** of US Treasuries in early 2026, up 6% year on year. At the end of 2025 the Treasury’s [international capital data](/en/guides/read-tic-data-us-debt/) put Japan first with **$1,186 billion**, followed by the UK at **$863 billion** and China at **$684 billion**. The UK figures include securities held through London’s financial institutions. One reason to look more closely is the [basis trade](/en/analysis/the-treasury-basis-trade/), in which funds use borrowed money to profit from a small gap between a bond’s price and the price of a futures contract.
 
-The nuance is first-order. Demand of official origin, like China's central bank, is stable and price-insensitive; demand from leveraged funds is opportunistic and can unwind at once. As China trims its pool and British leverage grows, the quality of the foreign book deteriorates: more demand, but more fragile. Japan, the top holder, faces its own bond-market strains, described in our analysis of [Japanese fiscal dominance](/en/analysis/japan-fiscal-dominance-honebuto-shock-boj-cornered/), which erode its capacity to absorb others' debt.
+A central bank holding reserves and a hedge fund financing a position overnight may react very differently when borrowing costs jump. The country breakdown alone cannot tell us how much of the UK balance belongs to leveraged funds. Japan’s investors also have reasons to reconsider their exposure abroad, as we discussed in our [analysis of Japanese government borrowing](/en/analysis/japan-fiscal-dominance-honebuto-shock-boj-cornered/).
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 250" role="img" aria-label="The three largest foreign holders of US Treasury debt at end-2025" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -66,28 +66,28 @@ The nuance is first-order. Demand of official origin, like China's central bank,
   <rect x="150" y="174" width="273" height="34" fill="#ff4d87" opacity="0.75"/>
   <text x="142" y="196" fill="#d6d9df" font-size="12" text-anchor="end">China</text>
   <text x="431" y="196" fill="#ff4d87" font-size="13">684 (declining)</text>
-  <text x="32" y="234" fill="#8b909b" font-size="12">The UK has moved ahead of China: official demand recedes, leveraged demand rises.</text>
+  <text x="32" y="234" fill="#8b909b" font-size="12">Country of custody and investor residence can differ.</text>
 </svg>
-<figcaption>Japan remains the top holder, but the UK overtaking China betrays a book shifting from official hands to leveraged ones. Source: US Treasury, TIC data (December 2025).</figcaption>
+<figcaption>Japan led the country rankings at the end of 2025. The UK figure can include assets held in custody for investors based elsewhere. Source: US Treasury, TIC data, December 2025.</figcaption>
 </figure>
 
-## The banks and the great absentee
+## Banks and the Fed buy for different reasons
 
-Two players remain, one constrained, the other gone. Banks could absorb more government debt, but their capacity runs into the leverage ratio, the SLR, which weighs Treasuries and reserves without risk-weighting. The US reform of late 2025 eased that constraint to give room back to Treasury-market intermediation, a project we tracked in our piece on the [Basel III rollback by US regulators](/en/analysis/basel-iii-rollback-us-regulators-bank-capital/). The easing helps, it does not turn banks into an unlimited buyer.
+Banks can buy government debt themselves or help other investors trade it. The supplementary leverage ratio (SLR) constrains both activities because it includes Treasuries and reserves in a bank’s exposure regardless of their credit risk. The [US capital reforms announced in late 2025](/en/analysis/basel-iii-rollback-us-regulators-bank-capital/) were intended to give dealers more room to intermediate in this market.
 
-The great absentee is the Federal Reserve. Long the primary buyer through its purchase programmes, it is now shrinking its balance sheet and letting part of its portfolio roll off. The taker that, in 2020 and 2021, mechanically absorbed new debt has left the table. The order book must therefore do without both its largest historical buyer and its liquidity cushion at once.
+The Federal Reserve’s role has changed since the large purchases of 2020 and 2021. It [ended the rundown of its aggregate securities holdings on 1 December 2025](https://www.federalreserve.gov/mediacenter/files/FOMCpresconf20251029.pdf). Later that month the [New York Fed announced purchases of Treasury bills](https://www.newyorkfed.org/markets/opolicy/operating_policy_251210a) in the secondary market. The size of those purchases depends on the banking system’s need for reserves. The Treasury’s borrowing programme follows its own timetable.
 
-## Demand is not lacking
+## How quickly could buyers change course?
 
-Caution requires setting out the opposite reading, because it is robust. At no point has the deluge struggled to clear: auctions cover, money funds have nearly $7,900 billion to churn, foreign demand is at a record $9,500 billion, and stablecoins add a new and growing buyer. The Treasury bill remains the most sought-after cash equivalent on the planet, and it always finds a taker. Talk of a buyers' strike would be a misreading.
+The size of the investor base makes an outright shortage of buyers a poor starting assumption. Money market funds alone managed nearly $7,900 billion. Foreign holdings exceeded $9,500 billion. The question for each auction is how much additional debt investors will take at the yield on offer.
 
-The serious objections bear not on the market's capacity to absorb, but on the price and the soundness of the marginal taker. A book where captive demand shrinks and leveraged demand rises absorbs the debt, but at a higher yield and with a nearer breaking point. The basis trade in particular already showed in March 2020 that a forced unwind could freeze the most liquid market in the world, a risk we x-rayed in our study of the [Fed's record exposure to the basis trade](/en/analysis/the-fed-on-the-basis-trade/).
+If more buyers depend on short-term borrowing, a jump in funding costs can turn them into sellers. Forced selling during the market turmoil of March 2020 illustrates why the [Fed watches the basis trade](/en/analysis/the-fed-on-the-basis-trade/) so closely.
 
-## The price, not the taker
+## Reading the next auction
 
-What follows is a signal to watch, not a forecast. The first is the yield demanded at bill auctions, whose level and tail will tell at what price the book clears. The second is the share of leverage in foreign demand, readable in TIC data and in funds' futures positions. The third is the trajectory of stablecoin assets, the only buying flow that grows by regulatory construction. The fourth is money funds' behaviour between bills and repo, which decides at the margin the appetite for Treasury paper.
+Compare the yield that clears the auction with the yield traders expected just before bidding closed. The gap, known as the [auction tail](/en/glossary/tail/), is a first indication of how much the Treasury had to offer. Compare it with returns available in repo, where money fund managers can put cash to work overnight.
 
-The bill deluge will find a taker; that was never the real question. It is at what price, and on whose shoulders. A book that loses its central buyer, the Fed, and its cushion, reverse repo, must lean on a mix of fickle giants, law-bound buyers and leveraged funds. The debt will clear, but the yield it demands and the fragility of those who carry it are, from now on, the real barometer.
+Then look at who has room to buy. Futures positions can help identify crowded trades. Treasury holdings data show where securities are recorded. Stablecoin reserve disclosures reveal how much cash went into bills and how much went elsewhere. Each source answers part of the question a Treasury borrower cares about most. Will those same buyers come back when the next bills fall due?
 
 ---
 

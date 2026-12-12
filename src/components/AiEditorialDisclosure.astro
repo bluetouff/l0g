@@ -11,13 +11,13 @@ const ariaLabel = isEnglish
   : "Transparence sur l’usage de l’intelligence artificielle";
 const linkLabel = isEnglish ? 'Read the editorial protocol.' : 'Consulter le protocole éditorial.';
 const text = isEnglish
-  ? 'Articles published on l0g are the product of analytical dialogue with artificial intelligence, used as a tool for research, challenging hypotheses and deepening the analysis. AI is neither a source nor an author. The selection, verification and interpretation of sources remain human responsibilities, as do editorial choices and the final approval of the texts. Full legal responsibility for the published content is assumed by l0g and its author.'
+  ? 'At l0g, we use artificial intelligence to research stories, challenge our assumptions and explore other explanations. AI is neither a source nor an author. We choose, check and interpret the sources, make the editorial decisions and approve the final text. l0g and its author take full legal responsibility for every article we publish.'
   : 'Les articles publiés sur l0g sont le fruit d’un travail de dialogue analytique avec l’intelligence artificielle, utilisée comme outil de recherche, de confrontation des hypothèses et d’approfondissement. L’IA ne constitue ni une source ni un auteur. La sélection, la vérification et l’interprétation des sources restent humaines, tout comme les choix éditoriaux et la validation finale des textes. La responsabilité juridique des contenus publiés est intégralement assumée par l0g et leur auteur.';
 ---
 
 <aside class="ai-editorial-disclosure" aria-label={ariaLabel} data-pagefind-ignore>
   <p class="mono-label">{label}</p>
-  <p>{text} <a href="/protocole-editorial/">{linkLabel}</a></p>
+  <p>{text} {isEnglish ? <a href="/en/editorial-protocol/">{linkLabel}</a> : <a href="/protocole-editorial/">{linkLabel}</a>}</p>
 </aside>
 
 <style>

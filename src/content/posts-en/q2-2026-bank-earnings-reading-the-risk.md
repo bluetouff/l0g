@@ -9,7 +9,7 @@ draft: false
 sourceArticle: "resultats-bancaires-t2-2026-lire-le-risque"
 sourceUpdatedDate: 2026-07-12
 ---
-*On Tuesday 14 July, before the open, five behemoths of US finance report their second-quarter accounts: JPMorgan, Bank of America, Citigroup, Wells Fargo and Goldman Sachs. The consensus expects good numbers, and it will probably be right. But beating the consensus is precisely what matters least, because it is already in the prices. For anyone who reads risk rather than the headline, the interest is elsewhere: in the interest margin, in the direction of provisions, and above all in a discreet thread linking these very profitable banks to the most fragile link of the system, [private credit](/en/glossary/credit-prive/). Here is Tuesday's reading grid, the one that looks under the profit.*
+*On Tuesday 14 July, before the open, five behemoths of US finance report their second-quarter accounts: JPMorgan, Bank of America, Citigroup, Wells Fargo and Goldman Sachs. The consensus expects good numbers, and it will probably be right. But beating the consensus is precisely what matters least, because it is already in the prices. To see where the risks lie, look at how much the banks earn on lending and how much they set aside for losses. Pay particular attention to their ties to [private credit](/en/glossary/credit-prive/), where trouble could reach even a highly profitable bank.*
 
 ## The consensus, and why beating it matters little
 
@@ -90,7 +90,7 @@ On 24 June, the Fed published the results of its annual stress test, and they ar
 
 The paradox is there. This pat on the back comes as the so-called "Basel III endgame" reform, re-proposed in 2026, lightens capital requirements, and as banks push to return capital to their shareholders through buybacks. In other words, the prudential corset is loosened at the very moment the most discreet risks, private credit and commercial real estate, are piling up. Several voices, from the Bank Policy Institute to sector analysts, warn that passing the test is not a green light to lower one's guard. The capital question, on Tuesday, will therefore be less "how much banks have" than "how much they intend to return", and at what risk.
 
-## Tuesday's reading grid
+## Where to look for signs of risk on Tuesday
 
 From all this emerges a grid, that of the [bank-health guide](/en/guides/read-bank-health/) applied live. Seven dials deserve attention, well beyond the displayed profit.
 

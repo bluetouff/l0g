@@ -5,10 +5,11 @@ import NavigationItemText from './NavigationItemText.astro';
 
 interface Props {
   path: string;
+  englishPath?: string;
   lang?: 'fr' | 'en';
 }
 
-const { path, lang = 'fr' } = Astro.props;
+const { path, englishPath = '/en/', lang = 'fr' } = Astro.props;
 const norm = (value: string) => (value.length > 1 ? value.replace(/\/$/, '') : value);
 const currentPath = norm(path);
 
@@ -88,7 +89,7 @@ const developerItems: NavItem[] = [
   { href: '/api/', label: 'API' },
   { href: '/mcp/', label: 'MCP' },
   { href: '/agents/', label: 'Agents' },
-  { href: '/en/', label: 'English' },
+  { href: englishPath, label: 'English' },
 ];
 
 const utilityItems: NavItem[] = [

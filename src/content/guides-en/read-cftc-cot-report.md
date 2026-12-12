@@ -13,9 +13,9 @@ draft: false
 
 *In futures markets, everyone eventually shows their cards once a week. The Commitments of Traders report, or [COT](/en/glossary/cot/), is that moment of transparency imposed by the U.S. regulator. Each Friday, the CFTC publishes open positions in futures contracts, broken down by trader type. It is one of the few public windows into the real positioning of funds, banks and industrial hedgers. But you need to read the right report, understand who sits in which bucket, and know the time lag that limits its use. This guide takes the mechanism apart.*
 
-The COT does not say where the market is going. It says who is positioned how, at a given date. It is structural data, not a buy or sell signal. Its value lies in revelation: the split between those hedging physical risk and those speculating on direction. Read methodically, it gives faces to [open interest](/glossaire/#open-interest), the mass of outstanding contracts. Read carelessly, it gives false certainty.
+The COT does not say where the market is going. It says who is positioned how, at a given date. It is structural data, not a buy or sell signal. Its value lies in revelation: the split between those hedging physical risk and those speculating on direction. Read methodically, it gives faces to [open interest](/en/glossary/open-interest/), the mass of outstanding contracts. Read carelessly, it gives false certainty.
 
-## What COT measures
+## Positioning in the futures market
 
 The report decomposes, for each covered contract, total open interest: the number of contracts opened and not yet closed. This mass is split across trader categories, each shown in long positions, short positions and, when relevant, spreads, meaning offsetting long and short positions held by the same participant. By construction, total longs equal total shorts: every buyer has a seller. The common reading is to calculate a category’s net position, longs minus shorts. A positive number signals a long bias, a negative number a short bias.
 
@@ -65,7 +65,7 @@ There is also a current-policy angle. In May 2026, the CFTC opened a public cons
 
 The raw data is free and public. It is available on the CFTC website under Market Reports, in text and spreadsheet files, with Legacy history back to **1986**. The CFTC also provides a Public Reporting Environment to filter by contract and date and export series. Exchanges such as CME publish charting tools built from the same data. For rigorous use, return to the CFTC source file rather than an aggregator, and make sure you are reading the right report for the asset class.
 
-COT sits in the same family as the other regulatory disclosures decoded on this site, such as [SEC Form 13F](/en/guides/how-to-analyze-sec-13f-filings/). It usefully complements futures-market readings in our analyses of the [Treasury basis trade](/posts/basis-trade-treasuries-levier/) and [gold positioning](/posts/or-banques-centrales-dedollarisation-tonnes/).
+COT sits in the same family as the other regulatory disclosures decoded on this site, such as [SEC Form 13F](/en/guides/how-to-analyze-sec-13f-filings/). It usefully complements futures-market readings in our analyses of the [Treasury basis trade](/en/analysis/the-treasury-basis-trade/) and [gold positioning](/en/analysis/central-banks-gold-de-dollarisation/).
 
 ## Methodology
 

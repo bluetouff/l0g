@@ -5,9 +5,10 @@ import FooterLinkIcon, { type FooterIconName } from './FooterLinkIcon.astro';
 interface Props {
   path: string;
   year: number;
+  englishPath?: string;
 }
 
-const { path, year } = Astro.props;
+const { path, year, englishPath = '/en/' } = Astro.props;
 const norm = (value: string) => (value.length > 1 ? value.replace(/\/$/, '') : value);
 const current = norm(path);
 const active = (href: string) => {
@@ -98,7 +99,7 @@ const columns = [
     <div class="footer-bottom">
       <p>l0g.fr © {year} · statique · auto-hébergé · aucun cookie · aucun tracker</p>
       <div>
-        <a href="/en/">English</a>
+        <a href={englishPath} lang="en" hreflang="en">English</a>
         <a href="/rss.xml">RSS</a>
         <a href="https://github.com/bluetouff" rel="me noopener">GitHub</a>
         <a href="/.well-known/security.txt">security.txt</a>

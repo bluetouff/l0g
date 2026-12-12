@@ -4,8 +4,10 @@ import { buildDate } from '../lib/build-clock.mjs';
 import PublicationProgress from '../components/PublicationProgress.astro';
 import QuickSearch from '../components/QuickSearch.astro';
 import Sidebar from '../components/Sidebar.astro';
+import { editionPath } from '../lib/edition-links.ts';
 import SiteNavigation from '../components/SiteNavigation.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import EnglishNavigation from '../components/EnglishNavigation.astro';
 import EnglishFooter from '../components/EnglishFooter.astro';
 import WebMCPTools from '../components/WebMCPTools.astro';
 import CspMeta from '../components/CspMeta.astro';
@@ -57,7 +59,8 @@ const {
   searchTags = [],
 } = Astro.props;
 
-const canonical = new URL(Astro.url.pathname, Astro.site).toString();
+// Astro emits the error document as a file, even with trailing slashes enabled.
+const canonical = new URL(Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname, Astro.site).toString();
 const publicationSocial = getPublicationSocial(Astro.url.pathname);
 const pageSocial = getEnglishPageSocial(Astro.url.pathname) ?? defaultEnglishPageSocial;
 const ogImageUrl = new URL(publicationSocial?.image ?? ogImage ?? (lang === 'en' ? pageSocial.image : '/og-default.png'), Astro.site).toString();
@@ -86,6 +89,7 @@ const siteJsonLd = {
 <html lang={lang} data-theme="dark">
   <head>
     {ogType === 'article' && <link rel="stylesheet" href="/styles/article-sources-v1.css" />}
+    {lang === 'en' && <link rel="stylesheet" href="/styles/english-navigation-v1.css" />}
     {lang === 'en' && <link rel="stylesheet" href="/styles/english-footer-v1.css" />}
     <meta charset="utf-8" />
     <CspMeta />
@@ -137,13 +141,16 @@ const siteJsonLd = {
     <meta name="twitter:image:alt" content={socialImageAlt} />
 
     <link rel="sitemap" href="/sitemap-index.xml" />
-    <link rel="alternate" type="application/rss+xml" title="l0g.fr" href="/rss.xml" />
+    <link rel="alternate" type="application/rss+xml" title="l0g.fr" href={lang === 'en' ? '/en/rss.xml' : '/rss.xml'} />
     <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(siteJsonLd)} />
   </head>
 
   <body>
     <div class="topbar" aria-hidden="true"></div>
     <div class="mx-auto max-w-6xl px-5 py-6 sm:py-8">
+      {lang === 'en' ? (
+        <EnglishNavigation path={path} frenchPath={editionPath(alternateLinks, 'fr', Astro.site)} />
+      ) : (
       <header data-site-chrome>
         <div class="header-top">
           <a href="/" class="brand" aria-label="l0g, Lire les mécanismes avant qu’ils deviennent l’événement">
@@ -202,12 +209,13 @@ const siteJsonLd = {
           </div>
         </div>
 
-        <SiteNavigation path={path} lang={lang} />
+        <SiteNavigation path={path} lang={lang} englishPath={editionPath(alternateLinks, 'en', Astro.site)} />
       </header>
+      )}
 
       {sidebar ? (
         <div data-reading-layout class="py-8 lg:grid lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-12">
-          <main class="min-w-0">
+          <main id={lang === 'en' ? 'main-content' : undefined} tabindex={lang === 'en' ? -1 : undefined} class="min-w-0">
             {/^\/(?:en\/)?publications\/[a-z0-9-]+\/$/.test(path) && <PublicationProgress lang={lang} />}
             <slot />
           </main>
@@ -218,14 +226,14 @@ const siteJsonLd = {
           </aside>
         </div>
       ) : (
-        <main class="min-w-0 py-8">
+        <main id={lang === 'en' ? 'main-content' : undefined} tabindex={lang === 'en' ? -1 : undefined} class="min-w-0 py-8">
           {/^\/(?:en\/)?publications\/[a-z0-9-]+\/$/.test(path) && <PublicationProgress lang={lang} />}
           <slot />
         </main>
       )}
     </div>
 
-    {lang === 'en' ? <EnglishFooter path={path} year={year} /> : <SiteFooter path={path} year={year} />}
+    {lang === 'en' ? <EnglishFooter path={path} year={year} frenchPath={editionPath(alternateLinks, 'fr', Astro.site)} /> : <SiteFooter path={path} year={year} englishPath={editionPath(alternateLinks, 'en', Astro.site)} />}
 
     {path.startsWith('/recherche') && (
       <script src={pagefindInitUrl} defer is:inline></script>

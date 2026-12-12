@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><meta charset="utf-8" /><meta name="generator" content="l0g" /><title>Who controls the system under the contract?</title><link rel="stylesheet" type="text/css" href="../styles/stylesheet1.css" /></head><body epub:type="bodymatter"><section id="article-3"><p class="chapter-kicker">Chapter 3</p><h1>Who controls the system under the contract?</h1><p class="chapter-dek">France Identité’s updated programme cost is €107.4m. Seven frameworks cover its software core. Who controls code, keys, recovery and liability?</p><p class="chapter-meta">28 August 2026 · <a href="https://l0g.fr/en/analysis/your-identity-in-your-phone-3-sovereignty-under-contract/">Read online</a></p><p><em>France Identité is a State application. Its servers are said to run on the French Interior Ministry cloud. The electronic seal on its credentials relies on the ministry’s digital directorate and on keys protected in ANSSI-qualified equipment. Yet its software core, expertise, security, mobile apps, backend and interoperability environments are also divided among seven framework contracts.</em></p>
+<p><em>Multiple suppliers are not an anomaly. The structure can reduce concentration and provide scarce skills. The sovereignty question begins elsewhere: can the State understand, audit, build, operate, repair and replace each critical component without remaining dependent on its current contractor?</em></p>
+<p><em>The question becomes financial when the identity layer gates access to training, a grant, a corporate signature or a contractual transaction. A technical failure can then become a delay, a missed deadline or an economic loss. Who restores the service, and who compensates the user?</em></p>
+<p><em>This is part three of <strong>Your identity in your phone</strong>. Part one followed <a href="ch002.xhtml#article-1">France Identité data and logs</a>. Part two measured <a href="ch003.xhtml#article-2">the cost of proceeding without a mobile digital identity</a>.</em></p>
+<p><em><a href="https://l0g.fr/posts/votre-identite-dans-un-telephone-3-l-identite-souveraine-sous-contrat/">Read the original article in French</a>.</em></p>
+<h2 id="c3-key-points">Key points</h2>
+<ul>
+<li>A French Senate budget report puts the updated total cost of the France Identité programme at <strong>€107.4 million</strong>. This covers the programme as a whole and is not a single app-development invoice.</li>
+<li>An EU procurement notice published in January 2025 sets a cumulative maximum value of <strong>€44.7 million</strong> for seven framework contracts covering the development, operation and security of SGIN.</li>
+<li>The €44.7 million consists of <strong>contractual ceilings</strong>, with no published minimum. It does not show orders placed, invoices paid or work accepted.</li>
+<li>French public-procurement essential data records seven awardees notified on 7 May 2025: Eurogroup Consulting, Cabinet Louis Reynaud, Stelau Conseil, Sopra Steria, BAM, IN Smart Identity France and Docaposte BPO.</li>
+<li>The EU notice states 24 months plus two 12-month renewals, for a 48-month maximum. Public-procurement data pages display six years. The signed contracts are needed to resolve this documentary discrepancy.</li>
+<li>The Senate places the outsourcing rate for <strong>France Titres projects as a whole</strong> between 78% and 95%, compared with a 60% ceiling recommended by DINUM. This is not a France Identité-specific rate.</li>
+<li>France Titres says hosting is on the ministry’s cloud PI. Its signature policy assigns the State seal to DNUM through SIGNHOR, with signing keys protected in ANSSI-qualified HSMs.</li>
+<li>Mobile versions certified in 2023 identify Atos France as developer. The 2025 mobile lot is awarded to BAM. Public records do not describe the handover of code, builds and incident procedures.</li>
+<li>iDAKTO says it designed the ID-card reading SDK and a backend management system. The 2025 server lot is awarded to IN Smart Identity France. These facts do not establish a complete replacement or the precise coexistence of components.</li>
+<li>iDAKTO announced its acquisition of Stelau in June 2026. Stelau holds the information-system expertise lot. This proves no conflict, but warrants scrutiny of recusals, team separation and change-of-control procedures.</li>
+<li>The mobile source code is still described as due to be published soon. The future EUDI Wallet is subject to an EU open-source licensing requirement for application components, with limited exceptions.</li>
+<li>France Identité’s terms strongly limit stated liability for interruptions and indirect financial loss, while also saying France Identité remains responsible to users for subcontracted services. The exact legal effect requires specialist analysis.</li>
+</ul>
+<h2 id="c3-two-financial-perimeters">Two financial perimeters</h2>
+<p>The first figure comes from the French Senate’s 2026 budget report on the territorial and general administration of the State. It says the updated total cost of the France Identité programme is <strong>€107.4 million</strong>, mainly in non-payroll expenditure, and identifies €16.22 million in 2026 payment appropriations. <a href="https://www.senat.fr/rap/l25-139-32/l25-139-32_mono.html">The figures appear in the section on France Titres</a>.</p>
+<p>The total is not the price of a mobile app. It covers the programme over time, including infrastructure, services, operation, upgrades and other expenditure assigned to the project under the budget methodology.</p>
+<p>The second figure comes from procurement. <a href="https://ted.europa.eu/en/notice/-/detail/58709-2025">EU notice 58709-2025</a> covers development and secure operational maintenance of the Digital Identity Guarantee Service, SGIN. It divides the work into seven single-award lots and sets a total maximum value of <strong>€44.7 million</strong>.</p>
+<p>The key word is <strong>maximum</strong>.</p>
+<p>Each lot is a call-off framework with no published minimum. Adding the ceilings measures the maximum contractual envelope. It does not establish:</p>
+<pre><code class="language-text">Orders actually placed
+Amounts invoiced
+Amounts paid
+Work accepted
+Penalties imposed
+Ceiling still available
+</code></pre>
+<p>A headline saying that the State has already paid €44.7 million to seven companies would be false.</p>
+<h2 id="c3-seven-functions-seven-awardees">Seven functions, seven awardees</h2>
+<p>The procurement notice defines functions and ceilings. Awardees and the notification date are recorded in France’s <a href="https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-decp-arrete-du-22-12-2022-marches">public-procurement essential data</a>, as republished in buyer and contract pages. That open data establishes award records. It does not replace the signed contract, call-off orders or execution documents.</p>
+<p>↔ Scroll the table to read it on mobile.</p>
+<div role="region" aria-label="Seven SGIN lots, functions, awardees and ceilings">
+<table>
+<thead><tr><th>Lot</th><th>Function</th><th>Recorded awardee</th><th>Ceiling</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Service coordination</td><td>Eurogroup Consulting France</td><td>€4.3m</td></tr>
+<tr><td>2</td><td>International work, standards and State policies</td><td>Cabinet Louis Reynaud / CLR Labs</td><td>€3.9m</td></tr>
+<tr><td>3</td><td>Information-system expertise</td><td>Stelau Conseil</td><td>€5.1m</td></tr>
+<tr><td>4</td><td>Information-system security</td><td>Sopra Steria Group</td><td>€5.4m</td></tr>
+<tr><td>5</td><td>Mobile-app development and maintenance</td><td>BAM</td><td>€7.2m</td></tr>
+<tr><td>6</td><td>Server-app development and maintenance</td><td>IN Smart Identity France</td><td>€10.4m</td></tr>
+<tr><td>7</td><td>Multi-party test and interoperability environments</td><td>Docaposte BPO</td><td>€8.4m</td></tr>
+</tbody>
+</table>
+</div>
+<p>All seven contracts are recorded as notified on <strong>7 May 2025</strong>. The France Titres page on <a href="https://www.pappers.fr/entreprise/ants-agence-nationale-des-titres-securises-130003262">Pappers</a> lists the lots and awardees. A <a href="https://www.macellum.fr/marche/c4a28aaf1f79947d37ac75df2ac28d9a6c094c7f-la-consultation-pour-objet-passation-marches-publics-relatifs-la-realisation-au-maintien-en-conditions-operationnelle-de-securite-sgin-service-garantie-l-identite-numerique-l-ants-france-titres-pilotage-prestations-lot-1-pilotage">Macellum page for lot 1</a> explicitly identifies the Ministry of Economy’s essential procurement data as its source.</p>
+<figure class="infographic infographic-readable" style="padding-bottom:1.5rem" tabindex="0" aria-label="SEVEN CONTRACTS, ONE IDENTITY">
+<img src="../media/file5.svg" class="infographic-image" alt="SGIN framework ceilings, not recorded expenditure" />
+<figcaption>The amounts are contractual ceilings. They do not establish orders placed or invoices paid.</figcaption>
+</figure>
+<p>Splitting the work offers an obvious benefit. No supplier automatically receives the whole chain. The notice also contains award incompatibilities. The coordination contractor cannot accumulate every other lot. Standards and security lots are incompatible with several implementation lots. The expertise lot cannot be combined with coordination.</p>
+<p>Those clauses show that France Titres anticipated some concentration and role-confusion risk.</p>
+<p>They do not answer the operational question. An incident may cross several lots: a mobile update calls a backend, invokes a signing service, produces logs, relies on a test environment and requires security teams to qualify it. Every supplier may meet its narrow obligation while the full chain remains unavailable.</p>
+<p>Sovereignty then depends on the actor able to arbitrate between lots and take technical control when their diagnoses diverge.</p>
+<h2 id="c3-four-years-in-the-notice-six-years-in-the-data">Four years in the notice, six years in the data</h2>
+<p>The EU notice states an initial 24-month term and two 12-month renewals. The stated maximum is therefore <strong>48 months</strong>.</p>
+<p>The <a href="https://data.economie.gouv.fr/explore/dataset/decp-2022-marches-valides/table/?q=SGIN">official DECP records filtered for SGIN</a> nevertheless display <strong>72 months</strong> for all seven contracts notified in May 2025.</p>
+<p>The difference does not prove an irregularity. Possible explanations include:</p>
+<ul>
+<li>a metadata error or misinterpretation;</li>
+<li>a distinction between framework duration and execution period;</li>
+<li>inclusion of similar follow-on services;</li>
+<li>a later contractual modification;</li>
+<li>an error in the public-data publication chain.</li>
+</ul>
+<p>The signed documents must decide the issue. Each lot requires its engagement act, administrative terms, amendments and legally applicable end date.</p>
+<p>The discrepancy is informative in itself. A citizen can learn the awardee and ceiling. The published data still do not allow a confident conclusion about the term for which the State is legally committed.</p>
+<h2 id="c3-the-senate-documents-a-wider-dependency">The Senate documents a wider dependency</h2>
+<p>The Senate report does not give an outsourcing rate for France Identité alone. It covers <strong>France Titres projects as a whole</strong>.</p>
+<p>It places their outsourcing rate between <strong>78% and 95%</strong>, compared with a 60% maximum recommended by DINUM. The report warns of loss of sovereignty, skills and operational control. It also identifies financial risk, saying outsourcing costs 20% more according to DTNUM and up to 100% more according to France Titres than the compared internal cost. It estimates that bringing 50 full-time equivalents back in-house over five years could save about €5 million. <a href="https://www.senat.fr/rap/l25-139-32/l25-139-32_mono.html">The report publishes the estimates and their context</a>.</p>
+<p>Two safeguards are necessary.</p>
+<p>First, the rate does not mean that 78% to 95% of France Identité code is written outside the State. France Titres also manages identity documents, vehicle registrations, driving licences and user assistance.</p>
+<p>Second, the 20% to 100% cost premium is an administrative estimate reported by the Senate, not a detailed cost ledger for every France Identité contract.</p>
+<p>The signal remains strong. Parliamentary scrutiny describes the operator of a sovereign identity system as structurally outsourcing far above the recommended reference.</p>
+<p>The question is no longer merely how many suppliers exist. It is <strong>how many public employees can take over their work</strong>.</p>
+<h2 id="c3-the-state-retains-critical-layers">The State retains critical layers</h2>
+<p>The chain is not wholly outsourced.</p>
+<p>France Titres says France Identité servers are hosted on the Interior Ministry’s <strong>cloud PI</strong>, in sovereign data centres and strictly segmented from other ministry applications. The same page cites mobile and backend audits, bug bounties and forthcoming publication of the mobile source code. <a href="https://france-identite.gouv.fr/securite-application/">These statements appear on the France Identité security page</a>.</p>
+<p>The published signature policy describes another State-controlled layer. The Interior Ministry’s secretariat-general is the signer of identity credentials. DNUM provides SIGNHOR. SGIN is the only service authorised to request the seal under this policy. Keys are protected in ANSSI-qualified hardware security modules, and the ministry provides timestamping. <a href="https://france-identite.gouv.fr/politique-de-signature/">The policy sets out the actors and process</a>.</p>
+<p>A first boundary can therefore be drawn:</p>
+<pre><code class="language-text">Server hosting
+→ Interior Ministry cloud PI
+
+Electronic seal and timestamp
+→ DNUM / SIGNHOR / ministry
+
+Signing keys
+→ ANSSI-qualified HSMs
+
+Coordination, expertise, security,
+apps, backend and testing
+→ SGIN framework contracts
+</code></pre>
+<figure class="infographic infographic-readable" style="padding-bottom:1.5rem" tabindex="0" aria-label="WHO CONTROLS WHAT?">
+<img src="../media/file6.svg" class="infographic-image" alt="Publicly documented control, contracted layers and unknowns" />
+<figcaption>The map separates documented functions from capabilities that public records do not yet allow us to verify.</figcaption>
+</figure>
+<p>This prevents a simplistic account. Awarded suppliers do not necessarily hold identity data, signing keys and hosting. Conversely, owning infrastructure does not prove that the State can independently operate the applications running on it.</p>
+<p>A public server can depend on a deployment only the supplier knows how to produce. A State-held key can be unusable when the service preparing the signing request is down. Intellectual-property rights can belong to ANTS while repositories, build pipelines, publishing accounts and daily expertise remain distributed.</p>
+<h2 id="c3-sovereignty-is-tested-when-the-supplier-changes">Sovereignty is tested when the supplier changes</h2>
+<p>The service terms state that intellectual-property rights connected to SGIN and the France Identité application remain the property of ANTS. This is a significant safeguard. <a href="https://france-identite.gouv.fr/conditions-generales-utilisation/cgu-sgin/">The clause appears in the current terms</a>.</p>
+<p>Legal ownership does not answer every operational question.</p>
+<p>Taking over an application requires at least:</p>
+<pre><code class="language-text">Complete source and history
+Dependency and licence inventory
+Build scripts
+Test pipeline
+Deployment images
+Technical accounts
+Required certificates and secrets
+Architecture documentation
+Incident procedures
+Skills to understand the whole system
+</code></pre>
+<p>The sovereignty test can be expressed as eight verbs:</p>
+<pre><code class="language-text">Know
+Decide
+Audit
+Build
+Operate
+Repair
+Replace
+Answer financially
+</code></pre>
+<p>A contract that is reversible on paper is not a tested handover. Delivered documentation is not necessarily current. Repository access does not guarantee that the State can reproduce the binary installed on millions of phones.</p>
+<p>The decisive evidence would be an exercise in which a different team takes over the source, rebuilds the app, deploys a clean backend and restores the service within the contractual target. No public result of such a test was found in the reviewed records.</p>
+<h2 id="c3-from-atos-to-bam-code-handover-should-leave-evidence">From Atos to BAM: code handover should leave evidence</h2>
+<p>Official 2023 CSPN certification reports identify <strong>Atos France</strong> as developer of France Identité Android 1.2.4 and iOS 1.2.3. The Interior Ministry was the sponsor and AMOSSYS the evaluation centre. The certificates covered mobile components involved in using the app as a high-assurance electronic identification means. They did not indiscriminately certify the backend and every operational process. The <a href="https://messervices.cyber.gouv.fr/visas/ANSSI-CSPN-2023-22-rapport.pdf">Android report</a> and <a href="https://messervices.cyber.gouv.fr/visas/ANSSI-CSPN-2023-21-rapport.pdf">iOS report</a> are published by ANSSI.</p>
+<p>The mobile lot notified in May 2025 is awarded to <strong>BAM</strong>.</p>
+<p>These facts establish a supplier transition. They do not reveal:</p>
+<ul>
+<li>whether Atos still maintains a component;</li>
+<li>whether BAM received the entire source tree;</li>
+<li>which release was the first under its responsibility;</li>
+<li>who controls the build pipeline;</li>
+<li>who owns Apple Developer and Google Play Console accounts;</li>
+<li>whether a new evaluation followed the change;</li>
+<li>whether France Titres tested rebuilding without the historical team.</li>
+</ul>
+<p>Changing supplier is not a problem. It is the moment when reversibility can be demonstrated.</p>
+<p>Expected evidence is standard: a handover report, dependency inventory, repository transfer, open-ticket list, known vulnerabilities, licences, deployment procedures and validation of the first inherited release.</p>
+<h2 id="c3-the-claimed-backend-and-the-awarded-backend">The claimed backend and the awarded backend</h2>
+<p>iDAKTO describes itself as a technology partner to France Identité. Its case study says the company designed the ID-card reading SDK and backend management system, and describes the wallet as using its technology. <a href="https://www.idakto.com/case-studies/france-identite/">This is the supplier’s own account</a>, not an independently verified contract map.</p>
+<p>The 2025 lot 6 for server-app development and maintenance is awarded to <strong>IN Smart Identity France</strong>.</p>
+<p>Several architectures are possible:</p>
+<ol>
+<li>iDAKTO still supplies a component integrated by the lot 6 contractor;</li>
+<li>iDAKTO acts as a subcontractor;</li>
+<li>a legacy backend coexists with a newer layer;</li>
+<li>components were transferred or rewritten;</li>
+<li>the case study mainly describes an earlier phase.</li>
+</ol>
+<p>None can be presented as fact without the contracts and current architecture.</p>
+<p>One nuance prevents an overly simple State-versus-private-company narrative. The national business register, as displayed by Pappers, lists Imprimerie Nationale as president of IN Smart Identity France. France’s Economy Ministry also describes IN Groupe as 100% state-owned in the release announcing completion of the IDEMIA Smart Identity acquisition. <a href="https://presse.economie.gouv.fr/creation-dun-champion-mondial-de-lidentite-letat-soutient-le-rachat-par-in-groupe-didemia-smart-identity/">The official release is dated 1 July 2025</a>.</p>
+<p>The server lot is therefore held by a separate company integrated into a State-owned industrial group. This weakens any claim of complete privatisation. It does not settle operational control: source, licences, teams, secrets, subcontractors and replacement capacity still need mapping.</p>
+<h2 id="c3-stelaus-acquisition-creates-a-separation-of-roles-question">Stelau’s acquisition creates a separation-of-roles question</h2>
+<p>Stelau Conseil is recorded as the awardee of lot 3 for information-system expertise.</p>
+<p>On 16 June 2026, iDAKTO announced its acquisition of Stelau. The release brings together iDAKTO’s identity platforms and Stelau’s advisory, security-assessment, compliance and cybersecurity work. <a href="https://www.idakto.com/blog/idakto-accelerates-its-growth-with-the-acquisition-of-stelau-specialist-in-cybersecurity-for-digital-identity-infrastructure/">The acquiring company dates and describes the transaction</a>.</p>
+<p>The acquisition proves no conflict of interest.</p>
+<p>It creates governance questions:</p>
+<ul>
+<li>does lot 3 advise on components supplied or claimed by iDAKTO?</li>
+<li>which assignments require recusal?</li>
+<li>are teams, managers and tools separated?</li>
+<li>was France Titres notified of the change of control?</li>
+<li>did the contract require consent or reassessment?</li>
+<li>does another actor validate work when the group is involved?</li>
+</ul>
+<p>The procurement notice anticipated incompatibilities between some lots. A later acquisition can alter the economic balance without changing the original awardee name in public data. Controlling such changes is part of contractual sovereignty.</p>
+<h2 id="c3-open-source-is-still-promised-for-later">Open source is still promised for later</h2>
+<p>The official security page still says that the mobile application source code will be published open source “soon”. <a href="https://france-identite.gouv.fr/securite-application/">The wording remained online on 28 August 2026</a>.</p>
+<p>The European framework adds a specific requirement for the future EUDI Wallet. Regulation 2024/1183 requires application software components to be licensed open source, with justified exceptions for certain specified components not installed on the device. <a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng">The rule appears in Article 5a</a>.</p>
+<p>This does not establish that the current France Identité app already breaches the requirement. It is not yet the entire European wallet, and implementation is ongoing.</p>
+<p>The promise should nevertheless become testable:</p>
+<ul>
+<li>publication date;</li>
+<li>iOS and Android scope;</li>
+<li>Git history;</li>
+<li>dependencies and submodules;</li>
+<li>NFC SDK;</li>
+<li>build instructions;</li>
+<li>licence;</li>
+<li>excluded components;</li>
+<li>correspondence between public source and distributed binaries.</li>
+</ul>
+<p>An incomplete repository published after each release would provide limited transparency. Reproducible builds would go further by allowing a compiled binary from public source to be compared with the one distributed through app stores.</p>
+<h2 id="c3-who-holds-what">Who holds what?</h2>
+<div class="instrument-plate">
+<p class="mono-label">L0G TOOL // WHO HOLDS WHAT?</p>
+<p>Open a scenario. Each card separates the documented component, the possible economic consequence, the known fallback and the information still missing.</p>
+<section>
+<p class="reading-box-title">The mobile app no longer starts</p>
+<div>
+<p><strong>Documented:</strong> lot 5 covers mobile-app development and maintenance. BAM is recorded as the awardee from May 2025. Atos France developed the versions certified in 2023.</p>
+<p><strong>Financial risk:</strong> inability to use FranceConnect+ or a mobile credential for urgent training, benefit or corporate filing.</p>
+<p><strong>Fallback:</strong> it depends on the end service. Part two found alternatives involving post, an external certificate or an in-person visit.</p>
+<p><strong>Unknown:</strong> contractual correction time, the State’s build capability, app-store publishing accounts and handover procedure.</p>
+</div></section>
+<section>
+<p class="reading-box-title">The SGIN backend becomes unavailable</p>
+<div>
+<p><strong>Documented:</strong> lot 6 covers server applications. France Identité says the servers are hosted on the Interior Ministry cloud PI.</p>
+<p><strong>Financial risk:</strong> authentication or credential generation may fail across several services relying on the same identity layer.</p>
+<p><strong>Fallback:</strong> no public matrix shows which functions remain available offline or without the backend for each connected service.</p>
+<p><strong>Unknown:</strong> RTO, RPO, failover tests and France Titres’ access to repositories, deployment images and recovery secrets.</p>
+</div></section>
+<section>
+<p class="reading-box-title">The State electronic seal is unavailable</p>
+<div>
+<p><strong>Documented:</strong> DNUM provides SIGNHOR. Keys are protected in ANSSI-qualified HSMs, and only SGIN may request the seal under this policy.</p>
+<p><strong>Financial risk:</strong> inability to generate signed identity evidence needed for a rental, contract or procedure.</p>
+<p><strong>Fallback:</strong> a recipient may accept another document, depending on its policy and the applicable law.</p>
+<p><strong>Unknown:</strong> signing-service redundancy, restoration time and liability when evidence arrives after a deadline.</p>
+</div></section>
+<section>
+<p class="reading-box-title">A supplier fails or changes control</p>
+<div>
+<p><strong>Documented:</strong> the lots are separated and include award incompatibilities. iDAKTO announced its acquisition of Stelau in June 2026.</p>
+<p><strong>Financial risk:</strong> loss of expertise, slower fixes, transition cost or dependence on a proprietary component.</p>
+<p><strong>Fallback:</strong> contract terms can provide for continuity and exit. The signed agreements needed to establish whether, how and within what deadlines they apply are not available in this public record.</p>
+<p><strong>Unknown:</strong> change-of-control notifications, recusal rules, source-code escrow, tested reversibility and exit assistance.</p>
+</div></section>
+<section>
+<p class="reading-box-title">An identity is wrongly revoked or rejected</p>
+<div>
+<p><strong>Documented:</strong> France Identité can gate access to FranceConnect+ and sensitive procedures. The service terms provide support and complaint channels.</p>
+<p><strong>Financial risk:</strong> delayed benefit, lost training place, blocked corporate signature or missed contract.</p>
+<p><strong>Fallback:</strong> there is no single public appeal route for every connected service. Each operator retains its own procedures.</p>
+<p><strong>Unknown:</strong> correction time, retroactive preservation of rights and liability sharing among France Titres, the end service and the technical supplier.</p>
+</div></section>
+<p>This tool does not predict an outage. It converts a technical chain into questions of continuity, liability and financial loss.</p></div>
+<h2 id="c3-operational-risk-becomes-financial-risk">Operational risk becomes financial risk</h2>
+<p>France Identité contains neither a bank account nor a monetary balance. The app by itself does not give the State a power to seize or freeze a citizen’s money.</p>
+<p>Financial risk appears through functional dependency.</p>
+<p>Part two documented services where FranceConnect+ accelerates access to training, a benefit or a corporate filing. France Identité presents certified identity as a route to <a href="https://france-identite.gouv.fr/identite-numerique-certifiee/">Mon Compte Formation, MaPrimeRénov and INPI</a>. When the identity layer fails, a user may be pushed to a slower path involving post, an external certificate or an in-person visit.</p>
+<p>A common failure can therefore produce correlated blocks even when end services remain legally and technically distinct.</p>
+<figure class="infographic infographic-readable" style="padding-bottom:1.5rem" tabindex="0" aria-label="WHEN IDENTITY FAILS, RISK PROPAGATES">
+<img src="../media/file7.svg" class="infographic-image" alt="A technical incident can become an economic loss" />
+<figcaption>The financial risk does not come from a bank account stored in France Identité. It comes from economic operations depending on a valid digital identity.</figcaption>
+</figure>
+<p>The scenario does not predict a nationwide outage. It imposes analytical discipline:</p>
+<pre><code class="language-text">Failed component
+→ unavailable or rejected identity
+→ inaccessible economic service
+→ delay or deadline
+→ measurable loss
+→ liability to allocate
+</code></pre>
+<p>The most important metric will not be France Identité’s availability percentage alone. Public accountability requires:</p>
+<ul>
+<li>maximum critical-incident response time;</li>
+<li>recovery time objective, or RTO;</li>
+<li>recovery point objective, or RPO;</li>
+<li>mean time to repair;</li>
+<li>number of end transactions affected;</li>
+<li>ability to preserve rights retroactively;</li>
+<li>compensation mechanism.</li>
+</ul>
+<h2 id="c3-the-terms-limit-stated-liability">The terms limit stated liability</h2>
+<p>The terms promise availability “as far as possible” 24 hours a day and seven days a week. They allow testing, maintenance and emergency intervention and disclaim responsibility for resulting direct or indirect consequences.</p>
+<p>The liability section says France Identité cannot guarantee the absence of errors. It classifies financial and commercial losses, lost customers, profit or reputation as indirect loss excluded from its stated responsibility. It also disclaims responsibility for continuity, durability, compatibility, performance and bugs. <a href="https://france-identite.gouv.fr/conditions-generales-utilisation/cgu-sgin/">The wording is in the current terms</a>.</p>
+<p>The same document contains an important provision: France Identité may subcontract any part of the service, but remains <strong>solely responsible to the user</strong>, with recourse against its subcontractors.</p>
+<p>The terms do not prove that compensation is legally impossible. Their effect depends on French administrative liability, mandatory national law, GDPR, eIDAS, negligence and the end service involved.</p>
+<p>eIDAS already allocates liability in certain cross-border identification transactions when damage results intentionally or negligently from a breach. The new framework applies corresponding liability rules to EUDI Wallets. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018">The consolidated text contains Article 11 and the reference in Article 5a</a>.</p>
+<p>The practical question remains simple:</p>
+<blockquote>
+<p>An identity error costs someone a training place, delays a grant or blocks a company closure. Must the user act against France Titres, the end service, the authentication operator or the technical supplier?</p>
+</blockquote>
+<p>The subcontracting clause supplies part of the answer: users should not have to identify every contractor before approaching France Identité. It still publishes no compensation table, payment deadline or single mechanism for economic losses.</p>
+<h2 id="c3-the-missing-documents">The missing documents</h2>
+<p>Public material provides names, functions and ceilings. It does not measure recovery capability.</p>
+<p>l0g seeks release, with necessary security redactions, of the following records.</p>
+<h3>For each lot</h3>
+<ul>
+<li>engagement act;</li>
+<li>administrative terms;</li>
+<li>technical specification;</li>
+<li>amendments;</li>
+<li>call-off orders;</li>
+<li>invoices and amounts paid;</li>
+<li>declared subcontractors;</li>
+<li>acceptance records;</li>
+<li>penalties imposed.</li>
+</ul>
+<h3>For reversibility</h3>
+<ul>
+<li>detailed intellectual-property clauses;</li>
+<li>proprietary component inventory;</li>
+<li>third-party licence status;</li>
+<li>source-code deposit or escrow;</li>
+<li>exit plan;</li>
+<li>tested handover report;</li>
+<li>Atos-to-BAM transition record;</li>
+<li>account and secret matrix;</li>
+<li>post-contract assistance period.</li>
+</ul>
+<h3>For continuity</h3>
+<ul>
+<li>contractual RTO and RPO;</li>
+<li>business-continuity plan;</li>
+<li>disaster-recovery plan;</li>
+<li>restoration results;</li>
+<li>multi-supplier crisis exercises;</li>
+<li>fallback modes by use case;</li>
+<li>insurance and liability limits.</li>
+</ul>
+<p>Those records need not expose vulnerabilities, secrets or administrative paths. Recovery objectives, allocation of responsibility, amounts paid and proof that a reversibility test succeeded can be published without compromising the system.</p>
+<h2 id="c3-l0g-methodology">l0g methodology</h2>
+<p>This article uses five documentary layers:</p>
+<ol>
+<li>the Senate budget report for programme cost and France Titres outsourcing;</li>
+<li>the EU procurement notice for functions, ceilings, durations and lot incompatibilities;</li>
+<li>French public-procurement essential data for awardees and notification dates;</li>
+<li>France Identité pages and policies for hosting, signing, intellectual property and liability;</li>
+<li>official ANSSI certification reports and company statements to reconstruct historical suppliers and their own claims.</li>
+</ol>
+<p>The method keeps five categories separate:</p>
+<pre><code class="language-text">ESTABLISHED
+Official record, law or public data
+
+DECLARED
+Statement by France Identité or a supplier
+
+INFERRED
+Logical consequence explicitly identified as l0g analysis
+
+UNKNOWN
+Information absent from reviewed records
+
+TO BE TESTED
+Recovery, reversibility or behaviour requiring evidence
+</code></pre>
+<p>The article does not turn:</p>
+<ul>
+<li>a ceiling into expenditure;</li>
+<li>an agency-wide outsourcing rate into a France Identité-specific rate;</li>
+<li>marketing into an official architecture map;</li>
+<li>an acquisition into a conflict of interest;</li>
+<li>an intellectual-property clause into proof of operational skill;</li>
+<li>certification of a mobile version into certification of the whole infrastructure;</li>
+<li>a contractual disclaimer into a final ruling on compensation rights.</li>
+</ul>
+<p>Questions must now go to France Titres, DNUM, ANSSI and the awardees. Any response should be incorporated with its date, scope and supporting evidence.</p>
+<h2 id="c3-documentary-sources">Documentary sources</h2>
+<p>Institutional sources and public data:</p>
+<ul>
+<li><a href="https://www.senat.fr/rap/l25-139-32/l25-139-32_mono.html">French Senate 2026 budget report on France Titres</a></li>
+<li><a href="https://ted.europa.eu/en/notice/-/detail/58709-2025">EU notice 58709-2025 for the seven SGIN framework contracts</a></li>
+<li><a href="https://www.data.gouv.fr/datasets/donnees-essentielles-de-la-commande-publique-decp-arrete-du-22-12-2022-marches">Official French public-procurement essential-data dataset</a></li>
+<li><a href="https://france-identite.gouv.fr/securite-application/">France Identité security page</a></li>
+<li><a href="https://france-identite.gouv.fr/politique-de-signature/">France Identité signature policy</a></li>
+<li><a href="https://france-identite.gouv.fr/conditions-generales-utilisation/cgu-sgin/">SGIN terms of use</a></li>
+<li><a href="https://messervices.cyber.gouv.fr/visas/ANSSI-CSPN-2023-22-rapport.pdf">ANSSI CSPN report for France Identité Android 1.2.4</a></li>
+<li><a href="https://messervices.cyber.gouv.fr/visas/ANSSI-CSPN-2023-21-rapport.pdf">ANSSI CSPN report for France Identité iOS 1.2.3</a></li>
+<li><a href="https://presse.economie.gouv.fr/creation-dun-champion-mondial-de-lidentite-letat-soutient-le-rachat-par-in-groupe-didemia-smart-identity/">French Economy Ministry release on IN Groupe’s acquisition of IDEMIA Smart Identity</a></li>
+<li><a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj/eng">Regulation (EU) 2024/1183 on the European Digital Identity Wallet</a></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:02014R0910-20241018">Consolidated eIDAS Regulation as of 18 October 2024</a></li>
+</ul>
+<p>Company statements, used only to attribute the companies’ own claims:</p>
+<ul>
+<li><a href="https://www.idakto.com/case-studies/france-identite/">iDAKTO case study on France Identité</a></li>
+<li><a href="https://www.idakto.com/blog/idakto-accelerates-its-growth-with-the-acquisition-of-stelau-specialist-in-cybersecurity-for-digital-identity-infrastructure/">iDAKTO announcement of its Stelau acquisition</a></li>
+</ul>
+<h2 id="c3-evidence-of-operational-sovereignty">Evidence of operational sovereignty</h2>
+<p>France Identité combines substantial public control with an extensive contract chain.</p>
+<p>The State says it hosts the servers. It retains the electronic seal, timestamping and signing keys. ANTS claims intellectual-property rights over the service. Lot separation limits supplier concentration.</p>
+<p>At the same time, seven frameworks cover coordination, expertise, security, mobile apps, backend and testing. The Senate describes high outsourcing across France Titres. Supplier handovers, recovery plans, deployment accounts, tested reversibility and financial allocation of liability are not assembled in a public, verifiable record.</p>
+<p>The evidence therefore does not establish that the State has lost control. It also does not establish that it can independently take over every component within a known time.</p>
+<p>Real sovereignty is measured on the day a supplier stops answering.</p>
+<blockquote>
+<p><strong>Has the State bought skills it can take over, or a dependency it will discover only during the first major incident?</strong></p>
+</blockquote>
+<p>For the user, the paired question is:</p>
+<blockquote>
+<p><strong>When the contract chain fails and identity no longer opens access to a benefit, signature or filing, who bears the loss?</strong></p>
+</blockquote>
+<h2 id="c3-limitations-and-update-date">Limitations and update date</h2>
+<p>Document review closed on <strong>28 August 2026</strong>.</p>
+<p>l0g did not have access to signed contracts, call-off orders, source repositories, build pipelines, secrets, service dashboards or production-recovery plans. No outage, failover or reversibility test was conducted for this article. Amounts paid, effective subcontractors, RTO/RPO targets and compensation mechanisms remain to be obtained through the right of reply and documentary requests.</p></section></body></html>

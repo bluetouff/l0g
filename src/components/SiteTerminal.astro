@@ -1,0 +1,1252 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { serializeInlineScriptData } from '../lib/security.ts';
+import EnglishLayout from '../layouts/EnglishGuidesLayout.astro';
+import { pairedPages } from '../lib/edition-links.ts';
+
+interface Props {
+  english?: boolean;
+}
+
+const { english = false } = Astro.props;
+const Layout = english ? EnglishLayout : BaseLayout;
+const t = (fr: string, en: string) => english ? en : fr;
+const alternateLinks = pairedPages('/terminal/', '/en/terminal/', Astro.site);
+const url = new URL(t('/terminal/', '/en/terminal/'), Astro.site).href;
+
+const quickCommands = [
+  'man',
+  'risk today',
+  'risk regime',
+  'risk diff 7d',
+  'proof map',
+  'freshness check',
+  'integrity hash',
+  'signal history',
+  'source debt',
+  'method debt-risk',
+  'claim uranium enrichment',
+  'sources stale',
+  'mcp tools',
+];
+
+const manualCommands = [
+  {
+    command: 'man',
+    role: t('manuel complet du terminal, avec carte des commandes et garanties de sécurité.', 'Browse the command reference, keyboard shortcuts and security settings.'),
+  },
+  {
+    command: 'risk today',
+    role: t('snapshot public du risque, endpoints JSON, données et limites de fraîcheur.', 'Find the latest public risk snapshot, its underlying data and the dates they cover.'),
+  },
+  {
+    command: 'risk regime',
+    role: t('lecture des régimes et seuils : niveau courant, historique, changements de régime et limites de comparaison.', 'Check the current risk level, the thresholds that define it and when the level last changed.'),
+  },
+  {
+    command: 'risk diff 1d | 7d | 30d',
+    role: t('lecture des changements de risque par fenêtre : signaux, sources, claims, modèles, articles, confiance.', 'Compare risk indicators, sources, claims, models, articles and confidence levels over the selected period.'),
+  },
+  {
+    command: 'proof map',
+    role: t('carte des preuves : claims, evidence graph, protocole éditorial, corrections et artefacts.', 'Trace claims back to the evidence, review editorial standards and look up corrections.'),
+  },
+  {
+    command: 'freshness check',
+    role: t('fraîcheur du corpus : dates observées, calculées, récupérées, expirées et couverture.', 'Check when we observed, retrieved and processed the data, how much is covered and when it expires.'),
+  },
+  {
+    command: 'integrity hash',
+    role: t('empreintes, changefeed, Black Box Recorder et statut public des artefacts.', 'Verify file hashes and check for updates in the change feed, Black Box Recorder and status reports.'),
+  },
+  {
+    command: 'signal history',
+    role: t('historique point-in-time des signaux, CSV, NDJSON, backtests et garde-fous anti look-ahead.', 'Download past readings as CSV or NDJSON and learn how backtests avoid using later information.'),
+  },
+  {
+    command: 'source debt',
+    role: t('sources primaires liées à la dette US : Treasury Fiscal Data, TIC, CBO, FRED, méthodologie.', 'Find primary sources on US debt, including Treasury Fiscal Data, TIC, CBO and FRED, alongside our methods.'),
+  },
+  {
+    command: 'method debt-risk',
+    role: t('méthode Debt Risk Radar : stress courant, structure CBO, pondérations, couverture et limites.', 'See how Debt Risk Radar weighs current stress and longer-term CBO projections, and where coverage falls short.'),
+  },
+  {
+    command: 'claim uranium enrichment',
+    role: t('claims et articles l0g reliés à la chaîne uranium, sans réponse générée côté navigateur.', 'Read published claims and reporting on uranium enrichment and the fuel supply chain.'),
+  },
+  {
+    command: 'sources stale',
+    role: t('sources, fraîcheur, limites de publication, statut et surfaces de vérification.', 'Check how often sources publish new data and whether the latest readings are still current.'),
+  },
+  {
+    command: 'model limits',
+    role: t('rappelle les limites des scores : couverture, incertitude, normalisation, seuils et révisions.', 'Explore how coverage, uncertainty, normalization, thresholds and revisions affect scores.'),
+  },
+  {
+    command: 'corrections',
+    role: t('journal des corrections, changements de protocole et traçabilité éditoriale.', 'Read the editorial change log, including corrections and updates to our standards.'),
+  },
+  {
+    command: 'replay YYYY-MM-DD',
+    role: t('renvoie vers le Black Box Recorder et ses frames point-in-time hashées.', 'Look up a date in Black Box Recorder and verify the hash of the snapshot available at the time.'),
+  },
+  {
+    command: 'guide treasuries',
+    role: t('guide de lecture des Treasuries et articles de marché reliés.', 'Read our guide to the US Treasury market and related analysis.'),
+  },
+  {
+    command: 'opacity private-credit',
+    role: t('dossier crédit privé : opacité, prix, gating, sources FSB/OFR et articles l0g.', 'Explore private credit valuations and redemption limits with l0g analysis and sources from the FSB and OFR.'),
+  },
+  {
+    command: 'scenario hormuz',
+    role: t('dossier géopolitique énergie autour d’Ormuz, pétrole, flux, supply chains et scénarios.', 'Explore how events in the Strait of Hormuz could affect oil shipments and supply chains.'),
+  },
+  {
+    command: 'mcp tools',
+    role: t('outils MCP exposés en lecture seule pour agents : risk diff, black box, claims, evidence graph.', 'Browse read-only tools for agents, including Risk Diff, Black Box Recorder, claims and the evidence graph.'),
+  },
+  {
+    command: t('open <cible>', 'open <target>'),
+    role: t('navigation interne allowlistée : api, agents, black-box, risk-diff, sources, guides, dashboards, status.', 'Open an approved section of the site. Try api, agents, black-box, risk-diff, sources, guides, dashboards or status.'),
+  },
+  {
+    command: 'clear',
+    role: t('nettoie uniquement l’affichage local du terminal.', 'Clear the terminal screen. The command history stays available in this tab.'),
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'WebPage',
+      '@id': `${url}#terminal`,
+      name: t('Terminal l0g', 'l0g terminal'),
+      description:
+        t('Interface terminal de navigation dans l0g : commandes risk, sources, claims, guides, Black Box, Risk Diff, MCP et corpus machine.', 'Use keyboard commands to explore risk indicators, sources, claims, guides, Black Box Recorder, Risk Diff, MCP and public data.'),
+      inLanguage: t('fr', 'en'),
+      isAccessibleForFree: true,
+      publisher: { '@id': 'https://l0g.fr/#org' },
+      url: url,
+      mainEntity: { '@id': `${url}#app` },
+    },
+    {
+      '@type': 'WebApplication',
+      '@id': `${url}#app`,
+      name: t('Terminal l0g', 'l0g terminal'),
+      applicationCategory: 'FinanceApplication',
+      operatingSystem: 'Web',
+      isAccessibleForFree: true,
+      featureList: manualCommands.map((item) => item.command),
+      browserRequirements:
+        t('JavaScript optionnel pour le shell interactif ; le manuel des commandes reste lisible en HTML statique.', 'The interactive terminal requires JavaScript. The command reference is available in plain HTML.'),
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+    },
+    {
+      '@type': 'TechArticle',
+      '@id': `${url}#man`,
+      headline: t('Manuel des commandes du terminal l0g', 'l0g terminal command reference'),
+      inLanguage: t('fr', 'en'),
+      about: ['risk intelligence', 'finance', 'MCP', t('sources primaires', 'primary sources'), 'point-in-time'],
+      isAccessibleForFree: true,
+      publisher: { '@id': 'https://l0g.fr/#org' },
+      mainEntityOfPage: url,
+    },
+  ],
+};
+---
+
+<Layout
+  title={t('Terminal', 'l0g command line')}
+  description={t(
+    'Terminal l0g : interface clavier pour explorer risques, sources, claims, guides, Risk Diff, Black Box Recorder, MCP et corpus machine.',
+    'Use the l0g terminal to compare risk indicators, check sources and find guides. Browse the command reference or try a command in your browser.',
+  )}
+  alternateLinks={alternateLinks}
+  {...(!english ? { ogImage: '/og-terminal.png', ogImageAlt: 'Terminal l0g : interface de navigation en ligne de commande', sidebar: false } : {})}
+>
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
+
+  <section class="terminal-page rise" data-pagefind-body>
+    <div class="terminal-shell" id="terminal-shell" data-pagefind-ignore>
+      <header class="terminal-bar">
+        <span class="terminal-lights" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </span>
+        <span class="terminal-title">bluetouff@l0g:/risk</span>
+        <span class="terminal-status">static · no tracker · strict allowlist</span>
+      </header>
+
+      <div class="terminal-screen" id="terminal-screen" aria-live="polite" aria-label={t('Sortie du terminal', 'Terminal output')}>
+        <p><span class="prompt">bluetouff@l0g:~$</span> <span class="cmd">boot l0g</span></p>
+        <p class="out">{t('risk intelligence shell · build statique · sources publiques · clavier d’abord', 'risk intelligence shell · static site · public sources · keyboard shortcuts')}</p>
+        <p class="out muted">{t('tapez ', 'type ')}<span class="cmd">man</span>{t(' · historique avec ↑/↓ · autocomplétion avec Tab · clear avec Ctrl+L', ' · ↑/↓ for history · Tab to autocomplete · Ctrl+L to clear')}</p>
+      </div>
+
+      <form class="terminal-input" id="terminal-form" autocomplete="off">
+        <label for="terminal-command" class="prompt">bluetouff@l0g:~$</label>
+        <input
+          id="terminal-command"
+          name="command"
+          type="text"
+          inputmode="text"
+          spellcheck="false"
+          placeholder="man"
+          aria-label={t('Commande terminal', 'Terminal command')}
+          maxlength="96"
+        />
+        <button type="submit">run</button>
+      </form>
+    </div>
+
+    <div class="command-dock" aria-label={t('Commandes rapides', 'Quick commands')} data-pagefind-ignore>
+      {quickCommands.map((command) => (
+        <button type="button" data-command={command}>{command}</button>
+      ))}
+    </div>
+
+    <section class="terminal-man" id="man" aria-labelledby="terminal-man-title">
+      <p class="mono-label glow">// man l0g-terminal</p>
+      <h1 id="terminal-man-title">{t('Manuel des commandes', 'Command reference')}</h1>
+      <p class="terminal-lede">
+        {t(
+          'Le terminal l0g est une interface de navigation clavier, pas un shell système. Les commandes déclenchent uniquement des réponses statiques ou des liens internes allowlistés vers les surfaces publiques : Risk Diff, Black Box Recorder, sources primaires, guides, claims et MCP.',
+          'Type a command to compare risk readings, revisit an earlier snapshot or check a claim against its source. The terminal displays prepared answers and links to approved pages on l0g. It has no access to your operating system.',
+        )}
+      </p>
+
+      <div class="man-grid">
+        {manualCommands.map((item) => (
+          <article class="man-command">
+            <code>{item.command}</code>
+            <p>{item.role}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="man-ops" aria-label={t('Garanties', 'How the terminal works')}>
+        <section>
+          <h2>{t('Sécurité', 'Security')}</h2>
+          <p>
+            {t(
+              'Aucune commande n’est évaluée. Le parseur accepte un jeu de caractères strict, borne la longueur, rejette les cibles inconnues et construit toutes les sorties avec ',
+              'The terminal treats your input as text. It checks the characters and length of each command, rejects unknown destinations and displays results using ',
+            )}<code>textContent</code>{t(' ou des liens internes définis en dur.', ' or predefined internal links.')}
+          </p>
+        </section>
+        <section>
+          <h2>Performance</h2>
+          <p>
+            {t(
+              'Le terminal ne charge pas de gros dataset dans le navigateur. L’historique visible est borné, les lignes anciennes sont purgées et les réponses renvoient vers les endpoints publics quand l’analyse exige de la donnée structurée.',
+              'The terminal removes older lines as you work. It links to large datasets through the public API so you can choose which files to load.',
+            )}
+          </p>
+        </section>
+        <section>
+          <h2>{t('Accès machine', 'For agents')}</h2>
+          <p>
+            {t('Les mêmes surfaces restent lisibles par agents via ', 'Agents can access the same resources through ')}<a href="/llms.txt">llms.txt</a>,
+            <a href={t('/api/', '/en/api/')}>{t('l’API publique', 'the public API')}</a>, <a href={t('/mcp/', '/en/mcp/')}>MCP</a>, <a href={t('/risk-diff/', '/en/risk-diff/')}>Risk Diff</a>{' '}
+            {t("et", "and")} <a href={t('/black-box/', '/en/black-box/')}>Black Box Recorder</a>.
+          </p>
+        </section>
+      </div>
+    </section>
+
+    <section class="terminal-links">
+      <p class="mono-label glow">{t('// accès directs', '// shortcuts')}</p>
+      <div class="terminal-grid">
+        <a href={t('/risk-diff/', '/en/risk-diff/')}>
+          <span>risk diff</span>
+          <strong>{t('mouvement de la connaissance', 'changes in risk and evidence')}</strong>
+        </a>
+        <a href={t('/black-box/', '/en/black-box/')}>
+          <span>black box</span>
+          <strong>{t('replay point-in-time', 'replay a snapshot')}</strong>
+        </a>
+        <a href={t('/mcp/', '/en/mcp/')}>
+          <span>mcp</span>
+          <strong>{t('tools pour agents', 'tools for agents')}</strong>
+        </a>
+        <a href={t('/api/', '/en/api/')}>
+          <span>api</span>
+          <strong>{t('données machine', 'machine-readable data')}</strong>
+        </a>
+        <a href={t('/methodologie/', '/en/methodology/')}>
+          <span>{t('méthodologie', 'methodology')}</span>
+          <strong>{t('formules et limites', 'formulas and limitations')}</strong>
+        </a>
+        <a href={t('/sources/', '/en/sources/')}>
+          <span>sources</span>
+          <strong>{t('institutions primaires', 'primary sources')}</strong>
+        </a>
+        <a href={t('/guides/', '/en/guides/')}>
+          <span>guides</span>
+          <strong>{t('références de marché', 'market guides')}</strong>
+        </a>
+        <a href={t('/preuves/', '/en/evidence/')}>
+          <span>{t('preuves', 'evidence')}</span>
+          <strong>{t('changelog et artefacts', 'change log and files')}</strong>
+        </a>
+      </div>
+    </section>
+  </section>
+
+  <script>
+    // @ts-nocheck -- script navigateur autonome, validé sur le DOM construit.
+    (function () {
+      var shell = document.getElementById('terminal-shell');
+      var screen = document.getElementById('terminal-screen');
+      var form = document.getElementById('terminal-form');
+      var input = document.getElementById('terminal-command');
+      if (!shell || !screen || !form || !input) return;
+
+      var MAX_LINES = 180;
+      var MAX_HISTORY = 50;
+      var MAX_COMMAND_LENGTH = 96;
+      var SAFE_COMMAND = /^[a-z0-9][a-z0-9 ._-]{0,95}$/;
+
+      var english = document.documentElement.lang === 'en';
+      function t(fr, en) {
+        return english ? en : fr;
+      }
+
+      var routes = Object.freeze({
+        about: t('/about/', '/en/about/'),
+        agents: t('/agents/', '/en/agent-surface/'),
+        api: t('/api/', '/en/api/'),
+        'black-box': t('/black-box/', '/en/black-box/'),
+        backtests: t('/backtests/', '/en/backtests/'),
+        dashboards: t('/dashboards/', '/en/dashboards/'),
+        [t('donnees', 'data')]: t('/donnees/', '/en/data/'),
+        guides: t('/guides/', '/en/guides/'),
+        [t('journal', 'home')]: t('/', '/en/'),
+        [t('manifeste', 'manifesto')]: t('/manifeste/', '/en/manifesto/'),
+        mcp: t('/mcp/', '/en/mcp/'),
+        [t('methodologie', 'methodology')]: t('/methodologie/', '/en/methodology/'),
+        [t('protocole-editorial', 'editorial-protocol')]: t('/protocole-editorial/', '/en/editorial-protocol/'),
+        [t('preuves', 'evidence')]: t('/preuves/', '/en/evidence/'),
+        [t('recherche', 'search')]: t('/recherche/', '/en/search/'),
+        'risk-diff': t('/risk-diff/', '/en/risk-diff/'),
+        sources: t('/sources/', '/en/sources/'),
+        [t('sources-reference', 'reference-sites')]: t('/sites-reference/', '/en/reference-sites/'),
+        status: t('/status/', '/en/status/'),
+        terminal: t('/terminal/', '/en/terminal/'),
+      });
+
+      var suggestions = [
+        'man',
+        'help',
+        'ls',
+        t('cat manifeste', 'cat manifesto'),
+        'risk today',
+        'risk regime',
+        'risk diff 1d',
+        'risk diff 7d',
+        'risk diff 30d',
+        'proof map',
+        'freshness check',
+        'integrity hash',
+        'signal history',
+        'source debt',
+        'method debt-risk',
+        'claim uranium enrichment',
+        'sources stale',
+        'model limits',
+        'corrections',
+        'replay 2026-06-15',
+        'guide treasuries',
+        'opacity private-credit',
+        'scenario hormuz',
+        'mcp tools',
+        'curl risk',
+        'whoami',
+        'clear',
+        'open risk-diff',
+        'open black-box',
+        'open api',
+        'open mcp',
+        'open sources',
+        'open guides',
+      ];
+
+      var history = [];
+      var historyIndex = 0;
+
+      function normalize(raw) {
+        return String(raw || '').trim().toLowerCase().replace(/\s+/g, ' ');
+      }
+
+      function safeHref(href) {
+        return typeof href === 'string' && href.charAt(0) === '/' && href.indexOf('//') !== 0;
+      }
+
+      function isIsoDate(value) {
+        var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+        if (!match) return false;
+        var year = Number(match[1]);
+        var month = Number(match[2]);
+        var day = Number(match[3]);
+        if (year < 2000 || year > 2100 || month < 1 || month > 12 || day < 1 || day > 31) return false;
+        var date = new Date(Date.UTC(year, month - 1, day));
+        return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+      }
+
+      function appendLine(className, writer) {
+        var p = document.createElement('p');
+        p.className = className || 'out';
+        writer(p);
+        screen.appendChild(p);
+        prune();
+        return p;
+      }
+
+      function textLine(text, className) {
+        appendLine(className || 'out', function (p) {
+          p.textContent = text;
+        });
+      }
+
+      function preBlock(lines) {
+        var pre = document.createElement('pre');
+        pre.className = 'terminal-pre';
+        pre.textContent = lines.join('\n');
+        screen.appendChild(pre);
+        prune();
+      }
+
+      function promptLine(command) {
+        appendLine('', function (p) {
+          var promptSpan = document.createElement('span');
+          var cmdSpan = document.createElement('span');
+          promptSpan.className = 'prompt';
+          promptSpan.textContent = 'bluetouff@l0g:~$';
+          cmdSpan.className = 'cmd';
+          cmdSpan.textContent = command;
+          p.appendChild(promptSpan);
+          p.appendChild(document.createTextNode(' '));
+          p.appendChild(cmdSpan);
+        });
+      }
+
+      function linkLine(label, href, detail) {
+        appendLine('out', function (p) {
+          var anchor = document.createElement('a');
+          anchor.textContent = label;
+          if (safeHref(href)) anchor.setAttribute('href', href);
+          p.appendChild(anchor);
+          if (detail) {
+            p.appendChild(document.createTextNode('  ' + detail));
+          }
+        });
+      }
+
+      function entry(href, detail) {
+        return { label: href, href, detail };
+      }
+
+      function section(title, lines) {
+        textLine(title, 'out section-title');
+        lines.forEach(function (line) {
+          if (typeof line === 'string') {
+            textLine(line);
+          } else if (line && line.href) {
+            linkLine(line.label, line.href, line.detail);
+          }
+        });
+      }
+
+      function prune() {
+        while (screen.children.length > MAX_LINES) {
+          screen.removeChild(screen.firstElementChild);
+        }
+      }
+
+      function scrollToEnd() {
+        screen.scrollTop = screen.scrollHeight;
+      }
+
+      function printMan() {
+        preBlock([
+          ' _  ___             __       ',
+          '| |/ _ \\ __ _      / _|_ __ ',
+          '| | | | / _` |____| |_| \'__|',
+          '| | |_| | (_| |____|  _| |   ',
+          '|_|\\___/ \\__, |    |_| |_|   ',
+          '         |___/               ',
+        ]);
+        section(t('NOM', 'NAME'), [t('l0g-terminal - interface clavier pour explorer les risques publics l0g', 'l0g-terminal - explore public risk data on l0g from the keyboard')]);
+        section('SYNOPSIS', [
+          'risk today',
+          'risk regime',
+          'risk diff 1d | 7d | 30d',
+          'proof map',
+          'freshness check',
+          'integrity hash',
+          'signal history',
+          'source debt',
+          'method debt-risk',
+          'claim uranium enrichment',
+          'sources stale',
+          'model limits',
+          'corrections',
+          'replay YYYY-MM-DD',
+          'guide treasuries',
+          'opacity private-credit',
+          'scenario hormuz',
+          'mcp tools',
+          t('open <cible>', 'open <target>'),
+        ]);
+        section('DESCRIPTION', [
+          t('Ce terminal ne parle pas au système. Il sert de routeur clavier vers les pages, endpoints et dossiers de preuve publiés par l0g.', 'Use commands to browse l0g articles, datasets and supporting evidence. The terminal has no access to your operating system.'),
+          t('Les commandes sont allowlistées, les arguments sont validés, la sortie est échappée et aucun HTML utilisateur n’est injecté.', 'The terminal accepts only listed commands, checks arguments and treats input as plain text.'),
+        ]);
+        section(t('CLAVIER', 'KEYBOARD'), [
+          t('Entrée exécute la commande.', 'Press Enter to run a command.'),
+          t('↑ et ↓ parcourent l’historique local.', 'Use ↑ and ↓ to browse your command history.'),
+          t('Tab complète vers une commande connue.', 'Press Tab to complete a command.'),
+          t('Ctrl+L lance clear.', 'Press Ctrl+L to clear the screen.'),
+        ]);
+      }
+
+      function printLs() {
+        section(t('ESPACES', 'DIRECTORY'), [
+          entry(t('/risk-diff/', '/en/risk-diff/'), t('changements de risque sur 1, 7 et 30 jours', 'changes in risk over 1, 7 and 30 days')),
+          entry(t('/black-box/', '/en/black-box/'), t('frames point-in-time hashées', 'dated snapshots and their hashes')),
+          entry(t('/mcp/', '/en/mcp/'), t('serveur MCP public en lecture seule', 'public read-only MCP server')),
+          entry(t('/api/', '/en/api/'), t('contrats JSON, XML, NDJSON et catalogue', 'JSON, XML and NDJSON formats and catalog')),
+          entry(t('/agents/', '/en/agent-surface/'), t('mode d’emploi pour agents', 'getting started with agents')),
+          entry(t('/methodologie/', '/en/methodology/'), t('formules, seuils et limites', 'formulas, thresholds and limitations')),
+          entry(t('/sources/', '/en/sources/'), t('institutions primaires', 'primary sources')),
+          entry(t('/guides/', '/en/guides/'), t('guides de marché', 'market guides')),
+          entry(t('/preuves/', '/en/evidence/'), t('artefacts, changelog, intégrité', 'files, change log and integrity checks')),
+        ]);
+      }
+
+      function printManifesto() {
+        section(t('MANIFESTE', 'MANIFESTO'), [
+          t('sources primaires avant agrégateurs', 'Go to the original source whenever possible.'),
+          t('méthodes visibles avant scores séduisants', 'Show how each score works.'),
+          t('code ouvert quand le calcul compte', 'Publish the code behind the calculations.'),
+          t('pas de cookie, pas de pixel, pas de conseil en investissement', 'No cookies, tracking pixels or investment advice.'),
+          entry(t('/manifeste/', '/en/manifesto/'), t('pacte de lecture complet', 'our commitment to readers')),
+        ]);
+      }
+
+      function printRiskToday() {
+        section('RISK TODAY', [
+          t('Lecture du dernier état public publié. Ce n’est pas un flux de prix en temps réel.', 'These links show the latest published readings. Live market prices are unavailable here.'),
+          entry('/api/v1/risk.json', t('snapshot canonique de risque', 'latest official l0g risk snapshot')),
+          entry('/api/v1/debt-risk.json', t('score dette US canonique', 'current l0g US debt risk score')),
+          entry('/api/v1/signals/current.json', t('signaux courants', 'latest readings')),
+          entry(t('/donnees/', '/en/data/'), t('inventaire des datasets et limites de fraîcheur', 'datasets and how long each reading stays current')),
+          entry(t('/status/', '/en/status/'), t('statut public des artefacts', 'file availability')),
+        ]);
+      }
+
+      function printRiskRegime() {
+        section('RISK REGIME', [
+          t('Lit le risque comme un régime daté : niveau, seuils, transitions, historique et confiance, pas comme une vérité instantanée.', 'Check the date of the reading, how close it is to a threshold, how often the risk level has changed and how much confidence to place in it.'),
+          entry('/api/v1/signals/current.json', t('état courant par instrument', 'latest reading for each indicator')),
+          entry('/api/v1/signals/history.json', t('observations et changements de niveau', 'observations and changes in risk level')),
+          entry(t('/backtests/', '/en/backtests/'), t('lecture point-in-time et limites anti look-ahead', 'backtesting without look-ahead bias')),
+          entry(t('/risk-diff/', '/en/risk-diff/'), t('mouvement des signaux, sources et modèles', 'changes in readings, sources and models')),
+          entry(t('/methodologie/', '/en/methodology/'), t('définition des seuils et limites', 'how we set thresholds and where they fall short')),
+        ]);
+      }
+
+      function printRiskDiff(windowName) {
+        section('RISK DIFF ' + windowName.toUpperCase(), [
+          t('Compare le risque publié par fenêtre, en séparant signaux, sources, claims, modèles, articles et confiance.', 'Compare published readings for the selected period and see how sources, claims, models, articles and confidence levels changed.'),
+          entry(t('/risk-diff/', '/en/risk-diff/'), t('page de lecture humaine', 'read the comparison online')),
+          entry('/api/v1/risk-diff.json', t('contrat machine 1d, 7d, 30d', '1-day, 7-day and 30-day comparisons')),
+          entry('/api/v1/changes.ndjson', t('flux de changements', 'change feed')),
+        ]);
+      }
+
+      function printProofMap() {
+        section('PROOF MAP', [
+          t('Carte de preuve l0g : un article utile doit relier affirmation, source, méthode, fraîcheur et correction possible.', 'Follow a claim from an article to its sources. Check the method, the date of the evidence and any corrections.'),
+          entry('/api/v1/claims.json', t('claims typées, sourcées et reliées aux articles', 'claims by type, linked to articles and sources')),
+          entry('/api/v1/evidence-graph.json', t('graphe articles, claims, références, hôtes, sources', 'connections between articles, claims, references, domains and sources')),
+          entry(t('/protocole-editorial/', '/en/editorial-protocol/'), t('niveaux de preuve et méthode de publication', 'standards of evidence and publication process')),
+          entry(t('/changelog-editorial/', '/en/editorial-changelog/'), t('changements de protocole et corrections', 'editorial changes and corrections')),
+          entry(t('/preuves/', '/en/evidence/'), t('artefacts publics et vérification', 'public files and how to verify them')),
+        ]);
+      }
+
+      function printFreshnessCheck() {
+        section('FRESHNESS CHECK', [
+          t('Distingue publication, observation, récupération, calcul, indexation, expiration et couverture.', 'Check coverage and see when the data was observed, published, retrieved, processed and indexed. Each dataset has its own expiration rules.'),
+          entry('/api/v1/freshness.json', t('fraîcheur du corpus et des signaux', 'how current the articles and indicators are')),
+          entry(t('/status/', '/en/status/'), t('état public du build et des snapshots', 'site build and snapshot status')),
+          entry(t('/donnees/', '/en/data/'), t('inventaire, cadence, limites de fraîcheur', 'datasets, update schedules and expiration rules')),
+          entry('/api/v1/sources.json', t('registre sources et hôtes cités', 'cited sources and domains')),
+        ]);
+      }
+
+      function printIntegrityHash() {
+        section('INTEGRITY HASH', [
+          t('Suit les empreintes et les changements publiés pour savoir si une surface a bougé.', 'Compare file hashes and check the change feed to see which files have changed.'),
+          entry('/api/v1/integrity.json', t('hashes SHA-256 canoniques des surfaces agents', 'SHA-256 hashes for files used by agents')),
+          entry('/api/v1/changes.json', t('changefeed JSON avec diff et version', 'JSON feed with changes and versions')),
+          entry('/api/v1/changes.ndjson', t('changefeed ligne à ligne', 'one change per line')),
+          entry(t('/black-box/', '/en/black-box/'), t('frames point-in-time hashées', 'dated snapshots and their hashes')),
+          entry(t('/preuves/', '/en/evidence/'), t('preuves, commits, artefacts', 'evidence, commits and published files')),
+        ]);
+      }
+
+      function printSignalHistory() {
+        section('SIGNAL HISTORY', [
+          t('Historique exploitable sans reconstruire après coup : observations, dates, niveaux, couverture et exports.', 'Download readings as published on each date, including risk levels and coverage.'),
+          entry('/api/v1/signals/history.json', t('historique structuré', 'historical readings in JSON')),
+          entry('/api/v1/signals/history.ndjson', t('streaming ligne à ligne', 'one observation per line')),
+          entry('/api/v1/signals/history.csv', t('table pour pandas, R, DuckDB ou tableur', 'table for pandas, R, DuckDB or a spreadsheet')),
+          entry('/api/v1/signals/schema.json', t('contrat machine des lignes', 'schema for each record')),
+          entry(t('/backtests/', '/en/backtests/'), t('lecture humaine des backtests', 'guide to the backtests')),
+        ]);
+      }
+
+      function printDebtSources() {
+        section('SOURCE DEBT', [
+          t('Dossier dette US : déficit, cash balance, auctions, TIC, CBO, conditions de marché et méthodes l0g.', 'Explore the US deficit, Treasury cash balance, auctions, foreign holdings, budget projections and market conditions.'),
+          entry(t('/sources/treasury-fiscal-data/', '/en/sources/treasury-fiscal-data/'), 'Daily Treasury Statement, Debt to the Penny, auctions'),
+          entry(t('/sources/treasury-tic/', '/en/sources/treasury-tic/'), t('détention étrangère et flux transfrontaliers', 'foreign holdings and cross-border flows')),
+          entry(t('/sources/congress-govinfo-cbo/', '/en/sources/congress-govinfo-cbo/'), t('scoring budgétaire et documents politiques', 'budget estimates and policy documents')),
+          entry(t('/sources/federal-reserve-fred/', '/en/sources/federal-reserve-fred/'), t('taux, spreads, liquidité, conditions financières', 'interest rates, spreads, liquidity and financial conditions')),
+          entry(t('/methodologie/debt-risk-radar/', '/en/methodology/debt-risk-radar/'), t('méthode du radar dette', 'Debt Risk Radar methodology')),
+        ]);
+      }
+
+      function printDebtMethod() {
+        section('METHOD DEBT-RISK', [
+          t('Le radar dette sépare le stress courant des vulnérabilités structurelles de long terme.', 'Debt Risk Radar distinguishes current market stress from longer-term fiscal vulnerabilities.'),
+          entry(t('/methodologie/debt-risk-radar/', '/en/methodology/debt-risk-radar/'), t('pondérations, familles, couverture, limites', 'weights, groups of indicators, coverage and limitations')),
+          entry('/api/v1/debt-risk.json', t('snapshot canonique dette US', 'US debt risk snapshot')),
+          entry(t('/sources/treasury-fiscal-data/', '/en/sources/treasury-fiscal-data/'), t('données fiscales rapides du Trésor', 'high-frequency Treasury data')),
+          entry(t('/sources/congress-govinfo-cbo/', '/en/sources/congress-govinfo-cbo/'), t('projections et contexte structurel CBO', 'CBO projections and long-term fiscal trends')),
+        ]);
+      }
+
+      function printUraniumClaim() {
+        section('CLAIM URANIUM ENRICHMENT', [
+          t('Le terminal ne génère pas de verdict ad hoc. Il renvoie aux claims, guides et analyses publiés pour lecture vérifiable.', 'Check published claims about enrichment against the uranium market guide and analysis.'),
+          entry('/api/v1/claims.json', t('claims sourcées exposées aux agents', 'claims and sources for agents')),
+          entry(t('/guides/lire-le-marche-de-l-uranium/', '/en/guides/read-uranium-market/'), t('guide uranium', 'guide to the uranium market')),
+          entry(t('/posts/uranium-marche-en-deficit-promesse-de-l-ia-et-goulots-caches/', '/en/analysis/uranium-market-deficit-ai-bottlenecks/'), t('analyse chaîne d’offre et contraintes', 'supply chain constraints')),
+        ]);
+      }
+
+      function printSourcesStale() {
+        section('SOURCES STALE', [
+          t('Une source peut être fiable et stale. l0g sépare qualité de source, cadence, fraîcheur et couverture.', 'Even reliable data can go out of date. Check how often each source publishes, how recent its data is and how much it covers.'),
+          entry(t('/sources/', '/en/sources/'), t('sources primaires suivies, cadences, limites', 'primary sources, publication schedules and limitations')),
+          entry('/api/v1/freshness.json', t('staleAfter, expiresAt, couverture', 'staleAfter, expiresAt and coverage')),
+          entry('/api/v1/sources.json', t('registre machine des sources citées', 'machine-readable list of cited sources')),
+          entry(t('/donnees/', '/en/data/'), t('politique de fraîcheur des datasets', 'rules for dating each dataset')),
+          entry(t('/status/', '/en/status/'), t('présence des artefacts publics', 'availability of public files')),
+        ]);
+      }
+
+      function printModelLimits() {
+        section('MODEL LIMITS', [
+          t('Les scores l0g sont des instruments de lecture : normalisation, couverture et incertitude priment sur le chiffre rond.', 'To interpret an l0g score, check how the inputs are scaled, how many are available and how much uncertainty remains.'),
+          entry(t('/protocole-editorial/', '/en/editorial-protocol/'), t('garde-fou contre l’illusion de précision', 'how we guard against false precision')),
+          entry(t('/methodologie/', '/en/methodology/'), t('méthodes par instrument', 'methods for each indicator')),
+          entry(t('/backtests/', '/en/backtests/'), t('historique et performance des signaux', 'past readings and performance')),
+          entry(t('/risk-diff/', '/en/risk-diff/'), t('modèles modifiés et confiance', 'model revisions and changes in confidence')),
+          entry('/api/v1/freshness.json', t('fraîcheur et couverture', 'data freshness and coverage')),
+        ]);
+      }
+
+      function printCorrections() {
+        section('CORRECTIONS', [
+          t('Les corrections font partie du produit : changement de protocole, source, méthode, donnée ou interprétation.', 'Check for corrections to editorial standards, sources, methods, data and interpretation.'),
+          entry(t('/changelog-editorial/', '/en/editorial-changelog/'), t('journal éditorial des changements', 'editorial change log')),
+          entry(t('/protocole-editorial/', '/en/editorial-protocol/'), t('politique de correction', 'corrections policy')),
+          entry('/api/v1/changes.json', t('changefeed machine', 'machine-readable change feed')),
+          entry(t('/preuves/', '/en/evidence/'), t('artefacts publics', 'public files')),
+          entry(t('/risk-diff/', '/en/risk-diff/'), t('claims ajoutées ou corrigées', 'new and corrected claims')),
+        ]);
+      }
+
+      function printReplay(date) {
+        section('REPLAY ' + date, [
+          t('Rejoue le dernier état public publié avant ou le jour demandé, sans reconstruction rétrospective dans le navigateur.', 'Use Black Box Recorder to find the last snapshot published on or before the requested date.'),
+          entry(t('/black-box/', '/en/black-box/'), t('lecteur point-in-time', 'browse past snapshots')),
+          entry('/api/v1/black-box.json', t('frames hashées, sources, modèles, fraîcheur', 'snapshot hashes, sources, models and data freshness')),
+        ]);
+      }
+
+      function printTreasuriesGuide() {
+        section('GUIDE TREASURIES', [
+          entry(t('/guides/lire-le-marche-des-treasuries/', '/en/guides/read-us-treasuries-market/'), t('guide de lecture du marché Treasury', 'guide to the US Treasury market')),
+          entry(t('/posts/basis-trade-treasuries-levier/', '/en/analysis/the-treasury-basis-trade/'), t('levier, bases trade et vulnérabilités', 'leverage and risk in the basis trade')),
+          entry(t('/sources/treasury-tic/', '/en/sources/treasury-tic/'), t('TIC et détenteurs étrangers', 'TIC data and foreign holders')),
+          entry(t('/sources/federal-reserve-fred/', '/en/sources/federal-reserve-fred/'), t('séries de taux et spreads', 'time series for interest rates and spreads')),
+        ]);
+      }
+
+      function printPrivateCredit() {
+        section('OPACITY PRIVATE-CREDIT', [
+          t('Dossier sur actifs privés, prix lissés, rachats, liquidité promise et risque de valorisation.', 'Explore how smoothing asset prices can affect valuations and how funds meet redemption requests.'),
+          entry(t('/sujet/credit-prive/', '/en/subjects/credit-prive/'), t('sujet l0g crédit privé', 'private credit coverage')),
+          entry(t('/guides/analyser-credit-prive/', '/en/guides/read-private-credit-risk/'), t('guide d’analyse', 'guide to assessing private credit risk')),
+          entry(t('/posts/credit-prive-un-actif-deux-prix/', '/en/analysis/private-credit-one-asset-two-prices/'), t('prix affiché et prix de sortie', 'reported value and exit price')),
+          entry(t('/posts/la-contagion-silencieuse-credit-prive/', '/en/analysis/the-silent-contagion-of-private-credit/'), t('canaux de contagion', 'how losses can spread')),
+          entry(t('/sources/fsb-ofr/', '/en/sources/fsb-ofr/'), t('surveillance finance non bancaire', 'monitoring nonbank finance')),
+        ]);
+      }
+
+      function printHormuzScenario() {
+        section('SCENARIO HORMUZ', [
+          t('Dossier géopolitique énergie : flux, pétrole, shipping, assurance, supply chains, crypto et scénarios.', 'Explore oil flows through the Strait of Hormuz and the implications for shipping, insurance, supply chains and crypto markets.'),
+          entry(t('/sujet/geopolitique-energie/', '/en/subjects/geopolitique-energie/'), t('sujet l0g géopolitique énergie', 'energy and geopolitics')),
+          entry(t('/posts/accord-paix-ormuz-rouvre-scenarios/', '/en/analysis/hormuz-reopens-three-oil-scenarios/'), t('scénarios après désescalade', 'scenarios after tensions ease')),
+          entry(t('/posts/crise-ormuz-asie-impacts-economiques/', '/en/analysis/hormuz-crisis-asia-economic-toll/'), t('exposition Asie et énergie', 'Asia’s exposure to energy disruptions')),
+          entry(t('/posts/point-situation-detroit-ormuz-avril-2026/', '/en/analysis/strait-of-hormuz-situation-april-2026/'), t('point de situation', 'situation report')),
+          entry(t('/sources/eia-energy/', '/en/sources/eia-energy/'), t('données énergie EIA', 'EIA energy data')),
+        ]);
+      }
+
+      function printMcpTools() {
+        section('MCP TOOLS', [
+          t('Endpoint public en lecture seule, destiné aux agents et aux clients compatibles MCP Streamable HTTP.', 'A public, read-only endpoint for agents and clients that support MCP over Streamable HTTP.'),
+          entry(t('/mcp/', '/en/mcp/'), t('documentation humaine', 'MCP documentation')),
+          entry('/api/mcp/compact', t('porte d’entrée normale, six outils', 'start here for the six core tools')),
+          entry('/api/mcp', t('surface complète pour recherche experte', 'full toolset for advanced research')),
+          entry('/api/v1/toolset-manifest.json', t('versions et empreintes des contrats', 'versions and hashes for each API contract')),
+          t('Produit principal : get_risk_state. Parcours secondaires : discover_l0g, search_l0g, get_document, get_evidence et build_research_pack.', 'Start with get_risk_state. Other tools include discover_l0g, search_l0g, get_document, get_evidence and build_research_pack.'),
+        ]);
+      }
+
+      function printCurlRisk() {
+        section('CURL RISK', [
+          entry('/api/v1/risk.json', t('snapshot risque', 'risk snapshot')),
+          entry('/api/v1/risk-diff.json', t('diff du risque', 'changes in risk')),
+          entry('/api/v1/black-box.json', t('frames point-in-time', 'historical snapshots')),
+          entry('/api/v1/catalog.json', t('catalogue API', 'API catalog')),
+          entry('/api/v1/evidence-graph.json', t('graphe de preuves', 'evidence graph')),
+          entry('/api/v1/changes.ndjson', t('changelog machine', 'machine-readable change log')),
+          entry('/api/v1/risk.xml', t('flux XML', 'XML feed')),
+        ]);
+      }
+
+      function printWhoami() {
+        section('WHOAMI', [
+          t('l0g.fr · audit open source des narratifs économiques', 'l0g.fr · open-source research into economic claims'),
+          t('éditeur : Bluetouff', 'published by Bluetouff'),
+          t('mode : statique, auto-hébergé, sans tracker, MCP-ready', 'static, self-hosted, tracker-free and ready for MCP'),
+          entry(t('/manifeste/', '/en/manifesto/'), t('pacte de lecture', 'our commitment to readers')),
+        ]);
+      }
+
+      function reject(command, reason) {
+        promptLine(command || '[empty]');
+        textLine(reason, 'out error');
+        textLine(t('tapez man pour le manuel complet', 'Type man for the full manual.'), 'out muted');
+      }
+
+      function run(raw) {
+        var command = normalize(raw);
+        if (!command) return;
+
+        if (command.length > MAX_COMMAND_LENGTH || !SAFE_COMMAND.test(command)) {
+          reject(command.slice(0, MAX_COMMAND_LENGTH), t('commande rejetée : caractères ou longueur non autorisés', 'Command rejected. Check the characters and the 96-character limit.'));
+          return;
+        }
+
+        if (command === 'clear') {
+          screen.replaceChildren();
+          return;
+        }
+
+        promptLine(command);
+
+        if (command === 'man' || command === 'help' || command === 'man l0g' || command === 'man terminal') {
+          printMan();
+          return;
+        }
+        if (command === 'ls') {
+          printLs();
+          return;
+        }
+        if (command === 'cat manifeste' || command === 'cat manifesto') {
+          printManifesto();
+          return;
+        }
+        if (command === 'risk today') {
+          printRiskToday();
+          return;
+        }
+        if (command === 'risk regime') {
+          printRiskRegime();
+          return;
+        }
+        if (/^risk diff (1d|7d|30d)$/.test(command)) {
+          printRiskDiff(command.replace('risk diff ', ''));
+          return;
+        }
+        if (command === 'proof map' || command === 'evidence graph') {
+          printProofMap();
+          return;
+        }
+        if (command === 'freshness check' || command === 'freshness') {
+          printFreshnessCheck();
+          return;
+        }
+        if (command === 'integrity hash' || command === 'integrity') {
+          printIntegrityHash();
+          return;
+        }
+        if (command === 'signal history' || command === 'signals history') {
+          printSignalHistory();
+          return;
+        }
+        if (command === 'source debt') {
+          printDebtSources();
+          return;
+        }
+        if (command === 'method debt-risk' || command === 'method debt') {
+          printDebtMethod();
+          return;
+        }
+        if (command === 'claim uranium enrichment' || command === 'claim uranium') {
+          printUraniumClaim();
+          return;
+        }
+        if (command === 'sources stale' || command === 'source stale') {
+          printSourcesStale();
+          return;
+        }
+        if (command === 'model limits' || command === 'score limits') {
+          printModelLimits();
+          return;
+        }
+        if (command === 'corrections' || command === 'correction log') {
+          printCorrections();
+          return;
+        }
+        if (/^replay \d{4}-\d{2}-\d{2}$/.test(command)) {
+          var replayDate = command.replace('replay ', '');
+          if (!isIsoDate(replayDate)) {
+            textLine(t('date invalide : ', 'Invalid date: ') + replayDate, 'out error');
+            textLine(t('format attendu : replay YYYY-MM-DD, date réelle uniquement', 'Use replay YYYY-MM-DD with a valid date from 2000 to 2100.'), 'out muted');
+            return;
+          }
+          printReplay(replayDate);
+          return;
+        }
+        if (command === 'guide treasuries') {
+          printTreasuriesGuide();
+          return;
+        }
+        if (command === 'opacity private-credit' || command === 'opacity private credit') {
+          printPrivateCredit();
+          return;
+        }
+        if (command === 'scenario hormuz') {
+          printHormuzScenario();
+          return;
+        }
+        if (command === 'mcp tools') {
+          printMcpTools();
+          return;
+        }
+        if (command === 'curl risk') {
+          printCurlRisk();
+          return;
+        }
+        if (command === 'whoami') {
+          printWhoami();
+          return;
+        }
+        if (command.indexOf('open ') === 0) {
+          var target = command.replace(/^open\s+/, '').trim();
+          var href = Object.prototype.hasOwnProperty.call(routes, target) ? routes[target] : null;
+          if (safeHref(href)) {
+            linkLine('open ' + href, href, t('navigation interne allowlistée', 'approved internal link'));
+            window.setTimeout(function () {
+              window.location.assign(href);
+            }, 120);
+          } else {
+            textLine(t('cible inconnue : ', 'Unknown destination: ') + target, 'out error');
+            textLine(t('cibles : ', 'Available destinations: ') + Object.keys(routes).join(', '), 'out muted');
+          }
+          return;
+        }
+
+        textLine(t('commande inconnue : ', 'Unknown command: ') + command, 'out error');
+        textLine(t('essayez : man · risk regime · proof map · freshness check · integrity hash', 'Try man · risk regime · proof map · freshness check · integrity hash'), 'out muted');
+      }
+
+      function remember(command) {
+        if (!command) return;
+        if (history[history.length - 1] !== command) {
+          history.push(command);
+          if (history.length > MAX_HISTORY) history.shift();
+        }
+        historyIndex = history.length;
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var command = input.value;
+        remember(normalize(command));
+        run(command);
+        input.value = '';
+        scrollToEnd();
+      });
+
+      input.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowUp') {
+          event.preventDefault();
+          if (history.length) {
+            historyIndex = Math.max(0, historyIndex - 1);
+            input.value = history[historyIndex] || '';
+          }
+        } else if (event.key === 'ArrowDown') {
+          event.preventDefault();
+          if (history.length) {
+            historyIndex = Math.min(history.length, historyIndex + 1);
+            input.value = history[historyIndex] || '';
+          }
+        } else if (event.key === 'Tab') {
+          event.preventDefault();
+          var current = normalize(input.value);
+          var matches = suggestions.filter(function (item) { return item.indexOf(current) === 0; });
+          if (matches.length === 1) {
+            input.value = matches[0];
+          } else if (matches.length > 1 && current) {
+            textLine(matches.slice(0, 8).join(' · '), 'out muted');
+            scrollToEnd();
+          }
+        } else if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'l') {
+          event.preventDefault();
+          run('clear');
+        }
+      });
+
+      document.addEventListener('keydown', function (event) {
+        var target = event.target;
+        var tag = target && target.tagName ? target.tagName.toLowerCase() : '';
+        if (event.key === '/' && tag !== 'input' && tag !== 'textarea' && tag !== 'select') {
+          event.preventDefault();
+          input.focus();
+        }
+      });
+
+      shell.addEventListener('click', function () {
+        input.focus();
+      });
+
+      document.querySelectorAll('[data-command]').forEach(function (button) {
+        button.addEventListener('click', function () {
+          var command = button.getAttribute('data-command') || '';
+          input.value = command;
+          remember(normalize(command));
+          run(command);
+          input.value = '';
+          scrollToEnd();
+          input.focus();
+        });
+      });
+
+      window.setTimeout(function () {
+        input.focus();
+      }, 80);
+    })();
+  </script>
+
+  <style>
+    .terminal-page {
+      max-width: 72rem;
+    }
+
+    .terminal-shell {
+      border: 1px solid color-mix(in srgb, var(--color-signal) 22%, var(--color-line));
+      border-radius: 8px;
+      overflow: hidden;
+      background:
+        radial-gradient(900px 420px at 10% 0%, color-mix(in srgb, var(--color-signal) 8%, transparent), transparent 62%),
+        var(--color-ink);
+      box-shadow: 0 22px 80px rgba(0, 0, 0, 0.34);
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      min-height: 2.6rem;
+      border-bottom: 1px solid var(--color-line);
+      padding: 0 1rem;
+      background: color-mix(in srgb, var(--color-surface) 76%, transparent);
+    }
+
+    .terminal-lights {
+      display: inline-flex;
+      gap: 0.35rem;
+      flex: 0 0 auto;
+    }
+
+    .terminal-lights span {
+      width: 0.62rem;
+      height: 0.62rem;
+      border-radius: 999px;
+      background: var(--color-line-strong);
+    }
+
+    .terminal-lights span:nth-child(1) { background: var(--color-accent); }
+    .terminal-lights span:nth-child(2) { background: var(--color-amber); }
+    .terminal-lights span:nth-child(3) { background: var(--color-signal); }
+
+    .terminal-title {
+      min-width: 0;
+      color: var(--color-paper);
+      font-size: 0.78rem;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .terminal-status {
+      margin-left: auto;
+      color: var(--color-muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+    }
+
+    .terminal-screen {
+      height: clamp(24rem, 58vh, 34rem);
+      overflow: auto;
+      padding: 1.1rem 1.2rem;
+      font-size: clamp(0.82rem, 2vw, 0.98rem);
+      line-height: 1.58;
+    }
+
+    .terminal-screen p {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .terminal-screen p + p,
+    .terminal-screen pre + p,
+    .terminal-screen p + pre { margin-top: 0.35rem; }
+
+    .terminal-screen a {
+      color: var(--color-signal);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--color-signal) 38%, transparent);
+      text-underline-offset: 3px;
+    }
+
+    .terminal-screen a:hover { text-decoration-color: var(--color-signal); }
+
+    .terminal-pre {
+      margin: 0.15rem 0 0.45rem;
+      color: var(--color-signal);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      line-height: 1.18;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .prompt { color: var(--color-signal); }
+    .cmd { color: var(--color-bright); }
+    .out { color: var(--color-paper); }
+    .out.muted,
+    .muted { color: var(--color-muted); }
+    .out.error { color: var(--color-accent); }
+    .section-title {
+      margin-top: 0.8rem;
+      color: var(--color-bright);
+      font-weight: 700;
+    }
+
+    .terminal-input {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.65rem;
+      border-top: 1px solid var(--color-line);
+      padding: 0.8rem 0.95rem;
+      background: color-mix(in srgb, var(--color-surface) 50%, transparent);
+    }
+
+    .terminal-input input {
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--color-bright);
+      font: inherit;
+      outline: none;
+    }
+
+    .terminal-input button,
+    .command-dock button {
+      border: 1px solid color-mix(in srgb, var(--color-signal) 32%, var(--color-line));
+      border-radius: 6px;
+      background: color-mix(in srgb, var(--color-signal) 7%, transparent);
+      color: var(--color-signal);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.16s, background 0.16s, color 0.16s;
+    }
+
+    .terminal-input button {
+      min-height: 2rem;
+      padding: 0 0.7rem;
+    }
+
+    .terminal-input button:hover,
+    .command-dock button:hover {
+      border-color: var(--color-signal);
+      background: color-mix(in srgb, var(--color-signal) 11%, transparent);
+      color: var(--color-bright);
+    }
+
+    .command-dock {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .command-dock button {
+      min-height: 1.8rem;
+      padding: 0.25rem 0.62rem;
+    }
+
+    .terminal-man,
+    .terminal-links {
+      margin-top: 3rem;
+    }
+
+    .terminal-man h1 {
+      max-width: 46rem;
+      margin-top: 0.7rem;
+      color: var(--color-paper);
+      font-size: clamp(2rem, 5vw, 4rem);
+      line-height: 0.95;
+    }
+
+    .terminal-lede {
+      max-width: 56rem;
+      margin-top: 1rem;
+      color: var(--color-muted);
+      font-size: 1rem;
+      line-height: 1.75;
+    }
+
+    .man-grid,
+    .terminal-grid,
+    .man-ops {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    @media (min-width: 720px) {
+      .man-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .terminal-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .man-ops { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    .man-command,
+    .man-ops section,
+    .terminal-grid a {
+      border: 1px solid var(--color-line);
+      border-radius: 8px;
+      padding: 0.9rem;
+      background: color-mix(in srgb, var(--color-surface) 38%, transparent);
+    }
+
+    .man-command {
+      min-height: 7.2rem;
+    }
+
+    .man-command code {
+      color: var(--color-signal);
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      overflow-wrap: anywhere;
+    }
+
+    .man-command p,
+    .man-ops p {
+      margin-top: 0.8rem;
+      color: var(--color-muted);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    .man-ops h2 {
+      color: var(--color-paper);
+      font-size: 1rem;
+    }
+
+    .man-ops a {
+      color: var(--color-signal);
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--color-signal) 38%, transparent);
+      text-underline-offset: 3px;
+    }
+
+    .terminal-grid a {
+      min-height: 6.4rem;
+      transition: border-color 0.16s, background 0.16s, transform 0.16s;
+    }
+
+    .terminal-grid span {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--color-signal);
+    }
+
+    .terminal-grid strong {
+      display: block;
+      margin-top: 1.1rem;
+      color: var(--color-paper);
+      font-size: 0.9rem;
+      line-height: 1.35;
+    }
+
+    .terminal-grid a:hover {
+      border-color: color-mix(in srgb, var(--color-signal) 44%, transparent);
+      background: color-mix(in srgb, var(--color-signal) 7%, transparent);
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 560px) {
+      .terminal-status { display: none; }
+      .terminal-input {
+        grid-template-columns: 1fr auto;
+      }
+      .terminal-input label {
+        grid-column: 1 / -1;
+      }
+      .terminal-man h1 {
+        font-size: 2.4rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .terminal-grid a,
+      .terminal-input button,
+      .command-dock button { transition: none; }
+      .terminal-grid a:hover { transform: none; }
+    }
+  </style>
+</Layout>

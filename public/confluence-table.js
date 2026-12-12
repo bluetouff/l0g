@@ -4,6 +4,8 @@ import { renderFilingEvents } from './filing-events.js';
    Injection en textContent uniquement, couleurs issues d'une table fixe : aucun
    risque d'injection même si le JSON était hostile. Aucun appel tiers. */
 (function () {
+  const en = document.documentElement.lang === 'en';
+  const t = (fr, english) => en ? english : fr;
   var QUADRANT = {
     conviction: '#5eead4',
     'institutional bid': '#7aa2f7',
@@ -14,7 +16,10 @@ import { renderFilingEvents } from './filing-events.js';
     divergent: '#8b909b',
     neutral: '#8b909b',
   };
-  function qColor(q) { return QUADRANT[String(q || '').toLowerCase()] || '#5eead4'; }
+  function qColor(q) {
+    const key = String(q || '').toLowerCase();
+    return Object.hasOwn(QUADRANT, key) ? QUADRANT[key] : '#5eead4';
+  }
 
   var body = document.querySelector('[data-conf-body]');
   var head = document.querySelector('.conf-table thead');
@@ -28,10 +33,10 @@ import { renderFilingEvents } from './filing-events.js';
   function fmt(v) { return v == null ? '\u2014' : v; }
 
   function fmtDate(value) {
-    if (!value) return 'date absente';
+    if (!value) return t('date absente', 'date unavailable');
     var date = new Date(value);
-    if (Number.isNaN(date.getTime())) return 'date invalide';
-    return date.toLocaleString('fr-FR', {
+    if (Number.isNaN(date.getTime())) return t('date invalide', 'invalid date');
+    return date.toLocaleString(t('fr-FR', 'en-GB'), {
       dateStyle: 'medium',
       timeStyle: 'short',
       timeZone: 'Europe/Paris',
@@ -144,27 +149,27 @@ import { renderFilingEvents } from './filing-events.js';
       if (!contractValid || fallback) {
         body.textContent = '';
         body.appendChild(cell('tr', null)).appendChild(
-          cell('td', 'Données indisponibles.', 'px-3 py-6 text-center text-muted')
+          cell('td', t('Données indisponibles.', 'Data unavailable.'), 'px-3 py-6 text-center text-muted')
         ).colSpan = 9;
         if (updEl) {
           updEl.textContent = fallback
-            ? 'Confluence indisponible : repli actif' +
+            ? t('Confluence indisponible : repli actif', 'Rankings unavailable. The upstream service is using fallback data') +
               (data.fallbackReason ? ' · ' + data.fallbackReason : '') + '.'
-            : 'Confluence indisponible : contrat v2 daté absent ou invalide.';
+            : t('Confluence indisponible : contrat v2 daté absent ou invalide.', 'Rankings unavailable. The dated v2 dataset is missing or invalid.');
         }
         return;
       }
       rows = data.items;
       if (updEl) {
         var freshness = data.freshness || {};
-        var parts = ['Récupération l0g : ' + fmtDate(data.retrievedAt || data.updated)];
+        var parts = [t('Récupération l0g : ', 'Last retrieved by l0g (Paris time) ') + fmtDate(data.retrievedAt || data.updated)];
         if (freshness.institutionalReportDate) {
-          parts.push('positions 13F au ' + freshness.institutionalReportDate);
+          parts.push(t('positions 13F au ', '13F holdings as of ') + freshness.institutionalReportDate);
         }
-        if (freshness.upstreamServedFromCache === true) parts.push('réponse 13FLOW en cache');
-        if (freshness.edgarRefreshVerified !== true) parts.push('fraîcheur EDGAR non attestée');
+        if (freshness.upstreamServedFromCache === true) parts.push(t('réponse 13FLOW en cache', 'cached 13FLOW response'));
+        if (freshness.edgarRefreshVerified !== true) parts.push(t('fraîcheur EDGAR non attestée', 'latest EDGAR refresh unverified'));
         if (data.sourceStatus === 'fallback') {
-          parts.push('repli actif' + (data.fallbackReason ? ' : ' + data.fallbackReason : ''));
+          parts.push(t('repli actif', 'fallback in use') + (data.fallbackReason ? ' : ' + data.fallbackReason : ''));
         }
         updEl.textContent = parts.join(' · ');
       }
@@ -175,10 +180,10 @@ import { renderFilingEvents } from './filing-events.js';
       renderFilingEvents(null);
       body.textContent = '';
       var tr = document.createElement('tr');
-      var td = cell('td', 'Données indisponibles.', 'px-3 py-6 text-center text-muted');
+      var td = cell('td', t('Données indisponibles.', 'Data unavailable.'), 'px-3 py-6 text-center text-muted');
       td.colSpan = 9;
       tr.appendChild(td);
       body.appendChild(tr);
-      if (updEl) updEl.textContent = 'Confluence indisponible : lecture de /confluence.json impossible.';
+      if (updEl) updEl.textContent = t('Confluence indisponible : lecture de /confluence.json impossible.', 'Rankings unavailable. Could not read /confluence.json.');
     });
 })();

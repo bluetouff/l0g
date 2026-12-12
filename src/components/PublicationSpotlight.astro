@@ -19,6 +19,7 @@ import { encryptionBackdoorEditions } from '../config/encryption-backdoor-public
 import { scpiEditions } from '../config/scpi-publication.mjs';
 import { recouvrementBookEn } from '../config/ia-recouvrement-publication-en.mjs';
 import { recouvrementBook } from '../config/ia-recouvrement-publication.mjs';
+import { englishCollectedEditions } from '../config/english-collected-editions.mjs';
 import { commerceTracesBook } from '../config/commerce-traces-publication.mjs';
 import { publicationCatalog } from '../config/publication-catalog.mjs';
 
@@ -64,6 +65,7 @@ const isSlowdown = publication === 'ai-slowdown';
 const slowdown = slowdownEditions[lang];
 const isRecouvrement = publication === 'ia-recouvrement';
 const recouvrement = isEnglish ? recouvrementBookEn : recouvrementBook;
+const collected = isEnglish ? englishCollectedEditions.find(entry => entry.key === publication) : undefined;
 const isCommerceTraces = !isEnglish && publication === 'commerce-traces';
 const isOil = publication === 'oil-trading';
 const isScpi = publication === 'scpi';
@@ -73,7 +75,7 @@ const isDigitalIdentity = !isEnglish && publication === 'digital-identity';
 const isDigitalEuro = publication === 'digital-euro';
 const isWaterElectricity = publication === 'water-electricity';
 const isEInvoicing = publication === 'e-invoicing';
-const publicationUrl = isTrumpWarChest ? trumpWarChest.path : isShadowFleet ? shadowFleet.path : isAiCreditors ? aiCreditors.path : isNvidia ? nvidia.path : isEncryptionBackdoor ? encryptionBackdoor.path : isOrdinaryMachines ? ordinaryMachines.path : isCumCum ? cumcum.path : isInsurancePromise ? insurancePromise.path : isCyberRecovery ? cyberRecovery.path : isDebt ? debt.path : isMicrosoft ? microsoft.path : isReserves ? reserves.path : isSlowdown ? slowdown.path : isRecouvrement ? recouvrement.path : isCommerceTraces ? commerceTracesBook.path : isScpi ? scpi.path : isOil ? isEnglish ? '/en/publications/banking-on-oil/' : '/publications/les-banquiers-du-baril/' : isDigitalIdentity
+const publicationUrl = collected ? collected.path : isTrumpWarChest ? trumpWarChest.path : isShadowFleet ? shadowFleet.path : isAiCreditors ? aiCreditors.path : isNvidia ? nvidia.path : isEncryptionBackdoor ? encryptionBackdoor.path : isOrdinaryMachines ? ordinaryMachines.path : isCumCum ? cumcum.path : isInsurancePromise ? insurancePromise.path : isCyberRecovery ? cyberRecovery.path : isDebt ? debt.path : isMicrosoft ? microsoft.path : isReserves ? reserves.path : isSlowdown ? slowdown.path : isRecouvrement ? recouvrement.path : isCommerceTraces ? commerceTracesBook.path : isScpi ? scpi.path : isOil ? isEnglish ? '/en/publications/banking-on-oil/' : '/publications/les-banquiers-du-baril/' : isDigitalIdentity
   ? '/publications/votre-identite-dans-un-telephone/'
   : isEInvoicing
   ? isEnglish ? '/en/publications/great-e-invoicing-toll/' : '/publications/grand-peage-facture/'
@@ -86,7 +88,7 @@ const publicationUrl = isTrumpWarChest ? trumpWarChest.path : isShadowFleet ? sh
   : isEnglish
     ? '/en/publications/epsteins-money/'
     : '/publications/l-argent-d-epstein/';
-const epubFile = isTrumpWarChest ? trumpWarChest.epub.split('/').at(-1)! : isShadowFleet ? shadowFleet.epub.split('/').at(-1)! : isAiCreditors ? aiCreditors.epub.split('/').at(-1)! : isNvidia ? nvidia.epub.split('/').at(-1)! : isEncryptionBackdoor ? encryptionBackdoor.epub.split('/').at(-1)! : isOrdinaryMachines ? ordinaryMachines.epub.split('/').at(-1)! : isCumCum ? cumcum.epub.split('/').at(-1)! : isInsurancePromise ? insurancePromise.epub.split('/').at(-1)! : isCyberRecovery ? cyberRecovery.epub.split('/').at(-1)! : isDebt ? debtDark.epub.split('/').at(-1)! : isMicrosoft ? microsoft.epub.split('/').at(-1)! : isReserves ? reserves.epub.split('/').at(-1)! : isSlowdown ? slowdown.epub.split('/').at(-1)! : isRecouvrement ? recouvrement.epub.split('/').at(-1)! : isCommerceTraces ? commerceTracesBook.epub.split('/').at(-1)! : isScpi ? scpi.epub.split('/').at(-1)! : isOil ? isEnglish ? 'banking-on-oil-l0g.epub' : 'les-banquiers-du-baril-l0g.epub' : isDigitalIdentity
+const epubFile = collected ? collected.epub.split('/').at(-1)! : isTrumpWarChest ? trumpWarChest.epub.split('/').at(-1)! : isShadowFleet ? shadowFleet.epub.split('/').at(-1)! : isAiCreditors ? aiCreditors.epub.split('/').at(-1)! : isNvidia ? nvidia.epub.split('/').at(-1)! : isEncryptionBackdoor ? encryptionBackdoor.epub.split('/').at(-1)! : isOrdinaryMachines ? ordinaryMachines.epub.split('/').at(-1)! : isCumCum ? cumcum.epub.split('/').at(-1)! : isInsurancePromise ? insurancePromise.epub.split('/').at(-1)! : isCyberRecovery ? cyberRecovery.epub.split('/').at(-1)! : isDebt ? debtDark.epub.split('/').at(-1)! : isMicrosoft ? microsoft.epub.split('/').at(-1)! : isReserves ? reserves.epub.split('/').at(-1)! : isSlowdown ? slowdown.epub.split('/').at(-1)! : isRecouvrement ? recouvrement.epub.split('/').at(-1)! : isCommerceTraces ? commerceTracesBook.epub.split('/').at(-1)! : isScpi ? scpi.epub.split('/').at(-1)! : isOil ? isEnglish ? 'banking-on-oil-l0g.epub' : 'les-banquiers-du-baril-l0g.epub' : isDigitalIdentity
   ? 'votre-identite-dans-un-telephone-enquete-l0g.epub'
   : isEInvoicing
   ? isEnglish ? 'great-e-invoicing-toll-investigation-l0g.epub' : 'grand-peage-facture-enquete-l0g.epub'
@@ -100,7 +102,7 @@ const epubFile = isTrumpWarChest ? trumpWarChest.epub.split('/').at(-1)! : isSha
     ? 'epsteins-money-l0g.epub'
     : 'l-argent-d-epstein-l0g.epub';
 const epubUrl = `/publications/${epubFile}`;
-const coverUrl = isTrumpWarChest ? trumpWarChest.cover : isShadowFleet ? shadowFleet.cover : isAiCreditors ? aiCreditors.cover : isNvidia ? nvidia.cover : isEncryptionBackdoor ? encryptionBackdoor.cover : isOrdinaryMachines ? ordinaryMachines.cover : isCumCum ? cumcum.cover : isInsurancePromise ? insurancePromise.cover : isCyberRecovery ? cyberRecovery.cover : isDebt ? debt.cover : isMicrosoft ? microsoft.cover : isReserves ? reserves.cover : isSlowdown ? slowdown.cover : isRecouvrement ? recouvrement.cover : isCommerceTraces ? commerceTracesBook.cover : isScpi ? scpi.cover : isOil ? isEnglish ? '/publications/banking-on-oil-cover.jpg' : '/publications/les-banquiers-du-baril-cover.jpg' : isDigitalIdentity
+const coverUrl = collected ? collected.cover : isTrumpWarChest ? trumpWarChest.cover : isShadowFleet ? shadowFleet.cover : isAiCreditors ? aiCreditors.cover : isNvidia ? nvidia.cover : isEncryptionBackdoor ? encryptionBackdoor.cover : isOrdinaryMachines ? ordinaryMachines.cover : isCumCum ? cumcum.cover : isInsurancePromise ? insurancePromise.cover : isCyberRecovery ? cyberRecovery.cover : isDebt ? debt.cover : isMicrosoft ? microsoft.cover : isReserves ? reserves.cover : isSlowdown ? slowdown.cover : isRecouvrement ? recouvrement.cover : isCommerceTraces ? commerceTracesBook.cover : isScpi ? scpi.cover : isOil ? isEnglish ? '/publications/banking-on-oil-cover.jpg' : '/publications/les-banquiers-du-baril-cover.jpg' : isDigitalIdentity
   ? '/publications/votre-identite-dans-un-telephone-cover.jpg'
   : isEInvoicing
   ? isEnglish ? '/publications/great-e-invoicing-toll-cover.png' : '/publications/grand-peage-facture-cover.png'
@@ -113,11 +115,24 @@ const coverUrl = isTrumpWarChest ? trumpWarChest.cover : isShadowFleet ? shadowF
   : isEnglish
     ? '/publications/epsteins-money-cover.png'
     : '/publications/l-argent-d-epstein-cover.png';
-const hasResponsiveCover = isTrumpWarChest || isShadowFleet || isAiCreditors || isNvidia || isEncryptionBackdoor || isOrdinaryMachines || isCumCum || isInsurancePromise || isCyberRecovery || isDebt || isMicrosoft || isReserves || isSlowdown || isRecouvrement || isCommerceTraces || isScpi || isOil || isWaterElectricity || isDigitalEuro;
+const hasResponsiveCover = !!collected || isTrumpWarChest || isShadowFleet || isAiCreditors || isNvidia || isEncryptionBackdoor || isOrdinaryMachines || isCumCum || isInsurancePromise || isCyberRecovery || isDebt || isMicrosoft || isReserves || isSlowdown || isRecouvrement || isCommerceTraces || isScpi || isOil || isWaterElectricity || isDigitalEuro;
 const epubPath = join(process.cwd(), 'public/publications', epubFile);
 const epubBytes = readFileSync(epubPath).length;
 const formattedSize = `${new Intl.NumberFormat(isEnglish ? 'en-US' : 'fr-FR', { maximumFractionDigits: 0 }).format(epubBytes / 1024)} ${isEnglish ? 'KB' : 'Ko'}`;
-const copy = isTrumpWarChest ? {
+const copy = collected ? {
+  coverLabel: `Explore ${collected.title}`, coverAlt: collected.coverAlt,
+  meta: `// ${collected.subject} · English edition`,
+  titleLead: collected.titleLead, titleAccent: collected.titleAccent,
+  deck: collected.subtitle, description: collected.description,
+  factsLabel: 'Edition contents',
+  facts: [
+    { value: String(collected.chapters.length), label: 'chapters' },
+    ...(collected.isEssay ? [{ value: '5', label: 'parts' }] : [{ value: String(collected.figureCount), label: 'figures' }]),
+    { value: formattedSize, label: 'download' },
+    ...(collected.isEssay ? [] : [{ value: 'CC BY 4.0', label: 'licence' }]),
+  ],
+  discover: 'Explore the book', downloadLabel: 'EPUB 3', fileName: epubFile,
+} : isTrumpWarChest ? {
   coverLabel: `${isEnglish ? 'Explore' : 'Découvrir'} ${trumpWarChest.title}`, coverAlt: trumpWarChest.coverAlt,
   meta: isEnglish ? '// complete investigation · November 2026' : '// enquête intégrale · novembre 2026',
   titleLead: isEnglish ? 'The Trump Clan’s' : 'Le trésor de guerre', titleAccent: isEnglish ? 'War Chest' : 'du clan Trump',

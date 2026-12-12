@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><meta charset="utf-8" /><meta name="generator" content="l0g" /><title>When an ID card becomes a service</title><link rel="stylesheet" type="text/css" href="../styles/stylesheet1.css" /></head><body epub:type="bodymatter"><section id="article-1"><p class="chapter-kicker">Chapter 1</p><h1>When an ID card becomes a service</h1><p class="chapter-dek">France Identité reports more than 4.5 million users. An investigation into the data, servers and traces behind France’s digital identity.</p><p class="chapter-meta">28 August 2026 · <a href="https://l0g.fr/en/analysis/your-identity-in-your-phone-1-when-an-id-card-becomes-a-service/">Read online</a></p><p><em>Since 24 June 2026, France Identité can be shown when checking a bag and boarding a flight at every French airport. The physical document is still mandatory for the other stages of the journey. The scene captures the transition now under way: identity has entered the phone without yet leaving the wallet.</em></p>
+<p><em>France Titres says the app has more than 4.5 million users. The future European wallet is intended to extend the system to credentials, signatures, banking, telecoms, travel and payments. Before that change of scale, one question needs a precise answer: when a citizen proves who they are, which data move, which remain, and for how long?</em></p>
+<p><em>Part one of the investigation <strong>Your identity in your phone</strong>.</em></p>
+<p><em><a href="https://l0g.fr/posts/votre-identite-dans-un-telephone-1-la-carte-d-identite-qui-devient-un-service/">Read the original article in French</a>.</em></p>
+<h2 id="c1-key-points">Key points</h2>
+<ul>
+<li>France Identité complements the physical national identity card. It does not replace it.</li>
+<li>The current app, the certified digital identity and the future European wallet are three different layers.</li>
+<li>France Titres reported more than 4.5 million users in July 2026, compared with 100,000 when the app was opened to the public in February 2024. The publications reviewed do not define “user” precisely.</li>
+<li>The clearest benefit is data minimisation: at an airport, only the name, first name and photograph are displayed; on a train, the QR code shares the name, first name and date of birth.</li>
+<li>The public security page says identity data are not retained on servers. The DPIA describes temporary transit followed by deletion, while also documenting the retention of a document identifier and operation logs.</li>
+<li>The privacy notice, the DPIA and the decree do not present the same scope and retention periods with the same clarity. That documentary mismatch is not evidence of a hidden database.</li>
+<li>A public field-by-field data dictionary would show which data are processed, where, why, for how long and by whom.</li>
+</ul>
+<h2 id="c1-what-france-identité-allows-at-french-airports">What France Identité allows at French airports</h2>
+<p>At bag drop or the boarding gate, the passenger opens France Identité and displays the vertical digital card. It contains the information the airline needs to check: name, first name and photograph.</p>
+<p>This use has been authorised at every French airport since 24 June 2026. It is limited to the identity matching performed by airlines. For every other stage, a physical document remains necessary. It is still mandatory whenever immigration formalities require it. The app cannot yet be used at foreign airports, even for a flight to France. <a href="https://france-identite.gouv.fr/actualite/embarquer_avec_france_identite.html">France Titres states these limits on its airport page</a>.</p>
+<p>The paperless journey therefore stops a few metres later.</p>
+<p>This paradox removes a first source of confusion. France Identité is not an official photograph of the national identity card, and it has not yet turned the phone into a universal travel document. When the app was opened to the public in February 2024, the Interior Ministry described it as a free, optional alternative that was not intended to replace existing cards or procedures. <a href="https://www.interieur.gouv.fr/actualites/communiques-de-presse/generalisation-de-lapplication-france-identite-et-lancement-du">The digital driving licence also complements the physical one</a>.</p>
+<p>The app adds a software layer to a state-issued identity. That layer is already official enough to be used on a train, during a roadside check, through FranceConnect, for a voting proxy or at an airport. It remains incomplete enough to require citizens to keep their physical documents.</p>
+<p>This hybrid period is the right time to investigate. The system already works, but its conventions have not yet become invisible.</p>
+<h2 id="c1-a-plastic-card-is-shown-a-digital-identity-is-executed">A plastic card is shown. A digital identity is executed.</h2>
+<p>France Identité relies on five elements:</p>
+<ol>
+<li>the new French national identity card in bank-card format, known as the CNIe;</li>
+<li>the electronic component embedded in that card;</li>
+<li>a compatible smartphone;</li>
+<li>the mobile app;</li>
+<li>the Digital Identity Guarantee Service, known by its French acronym SGIN.</li>
+</ol>
+<p>The phone reads the CNIe chip. The app then links the document, the device and a personal code. The user can view credentials, generate a one-time proof, present a credential face to face or authenticate to a service.</p>
+<p>The app is currently limited to adults holding the new CNI. The official page specifies a minimum of iOS 16.6 or Android 11, with NFC reading required on Android. France Identité also provides access to <a href="https://france-identite.gouv.fr/">more than 1,800 services through FranceConnect</a>.</p>
+<p>The SGIN decree does more than authorise a digital display. It creates an electronic identification means that can be used with public or private organisations. The app can generate credentials containing only the attributes the user considers necessary to disclose. <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000045667825">That purpose appears in Article 1 of the decree</a>.</p>
+<p>The change lies in that capability: identity becomes divisible.</p>
+<p>A physical card reveals everything printed on its face. A digital proof can, depending on the use, provide only a name, a photograph, a date of birth, a right to drive or a binary answer such as “this person is over 18”.</p>
+<p>The object of trust also changes. With a physical card, trust rests mainly on the document and the person inspecting it. With a digital identity, it also rests on the app, the operating system, the phone’s secure component, servers, certificates, revocation, logs and the service receiving the proof.</p>
+<h2 id="c1-the-three-layers-of-the-system">The three layers of the system</h2>
+<p>France Identité, the certified digital identity and the European wallet often appear in the same narrative. They are not the same service.</p>
+<figure class="infographic infographic-readable" style="padding-bottom:1.5rem" tabindex="0" aria-label="Infographic showing the three layers of digital identity">
+<img src="../media/file0.svg" class="infographic-image" alt="The current France Identité app, the certified digital identity and the future EUDI wallet are three distinct levels." />
+<figcaption>The same app name now covers a current infrastructure, a certified assurance level and a European wallet still being deployed.</figcaption>
+</figure>
+<h3>France Identité today</h3>
+<p>The current app can present certain credentials, generate proofs and authenticate users. It remains tied to the CNIe and the phone. It can be revoked, including after loss or theft.</p>
+<h3>The certified digital identity</h3>
+<p>Certification adds an in-person check. The user starts the request in the app, reads the CNI again through NFC, receives a QR code and presents the phone and card at a town hall or consulate. France Titres says the result is delivered within 48 hours. Since April 2025, creation and certification can also take place when a new CNI is collected. <a href="https://france-identite.gouv.fr/identite-numerique-certifiee/">The main current uses are FranceConnect+ and a fully online voting proxy</a>.</p>
+<h3>The European EUDI wallet</h3>
+<p>The European framework is intended to add credentials recognised across borders: driving licences, diplomas, bank details, professional qualifications or signatures. The Commission says Member States must provide wallets by the end of 2026. The software must be open-source licensed, support selective disclosure and give users control over the data they share. <a href="https://digital-strategy.ec.europa.eu/en/policies/eudi-regulation">The Commission sets out the requirements and timetable on its EUDI page</a>.</p>
+<p>France Titres coordinated the POTENTIAL and APTITUDE pilots. They covered opening a bank account, registering a SIM card, a mobile driving licence, qualified electronic signatures, cross-border prescriptions, transport tickets, travel documents, vehicle registration, strong customer authentication and payment initiation. <a href="https://france-identite.gouv.fr/potential-aptitude/">These scenarios are documented as pilots</a>, not as a list of features already available in daily use.</p>
+<h2 id="c1-what-the-user-counter-measures">What the user counter measures</h2>
+<p>On 13 February 2024, when the app was opened to the public, the Interior Ministry reported 100,000 users. On 27 March 2026, it celebrated four million. In July, France Titres reported more than 4.5 million.</p>
+<p>The official counter therefore increased forty-fivefold in roughly twenty-nine months.</p>
+<p>The 27 March 2026 release also provides some usage indicators. It mentions one million FranceConnect logins and initially reported nearly 79,500 fully digital voting proxies during the municipal elections. <a href="https://www.interieur.gouv.fr/actualites/communiques-de-presse/elections-municipales-et-communautaires-2026-bilan-chiffre-du-premier-et-du-second-tour">A later statistical report from the same ministry</a> records <strong>72,597 proxies validated through France Identité numérique</strong>, or 6.4% of all proxies established since 1 January. l0g uses this later figure; the difference between the two official publications is not explained.</p>
+<p>The main counter still lacks a definition.</p>
+<p>In the publications reviewed, “user” is not explained. It could mean:</p>
+<ul>
+<li>a digital identity created;</li>
+<li>a phone linked to the system;</li>
+<li>an app still installed;</li>
+<li>an active identity;</li>
+<li>a person who recently completed an operation;</li>
+<li>a certified identity.</li>
+</ul>
+<p>These categories are not interchangeable. An identity created and later abandoned is not an active user. One million cumulative logins do not show the number of distinct people or the frequency of repeat use.</p>
+<p>The rigorous formulation is therefore that <strong>France Titres reports more than 4.5 million users</strong>, not that the service has 4.5 million active users.</p>
+<p>Four additional numbers would remove the ambiguity: active identities, monthly users, certified identities and the distribution of use cases.</p>
+<h2 id="c1-the-first-practical-benefit-showing-less">The first practical benefit: showing less</h2>
+<p>Digital identity is often reduced to an unproductive opposition. One side treats modernisation as inherently protective. The other describes total surveillance before examining the architecture.</p>
+<p>France Identité already offers a verifiable benefit: some proofs reveal less than a physical card or a photocopy.</p>
+<p>At an airport, the vertical card shows the name, first name and photograph. It does not show the address, document number, nationality or date of birth.</p>
+<p>On TGV INOUI, Intercités and OUIGO trains, the QR code shares the name, first name and date of birth. The check works without an internet connection. A ticket must still have been purchased, and the same details were provided during the purchase. <a href="https://france-identite.gouv.fr/usages/utiliser-france-identite-dans-les-trains/">The official use page explains the process</a>.</p>
+<p>A photocopy of an identity card usually reveals everything printed on it, even when a landlord, hotel or company needs only two or three fields. A copy can then be stored, transferred or compromised. A one-time proof can limit the attributes disclosed and its validity period.</p>
+<p>The CNIL welcomed this principle. It supported the reduction of photocopies, disclosure of only necessary attributes and the creation of minimised credentials that can be used offline. It also noted that SGIN did not add facial recognition to enrolment, unlike the earlier ALICEM project. <a href="https://france-identite.gouv.fr/decrets-et-avis-cnil/">Its 2021 opinion is reproduced on the France Identité website</a>.</p>
+<p>The architecture can therefore improve privacy.</p>
+<p>It does not solve every problem. The service receiving the proof may keep its own data. It may ask for more attributes than necessary. Technical minimisation does not prevent an excessive collection policy. It only provides a way to do better than a full photocopy.</p>
+<h2 id="c1-the-transaction-extends-beyond-the-phone">The transaction extends beyond the phone</h2>
+<p>The France Identité security page says identity data are not kept on servers and are stored only inside the app. <a href="https://france-identite.gouv.fr/securite-application/">The wording is direct</a>.</p>
+<p>It can be read as a promise that the data never leave the device.</p>
+<p>The more detailed documentation describes a different process.</p>
+<p>The data protection impact assessment, or DPIA, says attributes from the CNIe may transit through the SGIN server to complete a transaction and are then deleted. The privacy notice lists FranceConnect, contracted services and the people or organisations selected by the user as possible recipients. <a href="https://france-identite.gouv.fr/politique-de-confidentialite/confidentialite-fi/">It also says the server processes identity-document data, contact data and an identifier for the mobile device</a>.</p>
+<p>The path depends on the use:</p>
+<pre><code class="language-text">CNIe
+  ↓ NFC reading
+France Identité app
+  ├─ local display or proximity QR code
+  ├─ one-time proof sent to a chosen recipient
+  └─ authentication through SGIN, FranceConnect or a connected service
+</code></pre>
+<p>The declared principle is that civil-identity attributes are not stored permanently after the operation. It does not mean no transit, no recipient and no logs.</p>
+<p>A clearer sentence would be: <strong>identity attributes are declared to be stored on the phone; some uses make them transit or disclose them; a document identifier and operation traces are retained server-side.</strong></p>
+<h2 id="c1-four-documents-four-perimeters-to-reconcile">Four documents, four perimeters to reconcile</h2>
+<p>L0g compared four levels of public documentation:</p>
+<ol>
+<li>public communications;</li>
+<li>the privacy notice;</li>
+<li>the published DPIA;</li>
+<li>the SGIN decree in force.</li>
+</ol>
+<p>They do not serve the same purpose. The decree creates a legal authorisation. The DPIA describes the declared implementation and safeguards. The privacy notice informs the user. Public communications simplify.</p>
+<p>A difference between those documents is not proof of concealment. Citizens should still be able to read them without reverse-engineering the system.</p>
+<figure class="infographic infographic-readable" style="padding-bottom:1.5rem" tabindex="0" aria-label="Infographic comparing four documents on France Identité data">
+<img src="../media/file1.svg" class="infographic-image" alt="Public communications, the privacy notice, the DPIA and the decree present scopes and retention periods that need to be reconciled." />
+<figcaption>The texts may be compatible if the decree sets a broad legal ceiling while the implementation uses only a subset. That relationship needs to be published clearly.</figcaption>
+</figure>
+<h3>Public communications: the data remain on the phone</h3>
+<p>The security page says identity data are not retained on servers. They are said to be stored only inside the app, on the phone. This is the simplest promise and probably the one most users remember.</p>
+<h3>The DPIA: transit, deletion, a document identifier and logs</h3>
+<p>The published DPIA says identity attributes transit through SGIN only to carry out the requested transaction and are then deleted. It says the only data retained on the smartphone are those extracted from the document, under the user’s exclusive control. <a href="https://france-identite.gouv.fr/assets/files/AIPD_SGIN_Conforme.pdf">France Titres publishes the document as a PDF</a>.</p>
+<p>The same table describes the document number as the identifier linking operations to the user. It mentions retention “in principle” for five years under the decree, then an automatic purge after three years together with operation logs. Authentication and operation logs include the user identifier, date, time and type of operation, with a stated maximum retention period of three years.</p>
+<p>Later, the section on access rights says that no personal data are stored on ANTS servers, before explaining that technical and logging data are retained. The sentence appears to use “personal data” more narrowly than the GDPR. A document number or a log linked to an individual remains personal data.</p>
+<h3>The privacy notice: several formulations are difficult to align</h3>
+<p>The privacy notice says the SGIN server processes:</p>
+<ul>
+<li>identity-document data;</li>
+<li>contact data;</li>
+<li>the mobile-device identifier.</li>
+</ul>
+<p>Its retention section groups traces, logs, identifiers, identity data and technical data under a three-year period. A few lines later, it says attributes extracted from the CNI are deleted at the end of the transaction and that only the document number and usage traces are retained.</p>
+<p>Another difference appears between two public documents. Section 9 of the privacy notice says uninstalling the app deletes only data on the smartphone. The DPIA says instead that uninstalling removes data from both the server and phone, except information kept for possible disputes.</p>
+<p>These passages may reflect an incomplete update, a poorly explained technical distinction or different rules for different fields. They should be corrected because the privacy notice is the document citizens must be able to understand without legal expertise.</p>
+<h3>The decree: a much broader authorisation</h3>
+<p>Article 2 of the decree permits the processing and recording of identity details, contact details, the photograph, document information, the terminal identifier and transaction history.</p>
+<p>Article 4 says that, except for transaction history, these data are stored on the server and kept for five years from the last identity verification. They must be deleted when the user removes the digital identity, uninstalls the app or remains inactive for two years. <a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000045667825">The consolidated text is available on Légifrance</a>.</p>
+<p>Article 5 also requires a log of operations creating, consulting, using, revoking and deleting the identification means. It contains the author’s identifier, date, time and purpose of the operation, with three years of retention. <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000045670675">Article 5 is available separately</a>.</p>
+<p>Read alone, the decree authorises much more than the implementation described by the DPIA.</p>
+<p>The CNIL anticipated the issue. In 2021 it noted that the ministry had minimised the list of data actually retained on the server, while regretting that the limitation did not appear in the wording of Article 4. The law therefore sets a broad ceiling, while the declared system would operate with a smaller subset.</p>
+<p>That explanation is plausible. It still does not provide the current production data dictionary.</p>
+<h2 id="c1-tool-follow-the-trail-of-an-identity-proof">Tool: follow the trail of an identity proof</h2>
+<div role="region" aria-labelledby="trace-tool-en-title">
+<h3 id="trace-tool-en-title">Trace explorer</h3>
+<p>Open a use case. The tool separates the visible proof, documented transit, declared retention and the remaining unknown. It is not a substitute for network analysis or the recipient’s own privacy policy.</p>
+<section>
+<p class="reading-box-title">Airport: vertical digital card</p>
+<div>
+<p><strong>Visible proof:</strong> name, first name and photograph.</p>
+<p><strong>Purpose:</strong> identity matching by the airline at bag drop and boarding.</p>
+<p><strong>Documented transit:</strong> the use page describes an on-screen presentation. It does not describe a server exchange specific to that check.</p>
+<p><strong>Remaining unknown:</strong> the page does not set out any traces retained by the airline or its service provider.</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">Train: offline QR code</p>
+<div>
+<p><strong>Shared proof:</strong> name, first name and date of birth, already supplied when the ticket was purchased.</p>
+<p><strong>Purpose:</strong> combined ticket and identity check on TGV INOUI, Intercités and OUIGO services.</p>
+<p><strong>Documented transit:</strong> the scan works without internet access, so no network call is required at the point of inspection.</p>
+<p><strong>Remaining unknown:</strong> the official page does not say whether the inspector’s device keeps a local scan log before synchronisation.</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">Online login: SGIN and FranceConnect</p>
+<div>
+<p><strong>Shared proof:</strong> the attributes requested by the journey, through SGIN, FranceConnect or a connected service.</p>
+<p><strong>Documented transit:</strong> the DPIA describes temporary server transit to complete the transaction.</p>
+<p><strong>Declared retention:</strong> attributes are said to be deleted after the operation; the document number and usage traces may remain.</p>
+<p><strong>Remaining unknown:</strong> the exact contents of the “purpose of the operation” field in public logging documentation are not defined field by field.</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">One-time identity proof</p>
+<div>
+<p><strong>Shared proof:</strong> a signed credential containing selected attributes and a chosen validity period.</p>
+<p><strong>Documented transit:</strong> generation may involve SGIN; attributes are said to be deleted after the transaction.</p>
+<p><strong>Declared retention:</strong> the proof remains under the user’s control until it is sent.</p>
+<p><strong>Remaining unknown:</strong> after receipt, retention depends on the recipient, its legal basis and its own data policy.</p>
+</div>
+</section>
+<p>Sources: France Identité use pages, privacy notice, SGIN DPIA and Decree No. 2022-676. Reviewed 28 August 2026.</p>
+</div>
+<h2 id="c1-logs-can-reveal-more-than-a-name">Logs can reveal more than a name</h2>
+<p>Two objects need to be separated.</p>
+<p>First, the decree defines a transaction history. It may include the recipient, category, status, validity period, purpose and timestamp. This history is excluded from the server storage set out in Article 4 and is held on the terminal.</p>
+<p>Second, the decree creates server-side operation logs. Each creation, consultation, use, revocation or deletion of the identification means is recorded with an identifier, date, time and “purpose of the operation”.</p>
+<p>The public documentation does not define that purpose precisely enough.</p>
+<p>Does the log record only “successful authentication”? Does it contain the name of the service? Its category? Can it distinguish a bank login from a tax, health or commercial service? Can one identifier link several operations?</p>
+<p>None of the documents reviewed supports an answer without extrapolation.</p>
+<p>The CNIL focused on this risk. It considered three-year logs for creation, consultation, revocation and deletion proportionate. It asked the ministry to reconsider the same period for usage traces involving commercial services because of the potential for tracking.</p>
+<p>The issue therefore extends beyond the fields visible in a proof. Modest metadata, repeated over three years, may reconstruct patterns of use.</p>
+<h2 id="c1-what-the-security-certifications-cover">What the security certifications cover</h2>
+<p>France Titres says it obtained first-level security certification and elementary qualification for the Android and iOS apps. The certified digital identity targets a high assurance level. These statements matter: they indicate that a defined scope and version were assessed against reference standards.</p>
+<p>They do not support a claim that every component in the ecosystem has been certified as a single whole.</p>
+<p>A mobile app, backend, API, town-hall procedure, revocation system, hosting environment and update chain are different targets. The security part of this investigation will have to match each certificate to its scope, version and validity period.</p>
+<p>Code transparency also remains incomplete. On 28 August 2026, the official page still said the mobile app source code would be published “soon” under an open-source licence. The EUDI regulation makes that expectation more important: the application software components must, subject to the exceptions in the text, be provided under an open-source licence.</p>
+<p>A useful publication should allow scrutiny of:</p>
+<ul>
+<li>network flows generated by the app;</li>
+<li>data written locally;</li>
+<li>permissions requested;</li>
+<li>external libraries;</li>
+<li>logging mechanisms;</li>
+<li>the relationship between published code and distributed binaries.</li>
+</ul>
+<p>Opening the code will not prove the security of the full infrastructure. It will make some promises testable.</p>
+<h2 id="c1-the-european-wallet-changes-the-scale">The European wallet changes the scale</h2>
+<p>The current France Identité app mainly covers identity, credentials and access to procedures. The European wallet is intended to add many more attestations.</p>
+<p>The European regulation provides for voluntary use. It says Member States should not restrict access to public or private services for people who choose not to use a wallet and should provide appropriate alternatives. It also provides for a dashboard showing the parties with which data were shared, the requested attributes and transaction history. <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1183">The full text is available on EUR-Lex</a>.</p>
+<p>On paper, the safeguards are substantial:</p>
+<ul>
+<li>exclusive user control;</li>
+<li>selective disclosure;</li>
+<li>registration of relying parties;</li>
+<li>separation of wallet data from the provider’s other activities;</li>
+<li>protection against unlawful tracking;</li>
+<li>open-source licensing;</li>
+<li>alternatives for non-users.</li>
+</ul>
+<p>The investigation concerns the move from rules to real use.</p>
+<p>An app containing a digital CNI does not carry the same weight as a wallet able to combine:</p>
+<pre><code class="language-text">identity
+driving licence
+vehicle registration
+diplomas
+professional rights
+prescriptions
+transport tickets
+electronic signature
+bank details
+payment initiation
+</code></pre>
+<p>The main risk is not necessarily a central database containing a citizen’s entire life. It may be distributed: services asking for too many attributes, excessive retention by recipients, metadata correlation, dependence on a smartphone, weak account recovery, subcontracting or fragmented responsibility.</p>
+<p>The same correlation risk created by identifiers and metadata also appears in our <a href="https://l0g.fr/en/analysis/digital-euro-3-as-private-as-cash/">investigation into the digital euro’s data flows</a>. The two infrastructures are distinct, but the reading method is the same: separate visible data, technical identifiers, logs and the actor capable of linking them.</p>
+<p>The promise “your data stay on your phone” will no longer be enough. Every flow must be traceable to its final recipient.</p>
+<h2 id="c1-six-public-answers-are-still-needed">Six public answers are still needed</h2>
+<h3>1. A definition of “user”</h3>
+<p>France Titres should distinguish identities created, active, certified and used monthly.</p>
+<h3>2. A server-side data dictionary</h3>
+<p>For every field:</p>
+<pre><code class="language-text">data name
+purpose
+processing location
+transit or storage
+retention period
+authorised access
+deletion condition
+</code></pre>
+<h3>3. The exact contents of logs</h3>
+<p>The “purpose of the operation” must be defined, including whether the receiving service or its category can be recovered.</p>
+<h3>4. Reconciled retention periods</h3>
+<p>Five years in the decree, three years in several passages, deletion after the transaction for attributes, and differing statements on uninstalling: one coherent version should be published.</p>
+<h3>5. The scope of audits</h3>
+<p>Every certification should be publicly tied to a version, component and validity date.</p>
+<h3>6. A genuinely usable alternative</h3>
+<p>Voluntary use is not measured by the theoretical existence of another route. It depends on cost, delay, availability and simplicity.</p>
+<p>A service accessible in thirty seconds with France Identité but only after several days without a smartphone may remain optional in law. In practice, it can become almost mandatory.</p>
+<p>That will be the subject of part two.</p>
+<h2 id="c1-the-finding-from-part-one">The finding from part one</h2>
+<p>France Identité is not a copy of the French national identity card stored on a phone. It is an electronic identification means already used at scale and intended to become the French foundation of the European wallet.</p>
+<p>The system offers tangible benefits. It can reduce photocopies, limit disclosed data, work offline for some uses and provide a high-assurance certified identity. The CNIL supported those principles.</p>
+<p>Nothing in the documents reviewed supports a claim that a hidden database systematically stores every civil-identity attribute or the full history of every use.</p>
+<p>The same documents establish three facts:</p>
+<ol>
+<li>some attributes may transit through servers;</li>
+<li>a document number and operation logs are retained;</li>
+<li>the public documents do not describe those data and retention periods with perfect consistency.</li>
+</ol>
+<p>At 100,000 users, this lack of documentary precision might have looked like an early-stage flaw. At more than 4.5 million, as the infrastructure expands towards banking, telecoms, travel and payments, it becomes a matter of public transparency.</p>
+<p>The question for the next seven parts is one sentence:</p>
+<blockquote>
+<p><strong>When you prove who you are, who learns what, who keeps what, and for how long?</strong></p>
+</blockquote>
+<h2 id="c1-method-and-limits">Method and limits</h2>
+<p>This article is based on public documents available on 28 August 2026: the SGIN decree, privacy notice, published DPIA, CNIL opinions, France Titres pages, Interior Ministry releases and the European EUDI framework.</p>
+<p>l0g has not inspected production databases, intercepted the app’s network traffic, obtained a response to a GDPR access request or audited the systems of recipients. The article therefore draws no conclusion about practice beyond the published record.</p>
+<p>The discrepancy described here is documentary. It must be tested against an official data map and reproducible technical analysis.</p>
+<h2 id="c1-primary-sources">Primary sources</h2>
+<ul>
+<li><a href="https://france-identite.gouv.fr/actualite/embarquer_avec_france_identite.html">France Identité at French airports</a></li>
+<li><a href="https://france-identite.gouv.fr/">Homepage and technical requirements</a></li>
+<li><a href="https://france-identite.gouv.fr/identite-numerique-certifiee/">Certified digital identity</a></li>
+<li><a href="https://france-identite.gouv.fr/usages/utiliser-france-identite-dans-les-trains/">Use on trains</a></li>
+<li><a href="https://www.interieur.gouv.fr/actualites/communiques-de-presse/generalisation-de-lapplication-france-identite-et-lancement-du">Public launch in February 2024</a></li>
+<li><a href="https://www.interieur.gouv.fr/actualites/communiques-de-presse/france-identite-deja-4-millions-dutilisateurs-et-acceleration-des-usages-pour-simplifier-quotidien">Official March 2026 update</a></li>
+<li><a href="https://www.interieur.gouv.fr/actualites/communiques-de-presse/elections-municipales-et-communautaires-2026-bilan-chiffre-du-premier-et-du-second-tour">Final statistical report on 2026 municipal-election voting proxies</a></li>
+<li><a href="https://france-identite.gouv.fr/politique-de-confidentialite/confidentialite-fi/">Privacy notice</a></li>
+<li><a href="https://france-identite.gouv.fr/securite-application/">Application security page</a></li>
+<li><a href="https://france-identite.gouv.fr/assets/files/AIPD_SGIN_Conforme.pdf">Published SGIN DPIA</a></li>
+<li><a href="https://www.legifrance.gouv.fr/loda/id/JORFTEXT000045667825">Consolidated SGIN decree</a></li>
+<li><a href="https://france-identite.gouv.fr/decrets-et-avis-cnil/">CNIL opinions</a></li>
+<li><a href="https://france-identite.gouv.fr/potential-aptitude/">POTENTIAL and APTITUDE pilots</a></li>
+<li><a href="https://digital-strategy.ec.europa.eu/en/policies/eudi-regulation">European Commission EUDI framework</a></li>
+<li><a href="https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1183">Regulation (EU) 2024/1183</a></li>
+</ul></section></body></html>

@@ -2,25 +2,27 @@
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import CitationBox from '../../../components/CitationBox.astro';
 import OperationalGlossaryReference from '../../../components/OperationalGlossaryReference.astro';
+import { glossaryReadingEn } from '../../../lib/glossary-reading-en.ts';
 import { glossaryReferenceEnBySlug } from '../../../config/treasury-buyback-reference.ts';
-import { glossaryAtlasEn, glossaryAtlasEnBySlug, englishGlossaryRobots } from '../../../config/glossary-atlas-en.ts';
+import { glossaryEntriesEn, glossaryAtlasEnBySlug, englishGlossaryRobots } from '../../../config/glossary-atlas-en.ts';
 import { glossaryCacheKey } from '../../../lib/editorial-build-cache.mjs';
 
 export function getStaticPaths() {
-  return glossaryAtlasEn.map((entry) => ({
+  return glossaryEntriesEn.map((entry) => ({
     params: { slug: entry.slug },
     props: { entry },
     cacheKey: glossaryCacheKey(entry, {
-      reference: glossaryReferenceEnBySlug[entry.slug] ?? null,
-      related: (entry.atlas.related ?? []).map(slug => glossaryAtlasEnBySlug.get(slug) ?? null),
+      reference: glossaryReferenceEnBySlug[entry.slug] ?? glossaryReadingEn[entry.slug] ?? null,
+      related: (glossaryReadingEn[entry.slug]?.relatedSlugs ?? entry.atlas.related ?? []).map(slug => glossaryAtlasEnBySlug.get(slug) ?? null),
     }),
   }));
 }
 
 const { entry } = Astro.props;
 const atlas = entry.atlas;
-const reference = glossaryReferenceEnBySlug[entry.slug];
-const related = (atlas.related ?? [])
+const reading = glossaryReadingEn[entry.slug];
+const reference = glossaryReferenceEnBySlug[entry.slug] ?? reading;
+const related = (reading?.relatedSlugs ?? atlas.related ?? [])
   .map((slug) => glossaryAtlasEnBySlug.get(slug))
   .filter(Boolean)
   .slice(0, 10);
@@ -80,7 +82,7 @@ const jsonLd = {
       inDefinedTermSet: {
         '@type': 'DefinedTermSet',
         '@id': `${SITE}/en/glossary/#glossary`,
-        name: 'Atlas of financial opacity (English fiches)',
+        name: 'l0g economic and financial glossary',
         url: `${SITE}/en/glossary/`,
       },
     },
@@ -156,9 +158,9 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
       <p>{entry.def}</p>
     </section>
 
-    {reference && <OperationalGlossaryReference reference={reference} lang="en" />}
+    {reference && <OperationalGlossaryReference reference={reference} lang="en" heading={reading?.heading} />}
 
-    <section class="term-atlas" aria-labelledby="atlas-title">
+    {(Object.keys(atlas).length > 0 || reading) && <section class="term-atlas" aria-labelledby="atlas-title">
       <p class="mono-label" style={`color:${entry.accent}`}>risk atlas</p>
       <h2 id="atlas-title">Knowledge map</h2>
       <div class="atlas-brief">
@@ -210,10 +212,10 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
           ))}
         </div>
       )}
-    </section>
+    </section>}
 
     <div class="term-actions" data-pagefind-ignore>
-      {entry.guide && <a class="term-action" href={entry.guide}>Read the full guide</a>}
+      {entry.guide && <a class="term-action" href={entry.guide}>{entry.guide.startsWith('/en/analysis/') ? 'Read the analysis' : 'Read the guide'}</a>}
       <a class="term-action ghost" href="/en/glossary/">Back to the glossary</a>
       <a class="term-action ghost" href={`/glossaire/${entry.slug}/`} hreflang="fr">Lire cette fiche en français</a>
     </div>

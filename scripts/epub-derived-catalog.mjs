@@ -17,6 +17,7 @@ import { insurancePromiseEditions } from '../src/config/insurance-promise-public
 import { cumcumEditions } from '../src/config/cumcum-publication.mjs';
 import { ordinaryMachinesEditions } from '../src/config/ordinary-machines-publication.mjs';
 import { nvidiaEditions } from '../src/config/nvidia-publication.mjs';
+import { englishCollectedEditions } from '../src/config/english-collected-editions.mjs';
 import { nvidiaVolumeTwoEditions } from '../src/config/nvidia-volume-two-publication.mjs';
 import { shadowFleetEditions } from '../src/config/shadow-fleet-publication.mjs';
 import { trumpWarChestEditions } from '../src/config/trump-war-chest-publication.mjs';
@@ -178,6 +179,12 @@ export function epubDerivedTasks(root) {
   modern('machines','scripts/generate-ordinary-machines-epub.mjs',ordinaryMachinesEditions,{coverInput:true});
   modern('ai-creditors','scripts/generate-ai-creditors-epub.mjs',aiCreditorsEditions,{coverInput:true});
   modern('nvidia','scripts/generate-nvidia-epub.mjs',nvidiaEditions,{coverInput:true});
+  // These English translations are self-contained, dated snapshots.
+  add({
+    name: 'collected-editions-en',
+    books: englishCollectedEditions.map(book => ({ directory: book.directory, file: book.epub.split('/').at(-1) })),
+    extraInputs: englishCollectedEditions.map(book => source(book.directory)),
+  });
   // The frozen volume II source trees were rendered offline from the pinned
   // publication snapshots. The build only packages these versioned inputs.
   const volumeTwoBooks = Object.values(nvidiaVolumeTwoEditions);

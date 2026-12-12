@@ -1,5 +1,5 @@
 ---
-title: "Reading on-chain data: what the blockchain shows, and what it hides"
+title: "Reading blockchain data and its blind spots"
 description: "A reference guide to on-chain data: public permanent ledgers versus delayed regulatory filings, how to read activity (active addresses, exchange flows), valuation metrics (realised cap, MVRV, SOPR, NVT), DeFi TVL and its double-counting traps, and the blind spots that make interpretation hard."
 summary: "On-chain data is the set of transactions and balances publicly recorded on a blockchain. It is radically transparent and near real-time, but it requires metrics and labelling heuristics: active addresses, exchange flows, MVRV, SOPR and TVL are useful only if one remembers that an address is not an identity and most trading still occurs off-chain."
 pubDate: 2026-06-29T19:30:00+02:00
@@ -49,7 +49,7 @@ By mid-June 2026, total DeFi TVL was around **$71.8 billion** across more than 4
 
 TVL has three traps. First, it rises when token prices rise, even without new capital inflow. Second, double counting is real: an asset can be deposited, tokenised and redeposited across protocols. Third, TVL is not the size of the crypto market. [Stablecoin](/en/glossary/stablecoin/) market capitalisation, around **$314 billion** in mid-2026, was more than four times DeFi TVL.
 
-## What the chain hides
+## The limits of public transaction records
 
 This is the core issue. A blockchain shows all transactions, but it does not show identity.
 
@@ -63,7 +63,7 @@ Wrapped assets, bridges, layer-2s and lost coins add more distortion. Stablecoin
 
 ## Reading on-chain data in practice
 
-Use block explorers for raw truth. Use Glassnode, CryptoQuant, DefiLlama, Dune, Nansen or Arkham for interpreted views, knowing each provider has assumptions. For continuous monitoring, l0g aggregates signals in its [dashboards](/dashboards/).
+Use block explorers for raw truth. Use Glassnode, CryptoQuant, DefiLlama, Dune, Nansen or Arkham for interpreted views, knowing each provider has assumptions. For continuous monitoring, l0g aggregates signals in its [dashboards](/en/dashboards/).
 
 The method is simple: seek convergence, not one metric. Falling exchange reserves, low MVRV and SOPR below **1** together tell a stronger story than any single line. Always compare a metric to the same asset's own history. And cross on-chain data with macro liquidity, because crypto remains highly sensitive to global liquidity conditions.
 

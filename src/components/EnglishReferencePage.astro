@@ -1,0 +1,75 @@
+---
+import EnglishLayout from '../layouts/EnglishGuidesLayout.astro';
+import CitationBox from './CitationBox.astro';
+import { pairedPages } from '../lib/edition-links.ts';
+import type { PrimarySourceDataset } from '../config/primary-sources.ts';
+
+interface Props {
+  title: string;
+  description: string;
+  category: string;
+  introduction: string;
+  updated: string;
+  french: string;
+  datasets: PrimarySourceDataset[];
+  sections: { title: string; items: string[] }[];
+}
+const { title, description, category, introduction, updated, french, datasets, sections } = Astro.props;
+const path = Astro.url.pathname;
+const url = new URL(path, Astro.site).href;
+const isMethod = path.startsWith('/en/methodology/');
+const directory = isMethod ? 'Methodology' : 'Primary sources';
+const date = new Date(updated).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+---
+<EnglishLayout title={title} description={description} alternateLinks={pairedPages(french, path, Astro.site)}>
+  <article class="reference rise" data-pagefind-body>
+    <nav class="mono-label" aria-label="Section">
+      <a href={isMethod ? '/en/methodology/' : '/en/sources/'}>{directory}</a> / {category}
+    </nav>
+    <h1 class="font-display">{title}</h1>
+    <p class="lead">{introduction}</p>
+    <p class="date">Reviewed <time datetime={updated}>{date}</time> · <a href={french} hreflang="fr" lang="fr">Lire en français</a></p>
+    <slot name="links" />
+    {sections.slice(0,1).map(group => (
+      <section><h2>{group.title}</h2><ul>{group.items.map(text => <li>{text}</li>)}</ul></section>
+    ))}
+    <section id="datasets">
+      <h2>{isMethod ? 'Data sources' : 'Where to find the records'}</h2>
+      <ul class="datasets">
+        {datasets.map(item => (
+          <li>
+            <a href={item.url}>{item.name}</a>
+            <p>{item.role}</p>
+            <dl>
+              <dt>Frequency</dt><dd>{item.cadence}</dd>
+              <dt>Timing</dt><dd>{item.delay}</dd>
+            </dl>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <slot />
+    {sections.slice(1).map(group => (
+      <section><h2>{group.title}</h2><ul>{group.items.map(text => <li>{text}</li>)}</ul></section>
+    ))}
+    <slot name="related" />
+    <CitationBox title={title} url={url} updated={updated} locale="en" kind={isMethod ? 'methodology' : 'source guide'} />
+  </article>
+</EnglishLayout>
+
+<style>
+  .reference {max-width:48rem;min-width:0;color:var(--color-paper);font-family:var(--font-read);line-height:1.75;overflow-wrap:anywhere}
+  .reference :global(a) {color:var(--color-signal);text-decoration:underline;text-underline-offset:.2em}
+  h1 {font-size:clamp(1.95rem,5vw,3rem);line-height:1.18;color:var(--color-bright);margin:1rem 0;text-wrap:balance}
+  .lead {font-size:1.17rem}
+  .date {font-size:.92rem;color:var(--color-muted);margin:.65rem 0 1.3rem}
+  .reference :global(h2) {font-size:1.35rem;line-height:1.35;margin:2.1rem 0 .7rem;font-family:var(--font-display);color:var(--color-bright)}
+  .reference :global(section ul) {list-style:disc;padding-inline-start:1.3rem}
+  .reference :global(section li) {margin-block:.55rem}
+  .reference section ul.datasets {list-style:none;padding-inline-start:0}
+  .datasets li {padding:1rem 1.15rem;border:1px solid var(--color-line);border-radius:.7rem}
+  .datasets p {margin:.3rem 0}
+  dl {display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.8rem;font-size:.93rem}
+  dt {color:var(--color-muted)}
+  .reference :global(pre) {white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border-left:2px solid var(--color-signal);font-size:.88rem;margin-block:1rem}
+</style>

@@ -150,7 +150,7 @@ const appLd = {
       <p class="mt-3 text-paper">Streamable HTTP transport, request/response JSON mode.</p>
       <pre class="mcp-code mt-3"><code>{COMPACT_ENDPOINT}</code></pre>
       <p class="mt-2 text-muted">Recommended entry point for new integrations. Expert full surface: <code>{ENDPOINT}</code>.</p>
-      <p class="mt-2 text-muted">Aggregated public report: <a class="link-term text-signal" href="/api/mcp/usage"><code>/api/mcp/usage</code></a>. Definitions and limitations are documented on the <a class="link-term text-signal" href="/agents/">agents page</a>.</p>
+      <p class="mt-2 text-muted">Aggregated public report: <a class="link-term text-signal" href="/api/mcp/usage"><code>/api/mcp/usage</code></a>. Definitions and limitations are documented on the <a class="link-term text-signal" href="/en/agents/">agents page</a>.</p>
       <p class="mt-2 text-muted">Read-only. The code and deployment procedure are public in the GitHub repository.</p>
     </div>
 
@@ -168,7 +168,7 @@ const appLd = {
 
     <div>
       <h2 class="mono-label glow" style="color: var(--color-signal)">// prompts</h2>
-      <p class="mt-3 max-w-2xl text-paper">Four user-controlled workflows are discoverable through <code>prompts/list</code> and rendered through <code>prompts/get</code>. They share their definitions with the <a class="link-term text-signal" href="/agents/">Agent Surface guide</a>. Arguments are validated and the stateless server does not advertise <code>listChanged</code>.</p>
+      <p class="mt-3 max-w-2xl text-paper">Four user-controlled workflows are discoverable through <code>prompts/list</code> and rendered through <code>prompts/get</code>. The <a class="link-term text-signal" href="/en/agents/">agent guide</a> includes English examples of all four. Arguments are validated and the stateless server does not advertise <code>listChanged</code>.</p>
       <div class="mcp-table mt-3"><table><thead><tr><th>Prompt</th><th>Arguments</th><th>Workflow</th></tr></thead><tbody>{prompts.map(([name, args, desc]) => (<tr><td><code>{name}</code></td><td class="text-muted">{args}</td><td>{desc}</td></tr>))}</tbody></table></div>
     </div>
 

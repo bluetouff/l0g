@@ -1,8 +1,9 @@
 ---
+import { pairedPages } from '../lib/edition-links';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SearchPage from '../components/SearchPage.astro';
 ---
 
-<BaseLayout title="Recherche" description="Retrouvez les analyses, guides, définitions et outils de l0g par sujet et année. Recherche locale sans suivi." robots="noindex,follow" sidebar={false}>
+<BaseLayout title="Recherche" description="Retrouvez les analyses, guides, définitions et outils de l0g par sujet et année. Recherche locale sans suivi." robots="noindex,follow" alternateLinks={pairedPages('/recherche/', '/en/search/', Astro.site)} sidebar={false}>
   <SearchPage />
 </BaseLayout>

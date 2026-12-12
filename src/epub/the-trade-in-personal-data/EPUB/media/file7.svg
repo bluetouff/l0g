@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 464" style="width:100%;height:auto" role="img" aria-labelledby="traces03-en-fabrication-title traces03-en-fabrication-desc" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="480" height="464" fill="#0b0d10"/>
+<title id="traces03-en-fabrication-title">From signal to product</title>
+<desc id="traces03-en-fabrication-desc">Four conceptual stages: recorded signal, assigned visit, inferred interest and distributable selection. Similarity modelling may add identifiers without an observed qualifying visit. The cited companies are not shown as one commercial supply chain.</desc>
+<rect x="0" y="0" width="480" height="464" fill="#0c0e10"/>
+<text x="20" y="32" font-size="24" fill="#f0f4fa" font-weight="500" text-anchor="start">From signal to product</text>
+<text x="20" y="62" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Explanatory reconstruction</text>
+<text x="62" y="110" font-size="21" fill="#72e5df" font-weight="500" text-anchor="start">01 · SIGNAL</text>
+<text x="62" y="139" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Identifier, location, time</text>
+<line x1="32" y1="105" x2="32" y2="169" stroke="#b8c8db" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="28,163 32,169 36,163" fill="none" stroke="#b8c8db" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="62" y="186" font-size="21" fill="#72e5df" font-weight="500" text-anchor="start">02 · ASSIGNED VISIT</text>
+<text x="62" y="215" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">A stop assigned to a place</text>
+<line x1="32" y1="181" x2="32" y2="245" stroke="#b8c8db" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="28,239 32,245 36,239" fill="none" stroke="#b8c8db" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="62" y="262" font-size="21" fill="#f2c875" font-weight="500" text-anchor="start">03 · INFERRED INTEREST</text>
+<text x="62" y="291" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">A rule or model</text>
+<line x1="32" y1="257" x2="32" y2="321" stroke="#b8c8db" stroke-width="1.5" stroke-dasharray="4 4"/><polyline points="28,315 32,321 36,315" fill="none" stroke="#b8c8db" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="62" y="338" font-size="21" fill="#f2c875" font-weight="500" text-anchor="start">04 · AUDIENCE</text>
+<text x="62" y="367" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Selection, permissions and price</text>
+<line x1="20" y1="388" x2="460" y2="388" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="419" font-size="21" fill="#f0f4fa" font-weight="400" text-anchor="start">Similarity-based expansion:</text>
+<text x="20" y="450" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">a visit need not have been observed</text>
+</svg>

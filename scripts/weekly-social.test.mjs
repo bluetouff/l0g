@@ -309,3 +309,39 @@ test('une future édition sans illustration produit une couverture typographique
   const meta = await sharp(png).metadata();
   assert.deepEqual([meta.width, meta.height], [1200, 630]);
 });
+
+test('the English archive preserves each publication window, article, source and chart value', async () => {
+  const { readWeeklyPosts } = await import('./generate-weekly-social.mjs');
+  const { englishWeeklyEditions } = await import('../src/config/weekly-editions-en.ts');
+  const { weeklyIllustrations, weeklyReadings } = await import('../src/lib/weekly-presentation.ts');
+  const { buildWeeklyCsv, buildWeeklyCitationText, buildWeeklyChartSvg } = await import('../src/lib/weekly-package.ts');
+  const posts = await readWeeklyPosts('en');
+  const links = new Map(posts.filter(post => !post.data.draft).map(post => [`/posts/${post.data.sourceArticle}/`, `/en/analysis/${post.id}/`]));
+  const images = weeklyIllustrations(posts, 'en');
+  const english = englishWeeklyEditions(posts);
+  assert.equal(english.length, weeklyEditions.length);
+  for (const [index, issue] of english.entries()) {
+    const original = weeklyEditions[index];
+    assert.equal(issue.slug, original.slug);
+    assert.equal(issue.publishedAt, original.publishedAt);
+    assert.deepEqual(issue.automation, original.automation);
+    assert.equal(issue.editorial?.reviewedAt, original.editorial?.reviewedAt);
+    assert.deepEqual(issue.includedAnalyses?.map(item => [item.href, item.publishedAt]),
+      original.includedAnalyses?.map(item => [links.get(item.href), item.publishedAt]));
+    assert.deepEqual(weeklyReadings(issue).map(item => item.source?.href), weeklyReadings(original).map(item => item.source?.href));
+    assert.deepEqual(issue.chart.points.map(point => [point.value, point.additive]),
+      original.chart.points.map(point => [point.value, point.additive]));
+    assert.equal(issue.chart.sourceUrl, original.chart.sourceUrl);
+    assert.ok(buildWeeklyCitationText(issue).includes(`https://l0g.fr/en/weekly/${issue.slug}/`));
+    assert.ok(buildWeeklyCsv(issue).includes(`https://l0g.fr${issue.analysis.href}`));
+    assert.match(buildWeeklyChartSvg(issue), /Chart by l0g/);
+    assert.ok(issue.threadX.every(post => [...post].length <= 280));
+    assert.doesNotMatch([issue.title, issue.linkedin, ...issue.threadX].join(' '), /\/hebdo\/|\/posts\/|\u2014/);
+    const card = weeklySocialCard(issue, weeklyCoverImage(issue, images));
+    assert.notEqual(card.image, cardFor(original).image);
+    const labels = [];
+    await renderWeeklySocialSvg(card, { onNodeDetected: node => labels.push(node.textContent) });
+    assert.ok(labels.includes('Weekly') && labels.includes(issue.title) && labels.includes('l0g.fr/en/weekly'));
+  }
+  assert.throws(() => englishWeeklyEditions([]), /Missing English weekly article/);
+});

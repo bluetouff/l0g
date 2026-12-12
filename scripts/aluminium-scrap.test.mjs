@@ -22,7 +22,7 @@ const articles = [
   },
   {
     path: 'src/content/posts-en/eu-aluminium-scrap-export-restrictions-recycling.md',
-    route: '/outils/aluminium-scrap/?lang=en',
+    route: '/en/tools/aluminium-scrap/',
     ids: 'l0g-al-en-',
   },
 ];
@@ -99,7 +99,7 @@ test('the standalone calculator remains local, bilingual and injection-resistant
   assert.match(html, /http-equiv="Content-Security-Policy"/u);
   assert.match(html, /script-src-attr 'none'/u);
   assert.match(html, /<h1 data-t="title">Du déchet retenu au métal recyclé\.<\/h1>/u);
-  assert.match(client, /title:'From retained scrap to recycled metal\.'/u);
+  assert.match(client, /title:'How much aluminium can we recover\?'/u);
   assert.ok(html.indexOf('scenario.js') < html.indexOf('calculator.js'));
   assert.match(client, /URLSearchParams\(location\.search\).*lang/u);
   assert.match(client, /\.textContent/u);

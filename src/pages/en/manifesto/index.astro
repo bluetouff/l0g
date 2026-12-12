@@ -2,17 +2,16 @@
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const principles = [
-  ['Public data first', 'Prefer primary data, official filings and institutional sources over commentary and recycled narratives.'],
-  ['No magic score', 'A risk score is a display normalization, not a probability, prophecy or universal index.'],
-  ['Traceability beats confidence theater', 'Dates, sources, caveats and corrections matter more than confident prose.'],
-  ['Machines deserve clean inputs', 'If agents will read the web, give them canonical URLs, claims, evidence graphs, hashes and explicit limits.'],
-  ['No tracking tax', 'The site favors static pages, open data, no unnecessary third-party calls and no behavioral surveillance.'],
+  ['Start with the original document', 'When a company announces a deal, we look for the contract. When a minister announces a change in policy, we look for the text that gives it legal force.'],
+  ['Show the calculation', 'A score on a dashboard depends on the data, the formula and the thresholds we chose. We publish those choices so you can test them yourself.'],
+  ['Explain the limits', 'A gap in the data can change the conclusion. We point it out where it matters. A risk indicator tracks a particular source of pressure. It cannot tell you the odds of a crash.'],
+  ['Respect the reader', 'We host the site ourselves and keep tracking cookies, advertising pixels and embedded social feeds out of your browser.'],
 ];
 ---
 
 <EnglishLayout
   title="Manifesto"
-  description="The l0g manifesto in English: public data, source discipline, machine-readable evidence, no magic score and no tracking theater."
+  description="Why l0g shares its sources, calculations and code, and how we protect your privacy while you read."
   alternateLinks={[
     { hreflang: 'en', href: `${SITE}/en/manifesto/` },
     { hreflang: 'fr', href: `${SITE}/manifeste/` },
@@ -23,8 +22,8 @@ const principles = [
     <p class="mono-label glow" style="color: var(--color-signal)">// manifesto</p>
     <h1 class="manifesto-title font-display glow">Make opaque finance readable.</h1>
     <p class="manifesto-lede">
-      l0g is a risk-intelligence workshop built on a simple rule: useful analysis must be queryable, dated, sourced,
-      revisable and contradictable. The project maps economic opacity with public sources, explicit methods and machine-readable surfaces.
+      A good investigation gives you the means to disagree with it. You should be able to open the documents
+      we used, check the dates and run the numbers yourself. That is why l0g publishes its sources, methods and code.
     </p>
 
     <section class="manifesto-grid" aria-label="Principles">
@@ -37,12 +36,17 @@ const principles = [
     </section>
 
     <p class="manifesto-note">
-      l0g is not investment advice. It is an attempt to make narratives inspectable: what was observed, where it came from,
-      how it was transformed, what changed, and what remains uncertain.
+      We look for the details that complicate a tidy economic story. Who carries the risk after a bank sells a loan?
+      Who pays if a project falls through? We use public records and market data to examine those questions.
+      Our reporting offers analysis, not investment advice.
     </p>
     <p class="manifesto-note">
-      The <a class="link-term" href="/en/editorial-protocol/">l0g Editorial Protocol 1.0</a> is the stable evidence contract.
-      Code is MIT licensed. Editorial text, public data and evidence artifacts are CC BY 4.0 with attribution.
+      Explore our <a class="link-term" href="/en/reference-sites/">source directory</a> and <a class="link-term" href="/en/methodology/">methods</a>, or use the <a class="link-term" href="/en/api/">public API</a> and <a class="link-term" href="/en/mcp/">MCP server</a> to work with the data. Our <a class="link-term" href="/en/editorial-protocol/">editorial policy</a> explains
+      how we verify claims and correct mistakes. The <a class="link-term" href="/en/privacy/">privacy notice</a> explains how the site handles visits.
+    </p>
+    <p class="manifesto-note">
+      The <a class="link-term" href="https://github.com/bluetouff/l0g">source code</a> is available under the MIT licence.
+      You can reuse our reporting and public data with attribution under <a class="link-term" href="https://github.com/bluetouff/l0g/blob/main/LICENSE">CC BY 4.0</a>.
     </p>
   </article>
 </EnglishLayout>

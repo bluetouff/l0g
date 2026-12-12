@@ -1,0 +1,252 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import '../../../styles/watch-terms-page.css';
+import { consumerMediatorContractActive, commercialReady } from '../../../config/watch-terms.ts';
+
+const updated = '31 July 2026';
+---
+
+<EnglishGuidesLayout
+  title="l0g Watch subscription terms and conditions"
+  description="Read the terms of sale and use for l0g Watch, including prices, activation, withdrawal, cancellation, privacy and dispute resolution."
+  robots="noindex,follow"
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/cgv/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/watch-terms/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/cgv/', Astro.site).toString() },
+  ]}
+>
+  <div class="service-watch-terms">
+  <article class="legal-page rise" data-pagefind-body>
+    <header class="legal-hero">
+      <p class="mono-label glow">// l0g Watch</p>
+      <h1 class="font-display glow">Subscription terms and conditions</h1>
+      <p>
+        These terms govern the digital subscription service at <a href="https://watch.l0g.fr/">watch.l0g.fr</a>. They supplement the <a href="https://watch.l0g.fr/confidentialite">Watch privacy notice (in French)</a>.
+      </p>
+      <p>
+        This English translation is for information only. The <a href="/cgv/" lang="fr" hreflang="fr">conditions générales de vente et d’utilisation</a> in French are the authoritative terms.
+      </p>
+      <span>Last updated {updated}</span>
+    </header>
+
+    {!commercialReady && (
+      <aside class="legal-gate" role="status">
+        <strong>Subscriptions unavailable</strong>
+        <p>l0g Watch subscriptions have yet to open. Payment and sign-up links are currently unavailable.</p>
+      </aside>
+    )}
+
+    <nav class="legal-index" aria-label="Contents">
+      <a href="#service">Service and prices</a>
+      <a href="#commande">Ordering</a>
+      <a href="#operateur">Provider</a>
+      <a href="#retractation">Withdrawal</a>
+      <a href="#resiliation">Cancellation</a>
+      <a href="#conformite">Conformity</a>
+      <a href="#litiges">Disputes</a>
+    </nav>
+
+    <section id="service" class="legal-section">
+      <p class="mono-label glow">// 01 service and prices</p>
+      <h2>Your Watch subscription</h2>
+      <p>
+        l0g Watch provides a private account and a dashboard where you can monitor changes, compare
+        periods and choose alerts. You also get a daily briefing and a limited history. Readings
+        include dates, sources and relevant qualifications. The service does not place orders,
+        hold assets or provide personalised investment advice.
+      </p>
+      <div class="legal-price-grid">
+        <article>
+          <span>Monthly</span>
+          <strong>€12</strong>
+          <p>Billed each month until you cancel.</p>
+        </article>
+        <article>
+          <span>Annual</span>
+          <strong>€120</strong>
+          <p>Billed each year until you cancel.</p>
+        </article>
+      </div>
+      <p>
+        Prices are in euros. VAT does not apply under Article 293 B of the French General Tax Code.
+        Stripe shows the price, billing frequency and total due before you pay. Watch adds no
+        surcharges. The annual plan commits you to twelve months, paid in advance. It renews
+        unless you cancel before the next renewal date.
+      </p>
+    </section>
+
+    <section id="commande" class="legal-section">
+      <p class="mono-label glow">// 02 ordering, payment and activation</p>
+      <h2>Paying through Stripe and activating your account</h2>
+      <ol class="legal-steps">
+        <li>Watch displays the main features of the service, the price and these terms.</li>
+        <li>Stripe components load only when you choose to open the payment page.</li>
+        <li>The payment page reminds you that charges recur. You must accept the terms before confirming an order that obliges you to pay.</li>
+        <li>Stripe confirms payment on a durable medium and sends Watch the status it needs to activate your account.</li>
+        <li>Watch sends you a single-use code valid for 30 days. You then choose your password.</li>
+      </ol>
+      <p>
+        Stripe processes your card details and provides receipts. Watch never receives your card
+        number. If your code fails to arrive or you have trouble activating your account, email <a href="mailto:olivier@l0g.fr?subject=Activation%20Watch">olivier@l0g.fr</a>.
+      </p>
+    </section>
+
+    <section id="operateur" class="legal-section">
+      <p class="mono-label glow">// 03 provider and scope</p>
+      <h2>Your contract with the operator of l0g</h2>
+      <dl class="legal-specs">
+        <div><dt>Provider</dt><dd>l0g, Olivier Laurelli, sole trader (entrepreneur individuel)</dd></div>
+        <div><dt>SIREN</dt><dd>809 005 010</dd></div>
+        <div><dt>Address</dt><dd>5 rue de la Volaille, 28000 Chartres, France</dd></div>
+        <div>
+          <dt>Contact</dt>
+          <dd>
+            <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>
+            <span aria-hidden="true"> · </span>
+            <a href="tel:+33695328721">+33 6 95 32 87 21</a>
+          </dd>
+        </div>
+        <div><dt>VAT</dt><dd>Not applicable under Article 293 B of the French General Tax Code</dd></div>
+      </dl>
+      <p class="legal-note">
+        These terms apply to individuals. The rules on using the service also apply to business
+        users. Consumers retain all mandatory protections under consumer law.
+      </p>
+    </section>
+
+    <section id="retractation" class="legal-section">
+      <p class="mono-label glow">// 04 right of withdrawal</p>
+      <h2>Fourteen days to change your mind</h2>
+      <p>
+        As a consumer, you may withdraw from the contract without giving a reason within fourteen
+        days of entering into it. Access starts as soon as you activate your account, and you retain
+        the full right of withdrawal. If you withdraw in time, access ends and l0g refunds everything
+        you paid, using the same payment method, no later than fourteen days after notification.
+      </p>
+      <p>
+        You can email <a href="mailto:olivier@l0g.fr?subject=R%C3%A9tractation%20l0g%20Watch">olivier@l0g.fr</a> with a clear statement of your decision to withdraw or use the form below. Sending the
+        notice before the deadline is sufficient.
+      </p>
+      <div class="withdrawal-model" aria-labelledby="withdrawal-title">
+        <strong id="withdrawal-title">Model withdrawal form</strong>
+        <p>To l0g, Olivier Laurelli, sole trader</p>
+        <p>
+          I hereby give notice that I withdraw from the l0g Watch service contract I entered into
+          on [date]. I subscribed using [email address]. My name is [name]. Today’s date is [date].
+        </p>
+      </div>
+      <p class="legal-source">
+        See <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000032226842/">Article L221-18 of the French Consumer Code</a> and the <a href="https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000006069565/LEGISCTA000032887060/">model form under Article R221-1</a>.
+      </p>
+    </section>
+
+    <section id="resiliation" class="legal-section">
+      <p class="mono-label glow">// 05 term and cancellation</p>
+      <h2>Cancelling online</h2>
+      <p>
+        To stop renewals, follow the <span lang="fr">Gérer ou résilier</span> (Manage or cancel)
+        link in your Watch account or on the service overview page when subscriptions are open.
+        The link takes you to the Stripe customer portal. Cancellation is free. You receive
+        electronic confirmation and retain access until the end of the period you have paid for.
+        There are no further charges.
+      </p>
+      <p>
+        You can also send your request to <a href="mailto:olivier@l0g.fr?subject=R%C3%A9siliation%20l0g%20Watch">olivier@l0g.fr</a>.
+        Deleting your account is a separate step. You can do this from your dashboard once paid access ends.
+      </p>
+      <p class="legal-source">
+        See <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000046190107/">Article L215-1-1 of the French Consumer Code</a>.
+      </p>
+    </section>
+
+    <section id="conformite" class="legal-section">
+      <p class="mono-label glow">// 06 conformity and availability</p>
+      <h2>Your statutory guarantee of conformity</h2>
+      <p>
+        l0g is liable for any lack of conformity that arises while it supplies the digital service
+        on a continuous basis. Consumers can require l0g to bring the service into conformity free
+        of charge, without undue delay or significant inconvenience. Where the law allows, they may
+        obtain a price reduction or terminate the contract. These terms leave those rights intact.
+      </p>
+      <p>
+        Financial sources may publish late, issue corrections or become temporarily unavailable.
+        Watch flags known data quality issues. It cannot guarantee complete real-time coverage
+        or financial performance. The operator’s duty to supply a service that conforms to the
+        contract remains in full force.
+      </p>
+      <p class="legal-source">
+        See <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000044132956/">Article L224-25-12 and following articles of the French Consumer Code</a>.
+      </p>
+    </section>
+
+    <section class="legal-section">
+      <p class="mono-label glow">// 07 account, security and use</p>
+      <h2>Personal access and fair use</h2>
+      <p>
+        You must protect your credentials, use an email address you control and keep access to
+        yourself. Attempted intrusions, abusive automated extraction, bypassing security limits
+        and unlawful use are prohibited.
+      </p>
+      <p>
+        l0g may suspend access to the extent necessary and proportionate in the event of non-payment,
+        an attack, a security compromise or a serious breach. Except in a security emergency,
+        l0g explains the reason and how to remedy the issue. For details, see the <a href="https://watch.l0g.fr/conditions">Watch terms of use (in French)</a>.
+      </p>
+    </section>
+
+    <section class="legal-section">
+      <p class="mono-label glow">// 08 personal data</p>
+      <h2>Privacy on Watch and l0g.fr</h2>
+      <p>
+        The <a href="https://watch.l0g.fr/confidentialite">Watch privacy notice (in French)</a> covers your account, preferences, subscription and Watch logs. The <a href="/en/privacy/">l0g.fr privacy notice</a> covers visits to the editorial site.
+        Stripe’s <a href="https://stripe.com/privacy">privacy policy</a> applies to payments and
+        the billing portal.
+      </p>
+    </section>
+
+    <section id="litiges" class="legal-section">
+      <p class="mono-label glow">// 09 complaints, mediation and governing law</p>
+      <h2>Settling a dispute out of court</h2>
+      <p>
+        Send complaints to <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>.
+        l0g will address the substance of the complaint and seek an amicable solution.
+      </p>
+      {consumerMediatorContractActive ? (
+        <p>
+          If a written complaint remains unresolved, consumers may contact the Centre de la
+          Médiation de la Consommation des Conciliateurs de Justice (CM2C) free of charge.
+          Write to 49 rue de Ponthieu, 75008 Paris, France, email <a href="mailto:litiges@cm2c.net">litiges@cm2c.net</a>, call <a href="tel:+33189470014">+33 1 89 47 00 14</a> or use the <a href="https://www.cm2c.net/declarer-un-litige.php">online referral form</a>.
+        </p>
+      ) : (
+        <p>
+          We will publish the appointed consumer mediator’s name, address and website here
+          before opening sales to consumers.
+        </p>
+      )}
+      <p>
+        French law governs this contract. Consumers retain the mandatory protections of their
+        country of residence. Statutory rules on court jurisdiction continue to apply.
+      </p>
+    </section>
+
+    <section class="legal-section">
+      <p class="mono-label glow">// 10 changes to the contract</p>
+      <h2>Advance notice of changes</h2>
+      <p>
+        The version you accept when you subscribe remains the reference for your contract.
+        l0g will notify you on a durable medium of any material change to the price, service,
+        term or your rights before it takes effect. Changes cannot apply retroactively to
+        periods you have already paid for.
+      </p>
+    </section>
+
+    <footer class="legal-footer">
+      <span>Version dated {updated}</span>
+      <a href="https://watch.l0g.fr/">About Watch</a>
+      <a href="https://watch.l0g.fr/confidentialite">Watch privacy notice (in French)</a>
+      <a href="/en/privacy/">Legal information for l0g</a>
+    </footer>
+  </article>
+  </div>
+</EnglishGuidesLayout>

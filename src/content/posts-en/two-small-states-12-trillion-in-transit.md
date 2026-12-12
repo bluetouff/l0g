@@ -9,7 +9,7 @@ sourceArticle: "deux-petits-etats-12000-milliards-transit"
 sourceUpdatedDate: 2026-08-01
 ---
 
-*At 31 March 2026, funds domiciled in Ireland reported €5.667 trillion in net asset value, including money market funds. Luxembourg undertakings for collective investment reported €6.2078 trillion. At the same date, the total was €11.8748 trillion, close to €12 trillion. Replacing Luxembourg's March figure with its latest May observation, €6.6344 trillion, while Ireland's latest release remains at March produces €12.3014 trillion, but the two clocks no longer match. This precision does not make the phenomenon smaller. It identifies it correctly: Ireland and Luxembourg are less two vaults filled with domestic savings than two major addresses in the circulation of global capital.*
+*At 31 March 2026, funds domiciled in Ireland reported €5.667 trillion in net assets, including money market funds. Luxembourg’s collective investment funds reported €6.2078 trillion. Together they held €11.8748 trillion, close to €12 trillion. Using Luxembourg’s more recent May figure of €6.6344 trillion alongside Ireland’s March figure would put the total at €12.3014 trillion, but that mixes reporting dates. The sums reflect the role of Ireland and Luxembourg as centres for managing capital from around the world. Domestic savings alone tell us little about the size of their fund industries.*
 
 This article opens the **"€12 trillion in transit"** series. The first instalment establishes the map. [The second follows the portfolios from European funds into US securities](/en/analysis/european-funds-american-portfolios/). The next two will examine the return channels for an external shock and the fragmentation of European supervision.
 

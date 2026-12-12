@@ -1,0 +1,25 @@
+---
+import EnglishReferencePage from '../../../components/EnglishReferencePage.astro';
+import { primaryInstitutionsEn } from '../../../config/primary-sources-en.ts';
+import { primarySourceUrl, primarySourcesUpdatedIso, type PrimarySourceInstitution } from '../../../config/primary-sources.ts';
+
+export function getStaticPaths() {
+  return primaryInstitutionsEn.map(source => ({ params: { slug: source.slug }, props: { source } }));
+}
+interface Props { source: PrimarySourceInstitution }
+const { source } = Astro.props;
+---
+<EnglishReferencePage title={source.name} description={source.description} category={source.category}
+  introduction={source.why} updated={primarySourcesUpdatedIso} french={primarySourceUrl(source.slug)}
+  datasets={source.datasets}
+  sections={[
+    { title: 'When to use this source', items: source.readFor },
+    { title: 'How to verify a claim', items: source.verification },
+    { title: 'Limits of the evidence', items: source.limits },
+  ]}>
+  <p slot="links"><a href={source.url}>Visit {source.shortName}</a></p>
+  <section slot="related">
+    <h2>Further reading</h2>
+    <ul>{source.related.map(link => <li><a href={link.href}>{link.label}</a></li>)}</ul>
+  </section>
+</EnglishReferencePage>

@@ -1,6 +1,6 @@
 ---
 import EnglishLayout from '../../layouts/EnglishGuidesLayout.astro';
-import { AGENT_VERSION } from '../../config/agent-contract.mjs';
+import { AGENT_VERSION, MCP_COMPACT_PUBLIC_PATH, MCP_PUBLIC_PATH } from '../../config/agent-contract.mjs';
 
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const enUrl = `${SITE}/en/agent-surface/`;
@@ -12,6 +12,7 @@ const alternateLinks = [
 ];
 
 const endpoints = [
+  [MCP_COMPACT_PUBLIC_PATH, 'Compact MCP', 'Start with get_risk_state for current risk readings, changes, history and archived snapshots. The compact interface has six read-only tools.'],
   ['/agents.json', 'Discovery', 'Capability manifest, endpoints, usage rules and proof policy.'],
   ['/openapi.json', 'Contract', 'OpenAPI 3.1 description of machine-consumable endpoints.'],
   ['/api/v1/catalog.json', 'Catalog', 'Bilingual corpus map with language, canonicalId, translationOf, alternateUrl and translationStatus.'],
@@ -22,25 +23,30 @@ const endpoints = [
   ['/api/v1/evidence-graph.json', 'Evidence graph', 'Articles, claims, references, hosts, primary sources and datasets as nodes and edges.'],
   ['/api/v1/sources.json', 'Sources', 'Primary sources and cited hosts actually used by the corpus.'],
   ['/api/v1/freshness.json', 'Freshness', 'Freshness policy, last content updates and signal timing metadata.'],
-  ['/api/v1/integrity.json', 'Integrity', 'Canonical SHA-256 fingerprints of M2M surfaces.'],
-  ['/api/v1/changes.json', 'Changefeed', 'Machine-readable publication and revision feed.'],
+  ['/api/v1/integrity.json', 'Integrity', 'SHA-256 hashes for checking files independently of the site build date.'],
+  ['/api/v1/changes.json', 'Changefeed', 'Track publications, revisions and policy changes by version, hash and comparison status.'],
   ['/api/v1/risk-diff.json', 'Risk Diff', 'Risk changes over 1, 7 and 30 days.'],
   ['/api/v1/black-box.json', 'Black Box', 'Point-in-time hashed frames for replaying public risk states.'],
-  ['/series/', 'Named series', 'Stable identifiers, citable names, methodology versions and dedicated downloads for each gauge.'],
-  ['/api/v1/signals/history.json', 'Signal history', 'Point-in-time signal observations, level changes, coverage and policy.'],
+  ['/en/series/', 'Risk series', 'Stable identifiers, names for citations, methodology versions and individual CSV, JSON, NDJSON and SVG downloads.'],
+  ['/en/press-resources/', 'Press resources', 'Permanent SVG charts, embed codes, suggested citations and limits on reuse.'],
+  ['/api/v1/history.ndjson', 'Raw history', 'An append-only record of server updates. Individual entries carry no separate build attestation.'],
+  ['/api/v1/claims.ndjson', 'Claims stream', 'One claim per line for retrieval systems, streaming and incremental processing.'],
+  ['/api/v1/signals/history.json', 'Signal history', 'Daily observations, attested snapshots, current readings and evidenceTier for each record, along with level changes, coverage and policy.'],
   ['/api/v1/signals/history.ndjson', 'Signal NDJSON', 'Line-by-line signal history for agents, watchers and incremental ingestion.'],
   ['/api/v1/signals/history.csv', 'Signal CSV', 'Flat signal observations for pandas, R, DuckDB or spreadsheets.'],
 ];
 
 const flow = [
-  'Discover the surface with /agents.json.',
+  `Connect to ${MCP_COMPACT_PUBLIC_PATH} and start with get_risk_state for risk questions.`,
+  `Use ${MCP_PUBLIC_PATH} when you need the full set of research tools.`,
+  'Read /agents.json for a list of tools and data sources.',
   'Read /api/v1/freshness.json to date the corpus and dashboard signals.',
   'Verify fingerprints with /api/v1/integrity.json when a response depends on a fixed snapshot.',
   'Watch /api/v1/changes.json for new content and revisions.',
   'Use /api/v1/risk-diff.json to understand what changed in risk over 1, 7 or 30 days.',
   'Use /api/v1/black-box.json to replay a public date without filling historical gaps.',
-  'Choose a named series in /series/, then use its dedicated CSV, JSON or NDJSON export.',
-  'Use /api/v1/signals/history.csv or .ndjson to replay every series without look-ahead bias.',
+  'Choose a series in /en/series/ and download the CSV, JSON, NDJSON or SVG file.',
+  'Use /api/v1/signals/history.csv or .ndjson for historical tests. Filter by evidenceTier and keep only data available at the time.',
   'Use /api/v1/evidence-graph.json to traverse article → claim → source relationships.',
   'Switch to NDJSON feeds for line-by-line ingestion.',
   'Use /api/v1/search-index.json to search the bilingual corpus shared with MCP and WebMCP.',
@@ -75,12 +81,19 @@ const jsonLd = {
   <article class="agent-page rise" data-pagefind-body>
     <section class="agent-hero">
       <p class="mono-label glow">// agent surface v{AGENT_VERSION}</p>
-      <h1 class="agent-title font-display glow">A machine-readable surface for l0g.</h1>
+      <h1 class="agent-title font-display glow">Financial data for AI agents via MCP and the API</h1>
       <p class="agent-lede">
-        Agent Surface v{AGENT_VERSION} exposes the French and English l0g corpus as static JSON and NDJSON: bilingual catalog, shared search index, evidence graph, at most three structural typed claims per article, primary sources, freshness, Risk Diff, Black Box Recorder, named and versioned signal series, fingerprints, Agent Bench results and an OpenAPI contract. Translations carry canonical and alternate identifiers plus freshness status. Claims remain canonical in French; English analyses link to them through <code>evidenceRef</code>. Heuristic typing remains distinct from canonical review.
+        Agent Surface v{AGENT_VERSION} lets software search the English and French editions of l0g, read risk indicators and check the sources behind an article. Start with <code>get_risk_state</code> on the compact MCP server. For larger projects, download the public JSON or NDJSON files.
       </p>
-      <p class="language-switch mono-label"><a class="link-term" href="/donnees/agents/">Version française →</a></p>
-      <p class="mono-label mt-2"><a class="link-term" href="/agent-bench/">l0g Agent Bench: deterministic FR/EN results →</a></p>
+      <p class="agent-lede">
+        Each translation links to the original and records whether the two versions are up to date. Follow <code>evidenceRef</code> from an English article to the original French claims. Each article can have up to three key claims. Automatic labels indicate how to read a claim. Check the review status separately to see whether an editor verified it.
+      </p>
+      <p class="agent-lede">
+        Keep the source, evidence level and dates with the claim. The fields <code>claimDate</code>, <code>observationDate</code>, <code>sourcePublicationDate</code>, <code>retrievedAt</code> and <code>indexedAt</code> refer to different events. Check model coverage too. The current US debt stress reading excludes CBO data and lists coverage by category when the source provides it.
+      </p>
+      <p class="language-switch mono-label"><a class="link-term" href="/donnees/agents/" lang="fr" hreflang="fr">Version française →</a></p>
+      <p class="mono-label mt-2"><a class="link-term" href="/en/agents/">Agent guide and usage statistics →</a></p>
+      <p class="mono-label mt-2"><a class="link-term" href="/en/agent-bench/">Agent Bench results in both languages →</a></p>
     </section>
 
     <section class="agent-section">
@@ -106,7 +119,7 @@ const jsonLd = {
       <div class="note-block">
         <p class="mono-label glow">// guardrails</p>
         <p>
-          Fields such as <code>kind</code>, <code>dateLabel</code>, <code>references</code> and <code>confidence</code> are not decoration. They prevent a scenario or estimate from being turned into an observed fact, and remind consumers that extracted relations remain verifiable in the canonical page.
+          Use <code>kind</code>, <code>dateLabel</code>, <code>references</code> and <code>confidence</code> to distinguish observed facts from estimates and scenarios. Verify automatically extracted links against the original article.
         </p>
       </div>
     </section>
@@ -115,7 +128,8 @@ const jsonLd = {
       <p class="mono-label glow">// minimal contract</p>
       <div class="contract-grid">
         <div><span>Attribution</span><strong>l0g.fr</strong></div>
-        <div><span>License</span><strong>CC BY 4.0</strong></div>
+        <div><span>Editorial protocol</span><strong><a class="link-term" href="/en/editorial-protocol/">v1.0.0</a></strong></div>
+        <div><span>Licence</span><strong>CC BY 4.0</strong></div>
         <div><span>Version</span><strong>v{AGENT_VERSION}</strong></div>
         <div><span>Format</span><strong>JSON + NDJSON</strong></div>
         <div><span>Evidence</span><strong>claim-source</strong></div>
@@ -131,7 +145,7 @@ const jsonLd = {
       <div class="note-block">
         <p class="mono-label glow">// integration</p>
         <p>
-          For a RAG agent, use <code>/api/v1/search-index.json</code> for bilingual retrieval, then <code>/api/v1/evidence-graph.json</code> or <code>/api/v1/claims.ndjson</code> for sensitive assertions. <code>/api/v1/changes.ndjson</code> avoids rescanning the whole corpus. <code>/openapi.json</code> is the typed entry point for client generation.
+          To build a retrieval system, search both editions with <code>/api/v1/search-index.json</code>. Check important claims against <code>/api/v1/evidence-graph.json</code> or <code>/api/v1/claims.ndjson</code>. Use <code>/api/v1/changes.ndjson</code> to update the index. For risk analysis, <code>/api/v1/risk-diff.json</code> lists recent changes. Read earlier snapshots from <code>/api/v1/black-box.json</code> and check their hashes with <code>/api/v1/integrity.json</code>. Generate a typed client from <code>/openapi.json</code>.
         </p>
       </div>
     </section>
@@ -139,7 +153,8 @@ const jsonLd = {
 </EnglishLayout>
 
 <style>
-  .agent-page { max-width: 64rem; }
+  .agent-page { max-width: 64rem; overflow-wrap: anywhere; }
+  .agent-page .note-block { min-width: 0; }
   .agent-hero { padding-bottom: 2.2rem; border-bottom: 1px solid var(--color-line); }
   .agent-title { margin-top: 1rem; max-width: 50rem; color: var(--color-bright); font-size: clamp(2rem, 4.5vw, 3rem); line-height: 1.14; letter-spacing: 0.02em; }
   .agent-lede { margin-top: 1.15rem; max-width: 48rem; border-left: 2px solid var(--color-signal); padding-left: 1rem; color: var(--color-paper); font-family: var(--font-read); font-size: clamp(1.05rem, 2vw, 1.2rem); line-height: 1.66; }

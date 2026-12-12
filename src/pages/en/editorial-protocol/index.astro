@@ -18,7 +18,7 @@ const requirements = [
   ['EP-006', 'Explicit limits', 'Coverage gaps, delays, revisions, missing data and unresolved uncertainty remain visible.'],
   ['EP-007', 'Attribution and license', 'Editorial text, data and evidence packs use CC BY 4.0. Code, tests and schemas use MIT.'],
   ['EP-008', 'Visible corrections', 'Material corrections are dated and exposed rather than hidden in silent rewriting.'],
-  ['EP-009', 'Release integrity', 'Stable distributions carry a version, date, status, checksums and failing conformance tests.'],
+  ['EP-009', 'Release integrity', 'Each release includes a version, a date, its status, checksums and tests that flag violations of the specification.'],
 ];
 ---
 
@@ -30,11 +30,10 @@ const requirements = [
   <article class="protocol-page rise" data-pagefind-body>
     <p class="mono-label glow" style="color: var(--color-signal)">// editorial protocol</p>
     <h1 class="mt-5 font-display text-[clamp(2.1rem,5vw,3.25rem)] leading-tight tracking-wider glow">
-      Claims need <span style="color: var(--color-accent)">grammar</span>
+      How we <span style="color: var(--color-accent)">check a story</span>
     </h1>
     <p class="lede">
-      l0g separates observed facts, estimates, inferences and scenarios. The point is not stylistic neatness: it prevents a model output from becoming a fact,
-      a hypothesis from becoming a conclusion, or a scenario from being misquoted as a forecast.
+      A company can sign a loan agreement months before it receives the money. If we report a payment, the agreement alone will not do. We look for a dated record of the transfer. The same principle guides our work on economic figures, public policy and markets.
     </p>
 
     <section class="release-box">
@@ -77,10 +76,24 @@ const requirements = [
     </section>
 
     <section>
+      <h2>How we assess a source</h2>
+      <p>We start with a filing, official release or dataset. We record when it appeared and which period it covers.
+        We check key figures against the original, look for revisions and ask whether a change in methodology has affected the comparison.</p>
+      <p>A report from a newspaper can lead us to an agreement. The signed document may settle who promised to pay,
+        while a later cash flow statement tells us when the money arrived. An earlier l0g article provides background.</p>
+      <p>We distinguish a passing mention from an identifiable reference, a link to a document and a passage that directly
+        supports a claim. Wherever possible we also give you the figures needed to reproduce a calculation.</p>
+      <h2>Reading a score</h2>
+      <p>A decimal place can make an uncertain estimate look remarkably precise. We check how complete and recent the inputs are,
+        how much of the market they cover and how the indicator has performed over time. You can compare the <a href="/en/methodology/">formulas</a> with the <a href="/en/backtests/">historical results</a>.</p>
+    </section>
+
+    <section>
       <h2>Correction policy</h2>
       <p>
-        Corrections should be explicit, dated and traceable. When a material claim changes, the change should not be hidden behind silent rewriting.
-        The machine-readable changefeed and integrity hashes exist so agents and readers can detect meaningful revisions.
+        We date changes that affect the interpretation of a story. A correction can fix a figure, a date, a quote or an attribution.
+        A methodological revision changes a formula, threshold or definition. An editorial update adds context or new sources.
+        The <a href="/en/editorial-changelog/">editorial changelog</a> records major changes. The public Git history documents technical edits.
       </p>
     </section>
 
@@ -97,7 +110,7 @@ const requirements = [
     </section>
 
     <section>
-      <h2>What conformance proves</h2>
+      <h2>Scope of the checks</h2>
       <p>
         A conformant package has valid schemas, resolvable claim and evidence identifiers, explicit Sources and Limits sections,
         correct licenses and matching checksums. It is not an independent factual audit and cannot guarantee that a source remains current.
@@ -105,9 +118,9 @@ const requirements = [
     </section>
 
     <section>
-      <h2>No investment advice</h2>
+      <h2>Investment advice</h2>
       <p>
-        l0g analyzes public information, risk regimes and market plumbing. It does not provide personalized investment advice, trading signals or suitability assessments.
+        We publish analysis for general information. We do not offer personalised investment advice, trading signals or assessments of individual suitability.
       </p>
     </section>
   </article>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 850" width="100%" role="img" aria-labelledby="rights-limits-en-title rights-limits-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
+<title id="rights-limits-en-title">TWO RIGHTS, THREE LIMITS</title>
+<desc id="rights-limits-en-desc">EU law requires open code and access to platform features, without by itself proving independent distribution, attestation or remedy.</desc>
+<rect x="1" y="1" width="358" height="848" rx="16" fill="#0c0d10" stroke="#2b3038"/>
+<text x="18" y="38" fill="#f5f6f8" font-size="13.5" font-weight="700">TWO RIGHTS</text>
+<text x="18" y="58" fill="#f5f6f8" font-size="13.5" font-weight="700">THREE LIMITS</text>
+<text x="18" y="82" fill="#8b909b" font-size="8.4">The law opens doors, it does not prove the exit</text>
+<rect x="22" y="110" width="316" height="126" rx="12" fill="#10211f" stroke="#5eead4"/>
+<text x="38" y="138" fill="#5eead4" font-size="10.5" font-weight="700">RIGHT 1: OPEN CODE</text>
+<text x="38" y="164" fill="#f5f6f8" font-size="9.6">Wallet application components</text>
+<text x="38" y="185" fill="#f5f6f8" font-size="9.6">must be open-source licensed.</text>
+<text x="38" y="211" fill="#aeb4bf" font-size="8.4">Article 5a, paragraph 3</text>
+<rect x="22" y="256" width="316" height="142" rx="12" fill="#101824" stroke="#7aa2f7"/>
+<text x="38" y="284" fill="#7aa2f7" font-size="10.5" font-weight="700">RIGHT 2: ACCESS TO FEATURES</text>
+<text x="38" y="310" fill="#f5f6f8" font-size="9.6">Same operating system, hardware</text>
+<text x="38" y="331" fill="#f5f6f8" font-size="9.6">and software as gatekeeper services.</text>
+<text x="38" y="357" fill="#aeb4bf" font-size="8.4">Effective, free interoperability</text>
+<text x="38" y="377" fill="#aeb4bf" font-size="8.4">Article 12b</text>
+<text x="22" y="438" fill="#f5f6f8" font-size="10.5" font-weight="700">THESE RIGHTS DO NOT YET PROVE:</text>
+<rect x="22" y="462" width="316" height="76" rx="10" fill="#1b1b14" stroke="#f5b13d"/>
+<text x="38" y="488" fill="#f5b13d" font-size="9.8" font-weight="700">1. AN INDEPENDENT CHANNEL</text>
+<text x="38" y="513" fill="#aeb4bf" font-size="8.6">Publishing and updating without store control</text>
+<rect x="22" y="554" width="316" height="92" rx="10" fill="#21151c" stroke="#ff4d87"/>
+<text x="38" y="580" fill="#ff85ad" font-size="9.8" font-weight="700">2. A PUBLIC TRUST ROOT</text>
+<text x="38" y="605" fill="#aeb4bf" font-size="8.6">Attesting hardware without a platform root</text>
+<text x="38" y="624" fill="#aeb4bf" font-size="8.6">or platform-operated service</text>
+<rect x="22" y="662" width="316" height="92" rx="10" fill="#15171b" stroke="#4a505a"/>
+<text x="38" y="688" fill="#f5f6f8" font-size="9.8" font-weight="700">3. AN IMMEDIATE REMEDY</text>
+<text x="38" y="713" fill="#aeb4bf" font-size="8.6">Explaining and correcting a false refusal</text>
+<text x="38" y="732" fill="#aeb4bf" font-size="8.6">before a deadline is lost</text>
+<text x="18" y="806" fill="#6f7580" font-size="7.7">Source: Regulation (EU) 2024/1183, Articles 5a and 12b.</text>
+<text x="18" y="823" fill="#6f7580" font-size="7.7">l0g reading: legal rights versus observable capabilities.</text>
+</svg>

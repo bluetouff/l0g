@@ -12,6 +12,19 @@ const COMPOSITION = {
   unknown_amendment: 'Amendement non classé',
 };
 
+const KINDS_EN = {
+  baseline: 'First observation',
+  filing_observed: 'Filing observed',
+  amendment_observed: 'Amendment observed',
+  data_revised: 'Revised data',
+};
+const COMPOSITION_EN = {
+  complete: 'Complete holdings',
+  missing_base: 'Original filing missing',
+  missing_amendment: 'Amendment missing',
+  unknown_amendment: 'Unclassified amendment',
+};
+
 export function secSourceUrl(cik, source) {
   if (typeof cik !== 'string' || typeof source?.accession !== 'string' || !/^[0-9]{10}$/.test(cik) || Number(cik) === 0 ||
       !/^[0-9]{10}-[0-9]{2}-[0-9]{6}$/.test(source?.accession)) return null;
@@ -19,22 +32,24 @@ export function secSourceUrl(cik, source) {
   return source.url === expected ? expected : null;
 }
 
-function timestamp(value) {
+function timestamp(value, en) {
   const date = typeof value === 'string' ? new Date(value) : null;
   return date && Number.isFinite(date.getTime())
-    ? date.toLocaleString('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Paris' })
-    : 'date indisponible';
+    ? date.toLocaleString(en ? 'en-GB' : 'fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Europe/Paris' })
+    : en ? 'date unavailable' : 'date indisponible';
 }
 
-export function stateSummary(state) {
-  if (!state) return 'Aucune observation antérieure dans ce journal.';
-  const status = Object.hasOwn(COMPOSITION, state.composition_status) ? COMPOSITION[state.composition_status] : 'Composition inconnue';
-  if (state.composition_status !== 'complete') return `${status} ; total reconstitué indisponible.`;
-  const positions = Number.isSafeInteger(state.positions) && state.positions >= 0 ? `${state.positions} positions` : 'nombre de positions indisponible';
+export function stateSummary(state, en = false) {
+  const t = (fr, english) => en ? english : fr;
+  const labels = en ? COMPOSITION_EN : COMPOSITION;
+  if (!state) return t('Aucune observation antérieure dans ce journal.', 'No earlier entry in this log.');
+  const status = Object.hasOwn(labels, state.composition_status) ? labels[state.composition_status] : t('Composition inconnue', 'Holdings unknown');
+  if (state.composition_status !== 'complete') return en ? `${status}. Combined total unavailable.` : `${status} ; total reconstitué indisponible.`;
+  const positions = Number.isSafeInteger(state.positions) && state.positions >= 0 ? `${state.positions} ${en && state.positions === 1 ? 'position' : 'positions'}` : t('nombre de positions indisponible', 'position count unavailable');
   const value = typeof state.portfolio_value_usd === 'number' && Number.isFinite(state.portfolio_value_usd) && state.portfolio_value_usd >= 0
-    ? state.portfolio_value_usd.toLocaleString('fr-FR', { maximumFractionDigits: 20 }) + ' USD'
-    : 'valeur indisponible';
-  return `${status} : ${positions} ; ${value}.`;
+    ? state.portfolio_value_usd.toLocaleString(en ? 'en-GB' : 'fr-FR', { maximumFractionDigits: 20 }) + ' USD'
+    : t('valeur indisponible', 'value unavailable');
+  return en ? `${status} · ${positions} · ${value}.` : `${status} : ${positions} ; ${value}.`;
 }
 
 function element(tag, text, className) {
@@ -45,6 +60,9 @@ function element(tag, text, className) {
 }
 
 export function renderFilingEvents(feed) {
+  const en = document.documentElement.lang === 'en';
+  const t = (fr, english) => en ? english : fr;
+  const kinds = en ? KINDS_EN : KINDS;
   const root = document.querySelector('[data-filing-events]');
   if (!root) return;
   const status = root.querySelector('[data-filing-status]');
@@ -53,39 +71,41 @@ export function renderFilingEvents(feed) {
     ['ok', 'catching_up', 'unavailable'].includes(feed.status);
   list.replaceChildren();
   if (!valid) {
-    status.textContent = 'Journal indisponible : aucune observation datée reçue.';
+    status.textContent = t('Journal indisponible : aucune observation datée reçue.', 'No dated entries received. The filing history is unavailable.');
     return;
   }
   const lastSuccess = Date.parse(feed.lastSuccessAt);
   const stale = !Number.isFinite(lastSuccess) || Date.now() - lastSuccess > 26 * 3600 * 1000;
   const parts = [feed.status === 'unavailable' || stale
-    ? 'Collecte indisponible ou ancienne : observations conservées.'
-    : feed.status === 'catching_up' ? 'Rattrapage du journal en cours.' : 'Journal reçu.'];
-  parts.push('Dernière collecte réussie : ' + timestamp(feed.lastSuccessAt) + '.');
-  if (feed.startedAt) parts.push('Journal commencé le ' + timestamp(feed.startedAt) + '.');
-  if (feed.historyResetAt) parts.push('Historique repris après changement du flux le ' + timestamp(feed.historyResetAt) + '.');
+    ? t('Collecte indisponible ou ancienne : observations conservées.', 'The feed is unavailable or out of date. Showing the saved entries.')
+    : feed.status === 'catching_up' ? t('Rattrapage du journal en cours.', 'The log is catching up.') : t('Journal reçu.', 'Log received.')];
+  parts.push(t('Dernière collecte réussie : ', 'Last successful update (Paris time) ') + timestamp(feed.lastSuccessAt, en) + '.');
+  if (feed.startedAt) parts.push(t('Journal commencé le ', 'Tracking started on ') + timestamp(feed.startedAt, en) + '.');
+  if (feed.historyResetAt) parts.push(t('Historique repris après changement du flux le ', 'Tracking resumed after the feed changed on ') + timestamp(feed.historyResetAt, en) + '.');
   const events = feed.events.filter(event => event && Object.hasOwn(KINDS, event.kind) && event.fund && event.after)
     .slice(-12).reverse();
-  parts.push(`${events.length} observations affichées sur ${feed.events.length} conservées ici (100 au maximum).`);
+  parts.push(en ? `Showing ${events.length} of ${feed.events.length} entries stored here (up to 100).` : `${events.length} observations affichées sur ${feed.events.length} conservées ici (100 au maximum).`);
   status.textContent = parts.join(' ');
-  if (!events.length) list.append(element('p', 'Aucune observation disponible dans cette fenêtre.'));
+  if (!events.length) list.append(element('p', t('Aucune observation disponible dans cette fenêtre.', 'There are no entries for this period.')));
   for (const event of events) {
     const detail = element('details', null, 'filing-event');
-    detail.append(element('summary', `${event.fund.label} · ${KINDS[event.kind]} · positions au ${event.report_date}`));
+    detail.append(element('summary', `${event.fund.label} · ${kinds[event.kind]} · ${t('positions au', 'holdings as of')} ${event.report_date}`));
     const content = element('div', null, 'filing-event-content');
-    content.append(element('p', `Avant : ${stateSummary(event.before)}`));
-    content.append(element('p', `Après : ${stateSummary(event.after)}`));
+    content.append(element('p', t('Avant : ', 'Before: ') + stateSummary(event.before, en)));
+    content.append(element('p', t('Après : ', 'After: ') + stateSummary(event.after, en)));
     if (Array.isArray(event.changed_fields) && event.changed_fields.includes('holdings_hash')) {
-      content.append(element('p', 'Le contenu des positions ou leurs identifiants a changé.'));
+      content.append(element('p', t('Le contenu des positions ou leurs identifiants a changé.', 'The holdings or their identifiers have changed.')));
     }
     const amendment = event.after.amendment_type;
     if (amendment === 'NEW HOLDINGS' || amendment === 'RESTATEMENT') {
       content.append(element('p', amendment === 'NEW HOLDINGS'
-        ? 'NEW HOLDINGS : ajout de lignes à la déclaration du trimestre.'
-        : 'RESTATEMENT : remplacement de la déclaration du trimestre.'));
+        ? t('NEW HOLDINGS : ajout de lignes à la déclaration du trimestre.', 'NEW HOLDINGS adds positions to the quarterly filing.')
+        : t('RESTATEMENT : remplacement de la déclaration du trimestre.', 'RESTATEMENT replaces the quarterly filing.')));
     }
-    content.append(element('p', `Publication SEC : ${event.after.published_on} (précision au jour). Observé par 13FLOW : ${timestamp(event.recorded_at)}. Reçu par l0g : ${timestamp(event.firstSeenAt)}.`, 'text-muted'));
-    const sources = element('p', 'Sources du nouvel état : ');
+    content.append(element('p', en
+      ? `SEC publication date: ${event.after.published_on} (day only). Recorded by 13FLOW: ${timestamp(event.recorded_at, en)}. Received by l0g: ${timestamp(event.firstSeenAt, en)} (Paris time).`
+      : `Publication SEC : ${event.after.published_on} (précision au jour). Observé par 13FLOW : ${timestamp(event.recorded_at)}. Reçu par l0g : ${timestamp(event.firstSeenAt)}.`, 'text-muted'));
+    const sources = element('p', t('Sources du nouvel état : ', 'Sources for the updated figures: '));
     for (const source of (Array.isArray(event.after.sources) ? event.after.sources : []).slice(0, 100)) {
       const url = secSourceUrl(event.fund.cik, source);
       if (!url) continue;

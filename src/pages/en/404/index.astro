@@ -1,0 +1,46 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import '../../../styles/404-page.css';
+import SearchForm from '../../../components/SearchForm.astro';
+
+const destinations = [
+  { href: '/en/', label: 'Home', description: 'Read the latest analysis.' },
+  { href: '/en/subjects/', label: 'Topics', description: 'Browse investigations by subject.' },
+  { href: '/en/guides/', label: 'Guides', description: 'Learn how to read and check economic and financial data.' },
+];
+---
+
+<EnglishGuidesLayout
+  title="Page unavailable"
+  description="Search l0g for the page you need or browse the latest analysis, topics and guides."
+  robots="noindex,follow"
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/404.html', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/404/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/404.html', Astro.site).toString() },
+  ]}
+>
+  <div class="service-404">
+  <section class="not-found rise" data-pagefind-ignore>
+    <p class="error-code font-display glow" aria-hidden="true">404</p>
+    <p class="mono-label glow" style="color: var(--color-signal)">// page not found</p>
+    <h1 class="not-found-title font-display glow">Find a page on l0g</h1>
+    <p class="not-found-lede">
+      The page may have moved or been removed. Search l0g or browse the topics and guides below.
+    </p>
+
+    <div class="not-found-search">
+      <SearchForm lang="en" />
+    </div>
+
+    <nav class="not-found-grid" aria-label="Keep exploring">
+      {destinations.map((destination) => (
+        <a class="not-found-card" href={destination.href}>
+          <span>{destination.label}</span>
+          <small>{destination.description}</small>
+        </a>
+      ))}
+    </nav>
+  </section>
+  </div>
+</EnglishGuidesLayout>

@@ -6,6 +6,7 @@ import { buildDate } from '../lib/build-clock.mjs';
 import CspMeta from '../components/CspMeta.astro';
 import SearchMetadata from '../components/SearchMetadata.astro';
 import pagefindInitUrl from '../scripts/pagefind-init.js?url';
+import { editionPath } from '../lib/edition-links.ts';
 import EnglishNavigation from '../components/EnglishNavigation.astro';
 import EnglishFooter from '../components/EnglishFooter.astro';
 import { authorEntity, organizationEntity, websiteEntity } from '../config/entities.ts';
@@ -74,6 +75,7 @@ const siteJsonLd = {
 <html lang="en" data-theme="dark">
   <head>
     {ogType === 'article' && <link rel="stylesheet" href="/styles/article-sources-v1.css" />}
+    <link rel="stylesheet" href="/styles/english-navigation-v1.css" />
     <link rel="stylesheet" href="/styles/english-footer-v1.css" />
     <meta charset="utf-8" />
     <CspMeta />
@@ -133,7 +135,7 @@ const siteJsonLd = {
     <div class="topbar" aria-hidden="true"></div>
     <div class="en-backdrop" aria-hidden="true"></div>
     <div class="mx-auto max-w-6xl px-5 py-7 sm:py-9">
-      <EnglishNavigation path={Astro.url.pathname} compact={compactNavigation} />
+      <EnglishNavigation path={Astro.url.pathname} compact={compactNavigation} frenchPath={editionPath(alternateLinks, 'fr', Astro.site)} />
 
       <main id="main-content" tabindex="-1" class="min-w-0 py-8">
         {/^\/en\/publications\/[a-z0-9-]+\/$/.test(Astro.url.pathname) && <PublicationProgress lang="en" />}
@@ -142,7 +144,7 @@ const siteJsonLd = {
       {Astro.url.pathname.startsWith('/en/search') && <script src={pagefindInitUrl} defer is:inline></script>}
     </div>
 
-    <EnglishFooter path={Astro.url.pathname} year={year} />
+    <EnglishFooter path={Astro.url.pathname} year={year} frenchPath={editionPath(alternateLinks, 'fr', Astro.site)} />
     <QuickSearch />
   </body>
 </html>

@@ -26,7 +26,7 @@ const jsonLd = {
   ogTitle="Le commerce de nos traces : les six analyses réunies en livre"
   description={book.description} lang="fr" ogLocale="fr_FR" sidebar={false}
   ogImage={book.social} ogImageAlt="Couverture du Commerce de nos traces : un profil en plaques de verre relié à des fichiers"
-  alternateLinks={[{ hreflang: 'fr', href: pageUrl }, { hreflang: 'x-default', href: pageUrl }]}>
+  alternateLinks={[{ hreflang: 'fr', href: pageUrl }, { hreflang: 'en', href: 'https://l0g.fr/en/publications/the-trade-in-personal-data/' }, { hreflang: 'x-default', href: pageUrl }]}>
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
   <article class="traces-book rise" data-pagefind-body>
     <section class="book-hero" aria-labelledby="book-title">
@@ -44,6 +44,7 @@ const jsonLd = {
         <h1 id="book-title">Le commerce <span>de nos traces</span></h1>
         <p class="hero-deck">{book.subtitle}.</p>
         <p class="hero-lede">Qui finance la collecte ? Comment une observation devient-elle un profil, puis un produit ? Qui achète cet accès, et combien de temps les copies subsistent-elles ? Six analyses suivent les données à travers les contrats, les fichiers et les règles qui organisent leur commerce.</p>
+        <p><a lang="en" hreflang="en" href="/en/publications/the-trade-in-personal-data/">Read in English <span aria-hidden="true">↗</span></a></p>
         <div class="hero-actions">
           <a class="download-action" href={book.epub} download>Télécharger l’EPUB <small>Gratuit · {size}</small></a>
           <a class="contents-action" href="#sommaire">Parcourir les six chapitres <span aria-hidden="true">↓</span></a>

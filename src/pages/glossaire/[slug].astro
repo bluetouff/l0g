@@ -297,7 +297,7 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     <div class="term-actions" data-pagefind-ignore>
       {entry.guide && <a class="term-action" href={entry.guide}>Lire le guide complet</a>}
       <a class="term-action ghost" href="/glossaire/">Retour au glossaire</a>
-      {englishUrl && <a class="term-action ghost" href={englishUrl} hreflang="en">Read this fiche in English</a>}
+      {englishUrl && <a class="term-action ghost" href={englishUrl} hreflang="en">Read in English</a>}
     </div>
 
     <CitationBox title={title} url={canonical} kind={reference ? 'fiche de référence' : 'définition'} updated={reference?.updatedIso ?? glossaryUpdatedIso} />

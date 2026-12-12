@@ -1,7 +1,7 @@
 ---
-title: "Collateral and rehypothecation: one security, several owners, and the keystone of the whole plumbing"
+title: "How a single Treasury bond can back several loans"
 seoTitle: "Rehypothecation: how collateral chains multiply | l0g"
-description: "A Treasury can support several loans as collateral is reused across repo and shadow banking. See how velocity creates liquidity and freeze risk."
+description: "Rehypothecation lets dealers reuse collateral in repo markets. Follow a Treasury from one loan to the next and see how a default can freeze funding."
 pubDate: 2026-07-13T14:52:00+02:00
 updatedDate: 2026-07-13T14:52:00+02:00
 tags: ["macro", "markets", "liquidity", "central banks"]
@@ -13,13 +13,13 @@ draft: false
 sourceArticle: "collateral-rehypothecation-cle-de-voute"
 sourceUpdatedDate: 2026-06-27
 ---
-*At the close of this series on the plumbing of the dollar, one mechanism remains to be exposed, the one hiding beneath all the others. [Repo](/en/analysis/repo-the-liquidity-factory/), the [basis trade](/en/glossary/basis-trade/), [shadow banking](/en/analysis/shadow-banking-nonbank-intermediation/), [eurodollars](/en/analysis/eurodollars-the-offshore-dollar/) and the [cross-currency basis](/en/analysis/the-cross-currency-basis/) all rest on one idea: a security pledged as collateral does not sleep, it immediately goes off to back another loan. This reuse, rehypothecation, turns a finite stock of Treasury bonds into a far larger volume of funding. Collateral is the oil of the financial engine, and its circulation is the keystone of the whole edifice.*
+*How many loans can a single Treasury bond support? [Repo](/en/analysis/repo-the-liquidity-factory/), the [basis trade](/en/glossary/basis-trade/), [shadow banking](/en/analysis/shadow-banking-nonbank-intermediation/), [eurodollars](/en/analysis/eurodollars-the-offshore-dollar/) and the [cross-currency basis](/en/analysis/the-cross-currency-basis/) all depend in part on the ability to reuse collateral. When the contract permits, the institution receiving a Treasury can pledge it again to borrow elsewhere. This practice, known as rehypothecation, helps explain how a limited stock of securities can support a much larger volume of lending.*
 
-[Rehypothecation](https://www.federalreserve.gov/econres/notes/feds-notes/ins-and-outs-of-collateral-re-use-20181221.html) is the right, for whoever receives a security as collateral, to pledge it themselves as collateral for another obligation. A hedge fund hands a Treasury bond to its broker to borrow, the broker reuses that same bond to fund itself with a money market fund, which can in turn mobilise it elsewhere. The security has not changed economic owner, but it now backs several superimposed claims. This is how collateral chains form, through the securities-financing transactions that are [repo](/en/glossary/repo/) and securities lending.
+[Rehypothecation](https://www.federalreserve.gov/econres/notes/feds-notes/ins-and-outs-of-collateral-re-use-20181221.html) can start with a hedge fund borrowing from its broker against a Treasury bond. The broker then uses the same bond to borrow from a money market fund. Depending on the terms, that fund may also be able to reuse it. The hedge fund retains its economic exposure to the bond, which now backs several claims. Chains like this arise in [repo](/en/glossary/repo/) and securities lending.
 
 ## Collateral velocity
 
-The reference work is Manmohan Singh's, at the IMF, who proposed measuring this phenomenon through a velocity, on the model of the velocity of money. Collateral velocity is the ratio of the total volume of collateral received by the major intermediaries to the original collateral supplied by primary holders, hedge funds, pension funds, insurers, official accounts. At the end of 2007, ten to fifteen banks at the core of the global plumbing received close to $10 trillion of collateral, for a velocity on the order of **3**. In other words, each unit of source collateral backed on average three obligations. The Fed formalised a close measure, the collateral multiplier, analogous to the money multiplier.
+Manmohan Singh at the IMF borrowed an idea from monetary economics to measure how often a security changes hands. He divided the total value of collateral received by major intermediaries by the value originally supplied by hedge funds, pension funds, insurers and official institutions. At the end of 2007, ten to fifteen large banks received close to $10 trillion in collateral. The resulting ratio, known as collateral velocity, was about **3**. Each unit of collateral backed three obligations on average. The Fed developed a similar measure called the collateral multiplier.
 
 <figure class="infographic">
 <svg viewBox="0 0 720 300" role="img" aria-label="Rehypothecation chain: the same security backs several successive loans" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -47,11 +47,11 @@ The reference work is Manmohan Singh's, at the IMF, who proposed measuring this 
 <figcaption>The same security, pledged then re-pledged along a chain, backs several loans at once. Collateral velocity relates secured obligations to original collateral. Sources: IMF (Manmohan Singh), Federal Reserve.</figcaption>
 </figure>
 
-## When the lubrication seizes
+## When collateral stops circulating
 
-This circulation is not neutral for overall liquidity. After Lehman's collapse, two things happened at once: available source collateral fell, and velocity dropped. The combined effect, per the IMF, amounts to a contraction of collateral in circulation on the order of $4 to $5 trillion. Post-crisis regulations, by requiring the big banks to cut leverage and strengthen capital, shrank the balance-sheet space dealers devoted to circulating collateral. Less balance-sheet space, less reuse, less lubrication.
+After Lehman collapsed, investors supplied less collateral and dealers reused it less often. The IMF estimates that the two effects together took $4 to $5 trillion in collateral out of circulation. As tighter rules forced large banks to cut leverage and hold more capital, dealers had less room on their balance sheets to finance these trades.
 
-The move is not one-way. As central banks shrank their balance sheets, freeing space at dealers, collateral reuse turned back up. It is the same parameter, intermediaries' balance-sheet space, that governs repo, the basis trade and the cross-currency basis. Collateral and the bank balance sheet are the two scarce resources around which the whole system turns.
+Reuse picked up again as central banks reduced their holdings and dealers regained some of that capacity. The amount of business dealers can take on also affects repo rates, the basis trade and the cost of borrowing dollars through currency swaps.
 
 <figure class="infographic">
 <svg viewBox="0 0 720 290" role="img" aria-label="Collateral velocity by regime: before 2008, after Lehman, after balance-sheet tightening" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -71,15 +71,15 @@ The move is not one-way. As central banks shrank their balance sheets, freeing s
 <figcaption>Collateral reuse fell after 2008 under regulatory balance-sheet constraints, then turned back up as central banks reduced their footprint. Source: IMF (Singh), work on collateral velocity.</figcaption>
 </figure>
 
-## The hidden risk: chains that freeze
+## Who can claim the bond after a default?
 
-Rehypothecation creates liquidity, but it also creates a particular fragility. Along a chain, the same security appears as an asset and as collateral at several points at once. If one link defaults, everyone downstream discovers that their collateral is immobilised or contested. That is what happened in 2008, when broker clients saw their rehypothecated collateral frozen in the bankruptcy, and again in 2011 in the collapse of a broker that had reused client assets. Long chains maximise liquidity in calm times, and destroy it at a stroke in a crisis.
+A default anywhere along the chain can leave several firms waiting for the same bond. In 2008, clients of a failed broker lost access to collateral the broker had pledged elsewhere while the bankruptcy proceedings ran their course. In 2011, another broker collapsed after reusing client assets. Each extra link that makes borrowing easier in normal times gives a default another route to spread.
 
-Add a measurement problem, central for this journal. Because the same security is counted in several places, the system's real leverage is higher than it looks, and hard to reconstruct. Financial-stability statistics often include neither pledged collateral nor its reuse, so the supervisor sees a stock, not the cascade of claims it backs.
+Regulators face a counting problem. A single bond can appear on several firms’ books, while financial stability statistics often omit information on who pledged it and who reused it. That makes it hard to reconstruct the full extent of borrowing against the bond.
 
-## The keystone
+## Why dealers matter across markets
 
-Everything meets here. Repo is the operation by which collateral circulates. The basis trade stacks several floors of it with leverage. Shadow banking makes it its fuel outside the banks. Eurodollars extend the mechanism to the offshore layer of the dollar. And the cross-currency basis displays its price when access tightens. Beneath each of these markets is the same elementary gesture: a security pledged as collateral, then reused, again and again. The stability of the whole therefore depends on a variable that few dashboards really track, the speed at which a finite stock of Treasury bonds turns into a far larger volume of promises. Making this circulation visible is making measurable the very opacity of the system.
+A repo lets a dealer borrow against a Treasury. A hedge fund can use that financing to build up a large basis trade with little capital of its own. The same financing supports non-bank lenders and reaches offshore dollar markets. When access to dollars tightens, the effects can show up in the cross-currency basis. To judge how much funding the Treasury market can support, it helps to know how often dealers can put each bond back to work.
 
 ---
 

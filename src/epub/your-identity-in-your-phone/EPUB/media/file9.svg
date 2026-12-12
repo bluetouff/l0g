@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 760" width="100%" role="img" aria-labelledby="privacy-en-title privacy-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
+<title id="privacy-en-title">ANONYMOUS TO WHOM?</title>
+<desc id="privacy-en-desc">Four distinct properties of the French age proof</desc>
+<rect x="1" y="1" width="358" height="758" rx="16" fill="#0c0d10" stroke="#2b3038"/>
+<text x="18" y="42" fill="#f5f6f8" font-size="15" font-weight="700">ANONYMOUS TO WHOM?</text>
+<text x="18" y="64" fill="#8b909b" font-size="8.5">Minimised data are not automatically untraceable</text>
+<rect x="16" y="92" width="328" height="126" rx="12" fill="#10211f" stroke="#5eead4"/>
+<text x="32" y="120" fill="#5eead4" font-size="10.5" font-weight="700">VERIFIER</text>
+<text x="32" y="146" fill="#f5f6f8" font-size="9.5">Receives only the required threshold</text>
+<text x="32" y="168" fill="#aeb4bf" font-size="8.8">Name and full birth date withheld</text>
+<rect x="32" y="184" width="104" height="20" rx="5" fill="#17322d"/>
+<text x="84" y="198" text-anchor="middle" fill="#5eead4" font-size="8" font-weight="700">DOCUMENTED</text>
+<rect x="16" y="234" width="328" height="126" rx="12" fill="#141a28" stroke="#7aa2f7"/>
+<text x="32" y="262" fill="#7aa2f7" font-size="10.5" font-weight="700">ISSUER</text>
+<text x="32" y="288" fill="#f5f6f8" font-size="9.5">Does it know which service uses the proof?</text>
+<text x="32" y="310" fill="#aeb4bf" font-size="8.8">The public answer is not precise enough</text>
+<rect x="32" y="326" width="104" height="20" rx="5" fill="#20263a"/>
+<text x="84" y="340" text-anchor="middle" fill="#7aa2f7" font-size="8" font-weight="700">UNKNOWN</text>
+<rect x="16" y="376" width="328" height="126" rx="12" fill="#1b1b14" stroke="#f5b13d"/>
+<text x="32" y="404" fill="#f5b13d" font-size="10.5" font-weight="700">LINKABILITY</text>
+<text x="32" y="430" fill="#f5f6f8" font-size="9.5">Can two proofs be tied to one user?</text>
+<text x="32" y="452" fill="#aeb4bf" font-size="8.8">Format and identifiers not published here</text>
+<rect x="32" y="468" width="104" height="20" rx="5" fill="#322a18"/>
+<text x="84" y="482" text-anchor="middle" fill="#f5b13d" font-size="8" font-weight="700">TO TEST</text>
+<rect x="16" y="518" width="328" height="142" rx="12" fill="#21151c" stroke="#ff85ad"/>
+<text x="32" y="546" fill="#ff85ad" font-size="10.5" font-weight="700">LOGS</text>
+<text x="32" y="572" fill="#f5f6f8" font-size="9.5">Timestamped audit traces, up to 3 years</text>
+<text x="32" y="594" fill="#aeb4bf" font-size="8.8">Fields and recipients not detailed</text>
+<rect x="32" y="616" width="150" height="20" rx="5" fill="#35202b"/>
+<text x="107" y="630" text-anchor="middle" fill="#ff85ad" font-size="8" font-weight="700">DURATION KNOWN</text>
+<rect x="14" y="690" width="332" height="52" rx="8" fill="#15171b" stroke="#3a4049"/>
+<text x="26" y="711" fill="#aeb4bf" font-size="7.8">Minimisation protects the disclosed content.</text>
+<text x="26" y="727" fill="#6f7580" font-size="7.8">Unlinkability requires additional safeguards.</text>
+</svg>

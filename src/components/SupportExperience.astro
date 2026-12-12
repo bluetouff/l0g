@@ -124,7 +124,7 @@ const trust = en ? [
         <p>Un soutien mensuel peut être arrêté depuis les outils de gestion Stripe ou en écrivant à <a href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>.</p>
       </>}
       <div class="boundary-links">
-        <a href="/rgpd/">{en ? 'l0g privacy notice in French' : 'Confidentialité l0g'}</a>
+        <a href={en ? '/en/privacy/' : '/rgpd/'}>{en ? 'l0g privacy notice' : 'Confidentialité l0g'}</a>
         <a href={en ? 'https://stripe.com/privacy' : 'https://stripe.com/fr/privacy'} rel="external nofollow noopener" target="_blank">{en ? 'Stripe privacy policy' : 'Confidentialité Stripe'} <span aria-hidden="true">↗</span></a>
       </div>
     </div>

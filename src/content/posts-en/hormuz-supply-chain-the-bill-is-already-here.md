@@ -10,7 +10,7 @@ sourceArticle: "ormuz-la-chaine-d-approvisionnement-encaisse-la-facture-est-deja
 sourceUpdatedDate: 2026-07-05
 ---
 
-There are two clocks in a [chokepoint](/en/glossary/chokepoint/) crisis, and they do not tick at the same speed. The first is the price clock, financial, which calms the moment a deal is signed. The second is the clock of holds, tanks and quays, physical, which takes months to recover. The mid-June US-Iran agreement, analysed in our [three reopening scenarios](/en/analysis/hormuz-reopens-three-oil-scenarios/), stopped the first. The second keeps running. In early July 2026, the war premium has left the barrel, but the global supply chain is still digesting the largest logistical rupture in its recent history.
+Oil prices can fall as soon as governments agree to reopen a shipping [chokepoint](/en/glossary/chokepoint/). Getting vessels back on schedule and refilling storage tanks can take months. Since the mid-June US-Iran agreement, analysed in our [three reopening scenarios](/en/analysis/hormuz-reopens-three-oil-scenarios/), that gap has been especially clear. By early July 2026 the war premium had largely faded from crude prices, while the disruption was still working its way through supply chains worldwide.
 
 ## A narrow strait, an outsized share of the world
 
@@ -145,7 +145,7 @@ The disaster scenario, that of a total closure prolonged over six months, with t
 
 ## The assessment, on two horizons
 
-Two lessons stand out. In the short term, the gap between the two clocks is the real subject: oil prices have largely erased the conflict premium, falling back from their April peak above $106, but the logistical cost remains inscribed in freight, insurance premiums, European gas and fertiliser. Whoever reads only the [Brent](/en/glossary/brent/) curve will wrongly conclude the crisis is behind us. The mechanics of the oil market and this deceptive reading are detailed in our guide on [reading the oil market](/en/guides/read-oil-market/).
+Oil prices have fallen from their April peak above $106, erasing much of the war premium. Judging the recovery by [Brent](/en/glossary/brent/) alone would overlook the extra costs that importers still face in freight, insurance, European gas and fertiliser. Our guide to [reading the oil market](/en/guides/read-oil-market/) explains why crude prices tell only part of the story.
 
 Over the longer term, Hormuz recalls an uncomfortable truth about globalisation: its productivity rests on a handful of chokepoints, none of which has a genuine substitute. Concentrating a fifth of oil, a fifth of gas and a third of agricultural inputs in a channel a few kilometres wide creates a formidable efficiency in normal times and an equally formidable fragility in times of crisis. The ceasefire stopped the bleeding. It did not close the wound, and above all it did not make the system less vulnerable to the next shock.
 

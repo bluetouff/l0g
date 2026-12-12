@@ -1,0 +1,196 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import '../../../styles/data-page.css';
+import { serializeInlineScriptData } from '../../../lib/security.ts';
+import { publicDataIndex } from '../../../lib/public-data-index.ts';
+import PageHero from '../../../components/PageHero.astro';
+import CollectionFilter from '../../../components/CollectionFilter.astro';
+import TrustBar from '../../../components/TrustBar.astro';
+import { glossaryEntries } from '../../../config/glossary.ts';
+import { methodologyPages } from '../../../config/methodology.ts';
+import { AGENT_VERSION } from '../../../config/agent-contract.mjs';
+import { datasetCreatorEntity } from '../../../config/entities.ts';
+
+const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
+const { datasets, producerDated, preview, files, posts, guides, postsEn, guidesEn } = await publicDataIndex(true);
+
+function bytes(n: number | null) {
+  if (n == null) return 'n/a';
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KiB`;
+  return `${(n / 1024 / 1024).toFixed(1)} MiB`;
+}
+
+function dateInParis(value?: string | Date | null) {
+  if (!value) return 'n/a';
+  const d = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(d.getTime())) return 'n/a';
+  return d.toLocaleString('en-GB', {
+    day: '2-digit',
+    month: 'short',
+    year: 'numeric',
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Europe/Paris',
+  });
+}
+
+const trustItems = [
+  { label: 'Open CORS', href: '/en/api/' },
+  { label: 'CC BY 4.0 licence', href: '/en/editorial-protocol/' },
+  { label: 'Static site', href: '/en/status/' },
+  { label: `Agent Surface v${AGENT_VERSION}`, href: '/en/agent-surface/' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${site}/en/data/#datasets`,
+  name: 'Public data from l0g',
+  description:
+    'Download public datasets, API responses and machine-readable content. Check the licence, publication schedule and age of the data.',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  publisher: { '@id': `${site}/#org` },
+  mainEntity: datasets.map((dataset) => ({
+    '@type': 'Dataset',
+    name: dataset.label,
+    description: dataset.role,
+    encodingFormat: dataset.format,
+    url: `${site}${dataset.href}`,
+    dateModified: producerDated.has(dataset.label) ? dataset.updated?.toISOString() : undefined,
+    isAccessibleForFree: true,
+    license: 'https://creativecommons.org/licenses/by/4.0/',
+    creator: datasetCreatorEntity,
+  })),
+};
+---
+
+<EnglishGuidesLayout
+  title="Public data and downloads"
+  description="Download l0g risk indicators, historical observations, source lists, search indexes and publication records. Check file formats, update dates and licensing."
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/donnees/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/data/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/donnees/', Astro.site).toString() },
+  ]}
+>
+  <div class="service-data">
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
+
+  <article class="data-page rise" data-pagefind-body>
+    <PageHero index="08" kicker="open data" title="Public data" highlight="to explore and cite"
+      description="Download historical readings, publications and sources. Check the format and origin of each file, along with limits on reuse. All times are in Paris time."
+      glyph="source" stats={[{value:datasets.length,label:'files documented'},{value:'JSON · CSV · NDJSON',label:'open formats'}]}>
+      <TrustBar items={trustItems} ariaLabel="Access and licensing" />
+    </PageHero>
+
+    <section class="data-section" id="jeux-de-donnees" data-filter-collection>
+      <CollectionFilter lang="en" label="Find a dataset" placeholder="History, debt, sources, CSV…" />
+      <h2 class="data-section-title">Datasets</h2>
+
+      <p class="mono-label glow">// directory</p>
+      <div class="dataset-grid">
+        {datasets.map((dataset) => (
+          <article class="dataset-card" data-filter-card data-filter-text={[dataset.title,dataset.label,dataset.format,dataset.role].join(' ')}>
+            <span class="dataset-top"><span class="dataset-format">{dataset.format}</span><span>{dataset.count}</span></span>
+            <h3><a href={dataset.href}>{dataset.title}</a></h3>
+            <p class="dataset-role">{dataset.role}</p>
+            <details class="dataset-detail"><summary>Contents and dates</summary>
+              <dl><div><dt>File</dt><dd><code>{dataset.label}</code></dd></div><div><dt>{producerDated.has(dataset.label)?'Date supplied by the publisher':'Catalogue generated'}</dt><dd>{dataset.updated?<time datetime={dataset.updated.toISOString()}>{dateInParis(dataset.updated)}</time>:'Timestamp unavailable'}</dd></div></dl>
+              {!producerDated.has(dataset.label)&&<p>This timestamp applies to the catalogue. Individual records carry their own observation and publication dates.</p>}
+              {dataset.label==='risk.json'&&(preview?<><p>Sample from the file in this build. Each value retains its original scale and source date.</p><pre><code>{preview}</code></pre></>:<p>No sample is available in this build.</p>)}
+            </details>
+            <a class="dataset-open" href={dataset.href}>Open file <span aria-hidden="true">↗</span></a>
+          </article>
+        ))}
+      </div>
+    </section>
+
+    <section class="data-section split" id="fichiers-et-corpus">
+      <div>
+        <p class="mono-label glow">// published files</p>
+        <div class="file-list">
+          {files.map((file) => (
+            <div class="file-row">
+              <span class={`file-dot ${file.ok ? 'ok' : 'warn'}`} aria-hidden="true"></span>
+              <code>{file.rel.replace('public/', '/')}</code>
+              <span>{file.ok ? bytes(file.size) : 'unavailable'}</span>
+              <time datetime={file.mtime?.toISOString()}>{file.mtime ? dateInParis(file.mtime) : 'n/a'}</time>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div>
+        <p class="mono-label glow">// coverage</p>
+        <div class="corpus-box">
+          <div><span>articles FR / EN</span><strong>{posts.length} / {postsEn.length}</strong></div>
+          <div><span>guides FR / EN</span><strong>{guides.length} / {guidesEn.length}</strong></div>
+          <div><span>methods</span><strong>{methodologyPages.length}</strong></div>
+          <div><span>glossary entries</span><strong>{glossaryEntries.length}</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="data-section">
+      <h2 class="data-section-title" id="acces-machine">API and automated access</h2>
+      <div class="access-grid">
+        <a href="/en/press-resources/" class="access-link"><span>PRESS</span><strong>charts and data to cite</strong></a>
+        <a href="/en/series/" class="access-link"><span>DATASET</span><strong>named and versioned series</strong></a>
+        <a href="/en/api/" class="access-link"><span>API</span><strong>API documentation</strong></a>
+        <a href="/en/agents/" class="access-link"><span>AGENTS</span><strong>user guide</strong></a>
+        <a href="/en/agent-surface/" class="access-link"><span>M2M</span><strong>Agent Surface v{AGENT_VERSION}</strong></a>
+        <a href="/agents.json" class="access-link"><span>JSON</span><strong>agent manifest</strong></a>
+        <a href="/openapi.json" class="access-link"><span>OPENAPI</span><strong>API specification</strong></a>
+        <a href="/api/v1/catalog.json" class="access-link"><span>JSON</span><strong>full catalogue</strong></a>
+        <a href="/api/v1/search-index.json" class="access-link"><span>JSON</span><strong>shared bilingual index</strong></a>
+        <a href="/llms-full-en.txt" class="access-link"><span>TEXT</span><strong>English text collection</strong></a>
+        <a href="/api/v1/claims.json" class="access-link"><span>JSON</span><strong>claims and references</strong></a>
+        <a href="/api/v1/evidence-graph.json" class="access-link"><span>JSON</span><strong>evidence graph</strong></a>
+        <a href="/api/v1/catalog.ndjson" class="access-link"><span>NDJSON</span><strong>catalogue stream</strong></a>
+        <a href="/api/v1/claims.ndjson" class="access-link"><span>NDJSON</span><strong>claims stream</strong></a>
+        <a href="/api/v1/evidence-graph.ndjson" class="access-link"><span>NDJSON</span><strong>graph stream</strong></a>
+        <a href="/api/v1/sources.json" class="access-link"><span>JSON</span><strong>sources cited</strong></a>
+        <a href="/api/v1/freshness.json" class="access-link"><span>JSON</span><strong>coverage and updates</strong></a>
+        <a href="/api/v1/integrity.json" class="access-link"><span>JSON</span><strong>verify snapshots</strong></a>
+        <a href="/api/v1/changes.json" class="access-link"><span>JSON</span><strong>publication changes</strong></a>
+        <a href="/api/v1/changes.ndjson" class="access-link"><span>NDJSON</span><strong>changes stream</strong></a>
+        <a href="/api/v1/risk-diff.json" class="access-link"><span>JSON</span><strong>risk diff</strong></a>
+        <a href="/en/risk-diff/" class="access-link"><span>HTML</span><strong>changes in risk</strong></a>
+        <a href="/api/v1/black-box.json" class="access-link"><span>JSON</span><strong>black box recorder</strong></a>
+        <a href="/en/black-box/" class="access-link"><span>HTML</span><strong>point-in-time replay</strong></a>
+        <a href="/en/mcp/" class="access-link"><span>MCP</span><strong>agent tools</strong></a>
+        <a href="/en/backtests/" class="access-link"><span>HTML</span><strong>public backtests</strong></a>
+        <a href="/api/v1/signals/current.json" class="access-link"><span>JSON</span><strong>current indicators</strong></a>
+        <a href="/api/v1/signals/history.json" class="access-link"><span>JSON</span><strong>indicator history</strong></a>
+        <a href="/api/v1/signals/history.ndjson" class="access-link"><span>NDJSON</span><strong>history stream</strong></a>
+        <a href="/api/v1/signals/history.csv" class="access-link"><span>CSV</span><strong>history table</strong></a>
+        <a href="/api/v1/signals/schema.json" class="access-link"><span>JSON</span><strong>record schema</strong></a>
+        <a href="/llms.txt" class="access-link"><span>TXT</span><strong>directory for agents</strong></a>
+        <a href="/llms-full.txt" class="access-link"><span>TXT</span><strong>full text collection</strong></a>
+        <a href="/en/rss.xml" class="access-link"><span>RSS</span><strong>English articles</strong></a>
+        <a href="/api/v1/risk.xml" class="access-link"><span>ATOM</span><strong>risk changes</strong></a>
+      </div>
+    </section>
+
+    <section class="data-section split">
+      <div class="note-block">
+        <h2 class="data-section-title" id="licence">Licensing and reuse</h2>
+        <p>
+          You may reuse public l0g content and data under CC BY 4.0 with credit to <strong>l0g.fr</strong>. External sources retain their own terms. The MIT licence covers code, tests and schemas. The repository contains the{' '}
+          <a class="link-term" href="https://github.com/bluetouff/l0g/blob/main/LICENSE" target="_blank" rel="noopener">full licence terms</a>{' '}
+          and citation metadata.
+        </p>
+      </div>
+      <div class="note-block">
+        <p class="mono-label glow">// timing</p>
+        <p>
+          A snapshot shows the latest available release. Check the <code>updated</code> field for its timestamp, as the figures may have changed since publication.
+        </p>
+      </div>
+    </section>
+  </article>
+  </div>
+</EnglishGuidesLayout>

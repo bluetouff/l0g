@@ -1,7 +1,7 @@
 ---
-title: "The basis trade: at its highest per the Fed, moribund per the market"
+title: "The Fed put the Treasury basis trade at $830bn. Why are returns shrinking?"
 seoTitle: "Treasury basis trade: $830bn as returns shrink | l0g"
-description: "The Fed estimates an $830bn basis trade, nearly twice its 2020 peak. Repo costs and mandatory clearing can weaken returns while leverage stays high."
+description: "A Fed study estimated hedge funds’ September 2025 basis trades at $830bn, nearly twice the 2020 peak. Higher repo costs can squeeze returns even while positions remain large."
 pubDate: 2026-07-14T11:12:00+02:00
 updatedDate: 2026-07-14T11:12:00+02:00
 tags: ["macro", "markets", "central banks", "regulation", "liquidity"]
@@ -9,17 +9,17 @@ draft: false
 sourceArticle: "basis-trade-fed-radiographie-pari-record"
 sourceUpdatedDate: 2026-07-10
 ---
-*On 22 June 2026, a Federal Reserve note X-rayed the hedge funds' Treasury book: $4 trillion of gross exposure, including a [basis trade](/en/glossary/basis-trade/) estimated at $830 billion, nearly double its 2020 peak. Three weeks earlier, the specialist press was announcing the slow death of that same arbitrage, rendered barely profitable. A trade at its peak and out of breath at the same time: the paradox deserves decoding.*
+*On 22 June 2026, the Federal Reserve put hedge funds’ gross exposure to US Treasuries at $4 trillion. The [basis trade](/en/glossary/basis-trade/) alone accounted for an estimated $830 billion, nearly double its 2020 peak. Yet three weeks earlier, traders were telling the financial press they could barely make money on it. The two reports measure different things.*
 
-The basis trade is one of those invisible cogs we only talk about when it breaks. It contributed to the Treasury-market panic of March 2020, when the Fed had to buy hundreds of billions of dollars of debt to restore order. Since then, regulators and central bankers watch it. We described its mechanics in our reference piece, [the basis trade at the heart of US debt](/en/analysis/the-treasury-basis-trade/). What is new is the quantified snapshot the Fed has just delivered, and the tension between what its data say and what the market says.
+In March 2020, funds unwinding these trades helped fuel a panic in the Treasury market. The Fed bought hundreds of billions of dollars’ worth of securities to restore order. We explained how the trade works in [our earlier analysis](/en/analysis/the-treasury-basis-trade/). The Fed’s new figures help gauge how much selling pressure another rush for the exits could generate.
 
-## The bet, in brief
+## How hedge funds earn the spread
 
-Let us recall the idea in one sentence. The price of a cash Treasury bond and that of its futures contract diverge slightly. A fund buys the security in cash, sells the future, and pockets the gap, the basis, at expiry. The gap is tiny, a few basis points, so it is amplified by leverage of 15 to 20 times, obtained by financing the purchase on the [repo](/en/glossary/repo/) market, where cash is borrowed overnight against the security as collateral. The trade earns a steady income as long as funding stays cheap and volatility contained. It becomes dangerous when these two conditions reverse at the same time.
+A fund buys a Treasury in the cash market and sells a futures contract on it. The fund hopes to profit as the two prices converge at expiry. The gap, or basis, is often only a few basis points. Funds use leverage of 15 to 20 times to amplify their returns, borrowing overnight in the [repo](/en/glossary/repo/) market against the bond itself. A rise in funding costs can quickly wipe out the profit, especially if prices also become more volatile.
 
-## The Fed's X-ray
+## The Fed’s September 2025 figures
 
-The note, signed by economist Phillip Monin, breaks down for the first time with this precision the $2.4 trillion of hedge funds' long Treasury positions, as of September 2025. The basis trade is its first brick: about $830 billion, or 35% of these long positions. Then come matched-maturity positions ($395 billion), curve-steepness bets ($375 billion) and swap-spread arbitrage ($305 billion).
+Fed economist Phillip Monin examined the $2.4 trillion in long Treasury positions that hedge funds held in September 2025. The largest share went to the basis trade, about $830 billion or 35% of those positions. Other strategies included matched-maturity positions ($395 billion), bets on the slope of the yield curve ($375 billion) and swap-spread arbitrage ($305 billion).
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 320" role="img" aria-label="Decomposition of hedge funds' long Treasury positions by strategy" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -49,15 +49,15 @@ The note, signed by economist Phillip Monin, breaks down for the first time with
 
 Two figures give the measure of the phenomenon. The basis trade is today nearly double its early-2020 peak, the one that preceded the liquidity crisis. And hedge funds now hold about 8.5% of all US debt in private hands, against 4.5% in early 2023. A player that was a twentieth of the market now weighs nearly an eleventh.
 
-## The moribund-basis paradox
+## Why returns have shrunk
 
-Here is the tension. At the very moment the Fed documents this record, practitioners bury the trade. Per [Risk.net](https://www.risk.net/markets/7963653/treasury-basis-trade-loses-its-allure-as-returns-shrink), the basis has lost its allure: spreads become too tight, under the inflow of capital that chases them, and a repo funding cost that has risen. As a result, the trade's net income, the gap between what it earns and what its funding costs, has thinned to the point that many managers consider the operation finished.
+As more funds chased the same opportunity, the price gap narrowed. At the same time, borrowing in the repo market became more expensive. According to [Risk.net](https://www.risk.net/markets/7963653/treasury-basis-trade-loses-its-allure-as-returns-shrink), many managers now see little point in putting on new trades.
 
-The two observations contradict each other only in appearance. Size measures a stock of positions accumulated over years; profitability measures the flow they generate today. A trade can be both enormous and barely remunerative: it is even the most uncomfortable situation, the one where massive positions earn almost nothing, and where the slightest setback tips the balance toward the exit. An arbitrage that no longer pays is an arbitrage one is tempted to unwind, and an unwind at this scale is never done quietly.
+The Fed measured the positions funds had already built up. Traders were describing the returns they could earn today after paying for funding. Even a small increase in borrowing costs could persuade many of them to close a position that barely breaks even.
 
-## Why the concentration worries
+## Fifty funds hold most of the risk
 
-Because the real fragility is not size alone, it is concentration. The Fed note says it plainly: the 50 largest funds carry about 90% of these exposures, and the combination of a large scale, a strong concentration and high leverage creates a potential for systemic stress. When a few players hold the same positions with the same leverage, they tend to sell at the same time.
+The Fed estimates that the 50 largest funds account for about 90% of these exposures. If the same price move forces several highly leveraged funds to sell at once, they may struggle to find buyers.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 300" role="img" aria-label="Scale and concentration of hedge funds' Treasury leverage" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -87,13 +87,13 @@ Because the real fragility is not size alone, it is concentration. The Fed note 
 
 This is not a theoretical worry. In April 2025, swap-spread arbitrage, the basis trade's cousin, saw about $60 billion of positions unwind abruptly in a few sessions, under a volatility spike. Apollo's chief economist, Torsten Slok, warned as early as April 2026: this level of leverage exposes global bond markets to a shock if the positions were forced to unwind. Apollo says it is, moreover, reducing its own risk and building cash.
 
-## Who will buy the debt if the bet retreats
+## Who would buy the Treasuries that funds sell?
 
-A more discreet angle deserves attention. By financing the purchase of cash Treasuries, the basis trade makes hedge funds an important marginal buyer of US debt, at the very moment the Treasury issues record amounts of it. If the arbitrage retreats, for lack of profitability or after a shock, a source of demand disappears from the auctions. The relay is not obvious, and its absence would be paid in higher yields. It is one of the reasons for the awakening of the [term premium](/en/glossary/prime-de-terme/), that extra yield demanded to hold long debt, which we analysed in our piece on [the awakening term premium](/en/analysis/the-return-of-the-term-premium/). The basis trade is not only a stability risk; it is also, by implication, a pillar of financing the federal state.
+Hedge funds provide an important source of extra demand at Treasury auctions just as the US government is issuing record amounts of debt. If funds scale back their purchases, the Treasury may have to offer higher yields to attract other buyers. That could contribute to a rise in the [term premium](/en/glossary/prime-de-terme/), the extra yield investors demand to hold long-term debt. We examined [the return of the term premium](/en/analysis/the-return-of-the-term-premium/) in an earlier article.
 
-## The wildcard of mandatory clearing
+## How mandatory clearing could change costs
 
-A regulatory deadline can reshuffle the cards. The SEC mandates central clearing of Treasury transactions: cash from end December 2026, repo from end June 2027, after a one-year delay granted in 2025. By going through a clearing house like FICC, recently joined by CME, positions gain in transparency and flow netting, but face more systematic margins. For the basis trade, the effect is ambiguous: clearing can make it safer by reducing counterparty risk, or amputate it by raising its funding cost. In both cases, it will not leave it unchanged.
+After a one-year extension in 2025, the SEC’s deadlines for central clearing of eligible Treasury trades fall at the end of December 2026 for cash transactions and the end of June 2027 for repos. Clearing houses such as FICC and new entrant CME can offset trades against one another and make exposures easier to track. They also require firms to post margin more systematically. For funds, the gains from lower counterparty risk may come at the cost of more expensive financing.
 
 ## How the bet can unwind
 
@@ -121,21 +121,21 @@ Three outcomes emerge, to be held as analyst hypotheses and not forecasts.
 <figcaption>From the mildest to the most violent, the three outcomes depend on one variable: the speed at which the bet unwinds. <strong>Scenarios, not forecasts.</strong> l0g reading.</figcaption>
 </figure>
 
-The first is a gentle deflation. The trade no longer earning, funds lighten it gradually, the hedge-fund share of Treasuries recedes, and the arbitrage goes out of fashion without causing a tremor. It is the outcome Risk.net's observation implies: a basis that dies slowly is a basis that does not break.
+A gradual exit would follow naturally from the lower returns reported by Risk.net. Funds could let positions expire and buy fewer Treasuries, giving other investors time to step in.
 
-The second is a reshaping by regulation. The mandatory-clearing timeline transforms the trade's conditions before a market shock does. Depending on the margin setting, the arbitrage contracts, shifts to other players or changes form. The transition itself carries a risk, if it forces position adjustments within a narrow window.
+Regulation could change the trade first. Depending on the margin requirements, mandatory clearing could shrink the market or shift business to other firms. The main risk would come if many funds had to adjust their holdings in the same short period.
 
-The third is the forced unwind, the scenario everyone dreads. A volatility spike, a margin call, a brutal move in yields, and the most leveraged positions unwind in disaster. To meet the margins, funds sell their Treasuries, which pushes yields up, which triggers new margin calls: the March 2020 spiral, bigger. It is not the most probable scenario, but it is the one whose cost would be heaviest, and it is the reason the Fed, the OFR and the FSB keep an eye on it.
+A sharp move in yields could force the most leveraged funds to sell Treasuries to meet margin calls. Those sales could drive yields higher and trigger more calls, repeating the March 2020 spiral on a larger scale. We see this as the most costly of the three outcomes, though less likely than a gradual retreat. It helps explain the attention the Fed, the OFR and the FSB give the trade.
 
-## The serious objections are not lacking
+## How the Fed can ease a funding squeeze
 
-One must guard against catastrophism, and several arguments plead for calm. The basis trade renders a real service: by linking the cash price and the futures price, it maintains the coherence of a $31 trillion market and provides liquidity to [Treasury auctions](/en/glossary/adjudication/). Without it, the US state would finance itself at a slightly higher cost. The Fed also has a net it did not have in 2020, the Standing Repo Facility, a permanent window where [primary dealers](/en/glossary/primary-dealer/) can obtain cash against Treasuries, precisely to prevent a repo drought from degenerating. And a basis trade that deflates on its own, for lack of profitability, reduces the risk instead of increasing it: it is an orderly exit, not a panic.
+By keeping cash and futures prices closely aligned, basis traders support liquidity in a $31 trillion market. Their bids at [Treasury auctions](/en/glossary/adjudication/) also help keep government borrowing costs down. Since 2020 the Fed has added a safeguard. Its Standing Repo Facility allows [primary dealers](/en/glossary/primary-dealer/) to borrow cash against Treasuries when private funding dries up. If lower returns lead funds to cut positions gradually, that too could reduce the risk of a sudden sell-off.
 
-This reassuring reading nonetheless has its blind spots. The Standing Repo Facility has never been tested in a real storm, and nothing guarantees the deflation is slow: a barely profitable trade is a trade hanging by a thread, not a safe trade.
+The facility has yet to face a shock on the scale of March 2020. A small change in costs could still tip many funds into losses at once.
 
-## In sum
+## The pace of selling matters
 
-The Fed note and the market's verdict do not contradict each other: they illuminate two faces of the same object. The basis trade is simultaneously bigger than ever and less remunerative than ever, a massive stock backed by a drying flow. It is an unstable configuration by nature, without being an immediate alarm. The most probable remains a gradual retreat, aided by the clearing timeline. The most costly would be a disorderly unwind, in a debt market already heavy with issuance. Between the two, the deciding variable is not the displayed size, it is the speed at which fifty funds will decide, or be forced, to exit at the same time.
+The Fed’s $830 billion estimate gives a sense of how much debt hedge funds hold in this trade. Shrinking returns explain why they might sell. A gradual retreat looks most likely as clearing deadlines approach. The danger for a Treasury market already absorbing heavy issuance lies in how quickly those fifty funds might choose, or be forced, to exit together.
 
 ## Sources
 

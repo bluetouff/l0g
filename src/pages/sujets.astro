@@ -40,6 +40,10 @@ const topicGlyphs: Record<string, GlyphName> = {
 
 <BaseLayout
   title="Sujets"
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/sujets/', Astro.site).href },
+    { hreflang: 'en', href: new URL('/en/subjects/', Astro.site).href },
+  ]}
   description="Les dossiers de l0g : financement de l’IA, crédit privé, liquidité et repo, Ormuz et pétrole, CLARITY Act, macro, crypto, marchés et politique US."
 >
   <PageHero

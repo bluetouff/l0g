@@ -1,4 +1,5 @@
 ---
+import { pairedPages } from '../../lib/edition-links.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CitationBox from '../../components/CitationBox.astro';
 import FreshnessBadge from '../../components/FreshnessBadge.astro';
@@ -54,6 +55,7 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout
+  alternateLinks={pairedPages(primarySourceUrl(source.slug), `/en/sources/${source.slug}/`, Astro.site)}
   title={`${source.shortName} · source primaire`}
   description={`${source.name} : ce que l0g lit, comment vérifier, cadences, limites et usages dans les analyses.`}
 >

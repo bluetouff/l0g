@@ -15,13 +15,13 @@ draft: false
 
 ## The leveraged loan, the raw material
 
-It all starts with the [leveraged loan](/glossaire/pret-a-effet-de-levier/). It is a credit granted to a company that is already indebted, whose credit rating is below investment grade. Three traits define it. It is syndicated: a bank arranges it, then sells shares to institutional investors. It is senior and secured: in a bankruptcy, its holders are repaid before other creditors, out of the collateral. And it is floating-rate, indexed to [SOFR](/glossaire/sofr/) plus a margin, which protects the lender from a rise in rates but strains the borrower when rates climb.
+It all starts with the [leveraged loan](/en/glossary/pret-a-effet-de-levier/). It is a credit granted to a company that is already indebted, whose credit rating is below investment grade. Three traits define it. It is syndicated: a bank arranges it, then sells shares to institutional investors. It is senior and secured: in a bankruptcy, its holders are repaid before other creditors, out of the collateral. And it is floating-rate, indexed to [SOFR](/en/glossary/sofr/) plus a margin, which protects the lender from a rise in rates but strains the borrower when rates climb.
 
-These loans finance the buyout economy: [LBOs](/glossaire/lbo/), acquisitions, refinancings. The U.S. market amounts to about $1.2 trillion. One momentous change has transformed it: the near-disappearance of covenants. A [cov-lite](/glossaire/cov-lite/) loan no longer requires the borrower to meet financial ratios tested regularly. Now the norm, these loans let a company sink for longer before default is recognized, at the cost of a lower recovery for creditors when the day comes.
+These loans finance the buyout economy: [LBOs](/en/glossary/lbo/), acquisitions, refinancings. The U.S. market amounts to about $1.2 trillion. One momentous change has transformed it: the near-disappearance of covenants. A [cov-lite](/en/glossary/cov-lite/) loan no longer requires the borrower to meet financial ratios tested regularly. Now the norm, these loans let a company sink for longer before default is recognized, at the cost of a lower recovery for creditors when the day comes.
 
 ## The CLO, a tranche factory
 
-Alone, a leveraged loan is illiquid and risky. Pooled with hundreds of others in a [CLO](/glossaire/clo/), it changes nature. The CLO, for Collateralized Loan Obligation, is a [securitization](/glossaire/titrisation/) vehicle: it buys a portfolio of 150 to 300 loans, and funds that purchase by issuing its own securities, split into tranches of rising risk. It is the leading buyer of the leveraged loan market, absorbing about two-thirds of it.
+Alone, a leveraged loan is illiquid and risky. Pooled with hundreds of others in a [CLO](/en/glossary/clo/), it changes nature. The CLO, for Collateralized Loan Obligation, is a [securitization](/en/glossary/titrisation/) vehicle: it buys a portfolio of 150 to 300 loans, and funds that purchase by issuing its own securities, split into tranches of rising risk. It is the leading buyer of the leveraged loan market, absorbing about two-thirds of it.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 340" role="img" aria-label="The tranche structure of a CLO, from AAA to equity" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -52,7 +52,7 @@ Alone, a leveraged loan is illiquid and risky. Pooled with hundreds of others in
 <figcaption>The loans' cash flows first repay the <strong>senior AAA</strong> tranche, then move down the waterfall. Defaults, in turn, hit the <strong>equity</strong> at the bottom first, which shields the tranches above in exchange for the highest yield. Sources: S&P Global, Moody's.</figcaption>
 </figure>
 
-The apparent magic of securitization lies in this hierarchy. Even if the portfolio is made of risky loans, diversification and the order of repayment mean the top tranche takes a loss only if a huge fraction of the loans default at once. That is what earns it a AAA rating, though none of the underlying loans would deserve one. The [equity](/glossaire/tranche/) tranche, at the bottom, plays the reverse role: it takes the first losses and absorbs the shock, in exchange for the highest yield.
+The apparent magic of securitization lies in this hierarchy. Even if the portfolio is made of risky loans, diversification and the order of repayment mean the top tranche takes a loss only if a huge fraction of the loans default at once. That is what earns it a AAA rating, though none of the underlying loans would deserve one. The [equity](/en/glossary/tranche/) tranche, at the bottom, plays the reverse role: it takes the first losses and absorbs the shock, in exchange for the highest yield.
 
 ## The waterfall and the protection tests
 
@@ -62,7 +62,7 @@ These tests continuously check that the value of the loans sufficiently exceeds 
 
 ## CLO and CDO: structural differences since 2008
 
-This is the most widespread confusion, and it must be dispelled. The [CDO](/glossaire/cdo/) that blew up the system in 2008 shared the CLO's technique, tranched securitization, but not its raw material. The crisis CDOs were backed by subprime mortgages, heavily correlated with one another: when U.S. housing fell, all the loans deteriorated together, and diversification protected nothing. Worse, tranches of CDOs had been re-securitized into other CDOs, piling opacity on leverage.
+This is the most widespread confusion, and it must be dispelled. The [CDO](/en/glossary/cdo/) that blew up the system in 2008 shared the CLO's technique, tranched securitization, but not its raw material. The crisis CDOs were backed by subprime mortgages, heavily correlated with one another: when U.S. housing fell, all the loans deteriorated together, and diversification protected nothing. Worse, tranches of CDOs had been re-securitized into other CDOs, piling opacity on leverage.
 
 The CLO, by contrast, is backed by loans to companies spread across dozens of sectors, whose troubles are less synchronized. The concrete result: during the 2008 crisis, no AAA CLO tranche took a loss, while subprime CDOs collapsed. This historical robustness is real and worth recalling against hasty comparisons. It has a limit, though: the past does not guarantee the future, and a shock hitting a large number of companies at once, a severe recession or a technological disruption, would test the diversification on which all confidence in the senior tranches rests.
 
@@ -96,7 +96,7 @@ Dismissing the new-subprime legend does not mean the CLO is danger-free. Its ris
 <figcaption>The reported default rate, around <strong>1.2%</strong>, looks benign. But <strong>negotiated restructurings</strong> (LMEs), which push default back without avoiding it, now make up two-thirds of distress activity. The reassuring figure masks real stress. Sources: S&P Global, Moody's.</figcaption>
 </figure>
 
-This third risk is that of [negotiated restructurings](/glossaire/lme/), or LMEs, for liability management exercises. Rather than defaulting openly, a struggling company swaps its debt, extends its maturities or grants collateral to some creditors at the expense of others. The traditional default rate thus stays deceptively low, around 1.2% at end-2025, while these manoeuvres now make up the bulk of distress activity. In other words, the most-watched statistic understates the real stress in leveraged credit. A CLO can show few defaults while holding loans in silent restructuring.
+This third risk is that of [negotiated restructurings](/en/glossary/lme/), or LMEs, for liability management exercises. Rather than defaulting openly, a struggling company swaps its debt, extends its maturities or grants collateral to some creditors at the expense of others. The traditional default rate thus stays deceptively low, around 1.2% at end-2025, while these manoeuvres now make up the bulk of distress activity. In other words, the most-watched statistic understates the real stress in leveraged credit. A CLO can show few defaults while holding loans in silent restructuring.
 
 ## The rivalry with private credit
 
@@ -128,7 +128,7 @@ The leveraged loan market, known as syndicated or BSL, no longer lives alone. It
 <figcaption>The syndicated market remains the largest, but <strong>private credit</strong> has reached a comparable size, and <strong>middle-market CLOs</strong> backed by direct loans are the most dynamic segment. Competition for good deals loosens terms everywhere. Sources: Moody's, S&P Global, PitchBook.</figcaption>
 </figure>
 
-This rivalry has a perverse effect. To win the best borrowers, syndicated and private lenders wage a race to the bottom on flexibility: even lighter covenants, interest paid in kind rather than cash ([PIK](/en/glossary/pik/)), more permissive documentation. The risk does not disappear, it shifts and hides. We explored the private side of this dynamic in our article on [private credit's two prices](/posts/credit-prive-un-actif-deux-prix/) and our [private credit guide](/en/guides/read-private-credit-risk/). The CLO and the private-debt fund are two slopes of the same mountain of leveraged corporate debt.
+This rivalry has a perverse effect. To win the best borrowers, syndicated and private lenders wage a race to the bottom on flexibility: even lighter covenants, interest paid in kind rather than cash ([PIK](/en/glossary/pik/)), more permissive documentation. The risk does not disappear, it shifts and hides. We explored the private side of this dynamic in our article on [private credit's two prices](/en/analysis/private-credit-one-asset-two-prices/) and our [private credit guide](/en/guides/read-private-credit-risk/). The CLO and the private-debt fund are two slopes of the same mountain of leveraged corporate debt.
 
 ## Reading a CLO in practice
 
@@ -142,6 +142,6 @@ A balanced conclusion is in order. The CLO is not the CDO of 2008, and saying so
 - [S&P Global Ratings, U.S. leveraged finance quarterly update](https://www.spglobal.com/ratings/en/regulatory/article/us-leveraged-finance-q1-2026-update-encouraging-discipline-in-recent-deals-lingering-default-risk-in-legacy-vintages-s101683653): discipline in recent deals and risk in older vintages.
 - [PineBridge Investments, "2026 Leveraged Finance Outlook"](https://www.pinebridge.com/en/insights/2026-leveraged-finance-outlook): the place of restructurings (LMEs) in default activity.
 - [Congressional Research Service, "Leveraged Loans and Collateralized Loan Obligations"](https://www.congress.gov/crs_external_products/IN/PDF/IN11421/IN11421.2.pdf): mechanics and financial-stability issues.
-- l0g, [Private credit: one asset, two prices](/posts/credit-prive-un-actif-deux-prix/) and [The silent contagion of private credit](/posts/la-contagion-silencieuse-credit-prive/).
+- l0g, [Private credit: one asset, two prices](/en/analysis/private-credit-one-asset-two-prices/) and [The silent contagion of private credit](/en/analysis/the-silent-contagion-of-private-credit/).
 - Related guides: [Reading private credit risk](/en/guides/read-private-credit-risk/) and [Reading credit spreads](/en/guides/read-credit-spreads-oas/).
 </content>

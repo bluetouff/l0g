@@ -1,0 +1,115 @@
+---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import Layout from '../layouts/EnglishGuidesLayout.astro';
+import { englishCollectedEditions } from '../config/english-collected-editions.mjs';
+import { AUTHOR_ID, ORGANIZATION_ID, SITE_URL } from '../config/entities.ts';
+import { serializeInlineScriptData } from '../lib/security.ts';
+
+interface Props { publication: string }
+const book = englishCollectedEditions.find(entry => entry.key === Astro.props.publication);
+if (!book) throw new Error('Unknown English publication');
+const bytes = readFileSync(join(process.cwd(), 'public', book.epub));
+const size = `${new Intl.NumberFormat('en-GB', { maximumFractionDigits: 0 }).format(bytes.length / 1024)} KB`;
+const sha256 = createHash('sha256').update(bytes).digest('hex');
+const pageUrl = `${SITE_URL}${book.path}`;
+const frenchUrl = `${SITE_URL}${book.frenchPath}`;
+const dateLabel = (iso: string) => new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(new Date(iso));
+const licence = 'https://creativecommons.org/licenses/by/4.0/';
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Book', '@id': `${pageUrl}#book`,
+  name: book.title, description: book.description, author: { '@id': AUTHOR_ID }, publisher: { '@id': ORGANIZATION_ID },
+  datePublished: book.modified.slice(0, 10), dateModified: book.modified, inLanguage: 'en',
+  bookFormat: 'https://schema.org/EBook', isAccessibleForFree: true,
+  url: pageUrl, image: `${SITE_URL}${book.cover}`,
+  ...(book.isEssay ? { copyrightYear: 2026, copyrightHolder: { '@type': 'Person', name: 'Bluetouff' } } : { license: licence }),
+  translationOfWork: { '@type': 'Book', '@id': `${frenchUrl}#book`, inLanguage: 'fr', datePublished: book.date },
+  hasPart: book.chapters.map(({ title, number, route }) => route
+    ? { '@type': 'Article', name: title, url: `${SITE_URL}${route}` }
+    : { '@type': 'Chapter', name: title, position: number }),
+  associatedMedia: { '@type': 'MediaObject', contentUrl: `${SITE_URL}${book.epub}`, encodingFormat: 'application/epub+zip', contentSize: `${bytes.length} bytes`, sha256 },
+};
+---
+
+<Layout title={book.title} seoTitle={`${book.title} | Free EPUB | l0g`}
+  ogTitle={book.title} description={book.description} canonical={pageUrl}
+  ogImage={book.social} ogImageAlt={book.coverAlt}
+  alternateLinks={[{ hreflang: 'en', href: pageUrl }, { hreflang: 'fr', href: frenchUrl }, { hreflang: 'x-default', href: frenchUrl }]}>
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
+  <article class="english-collection rise" data-pagefind-body>
+    <section class="book-hero" aria-labelledby="book-title">
+      <div class="cover-stage">
+        <img src={book.cover} srcset={[320, 640, 960].map(w => `${book.cover.replace('.jpg', `-${w}.webp`)} ${w}w`).join(', ')}
+          sizes="(max-width: 760px) 65vw, 340px" width="1024" height="1638"
+          alt={book.coverAlt} loading="eager" fetchpriority="high" decoding="async" />
+      </div>
+      <div class="hero-copy">
+        <p class="mono-label">// {book.subject}</p>
+        <h1 id="book-title">{book.titleLead} <span>{book.titleAccent}</span></h1>
+        <p class="hero-deck">{book.subtitle}</p>
+        <p>{book.introduction}</p>
+        <p>{book.overview}</p>
+        <div class="hero-actions">
+          <a class="download-action" href={book.epub} download>Download the EPUB <small>Free · {size}</small></a>
+          <a href="#contents">Browse chapters <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="language"><a href={book.frenchPath} lang="fr" hreflang="fr">Lire en français <span aria-hidden="true">↗</span></a></p>
+      </div>
+    </section>
+    <section id="contents" aria-labelledby="contents-title">
+      <p class="mono-label">// Contents</p>
+      <h2 id="contents-title">{book.contents}</h2>
+      <p>{book.isEssay
+        ? 'The book opens with a preface and a note on Bitcoin. A bibliography and glossary follow the epilogue.'
+        : `The EPUB includes an introduction, all ${book.chapters.length} investigations, ${book.figureCount} illustrations and a conclusion. You can also read each chapter online.`}</p>
+      {book.isEssay && <p><a href="/en/auditing-the-unseen/">How the book gave rise to l0g</a></p>}
+      <ol class="chapters">
+        {book.chapters.map(chapter => <li>
+          <span aria-hidden="true">{String(chapter.number).padStart(2, '0')}</span>
+          {chapter.route ? <a href={chapter.route}>{chapter.title}</a> : chapter.title}
+        </li>)}
+      </ol>
+      {book.key === 'digital-identity' && <p>Try the companion tool <a href="/en/tools/who-asks-for-what/">Who asks for what?</a> to compare an identity request with the data the service says it needs.</p>}
+    </section>
+    <section aria-labelledby="edition-title">
+      <p class="mono-label">// Edition</p>
+      <h2 id="edition-title">Reading offline</h2>
+      <p>Download the book without signing up. The text adjusts to your screen. You’ll need an internet connection to open external links.</p>
+      <p>First published in French on <time datetime={book.date}>{dateLabel(book.date)}</time>. This English edition of <time datetime={book.modified}>{dateLabel(book.modified)}</time> preserves the dates and sources of the original work.</p>
+      <p>{book.isEssay ? '© 2026 Bluetouff. All rights reserved.' : <a href={licence}>Creative Commons Attribution 4.0 International</a>}</p>
+      <details><summary>Verify the download</summary><p>Compare the SHA-256 checksum of your EPUB with this value.</p><code>{sha256}</code></details>
+      <div class="hero-actions">
+        <a class="download-action" href={book.epub} download>Download the EPUB <small>Free · {size}</small></a>
+        <a href="/en/publications/">All publications <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .english-collection { max-width: 70rem; margin-inline: auto; padding: 1.5rem 0 4rem; overflow-wrap: anywhere; }
+  section { border-top: 1px solid var(--color-line); padding-block: clamp(2rem,4vw,3.8rem); }
+  .book-hero { display: grid; grid-template-columns: minmax(0, 34%) minmax(0, 1fr); align-items: center; gap: clamp(1.5rem,5vw,5rem); border: 0; }
+  .cover-stage img { width: min(100%, 340px); display: block; height: auto; margin: auto; box-shadow: 1rem 1.5rem 3rem #0003; border-radius: .2rem .6rem .6rem .2rem; }
+  h1, h2 { line-height: 1.1; text-wrap: balance; letter-spacing: -.04em; margin: .8rem 0 1.2rem; }
+  h1 { font-size: clamp(2.15rem, 5vw, 4.6rem); }
+  h1 span { color: var(--color-signal); display: block; }
+  h2 { font-size: clamp(1.6rem,3.2vw,2.4rem); }
+  p { line-height: 1.7; max-width: 70ch; margin: 0 0 1em; }
+  .hero-deck { font-size: clamp(1.15rem,2vw,1.4rem); line-height: 1.4; }
+  .mono-label, .chapters span { font: .85rem/1.5 var(--font-mono, monospace); color: var(--color-signal); }
+  .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .9rem 1.5rem; margin-top: 1.6rem; }
+  .download-action { display: inline-flex; flex-direction: column; padding: .8rem 1.25rem; border-radius: .4rem; background: var(--color-signal); color: var(--color-ink); line-height: 1.45; text-decoration: none; font-weight: 650; }
+  .download-action small { font-weight: 400; }
+  .language { font-size: .9rem; margin-top: 1.2rem; }
+  .chapters { padding: 0; margin: 1.6rem 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 2rem; }
+  .chapters li { display: flex; gap: 1rem; border-top: 1px solid var(--color-line); align-items: baseline; padding-block: 1rem; line-height: 1.5; }
+  summary { cursor: pointer; }
+  details p { margin: .7rem 0; }
+  code { overflow-wrap: anywhere; white-space: normal; }
+  @media (max-width: 760px) {
+    .book-hero, .chapters { grid-template-columns: 1fr; }
+    .cover-stage img { width: min(65vw, 250px); }
+  }
+</style>

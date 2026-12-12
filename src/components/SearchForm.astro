@@ -1,22 +1,24 @@
 ---
 interface Props {
   compact?: boolean;
+  lang?: 'fr' | 'en';
 }
 
-const { compact = false } = Astro.props;
+const { compact = false, lang = 'fr' } = Astro.props;
+const en = lang === 'en';
 ---
 
-<form class:list={['site-search', { compact }]} action="/recherche/" method="get" role="search">
-  <label class="sr-only" for={`site-search-${compact ? 'compact' : 'default'}`}>Rechercher sur l0g.fr</label>
+<form class:list={['site-search', { compact }]} action={en ? '/en/search/' : '/recherche/'} method="get" role="search">
+  <label class="sr-only" for={`site-search-${compact ? 'compact' : 'default'}`}>{en ? 'Search l0g.fr' : 'Rechercher sur l0g.fr'}</label>
   <input
     id={`site-search-${compact ? 'compact' : 'default'}`}
     type="search"
     name="q"
-    placeholder="Rechercher…"
+    placeholder={en ? 'Search…' : 'Rechercher…'}
     autocomplete="off"
     enterkeyhint="search"
   />
-  <button type="submit" aria-label="Lancer la recherche">
+  <button type="submit" aria-label={en ? 'Search' : 'Lancer la recherche'}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
       <circle cx="11" cy="11" r="6.5" />
       <path d="m16 16 4 4" />

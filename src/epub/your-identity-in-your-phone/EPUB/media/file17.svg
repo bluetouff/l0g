@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 920" width="100%" role="img" aria-labelledby="trust-stack-en-title trust-stack-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
+<title id="trust-stack-en-title">TRUST BENEATH THE APPLICATION</title>
+<desc id="trust-stack-en-desc">France Identité relies on public and private layers, from sovereign identity to the phone operating system, store and hardware.</desc>
+<rect x="1" y="1" width="358" height="918" rx="16" fill="#0c0d10" stroke="#2b3038"/>
+<text x="18" y="38" fill="#f5f6f8" font-size="13.5" font-weight="700">TRUST BENEATH</text>
+<text x="18" y="58" fill="#f5f6f8" font-size="13.5" font-weight="700">THE APPLICATION</text>
+<text x="18" y="82" fill="#8b909b" font-size="8.4">Simplified layers, separate scopes</text>
+<rect x="22" y="108" width="316" height="108" rx="12" fill="#10211f" stroke="#5eead4"/>
+<text x="38" y="136" fill="#5eead4" font-size="10.5" font-weight="700">1. STATE AND SGIN</text>
+<text x="38" y="162" fill="#f5f6f8" font-size="10">Identity, servers, rules and revocation</text>
+<text x="38" y="184" fill="#aeb4bf" font-size="8.8">Documented public control</text>
+<path d="M180 216 V242" stroke="#5eead4" stroke-width="2"/>
+<path d="M174 234 L180 244 L186 234" fill="#5eead4"/>
+<rect x="22" y="248" width="316" height="108" rx="12" fill="#101824" stroke="#7aa2f7"/>
+<text x="38" y="276" fill="#7aa2f7" font-size="10.5" font-weight="700">2. FRANCE IDENTITÉ APP</text>
+<text x="38" y="302" fill="#f5f6f8" font-size="10">Code, interface and legitimacy proof</text>
+<text x="38" y="324" fill="#aeb4bf" font-size="8.8">Specific versions assessed by ANSSI</text>
+<path d="M180 356 V382" stroke="#7aa2f7" stroke-width="2"/>
+<path d="M174 374 L180 384 L186 374" fill="#7aa2f7"/>
+<rect x="22" y="388" width="316" height="122" rx="12" fill="#1b1b14" stroke="#f5b13d"/>
+<text x="38" y="416" fill="#f5b13d" font-size="10.5" font-weight="700">3. SYSTEM AND DISTRIBUTION</text>
+<text x="38" y="442" fill="#f5f6f8" font-size="10">Android or iOS, Play Store or App Store</text>
+<text x="38" y="464" fill="#aeb4bf" font-size="8.8">Updates, signing and device policy</text>
+<text x="38" y="486" fill="#6f7580" font-size="8.2">No official alternative channel identified</text>
+<path d="M180 510 V536" stroke="#f5b13d" stroke-width="2"/>
+<path d="M174 528 L180 538 L186 528" fill="#f5b13d"/>
+<rect x="22" y="542" width="316" height="136" rx="12" fill="#21151c" stroke="#ff4d87"/>
+<text x="38" y="570" fill="#ff85ad" font-size="10.5" font-weight="700">4. HARDWARE AND ATTESTATION</text>
+<text x="38" y="596" fill="#f5f6f8" font-size="10">Keystore, TEE, StrongBox or Secure Enclave</text>
+<text x="38" y="618" fill="#aeb4bf" font-size="8.8">Current French mechanism is unpublished</text>
+<text x="38" y="640" fill="#6f7580" font-size="8.2">EUDI references can use Android roots</text>
+<text x="38" y="657" fill="#6f7580" font-size="8.2">and an App Attest-based iOS format</text>
+<path d="M180 678 V704" stroke="#ff4d87" stroke-width="2"/>
+<path d="M174 696 L180 706 L186 696" fill="#ff4d87"/>
+<rect x="22" y="710" width="316" height="120" rx="12" fill="#15171b" stroke="#4a505a" stroke-dasharray="5 4"/>
+<text x="38" y="738" fill="#f5f6f8" font-size="10.5" font-weight="700">5. USER OUTCOME</text>
+<text x="38" y="764" fill="#f5f6f8" font-size="10">Phone accepted or rejected</text>
+<text x="38" y="786" fill="#aeb4bf" font-size="8.8">Detailed reason, appeal and cost: unpublished</text>
+<text x="38" y="808" fill="#6f7580" font-size="8.2">The citizen immediately bears the result</text>
+<text x="18" y="866" fill="#6f7580" font-size="7.7">Sources: France Titres, ANSSI, eIDAS regulation,</text>
+<text x="18" y="883" fill="#6f7580" font-size="7.7">EUDI specifications. Reviewed: 28 August 2026.</text>
+</svg>

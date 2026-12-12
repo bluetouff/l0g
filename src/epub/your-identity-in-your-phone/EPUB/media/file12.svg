@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 810" width="100%" role="img" aria-labelledby="double-en-title double-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
+<title id="double-en-title">TWO CLOCKS, ONE RISK</title>
+<desc id="double-en-desc">Technical recovery time must be compared with the time left before the economic deadline</desc>
+<rect x="1" y="1" width="358" height="808" rx="16" fill="#0c0d10" stroke="#2b3038"/>
+<text x="18" y="42" fill="#f5f6f8" font-size="15" font-weight="700">TWO CLOCKS, ONE RISK</text>
+<text x="18" y="65" fill="#8b909b" font-size="8.5">Loss appears when the second clock expires first</text>
+<rect x="16" y="96" width="328" height="222" rx="14" fill="#10211f" stroke="#5eead4"/>
+<text x="32" y="126" fill="#5eead4" font-size="11" font-weight="700">TECHNICAL CLOCK</text>
+<text x="32" y="154" fill="#f5f6f8" font-size="9.3">Old means invalidated</text>
+<text x="32" y="177" fill="#f5f6f8" font-size="9.3">Basic identity reconstructed</text>
+<text x="32" y="200" fill="#f5f6f8" font-size="9.3">Certification possibly restored</text>
+<text x="32" y="223" fill="#f5f6f8" font-size="9.3">Final service accessible again</text>
+<rect x="32" y="248" width="196" height="28" rx="6" fill="#17322d"/>
+<text x="130" y="267" text-anchor="middle" fill="#5eead4" font-size="8.2" font-weight="700">FULL DELAY UNPUBLISHED</text>
+<text x="32" y="298" fill="#6f7580" font-size="7.8">48 h concerns a certification result</text>
+<path d="M180 330 V364" stroke="#f5b13d" stroke-width="2.5"/>
+<path d="M174 356 L180 366 L186 356" fill="#f5b13d"/>
+<rect x="16" y="374" width="328" height="300" rx="14" fill="#21151c" stroke="#ff85ad"/>
+<text x="32" y="404" fill="#ff85ad" font-size="11" font-weight="700">ECONOMIC CLOCK</text>
+<text x="32" y="434" fill="#f5f6f8" font-size="9.2">CPF alternative path</text>
+<text x="32" y="454" fill="#aeb4bf" font-size="8.4">48 h to 4 weeks, depending on method</text>
+<line x1="32" y1="474" x2="328" y2="474" stroke="#3a2931"/>
+<text x="32" y="500" fill="#f5f6f8" font-size="9.2">France Rénov’ email account</text>
+<text x="32" y="520" fill="#aeb4bf" font-size="8.4">Postal verification: up to 2 weeks</text>
+<line x1="32" y1="540" x2="328" y2="540" stroke="#3a2931"/>
+<text x="32" y="566" fill="#f5f6f8" font-size="9.2">INPI amendment or closure</text>
+<text x="32" y="586" fill="#aeb4bf" font-size="8.4">Alternative: qualified certificate</text>
+<text x="32" y="607" fill="#aeb4bf" font-size="8.4">and advanced electronic signature</text>
+<rect x="32" y="628" width="266" height="28" rx="6" fill="#35202b"/>
+<text x="165" y="647" text-anchor="middle" fill="#ff85ad" font-size="8.2" font-weight="700">DEADLINE IS SPECIFIC TO EACH FILE</text>
+<rect x="14" y="712" width="332" height="76" rx="8" fill="#15171b" stroke="#3a4049"/>
+<text x="26" y="733" fill="#aeb4bf" font-size="7.8">Published periods describe alternative paths,</text>
+<text x="26" y="749" fill="#aeb4bf" font-size="7.8">not current France Identité recovery time.</text>
+<text x="26" y="769" fill="#6f7580" font-size="7.6">Loss depends on the file’s real deadline.</text>
+</svg>

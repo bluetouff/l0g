@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 920" width="100%" role="img" aria-labelledby="meter-en-title meter-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
+<title id="meter-en-title">METER THE MARKET WITHOUT SHOWING EACH PASSAGE</title>
+<desc id="meter-en-desc">FranceConnect+ isolates the relying service and identity provider at individual level while allowing aggregate statistics.</desc>
+<rect x="1" y="1" width="358" height="918" rx="16" fill="#0c0d10" stroke="#2b3038"/>
+<text x="18" y="40" fill="#f5f6f8" font-size="12.8" font-weight="700">METER THE MARKET</text>
+<text x="18" y="60" fill="#f5f6f8" font-size="12.8" font-weight="700">WITHOUT SHOWING EACH PASSAGE</text>
+<text x="18" y="82" fill="#8b909b" font-size="8.2">FranceConnect+ documentary principle, to be tested</text>
+<rect x="22" y="108" width="316" height="100" rx="12" fill="#10211f" stroke="#5eead4"/>
+<text x="38" y="136" fill="#5eead4" font-size="10.5" font-weight="700">USER</text>
+<text x="38" y="162" fill="#f5f6f8" font-size="10">Chooses an available identity</text>
+<text x="38" y="184" fill="#aeb4bf" font-size="9">The service should not impose the choice</text>
+<path d="M180 208 V238" stroke="#5eead4" stroke-width="2"/>
+<path d="M174 230 L180 240 L186 230" fill="#5eead4"/>
+<rect x="22" y="246" width="316" height="128" rx="12" fill="#141a28" stroke="#7aa2f7"/>
+<text x="38" y="274" fill="#7aa2f7" font-size="10.5" font-weight="700">FRANCECONNECT+</text>
+<text x="38" y="300" fill="#f5f6f8" font-size="10">Authentication intermediary</text>
+<text x="38" y="322" fill="#aeb4bf" font-size="9">Passes authorised identity data</text>
+<text x="38" y="344" fill="#aeb4bf" font-size="9">Produces required volumes</text>
+<path d="M180 374 V404" stroke="#7aa2f7" stroke-width="2"/>
+<path d="M174 396 L180 406 L186 396" fill="#7aa2f7"/>
+<rect x="22" y="412" width="150" height="158" rx="12" fill="#1b1b14" stroke="#f5b13d"/>
+<text x="36" y="440" fill="#f5b13d" font-size="9.8" font-weight="700">IDENTITY</text>
+<text x="36" y="458" fill="#f5b13d" font-size="9.8" font-weight="700">PROVIDER</text>
+<text x="36" y="486" fill="#f5f6f8" font-size="8.8">Should not know</text>
+<text x="36" y="504" fill="#f5f6f8" font-size="8.8">the service visited</text>
+<text x="36" y="534" fill="#6f7580" font-size="8">Guarantees assurance</text>
+<rect x="188" y="412" width="150" height="158" rx="12" fill="#171217" stroke="#ff4d87"/>
+<text x="202" y="440" fill="#ff85ad" font-size="9.8" font-weight="700">ONLINE</text>
+<text x="202" y="458" fill="#ff85ad" font-size="9.8" font-weight="700">SERVICE</text>
+<text x="202" y="486" fill="#f5f6f8" font-size="8.8">Should not know</text>
+<text x="202" y="504" fill="#f5f6f8" font-size="8.8">the identity selected</text>
+<text x="202" y="528" fill="#6f7580" font-size="8">Receives authorised</text>
+<text x="202" y="546" fill="#6f7580" font-size="8">identity data</text>
+<path d="M97 570 V618 H180" stroke="#f5b13d" stroke-width="2" fill="none"/>
+<path d="M263 570 V618 H180" stroke="#ff4d87" stroke-width="2" fill="none"/>
+<path d="M174 610 L180 620 L186 610" fill="#a78bfa"/>
+<rect x="22" y="628" width="316" height="116" rx="12" fill="#181421" stroke="#a78bfa"/>
+<text x="38" y="656" fill="#a78bfa" font-size="10.5" font-weight="700">AGGREGATES</text>
+<text x="38" y="682" fill="#f5f6f8" font-size="9.5">Distribution of connections over a period</text>
+<text x="38" y="704" fill="#aeb4bf" font-size="8.8">Without linking a provider to a named user</text>
+<text x="38" y="724" fill="#6f7580" font-size="8.2">Possible basis for consumption billing</text>
+<rect x="16" y="790" width="328" height="94" rx="10" fill="#15171b" stroke="#3a4049"/>
+<text x="32" y="818" fill="#f5f6f8" font-size="9.2" font-weight="700">AUDIT QUESTION</text>
+<text x="32" y="844" fill="#aeb4bf" font-size="8.3">Logs, reporting periods, aggregation</text>
+<text x="32" y="862" fill="#aeb4bf" font-size="8.3">thresholds and access to statistics.</text>
+</svg>

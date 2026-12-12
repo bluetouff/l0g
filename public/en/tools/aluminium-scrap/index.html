@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-src 'none'; worker-src 'self' blob:; manifest-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+    />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,follow" />
+    <meta name="description" content="See how sorting, available capacity and orders limit the amount of metal a recycler can recover from scrap.">
+    <title>Aluminium recycling calculator | l0g</title>
+    <link rel="canonical" href="https://l0g.fr/en/tools/aluminium-scrap/">
+    <link rel="alternate" hreflang="fr" href="https://l0g.fr/outils/aluminium-scrap/" />
+    <link rel="alternate" hreflang="en" href="https://l0g.fr/en/tools/aluminium-scrap/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="l0g" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="Aluminium recycling calculator" />
+    <meta
+      property="og:description"
+      content="See how sorting, available capacity and orders limit the amount of metal a recycler can recover from scrap."
+    />
+    <meta property="og:url" content="https://l0g.fr/en/tools/aluminium-scrap/" />
+    <meta
+      property="og:image"
+      content="https://l0g.fr/illustrations/news/eu-aluminium-scrap-recycling-v1.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Sorting and recycling aluminium scrap" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Aluminium recycling calculator" />
+    <meta
+      name="twitter:description"
+      content="See how sorting, available capacity and orders limit the amount of metal a recycler can recover from scrap."
+    />
+    <meta
+      name="twitter:image"
+      content="https://l0g.fr/illustrations/news/eu-aluminium-scrap-recycling-v1.jpg"
+    />
+    <meta name="twitter:image:alt" content="Sorting and recycling aluminium scrap" />
+    <link rel="stylesheet" href="/outils/aluminium-scrap/calculator.css" />
+    <script defer="" src="/outils/aluminium-scrap/scenario.js"></script>
+    <script defer="" src="/outils/aluminium-scrap/calculator.js"></script>
+  </head>
+  <body>
+    <main>
+      <nav aria-label="Navigation">
+        <a class="brand" href="/en/">l<span>0</span>g<span>.</span></a>
+        <div class="nav-actions">
+          <a class="tool-support" href="https://l0g.fr/soutenir/" lang="fr"
+            ><span aria-hidden="true">♥</span> Soutenir</a
+          >
+          <a class="tool-support" href="https://l0g.fr/en/support/" lang="en"
+            ><span aria-hidden="true">♥</span> Support l0g</a
+          >
+          <button id="language" type="button" lang="fr">Français</button
+          ><button id="theme" type="button" data-t="theme">Light / dark</button>
+        </div>
+      </nav>
+      <header>
+        <div class="eyebrow" data-t="eyebrow">COMMODITIES / EDUCATIONAL MODEL</div>
+        <h1 data-t="title">How much aluminium can we recover?</h1>
+        <p class="dek" data-t="dek">
+          Export restrictions can keep scrap in Europe. How much of it can local plants actually recycle? Try
+          changing the quality of the scrap, the space in the furnaces and the orders on the books.
+        </p>
+        <p class="notice" data-t="notice">
+          The examples use hypothetical figures. They illustrate how recycling works, without predicting the
+          effects of EU policy.
+        </p>
+      </header>
+      <noscript
+        >Enable JavaScript to change the assumptions. In this example, 70% of the 100,000 tonnes of scrap can
+        be processed. Capacity is 60,000 tonnes and orders cover 80,000 tonnes of incoming scrap. At a 90%
+        yield, the plant recovers 54,000 tonnes of metal, leaves 6,000 tonnes of residue and must find another
+        outlet for 40,000 tonnes.</noscript
+      >
+      <section aria-labelledby="presets-title">
+        <h2 id="presets-title" data-t="presets">Three hypothetical starting points</h2>
+        <div class="presets">
+          <button type="button" data-preset="capacity" aria-pressed="true" data-t="preset_capacity">
+            Capacity constraint</button
+          ><button type="button" data-preset="quality" aria-pressed="false" data-t="preset_quality">
+            Quality constraint</button
+          ><button type="button" data-preset="aligned" aria-pressed="false" data-t="preset_aligned">
+            Capacity meets demand
+          </button>
+        </div>
+      </section>
+      <div class="layout">
+        <form id="scenario" novalidate="" aria-labelledby="inputs-title">
+          <h2 id="inputs-title" data-t="inputs">Your assumptions for one year</h2>
+          <p class="small" data-t="units">
+            Enter spare capacity and new orders in tonnes of incoming scrap. Leave out any volumes already
+            committed.
+          </p>
+          <div class="field">
+            <label for="q" data-t="q_label">Incoming scrap (t)</label
+            ><input
+              type="number"
+              inputmode="decimal"
+              id="q"
+              name="q"
+              min="0"
+              max="100000000"
+              step="1"
+              value="100000"
+              required=""
+              aria-describedby="q_help"
+            />
+            <p id="q_help" data-t="q_help">
+              Choose a volume for your example. The actual tonnage covered by future rules is unknown.
+            </p>
+          </div>
+          <div class="field">
+            <label for="a" data-t="a_label">Usable after sorting (%)</label
+            ><input
+              type="number"
+              inputmode="decimal"
+              id="a"
+              name="a"
+              min="0"
+              max="100"
+              step="0.1"
+              value="70"
+              required=""
+              aria-describedby="a_help"
+            />
+            <p id="a_help" data-t="a_help">The percentage that meets the plant’s requirements.</p>
+          </div>
+          <div class="field">
+            <label for="c" data-t="c_label">Additional processing capacity (t)</label
+            ><input
+              type="number"
+              inputmode="decimal"
+              id="c"
+              name="c"
+              min="0"
+              max="100000000"
+              step="1"
+              value="60000"
+              required=""
+              aria-describedby="c_help"
+            />
+            <p id="c_help" data-t="c_help">A limit on incoming scrap, not on output of finished metal.</p>
+          </div>
+          <div class="field">
+            <label for="d" data-t="d_label">Scrap needed to fill orders (t)</label
+            ><input
+              type="number"
+              inputmode="decimal"
+              id="d"
+              name="d"
+              min="0"
+              max="100000000"
+              step="1"
+              value="80000"
+              required=""
+              aria-describedby="d_help"
+            />
+            <p id="d_help" data-t="d_help">
+              How much scrap would the plant need to fill its orders at this yield? Adjust this figure if you
+              change the yield.
+            </p>
+          </div>
+          <div class="field">
+            <label for="y" data-t="y_label">Metal yield (%)</label
+            ><input
+              type="number"
+              inputmode="decimal"
+              id="y"
+              name="y"
+              min="0"
+              max="100"
+              step="0.1"
+              value="90"
+              required=""
+              aria-describedby="y_help"
+            />
+            <p id="y_help" data-t="y_help">
+              The share of treated material recovered as metal. Residues may have other recovery routes.
+            </p>
+          </div>
+          <p id="error" class="error" role="alert" hidden=""></p>
+          <button type="reset" class="reset" data-t="reset">Reset the example</button>
+        </form>
+        <section class="results" aria-labelledby="results-title">
+          <h2 id="results-title" data-t="results">Where the scrap goes</h2>
+          <p id="binding" class="binding" aria-live="polite">Binding constraint: processing capacity.</p>
+          <div id="result-content">
+            <div class="main-result">
+              <span data-t="metal">Recovered metal</span><output id="metal">54,000</output
+              ><span class="unit" data-t="tonnes">metric tonnes</span>
+              <p id="share">54 % of the incoming scrap volume recovered as metal.</p>
+            </div>
+            <svg
+              id="balance-svg"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 400 58"
+              role="img"
+              aria-labelledby="balance-title balance-desc"
+            >
+              <title id="balance-title">Breakdown of incoming material</title>
+              <desc id="balance-desc">
+                Hypothetical scenario: recovered metal, route residues and material still needing an outlet.
+                Recovered metal: 54,000 t; Residue: 6,000 t; Unprocessed scrap: 40,000 t.
+              </desc>
+              <defs>
+                <pattern id="residue-pattern" width="6" height="6" patternUnits="userSpaceOnUse">
+                  <rect width="6" height="6" fill="var(--surface)"></rect>
+                  <path d="M-1 1L1 -1M0 6L6 0M5 7L7 5" stroke="var(--amber)" stroke-width="1.5"></path>
+                </pattern>
+              </defs>
+              <rect id="bar-metal" x="1" y="12" width="214.92" height="32" fill="var(--signal)"></rect>
+              <rect
+                id="bar-residual"
+                x="215.92"
+                y="12"
+                width="23.88"
+                height="32"
+                fill="url(#residue-pattern)"
+              ></rect>
+              <rect
+                id="bar-unassigned"
+                x="239.79999999999998"
+                y="12"
+                width="159.2"
+                height="32"
+                fill="none"
+                stroke="var(--muted)"
+              ></rect>
+              <rect x="1" y="12" width="398" height="32" fill="none" stroke="var(--line-strong)"></rect>
+            </svg>
+            <div class="result-grid">
+              <div class="metric">
+                <span data-t="treated">Scrap processed</span
+                ><strong><output id="treated">60,000</output> t</strong>
+              </div>
+              <div class="metric">
+                <span data-t="compatible">Usable scrap</span
+                ><strong><output id="compatible">70,000</output> t</strong>
+              </div>
+              <div class="metric residual">
+                <span data-t="residual">Residue</span><strong><output id="residual">6,000</output> t</strong>
+              </div>
+              <div class="metric unassigned">
+                <span data-t="unassigned">Unprocessed scrap</span
+                ><strong><output id="unassigned">40,000</output> t</strong>
+              </div>
+            </div>
+            <p class="small" data-t="legend">
+              The solid area shows recovered metal, the striped area residue and the outline unprocessed
+              scrap. Other plants may be able to use the last two.
+            </p>
+            <p class="equation" id="balance-equation">
+              Total = metal + residue + unprocessed scrap 100,000 = 54,000 + 6,000 + 40,000 t
+            </p>
+            <p class="small" data-t="rounding">
+              Display rounded to 0.1 tonne; calculations retain full precision. Rounded components may differ
+              slightly from the displayed total.
+            </p>
+          </div>
+          <p class="small" data-t="boundary">
+            This figure measures local output. To estimate the net gain worldwide, we would need to know where
+            the scrap would otherwise have gone. The model leaves prices, emissions and changes in collection
+            aside.
+          </p>
+        </section>
+      </div>
+      <section class="method" aria-labelledby="method-title">
+        <h2 id="method-title" data-t="method">How the calculation works</h2>
+        <p data-t="formula1">Usable scrap = incoming scrap × usable share.</p>
+        <p data-t="formula2">
+          Scrap processed = the lowest of usable volume, spare capacity and scrap needed to fill orders.
+        </p>
+        <p data-t="formula3">
+          Metal = scrap processed × yield. Residue = scrap processed − metal. Unprocessed scrap = incoming
+          scrap − scrap processed.
+        </p>
+        <p data-t="limits">
+          Assumptions: one period, no inventory carry-over calculation and no alloy-blending model. Sorting is
+          summarised as a compatible share. Capacity and outlets must refer to the same route. These
+          simplifications do not replace a detailed industrial balance.
+        </p>
+        <p class="small" data-t="context">
+          The European Commission and trade associations explain how quality and demand limit recycling. The
+          figures in this example are illustrative.
+        </p>
+        <p class="source-links">
+          <a
+            href="https://cordis.europa.eu/project/id/101066062"
+            rel="noopener noreferrer"
+            data-t="source_sortcas"
+            >European Commission / CORDIS: SortCAS</a
+          >
+          ·
+          <a
+            href="https://wits.worldbank.org/trade/comtrade/en/country/EUN/year/2024/tradeflow/Exports/partner/ALL/product/760200"
+            rel="noopener noreferrer"
+            >WITS / UN Comtrade : 2024</a
+          >
+        </p>
+      </section>
+      <footer>
+        <p data-t="privacy">
+          Local calculations. No account, cookies, trackers or API requests. External documentary links are
+          opened only when you choose them.
+        </p>
+        <p>l0g.fr · <span data-t="version">Version: 6 September 2026</span></p>
+      </footer>
+    </main>
+  </body>
+</html>

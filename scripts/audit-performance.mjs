@@ -13,6 +13,10 @@ const failures = [];
 const metadataOverFormerCutoffs = [];
 const pages = new Map();
 const publicationCovers = new Map([
+  ['en/auditing-the-unseen/index.html', 'auditing-the-unseen'],
+  ['en/publications/auditing-the-unseen/index.html', 'auditing-the-unseen'],
+  ['en/publications/the-trade-in-personal-data/index.html', 'the-trade-in-personal-data'],
+  ['en/publications/your-identity-in-your-phone/index.html', 'your-identity-in-your-phone'],
   ['publications/le-tresor-de-guerre-du-clan-trump/index.html', 'le-tresor-de-guerre-du-clan-trump'],
   ['en/publications/trump-clans-war-chest/index.html', 'trump-clans-war-chest'],
   ['publications/flotte-fantome-russe/index.html', 'flotte-fantome-russe'],
@@ -247,9 +251,10 @@ for (const file of htmlFiles) {
     assert(article?.isAccessibleForFree === true, `${name}: gratuité Article absente`);
     assert(article?.publisher?.['@type'] === 'NewsMediaOrganization', `${name}: publisher doit être une NewsMediaOrganization`);
     assert(article?.publisher?.['@id'] === 'https://l0g.fr/#org', `${name}: identifiant publisher instable`);
+    const english = name.startsWith('en/');
     const authorLink = elements.find((element) =>
       element.name === 'a'
-      && element.attributes.get('href') === '/about/'
+      && element.attributes.get('href') === (english ? '/en/about/' : '/about/')
       && element.attributes.get('rel') === 'author'
     );
     if (isNewsAnalysis) {
@@ -261,7 +266,9 @@ for (const file of htmlFiles) {
       assert(article?.author?.url === 'https://l0g.fr/about/', `${name}: profil auteur NewsArticle incohérent`);
       assert(
         Boolean(authorLink)
-          && /<a href="\/about\/" rel="author"[^>]*>(?:By )?Olivier Laurelli \/ bluetouff<\/a>/.test(html),
+          && (english
+            ? /<a href="\/en\/about\/" rel="author"[^>]*>By Olivier Laurelli \/ bluetouff<\/a>/.test(html)
+            : /<a href="\/about\/" rel="author"[^>]*>Olivier Laurelli \/ bluetouff<\/a>/.test(html)),
         `${name}: signature personnelle cliquable absente`
       );
       const ogImage = elements.find((element) =>

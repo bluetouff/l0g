@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="Estimate how much a trader needs to borrow to buy cocoa in Ghana and how exchange rates and payment delays affect profit.">
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="canonical" href="https://l0g.fr/en/tools/cocoa-financing/">
+    <link rel="alternate" hreflang="fr" href="https://l0g.fr/outils/cacao-tresorerie/" />
+    <link rel="alternate" hreflang="en" href="https://l0g.fr/en/tools/cocoa-financing/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="l0g" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="How much does a cocoa trader need to borrow?" />
+    <meta
+      property="og:description"
+      content="Estimate how much a trader needs to borrow to buy cocoa in Ghana and how exchange rates and payment delays affect profit."
+    />
+    <meta property="og:url" content="https://l0g.fr/en/tools/cocoa-financing/" />
+    <meta property="og:image" content="https://l0g.fr/illustrations/news/cocoa-ghana-financing-v1.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Cocoa pods, scales and a trading ledger" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="How much does a cocoa trader need to borrow?" />
+    <meta
+      name="twitter:description"
+      content="Estimate how much a trader needs to borrow to buy cocoa in Ghana and how exchange rates and payment delays affect profit."
+    />
+    <meta name="twitter:image" content="https://l0g.fr/illustrations/news/cocoa-ghana-financing-v1.jpg" />
+    <meta name="twitter:image:alt" content="Cocoa pods, scales and a trading ledger" />
+    <title>How much does a cocoa trader need to borrow? | l0g</title>
+    <link rel="stylesheet" href="/outils/cacao-tresorerie/calculator.css" />
+    <script defer="" src="/outils/cacao-tresorerie/model.js"></script>
+    <script defer="" src="/outils/cacao-tresorerie/calculator.js"></script>
+  </head>
+  <body>
+    <main>
+      <header class="masthead">
+        <a class="brand" href="/en/" aria-label="l0g">l<span>0</span>g.</a>
+        <nav aria-label="Language and display">
+          <a class="tool-support" href="https://l0g.fr/soutenir/" lang="fr"
+            ><span aria-hidden="true">♥</span> Soutenir</a
+          >
+          <a class="tool-support" href="https://l0g.fr/en/support/" lang="en"
+            ><span aria-hidden="true">♥</span> Support l0g</a
+          >
+          <button id="lang-fr" type="button" aria-pressed="false">FR</button
+          ><button id="lang-en" type="button" aria-pressed="true">EN</button
+          ><button id="theme" type="button">Light theme</button>
+        </nav>
+      </header>
+      <section class="hero">
+        <p class="eyebrow" data-i18n="eyebrow">THE l0g LAB / COCOA</p>
+        <h1 data-i18n="title">Can a cocoa trader afford to buy the beans?</h1>
+        <p class="intro" data-i18n="intro">
+          A trader in Ghana pays farmers upfront and may wait months for the buyer to pay. Change the exchange
+          rate, the payment date or the credit limit to see how much the trader must borrow and how much
+          profit is left.
+        </p>
+        <p class="fiction" data-i18n="fiction">
+          These examples use hypothetical figures. Actual market prices and COCOBOD accounts may differ.
+        </p>
+      </section>
+      <section class="presets" aria-labelledby="presets-title">
+        <h2 id="presets-title" data-i18n="presets">Compare assumptions</h2>
+        <div class="preset-buttons">
+          <button type="button" data-preset="base" data-i18n="base">Base: 90 days</button
+          ><button type="button" data-preset="credit" data-i18n="credit">Credit capped</button
+          ><button type="button" data-preset="late" data-i18n="late">Payment after 300 days</button
+          ><button type="button" data-preset="strong" data-i18n="strong">Stronger cedi</button
+          ><button type="button" data-preset="advance" data-i18n="advance">25% advance</button>
+        </div>
+        <p class="muted" data-i18n="presetsNote">
+          Each example resets the starting inputs before changing just one assumption.
+        </p>
+      </section>
+      <div class="workspace">
+        <section class="panel input-panel" aria-labelledby="inputs-title">
+          <h2 id="inputs-title" data-i18n="inputs">Your cocoa purchase</h2>
+          <p class="muted" data-i18n="inputsNote">
+            The trader receives any advance before buying the beans, pays all costs upfront and collects the
+            balance at the end.
+          </p>
+          <form id="inputs" novalidate="">
+            <div class="fields">
+              <div class="field">
+                <label for="tonnes" data-i18n="tonnes">Volume bought and resold</label
+                ><span id="unit-tonnes" class="unit" data-i18n="tonnesUnit">metric tonnes</span
+                ><input
+                  id="tonnes"
+                  name="tonnes"
+                  type="number"
+                  value="100"
+                  min="0.001"
+                  max="1000000"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-tonnes"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+              <div class="field">
+                <label for="farmgate" data-i18n="farmgate">Farmgate purchase price</label
+                ><span id="unit-farmgate" class="unit" data-i18n="localUnit">GHS / tonne</span
+                ><input
+                  id="farmgate"
+                  name="farmgate"
+                  type="number"
+                  value="40000"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-farmgate"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+              <div class="field">
+                <label for="other" data-i18n="other">Other upfront costs</label
+                ><span id="unit-other" class="unit" data-i18n="localUnit">GHS / tonne</span
+                ><input
+                  id="other"
+                  name="other"
+                  type="number"
+                  value="3000"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-other"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+              <div class="field">
+                <label for="saleUsd" data-i18n="saleUsd">Selling price</label
+                ><span id="unit-saleUsd" class="unit" data-i18n="saleUnit">USD / tonne</span
+                ><input
+                  id="saleUsd"
+                  name="saleUsd"
+                  type="number"
+                  value="5000"
+                  min="0"
+                  max="1000000"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-saleUsd"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+              <div class="field">
+                <label for="fx" data-i18n="fx">Realised exchange rate</label
+                ><span id="unit-fx" class="unit" data-i18n="fxUnit">GHS per USD</span
+                ><input
+                  id="fx"
+                  name="fx"
+                  type="number"
+                  value="10"
+                  min="0.001"
+                  max="10000"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-fx"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+              <div class="field">
+                <label for="ownCash" data-i18n="ownCash">Cash on hand</label
+                ><span id="unit-ownCash" class="unit" data-i18n="moneyUnit">GHS (Ghanaian cedis)</span
+                ><input
+                  id="ownCash"
+                  name="ownCash"
+                  type="number"
+                  value="300000"
+                  min="0"
+                  max="1000000000000"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-ownCash"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+              <div class="field">
+                <label for="creditLimit" data-i18n="creditLimit">Credit line</label
+                ><span id="unit-creditLimit" class="unit" data-i18n="moneyUnit">GHS (Ghanaian cedis)</span
+                ><input
+                  id="creditLimit"
+                  name="creditLimit"
+                  type="number"
+                  value="4000000"
+                  min="0"
+                  max="1000000000000"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-creditLimit"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+              <div class="field">
+                <label for="advancePct" data-i18n="advancePct">Advance from buyer</label
+                ><span id="unit-advancePct" class="unit" data-i18n="advanceUnit">% of final invoice</span
+                ><input
+                  id="advancePct"
+                  name="advancePct"
+                  type="number"
+                  value="0"
+                  min="0"
+                  max="100"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-advancePct"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+              <div class="field">
+                <label for="annualRate" data-i18n="annualRate">Simple annual borrowing rate</label
+                ><span id="unit-annualRate" class="unit" data-i18n="rateUnit">% per year · 365-day basis</span
+                ><input
+                  id="annualRate"
+                  name="annualRate"
+                  type="number"
+                  value="24"
+                  min="0"
+                  max="200"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-annualRate"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+              <div class="field">
+                <label for="days" data-i18n="days">Time to final customer payment</label
+                ><span id="unit-days" class="unit" data-i18n="dayUnit">days after purchase</span
+                ><input
+                  id="days"
+                  name="days"
+                  type="number"
+                  value="90"
+                  min="0"
+                  max="1095"
+                  step="any"
+                  inputmode="decimal"
+                  required=""
+                  aria-describedby="unit-days"
+                  autocomplete="off"
+                  disabled=""
+                />
+              </div>
+            </div>
+          </form>
+        </section>
+        <section class="panel result-panel" aria-labelledby="results-title">
+          <h2 id="results-title" data-i18n="results">Can the trade go ahead?</h2>
+          <p id="status" class="status" role="status" aria-live="polite" data-state="fundable_profitable">
+            Enough credit to buy the beans and at least break even
+          </p>
+          <p id="input-error" class="error" role="alert" hidden=""></p>
+          <div id="valid-results">
+            <p id="conditional" class="conditional" data-i18n="conditional" hidden="">
+              The credit line falls short. The figures below assume the trader can borrow the difference on
+              the same terms.
+            </p>
+            <div class="metrics">
+              <div class="metric">
+                <span data-i18n="result1">Initial borrowing required</span
+                ><output id="out-requiredLoan">4,000,000</output><small>GHS</small>
+              </div>
+              <div class="metric">
+                <span data-i18n="result2">Funding gap</span><output id="out-fundingGap">0</output
+                ><small>GHS</small>
+              </div>
+              <div class="metric">
+                <span data-i18n="result3">Profit or loss after interest</span
+                ><output id="out-result">463,288</output><small>GHS</small>
+              </div>
+              <div class="metric">
+                <span data-i18n="result4">Cash after debt repayment</span
+                ><output id="out-finalCash">763,288</output><small>GHS</small>
+              </div>
+            </div>
+            <p class="muted" data-i18n="resultNote">
+              This figure covers one purchase and resale. Taxes, other expenses and risks outside this example
+              also affect the company’s net profit.
+            </p>
+            <h3 data-i18n="flow">Follow the money</h3>
+            <dl class="ledger">
+              <div>
+                <dt data-i18n="cost">Upfront expenditure</dt>
+                <dd id="out-cost">4,300,000</dd>
+              </div>
+              <div>
+                <dt data-i18n="revenue">Total sale revenue</dt>
+                <dd id="out-revenue">5,000,000</dd>
+              </div>
+              <div>
+                <dt data-i18n="buyerAdvance">Advance included in the sale</dt>
+                <dd id="out-advance">0</dd>
+              </div>
+              <div>
+                <dt data-i18n="remainingReceipt">Balance due from the buyer</dt>
+                <dd id="out-remainingReceipt">5,000,000</dd>
+              </div>
+              <div>
+                <dt data-i18n="interest">Interest due</dt>
+                <dd id="out-interest">236,712</dd>
+              </div>
+              <div>
+                <dt data-i18n="repaymentShortfall">Cash shortfall at final repayment</dt>
+                <dd id="out-repaymentShortfall">0</dd>
+              </div>
+            </dl>
+            <p class="muted" data-i18n="legendMoney">
+              Amounts in cedis (GHS), rounded to whole units. Calculations use unrounded values.
+            </p>
+            <h3 data-i18n="thresholds">Break-even points</h3>
+            <dl class="thresholds">
+              <div>
+                <dt data-i18n="bePrice">Selling price covering costs and interest</dt>
+                <dd id="out-breakEvenUsd">4,536.71 USD / t</dd>
+              </div>
+              <div>
+                <dt data-i18n="beDays">Days until interest eats up the margin</dt>
+                <dd id="out-breakEvenDays">266.1 days</dd>
+              </div>
+            </dl>
+            <p class="muted" data-i18n="thresholdNote">
+              The break-even price adjusts the advance in proportion to the invoice. These estimates are
+              specific to your example and give no assurance about prices or available credit.
+            </p>
+            <button id="export" class="export" type="button" data-i18n="export">
+              Export this scenario (CSV)
+            </button>
+          </div>
+        </section>
+      </div>
+      <details class="methods" open="">
+        <summary data-i18n="methods">Method and limitations</summary>
+        <p data-i18n="method1">
+          The calculation follows one batch of cocoa from purchase to resale. It assumes the trader sells
+          every tonne at the same exchange rate for the advance and the balance. A licensed buying company’s
+          actual margin may differ.
+        </p>
+        <p data-i18n="method2">
+          Required loan = max(0, costs − own cash − advance). Interest = required loan × annual rate × days /
+          365. Result = total revenue − costs − interest.
+        </p>
+        <p data-i18n="method3">
+          The advance counts towards the sale price. Interest reduces profit, while repaying principal reduces
+          the outstanding debt. A trader with enough cash can repay the loan even if the trade loses money.
+        </p>
+        <p data-i18n="method4">
+          Credit is assumed available until final collection, without fees, interim maturities or compounded
+          interest. Where credit is insufficient, all results assume the missing finance is obtained on the
+          same terms.
+        </p>
+        <p data-i18n="method5">
+          No customer default, physical loss, tax, currency hedge, changing storage costs or refinancing risk.
+          Own cash carries no opportunity cost in this calculation. The results are not investment advice.
+        </p>
+      </details>
+      <noscript
+        >Enable JavaScript to change the assumptions. In this example, a trader spends GHS 4.3 million, earns
+        GHS 5 million in sales and borrows GHS 4 million at 24% simple annual interest. After 90 days the
+        interest bill is GHS 236,712, leaving GHS 463,288 in profit on the trade.</noscript
+      >
+      <footer>
+        <p data-i18n="privacy">Local calculation · no API · no trackers · no saved inputs</p>
+        <a id="article-link" href="/en/analysis/ghana-cocoa-financing-cash-crisis/" data-i18n="article"
+          >Read the analysis</a
+        ><span> · 6 September 2026</span>
+      </footer>
+    </main>
+  </body>
+</html>

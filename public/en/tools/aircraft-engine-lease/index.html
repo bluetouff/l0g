@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Compare the cost of leasing a spare aircraft engine with the cost of keeping a plane on the ground during repairs.">
+    <meta name="robots" content="index,follow,max-image-preview:large" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; script-src-attr 'none'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <link rel="canonical" href="https://l0g.fr/en/tools/aircraft-engine-lease/">
+    <link rel="alternate" hreflang="fr" href="https://l0g.fr/outils/moteurs-avion/" />
+    <link rel="alternate" hreflang="en" href="https://l0g.fr/en/tools/aircraft-engine-lease/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="l0g" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:title" content="Should an airline lease a spare engine?" />
+    <meta
+      property="og:description"
+      content="Compare the cost of leasing a spare aircraft engine with the cost of keeping a plane on the ground during repairs."
+    />
+    <meta property="og:url" content="https://l0g.fr/en/tools/aircraft-engine-lease/" />
+    <meta
+      property="og:image"
+      content="https://l0g.fr/illustrations/news/aircraft-engine-shortage-leasing-v1.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="An aircraft engine undergoing maintenance" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Should an airline lease a spare engine?" />
+    <meta
+      name="twitter:description"
+      content="Compare the cost of leasing a spare aircraft engine with the cost of keeping a plane on the ground during repairs."
+    />
+    <meta
+      name="twitter:image"
+      content="https://l0g.fr/illustrations/news/aircraft-engine-shortage-leasing-v1.jpg"
+    />
+    <meta name="twitter:image:alt" content="An aircraft engine undergoing maintenance" />
+    <title>Should an airline lease a spare engine? | l0g</title>
+    <link rel="stylesheet" href="/outils/moteurs-avion/calculator.css" />
+    <script defer="" src="/outils/moteurs-avion/model.js"></script>
+    <script defer="" src="/outils/moteurs-avion/calculator.js"></script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <div class="brand">l<span>0</span>g / lab</div>
+        <nav class="actions" aria-label="Display controls">
+          <a class="tool-support" href="https://l0g.fr/soutenir/" lang="fr"
+            ><span aria-hidden="true">♥</span> Soutenir</a
+          >
+          <a class="tool-support" href="https://l0g.fr/en/support/" lang="en"
+            ><span aria-hidden="true">♥</span> Support l0g</a
+          >
+          <button type="button" id="language" lang="fr" aria-label="Switch to French">Français</button
+          ><button type="button" id="theme" data-i18n="themeLight">Light theme</button
+          ><button type="button" id="print" data-i18n="print">Print</button>
+        </nav>
+      </header>
+      <p class="kicker" data-i18n="kicker">Aviation / maintenance costs</p>
+      <h1 data-i18n="title">Lease an engine or wait?</h1>
+      <p class="intro" data-i18n="intro">
+        An engine is in the repair shop. How much could the airline save by leasing a spare and getting the
+        aircraft back in the air sooner? Compare the cost of each option below.
+      </p>
+      <aside class="notice">
+        <p data-i18n="notice">
+          The examples use hypothetical figures rather than market quotes or forecasts. They assume the spare
+          engine fits and the aircraft is cleared to fly. Consult a qualified specialist for technical and
+          airworthiness advice.
+        </p>
+      </aside>
+      <noscript
+        >Enable JavaScript to change the assumptions. The figures below show the initial example. You can
+        still read the formulas and assumptions.</noscript
+      >
+      <main class="layout">
+        <section class="panel">
+          <h2 data-i18n="inputsTitle">Your assumptions</h2>
+          <div class="presets">
+            <button type="button" data-preset="base" data-i18n="presetBase">120 days</button
+            ><button type="button" data-preset="short" data-i18n="presetShort">15 days</button
+            ><button type="button" data-preset="late" data-i18n="presetLate">Spare arrives too late</button>
+          </div>
+          <form id="scenario-form" novalidate="">
+            <fieldset id="inputs" disabled="">
+              <div class="fields">
+                <label class="field" for="days"
+                  ><span class="label" data-i18n="days">Time left until the original engine returns</span
+                  ><span class="input-row"
+                    ><input
+                      id="days"
+                      name="days"
+                      type="number"
+                      min="0"
+                      max="730"
+                      step="1"
+                      value="120"
+                      required=""
+                      aria-describedby="days-hint"
+                    /><span class="unit" data-i18n="unitDays">days</span></span
+                  ><small class="hint" id="days-hint" data-i18n="daysHint"
+                    >From now until the original engine returns. 0–730 days.</small
+                  ></label
+                >
+                <label class="field" for="lag"
+                  ><span class="label" data-i18n="lag">Delay before flying with the leased engine</span
+                  ><span class="input-row"
+                    ><input
+                      id="lag"
+                      name="lag"
+                      type="number"
+                      min="0"
+                      max="730"
+                      step="1"
+                      value="10"
+                      required=""
+                      aria-describedby="lag-hint"
+                    /><span class="unit" data-i18n="unitDays">days</span></span
+                  ><small class="hint" id="lag-hint" data-i18n="lagHint"
+                    >Includes delivery, installation and return to service. Rent starts afterwards.</small
+                  ></label
+                >
+                <label class="field wide" for="contribution"
+                  ><span class="label" data-i18n="contribution">Net contribution per extra flying day</span
+                  ><span class="input-row"
+                    ><input
+                      id="contribution"
+                      name="contribution"
+                      type="number"
+                      min="0"
+                      max="1000000"
+                      step="any"
+                      value="12000"
+                      required=""
+                      aria-describedby="contribution-hint"
+                    /><span class="unit" data-i18n="unitDaily">USD/day</span></span
+                  ><small class="hint" id="contribution-hint" data-i18n="contributionHint"
+                    >Start with daily flight revenue and subtract the costs the airline saves when the
+                    aircraft stays on the ground. Enter rent and usage charges separately below.</small
+                  ></label
+                >
+                <label class="field" for="rent"
+                  ><span class="label" data-i18n="rent">Daily rent for one engine</span
+                  ><span class="input-row"
+                    ><input
+                      id="rent"
+                      name="rent"
+                      type="number"
+                      min="0"
+                      max="1000000"
+                      step="any"
+                      value="4000"
+                      required=""
+                    /><span class="unit" data-i18n="unitDaily">USD/day</span></span
+                  ></label
+                >
+                <label class="field" for="usage"
+                  ><span class="label" data-i18n="usage">Additional non-refundable usage charges</span
+                  ><span class="input-row"
+                    ><input
+                      id="usage"
+                      name="usage"
+                      type="number"
+                      min="0"
+                      max="1000000"
+                      step="any"
+                      value="1000"
+                      required=""
+                      aria-describedby="usage-hint"
+                    /><span class="unit" data-i18n="unitDaily">USD/day</span></span
+                  ><small class="hint" id="usage-hint" data-i18n="usageHint"
+                    >Only charges not already deducted from contribution. Excludes refundable reserves.</small
+                  ></label
+                >
+                <label class="field wide" for="fixed"
+                  ><span class="label" data-i18n="fixed"
+                    >Total additional transport, installation and return cost</span
+                  ><span class="input-row"
+                    ><input
+                      id="fixed"
+                      name="fixed"
+                      type="number"
+                      min="0"
+                      max="100000000"
+                      step="any"
+                      value="100000"
+                      required=""
+                      aria-describedby="fixed-hint"
+                    /><span class="unit">USD</span></span
+                  ><small class="hint" id="fixed-hint" data-i18n="fixedHint"
+                    >Incremental leasing costs only, including return. The original engine’s repair is
+                    excluded because it is common to both options.</small
+                  ></label
+                >
+              </div>
+              <details class="advanced">
+                <summary data-i18n="advanced">Compensation and cash tied up</summary>
+                <div class="fields">
+                  <label class="field wide" for="compensation"
+                    ><span class="label" data-i18n="compensation">Net compensation per grounded day</span
+                    ><span class="input-row"
+                      ><input
+                        id="compensation"
+                        name="compensation"
+                        type="number"
+                        min="0"
+                        max="1000000"
+                        step="any"
+                        value="1500"
+                        required=""
+                        aria-describedby="compensation-hint"
+                      /><span class="unit" data-i18n="unitDaily">USD/day</span></span
+                    ><small class="hint" id="compensation-hint" data-i18n="compensationHint"
+                      >Assumed to stop when flying resumes. Payment timing and collection risk are not
+                      modelled.</small
+                    ></label
+                  >
+                  <label class="field" for="deposit"
+                    ><span class="label" data-i18n="deposit">Fully refundable deposit</span
+                    ><span class="input-row"
+                      ><input
+                        id="deposit"
+                        name="deposit"
+                        type="number"
+                        min="0"
+                        max="1000000000"
+                        step="any"
+                        value="250000"
+                        required=""
+                      /><span class="unit">USD</span></span
+                    ></label
+                  >
+                  <label class="field" for="rate"
+                    ><span class="label" data-i18n="rate">Annual funding cost of the deposit</span
+                    ><span class="input-row"
+                      ><input
+                        id="rate"
+                        name="rate"
+                        type="number"
+                        min="0"
+                        max="100"
+                        step="any"
+                        value="8"
+                        required=""
+                      /><span class="unit">%</span></span
+                    ></label
+                  >
+                </div>
+              </details>
+            </fieldset>
+            <div class="form-end">
+              <button type="reset" data-i18n="reset">Reset</button>
+              <p data-i18n="auto">Local calculation. Inputs are neither sent nor saved.</p>
+            </div>
+          </form>
+        </section>
+        <section class="panel results" aria-labelledby="results-title">
+          <h2 id="results-title" data-i18n="resultsTitle">Economic comparison</h2>
+          <p id="error" class="error" role="alert" hidden=""></p>
+          <div id="result-content">
+            <p id="verdict" class="status" role="status" aria-live="polite" data-direction="lease">
+              Leasing the spare costs less in this example.
+            </p>
+            <div class="result-pair">
+              <div>
+                <span class="result-label" data-i18n="groundLabel">Remain grounded · relative cost</span
+                ><output id="groundCost" class="value">$1,260,000</output>
+              </div>
+              <div>
+                <span class="result-label" data-i18n="leaseLabel">Lease · relative cost</span
+                ><output id="leaseCost" class="value">$761,027</output>
+              </div>
+            </div>
+            <div class="delta" id="delta" data-direction="lease">
+              <span class="result-label" data-i18n="benefitLabel"
+                >Leasing advantage (positive = leasing costs less)</span
+              ><output id="benefit" class="value">+$498,973</output>
+            </div>
+            <div class="lineitem">
+              <span data-i18n="restoredLabel">Extra flying days</span><output id="restoredDays">110</output>
+            </div>
+            <div class="lineitem">
+              <span data-i18n="initialLabel">Cost of waiting for the spare, less compensation</span
+              ><output id="initialGroundCost">$105,000</output>
+            </div>
+            <div class="lineitem">
+              <span data-i18n="rentLabel">Engine rental payments</span
+              ><output id="rentalCost">$440,000</output>
+            </div>
+            <div class="lineitem">
+              <span data-i18n="usageLabel">Usage charges</span><output id="usageCost">$110,000</output>
+            </div>
+            <div class="lineitem">
+              <span data-i18n="fixedLabel">Transport, installation and return</span
+              ><output id="fixedCost">$100,000</output>
+            </div>
+            <div class="lineitem">
+              <span data-i18n="fundingLabel">Deposit funding cost</span
+              ><output id="fundingCost">$6,027</output>
+            </div>
+            <p class="threshold" id="threshold">
+              Break-even rent: 8,536 USD/day, excluding usage charges. Above this rate, waiting is cheaper.
+            </p>
+            <p class="deposit">
+              <span data-i18n="depositLabel">Cash tied up in the deposit, separate from cost:</span>
+              <strong><output id="depositTiedUp">$250,000</output></strong
+              ><br /><span data-i18n="depositHint"
+                >This is not a complete peak cash requirement. Payment dates for the other flows are not
+                simulated.</span
+              >
+            </p>
+          </div>
+        </section>
+      </main>
+      <section class="method">
+        <h2 data-i18n="methodTitle">Costs, assumptions and formulas</h2>
+        <p data-i18n="definitions">
+          D = remaining outage; d = spare delay; T = D − d, when positive; m = daily contribution; r = rent; u
+          = usage charges; F = additional fixed costs; c = compensation; K = deposit; i = annual rate as a
+          decimal.
+        </p>
+        <div class="formula">
+          <div data-i18n="formulaGround">Remain grounded = D × (m − c)</div>
+          <div data-i18n="formulaLease">Lease = d × (m − c) + T × (r + u) + F + K × i × T / 365</div>
+          <div data-i18n="formulaBreak">Break-even rent = m − c − u − (F + K × i × T / 365) / T</div>
+        </div>
+        <p data-i18n="timing">
+          Rent and deposit funding start when flying resumes and end when the original engine returns. The
+          deposit is then refunded in full. No minimum lease term or refund delay is assumed. T must be
+          positive; otherwise leasing restores no flying days.
+        </p>
+        <p data-i18n="exclude">
+          Common costs are excluded: the original engine’s repair, unchanged aircraft rent and identical fixed
+          overheads. The model omits tax, credit risk, exchange rates, seasonality, network constraints,
+          minimum contract terms and costs incurred before the starting point. It does not calculate full
+          accounting profit or available cash.
+        </p>
+        <p data-i18n="warning">
+          Contribution must exclude charges entered separately. Compensation is assumed certain and payable
+          only for grounded days. Extreme inputs can produce negative relative costs: that does not establish
+          a company-wide net profit.
+        </p>
+        <p data-i18n="uncertainty">
+          Try several estimates for costs and delays. The calculator compares the options under each set of
+          assumptions without assigning probabilities or recommending how to operate the aircraft.
+        </p>
+      </section>
+      <footer class="foot">
+        <span data-i18n="footer"
+          >l0g.fr · 6 September 2026 · Examples in US dollars. Calculations run on your device without network
+          requests, cookies or local storage.</span
+        >
+      </footer>
+    </div>
+  </body>
+</html>

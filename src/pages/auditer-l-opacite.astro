@@ -57,6 +57,11 @@ const chapters = [
   title={title}
   description={description}
   sidebar={false}
+  alternateLinks={[
+    { hreflang: 'fr', href: pageUrl },
+    { hreflang: 'en', href: `${SITE_URL}/en/auditing-the-unseen/` },
+    { hreflang: 'x-default', href: pageUrl },
+  ]}
 >
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(bookJsonLd)} />
 

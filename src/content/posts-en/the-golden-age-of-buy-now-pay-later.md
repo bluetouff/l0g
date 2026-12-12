@@ -139,7 +139,7 @@ Users' financial fragility is visible, however. Among them, 26% had paid at leas
 
 Company accounts explain the article's title. In the quarter ended March 31, 2026, [Affirm processed $11.6 billion of GMV](https://www.sec.gov/Archives/edgar/data/1820953/000162828026032294/afrm-20260331.htm), up 35%. [Klarna reported $33.7 billion](https://investors.klarna.com/News--Events/news/news-details/2026/Klarna-Delivers-Strong-Start-to-2026-With-1Bn-Revenue-and-68M-Adj--Operating-Profit/default.aspx), up 33% globally and 39% in the United States. [Sezzle reached $1.1 billion](https://www.sec.gov/Archives/edgar/data/1662991/000166299126000064/sezl-20260506ex9901.htm), up 37.3%.
 
-[GMV](/glossaire/gmv/) means *gross merchandise volume*. It is the amount spent through a platform during a period. It is not the platform's revenue, profit or the debt customers still owe. The three companies do not use exactly the same scope, so their GMV cannot be added together to obtain the size of the BNPL market.
+[GMV](/en/glossary/gmv/) means *gross merchandise volume*. It is the amount spent through a platform during a period. It is not the platform's revenue, profit or the debt customers still owe. The three companies do not use exactly the same scope, so their GMV cannot be added together to obtain the size of the BNPL market.
 
 The gap with the 16% user share has a simple explanation. Platforms add merchants and products, while existing customers purchase more often. At Affirm, active customers increased 22%, while transactions per customer rose 20%. At Sezzle, average quarterly frequency rose from 6.1 to 7.1 purchases. Volume growth therefore comes not only from new users, but also from more intensive use.
 

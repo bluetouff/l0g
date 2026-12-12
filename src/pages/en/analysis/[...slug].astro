@@ -184,7 +184,7 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       />
 
       <div class="post-meta mono-label mt-6">
-        <a href="/about/" rel="author" class="link-term post-author">By Olivier Laurelli / bluetouff</a>
+        <a href="/en/about/" rel="author" class="link-term post-author">By Olivier Laurelli / bluetouff</a>
         <a class="article-language" href={frUrl} hreflang="fr" data-pagefind-ignore><span>FR</span> French original <span aria-hidden="true">↗</span></a>
         <span class="sep" aria-hidden="true">·</span>
         <time datetime={isoPub} data-pagefind-meta="date">published {publishedLabel}</time>
@@ -206,8 +206,8 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
             {post.data.tags.length > 0 && <p class="en-context-topics"><span>Topics</span><span class="post-tags">{post.data.tags.map((tag) => <span class="text-signal">#{tag}</span>)}</span></p>}
             <div class="en-trust" data-pagefind-ignore>
               <span>dated revision: {updatedLabel}</span>
-              <a href="/sites-reference/">primary sources</a>
-              <a href="/rgpd/">no tracker</a>
+              <a href="/en/reference-sites/">primary sources</a>
+              <a href="/en/privacy/">privacy</a>
             </div>
             {belongsToAsiaPath && (
               <a class="context-path" href="/en/asia/">

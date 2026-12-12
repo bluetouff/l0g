@@ -53,7 +53,7 @@ The acceptable engine rent then depends on the remaining outage, when the spare 
 
 There is a physical condition before any of that arithmetic becomes relevant: a compatible, serviceable replacement must actually exist. An economic comparison cannot establish technical suitability or authorise a maintenance shortcut.
 
-<aside style="padding:18px 20px;border-left:3px solid var(--color-signal,#5eead4);background:var(--color-surface,#121419);margin:1.8rem 0"><a href="/outils/moteurs-avion/?lang=en" style="font-weight:650">Open the calculator: lease an engine or wait →</a><p style="font-size:.85em;margin:8px 0 0">Hypothetical inputs · US dollars · local calculation · FR/EN</p></aside>
+<aside style="padding:18px 20px;border-left:3px solid var(--color-signal,#5eead4);background:var(--color-surface,#121419);margin:1.8rem 0"><a href="/en/tools/aircraft-engine-lease/" style="font-weight:650">Compare the cost of leasing an engine with the cost of waiting →</a><p style="font-size:.85em;margin:8px 0 0">Hypothetical inputs · US dollars · local calculation · FR/EN</p></aside>
 
 **The accompanying calculator compares parking with leasing for one aircraft missing one engine.** Every input is hypothetical and editable. It does not claim to quote the engine market. A refundable security deposit is shown separately from economic cost: the deposit ties up cash, while its financing cost is an expense in the model.
 

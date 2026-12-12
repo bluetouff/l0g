@@ -1,59 +1,310 @@
 ---
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import TrustBar from '../../../components/TrustBar.astro';
+import { dashboards, type Dashboard } from '../../../config/sidebar.ts';
+import { methodologyPagesEn } from '../../../config/methodology-en.ts';
+
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
-const tools = [
-  ['US Macro Dashboard', 'https://us.l0g.fr', 'U.S. macro stress monitor built from public macro and market data.'],
-  ['EU Macro Dashboard', 'https://euro.l0g.fr', 'Euro-area macro stress view with public European datasets.'],
-  ['Yen Carry Monitor', 'https://yct.l0g.fr', 'Monitor for yen carry stress and related market conditions.'],
-  ['Energy Monitor', 'https://energie.l0g.fr', 'Energy stress surface linking oil, gas, power and macro transmission.'],
-  ['13FLOW', 'https://13flow.eu', 'SEC 13F and Form 4 confluence: slow institutional flows crossed with faster insider signals.'],
-  ['ORBIT', 'https://orbit.l0g.fr', 'A related public risk surface for monitoring opaque financial signals.'],
-  ['Debt Risk Radar', 'https://debt.l0g.fr', 'U.S. debt-risk snapshot used by the canonical /api/v1/debt-risk.json endpoint.'],
+const accentVar: Record<string, string> = {
+  teal: 'var(--color-signal)',
+  blue: 'var(--color-topic-blue)',
+  pink: 'var(--color-accent)',
+  amber: 'var(--color-amber)',
+};
+
+type CardCopy = Pick<Dashboard, 'sub' | 'question' | 'cadence'> &
+  Partial<Pick<Dashboard, 'label' | 'stack' | 'sources' | 'l0gEntry'>>;
+const copy: Record<string, CardCopy> = {
+  'us-macro': {
+    sub: 'US economic indicators',
+    question: 'Where are the first signs of strain in US growth, inflation, employment and financial conditions?',
+    sources: ['FRED (Federal Reserve Bank of St. Louis)'],
+    cadence: 'FRED data on each visit',
+  },
+  'eu-macro': {
+    sub: 'Euro area indicators',
+    question: 'Which indicators point to mounting pressure in the euro area?',
+    sources: ['ECB Statistical Data Warehouse', 'Eurostat'],
+    cadence: 'Static snapshot, no API key required',
+    stack: 'Python · static snapshots',
+  },
+  'yen-carry': {
+    sub: 'Yen carry trade',
+    question: 'How vulnerable are speculative positions in the yen to a sudden reversal?',
+    sources: ['CFTC Commitments of Traders (weekly)', 'ECB', 'FRED'],
+    cadence: 'Static snapshot with weekly position data',
+    stack: 'Static snapshots · MIT licence',
+  },
+  energie: {
+    label: 'Energy Monitor',
+    sub: 'Energy markets',
+    question: 'How much pressure are oil, gas and electricity markets under?',
+    sources: ['Primary data on oil, gas and electricity'],
+    cadence: 'Static snapshot',
+    stack: 'Python · hardened build using the standard library',
+  },
+  'debt-risk-radar': {
+    sub: 'Sovereign debt and credit spreads',
+    question: 'Where do public borrowing, private credit, budget projections and market prices point to rising debt risk?',
+    cadence: 'Public APIs and market data on each visit',
+  },
+  '13flow': {
+    sub: 'Form 13F and Form 4 filings',
+    question: 'Which stocks have insiders bought recently where the funds we track have also added to their holdings?',
+    l0gEntry: { href: '/en/confluence/', label: 'Compare filings' },
+    sources: ['SEC EDGAR (13F-HR and Form 4)', 'OpenFIGI (CUSIP mapping)'],
+    cadence: 'Static snapshot. Quarterly 13F filings. Form 4 is generally due within two business days.',
+    stack: 'Python · EDGAR data · static snapshots',
+  },
+  orbit: {
+    sub: 'Crypto market heatmap',
+    question: 'Which assets are rallying or falling sharply? Where do unusual moves cluster?',
+    sources: ['CoinGecko (prices and market data)', 'FRED (10-year yield and US dollar)'],
+    cadence: 'Snapshot refreshed every two minutes',
+    stack: 'Python standard library · static snapshots',
+  },
+};
+const dashboardCards = dashboards.map((dashboard) => {
+  const slug = dashboard.methodologySlug ?? dashboard.slug;
+  if (!Object.hasOwn(copy, dashboard.slug)) throw new Error('Missing English dashboard copy for ' + dashboard.slug);
+  return {
+    ...dashboard,
+    ...copy[dashboard.slug],
+    methodologyHref: methodologyPagesEn.some(page => page.slug === slug) ? `/en/methodology/${slug}/` : null,
+  };
+});
+
+const trustItems = [
+  { label: 'Data snapshots', href: '/en/methodology/' },
+  { label: 'Public sources', href: '/en/reference-sites/' },
+  { label: 'Open source', href: 'https://github.com/bluetouff' },
+  { label: 'No trackers', href: '/en/privacy/' },
 ];
 ---
 
 <EnglishLayout
   title="Dashboards and monitors"
-  description="English map of l0g dashboards and monitors: macro, energy, yen carry, U.S. debt, 13F/Form 4 confluence and machine-readable risk snapshots."
+  description="Explore l0g’s risk dashboards for the US and euro area, debt, energy, the yen carry trade, crypto and SEC filings. Check the sources and methods behind each score."
   alternateLinks={[
     { hreflang: 'en', href: `${SITE}/en/dashboards/` },
     { hreflang: 'fr', href: `${SITE}/dashboards/` },
     { hreflang: 'x-default', href: `${SITE}/dashboards/` },
   ]}
 >
-  <article class="dash-page rise" data-pagefind-body>
-    <p class="mono-label glow" style="color: var(--color-signal)">// dashboards</p>
-    <h1 class="dash-title font-display glow">Read the mechanism behind each risk monitor.</h1>
-    <p class="dash-lede">
-      l0g dashboards are public-data monitoring tools. They publish snapshots; they do not claim to be real-time prophecy.
-      Scores are normalized by instrument and should not be compared as if they were one global risk index.
-    </p>
+  <article data-pagefind-body>
+    <PageHero
+      index="04"
+      kicker="dashboards"
+      title="Risk dashboards."
+      highlight="How to read each score."
+      description="Each monitor tracks a different kind of risk. Choose a question below, check how often the data change and open the method for a closer look."
+      secondary="A high reading tells you where to investigate. The score is neither a probability nor a trading recommendation."
+      glyph="observe"
+      accent="var(--color-amber)"
+      stats={[
+        { value: dashboardCards.length, label: 'public tools' },
+        { value: '0', label: 'third-party requests on this page' },
+        { value: 'Open', label: 'code and methods' },
+      ]}
+    >
+      <TrustBar items={trustItems} ariaLabel="Data, code and privacy" />
+      <div class="dash-note">
+        <span class="mono-label">// comparing scores</span>
+        <p>
+          The risk bar puts several indicators on a common scale from 0 to 100. Their inputs, update schedules and time horizons differ.
+          To judge how unusual a reading is, compare it with the same indicator’s <a class="link-term" href="/en/series/">past values</a>.
+        </p>
+      </div>
+    </PageHero>
 
-    <section class="tool-grid" aria-label="l0g tools">
-      {tools.map(([name, href, text]) => (
-        <a class="tool-card" href={href} target="_blank" rel="noopener">
-          <span class="mono-label">open tool</span>
-          <strong>{name}</strong>
-          <p>{text}</p>
-        </a>
-      ))}
-    </section>
+    <div class="mt-9 grid gap-5 sm:grid-cols-2">
+      {
+        dashboardCards.map((d) => (
+          <article
+            id={d.slug}
+            class="fiche card flex flex-col overflow-hidden"
+            style={`--a:${accentVar[d.accent]}`}
+          >
+            <div class="fiche-preview">
+              {d.preview ? (
+                <img
+                  src={d.preview.src}
+                  alt={`Preview of ${d.label}`}
+                  width={d.preview.width}
+                  height={d.preview.height}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <span class="fiche-glyph" aria-hidden="true">{d.glyph}</span>
+              )}
+            </div>
 
-    <p class="dash-note">
-      For machine-readable integration, prefer <a class="link-term" href="/en/api/">the public API</a>,
-      <a class="link-term" href="/en/mcp/"> the MCP server</a> and the point-in-time signal history endpoints.
+            <div class="flex flex-1 flex-col p-5">
+              <header class="flex items-center gap-3">
+                <span class="fiche-tile flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-lg">
+                  {d.glyph}
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-[0.98rem] font-semibold text-bright">
+                    {d.label}
+                    {d.beta && <span class="beta-badge">beta</span>}
+                  </span>
+                  <span class="block text-xs text-muted">{d.sub}</span>
+                </span>
+              </header>
+
+              <p class="fiche-q mt-4">{d.question}</p>
+
+              <dl class="fiche-meta mt-4">
+                <div>
+                  <dt>Sources</dt>
+                  <dd>{d.sources.join(' · ')}</dd>
+                </div>
+                <div>
+                  <dt>Updates</dt>
+                  <dd>{d.cadence}</dd>
+                </div>
+                <div>
+                  <dt>Stack</dt>
+                  <dd>{d.stack}</dd>
+                </div>
+              </dl>
+
+              <footer class="mt-auto flex items-center flex-wrap gap-4 pt-5">
+                <a
+                  href={d.l0gEntry?.href ?? d.href}
+                  target={d.l0gEntry ? undefined : '_blank'}
+                  rel={d.l0gEntry ? undefined : 'noopener noreferrer'}
+                  class="fiche-cta"
+                >
+                  {d.l0gEntry?.label ?? "Open dashboard"} <span aria-hidden="true">›</span>
+                </a>
+                {d.l0gEntry && (
+                  <a href={d.href} target="_blank" rel="noopener noreferrer" class="link-term text-xs">
+                    Open 13FLOW
+                  </a>
+                )}
+                {d.methodologyHref && (
+                  <a href={d.methodologyHref} class="link-term text-xs">
+                    Method
+                  </a>
+                )}
+                {d.repo && (
+                  <a href={d.repo} target="_blank" rel="noopener noreferrer" class="link-term text-xs">
+                    Code
+                  </a>
+                )}
+              </footer>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 max-w-2xl text-sm leading-relaxed text-muted">
+      This page loads its previews from l0g. Opening a dashboard takes you to the service that runs it.
+      For the calculations, see the <a href="/en/methodology/" class="link-term">methodology</a>.
+      To reuse the data, explore the <a href="/en/api/" class="link-term">public API</a> or <a href="/en/mcp/" class="link-term">MCP server</a>.
     </p>
   </article>
-</EnglishLayout>
 
-<style>
-  .dash-title { margin-top: .8rem; max-width: 54rem; font-size: clamp(2.05rem, 5vw, 3.9rem); line-height: 1.02; }
-  .dash-lede { margin-top: 1.15rem; max-width: 48rem; color: var(--color-paper); font-size: 1.05rem; line-height: 1.7; }
-  .tool-grid { display: grid; gap: 1rem; margin-top: 2rem; }
-  .tool-card { display: grid; gap: .45rem; border: 1px solid var(--color-line); border-radius: 10px; padding: 1rem; background: color-mix(in srgb, var(--color-surface) 64%, transparent); text-decoration: none; }
-  .tool-card:hover { border-color: color-mix(in srgb, var(--color-signal) 48%, transparent); background: color-mix(in srgb, var(--color-signal) 6%, transparent); }
-  .tool-card strong { color: var(--color-bright); }
-  .tool-card p, .dash-note { color: var(--color-muted); line-height: 1.6; }
-  .dash-note { margin-top: 1.5rem; max-width: 46rem; }
-  @media (min-width: 760px) { .tool-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-</style>
+  <style>
+    .fiche {
+      --a: var(--color-signal);
+      border-top: 2px solid color-mix(in srgb, var(--a) 60%, transparent);
+    }
+    .beta-badge {
+      display: inline-block;
+      margin-left: 0.5rem;
+      vertical-align: middle;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-amber);
+      border: 1px solid color-mix(in srgb, var(--color-amber) 55%, transparent);
+      background: color-mix(in srgb, var(--color-amber) 12%, transparent);
+      border-radius: 6px;
+      padding: 0.1rem 0.4rem;
+    }
+    .dash-note {
+      margin-top: 1rem;
+      max-width: 46rem;
+      border-left: 2px solid color-mix(in srgb, var(--color-amber) 65%, transparent);
+      padding: 0.8rem 0 0.8rem 1rem;
+      background: color-mix(in srgb, var(--color-amber) 4%, transparent);
+    }
+    .dash-note span {
+      color: var(--color-amber);
+    }
+    .dash-note p {
+      margin-top: 0.35rem;
+      color: var(--color-muted);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+
+    .fiche:hover { border-top-color: var(--a); }
+
+    .fiche-preview {
+      position: relative;
+      height: 132px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid var(--color-line);
+      background: radial-gradient(120% 150% at 50% 0%, color-mix(in srgb, var(--a) 13%, transparent), transparent 68%);
+    }
+    .fiche-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .fiche-glyph {
+      font-size: 3.2rem; line-height: 1; opacity: 0.55;
+      filter: drop-shadow(0 0 20px color-mix(in srgb, var(--a) 45%, transparent));
+    }
+
+    .fiche-tile {
+      border: 1px solid color-mix(in srgb, var(--a) 35%, transparent);
+      background: color-mix(in srgb, var(--a) 10%, transparent);
+    }
+
+    .fiche-q {
+      font-family: var(--font-read);
+      font-size: 1.02rem;
+      line-height: 1.45;
+      color: var(--color-bright);
+    }
+
+    .fiche-meta { display: grid; gap: 0.55rem; }
+    .fiche-meta > div { display: flex; gap: 0.7rem; }
+    .fiche-meta dt {
+      flex: 0 0 5.2rem;
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      padding-top: 0.18rem;
+    }
+    .fiche-meta dd { margin: 0; font-size: 0.82rem; color: var(--color-paper); }
+
+    .fiche-cta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--a);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+    .fiche-cta span { transition: transform 0.2s; }
+    .fiche:hover .fiche-cta span { transform: translateX(3px); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fiche-cta span { transition: none; }
+    }
+  </style>
+</EnglishLayout>

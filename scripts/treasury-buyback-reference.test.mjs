@@ -76,7 +76,7 @@ function treasuryFingerprint(lang, input) {
 // replace the date with a build time or a shared dictionary's modification time.
 const treasuryEditorialReview = {
   fr: { date: '2026-10-23', sha256: '8b1197f1e0df245870b098b4c43ee6601004eb4505a53c2e04f624ca69088dd7' },
-  en: { date: '2026-10-23', sha256: 'fc053179995ba2c53a048674873d7f9916e83c5888274f2b32dcd2fdf27daf40' },
+  en: { date: '2026-10-23', sha256: '8b1b641ef07bf04a582877e3a74b0e1b0f570505dab677dc480bcd4ce16a47b8' },
 };
 
 function treasuryStyleRanges(source) {
@@ -142,6 +142,10 @@ function treasurySourceFingerprint(source) {
   return hash.digest('hex');
 }
 
+// 2026-12-12: the English T-bill neighbour now resolves. The language switch
+// and reading links have new labels. The dated example, rules and source
+// review still refer to 23 October in both languages. Additional English
+// readings on three other terms leave the Treasury entry unchanged.
 // Static labels, figures and source URLs also live outside the dictionaries.
 // Review both editorial dates before updating this dated baseline. A justified
 // same-day revision may retain the date; CSS-only changes need no date review.
@@ -152,9 +156,9 @@ const treasurySourceReview = {
   dates: { fr: '2026-10-23', en: '2026-10-23' },
   files: {
     'src/components/TreasuryBuybackMechanism.astro': '80be748b80b5e9f7d05919d711595dd4598774ac05a89ca86b408d0d1c11f7ec',
-    'src/components/OperationalGlossaryReference.astro': '5a8cc0a09958af1d6a21009ea4dc098f60440f92b59ff4ad576f2da428007900',
-    'src/pages/glossaire/[slug].astro': '3718fab48da00c7b7e8f663cf7af129b62763ce7429ae0b23437a6640e75f7a1',
-    'src/pages/en/glossary/[slug].astro': 'e1b535e22756fd1e6ac21d610c74c50a96bd9cb341d37257af516b7bb9551bd6',
+    'src/components/OperationalGlossaryReference.astro': 'bc5902ebdc42d824adba28d7a0ed69d46534d815fb176f0674466008c6b64a68',
+    'src/pages/glossaire/[slug].astro': 'e980c103025986bc329e149fdcc1a10569c27fa9e23ea2a02772c13572c1a214',
+    'src/pages/en/glossary/[slug].astro': 'cc6ea3fc9c14fbdd7dc341aa3d9e7969cb2214263418fabdfd55f72e29795d35',
   },
 };
 
@@ -256,10 +260,10 @@ for (const lang of ['fr', 'en']) {
   });
 }
 
-test('Treasury EN: publier un voisin jusque-là absent modifie la projection', () => {
-  const entries = structuredClone([...glossaryAtlasEnBySlug.values()]);
-  assert.equal(entries.some(entry => entry.slug === 't-bill'), false);
-  entries.push({ slug: 't-bill', sigle: 'T-bill', nom: 'Treasury bill', accent: 'var(--color-signal)' });
+test('Treasury EN: la fiche T-bill apporte le voisin manquant à la projection', () => {
+  const entries = [...glossaryAtlasEnBySlug.values()].filter(entry => entry.slug !== 't-bill');
+  assert.equal(glossaryAtlasEnBySlug.get('t-bill').sigle, 'T-bill');
+  assert.equal(treasuryFingerprint('en', { entries }), 'fc053179995ba2c53a048674873d7f9916e83c5888274f2b32dcd2fdf27daf40');
   assert.notEqual(treasuryFingerprint('en', { entries }), treasuryFingerprint('en'));
 });
 

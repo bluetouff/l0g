@@ -4,9 +4,10 @@ import FooterLinkIcon, { type FooterIconName } from './FooterLinkIcon.astro';
 interface Props {
   path: string;
   year: number;
+  frenchPath?: string;
 }
 
-const { path, year } = Astro.props;
+const { path, year, frenchPath = '/' } = Astro.props;
 const normalize = (value: string) => value.replace(/\/$/, '') || '/';
 const currentPath = normalize(path);
 const currentState = (href: string): 'page' | 'location' | undefined => {
@@ -21,6 +22,9 @@ const columns = [
     label: 'Read & explore',
     links: [
       { href: '/en/analysis/', label: 'Analysis', icon: 'proof' },
+      { href: '/en/now/', label: 'Today on l0g', icon: 'status' },
+      { href: '/en/weekly/', label: 'Weekly review', icon: 'pages' },
+      { href: '/en/subjects/', label: 'Subjects', icon: 'topics' },
       { href: '/en/asia/', label: 'Asia', icon: 'topics' },
       { href: '/en/atlas/', label: 'Financial atlases', icon: 'topics' },
       { href: '/en/guides/', label: 'Reference guides', icon: 'guide' },
@@ -36,6 +40,13 @@ const columns = [
     links: [
       { href: '/en/methodology/', label: 'Methodology', icon: 'methodology' },
       { href: '/en/sources/', label: 'Primary sources', icon: 'sources' },
+      { href: '/en/reference-sites/', label: 'Reference library', icon: 'guide' },
+      { href: '/en/dashboards/', label: 'Dashboards', icon: 'terminal' },
+      { href: '/en/radar/', label: 'Risk transmission', icon: 'status' },
+      { href: '/en/confluence/', label: '13F and Form 4', icon: 'data' },
+      { href: '/en/series/', label: 'Historical data', icon: 'data' },
+      { href: '/en/risk-diff/', label: 'Changes in risk', icon: 'status' },
+      { href: '/en/backtests/', label: 'Backtesting', icon: 'methodology' },
       { href: '/en/editorial-protocol/', label: 'Editorial protocol', icon: 'protocol' },
     ],
   },
@@ -44,8 +55,13 @@ const columns = [
     label: 'Developers',
     links: [
       { href: '/en/api/', label: 'API', icon: 'api' },
+      { href: '/en/data/', label: 'Public data', icon: 'data' },
       { href: '/en/mcp/', label: 'MCP', icon: 'mcp' },
-      { href: '/en/agent-surface/', label: 'Agent surface', icon: 'agents' },
+      { href: '/en/agents/', label: 'Agent guide', icon: 'agents' },
+      { href: '/en/agent-surface/', label: 'Agent Surface', icon: 'agents' },
+      { href: '/en/agent-bench/', label: 'Agent tests', icon: 'agents' },
+      { href: '/en/status/', label: 'Service status', icon: 'status' },
+      { href: '/en/evidence/', label: 'Site history', icon: 'proof' },
     ],
   },
   {
@@ -57,6 +73,9 @@ const columns = [
       { href: '/en/contact/', label: 'Contact', icon: 'contact' },
       { href: '/en/press-resources/', label: 'Press resources', icon: 'pages' },
       { href: '/en/support/', label: 'Support l0g', icon: 'support' },
+      { href: '/en/editorial-changelog/', label: 'Editorial changelog', icon: 'pages' },
+      { href: '/en/privacy/', label: 'Privacy and legal information', icon: 'privacy' },
+      { href: '/en/watch-terms/', label: 'Watch subscription terms', icon: 'protocol' },
     ],
   },
 ] as const;
@@ -94,7 +113,7 @@ const columns = [
     <div class="en-footer-bottom">
       <p>© {year} l0g.fr <span aria-hidden="true">·</span> CC BY 4.0 unless stated otherwise</p>
       <ul role="list" aria-label="Edition and site resources">
-        <li><a href="/" lang="fr" hreflang="fr">Français</a></li>
+        <li><a href={frenchPath} lang="fr" hreflang="fr">Français</a></li>
         <li><a href="/en/rss.xml">RSS</a></li>
         <li><a href="https://github.com/bluetouff" rel="me noopener">GitHub</a></li>
         <li><a href="/.well-known/security.txt">security.txt</a></li>

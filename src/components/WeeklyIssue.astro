@@ -1,5 +1,5 @@
 ---
-import type { WeeklyEdition } from '../config/weekly-editions.ts';
+import { weeklyPackageRoot, type WeeklyEdition } from '../config/weekly-editions.ts';
 import { buildWeeklyCitationText, buildWeeklyLinkedInText, buildWeeklyThreadText, weeklyChartDimensions } from '../lib/weekly-package.ts';
 import { readingTime } from '../lib/reading-time.ts';
 import { weeklyReadings, weeklyCoverTitle, weeklyCoverImage, weeklyDate } from '../lib/weekly-presentation.ts';
@@ -9,13 +9,17 @@ const { edition, headingLevel = 'h2', illustrations = new Map<string, string>() 
 const Heading = headingLevel;
 const SectionHeading = headingLevel === 'h1' ? 'h2' : 'h3';
 const ReadingHeading = headingLevel === 'h1' ? 'h3' : 'h4';
-const root = `/hebdo/${edition.slug}`;
+const english = edition.lang === 'en';
+const t = (fr: string, en: string) => english ? en : fr;
+const root = weeklyPackageRoot(edition);
+const chartUrl = `${root}/${t('graphique', 'chart')}.svg`;
+const csvUrl = `${root}/${t('donnees', 'data')}.csv`;
 const editorial = edition.editorial;
 const readings = weeklyReadings(edition);
 const title = weeklyCoverTitle(edition);
 const cover = weeklyCoverImage(edition, illustrations);
-const dateLabel = weeklyDate;
-const shortDate = (value: string) => weeklyDate(value, true);
+const dateLabel = (value: string) => weeklyDate(value, false, edition.lang);
+const shortDate = (value: string) => weeklyDate(value, true, edition.lang);
 const minutes = readingTime([
   ...(editorial?.opening ?? []),
   ...readings.flatMap((item) => [item.title, item.fact, item.importance, item.uncertainty]),
@@ -25,82 +29,90 @@ const citation = buildWeeklyCitationText(edition);
 const linkedin = buildWeeklyLinkedInText(edition).trim();
 const thread = buildWeeklyThreadText(edition).trim();
 const chartDimensions = weeklyChartDimensions(edition);
+const coverageId = english && edition.automation && edition.sources.length ? `publication-dates-${edition.issue}` : undefined;
+const chartSource = coverageId ? `#${coverageId}` : edition.chart.sourceUrl;
 ---
 
 <article class="weekly-issue" data-pagefind-body data-weekly-edition={edition.slug}>
   <header class="issue-head">
     <div class="issue-coordinate">
-      <span class="issue-number">N° {String(edition.issue).padStart(2, '0')}</span>
+      <span class="issue-number">{t('N°', 'Issue')} {String(edition.issue).padStart(2, '0')}</span>
       <time datetime={edition.publishedAt}>{dateLabel(edition.publishedAt)}</time>
-      <span>Environ {minutes} min de lecture</span>
-      {editorial && <span class="review-date">Revue le <time datetime={editorial.reviewedAt}>{shortDate(editorial.reviewedAt)}</time></span>}
+      <span>{t(`Environ ${minutes} min de lecture`, `${minutes} min read`)}</span>
+      {editorial && <span class="review-date">{t('Revue le', 'Reviewed')} <time datetime={editorial.reviewedAt}>{shortDate(editorial.reviewedAt)}</time></span>}
     </div>
     <div class:list={['issue-cover', { 'has-cover': !!cover }]}>
       <div class="issue-opening">
-        <p class="magazine-eyebrow">À la une <span aria-hidden="true">/</span> {readings[0].topic}</p>
+        <p class="magazine-eyebrow">{t('À la une', 'Cover story')} <span aria-hidden="true">/</span> {readings[0].topic}</p>
         <Heading>{title}</Heading>
         <p class="issue-lead">{editorial?.opening[0] ?? edition.analysis.update}</p>
-        <a class="cover-read" href={`#lecture-${edition.issue}-1`}>Entrer dans l’édition <span aria-hidden="true">↘</span></a>
+        <a class="cover-read" href={`#lecture-${edition.issue}-1`}>{t('Entrer dans l’édition', 'Read this issue')} <span aria-hidden="true">↘</span></a>
       </div>
       {cover ? <figure class="cover-image">
-        <img data-weekly-cover src={cover} alt={editorial?.cover.alt ?? `Illustration du dossier : ${readings[0].title}`} width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />
-        <figcaption><span>En couverture</span><a href={readings[0].href}>{readings[0].topic} <span aria-hidden="true">↗</span></a></figcaption>
-      </figure> : <div class="cover-typography" aria-hidden="true"><span>l0g</span><span>{String(edition.issue).padStart(2, '0')}</span><span>La revue de la semaine</span></div>}
+        <img data-weekly-cover src={cover} alt={editorial?.cover.alt ?? t(`Illustration du dossier : ${readings[0].title}`, `Cover illustration for ${readings[0].title}`)} width="1200" height="630" loading="eager" fetchpriority="high" decoding="async" />
+        <figcaption><span>{t('En couverture', 'On the cover')}</span><a href={readings[0].href}>{readings[0].topic} <span aria-hidden="true">↗</span></a></figcaption>
+      </figure> : <div class="cover-typography" aria-hidden="true"><span>l0g</span><span>{String(edition.issue).padStart(2, '0')}</span><span>{t('La revue de la semaine', 'The week in review')}</span></div>}
     </div>
-    <nav class="issue-contents" aria-label="Sommaire de cette édition">
-      <p>Dans ce numéro</p>
+    <nav class="issue-contents" aria-label={t('Sommaire de cette édition', 'Contents')}>
+      <p>{t('Dans ce numéro', 'In this issue')}</p>
       {readings.map((item, index) => <a href={`#lecture-${edition.issue}-${index + 1}`}><span>{String(index + 1).padStart(2, '0')}</span><span>{item.topic}</span><b aria-hidden="true">↓</b></a>)}
     </nav>
   </header>
 
   {editorial && <section class="editor-note" aria-labelledby={`note-${edition.issue}`}>
-    <SectionHeading id={`note-${edition.issue}`}>Le regard l0g</SectionHeading>
+    <SectionHeading id={`note-${edition.issue}`}>{t('Le regard l0g', 'From the editor')}</SectionHeading>
     <div>{editorial.opening.slice(1).map((paragraph) => <p>{paragraph}</p>)}</div>
   </section>}
 
   <div class:list={['issue-body', { 'with-watchlist': !!editorial }]}>
     <section class="issue-readings" aria-labelledby={`readings-${edition.issue}`}>
-      <div class="section-line"><SectionHeading id={`readings-${edition.issue}`}>{editorial ? 'Les dossiers à retenir' : 'À lire cette semaine'}</SectionHeading><span>{String(readings.length).padStart(2, '0')} lecture{readings.length > 1 ? 's' : ''}</span></div>
+      <div class="section-line"><SectionHeading id={`readings-${edition.issue}`}>{editorial ? t('Les dossiers à retenir', 'Selected stories') : t('À lire cette semaine', 'This week’s reading')}</SectionHeading><span>{String(readings.length).padStart(2, '0')} {t('lecture', 'article')}{readings.length > 1 ? 's' : ''}</span></div>
       <div class="reading-grid">
       {readings.map((item, index) => <article class:list={['reading-note', { 'reading-feature': index === 0 }]} id={`lecture-${edition.issue}-${index + 1}`}>
-        {(illustrations.get(item.href) ?? (index === 0 ? cover : undefined)) && <a class="reading-image" href={item.href} aria-label={`Lire : ${item.title}`} tabindex="-1" aria-hidden="true"><img src={illustrations.get(item.href) ?? (index === 0 ? cover : undefined)} alt="" width="1200" height="630" loading="lazy" decoding="async" /></a>}
+        {(illustrations.get(item.href) ?? (index === 0 ? cover : undefined)) && <a class="reading-image" href={item.href} aria-label={t(`Lire : ${item.title}`, `Read ${item.title}`)} tabindex="-1" aria-hidden="true"><img src={illustrations.get(item.href) ?? (index === 0 ? cover : undefined)} alt="" width="1200" height="630" loading="lazy" decoding="async" /></a>}
         <div class="reading-copy">
           <div class="reading-meta"><span>{String(index + 1).padStart(2, '0')}</span><p>{item.topic}</p></div>
           <ReadingHeading><a href={item.href}>{item.title}</a></ReadingHeading>
           <p class="reading-fact">{item.fact}</p>
-          <p class="reading-importance">{item.importance}</p>
-          <p class="reading-limit"><strong>La limite</strong>{item.uncertainty}</p>
-          <footer><a class="reading-link" href={item.href}>Lire l’analyse <span aria-hidden="true">↗</span></a>{item.source && <a class="reading-source" href={item.source.href}>{item.source.label} <span aria-hidden="true">↗</span></a>}</footer>
+          {item.importance && <p class="reading-importance">{item.importance}</p>}
+          {item.uncertainty && <p class="reading-limit"><strong>{t('La limite', 'Open question')}</strong>{item.uncertainty}</p>}
+          <footer><a class="reading-link" href={item.href}>{t('Lire l’analyse', 'Read the full story')} <span aria-hidden="true">↗</span></a>{item.source && <a class="reading-source" href={item.source.href}>{item.source.label} <span aria-hidden="true">↗</span></a>}</footer>
         </div>
       </article>)}
       </div>
     </section>
     {editorial && <aside class="issue-watch" aria-labelledby={`watch-${edition.issue}`}>
-      <p class="mono-label">// garder le fil</p>
-      <SectionHeading id={`watch-${edition.issue}`}>Les prochaines vérifications</SectionHeading>
-      <p class="watch-intro">Les pièces à chercher pour prolonger cette lecture.</p>
+      <p class="mono-label">// {t('garder le fil', 'follow the story')}</p>
+      <SectionHeading id={`watch-${edition.issue}`}>{t('Les prochaines vérifications', 'Where to look next')}</SectionHeading>
+      <p class="watch-intro">{t('Les pièces à chercher pour prolonger cette lecture.', 'Documents to look out for as these stories develop.')}</p>
       <ol>{editorial.watchlist.map((item) => <li><ReadingHeading><a href={item.href}>{item.title} <span aria-hidden="true">↗</span></a></ReadingHeading><p>{item.detail}</p></li>)}</ol>
-      <a class="watch-more" href="/maintenant/">Le suivi sur Maintenant <span aria-hidden="true">→</span></a>
+      <a class="watch-more" href={t('/maintenant/', '/en/now/')}>{t('Le suivi sur Maintenant', 'Latest updates')} <span aria-hidden="true">→</span></a>
     </aside>}
   </div>
 
-  {editorial && <aside class="issue-takeaway"><p class="mono-label">// une grille de lecture</p><p>{editorial.takeaway}</p></aside>}
+  {editorial && <aside class="issue-takeaway"><p class="mono-label">// {t('une grille de lecture', 'key takeaway')}</p><p>{editorial.takeaway}</p></aside>}
 
   <details class="issue-documentation">
-    <summary><span>Le périmètre de cette édition</span><small>{edition.includedAnalyses ? `${edition.includedAnalyses.length} analyses dans la semaine` : 'Sources et méthode'} <span aria-hidden="true">＋</span></small></summary>
+    <summary><span>{t('Le périmètre de cette édition', 'About this issue')}</span><small>{edition.includedAnalyses ? t(`${edition.includedAnalyses.length} analyses dans la semaine`, `${edition.includedAnalyses.length} ${edition.includedAnalyses.length === 1 ? 'article' : 'articles'} this week`) : t('Sources et méthode', 'Sources and method')} <span aria-hidden="true">＋</span></small></summary>
     <div class="documentation-body">
-      <p>{editorial ? 'Les dossiers à retenir font l’objet d’une sélection et d’une revue éditoriales datées. La liste ci-dessous conserve toutes les analyses de la fenêtre hebdomadaire. Le graphique et le CSV décrivent uniquement leur cadence de publication.' : edition.automation ? 'Cette édition reprend les faits, les mécanismes et les limites des analyses publiées dans sa fenêtre hebdomadaire. Le graphique et le CSV documentent la cadence de publication ; ils ne mesurent pas l’importance économique des sujets.' : 'Les données, les sources et les limites de cette édition sont conservées avec les formats téléchargeables.'}</p>
-      <ol class="coverage-list">{edition.sources.map((source) => <li><a href={source.href}>{source.label}</a><span>{source.role}</span></li>)}</ol>
-      <figure class="issue-chart"><img src={`${root}/graphique.svg`} alt={`${edition.chart.title}. ${edition.chart.subtitle} ${edition.chart.note}`} width={chartDimensions.width} height={chartDimensions.height} loading="lazy" decoding="async" /><figcaption>{edition.chart.note} <a href={`${root}/graphique.svg`} download>SVG</a> · <a href={`${root}/donnees.csv`} download>CSV</a> · <a href={edition.chart.sourceUrl}>Source du graphique</a></figcaption></figure>
-      <ul class="method-limits">{(editorial ? ['Chaque dossier conserve ses dates et son périmètre ; cette revue ne constitue pas une actualisation quotidienne des données.', 'La synthèse ne remplace pas les hypothèses et les méthodes explicitées dans les analyses.'] : edition.limits).map((limit) => <li>{limit}</li>)}</ul>
+      <p>{english
+        ? editorial
+          ? 'The editor selected and reviewed the stories above. The full list below includes every article first published in French during the week. The chart and CSV show the pace of publication.'
+          : edition.automation
+            ? 'The stories above draw on the week’s articles. The chart and CSV count articles by their original French publication dates. Every article counts equally, regardless of its economic significance.'
+            : 'The downloads include the figures, sources and limitations behind this issue.'
+        : editorial ? 'Les dossiers à retenir font l’objet d’une sélection et d’une revue éditoriales datées. La liste ci-dessous conserve toutes les analyses de la fenêtre hebdomadaire. Le graphique et le CSV décrivent uniquement leur cadence de publication.' : edition.automation ? 'Cette édition reprend les faits, les mécanismes et les limites des analyses publiées dans sa fenêtre hebdomadaire. Le graphique et le CSV documentent la cadence de publication ; ils ne mesurent pas l’importance économique des sujets.' : 'Les données, les sources et les limites de cette édition sont conservées avec les formats téléchargeables.'}</p>
+      <ol class="coverage-list" id={coverageId}>{edition.sources.map((source) => <li><a href={source.href}>{source.label}</a><span>{source.role}</span></li>)}</ol>
+      <figure class="issue-chart"><img src={chartUrl} alt={`${edition.chart.title}. ${edition.chart.subtitle} ${edition.chart.note}`} width={chartDimensions.width} height={chartDimensions.height} loading="lazy" decoding="async" /><figcaption>{edition.chart.note} <a href={chartUrl} download>SVG</a> · <a href={csvUrl} download>CSV</a> · <a href={chartSource}>{coverageId ? 'Article dates' : t('Source du graphique', 'Chart source')}</a></figcaption></figure>
+      <ul class="method-limits">{(editorial && english ? ['Each article reflects the evidence available at the time of writing.', 'The full articles explain the assumptions and methods behind the figures.'] : editorial ? ['Chaque dossier conserve ses dates et son périmètre ; cette revue ne constitue pas une actualisation quotidienne des données.', 'La synthèse ne remplace pas les hypothèses et les méthodes explicitées dans les analyses.'] : edition.limits).map((limit) => <li>{limit}</li>)}</ul>
     </div>
   </details>
 
   <details class="issue-formats">
-    <summary><span>Citer et réutiliser l’édition</span><small>Référence · LinkedIn · X <span aria-hidden="true">＋</span></small></summary>
+    <summary><span>{t('Citer et réutiliser l’édition', 'Cite or share this issue')}</span><small>{t('Référence · LinkedIn · X', 'Citation · LinkedIn · X')} <span aria-hidden="true">＋</span></small></summary>
     <div class="formats-body">
-      <p>Textes à adapter librement, avec attribution à l0g. <a href="/ressources-journalistes/">Ressources presse ↗</a></p>
-      {[{ label: 'Référence bibliographique', text: citation, file: 'citation.txt' }, { label: 'Texte LinkedIn', text: linkedin, file: 'linkedin.txt' }, { label: 'Thread X', text: thread, file: 'thread-x.txt' }].map((format) => <details class="format-item"><summary>{format.label}</summary><pre>{format.text}</pre><div><button type="button" data-copy-value={format.text}><span data-copy-label aria-live="polite">Copier</span></button><a href={`${root}/${format.file}`}>Télécharger le texte</a></div></details>)}
+      <p>{t('Textes à adapter librement, avec attribution à l0g.', 'Feel free to adapt these texts and credit l0g.')} <a href={t('/ressources-journalistes/', '/en/press-resources/')}>{t('Ressources presse', 'Press resources')} ↗</a></p>
+      {[{ label: t('Référence bibliographique', 'Citation'), text: citation, file: 'citation.txt' }, { label: t('Texte LinkedIn', 'LinkedIn post'), text: linkedin, file: 'linkedin.txt' }, { label: t('Thread X', 'X thread'), text: thread, file: 'thread-x.txt' }].map((format) => <details class="format-item"><summary>{format.label}</summary><pre>{format.text}</pre><div><button type="button" data-copy-value={format.text}><span data-copy-label aria-live="polite">{t('Copier', 'Copy')}</span></button><a href={`${root}/${format.file}`}>{t('Télécharger le texte', 'Download text')}</a></div></details>)}
     </div>
   </details>
 </article>
@@ -108,15 +120,16 @@ const chartDimensions = weeklyChartDimensions(edition);
 <script>
   document.querySelectorAll<HTMLButtonElement>('[data-copy-value]').forEach((button) => {
     button.addEventListener('click', async () => {
+      const english = document.documentElement.lang === 'en';
       const label = button.querySelector<HTMLElement>('[data-copy-label]');
       const value = button.dataset.copyValue;
       if (!label || !value || !window.isSecureContext || !navigator.clipboard) {
-        if (label) label.textContent = 'Indisponible';
+        if (label) label.textContent = english ? 'Unavailable' : 'Indisponible';
         return;
       }
       const original = label.textContent;
-      try { await navigator.clipboard.writeText(value); label.textContent = 'Copié'; }
-      catch { label.textContent = 'Indisponible'; }
+      try { await navigator.clipboard.writeText(value); label.textContent = english ? 'Copied' : 'Copié'; }
+      catch { label.textContent = english ? 'Unavailable' : 'Indisponible'; }
       window.setTimeout(() => { label.textContent = original; }, 1600);
     });
   });

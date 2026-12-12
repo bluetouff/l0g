@@ -67,3 +67,17 @@ test('un état incomplet ne produit pas un faux total exploitable', async () => 
   assert.match(stateSummary({ composition_status: 'complete', positions: 1, portfolio_value_usd: 123.125 }), /123,125 USD/);
   assert.match(stateSummary({ composition_status: 'complete', positions: 1, portfolio_value_usd: null }), /valeur indisponible/);
 });
+
+test('English 13F summaries preserve precision and withhold unverified totals', async () => {
+  const { stateSummary } = await import('../public/filing-events.js');
+  assert.match(stateSummary(null, true), /No earlier entry/);
+  for (const composition_status of ['missing_base', 'missing_amendment', 'unknown_amendment', 'constructor', '__proto__']) {
+    const summary = stateSummary({ composition_status, positions: 1, portfolio_value_usd: 10000.125 }, true);
+    assert.match(summary, /Combined total unavailable/);
+    assert.doesNotMatch(summary, /10,?000/);
+  }
+  assert.equal(stateSummary({ composition_status: 'complete', positions: 1, portfolio_value_usd: 10000.125 }, true),
+    'Complete holdings · 1 position · 10,000.125 USD.');
+  assert.match(stateSummary({ composition_status: 'complete', positions: -1, portfolio_value_usd: null }, true),
+    /position count unavailable · value unavailable/);
+});

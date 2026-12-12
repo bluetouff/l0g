@@ -74,7 +74,7 @@ The use of proceeds is just as important. Money raised to buy a new crop cannot 
 
 As of 6 September, **the public sources reviewed do not provide a complete account of a final placement**, including cash actually received, interest rate, maturities, guarantees and allocation of proceeds. That is not evidence that no transaction took place. It means the financing outcome cannot be certified from the published intentions alone.
 
-## What balance-sheet repair changes
+## How debt restructuring affects cocoa financing
 
 February’s reform plan also envisaged converting debts owed to public institutions into equity and transferring cocoa-road obligations to the state. These proposals concern the balance sheet and the allocation of liabilities. An announcement must not be mistaken for completed implementation. [5](#source-5)
 
@@ -118,7 +118,7 @@ After 180 days, the result falls to roughly GHS226,575. At 270 days it turns sli
 
 Now suppose the bank commits only GHS3 million against the GHS4 million required. The conditional 90-day margin remains positive, but the purchase has a **GHS1 million funding gap**. It cannot proceed as entered. At the other extreme, providing more credit to an already loss-making transaction may merely postpone the recognition of the loss.
 
-<aside style="padding:18px 20px;border-left:3px solid var(--color-signal,#5eead4);background:var(--color-surface,#121419);margin:1.8rem 0"><a href="/outils/cacao-tresorerie/?lang=en" style="font-weight:650">Test a cocoa lot’s funding and margin →</a><p style="font-size:.85em;margin:8px 0 0">Hypothetical inputs · local calculations · prices, FX, credit and time · FR/EN</p></aside>
+<aside style="padding:18px 20px;border-left:3px solid var(--color-signal,#5eead4);background:var(--color-surface,#121419);margin:1.8rem 0"><a href="/en/tools/cocoa-financing/" style="font-weight:650">Can a cocoa trader afford to buy the beans? Try the calculator →</a><p style="font-size:.85em;margin:8px 0 0">Hypothetical inputs · local calculations · prices, FX, credit and time · FR/EN</p></aside>
 
 The calculator lets the reader vary prices, exchange rates, available credit, a buyer’s advance and the payment delay. It reports the initial funding requirement separately from the lot’s result, then checks cash remaining after debt repayment. An advance reduces borrowing; it is not counted as a second sale. Repaying principal is not an expense in the profit calculation, whereas interest is.
 

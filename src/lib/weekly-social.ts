@@ -1,16 +1,12 @@
 import { createHash } from 'node:crypto';
 import { closeSync, constants, fstatSync, openSync, readSync, realpathSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
-import { isWeeklyIllustration, weeklyCoverTitle } from './weekly-presentation.ts';
+import { isWeeklyIllustration, weeklyCoverTitle, weeklyDate } from './weekly-presentation.ts';
 import type { WeeklyEdition } from '../config/weekly-editions.ts';
 
 // Bump when the artwork or card composition changes so social crawlers receive
 // a new URL, including for an edition they have already cached.
 export const WEEKLY_SOCIAL_VERSION = 'magazine-tech-v3';
-
-const dateFormatter = new Intl.DateTimeFormat('fr-FR', {
-  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Paris',
-});
 
 export function readWeeklyIllustration(src: string, publicDirectory = resolve('public')) {
   if (!isWeeklyIllustration(src)) throw new TypeError('Hebdo OG : illustration locale invalide.');
@@ -74,18 +70,20 @@ export function weeklySocialCard(edition: WeeklyEdition, illustration?: string) 
     throw new TypeError('Hebdo OG : titre invalide.');
   }
   const title = sourceTitle.trim();
-  const issueLabel = `N° ${String(edition.issue).padStart(2, '0')}`;
-  const dateLabel = dateFormatter.format(publicationDate).replace(/^1 /, '1er ');
+  const english = edition.lang === 'en';
+  const issueLabel = `${english ? 'No' : 'N°'} ${String(edition.issue).padStart(2, '0')}`;
+  const dateLabel = weeklyDate(edition.publishedAt, false, edition.lang);
   const artworkHash = illustration === undefined ? null : createHash('sha256').update(readWeeklyIllustration(illustration)).digest('hex');
   const fingerprint = createHash('sha256').update(JSON.stringify({
-    version: WEEKLY_SOCIAL_VERSION, title, publishedAt: edition.publishedAt, issue: edition.issue, illustration: illustration ?? null, artworkHash,
+    version: WEEKLY_SOCIAL_VERSION, lang: edition.lang, title, publishedAt: edition.publishedAt, issue: edition.issue, illustration: illustration ?? null, artworkHash,
   })).digest('hex').slice(0, 12);
 
   return {
+    lang: edition.lang,
     illustration,
     artworkHash,
     image: `/og/hebdo/${edition.slug}-${fingerprint}.png`,
-    alt: `L’Hebdo l0g, ${issueLabel}, ${dateLabel} : ${title}.`,
+    alt: english ? `l0g Weekly, ${issueLabel}, ${dateLabel}. ${title}` : `L’Hebdo l0g, ${issueLabel}, ${dateLabel} : ${title}.`,
     title,
     issueLabel,
     dateLabel,

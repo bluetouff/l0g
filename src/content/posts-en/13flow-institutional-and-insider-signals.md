@@ -1,7 +1,7 @@
 ---
-title: "13FLOW: the money that is heavy and the money that knows"
+title: "13FLOW tracks stocks that funds and insiders are buying"
 seoTitle: "13FLOW: SEC 13F holdings and Form 4 insider signals | l0g"
-description: "13FLOW industrialises the reading of 13F-HR and Form 4 filings on SEC EDGAR and crosses them into an auditable confluence score. Breakdown of the method: institutional weighting, transaction-code hygiene, time decay and insider clusters."
+description: "13FLOW compares fund holdings on Form 13F with insider purchases on Form 4. See how position size, transaction codes and timing affect the score."
 pubDate: 2026-07-14T09:10:00+02:00
 updatedDate: 2026-07-14T09:10:00+02:00
 tags: ["13flow", "SEC EDGAR", "13F", "Form 4", "markets", "fundamental analysis"]
@@ -12,18 +12,18 @@ sourceUpdatedDate: 2026-06-14
 
 Form 13F and Form 4 make different disclosures public. Form 13F covers reportable Section 13(f) securities held by managers meeting the **$100 million** reporting threshold; it is not a complete portfolio or a measure of every long position. Form 4 generally reports changes in ownership by covered insiders within **two business days**, including transactions that need not be open-market purchases. The [SEC’s Form 13F FAQ](https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f) and [insider-transactions bulletin](https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-69) explain the scope and exceptions. [13FLOW](https://13flow.eu) organises these public disclosures and compares them.
 
-The comparison has a timing problem. A 13F is a quarter-end snapshot filed up to **45 days** later under the [SEC reporting timetable](https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f); a Form 4 refers to individual transaction dates. Combining them does not make the holdings current or establish an insider’s motive. It can identify a case to investigate, provided transaction codes, amendments, reporting dates and valuation dates remain visible. Agreement between the two sources is not evidence that their errors cancel or that the investment will perform.
+Timing matters. Managers can file their quarter-end holdings up to **45 days** later under the [SEC reporting timetable](https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f). Form 4 gives the date of each trade. By the time the reports appear together, a fund may already have sold its shares. Check transaction codes, amendments and the dates of both the valuations and the filings before drawing conclusions. An insider’s reasons for trading remain private.
 
 ## Building the score
 
-The Confluence Score, from 0 to 100, aggregates four explicit components. Institutional breadth: the number of funds adding to the position, weighted by their conviction, that is, the weight of the line in the portfolio and not merely its presence. Insider conviction: the number of distinct buyers, seniority (a CEO or CFO purchase weighs more than a director's), amount committed. The dollars actually mobilised on both sides. And an agreement term that rewards the directional alignment of the two signals. Each card exposes its breakdown pillar by pillar: the score is auditable, not declarative.
+The Confluence Score ranges from 0 to 100. Each stock’s card shows how four factors contribute to its score. First, how many funds added to their positions and how much of each portfolio does the stock represent? For insider purchases, the score takes account of the number of buyers, their seniority and how much they invested. A purchase by a CEO or CFO carries more weight than one by a director. The other two factors are the dollar amounts involved on both sides and how closely the trades align in direction.
 
-## Signal hygiene
+## Which trades count?
 
-Two methodological choices make the quality of the whole. Time, first: each insider purchase decays with a half-life of about 30 days, a filing from 3 days ago does not weigh like one from 80. Relative size counts (a line increased by 30% is not a symbolic purchase), as does concentration: several insiders within a 14-day window form a cluster, and that is the strong signal. Filtering by transaction code, next: only market-price orders count, purchases (P) and sales (S). Awards, option exercises (M) and tax withholdings (F) are parsed but excluded from the score, because they reflect no discretionary decision to enter or exit. That is precisely the noise most insider trackers let through.
+An insider purchase carries about half as much weight after 30 days. A trade reported 3 days ago therefore counts for far more than one reported 80 days ago. The model also distinguishes a 30% increase in a holding from a token purchase and gives extra weight to several insiders buying within a 14-day window. It counts only purchases (P) and sales (S) at market prices. It records awards, option exercises (M) and shares withheld for taxes (F) separately because these transactions may reflect compensation arrangements.
 
-## Data and surface
+## Finding the original filings
 
-The data comes directly from the 13F-HR and Form 4 filings on EDGAR, read at source, with no aggregator in between. The CUSIP-to-ticker mapping goes through OpenFIGI. Four screens organise the tool: Consensus, Funds, Compare, and the Confluence table that orders the universe by convergence. The tool is live at [13flow.eu](https://13flow.eu) and its code is public on [GitHub](https://github.com/bluetouff/13flow).
+13FLOW reads 13F-HR and Form 4 filings directly from EDGAR and uses OpenFIGI to match each security’s CUSIP identifier to its ticker. Alongside Consensus, Funds and Compare, the Confluence table ranks stocks by how closely the signals agree. The tool is live at [13flow.eu](https://13flow.eu) and its code is public on [GitHub](https://github.com/bluetouff/13flow).
 
-The framing remains, stated plainly: 13FLOW is a screen, not investment advice, and the crossing of two public signals guarantees no performance. What it produces is a defensible reduction of the universe on verifiable data. Analysis begins where the tool stops.
+Use 13FLOW to narrow a list of stocks for further research. Agreement between managers and insiders offers no guarantee of future performance. The tool provides no investment advice.

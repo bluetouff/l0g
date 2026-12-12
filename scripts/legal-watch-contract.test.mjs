@@ -5,20 +5,22 @@ import test from "node:test";
 const root = new URL("../", import.meta.url);
 
 test("publie les conditions Watch validées pour l’ouverture", async () => {
-  const [terms, privacy, footer] = await Promise.all([
+  const [terms, privacy, footer, eligibility] = await Promise.all([
     readFile(new URL("src/pages/cgv.astro", root), "utf8"),
     readFile(new URL("src/pages/rgpd.astro", root), "utf8"),
     readFile(new URL("src/components/SiteFooter.astro", root), "utf8"),
+    readFile(new URL("src/config/watch-terms.ts", root), "utf8"),
   ]);
 
   assert.match(
     terms,
     /data-l0gwatch-commercial-terms=\{commercialReady \? 'ready-v1' : 'blocked-v1'\}/,
   );
-  assert.match(terms, /const consumerMediatorContractActive = true/);
-  assert.match(terms, /const salesActivationApproved = true/);
+  assert.ok(terms.includes("import { consumerMediatorContractActive, commercialReady } from '../config/watch-terms.ts'"));
+  assert.match(eligibility, /const consumerMediatorContractActive = true/);
+  assert.match(eligibility, /const salesActivationApproved = true/);
   assert.match(
-    terms,
+    eligibility,
     /const commercialReady = consumerMediatorContractActive && salesActivationApproved/,
   );
   assert.match(terms, /Abonnements non disponibles/);
@@ -68,4 +70,27 @@ test("publie les conditions Watch validées pour l’ouverture", async () => {
   assert.match(privacy, /aucune base de données de comptes ni liste de diffusion/);
 
   assert.match(footer, /\['\/cgv\/', 'Conditions Watch', 'proof'\]/);
+});
+
+test('English Watch terms cover every section and refer to the authoritative French contract', async () => {
+  const [terms, privacy, footer] = await Promise.all([
+    readFile(new URL('src/pages/en/watch-terms/index.astro', root), 'utf8'),
+    readFile(new URL('src/pages/en/privacy/index.astro', root), 'utf8'),
+    readFile(new URL('src/components/EnglishFooter.astro', root), 'utf8'),
+  ]);
+  assert.ok(terms.includes("import { consumerMediatorContractActive, commercialReady } from '../../../config/watch-terms.ts'"));
+  assert.ok(terms.includes('!commercialReady && ('));
+  assert.ok(terms.includes('consumerMediatorContractActive ? ('));
+  assert.ok(terms.includes('href="/cgv/" lang="fr" hreflang="fr"'));
+  assert.match(terms, /for information only/);
+  assert.match(terms, /authoritative terms/);
+  assert.doesNotMatch(terms, /data-l0gwatch-commercial-terms/);
+  assert.match(terms, /robots="noindex,follow"/);
+  assert.equal(terms.split('class="legal-section"').length - 1, 10);
+  for (const phrase of ['€12<', '€120<', 'Article 293 B', 'valid for 30 days', 'litiges@cm2c.net', 'https://www.cm2c.net/declarer-un-litige.php']) {
+    assert.ok(terms.includes(phrase), phrase);
+  }
+  assert.ok(privacy.includes('href="/en/watch-terms/"'));
+  assert.ok(footer.includes("href: '/en/privacy/'"));
+  assert.ok(footer.includes("href: '/en/watch-terms/'"));
 });

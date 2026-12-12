@@ -1,7 +1,6 @@
 export const PUBLICATIONS_PER_PAGE = 6;
 
-// Preserve the catalogue's editorial order. English editions use the same order
-// while omitting books that are available only in French.
+// Both catalogues follow the same editorial order.
 export const publicationCatalog = /** @type {const} */ ([
   { id: 'trump-war-chest', english: true },
   { id: 'shadow-fleet', english: true },
@@ -18,15 +17,15 @@ export const publicationCatalog = /** @type {const} */ ([
   { id: 'reserves', english: true },
   { id: 'ai-slowdown', english: true },
   { id: 'ia-recouvrement', english: true },
-  { id: 'commerce-traces', english: false },
+  { id: 'commerce-traces', english: true },
   { id: 'scpi', english: true },
   { id: 'oil-trading', english: true },
-  { id: 'digital-identity', english: false },
+  { id: 'digital-identity', english: true },
   { id: 'e-invoicing', english: true },
   { id: 'water-electricity', english: true },
   { id: 'digital-euro', english: true },
   { id: 'epstein', english: true },
-  { id: 'auditer-opacite', english: false },
+  { id: 'auditer-opacite', english: true },
 ]);
 
 /** @param {'fr' | 'en'} lang */

@@ -1,0 +1,439 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><meta charset="utf-8" /><meta name="generator" content="l0g" /><title>Who pays to verify an identity?</title><link rel="stylesheet" type="text/css" href="../styles/stylesheet1.css" /></head><body epub:type="bodymatter"><section id="article-6"><p class="chapter-kicker">Chapter 6</p><h1>Who pays to verify an identity?</h1><p class="chapter-dek">FranceConnect+ already produces usage volumes that may support billing. Free wallet, paid proofs, signatures and certificates: who funds digital trust?</p><p class="chapter-meta">28 August 2026 · <a href="https://l0g.fr/en/analysis/your-identity-in-your-phone-6-your-identity-is-free-the-proof-may-be-billed/">Read online</a></p><p><em>The citizen clicks a free button. The online service receives an identity at substantial or high assurance level. Nothing appears on the user’s bank statement. Yet the official FranceConnect+ documentation already describes a possible commercial relationship: a private service contracts with private identity providers, usage may be billed according to consumption, and DINUM supplies the relevant volumes.</em></p>
+<p><em>This mechanism proves neither abuse nor a hidden unit fee applied to every login. It shows that an identity provided free to its holder can become a paid service for the organisation that verifies it. When billing occurs, the cost shifts to another party.</em></p>
+<p><em>The future European wallet extends that logic. The Union makes issuance, use and revocation of the wallet free for natural persons. In the same regulation, it defines trust services as electronic services normally provided for remuneration. Between those two rules, a market is taking shape around certificates, attestations, signatures, validation, integration and incident handling.</em></p>
+<p><em>This is part six of the <strong>Your identity in your phone</strong> investigation. Part one followed <a href="ch002.xhtml#article-1">France Identité’s data and traces</a>. Part two measured <a href="ch003.xhtml#article-2">the practical price of opting out</a>. Part three examined <a href="ch004.xhtml#article-3">sovereignty under contract</a>. Part four followed <a href="ch005.xhtml#article-4">age as an access credential</a>. Part five tested <a href="ch006.xhtml#article-5">what happens when digital identity stops responding</a>.</em></p>
+<p><em><a href="https://l0g.fr/posts/votre-identite-dans-un-telephone-6-votre-identite-est-gratuite-la-preuve-peut-etre-facturee/">Read the original article in French</a>.</em></p>
+<h2 id="c6-key-points">Key points</h2>
+<ul>
+<li>The EUDI regulation requires wallet issuance, use and revocation to be free of charge for natural persons.</li>
+<li>Member States must also provide free mechanisms to verify the authenticity and validity of wallets and registered relying parties.</li>
+<li>Qualified electronic signatures must be available by default and free of charge to natural persons, although Member States may limit free use to non-professional purposes.</li>
+<li>The same regulation defines a trust service as an electronic service normally provided for remuneration. Issuing and validating certificates, signatures, seals, timestamps and attribute attestations can therefore support commercial models.</li>
+<li>FranceConnect+ documentation states that a private service must contract with all available private identity providers. Their use may be billed according to consumption, with DINUM providing the relevant usage volumes.</li>
+<li>Public identity providers are currently free for services. The documentation warns that the model is evolving and that charges may arise in some cases.</li>
+<li>No official page reviewed publishes unit prices, subscription fees, discounts, minimum commitments or the total amount billed.</li>
+<li>FranceConnect+ reports 2.7 million users and 800,000 monthly connections. Another page stated that more than seven million identities were usable in early 2025. These indicators measure different things.</li>
+<li>Two identity providers are available on FranceConnect+: La Poste Digital Identity at substantial assurance level and France Identité at high assurance level.</li>
+<li>The final service should not know which identity provider was used for a specific login. The identity provider should not know which service was visited. Aggregated distributions may still be supplied.</li>
+<li>In sectors already subject to strong authentication, certain private services will have to accept the European wallet at the user’s voluntary request. Microenterprises and small enterprises are exempt.</li>
+<li>The first large-scale EU pilots represented more than €90 million of investment, half co-financed by the Commission. The French Senate estimates the updated total cost of the France Identité programme at €107.4 million.</li>
+<li>Those public investments do not prove the existence of private rents. They make it necessary to separate the collectively funded common layer from services that will later be charged for.</li>
+</ul>
+<h2 id="c6-the-free-button-can-already-generate-an-invoice">The free button can already generate an invoice</h2>
+<p>The <a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/fs-pilotage-facturation/">FranceConnect+ partner documentation</a> describes an explicit economic mechanism.</p>
+<p>A private relying service wishing to use FranceConnect+ must enter into contracts with all available private identity providers. Use of those identities may be billed according to consumption. When this model applies, DINUM supplies the usage volumes of identity providers for the service concerned.</p>
+<p>Public identities are currently free for relying services and do not require a direct contract with their issuer. The same page warns that the model is evolving and that use of public identity providers may carry a cost in some cases.</p>
+<p>The <a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/">general presentation</a> states that FranceConnect+ itself creates no financial compensation between DINUM and the relying service. Any commercial relationship therefore sits elsewhere: between the service seeking to authenticate a user and the private provider guaranteeing that identity.</p>
+<p>None of the documents reviewed supports the claim that <strong>every</strong> FranceConnect+ login generates an invoice. We do not know:</p>
+<pre><code class="language-text">The price per authentication
+Whether annual subscriptions exist
+Volume discounts
+Minimum commitments
+Free allowances
+Whether failed attempts are billed
+What the State may subsidise
+The total amount already paid
+</code></pre>
+<p>The established fact is narrower but decisive: <strong>the infrastructure can attribute aggregate consumption to a commercial relationship</strong>.</p>
+<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="A free click may create several indirect bills">
+<img src="../media/file14.svg" class="infographic-image" alt="The citizen may not pay for the wallet, while the service, administration or company can bear identity costs and pass them on." />
+<figcaption>Free use by the citizen shifts the cost to the organisation requesting the proof. The final payer depends on the contract and the service’s economic model.</figcaption>
+</figure>
+<h2 id="c6-the-limits-of-the-european-free-of-charge-guarantee">The limits of the European free-of-charge guarantee</h2>
+<p><a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj?locale=en">Regulation (EU) 2024/1183</a> establishes several precise free-of-charge guarantees.</p>
+<p>For natural persons, Member States must provide free of charge:</p>
+<ul>
+<li>wallet issuance;</li>
+<li>wallet use;</li>
+<li>wallet revocation;</li>
+<li>mechanisms to verify the authenticity and validity of wallets;</li>
+<li>mechanisms allowing users to verify the identity of a registered relying party;</li>
+<li>the ability to sign by default with a qualified electronic signature.</li>
+</ul>
+<p>The final guarantee has an important qualification. Member States may limit free qualified signatures to non-professional use by natural persons.</p>
+<p>The same regulation defines a <strong>trust service</strong> much more broadly as an electronic service normally provided for remuneration. It includes issuing and validating certificates, creating and validating signatures or seals, preserving them, electronic timestamps and electronic attestations of attributes.</p>
+<p>The boundary can be summarised as follows:</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Explicit legal free-of-charge guarantee</th><th>No universal free-of-charge guarantee</th></tr></thead><tbody><tr><td>Citizen’s wallet</td><td>Private service integration</td></tr><tr><td>Wallet use and revocation</td><td>Professional signature</td></tr><tr><td>Wallet authenticity validation</td><td>Issuance of a qualified attestation</td></tr><tr><td>Verification of the relying party</td><td>Relying-party certificate</td></tr><tr><td>Non-professional qualified signature</td><td>Archiving, support and appeals</td></tr></tbody></table>
+<p>One operation can therefore combine a free function with several commercial services.</p>
+<p>A user may present a diploma attestation stored in the wallet without paying. The university, the provider qualifying the attestation, the employer integrating the protocol and the operator handling an appeal may still each bear costs.</p>
+<h2 id="c6-franceconnect-produces-aggregate-volumes">FranceConnect+ produces aggregate volumes</h2>
+<p>Billing does not necessarily require a named history of individual uses.</p>
+<p>The <a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/fs-pilotage-fi/">identity-provider documentation</a> sets out two isolation principles:</p>
+<ul>
+<li>the online service should not be able to identify the identity provider used by a person for a particular login;</li>
+<li>the identity provider should not know which services that person accesses.</li>
+</ul>
+<p>The relying service may nevertheless obtain an <strong>aggregated</strong> distribution of its connections among identity providers, provided that no specific user access can be identified.</p>
+<p>On paper, this allows four properties to coexist:</p>
+<pre><code class="language-text">Individual provider choice
+Separation of usage data
+Aggregate metering
+Contractual billing
+</code></pre>
+<p>Billing can therefore be based on volumes without La Poste knowing that a named person opened a specific file, or the bank knowing which identity that person selected for the login.</p>
+<p>This separation still depends on real implementation, logs, contracts and the data available to each actor. The article does not infer absolute unlinkability from the documentary principle alone.</p>
+<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="FranceConnect+ can measure volumes without exposing each individual passage">
+<img src="../media/file15.svg" class="infographic-image" alt="FranceConnect+ isolates the relying service and identity provider at individual level while allowing aggregate statistics." />
+<figcaption>Data minimisation and infrastructure monetisation are not mutually exclusive. Pricing can be based on aggregate volumes rather than the sale of an individual usage history.</figcaption>
+</figure>
+<h2 id="c6-two-providers-two-assurance-levels">Two providers, two assurance levels</h2>
+<p>The current concentration is easy to describe.</p>
+<p>According to the <a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/fs-projet-niveau-eidas/">FranceConnect documentation</a>, FranceConnect+ has two identity providers:</p>
+<ul>
+<li><strong>La Poste Digital Identity</strong>, qualified at substantial assurance level;</li>
+<li><strong>France Identité</strong>, qualified at high assurance level.</li>
+</ul>
+<p>The relying service may request a specific level. If it requests substantial assurance, identities meeting that level or a higher level may be offered. If it requires high assurance, only providers capable of delivering it appear. In the current offering, that requirement may therefore leave France Identité as the only available provider. (<a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-technique/fs-technique-eidas-acr/">eIDAS assurance parameter</a>)</p>
+<p>It would be excessive to infer a general monopoly. La Poste and France Identité do not deliver the same level, and other means are discussed for the future. The documentation mentions TrustMe as a candidate in discussion and the digital health card as a possible later provider. (<a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/fs-pilotage-fi/">Identity providers</a>)</p>
+<p>The current setup nevertheless creates functional concentration: <strong>a process requiring high assurance currently depends on one provider available through FranceConnect+</strong>.</p>
+<p>That concentration affects bargaining power. A private service must preserve user choice and contract with available private providers. It cannot simply hide the more expensive identity. At the same time, requesting high assurance can technically reduce the available choices.</p>
+<h2 id="c6-three-indicators-with-different-scopes">Three indicators with different scopes</h2>
+<p>The <a href="https://www.numerique.gouv.fr/offre-accompagnement/offre-partenaire-franceconnect/">DINUM service page</a> reports:</p>
+<pre><code class="language-text">2.7 million FranceConnect+ users
+800,000 connections per month
+</code></pre>
+<p>Another documentation page stated that in early 2025, more than <strong>seven million digital identities</strong> were usable through FranceConnect+, with over 100,000 new identities created each month. (<a href="https://docs.partenaires.franceconnect.gouv.fr/fs/fs-pilotage/fs-pilotage-fi/">Identity providers</a>)</p>
+<p>These numbers are not necessarily inconsistent. They probably describe:</p>
+<ul>
+<li>a stock of eligible identities;</li>
+<li>people who have already used FranceConnect+;</li>
+<li>a monthly flow of connections.</li>
+</ul>
+<p>They should not be added together or treated as identical metrics.</p>
+<p>To understand the market, at least the following are missing:</p>
+<pre><code class="language-text">Monthly active users
+Successful authentications
+Attempts and failures
+Public and private share
+Substantial and high assurance share
+Aggregate split between providers
+Connections giving rise to billing
+Average price actually paid
+</code></pre>
+<p>The contrast with standard FranceConnect merely shows potential scale. DINUM announced <strong>500 million connections in 2025</strong> and 45 million users for that service. FranceConnect remains free for relying services. (<a href="https://www.numerique.gouv.fr/sinformer/espace-presse/10-ans-franceconnect/">Ten years of FranceConnect</a>)</p>
+<h2 id="c6-europe-is-creating-regulatory-demand">Europe is creating regulatory demand</h2>
+<p>The European wallet will not depend only on companies choosing to adopt it.</p>
+<p><a href="https://eur-lex.europa.eu/eli/reg/2014/910/2024-10-18/eng">Article 5f of the consolidated eIDAS Regulation</a> provides that:</p>
+<ul>
+<li>public services requiring electronic identification must accept European wallets;</li>
+<li>certain private services required by law or contract to use strong authentication must also accept them at the user’s voluntary request;</li>
+<li>the listed areas include transport, energy, banking, financial services, health, social security, telecommunications and education;</li>
+<li>microenterprises and small enterprises are exempt;</li>
+<li>the deadline runs for 36 months after the relevant implementing acts enter into force.</li>
+</ul>
+<p>The statement that every company must accept the wallet in 2027 is therefore too broad. The obligation depends on sector, strong-authentication requirements, company size and the legal timetable of the implementing acts.</p>
+<p>A service relying on the wallet must also be registered and authenticated. <a href="https://eur-lex.europa.eu/eli/reg_impl/2025/848/oj/eng">Implementing Regulation (EU) 2025/848</a> provides for access certificates, suspension or cancellation of registration and ten-year retention of information submitted to the registrar. It applies from 24 December 2026.</p>
+<p>Those controls are essential to prevent a fake website from requesting attributes while impersonating a bank or public authority. They also create costs:</p>
+<pre><code class="language-text">Registration
+Organisation verification
+Certificate issuance and renewal
+Register operation
+Supervision
+Ten-year retention
+Appeal after suspension
+</code></pre>
+<p>The European texts reviewed do not specify which French actor will operate every function or what, if any, fee will apply.</p>
+<h2 id="c6-the-value-chain-may-have-nine-layers">The value chain may have nine layers</h2>
+<p>The word “wallet” hides a much larger ecosystem.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Layer</th><th>Function</th><th>Possible cost</th></tr></thead><tbody><tr><td>Wallet</td><td>Store and present credentials</td><td>Development, operations, support</td></tr><tr><td>Identity provider</td><td>Guarantee civil identity</td><td>Contract, authentication volume</td></tr><tr><td>Attribute issuer</td><td>Certify age, diploma, licence or mandate</td><td>Issuance, renewal, validation</td></tr><tr><td>Authentic source</td><td>Confirm official data</td><td>API, operations, control</td></tr><tr><td>Trust service provider</td><td>Signature, seal, timestamp, qualified attestation</td><td>Per-act price or subscription</td></tr><tr><td>Relying-party register</td><td>Identify authorised organisations</td><td>Registration and supervision</td></tr><tr><td>Relying-party certificate</td><td>Authenticate the verifier to the wallet</td><td>Issuance and renewal</td></tr><tr><td>Integrator</td><td>Connect a bank, company or public body</td><td>Project and maintenance</td></tr><tr><td>Incident management</td><td>Manual review, appeal, evidence and compensation</td><td>Support, insurance, staff</td></tr></tbody></table>
+<p>This table does not claim that nine separate bills will be issued for every transaction. It identifies nine cost centres and nine places where an intermediary may earn a margin.</p>
+<p>The most important issue concerns attribute attestations. A wallet can hold information produced by a public source, converted into an attestation by a qualified provider and checked by a private company.</p>
+<p>The financial question becomes:</p>
+<blockquote>
+<p><strong>Who captures value when authentic information maintained with public money is turned into a commercial proof used by a bank, employer or platform?</strong></p>
+</blockquote>
+<p>Payment may be legitimate. The provider bears security, availability and liability costs. Transparency still requires visibility over the source-data cost, attestation price, margin and the client’s ability to switch provider.</p>
+<h2 id="c6-payments-change-the-scale">Payments change the scale</h2>
+<p>The first major pilot coordinated by France Titres, POTENTIAL, tested bank-account opening and qualified electronic signatures. Its successor, APTITUDE, is experimenting with strong customer authentication and payment initiation. (<a href="https://france-identite.gouv.fr/potential-aptitude/">POTENTIAL and APTITUDE</a>)</p>
+<p>The wallet is neither a bank account nor, by itself, a payment method. It may nevertheless intervene at several stages:</p>
+<pre><code class="language-text">Initial KYC
+Account login
+Sensitive account change
+Strong customer authentication
+Consent
+Payment initiation
+Contract signature
+</code></pre>
+<p>These uses have very different frequency and economic value.</p>
+<p>A bank may accept a relatively high cost to avoid manual account opening, reduce fraud or obtain a qualified signature. The same per-act price becomes much more significant when applied to every login or every payment.</p>
+<p>The future model must therefore distinguish rare identity checks from repeated authorisations. A tariff suitable for KYC may be unsuitable for hundreds of millions of recurring transactions.</p>
+<h2 id="c6-one-cent-multiplied-by-millions">One cent multiplied by millions</h2>
+<p>FranceConnect+ reports 800,000 monthly connections. If that pace remained constant for 12 months, it would represent 9.6 million connections.</p>
+<p>Apply three <strong>strictly hypothetical</strong> prices:</p>
+<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Theoretical annual cost sensitivity to a per-connection price">
+<img src="../media/file16.svg" class="infographic-image" alt="Theoretical sensitivity model applied to 9.6 million annual connections, not an estimate of current tariffs." />
+<figcaption>The chart only illustrates sensitivity to a unit cost. It does not quantify any current revenue of France Identité, La Poste or DINUM.</figcaption>
+</figure>
+<p>At €0.01 per connection, the theoretical annual cost is €96,000. At €0.10, it approaches €1 million.</p>
+<p>These calculations are not an estimate of the current market. The share of connections using a private provider, the applicable contracts and the real price are unknown. They show why a micro-toll should be documented before volumes scale up.</p>
+<p>As a reference point, one cent applied to the 500 million connections recorded by standard FranceConnect in 2025 would theoretically represent €5 million. FranceConnect is, however, described as free for relying services. That multiplication must not be presented as real FranceConnect revenue.</p>
+<h2 id="c6-the-price-of-qualification-both-protects-and-concentrates">The price of qualification both protects and concentrates</h2>
+<p>A qualified provider obtains more than a logo.</p>
+<p>The <a href="https://eur-lex.europa.eu/eli/reg/2014/910/2024-10-18/eng">consolidated eIDAS Regulation</a> requires qualified trust service providers to undergo an audit at their own expense at least every 24 months. The supervisory authority may order additional assessments at any time, also at the provider’s expense. The recent European framework also requires an annual surveillance conformity assessment for each evaluated qualified trust service. (<a href="https://eur-lex.europa.eu/eli/reg_impl/2025/2162/oj/eng">Implementing Regulation 2025/2162</a>)</p>
+<p>Qualified status also strengthens the victim’s position. When a qualified provider causes damage through non-compliance, its intention or negligence is presumed unless it proves otherwise. With a non-qualified provider, more of the burden lies on the claimant. (<a href="https://eur-lex.europa.eu/eli/reg/2014/910/2024-10-18/eng">Article 13 eIDAS</a>)</p>
+<p>Those requirements justify part of the price:</p>
+<pre><code class="language-text">Audit
+Cybersecurity
+Continuity
+Evidence retention
+Legal work
+Insurance
+Support
+Liability
+</code></pre>
+<p>They also create fixed costs that may favour operators already serving banking, public-sector or industrial clients.</p>
+<p><a href="https://cyber.gouv.fr/reglementation/reglementation-identite-confiance-numerique/securite-echanges-voie-electronique/reglement-eidas/obtenir-certificat-signature-electronique/">ANSSI lists</a> several providers commercialising qualified signature certificates, including CertEurope, Certigna, Certinomis, ChamberSign France, Datasure, DocuSign France, Universign, Vialink, Goodflag and Cegedim. That list illustrates an existing digital-trust market. It does not predict which companies will issue wallet attestations in the future.</p>
+<p>Competition will therefore not be measured only by the number of companies on a list. Relevant questions include:</p>
+<ul>
+<li>how many hold the exact required qualification;</li>
+<li>how many can handle national-scale volumes;</li>
+<li>how many rely on the same assessors or subcontractors;</li>
+<li>how many can withstand falling unit prices;</li>
+<li>how many offer genuine reversibility to clients.</li>
+</ul>
+<h2 id="c6-public-money-is-already-funding-the-common-layer">Public money is already funding the common layer</h2>
+<p>Building digital identity already requires substantial public budgets.</p>
+<p>The <a href="https://www.senat.fr/rap/l25-139-32/l25-139-32_mono.html">French Senate’s 2026 budget report</a> estimates the updated total cost of the France Identité programme at <strong>€107.4 million</strong>, mainly excluding staff expenditure, with €16.22 million in payment appropriations planned for 2026.</p>
+<p>That figure covers the overall programme. It is neither the cost of the mobile app alone, nor a payment to one contractor, nor revenue already produced by authentications.</p>
+<p>At EU level, the first four large-scale pilots involved more than 250 public and private organisations and represented more than <strong>€90 million of investment</strong>, with 50% co-financing from the Commission. (<a href="https://digital-strategy.ec.europa.eu/en/news/eu-digital-identity-4-projects-launched-test-eudi-wallet">European Commission</a>)</p>
+<p>In France, France Titres announced in May 2026 that more than <strong>80 organisations</strong> had signed a memorandum of understanding to accelerate wallet adoption. The agency committed to informing businesses about standards and incorporating their feedback on market needs. (<a href="https://france-identite.gouv.fr/actualite/memorandum_entente.html">France Identité memorandum</a>)</p>
+<p>Public-private cooperation can accelerate interoperability and prevent the construction of unusable systems. It also makes the allocation of value worth documenting.</p>
+<p>For each component, the investigation must ask:</p>
+<pre><code class="language-text">Who funded initial development?
+Who owns the code and rights?
+Who pays recurring operations?
+Who bills usage?
+Who keeps the margin?
+Who bears the cost of errors?
+Can the client switch provider?
+</code></pre>
+<p>Public funding of a common layer does not prevent commercial services from being built around it. It makes transparency over access and reuse conditions more important.</p>
+<h2 id="c6-the-hidden-cost-of-false-refusals">The hidden cost of false refusals</h2>
+<p>The cost of an identity system does not end with successful authentication.</p>
+<p>A complete model must include:</p>
+<pre><code class="language-text">Failed attempts
+Poor data matching
+Manual review
+Support contacts
+Proof re-issuance
+Appeals
+Undetected fraud
+Legitimate transactions refused
+Possible compensation
+</code></pre>
+<p>A five-cent login can become expensive if 2% of users require several minutes of human processing. Conversely, a more expensive proof can be profitable if it replaces manual KYC and reduces fraud.</p>
+<p>Liability is also fragmented. A refusal may originate from:</p>
+<ul>
+<li>the authentic source;</li>
+<li>the identity provider;</li>
+<li>FranceConnect+;</li>
+<li>the final service;</li>
+<li>an anti-fraud rule;</li>
+<li>defective integration.</li>
+</ul>
+<p>The citizen should not have to reconstruct that chain to obtain correction. The organisation purchasing the proof should know from its contract the resolution time, incident evidence, liability cap and appeal procedure.</p>
+<p>Public documents do not state whether failures are billed, who pays for manual review or whether contractual penalties can fund compensation for an affected user.</p>
+<h2 id="c6-l0g-tool-the-price-of-proof">l0g tool: the price of proof</h2>
+<p>The model below uses no value presented as a real tariff. It identifies the information a public body, bank or SME should demand before signing a contract.</p>
+<section>
+<p class="reading-box-title"><strong>Scenario 1: high-volume public body</strong></p>
+<pre><code class="language-text">Annual cost = integration
+              + operations
+              + billable volume × unit price
+              + failures × review cost
+              + incidents and support
+</code></pre>
+<p>Document: budget funding, private-provider prices, internal DINUM cost, retention period, fallback channel, continuity and whether the original filing date survives an identity error.</p>
+</section>
+<section>
+<p class="reading-box-title"><strong>Scenario 2: bank</strong></p>
+<p>Separate at least:</p>
+<pre><code class="language-text">Initial KYC
+Account login
+Bank-detail change
+Strong authentication
+Payment initiation
+Contract signature
+</code></pre>
+<p>The relevant indicator is not merely price per act. It must be compared with manual KYC cost, fraud avoided, conversion rates and the damage caused by a false refusal.</p>
+</section>
+<section>
+<p class="reading-box-title"><strong>Scenario 3: SME connected through an integrator</strong></p>
+<p>Ask before signing:</p>
+<pre><code class="language-text">Setup fee
+Minimum subscription
+Overage price
+Billing of failures
+Support cost
+Commitment period
+Exit deadline
+Portability of logs and evidence
+</code></pre>
+<p>Low consumption does not guarantee low cost when fixed charges dominate.</p>
+</section>
+<section>
+<p class="reading-box-title"><strong>Scenario 4: attribute attestation</strong></p>
+<p>For a diploma, licence or professional status, separate:</p>
+<pre><code class="language-text">Public-source cost
+Issuer cost
+Validation cost
+Relying-party certificate cost
+Archiving cost
+Correction cost
+</code></pre>
+<p>A free record can become a paid attestation when a provider assumes qualification and liability.</p>
+</section>
+<section>
+<p class="reading-box-title"><strong>The ten minimum questions</strong></p>
+<ol>
+<li>Which event triggers a bill?</li>
+<li>Are failed attempts charged?</li>
+<li>Is there an annual minimum?</li>
+<li>What volume discount applies?</li>
+<li>Who pays for manual review?</li>
+<li>Who owns the logs?</li>
+<li>What correction time is guaranteed?</li>
+<li>What liability cap applies?</li>
+<li>How does the client switch provider?</li>
+<li>Which cost ultimately reaches the citizen or customer?</li>
+</ol>
+</section>
+<h2 id="c6-three-market-models-remain-possible">Three market models remain possible</h2>
+<h3>A low-marginal-cost public common layer</h3>
+<p>France Identité and public authentic sources provide essential proofs without usage charges. Companies mainly pay for integration and additional features. Competition focuses on value-added services.</p>
+<h3>A paid and competitive trust market</h3>
+<p>The citizen pays nothing directly. Companies pay providers for attestations, signatures and guarantees. Prices are transparent, several operators are available, portability works and liability is insurable.</p>
+<h3>A chain of micro-tolls</h3>
+<p>Every layer charges for its own act: identity, attribute, certificate, signature, validation, archiving, support and appeal. Large companies negotiate discounts, smaller ones use integrators, and a handful of operators concentrate qualifications.</p>
+<p>The public record available on 28 August 2026 does not establish which scenario will prevail. It does show that the second layer, B2B billing linked to consumption of private identities in FranceConnect+, already exists in the official model.</p>
+<h2 id="c6-the-numbers-that-should-be-published">The numbers that should be published</h2>
+<p>Minimum transparency should cover:</p>
+<pre><code class="language-text">Number of connected private services
+Number of public bodies concerned
+Connections by assurance level
+Share of private providers
+Acts giving rise to billing
+Aggregate amounts billed
+Average price after discounts
+Minimum commitments
+Failure rate
+Appeal cost
+Provider-switching time
+Incidents and compensation
+</code></pre>
+<p>These data can be published in aggregate without exposing individual use.</p>
+<p>DINUM could also publish a redacted standard contract, pricing principles, the definition of a billable act and the rules expected to apply to public providers. France Titres could clarify the business model planned for attestations in the French wallet and access to authentic sources.</p>
+<h2 id="c6-method-and-limitations">Method and limitations</h2>
+<p>This article relies on public documents available on <strong>28 August 2026</strong>: the revised eIDAS Regulation, EU implementing acts, FranceConnect+ partner documentation, DINUM publications, France Titres pages, the French Senate budget report and ANSSI documentation.</p>
+<p>The l0g method separates five evidence levels:</p>
+<pre><code class="language-text">ESTABLISHED
+Official text, contract or statistic
+
+DECLARED
+Statement by an authority or provider
+
+INFERRED
+Reasonable conclusion from several documents
+
+UNKNOWN
+Information not published
+
+TO BE TESTED
+Operation requiring production evidence
+</code></pre>
+<p>The €0.01, €0.05 and €0.10 models are sensitivity calculations. They are not observed tariffs or estimates of revenue for La Poste, France Identité or DINUM.</p>
+<p>At this stage, l0g has not obtained commercial contracts between relying services and identity providers, invoices, price schedules, discounts, billable volumes or internal operating costs. Any conclusion about margins would be premature.</p>
+<h2 id="c6-the-price-of-trust-must-become-visible">The price of trust must become visible</h2>
+<p>High-assurance identity is expensive. Providers must verify people, secure keys, audit systems, monitor incidents, maintain interfaces, preserve evidence and bear liability. Treating every payment as a rent would be as weak as treating every free service as costless.</p>
+<p>The democratic issue begins when the price remains invisible while use becomes structural.</p>
+<p>The European wallet must be free for its holder. Companies in certain sectors will progressively have to accept it. Trust services are, by definition, normally remunerated. FranceConnect+ already has a mechanism of contracts, consumption and aggregate volumes.</p>
+<p>The question is no longer whether a market will exist.</p>
+<p>It is whether that market will operate as an open, competitive and reversible infrastructure, or as a chain of tiny tolls that nobody sees separately but everyone eventually pays.</p>
+<blockquote>
+<p><strong>For every euro spent to prove an identity, who bills, who pays, who bears the error and who keeps the margin?</strong></p>
+</blockquote></section></body></html>

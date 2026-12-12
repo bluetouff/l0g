@@ -1,0 +1,93 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import '../../../styles/reference-sites-page.css';
+import { primaryInstitutionsEn, primarySourceUrlEn } from '../../../config/primary-sources-en.ts';
+
+import { categories } from '../../../config/reference-sites.ts';
+
+const slug = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+const hostOf = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch (e) { return u; } };
+const total = categories.reduce((n, c) => n + c.sources.length, 0);
+---
+
+<EnglishGuidesLayout
+  title="Reference sites and data sources"
+  description="Find the official datasets, specialist reporting and independent research l0g uses. Filter by topic, author, institution or publication."
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/sites-reference/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/reference-sites/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/sites-reference/', Astro.site).toString() },
+  ]}
+>
+  <div class="service-reference-sites">
+  <section class="rise">
+    <p class="mono-label glow" style="color: var(--color-signal)">// reference library</p>
+    <h1 class="mt-3 font-display text-4xl leading-none tracking-wider glow sm:text-5xl">
+      Sources we read and cite
+    </h1>
+    <p class="ref-lede">
+      Browse {total} sources l0g reads, cross-checks and cites, from official statistics to independent reporting. We add new sources as our coverage grows.
+    </p>
+
+    <div class="ref-tools">
+      <div class="ref-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6"/><line x1="20" y1="20" x2="15.5" y2="15.5"/></svg>
+        <input id="ref-q" type="search" placeholder="Filter sources…  ( / )" autocomplete="off" spellcheck="false" aria-label="Filter sources" />
+        <button id="ref-clear" type="button" aria-label="Clear filter">×</button>
+      </div>
+      <span id="ref-count" class="ref-count"></span>
+    </div>
+
+    <nav class="cat-nav" aria-label="Categories">
+      <a class="cat-chip primary-source-chip" href="/en/sources/" style="--cat: var(--color-signal)">Primary sources by institution</a>
+      {categories.map((c) => (
+        <a class="cat-chip" href={`#${slug(c.titleEn)}`} style={`--cat: ${c.accent}`}>{c.titleEn}</a>
+      ))}
+    </nav>
+  </section>
+
+  <section class="primary-source-section">
+    <div class="primary-source-head">
+      <div>
+        <p class="mono-label glow" style="color: var(--color-signal)">// primary sources</p>
+        <h2 class="primary-source-title font-display glow">Institution guides</h2>
+      </div>
+      <a href="/en/sources/" class="primary-source-all">Browse all</a>
+    </div>
+    <p class="primary-source-lede">
+      For institutions whose data we use in calculations and analysis, these guides explain which releases to read, how often they appear, where their limits lie and how to check the figures.
+    </p>
+    <div class="primary-source-grid">
+      {primaryInstitutionsEn.slice(0, 8).map((source) => (
+        <a class="primary-source-card" href={primarySourceUrlEn(source.slug)} style={`--cat:${source.accent}`}>
+          <span>{source.shortName}</span>
+          <strong>{source.name}</strong>
+          <em>{source.category}</em>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {categories.map((c) => (
+    <section id={slug(c.titleEn)} class="ref-section" style={`--cat: ${c.accent}`}>
+      <h2 class="cat-h mono-label">// {c.titleEn}</h2>
+      <div class="ref-grid">
+        {c.sources.map((s) => (
+          <a class="ref-card" href={s.url} target="_blank" rel="noopener noreferrer" data-ref={(s.nom + ' ' + (s.auteur || '') + ' ' + s.descriptionEn + ' ' + hostOf(s.url) + ' ' + c.titleEn).toLowerCase()}>
+            <div class="ref-head">
+              <span class="ref-name">{s.nom}{s.auteur ? <span class="ref-auth"> · {s.auteur}</span> : null}</span>
+              <svg class="ref-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M19 13.5V18a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4.5"/></svg>
+            </div>
+            <p class="ref-desc">{s.descriptionEn}</p>
+            <span class="ref-host">{hostOf(s.url)}</span>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <hr class="hairline mt-12" />
+  <a href="/en/" class="mono-label link-term inline-block mt-5">$ cd ..</a>
+  </div>
+  <script src="../../../scripts/reference-sites.js"></script>
+</EnglishGuidesLayout>

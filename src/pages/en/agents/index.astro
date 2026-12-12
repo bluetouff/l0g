@@ -1,0 +1,354 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import '../../../styles/agents-page.css';
+import { serializeInlineScriptData } from '../../../lib/security.ts';
+import { agentGuidePromptsEn as prompts } from '../../../config/agent-guide-prompts-en.ts';
+import TrustBar from '../../../components/TrustBar.astro';
+import { MCP_COMPACT_PUBLIC_PATH, MCP_PUBLIC_PATH } from '../../../config/agent-contract.mjs';
+
+const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
+
+const trustItems = [
+  { label: 'agents.json', href: '/agents.json' },
+  { label: 'OpenAPI', href: '/openapi.json' },
+  { label: 'Black Box', href: '/en/black-box/' },
+  { label: 'Risk Diff', href: '/en/risk-diff/' },
+  { label: 'backtests', href: '/en/backtests/' },
+  { label: 'Public MCP', href: '/en/mcp/' },
+  { label: 'Site history', href: '/en/evidence/' },
+];
+
+const surfaces = [
+  {
+    need: 'Discover l0g',
+    endpoint: '/agents.json',
+    use: 'Read the manifest to find capabilities, endpoints, usage rules and limits, including how to credit l0g.',
+  },
+  {
+    need: 'Build a client',
+    endpoint: '/openapi.json',
+    use: 'Use the OpenAPI 3.1 specification to look up valid fields for each JSON endpoint.',
+  },
+  {
+    need: 'Index documents for retrieval',
+    endpoint: '/api/v1/catalog.ndjson',
+    use: 'Stream the catalogue of articles, guides, sources and glossary entries, one record per line.',
+  },
+  {
+    need: 'Check the evidence',
+    endpoint: '/api/v1/evidence-graph.json',
+    use: 'Follow links between articles, claims, references, websites, primary sources and datasets.',
+  },
+  {
+    need: 'Cite a claim',
+    endpoint: '/api/v1/claims.json',
+    use: 'Each article lists up to three key claims, classified as fact, estimate, inference or scenario. References include dates where identifiable.',
+  },
+  {
+    need: 'Follow changes',
+    endpoint: '/api/v1/changes.ndjson',
+    use: 'Subscribe to the feed for publications, revisions and editorial changes.',
+  },
+  {
+    need: 'Compare risk readings',
+    endpoint: '/api/v1/risk-diff.json',
+    use: 'Check rises and falls over 1, 7 and 30 days, alongside ageing sources, new data, claims, models, articles and confidence levels.',
+  },
+  {
+    need: 'Replay an earlier date',
+    endpoint: '/api/v1/black-box.json',
+    use: 'Retrieve dated snapshots and their hashes to see the actual public record for a particular date.',
+  },
+  {
+    need: 'Backtest indicators',
+    endpoint: '/api/v1/signals/history.csv',
+    use: 'Use dated observations in CSV, JSON or NDJSON to test a method using only the data available at the time.',
+  },
+  {
+    need: 'Check US debt risk',
+    endpoint: '/api/v1/debt-risk.json',
+    use: 'Use the published Debt Risk Radar reading excluding CBO data. Check category coverage and the source of the snapshot.',
+  },
+  {
+    need: 'Date the data',
+    endpoint: '/api/v1/freshness.json',
+    use: 'Check publication dates, endpoints, observation and calculation times, expiry and coverage for each indicator.',
+  },
+  {
+    need: 'Verify a download',
+    endpoint: '/api/v1/integrity.json',
+    use: 'Compare the SHA-256 hash of each public file.',
+  },
+  {
+    need: 'Call a tool',
+    endpoint: MCP_COMPACT_PUBLIC_PATH,
+    use: `Start with the six tools on the compact MCP server. For more advanced research, use the full set at ${MCP_PUBLIC_PATH}.`,
+  },
+  {
+    need: 'Measure MCP usage',
+    endpoint: '/api/mcp/usage',
+    use: 'Daily figures by endpoint cover events, results, median and 95th percentile latency, response sizes, client families and get_risk_state usage.',
+  },
+  {
+    need: 'Check filtered HTML traffic',
+    endpoint: '/api/v1/human-traffic.json',
+    use: 'The report groups HTML requests by day, page and referring domain, without cookies or persistent identifiers.',
+  },
+];
+
+const flow = [
+  'Check /agents.json for available tools and usage rules.',
+  'Before answering time-sensitive questions, check /api/v1/freshness.json for the latest publication and market data dates.',
+  'Find relevant documents in /api/v1/catalog.ndjson.',
+  'Trace a claim to its supporting evidence in /api/v1/claims.json or /api/v1/evidence-graph.json.',
+  'Summarise changes over 1, 7 or 30 days using /api/v1/risk-diff.json.',
+  'Use /api/v1/black-box.json to review earlier dates only when a public snapshot exists.',
+  'Backtest indicators using the historical observations in /api/v1/signals/history.csv or .ndjson.',
+  'For US debt, use /api/v1/debt-risk.json. Recalculating an average across categories would give a different measure.',
+  'Cite the canonical URL, source or publication date and type of claim.',
+  'Use /api/v1/changes.ndjson for ongoing monitoring to avoid rescanning the entire site.',
+];
+
+const rules = [
+  'Distinguish estimates and inferences from established facts.',
+  'Check the underlying units before comparing two scores. Indicators scaled to 0–100 for display may measure different things.',
+  'If a US debt category is missing, keep the published reading and its coverage. Do not rescale it.',
+  'Cite the primary source alongside l0g whenever the references include it.',
+  'Keep the dates with the evidence.',
+  'Do not present the material as investment advice.',
+];
+
+const curlExamples = [
+  `curl -s -X POST https://l0g.fr${MCP_COMPACT_PUBLIC_PATH} -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_risk_state","arguments":{"mode":"current"}}}'`,
+  'curl -s https://l0g.fr/agents.json',
+  'curl -s https://l0g.fr/api/v1/freshness.json',
+  'curl -s https://l0g.fr/api/v1/risk-diff.json',
+  'curl -s https://l0g.fr/api/v1/black-box.json',
+  'curl -s https://l0g.fr/api/v1/signals/history.ndjson | head',
+  'curl -s https://l0g.fr/api/v1/catalog.ndjson | head',
+  'curl -s https://l0g.fr/api/v1/evidence-graph.json',
+  'curl -s https://l0g.fr/api/mcp/usage',
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  '@id': `${site}/en/agents/#guide`,
+  headline: 'Using l0g financial data with AI agents',
+  description:
+    'Connect an AI agent to l0g’s financial data. Use the compact MCP server, get_risk_state, the public API and historical data to check claims and their sources.',
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  publisher: { '@id': `${site}/#org` },
+};
+---
+
+<EnglishGuidesLayout
+  title="Using l0g financial data with AI agents"
+  description="Connect an AI agent to the public l0g MCP server and API. Explore examples, check sources, replay risk readings and review anonymous usage statistics."
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/agents/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/agents/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/agents/', Astro.site).toString() },
+  ]}
+>
+  <div class="service-agents">
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
+
+  <article class="agent-guide rise" data-pagefind-body>
+    <section class="guide-hero">
+      <p class="mono-label glow">// agent-ready</p>
+      <h1 class="guide-title font-display glow">Financial data for AI agents</h1>
+      <p class="guide-lede">
+        Start with <code>get_risk_state</code> on the public Model Context Protocol (MCP) server. Your agent can check how risk indicators have changed, open earlier snapshots and follow a claim back to its source. For larger projects, use the manifest, OpenAPI specification and NDJSON feeds. Keep the date, evidence and source with each answer. The <a class="link-term" href="/en/agent-surface/">API reference</a> explains the fields, links and integrity checks.
+      </p>
+      <TrustBar items={trustItems} ariaLabel="Documentation and data" />
+    </section>
+
+    <section class="guide-section usage-section" data-mcp-usage data-pagefind-ignore>
+      <p class="mono-label glow">// usage</p>
+      <h2 class="usage-title font-display">Anonymous MCP usage statistics</h2>
+      <p class="usage-lede">
+        This report covers the last 91 days by endpoint. It tracks calls to <code>get_risk_state</code> and counts the days on which the tool was used again. Initialisation requests help diagnose client behaviour but tell us little about adoption. The report excludes internal l0g clients before aggregation. It retains no IP addresses, cookies, sessions, fingerprints or user-agent strings.
+      </p>
+
+      <div class="usage-cards" aria-live="polite">
+        <article><span><code>get_risk_state</code> calls</span><strong data-product-stat="count">…</strong></article>
+        <article><span>Active days</span><strong data-product-stat="active_days">…</strong></article>
+        <article><span>Repeat active days</span><strong data-product-stat="repeat_active_days">…</strong></article>
+        <article><span>Share of tool calls</span><strong data-product-stat="share_of_tool_calls">…</strong></article>
+      </div>
+      <p class="usage-status" data-usage-status>Loading the public report…</p>
+
+      <article class="usage-primary">
+        <div>
+          <span class="mono-label">Main usage measure</span>
+          <h3><code>get_risk_state</code></h3>
+          <p>
+            This tool provides current readings, changes, historical data and archived snapshots with their sources. Other tools help with more specialised research.
+          </p>
+        </div>
+        <dl>
+          <div><dt>active days</dt><dd data-product-stat="active_days">…</dd></div>
+          <div><dt>repeat active days</dt><dd data-product-stat="repeat_active_days">…</dd></div>
+          <div><dt>success rate</dt><dd data-product-stat="success_rate">…</dd></div>
+          <div><dt>95th percentile latency</dt><dd data-product-stat="latency_p95">…</dd></div>
+        </dl>
+      </article>
+
+      <div class="usage-tables">
+        <section>
+          <h3>Endpoints</h3>
+          <div class="usage-table-wrap">
+            <table>
+              <thead><tr><th>Endpoint</th><th>Requests · success rate · p95</th></tr></thead>
+              <tbody data-usage-endpoints></tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h3>Daily totals by endpoint</h3>
+          <div class="usage-table-wrap">
+            <table>
+              <thead><tr><th>Date · endpoint</th><th>Requests · tool calls</th></tr></thead>
+              <tbody data-usage-daily></tbody>
+            </table>
+          </div>
+        </section>
+        <section>
+          <h3>Client self-identification at initialisation</h3>
+          <div class="usage-table-wrap">
+            <table>
+              <thead><tr><th>Client family</th><th>Initialisations</th></tr></thead>
+              <tbody data-usage-clients></tbody>
+            </table>
+          </div>
+          <p class="usage-status" data-taxonomy-status></p>
+        </section>
+        <section>
+          <h3>Other tools</h3>
+          <div class="usage-table-wrap">
+            <table>
+              <thead><tr><th>Tool</th><th>Calls</th></tr></thead>
+              <tbody data-usage-secondary-tools></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <p class="usage-method">
+        <strong>How to read these figures.</strong> A repeat active day is any day with at least one call to <code>get_risk_state</code> after the first day of recorded use. We cannot count individual users, returning clients or distinct integrations because we store no persistent identifier. Older records preserve daily volumes only. Endpoint, result, latency and size were added later.{' '}
+        <a href="/en/privacy/">Read our privacy notice</a>.
+      </p>
+    </section>
+
+    <section class="guide-section usage-section" data-human-traffic data-pagefind-ignore>
+      <p class="mono-label glow">// filtered page requests</p>
+      <h2 class="usage-title font-display">Requests for HTML pages</h2>
+      <p class="usage-lede">
+        We count GET requests for HTML pages that returned HTTP 200. We filter out known crawlers, feeds, assets, API and MCP requests and internal clients. The aggregate records the day, page and referring domain, without storing IP addresses, cookies, sessions or persistent identifiers.
+      </p>
+      <div class="usage-cards">
+        <article><span>Published HTML requests</span><strong data-human-stat="html_gets">…</strong></article>
+        <article><span>Days reported</span><strong data-human-stat="days_published">…</strong></article>
+      </div>
+      <p class="usage-status" data-human-status>Loading the HTML report…</p>
+      <div class="usage-tables">
+        <section>
+          <h3>Most requested pages</h3>
+          <div class="usage-table-wrap"><table><thead><tr><th>Page</th><th>HTML requests</th></tr></thead><tbody data-human-pages></tbody></table></div>
+        </section>
+        <section>
+          <h3>Referring domains</h3>
+          <div class="usage-table-wrap"><table><thead><tr><th>Domain</th><th>HTML requests</th></tr></thead><tbody data-human-referrers></tbody></table></div>
+        </section>
+      </div>
+      <p class="usage-method">
+        <strong>Counting requests.</strong> One HTML request counts one document served. Some automated requests may pass the filter, and a single visitor can request many documents. To protect privacy we withhold days, pages and referrers with fewer than five observations (k=5).
+      </p>
+    </section>
+
+    <section class="guide-section usage-section" data-http-traffic data-pagefind-ignore>
+      <p class="mono-label glow">// server activity</p>
+      <h2 class="usage-title font-display">HTTP requests in the available logs</h2>
+      <p class="usage-lede">The same Apache report includes filtered HTML requests, MCP and API calls, social previews, known crawlers, scans and other requests. Each request counts, even when several come from the same person.</p>
+      <div class="usage-cards" aria-live="polite">
+        <article><span>Classified HTTP requests</span><strong data-http-total>…</strong></article>
+      </div>
+      <p class="usage-status" data-http-status>Checking log coverage…</p>
+      <p class="usage-method">The total covers the logs available when the HTML report was generated. The report omits their start and end dates. The retention limit sets a maximum period and some days may be incomplete. The HTTP total overlaps with the HTML count, while the MCP report covers a separate period. Adding the three figures would be misleading.</p>
+    </section>
+
+    <section class="guide-section">
+      <p class="mono-label glow">// getting started</p>
+      <ol class="flow-list">
+        {flow.map((item) => <li>{item}</li>)}
+      </ol>
+    </section>
+
+    <section class="guide-section">
+      <p class="mono-label glow">// choose an endpoint</p>
+      <div class="surface-grid">
+        {surfaces.map((surface) => (
+          <a class="surface-card" href={surface.endpoint}>
+            <span>{surface.need}</span>
+            <code>{surface.endpoint}</code>
+            <p>{surface.use}</p>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="guide-section split">
+      <div class="note-block">
+        <p class="mono-label glow">// sample prompts to copy</p>
+        <div class="prompt-stack">
+          {prompts.map((prompt) => (
+            <figure class="prompt-card">
+              <figcaption>{prompt.label} <code>{prompt.name}</code></figcaption>
+              <blockquote>{prompt.text}</blockquote>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <div class="note-block">
+        <p class="mono-label glow">// citing sources</p>
+        <ul class="rule-list">
+          <li>Give the canonical URL of the article or endpoint.</li>
+          <li>Include the publication, revision or source date where available.</li>
+          <li>Identify up to three key claims per article. Label each as a fact, estimate, inference or scenario.</li>
+          <li>Cite the primary source when the evidence graph identifies it.</li>
+          <li>Explain any gaps in the data.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="guide-section split">
+      <div class="note-block">
+        <p class="mono-label glow">// Public MCP</p>
+        <p>
+          The compact <a href="/en/mcp/">MCP server</a> offers six read-only tools for discovery, search, documents, evidence, research packs and the state of risk. The full server also lets you check data freshness, claims, the evidence graph, sources, integrity, changes, Risk Diff and Black Box snapshots.
+        </p>
+        <pre><code>POST https://l0g.fr{MCP_COMPACT_PUBLIC_PATH}</code></pre>
+        <p class="mt-2 text-muted">Full server <code>https://l0g.fr{MCP_PUBLIC_PATH}</code></p>
+      </div>
+
+      <div class="note-block">
+        <p class="mono-label glow">// curl examples</p>
+        <pre><code>{curlExamples.join('\n')}</code></pre>
+      </div>
+    </section>
+
+    <section class="guide-section">
+      <p class="mono-label glow">// interpreting results</p>
+      <ul class="avoid-list">
+        {rules.map((rule) => <li>{rule}</li>)}
+      </ul>
+    </section>
+  </article>
+
+  <script src="../../../scripts/agent-usage.ts"></script>
+  </div>
+</EnglishGuidesLayout>

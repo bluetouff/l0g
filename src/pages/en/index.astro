@@ -1,4 +1,5 @@
 ---
+import { pairedPages } from '../../lib/edition-links';
 import { getCollection } from 'astro:content';
 import EnglishLayout from '../../layouts/EnglishGuidesLayout.astro';
 import WatchCard from '../../components/WatchCard.astro';
@@ -27,43 +28,44 @@ const publicationDate = (date: Date) => date.toLocaleDateString('en-GB', { day: 
 const primaryCards = [
   {
     href: '/en/guides/',
-    eyebrow: 'reference layer',
+    eyebrow: 'learn',
     title: `${guideCount} English guides`,
-    text: 'Durable guides on macro plumbing, credit, public filings, crypto regulation, commodities and risk signals.',
+    text: 'Learn to read financial statements, compare loans and find the figures behind an economic headline.',
     stat: `${guideCount}`,
     statLabel: 'reference guides',
   },
   {
     href: '/en/methodology/',
-    eyebrow: 'trust layer',
-    title: 'Method before narrative',
-    text: 'How l0g separates observation, estimation, inference and scenario instead of flattening everything into confident prose.',
-    stat: '0',
-    statLabel: 'magic indicators',
+    eyebrow: 'methods',
+    title: 'How we calculate our indicators',
+    text: 'Check the inputs, follow the calculation and see where an indicator can mislead you.',
+    stat: 'ƒ',
+    statLabel: 'formulas and sources',
   },
   {
     href: '/en/api/',
-    eyebrow: 'machine layer',
-    title: 'Static API surfaces',
-    text: 'JSON, NDJSON and CSV endpoints for claims, evidence graph, freshness, integrity, risk diff and point-in-time signal history.',
-    stat: 'M2M',
-    statLabel: 'without scraping',
+    eyebrow: 'data',
+    title: 'Download the data',
+    text: 'Use the public API to compare past readings, trace a claim to its source or check when a series last changed.',
+    stat: 'API',
+    statLabel: 'JSON, NDJSON and CSV',
   },
 ];
 
 const routes = [
-  { href: '/en/atlas/', label: 'Financing atlases', text: 'Trace AI, private credit and oil financing through dated relationships, original sources and explicit limits.' },
-  { href: '/en/publications/', label: 'Publications', text: 'Free long-form editions that preserve sources, structure and correction paths.' },
+  { href: '/en/atlas/', label: 'Financing atlases', text: 'See who finances AI infrastructure, private loans and oil shipments.' },
+  { href: '/en/publications/', label: 'Publications', text: 'Download our investigations as free books and read them offline.' },
   ...(analysisCount > 0
-    ? [{ href: '/en/analysis/', label: `${analysisCount} analysis pieces`, text: 'Sourced investigations of macro, credit, technology, policy and systemic risk.' }]
+    ? [{ href: '/en/analysis/', label: `${analysisCount} articles`, text: 'Browse the full archive, starting with our latest reporting.' }]
     : []),
-  { href: '/en/asia/', label: 'Asia in the global system', text: 'Japan, Korea, China, Taiwan and Hong Kong through their global transmission channels.' },
+  { href: '/en/asia/', label: 'Asia in the global system', text: 'How events across Asia affect prices, trade and investment worldwide.' },
   { href: '/en/start/', label: 'Start here', text: 'Choose a reading path by question, market or mechanism.' },
-  { href: '/en/tour/', label: 'Guided tour', text: 'A visual map of the site and its risk surfaces.' },
-  { href: '/en/about/', label: 'About', text: 'What l0g is, what it refuses, and why it exists.' },
-  { href: '/en/sources/', label: 'Sources', text: 'Primary-source hierarchy and public datasets.' },
-  { href: '/en/editorial-protocol/', label: 'Editorial protocol', text: 'Evidence levels, corrections and source discipline.' },
-  { href: '/en/glossary/', label: 'Core glossary', text: 'Key terms from the English guides and APIs.' },
+  { href: '/en/tour/', label: 'Guided tour', text: 'Find your way around the site and its financial dashboards.' },
+  { href: '/en/about/', label: 'About', text: 'Meet the editor and learn how l0g works.' },
+  { href: '/en/sources/', label: 'Sources', text: 'Find the filings, official statistics and public records we use.' },
+  { href: '/en/editorial-protocol/', label: 'Editorial protocol', text: 'How we verify claims and correct mistakes.' },
+  { href: '/en/glossary/', label: 'Glossary', text: 'Look up an acronym or a term from the story you’re reading.' },
+  { href: '/en/weekly/', label: 'l0g Weekly', text: 'Catch up on the week’s reporting and browse past issues.' },
 ];
 
 const machine = [
@@ -73,6 +75,11 @@ const machine = [
   { href: '/en/black-box/', label: 'Black Box', cmd: 'curl -s https://l0g.fr/api/v1/black-box.json' },
 ];
 
+const readingTitles = new Map([
+  ...englishGuides.map(({ id, data }) => [`/en/guides/${id}/`, data.title] as const),
+  ...englishPosts.map(({ id, data }) => [`/en/analysis/${id}/`, data.title] as const),
+  ['/en/asia/', 'Asia in the global economy'] as const,
+] as ReadonlyArray<readonly [string, string]>);
 const trails = [
   ['Macro & central banks', '/en/guides/read-h41-fed-balance-sheet/', '/en/guides/read-ecb-balance-sheet-target2/', '/en/analysis/warsh-and-the-fed-balance-sheet/'],
   ['Credit & market plumbing', '/en/guides/read-corporate-debt/', '/en/guides/read-repo-market-sofr/', '/en/analysis/private-credit-risk-begins-where-data-ends/'],
@@ -92,6 +99,7 @@ const jsonLd = {
 ---
 
 <EnglishLayout
+  alternateLinks={pairedPages('/', '/en/', Astro.site)}
   title="Independent financial analysis in English"
   seoTitle="Global macro, credit and systemic risk analysis | l0g"
   ogTitle="Independent financial analysis, backed by open evidence"
@@ -107,7 +115,7 @@ const jsonLd = {
       <p class="mono-label glow" style="color: var(--color-signal)">$ open /en</p>
       <h1 class="en-title font-display glow">Independent financial analysis</h1>
       <p class="en-lede">
-        l0g is an independent French publication with a growing English edition. It investigates macro, credit, market plumbing, technology and public policy with primary sources, explicit uncertainty and machine-readable evidence.
+        Who finances a new data centre? Who takes the loss if a loan goes bad? At l0g, an independent French publication, we read the contracts, company filings and public records behind the headlines. You can read every investigation in English.
       </p>
       <div class="en-hero-actions" data-pagefind-ignore>
         <a href="/en/analysis/" class="en-cta primary">read the analysis</a>
@@ -123,7 +131,7 @@ const jsonLd = {
     </aside>
   </section>
 
-  <section class="signal-strip" aria-label="English layer metrics" data-pagefind-ignore>
+  <section class="signal-strip" aria-label="English edition at a glance" data-pagefind-ignore>
     <span><strong>{analysisCount}</strong> analyses</span>
     <span><strong>{guideCount}</strong> guides</span>
     <span><strong>API</strong> JSON / NDJSON / CSV</span>
@@ -179,9 +187,9 @@ const jsonLd = {
   <section class="en-section en-split" aria-labelledby="paths-title">
     <div>
       <p class="mono-label glow" style="color: var(--color-signal)">// reading paths</p>
-      <h2 id="paths-title">Choose the door that matches the job.</h2>
+      <h2 id="paths-title">Explore l0g</h2>
       <p>
-        Start with an investigation, a durable guide, an Asia-to-global transmission path or the underlying data. English editions are selected and edited for an international reader, with the French source linked whenever one exists.
+        Start with a story, use a guide to read the accounts yourself or look up a term in the glossary.
       </p>
     </div>
     <div class="route-grid">
@@ -198,7 +206,7 @@ const jsonLd = {
     <div class="machine-head">
       <div>
         <p class="mono-label glow" style="color: var(--color-signal)">// machine-readable</p>
-        <h2 id="machine-title">A structured interface built for agents.</h2>
+        <h2 id="machine-title">Connect an app or research assistant</h2>
       </div>
       <a href="/en/mcp/" class="link-term">MCP documentation →</a>
     </div>
@@ -213,15 +221,15 @@ const jsonLd = {
   </section>
 
   <section class="en-section trail-panel" aria-labelledby="trail-title">
-    <p class="mono-label glow" style="color: var(--color-signal)">// suggested flows</p>
-    <h2 id="trail-title">Four editorial reading paths.</h2>
+    <p class="mono-label glow" style="color: var(--color-signal)">// reading lists</p>
+    <h2 id="trail-title">Four ways into the archive</h2>
     <div class="trail-grid">
       {trails.map(([title, a, b, c]) => (
         <article class="trail-card">
           <strong>{title}</strong>
-          <p><a href={a}>{a}</a></p>
-          <p><a href={b}>{b}</a></p>
-          <p><a href={c}>{c}</a></p>
+          <p><a href={a}>{readingTitles.get(a) ?? a}</a></p>
+          <p><a href={b}>{readingTitles.get(b) ?? b}</a></p>
+          <p><a href={c}>{readingTitles.get(c) ?? c}</a></p>
         </article>
       ))}
     </div>
@@ -229,9 +237,9 @@ const jsonLd = {
 
   <section class="en-section final-cta" data-pagefind-ignore>
     <p class="mono-label glow" style="color: var(--color-signal)">// one publication, two languages</p>
-    <h2>An English edition with its own editorial promise.</h2>
+    <h2>Read in English or French</h2>
     <p>
-      The French corpus remains broader. The English edition concentrates on investigations, guides and public evidence that travel across borders without flattening their context.
+      Every article and guide has a French edition. Use the language switch at the top of the page to open the same piece in French. Links to original documents take you to the source in its published language.
     </p>
     <div class="en-hero-actions">
       <a href="/" class="en-cta ghost">go to the French site</a>

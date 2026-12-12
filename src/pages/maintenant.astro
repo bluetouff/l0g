@@ -12,6 +12,26 @@ import { buildRiskDiffSurface } from '../lib/risk-diff.ts';
 import { isRiskSignalUnavailable, riskSignalMeta } from '../config/risk-signals.ts';
 import { serializeInlineScriptData } from '../lib/security.ts';
 
+import EnglishGuidesLayout from '../layouts/EnglishGuidesLayout.astro';
+import { signalNamesEn } from '../lib/signal-series-en.ts';
+import { latestWeeklyEdition } from '../config/weekly-editions.ts';
+import { englishWeeklyEditions } from '../config/weekly-editions-en.ts';
+
+interface Props { english?: boolean; }
+const { english = false } = Astro.props;
+const Layout = english ? EnglishGuidesLayout : BaseLayout;
+const t = (fr: string, en: string) => english ? en : fr;
+const levels = new Map([
+  ['Très faible', 'Very low'], ['Faible', 'Low'], ['Modéré', 'Moderate'], ['Modérée', 'Moderate'],
+  ['Élevé', 'High'], ['Élevée', 'High'], ['Très élevé', 'Very high'], ['Critique', 'Critical'],
+  ['Extrême', 'Extreme'], ['Neutre', 'Neutral'], ['Tendu', 'Tight'], ['Vigilance', 'Watch'],
+]);
+function level(value?: string | null) {
+  if (!value) return t('niveau non publié', 'level unavailable');
+  return english ? levels.get(value) ?? value : value;
+}
+const names: Record<string, { shortName: string; description: string }> = signalNamesEn;
+
 type RiskSignal = {
   key: string;
   value?: number | null;
@@ -42,10 +62,10 @@ function readRiskSnapshot(): RiskSnapshot | null {
 }
 
 function formatDate(value?: string | Date | null, withTime = false) {
-  if (!value) return 'date non publiée';
+  if (!value) return t('date non publiée', 'date unavailable');
   const date = value instanceof Date ? value : new Date(value);
-  if (Number.isNaN(date.getTime())) return 'date non publiée';
-  return date.toLocaleString('fr-FR', {
+  if (Number.isNaN(date.getTime())) return t('date non publiée', 'date unavailable');
+  return date.toLocaleString(t('fr-FR', 'en-GB'), {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -55,30 +75,30 @@ function formatDate(value?: string | Date | null, withTime = false) {
 }
 
 function signed(value: number | null) {
-  if (value == null) return 'baseline absente';
-  return `${value > 0 ? '+' : ''}${value.toFixed(1)} point${Math.abs(value) >= 2 ? 's' : ''}`;
+  if (value == null) return t('baseline absente', 'baseline unavailable');
+  return `${value > 0 ? '+' : ''}${value.toFixed(1)} point${(english ? Math.abs(value) !== 1 : Math.abs(value) >= 2) ? 's' : ''}`;
 }
 
 const meaning: Record<string, { importance: string; next: string }> = {
   us: {
-    importance: 'Le régime macro américain influence les taux, le dollar, la liquidité mondiale et le prix du risque.',
-    next: 'Recouper avec les prochaines publications BLS, BEA et les communications de la Fed.',
+    importance: t('Le régime macro américain influence les taux, le dollar, la liquidité mondiale et le prix du risque.', 'The US economy influences interest rates, the dollar, global liquidity and the price investors put on risk.'),
+    next: t('Recouper avec les prochaines publications BLS, BEA et les communications de la Fed.', 'Compare the next releases from the BLS and BEA with statements from the Federal Reserve.'),
   },
   eu: {
-    importance: 'Le régime euro relie activité, inflation, politique de la BCE et conditions de crédit.',
-    next: 'Vérifier les prochaines données Eurostat et les décisions publiées par la BCE.',
+    importance: t('Le régime euro relie activité, inflation, politique de la BCE et conditions de crédit.', 'Growth and inflation in the euro area influence ECB decisions and how easily firms and households can borrow.'),
+    next: t('Vérifier les prochaines données Eurostat et les décisions publiées par la BCE.', 'Check the next Eurostat releases and published ECB decisions.'),
   },
   yen: {
-    importance: 'Le financement en yen peut transmettre un choc de change vers les positions à levier mondiales.',
-    next: 'Observer simultanément le yen, les écarts de taux et la volatilité plutôt qu’un prix isolé.',
+    importance: t('Le financement en yen peut transmettre un choc de change vers les positions à levier mondiales.', 'Investors who borrow in yen to finance positions elsewhere can spread the effects of a currency shock across markets.'),
+    next: t('Observer simultanément le yen, les écarts de taux et la volatilité plutôt qu’un prix isolé.', 'Look at the yen alongside interest rate differentials and volatility.'),
   },
   energie: {
-    importance: 'L’énergie transmet les ruptures physiques et géopolitiques vers les coûts, l’inflation et le commerce.',
-    next: 'Vérifier les flux, stocks et courbes auprès de l’EIA et des sources physiques.',
+    importance: t('L’énergie transmet les ruptures physiques et géopolitiques vers les coûts, l’inflation et le commerce.', 'Supply disruptions and geopolitical shocks can raise energy costs, affect inflation and alter trade flows.'),
+    next: t('Vérifier les flux, stocks et courbes auprès de l’EIA et des sources physiques.', 'Check flows, inventories and price curves against EIA releases and physical market data.'),
   },
   debt: {
-    importance: 'La dette transmet taux et refinancement vers budgets publics, crédit et valorisations privées.',
-    next: 'Contrôler les sources Treasury, FRED, BIS et CBO précisées dans la méthodologie.',
+    importance: t('La dette transmet taux et refinancement vers budgets publics, crédit et valorisations privées.', 'Interest rates and refinancing costs affect government budgets, access to credit and the value of private assets.'),
+    next: t('Contrôler les sources Treasury, FRED, BIS et CBO précisées dans la méthodologie.', 'Check the Treasury, FRED, BIS and CBO sources listed in the methodology.'),
   },
 };
 
@@ -111,25 +131,42 @@ const moves = [
   ...selected.signalMoves.falling,
 ].sort((a, b) => Math.abs(b.delta ?? 0) - Math.abs(a.delta ?? 0));
 const signals = (risk?.indices ?? []).filter((signal) => riskSignalMeta[signal.key]);
-const latest = posts.slice(0, 6);
-const referenceLabel = dayHasEvidence ? 'depuis 24 heures' : 'sur la dernière fenêtre exploitable de 7 jours';
+const englishPosts = english ? await getCollection('postsEn', ({ data }) => !data.draft) : [];
+const latest = (english ? sortPosts(englishPosts) : posts).slice(0, 6);
+const weekly = english ? latestWeeklyEdition(englishWeeklyEditions(englishPosts)) : null;
+const confidence = english
+  ? ({ haut: 'high', moyen: 'medium', limité: 'limited' } as Record<string, string>)[selected.confidence.label]
+  : selected.confidence.label;
+const caveats = english ? [
+  'Comparisons of models require a public history of earlier versions.',
+  'Changes use the archived observations in signals/history. We compare only indicators with a baseline for the period.',
+  'The dates in public snapshots determine whether a source is out of date. The site build does not request new data from external sources.',
+  'Source dates beyond the snapshot date count as forecast horizons and are excluded from new observations.',
+  'New claims are identified using publication, observation or revision dates in claims.json.',
+] : diff.limitations;
+const referenceLabel = dayHasEvidence ? t('depuis 24 heures', 'past 24 hours') : t('sur la dernière fenêtre exploitable de 7 jours', 'last available seven-day period');
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'CollectionPage',
-  '@id': `${site}/maintenant/#page`,
-  name: 'Maintenant sur l0g',
-  description: 'Les mouvements récents dans les signaux et les analyses l0g, avec importance, incertitude, sources et prochaines vérifications.',
-  url: `${site}/maintenant/`,
-  inLanguage: 'fr',
+  '@id': `${site}${t('/maintenant/', '/en/now/')}#page`,
+  name: t('Maintenant sur l0g', 'Today on l0g'),
+  description: t('Les mouvements récents dans les signaux et les analyses l0g, avec importance, incertitude, sources et prochaines vérifications.', 'Recent changes in l0g risk indicators and coverage, with sources and the next releases to check.'),
+  url: `${site}${t('/maintenant/', '/en/now/')}`,
+  inLanguage: t('fr', 'en'),
   isPartOf: { '@id': `${site}/#website` },
 };
 ---
 
-<BaseLayout
-  title="Maintenant"
-  description="Les mouvements récents dans l’économie, les marchés et les risques suivis par l0g, avec les sources, les incertitudes et les prochaines vérifications."
+<Layout
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/maintenant/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/now/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/maintenant/', Astro.site).toString() },
+  ]}
+  title={t('Maintenant', 'Today on l0g')}
+  description={t('Les mouvements récents dans l’économie, les marchés et les risques suivis par l0g, avec les sources, les incertitudes et les prochaines vérifications.', 'Follow changes in economic and market risk indicators. Check the source dates, compare recent readings and read the latest l0g reporting.')}
   sidebar={false}
 >
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
@@ -138,46 +175,53 @@ const jsonLd = {
     <header class="now-hero instrument-plate rise">
       <div class="now-hero-head">
         <div>
-          <p class="mono-label">// maintenant · {referenceLabel}</p>
-          <h1>L’essentiel, maintenant.</h1>
+          <p class="mono-label">// {t('maintenant · ', 'now · ')}{referenceLabel}</p>
+          <h1>{t('L’essentiel, maintenant.', 'Today on l0g')}</h1>
         </div>
         <L0gGlyph name="observe" size="lg" />
       </div>
       <p class="now-lede">
-        Une entrée quotidienne dans l0g. Chaque changement est relié à son mécanisme,
-        à son degré d’incertitude et à la prochaine donnée susceptible de confirmer ou
-        de contredire la lecture.
+        {t('Une entrée quotidienne dans l0g. Chaque changement est relié à son mécanisme, à son degré d’incertitude et à la prochaine donnée susceptible de confirmer ou de contredire la lecture.', 'See which indicators moved and why they matter. The next data releases can help you judge whether a change is likely to last. Times are shown in Paris time.')}
       </p>
       <dl class="now-stats">
-        <div><dt>fenêtre retenue</dt><dd>{selected.window}</dd></div>
-        <div><dt>signaux comparables</dt><dd>{selected.signalMoves.coverage.withBaseline}/{selected.signalMoves.coverage.instruments}</dd></div>
-        <div><dt>confiance documentaire</dt><dd>{selected.confidence.label}</dd></div>
-        <div><dt>ancre des données</dt><dd>{formatDate(selected.until)}</dd></div>
+        <div><dt>{t('fenêtre retenue', 'period')}</dt><dd>{selected.window}</dd></div>
+        <div><dt>{t('signaux comparables', 'comparable indicators')}</dt><dd>{selected.signalMoves.coverage.withBaseline}/{selected.signalMoves.coverage.instruments}</dd></div>
+        <div><dt>{t('confiance documentaire', 'confidence in the evidence')}</dt><dd>{confidence}</dd></div>
+        <div><dt>{t('ancre des données', 'data as of')}</dt><dd>{formatDate(selected.until)}</dd></div>
       </dl>
     </header>
 
     <section class="visit-panel rise" id="since-last-visit" aria-labelledby="visit-title">
       <span class="visit-orbit" aria-hidden="true"><i></i></span>
       <div>
-        <p class="mono-label">// depuis votre dernier passage</p>
-        <h2 id="visit-title">Votre repère de lecture reste sur cet appareil.</h2>
+        <p class="mono-label">{t('// depuis votre dernier passage', '// since your last visit')}</p>
+        <h2 id="visit-title">{t('Votre repère de lecture reste sur cet appareil.', 'Your reading history stays on this device.')}</h2>
         <p id="visit-summary">
-          Première visite détectée. l0g enregistre uniquement la date de ce passage dans ce navigateur.
+          {t('Première visite détectée. l0g enregistre uniquement la date de ce passage dans ce navigateur.', 'On your first visit, l0g saves only the time of your visit in this browser.')}
         </p>
-        <small id="visit-detail">Aucun compte, cookie publicitaire ou suivi distant.</small>
+        <small id="visit-detail">{t('Aucun compte, cookie publicitaire ou suivi distant.', 'No account, advertising cookies or remote tracking.')}</small>
       </div>
-      <button type="button" id="visit-mark">Marquer comme lu</button>
+      <button type="button" id="visit-mark">{t('Marquer comme lu', 'Mark as read')}</button>
     </section>
 
-    <WeeklyCta variant="now" />
+    {weekly ? (
+      <a class="visit-panel rise" href="/en/weekly/">
+        <span class="visit-orbit" aria-hidden="true"><i></i></span>
+        <div>
+          <p class="mono-label">// l0g Weekly · {formatDate(weekly.publishedAt)}</p>
+          <strong>{weekly.title}</strong>
+          <p>Read the week’s main stories and see which developments to watch next.</p>
+        </div>
+      </a>
+    ) : <WeeklyCta variant="now" />}
 
     <section class="now-section" aria-labelledby="changes-title">
       <SectionSignature
         index="01"
-        eyebrow="mouvements"
-        title="Mouvements documentés"
+        eyebrow={t('mouvements', 'changes')}
+        title={t('Mouvements documentés', 'Changes in the indicators')}
         id="changes-title"
-        description={`Comparaison ${referenceLabel}. Une variation n’est affichée que si une baseline publique est disponible.`}
+        description={t(`Comparaison ${referenceLabel}. Une variation n’est affichée que si une baseline publique est disponible.`, `Comparison for the ${referenceLabel}. A change requires a published starting value.`)}
       />
 
       {moves.length ? (
@@ -189,42 +233,41 @@ const jsonLd = {
             return (
               <article class="change-card instrument-plate" data-direction={direction}>
                 <div class="change-head">
-                  <span>{direction}</span>
+                  <span>{english ? direction === 'hausse' ? 'up' : 'down' : direction}</span>
                   <strong>{signed(move.delta)}</strong>
                 </div>
-                <h3>{move.label}</h3>
+                <h3>{english ? names[move.instrument]?.shortName ?? move.instrument : move.label}</h3>
                 <p class="change-transition">
-                  {move.baseline?.level ?? 'niveau non publié'} <span aria-hidden="true">→</span> {move.current?.level ?? 'niveau non publié'}
+                  {level(move.baseline?.level)} <span aria-hidden="true">→</span> {level(move.current?.level)}
                 </p>
                 <dl>
                   <div>
-                    <dt>Pourquoi c’est important</dt>
-                    <dd>{copy?.importance ?? 'Ce signal doit être lu dans son propre périmètre et relié aux données qui le composent.'}</dd>
+                    <dt>{t('Pourquoi c’est important', 'Why it matters')}</dt>
+                    <dd>{copy?.importance ?? t('Ce signal doit être lu dans son propre périmètre et relié aux données qui le composent.', 'Check the underlying data and the scope of this indicator.')}</dd>
                   </div>
                   <div>
-                    <dt>Incertitude</dt>
+                    <dt>{t('Incertitude', 'Uncertainty')}</dt>
                     <dd>
                       {move.limitations.length
-                        ? move.limitations.join(' ')
-                        : `Variation calculée entre ${formatDate(move.baseline?.seriesDate)} et ${formatDate(move.current?.seriesDate)}. Elle ne démontre pas une causalité.`}
+                        ? english ? move.baseline ? 'The methodology changed during this period, so the two values cannot be compared.' : 'The series has no reading at or before the start of this period.' : move.limitations.join(' ')
+                        : t(`Variation calculée entre ${formatDate(move.baseline?.seriesDate)} et ${formatDate(move.current?.seriesDate)}. Elle ne démontre pas une causalité.`, `This compares ${formatDate(move.baseline?.seriesDate)} with ${formatDate(move.current?.seriesDate)}. The cause of the change remains open.`)}
                     </dd>
                   </div>
                   <div>
-                    <dt>À vérifier ensuite</dt>
-                    <dd>{copy?.next ?? 'Consulter la prochaine publication de la source primaire et la méthodologie.'}</dd>
+                    <dt>{t('À vérifier ensuite', 'Next release to check')}</dt>
+                    <dd>{copy?.next ?? t('Consulter la prochaine publication de la source primaire et la méthodologie.', 'Check the next release from the source against the published methodology.')}</dd>
                   </div>
                 </dl>
-                {signal && <RiskProvenance signal={signal} />}
+                {signal && <RiskProvenance english={english} signal={signal} />}
               </article>
             );
           })}
         </div>
       ) : (
         <div class="now-empty instrument-plate">
-          <strong>Pas de mouvement comparable à publier sur cette fenêtre.</strong>
+          <strong>{t('Pas de mouvement comparable à publier sur cette fenêtre.', 'No comparable changes in this period')}</strong>
           <p>
-            Ce silence est une information : l’historique public ne permet pas de fabriquer
-            une variation robuste. Les niveaux courants restent inspectables plus bas.
+            {t('Ce silence est une information : l’historique public ne permet pas de fabriquer une variation robuste. Les niveaux courants restent inspectables plus bas.', 'The public record shows no change that can be compared reliably for this period. See the latest readings below.')}
           </p>
         </div>
       )}
@@ -233,12 +276,12 @@ const jsonLd = {
     <section class="now-section" aria-labelledby="signals-title">
       <SectionSignature
         index="02"
-        eyebrow="état courant"
-        title="Les cinq instruments, séparément"
+        eyebrow={t('état courant', 'latest readings')}
+        title={t('Les cinq instruments, séparément', 'Five indicators, five different measures')}
         id="signals-title"
-        description="Chaque score mesure un objet différent. Ouvrez « Vérifier ce chiffre » pour voir sa date, sa source, sa qualité et sa méthode."
-        href="/radar/"
-        linkLabel="Voir leurs transmissions"
+        description={t('Chaque score mesure un objet différent. Ouvrez « Vérifier ce chiffre » pour voir sa date, sa source, sa qualité et sa méthode.', 'Expand a reading to check its date, source, quality and calculation.')}
+        href={t('/radar/', '/en/radar/')}
+        linkLabel={t('Voir leurs transmissions', 'Explore the connections')}
       />
       <div class="signal-grid">
         {signals.map((signal) => {
@@ -247,16 +290,16 @@ const jsonLd = {
           <article class="signal-card instrument-plate" id={`signal-${signal.key}`}>
             <div class="signal-reading">
               <div>
-                <span>{riskSignalMeta[signal.key].identity.shortName}</span>
+                <span>{english ? names[signal.key]?.shortName : riskSignalMeta[signal.key].identity.shortName}</span>
                 <small>{formatDate(signal.sourceUpdatedAt ?? signal.sourcePublishedAt, true)}</small>
               </div>
               <strong>
-                {unavailable ? 'INDISPONIBLE' : signal.value ?? '—'}
+                {english ? (unavailable ? 'UNAVAILABLE' : signal.value ?? 'n/a') : unavailable ? 'INDISPONIBLE' : signal.value ?? '—'}
                 {!unavailable && <small>/{signal.scale ?? 100}</small>}
               </strong>
             </div>
-            <p>{riskSignalMeta[signal.key].identity.description}</p>
-            <RiskProvenance signal={signal} compact />
+            <p>{english ? names[signal.key]?.description : riskSignalMeta[signal.key].identity.description}</p>
+            <RiskProvenance english={english} signal={signal} compact />
           </article>
           );
         })}
@@ -267,16 +310,16 @@ const jsonLd = {
       <SectionSignature
         index="03"
         eyebrow="publications"
-        title="Les dernières analyses"
+        title={t('Les dernières analyses', 'Latest analysis')}
         id="latest-title"
-        description="Les articles nouveaux ou révisés servent aussi au repère local « depuis votre dernier passage »."
+        description={t('Les articles nouveaux ou révisés servent aussi au repère local « depuis votre dernier passage ».', 'Your browser checks these publication and revision dates against your last visit.')}
       />
       <div class="latest-grid">
         {latest.map((post, index) => {
           const refDate = post.data.updatedDate ?? post.data.pubDate;
           return (
             <a
-              href={`/posts/${post.id}/`}
+              href={`${t('/posts/', '/en/analysis/')}${post.id}/`}
               class="latest-card"
               data-now-article
               data-published={refDate.toISOString()}
@@ -285,7 +328,7 @@ const jsonLd = {
               <time datetime={refDate.toISOString()}>{formatDate(refDate)}</time>
               <strong>{post.data.title}</strong>
               <p>{post.data.description}</p>
-              <small>Lire l’analyse <i aria-hidden="true">›</i></small>
+              <small>{t('Lire l’analyse', 'Read the analysis')} <i aria-hidden="true">›</i></small>
             </a>
           );
         })}
@@ -293,22 +336,23 @@ const jsonLd = {
     </section>
 
     <section class="now-note">
-      <p class="mono-label">// limites de lecture</p>
+      <p class="mono-label">// {t('limites de lecture', 'coverage and limitations')}</p>
       <ul>
-        {diff.limitations.map((limit) => <li>{limit}</li>)}
+        {caveats.map((limit) => <li>{limit}</li>)}
       </ul>
       <div>
-        <a href="/risk-diff/">Audit détaillé des mouvements</a>
-        <a href="/series/">Historique des signaux</a>
-        <a href="/methodologie/">Méthodologies</a>
+        <a href={t('/risk-diff/', '/en/risk-diff/')}>{t('Audit détaillé des mouvements', 'Explore changes in detail')}</a>
+        <a href={t('/series/', '/en/series/')}>{t('Historique des signaux', 'Historical data')}</a>
+        <a href={t('/methodologie/', '/en/methodology/')}>{t('Méthodologies', 'Methods')}</a>
       </div>
     </section>
   </article>
-</BaseLayout>
+</Layout>
 
 <script>
   // @ts-nocheck
   (function () {
+    var en = document.documentElement.lang === 'en';
     var key = 'l0g:last-visit-v1';
     var summary = document.getElementById('visit-summary');
     var detail = document.getElementById('visit-detail');
@@ -324,18 +368,20 @@ const jsonLd = {
     function render(marker) {
       var markerTime = validDate(marker);
       if (markerTime === null) {
-        summary.textContent = 'Première visite détectée. Votre repère commence maintenant.';
-        detail.textContent = 'La date est conservée localement dans ce navigateur, sans compte ni suivi distant.';
+        summary.textContent = en ? 'Welcome to your first visit. Your reading history starts here.' : 'Première visite détectée. Votre repère commence maintenant.';
+        detail.textContent = en ? 'Your browser stores the date locally. You can use this feature without an account or remote tracking.' : 'La date est conservée localement dans ce navigateur, sans compte ni suivi distant.';
         return;
       }
       var unread = entries.filter(function (entry) {
         var published = validDate(entry.getAttribute('data-published'));
         return published !== null && published > markerTime;
       });
-      summary.textContent = unread.length
+      summary.textContent = en
+        ? (unread.length ? unread.length + ' new or revised article' + (unread.length === 1 ? '' : 's') + ' since your last visit.' : 'No new or revised articles since your last visit.')
+        : unread.length
         ? unread.length + ' analyse' + (unread.length > 1 ? 's' : '') + ' nouvelle' + (unread.length > 1 ? 's' : '') + ' ou révisée' + (unread.length > 1 ? 's' : '') + ' depuis votre repère.'
         : 'Aucune analyse nouvelle ou révisée depuis votre repère.';
-      detail.textContent = 'Repère local : ' + new Date(markerTime).toLocaleString('fr-FR') + '.';
+      detail.textContent = en ? 'Last visit on this device, Paris time: ' + new Date(markerTime).toLocaleString('en-GB', { timeZone: 'Europe/Paris' }) + '.' : 'Repère local : ' + new Date(markerTime).toLocaleString('fr-FR') + '.';
     }
 
     var marker = null;
@@ -352,8 +398,8 @@ const jsonLd = {
       var now = new Date().toISOString();
       try { localStorage.setItem(key, now); } catch (error) {}
       render(now);
-      button.textContent = 'Repère mis à jour';
-      window.setTimeout(function () { button.textContent = 'Marquer comme lu'; }, 1800);
+      button.textContent = en ? 'Marked as read' : 'Repère mis à jour';
+      window.setTimeout(function () { button.textContent = en ? 'Mark as read' : 'Marquer comme lu'; }, 1800);
     });
   })();
 </script>

@@ -1,13 +1,20 @@
 ---
+import '../styles/privacy-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
 const updated = '24 novembre 2026';
 ---
 
 <BaseLayout
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/rgpd/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/privacy/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/rgpd/', Astro.site).toString() },
+  ]}
   title="Mentions légales & RGPD"
   description="Identité de l'éditeur de l0g, hébergement, propriété intellectuelle et politique de confidentialité : traitements, tiers, durées et droits RGPD."
 >
+  <div class="service-privacy">
   <section class="rise" data-pagefind-ignore>
     <p class="mono-label glow" style="color: var(--color-signal)">// mentions légales &amp; rgpd</p>
     <h1 class="mt-3 font-display text-4xl leading-none tracking-wider glow sm:text-5xl">
@@ -210,73 +217,5 @@ const updated = '24 novembre 2026';
   <hr class="hairline mt-12" />
   <a href="/" class="mono-label link-term inline-block mt-5">$ cd ..</a>
 
-  <style>
-    .rgpd-lede {
-      margin-top: 1.6rem; max-width: 42rem;
-      padding: 0.9rem 1.15rem;
-      font-size: 1.1rem; line-height: 1.6; color: var(--color-bright);
-      border-left: 2px solid var(--color-signal);
-      background: color-mix(in srgb, var(--color-signal) 7%, transparent);
-      border-radius: 0 10px 10px 0;
-    }
-    .rgpd-meta {
-      display: inline-block; margin-top: 1.2rem;
-      font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.05em;
-      color: var(--color-muted); border: 1px solid var(--color-line);
-      border-radius: 999px; padding: 0.25rem 0.75rem;
-    }
-    .m-p { margin-top: 0.95rem; max-width: 42rem; color: var(--color-paper); line-height: 1.7; }
-    .rgpd-code {
-      font-family: var(--font-mono); font-size: 0.82em; color: var(--color-signal);
-      background: color-mix(in srgb, var(--color-signal) 10%, transparent);
-      padding: 0.05rem 0.3rem; border-radius: 4px;
-    }
-
-    /* Fiche éditeur */
-    .specs { padding: 0.3rem 1.1rem; max-width: 44rem; }
-    .spec { display: flex; gap: 1rem; padding: 0.65rem 0; border-bottom: 1px solid var(--color-line); }
-    .spec:last-child { border-bottom: 0; }
-    .spec-k {
-      flex: 0 0 7.5rem; font-family: var(--font-mono); font-size: 0.68rem;
-      letter-spacing: 0.1em; text-transform: uppercase; color: var(--color-muted); padding-top: 0.15rem;
-    }
-    .spec-v { color: var(--color-paper); font-size: 0.92rem; line-height: 1.45; }
-    @media (max-width: 480px) { .spec { flex-direction: column; gap: 0.15rem; } .spec-k { flex: none; } }
-
-    /* Cartes « ce qui sort » */
-    .leak-list { display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1.4rem; max-width: 46rem; }
-    .leak { padding: 1.1rem 1.2rem; box-shadow: inset 3px 0 0 color-mix(in srgb, var(--c) 55%, transparent); }
-    .leak:hover { box-shadow: inset 3px 0 0 var(--c); }
-    .leak-h {
-      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--c);
-    }
-    .leak-d { margin-top: 0.55rem; color: var(--color-paper); font-size: 0.92rem; line-height: 1.6; }
-    .leak-sub-label { margin-top: 0.7rem; color: var(--color-muted); font-size: 0.86rem; }
-    .leak-sub { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.5rem; }
-    .leak-sub li { position: relative; padding-left: 1.1rem; color: var(--color-muted); font-size: 0.88rem; line-height: 1.5; }
-    .leak-sub li::before { content: '·'; position: absolute; left: 0; color: var(--c); font-weight: 700; }
-    .leak-note { margin-top: 0.8rem; color: var(--color-muted); font-size: 0.84rem; line-height: 1.55; }
-
-    /* Liste « ne fait pas » */
-    .nope { display: flex; flex-direction: column; gap: 0.55rem; margin-top: 1.3rem; max-width: 46rem; }
-    .nope li {
-      position: relative; padding-left: 1.7rem; color: var(--color-paper); line-height: 1.55;
-    }
-    .nope li::before {
-      content: '✓'; position: absolute; left: 0; top: 0.05rem;
-      color: var(--color-signal); font-weight: 700;
-    }
-
-    /* Encadré droits */
-    .rgpd-note {
-      margin-top: 1rem; max-width: 46rem;
-      padding: 0.95rem 1.15rem;
-      border: 1px solid var(--color-line);
-      border-left: 2px solid color-mix(in srgb, var(--color-signal) 60%, transparent);
-      border-radius: 0 10px 10px 0;
-      background: color-mix(in srgb, var(--color-signal) 5%, transparent);
-      color: var(--color-muted); font-size: 0.92rem; line-height: 1.6;
-    }
-  </style>
+  </div>
 </BaseLayout>

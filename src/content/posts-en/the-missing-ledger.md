@@ -1,7 +1,7 @@
 ---
 title: "The missing ledger"
 seoTitle: "Synapse collapse: the missing BaaS ledger | l0g"
-ogTitle: "Synapse: when the ledger no longer proves who owns what"
+ogTitle: "Synapse and the missing records of customer deposits"
 description: "Synapse froze access to thousands of customers' funds. An investigation into the failed BaaS ledger and the unfinished regulatory response."
 pubDate: 2026-07-30T22:24:40+02:00
 updatedDate: 2026-07-30T22:24:40+02:00
@@ -15,13 +15,13 @@ sourceUpdatedDate: 2026-07-30T22:24:40+02:00
 
 The case was neither a simple outage nor a hack. According to the [complaint filed by the Consumer Financial Protection Bureau (CFPB) in August 2025](https://files.consumerfinance.gov/f/documents/cfpb_synapse-financial-technologies_complaint_2025-08.pdf), Synapse failed to maintain reliable records showing where funds were held and failed to ensure that its records reconciled with those of its partner banks. Collectively, those banks held between **$60 million and $90 million less** than the amounts shown in Synapse's data. That range is an estimate of an accounting shortfall, not proof that a specific sum was stolen.
 
-The bankruptcy exposes a blind spot in [banking as a service](/glossaire/#baas): an interface can look like a bank, display the name of an insured bank and offer banking functions even though the company visible to the customer is not itself a bank. Several companies, several contracts and, above all, several ledgers then sit between the screen and the deposit.
+The bankruptcy exposes a blind spot in [banking as a service](/en/glossary/baas/): an interface can look like a bank, display the name of an insured bank and offer banking functions even though the company visible to the customer is not itself a bank. Several companies, several contracts and, above all, several ledgers then sit between the screen and the deposit.
 
 ## A bank built in layers
 
 Synapse supplied the software connecting non-bank financial platforms to the institutions that held deposits, issued cards and processed transfers. The CFPB describes it as a bridge between those two worlds. From 2023, its cash-management programme made the structure still more complex: funds could pass through Synapse Brokerage and then be distributed among several partner banks.
 
-Some deposits were held in [FBO accounts](/glossaire/#compte-fbo), meaning *for the benefit of*. These omnibus accounts pool money belonging to many beneficiaries. The bank sees the account and its aggregate balance; assigning each fraction to its owner depends on detailed records. In the Synapse arrangement, the intermediary had to track movements among several banks and reconcile its data with theirs.
+Some deposits were held in [FBO accounts](/en/glossary/compte-fbo/), meaning *for the benefit of*. These omnibus accounts pool money belonging to many beneficiaries. The bank sees the account and its aggregate balance; assigning each fraction to its owner depends on detailed records. In the Synapse arrangement, the intermediary had to track movements among several banks and reconcile its data with theirs.
 
 This architecture is not inherently fraudulent. It can reduce the cost of accessing financial services and allow a bank to distribute its products through several interfaces. It nevertheless creates a critical dependency: if the ledgers stop reconciling, the balance displayed by the app is not enough to establish where each dollar is held.
 
@@ -98,7 +98,7 @@ The banks then had to reconcile sets of records that no longer agreed. Some took
 
 The FDIC wording visible in some apps was not a promise of reimbursement against every failure. Federal insurance covers deposits held at an insured bank when **that bank** fails. A non-bank intermediary is never itself FDIC-insured.
 
-In an omnibus account, [pass-through insurance](/glossaire/#assurance-pass-through) may treat beneficiaries as if they held their deposits directly with the bank. Among other conditions, the custodial relationship must be properly documented and the identity and share of each beneficiary must be established. It covers neither the bankruptcy of a fintech nor that of a technology provider, nor a loss caused by defective records while the deposit-taking bank remains open.
+In an omnibus account, [pass-through insurance](/en/glossary/assurance-pass-through/) may treat beneficiaries as if they held their deposits directly with the bank. Among other conditions, the custodial relationship must be properly documented and the identity and share of each beneficiary must be established. It covers neither the bankruptcy of a fintech nor that of a technology provider, nor a loss caused by defective records while the deposit-taking bank remains open.
 
 The [FDIC reminded users of financial apps](https://www.fdic.gov/consumer-resource-center/2024-06/banking-third-party-apps) of that distinction after Synapse stopped operating: coverage begins only when funds reach an insured bank and does not protect against the insolvency or bankruptcy of the non-bank company. The logo could therefore accurately describe the partner bank while leaving the customer unprotected against the risk that materialised.
 

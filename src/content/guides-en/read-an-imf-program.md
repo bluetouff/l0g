@@ -1,41 +1,41 @@
 ---
 title: "How to read an IMF program: quota, SDRs, facilities and repayment schedules"
-description: "A reference guide to how the International Monetary Fund works, seen from both lender and borrower: the quota that governs everything, the SDR as unit of account and reserve asset, the difference between the general window (GRA) and the concessional window (PRGT), the instruments (SBA, EFF, FCL, PLL, RFI), access limits and exceptional access, conditionality through tranches and reviews, surcharges and preferred-creditor status. With the method to read the Fund's official country data tables."
-summary: "An IMF program reads on two columns: the sum a country receives and the sum it will owe. Everything starts from the quota, which sets the contribution, voting power, SDR allocation and access limits. Beyond 600% of quota, a program enters exceptional access. Credit comes from the general window (GRA) or the concessional one (PRGT), is disbursed in tranches under conditionality, and is repaid with charges and surcharges. Knowing how to read this mechanism means knowing how to read the financial tables the Fund publishes country by country."
+description: "Compare an IMF loan with a country’s quota, follow the payments and use the Fund’s tables to see how much the borrower owes and when it must pay."
+summary: "The IMF may approve a large loan long before a country receives the money. Using Argentina as an example, this guide shows where to find the amount drawn, how to check the conditions on the next payment and how to calculate the cost of borrowing."
 pubDate: 2026-07-22T01:54:00+02:00
 updatedDate: 2026-07-22T01:54:00+02:00
 tags: ["imf", "debt", "macro"]
 category: macro
 draft: false
 sourceGuide: "lire-un-programme-du-fmi"
-sourceUpdatedDate: 2026-07-21
+sourceUpdatedDate: 2026-07-22T01:54:00+02:00
 ---
 
-*When a country "calls the IMF," what unfolds is more precise than the headline. The International Monetary Fund lends to a state in balance-of-payments trouble, but through a codified, quantified and public mechanism, where every amount refers to one common measure, the country's quota. This guide walks through that mechanism end to end: what the Fund is for, how quota governs access, what the SDR is, which windows and instruments exist, how to read access limits and exceptional access, and above all how to read the data tables the IMF publishes for each member. The running case study is our X-ray of [the IMF's record exposure to Argentina](/en/analysis/argentina-the-imf-largest-ever-exposure/), where these figures come to life.*
+*When a government seeks help from the International Monetary Fund, the size of the loan is only part of the story. The IMF compares it with the country’s quota. That comparison tells you when a borrower may need exceptional access to IMF resources. This guide explains where to find the figures, how the Fund uses special drawing rights (SDRs) and which lending facilities are available. Our analysis of [the IMF’s record exposure to Argentina](/en/analysis/argentina-the-imf-largest-ever-exposure/) shows how to apply the method.*
 
-## What the Fund is for
+## Why countries turn to the IMF
 
-The IMF, founded in 1945, pursues three functions the [Congressional Research Service](https://www.congress.gov/crs-product/IF10676) sets out clearly. **Surveillance**: the Fund monitors the economic policies of its 190 members and flags risks. **Capacity development**: it trains and advises administrations. And **loans**, our focus here: the Fund finances a state facing a balance-of-payments difficulty, meaning it cannot pay for imports or service its external debt without exhausting its reserves.
+A government can find itself short of foreign currency even when it collects enough tax to pay its employees. Imports and foreign debt payments may eat through the central bank’s reserves. The International Monetary Fund lends to countries facing this kind of balance of payments problem.
 
-A point of vocabulary avoids much confusion. The IMF does not do development aid or project lending; it fills an external financing gap, until an adjustment restores balance. That is why its disbursements come in tranches, released after verifying that conditions have been met, the conditionality. Loan and reform move together, and the schedule of reviews paces the payout.
+The [Congressional Research Service](https://www.congress.gov/crs-product/IF10676) describes how the IMF, founded in 1945, monitors economic risks across its 191 member countries and advises governments. When the Fund lends, it usually ties further payments to specific policy commitments. The term for that arrangement is **conditionality**.
 
-## The quota, key to everything
+## How much weight does a country carry at the IMF?
 
-Nothing at the IMF makes sense without the quota. Each member subscribes an amount, denominated in Special Drawing Rights, meant to reflect its weight in the world economy. This quota determines four things at once: the country's contribution to the Fund's resources, its voting power, its SDR allocation, and above all the limits of what it can borrow. The United States, the largest contributor, holds [17.43% of the votes](https://www.congress.gov/crs-product/IF10676), which gives it a de facto veto over major decisions, subject to an 85% supermajority.
+Each member has a **quota**, a financial commitment that broadly reflects the size of its economy. Its quota determines how much it contributes, influences its voting power and sets a benchmark for how much it can borrow. The [IMF calculates votes](https://www.imf.org/en/about/factsheets/sheets/2022/how-the-imf-makes-decisions) by adding a basic allocation for every member to a share based on quotas. The United States has [16.49% of the votes](https://www.congress.gov/crs-product/IF10676), enough to block decisions that require an 85% majority.
 
-The practical consequence is that at the IMF everything is measured as a percent of quota, not in absolute dollars. Credit outstanding "at 1,335% of quota" says immediately that a country has drawn more than thirteen times its contribution, a level only extraordinary programs reach. Keeping this unit in mind is the first reading skill for any Fund file.
+The Fund often expresses the size of a loan as a percentage of the borrower’s quota. At 1,335%, for example, the borrower owes more than thirteen times its contribution. The same dollar amount could be a routine loan for a much larger economy.
 
 ## The SDR, unit of account and reserve asset
 
-The Special Drawing Right, or SDR, is both the Fund's unit of account and an international reserve asset it created. Its value derives from a basket of five currencies, the dollar, euro, renminbi, yen and pound sterling, the renminbi having been admitted in 2016. The Fund publishes its value every business day: in mid-2026, [one SDR is worth about $1.36](https://www.imf.org/external/np/fin/data/rms_sdrv.aspx). Since quotas, loans and repayment schedules are all denominated in SDRs, converting to dollars requires knowing that day's rate, which is why the same credit outstanding is expressed differently depending on the conversion date.
+The IMF records quotas, loans and repayments in special drawing rights (SDRs). The value of an SDR depends on a basket of five currencies. The renminbi joined the US dollar, euro, yen and pound sterling in 2016. The IMF publishes a [daily conversion rate](https://www.imf.org/external/np/fin/data/rms_sdrv.aspx). Use the rate for the date of the account statement. Otherwise, a change in exchange rates can look like new borrowing or a repayment.
 
-The SDR also serves as a liquidity instrument. In general allocations, such as the [$650bn distributed in 2021](https://www.congress.gov/crs-product/IF10676), each member receives SDRs in proportion to its quota, which it can exchange for currencies. A country that has "consumed" its SDR holdings, as the Fund's tables show, has therefore already mobilised that reserve.
+Countries also hold SDRs as reserves and can exchange them for currency. When the Fund [allocated the equivalent of $650 billion in 2021](https://www.congress.gov/crs-product/IF10676), each country received a share in proportion to its quota. Compare the original allocation with the country’s current holdings to see how much of that reserve it still has.
 
-## Windows and instruments
+## Which loan fits the borrower?
 
-The Fund lends through two main windows. The **General Resources Account**, the GRA, carries non-concessional loans, at market rates, open to all members. The **Poverty Reduction and Growth Trust**, the PRGT, carries concessional loans reserved for low-income countries. The distinction is decisive for reading a portfolio concentration: it is on the GRA alone that the weight of the largest borrowers is measured.
+All members can seek financing through the **General Resources Account** (GRA). The **Poverty Reduction and Growth Trust** (PRGT) offers eligible low-income countries more favorable terms. To calculate Argentina’s share of the GRA loan portfolio, compare its GRA borrowing with total lending from that account alone.
 
-Within these windows, several instruments meet distinct needs, per the [CRS](https://www.congress.gov/crs_external_products/R/PDF/R42019/R42019.13.pdf) definitions:
+The [Congressional Research Service](https://www.congress.gov/crs_external_products/R/PDF/R42019/R42019.13.pdf) explains how the main lending facilities work.
 
 - **Stand-By Arrangement (SBA)**: the historical instrument, for a short-term balance-of-payments imbalance, generally over one to two years.
 - **Extended Fund Facility (EFF)**: for a deeper imbalance requiring structural reforms, over three years or more. This is the format of recent large programs.
@@ -63,14 +63,14 @@ Within these windows, several instruments meet distinct needs, per the [CRS](htt
   <text x="400" y="212" fill="#d6d9df" font-size="12">• RCF: emergency, no conditionality</text>
   <text x="400" y="236" fill="#8b909b" font-size="11">Concentration is measured on the GRA.</text>
 </svg>
-<figcaption>The Fund's credit comes from the general window, at market rates, or the concessional window reserved for low-income countries. The weight of large borrowers reads on the GRA alone. Sources: IMF; Congressional Research Service, R42019 and IF10676.</figcaption>
+<figcaption>The IMF lends at market rates through its General Resources Account (GRA) and offers cheaper loans to low-income countries through a separate fund. To calculate a borrower’s share of GRA lending, compare its debt with total loans outstanding from that account. Sources: IMF and Congressional Research Service (R42019 and IF10676).</figcaption>
 </figure>
 
 ## Access limits and exceptional access
 
-A member cannot borrow without a ceiling. Access is bounded by two limits expressed as a percent of quota, one annual, one cumulative over time. As long as credit outstanding stays below the normal cumulative limit, currently set at **600% of quota**, the program follows the ordinary procedure. Beyond it, the country enters **exceptional access**, a category that triggers reinforced safeguards: the Fund must verify four criteria, including debt sustainability and a reasonably assured capacity to repay, and produce a dedicated assessment of the risk it takes on.
+The IMF sets both an annual and a cumulative limit on ordinary borrowing. In its [assessment of Argentina’s program](https://www.imf.org/-/media/files/publications/cr/2025/english/1argea2025002-print-pdf.pdf#page=120), the Fund put the normal cumulative limit at **600% of quota**. To approve financing above the normal limits, the IMF applies its **exceptional access** policy. Staff assess four criteria, including whether the country can sustain its debt, and examine the risks to the Fund’s own finances.
 
-This threshold is not theoretical. In the Argentine case, [credit reached 1,335% of quota](/en/analysis/argentina-the-imf-largest-ever-exposure/), more than double the normal limit: the program falls entirely under exceptional access, which is why a special assessment of the Fund's exposure was published. Spotting whether a file is in normal or exceptional access is a reliable shortcut for gauging its intensity.
+Argentina [owed 1,335% of its quota](/en/analysis/argentina-the-imf-largest-ever-exposure/), more than twice that cumulative limit. This explains why the staff report includes a separate assessment of the risks the IMF took by lending so much to a single country.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 260" role="img" aria-label="The IMF access ladder as a percent of quota" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -90,33 +90,33 @@ This threshold is not theoretical. In the Argentine case, [credit reached 1,335%
   <text x="660" y="102" fill="#ff4d87" font-size="11" text-anchor="middle" font-weight="700">1,335%</text>
   <text x="600" y="234" fill="#8b909b" font-size="11" text-anchor="middle">example: Argentina 2026</text>
 </svg>
-<figcaption>Below 600% of quota, access is normal; beyond it, access becomes exceptional and imposes reinforced checks. Argentina's outstanding credit, at 1,335%, sits far beyond the threshold. Sources: IMF; exposure assessment (April 2025).</figcaption>
+<figcaption>Argentina owed the IMF 1,335% of its quota, more than twice the normal cumulative limit of 600%. The IMF also sets a separate annual limit. Exceeding either one triggers closer scrutiny. Source: IMF, assessment of financial exposure (April 2025).</figcaption>
 </figure>
 
-## The cycle: tranches, reviews, waivers
+## When the next payment depends on a review
 
-A program is not paid out in one block. After Executive Board approval, the amount is disbursed in **tranches**, each conditioned on a **review** that verifies compliance with quantitative performance criteria, for example a floor on net international reserves or a ceiling on domestic credit. When a criterion is missed, two outcomes exist: the program derails, or the board grants a **waiver**, often paired with corrective measures and a recalibration of the following targets. Reading a review's press release therefore comes down to three questions: is the tranche disbursed, which criteria were met or missed, and which waivers were granted.
+The Executive Board may release part of the loan on approval. Later installments, or **tranches**, usually depend on a **review**. IMF staff check, for instance, whether the central bank has kept its international reserves above an agreed minimum. If reserves fall short, the board may delay the payment or grant a **waiver** so the program can continue, often after the authorities agree to corrective measures.
 
-This vocabulary is that of the official documents. In the Argentine file, the end-2025 reserve target was missed, a waiver granted and the following targets modified, a sequence typical of a program under strain that does not break.
+Argentina missed its reserve target at the end of 2025. The board granted a waiver and the targets for subsequent reviews changed. When reading a review, look for the actual amount released and the new targets the government has agreed to meet.
 
 ## The borrower's bill
 
-The Fund's credit is not free. On top of a basic rate of charge, high or long-standing credit carries surcharges, additional fees above a quota threshold. Cut back in late 2024, they remain a significant source of Fund income, and the largest borrower is the largest contributor. A repayment schedule therefore reads in two components: principal, which repays the drawing, and charges, including interest and surcharges, which pay the lender. On large programs, the second component is far from trivial.
+The repayment schedule separates principal from charges. Principal repayments reduce the outstanding balance. Charges include interest and, for particularly large loans, surcharges that can also depend on how long the borrower has owed the money. The IMF reduced surcharges in late 2024. They can still account for a substantial part of a large borrower’s bill.
 
-On the Fund's side, two notions complete the reading. **Precautionary balances** are the capital cushion that absorbs a potential arrears event; when exposure to a single country exceeds them, concentration risk becomes explicit. **Preferred-creditor status**, finally, means the IMF is repaid before other creditors: that is why, historically, arrears to the Fund have been resolved without a definitive principal loss, a point any judgment on its exposure must factor in.
+On the lender’s side, **precautionary balances** help the IMF absorb financial losses. Comparing one borrower’s outstanding debt with that cushion gives a sense of how concentrated the risk is. The Fund also benefits from **preferred creditor status**. Governments generally give priority to IMF repayments when they run short of cash.
 
 ## Reading the IMF's tables
 
-For each member, the Fund publishes a financial-position sheet that condenses all of the above. Knowing how to read it is the final aim of this guide. It shows, in order: the **quota** in SDRs; the country's **SDR holdings**, where a near-zero level signals an already-mobilised reserve; **outstanding purchases and loans** by instrument; **recent arrangements**, with their type (EFF, SBA), amount approved and amount drawn; and finally the **schedule of forthcoming payments**, split between principal and charges, year by year.
+Begin with the country’s **quota** and **SDR holdings**. Then look for **outstanding purchases and loans** to see how much it owes under each facility. Under **recent arrangements**, compare the amount the board approved with the amount the country actually drew. Finally, the **schedule of forthcoming payments** shows principal and charges due each year.
 
-Three primary sources are enough to reconstruct a file. The [member financial position](https://www.imf.org/external/np/fin/tad/exfin2.aspx?memberKey1=30&date1key=2026-06-30) gives quota, credit outstanding and the schedule. The [GRA credit outstanding](https://www.imf.org/external/np/fin/tad/balmov2.aspx?type=GRA) table lets you compute a country's weight in the non-concessional portfolio. The [SDR valuation](https://www.imf.org/external/np/fin/data/rms_sdrv.aspx) provides the day's conversion rate. With these three pages, you rebuild a program's figures yourself, without relying on a press summary. This is the approach we followed to quantify the Argentine case and, more broadly, to place the global safety net in our analysis of [the emerging markets double squeeze](/en/analysis/emerging-markets-double-squeeze-dollar-oil/).
+The [financial position for Argentina](https://www.imf.org/external/np/fin/tad/exfin2.aspx?memberKey1=30&date1key=2026-06-30) gives those figures as of 30 June 2026. Divide its outstanding GRA credit by [total GRA credit outstanding](https://www.imf.org/external/np/fin/tad/balmov2.aspx?type=GRA) on the same date to calculate its share of the portfolio. Both amounts are in SDRs, so you only need the [SDR valuation](https://www.imf.org/external/np/fin/data/rms_sdrv.aspx) if you want to express either amount in dollars.
 
-## The model's limits
+## Who bears the cost of an adjustment?
 
-Rigour demands naming the criticisms, since they structure the debate. Conditionality is regularly accused of imposing procyclical austerity; preferred-creditor status, of putting the Fund ahead of populations; portfolio concentration on a handful of very large programs, of blending financial risk with geopolitical considerations. These objections are beyond this guide, which describes a mechanism, but an informed reader keeps them in mind: reading an IMF program means understanding at once the sum a country receives, the sum it will owe, and the solidity the lender puts at stake.
+A repayment schedule leaves out the political choices a government faces. Cutting public spending to meet a target can deepen a recession. Giving the IMF priority can leave less money for other creditors and public services. And when a single country owes a large share of the Fund’s loans, the conditions on its next payment matter to the lender as well as the borrower.
 
 ---
 
 **Primary and official sources:** [IMF, member financial position (Argentina example, 30 June 2026)](https://www.imf.org/external/np/fin/tad/exfin2.aspx?memberKey1=30&date1key=2026-06-30); [IMF, GRA credit outstanding](https://www.imf.org/external/np/fin/tad/balmov2.aspx?type=GRA); [IMF, SDR valuation](https://www.imf.org/external/np/fin/data/rms_sdrv.aspx); [Congressional Research Service, "The International Monetary Fund" (IF10676)](https://www.congress.gov/crs-product/IF10676) and [detailed report R42019](https://www.congress.gov/crs_external_products/R/PDF/R42019/R42019.13.pdf) for functions, quota, US voting share and instrument definitions; [IMF, assessment of the Fund's financial exposure (April 2025)](https://www.elibrary.imf.org/view/journals/002/2025/095/article-A002-en.xml) for the normal access limit, exceptional access, precautionary balances and surcharges.
 
-**To apply:** our X-ray of [the IMF's record exposure to Argentina](/en/analysis/argentina-the-imf-largest-ever-exposure/) and our analysis of [the emerging markets double squeeze against a strong dollar](/en/analysis/emerging-markets-double-squeeze-dollar-oil/). Counterpoint on market-based sovereign debt: [reading European sovereign debt](/en/guides/read-european-sovereign-debt/). Instrument definitions are structural; the numerical thresholds (access limit, surcharges) are reviewed periodically by the Fund, and the levels cited are those in force in mid-2026.
+**Further reading.** See our analyses of [Argentina’s borrowing from the IMF](/en/analysis/argentina-the-imf-largest-ever-exposure/) and [how a stronger dollar and higher oil prices squeeze emerging economies](/en/analysis/emerging-markets-double-squeeze-dollar-oil/). For a comparison with governments that borrow in bond markets, see [our guide to European sovereign debt](/en/guides/read-european-sovereign-debt/). The Fund periodically revises access limits and surcharges. This guide describes the rules in mid-2026.

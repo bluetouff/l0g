@@ -18,11 +18,11 @@ const pageUrl = `${SITE_URL}${publicationPageHref('en', page.currentPage)}`;
     ? 'Free English l0g publications that preserve source links, reading order, limitations and correction paths.'
     : `English l0g publications, page ${page.currentPage} of ${page.totalPages}. Free EPUB investigations with sources, reading order and limitations.`}
   canonical={pageUrl}
-  alternateLinks={isFirst ? [
-    { hreflang: 'en', href: pageUrl },
-    { hreflang: 'fr', href: `${SITE_URL}/publications/` },
-    { hreflang: 'x-default', href: `${SITE_URL}/publications/` },
-  ] : []}
+  alternateLinks={[
+    { hreflang: 'fr', href: `${SITE_URL}${publicationPageHref('fr', page.currentPage)}` },
+    { hreflang: 'en', href: `${SITE_URL}${publicationPageHref('en', page.currentPage)}` },
+    { hreflang: 'x-default', href: `${SITE_URL}${publicationPageHref('fr', page.currentPage)}` },
+  ]}
   ogImage="/og/catalogue/publications-en-v1.jpg"
   ogImageAlt="l0g investigations in EPUB. The publications library, illustrated by dark glass books linked by fine cyan and rose source pathways."
 >

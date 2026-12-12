@@ -127,7 +127,7 @@ The [Federal Reserve Bank of Atlanta's 2025 survey](https://www.atlantafed.org/r
 
 A $100 bill is a Federal Reserve liability to its holder. It pays no interest, has no maturity and remains in circulation for as long as the public wants to hold it.
 
-On the other side, the Fed holds interest-bearing assets, mainly Treasury securities and MBS. It says these assets earn interest and that its residual net earnings are normally [remitted to the Treasury after expenses](https://www.federalreserve.gov/paymentsystems/coin_about.htm). This is [seigniorage](/glossaire/seigneuriage/): an interest-bearing asset financed in part by non-interest-bearing currency.
+On the other side, the Fed holds interest-bearing assets, mainly Treasury securities and MBS. It says these assets earn interest and that its residual net earnings are normally [remitted to the Treasury after expenses](https://www.federalreserve.gov/paymentsystems/coin_about.htm). This is [seigniorage](/en/glossary/seigneuriage/): an interest-bearing asset financed in part by non-interest-bearing currency.
 
 The foreign holder is therefore not lending directly to the Treasury. A bank withdrawing a note first converts reserves into cash; no additional Treasury security is automatically purchased. The note reduces the Fed's funding cost compared with interest-bearing reserves.
 

@@ -1,0 +1,60 @@
+---
+import { getCollection } from 'astro:content';
+import '../../../styles/weekly-magazine.css';
+import WeeklyMasthead from '../../../components/WeeklyMasthead.astro';
+import { weeklyAlternates, weeklyIllustrations, weeklyCoverImage, weeklyCoverTitle, weeklyDate } from '../../../lib/weekly-presentation.ts';
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import WeeklyIssue from '../../../components/WeeklyIssue.astro';
+import { latestWeeklyEdition } from '../../../config/weekly-editions.ts';
+import { englishWeeklyEditions } from '../../../config/weekly-editions-en.ts';
+import { serializeInlineScriptData } from '../../../lib/security.ts';
+import { weeklySocialCard } from '../../../lib/weekly-social.ts';
+
+const posts = await getCollection('postsEn');
+const weeklyEditions = englishWeeklyEditions(posts);
+const edition = latestWeeklyEdition(weeklyEditions);
+const illustrations = weeklyIllustrations(posts, 'en');
+const social = weeklySocialCard(edition, weeklyCoverImage(edition, illustrations));
+const archiveYears = new Map<string, typeof weeklyEditions>();
+for (const item of weeklyEditions.filter((item) => item.slug !== edition.slug).sort((left, right) => right.publishedAt.localeCompare(left.publishedAt))) {
+  const year = item.publishedAt.slice(0, 4);
+  archiveYears.set(year, [...(archiveYears.get(year) ?? []), item]);
+}
+const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Periodical', '@id': `${site}/en/weekly/#periodical`,
+  name: 'l0g Weekly', description: 'A Sunday selection of the week’s reporting on economics, finance and politics, with sources and an archive of past issues.',
+  url: `${site}/en/weekly/`, inLanguage: 'en', isAccessibleForFree: true,
+  license: 'https://creativecommons.org/licenses/by/4.0/', publisher: { '@id': `${site}/#org` },
+};
+---
+
+<EnglishGuidesLayout title="l0g Weekly | The week in economics, finance and politics" description="Catch up on the week’s stories, check the sources and see which questions remain open. Read the latest issue of l0g Weekly or browse the free archive." ogImage={social.image} ogImageAlt={social.alt} searchDate={edition.publishedAt} alternateLinks={weeklyAlternates(Astro.site)}>
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
+  <div class="weekly-magazine weekly-page">
+    <WeeklyMasthead english home />
+    <WeeklyIssue edition={edition} illustrations={illustrations} />
+    <p class="edition-permalink"><a href={`/en/weekly/${edition.slug}/`}>Permalink to this issue <span aria-hidden="true">↗</span></a></p>
+
+    <section class="watch-boundary" aria-labelledby="watch-title">
+      <div><p class="magazine-eyebrow">Between issues</p><h2 id="watch-title">Follow a story with l0g Watch</h2><p>Track new developments and keep a record of the stories you follow.</p></div>
+      <a href="https://watch.l0g.fr/" target="_blank" rel="noopener noreferrer">Explore Watch <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section class="weekly-archive" id="archives" aria-labelledby="archive-title">
+      <div class="archive-head"><div><p class="magazine-eyebrow">l0g Weekly archive</p><h2 id="archive-title">Past issues</h2></div><p>Browse by Sunday publication date.</p></div>
+      {[...archiveYears].map(([year, editions]) => <section class="archive-year" aria-labelledby={`archive-${year}`}>
+        <h3 id={`archive-${year}`}>{year}<span>{editions.length} {editions.length === 1 ? 'issue' : 'issues'}</span></h3>
+        <ol class="archive-grid">{editions.map((item) => <li>
+          <a class="archive-card" href={`/en/weekly/${item.slug}/`}>
+            <div class="archive-art">
+              {weeklyCoverImage(item, illustrations) ? <img src={weeklyCoverImage(item, illustrations)} alt="" width="1200" height="630" loading="lazy" decoding="async" /> : <span class="archive-monogram" aria-hidden="true">l0g</span>}
+              <span class="archive-number">No. {String(item.issue).padStart(2, '0')}</span>
+            </div>
+            <div class="archive-caption"><time datetime={item.publishedAt}>{weeklyDate(item.publishedAt, true, 'en')}</time><h4>{weeklyCoverTitle(item)}</h4><span class="archive-open">Read this issue <span aria-hidden="true">↗</span></span></div>
+          </a>
+        </li>)}</ol>
+      </section>)}
+    </section>
+  </div>
+</EnglishGuidesLayout>

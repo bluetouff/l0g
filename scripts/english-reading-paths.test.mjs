@@ -191,9 +191,12 @@ test('the English entry points present an editorial edition and keep Asia as one
   const guides = readFileSync(join(ROOT, 'src/pages/en/guides/index.astro'), 'utf8');
   const layout = readFileSync(join(ROOT, 'src/layouts/EnglishGuidesLayout.astro'), 'utf8');
 
-  assert.match(homepage, /independent French publication with a growing English edition/i);
-  assert.match(start, /The selection is global: Asia is a strong reading path/i);
-  assert.match(analysis, /selected and edited for an international audience/i);
+  assert.match(homepage, /independent French publication/i);
+  assert.match(homepage, /every investigation in English/i);
+  assert.doesNotMatch([homepage, start, analysis].join('\n'), /French corpus remains broader|English editions are selected/i);
+  assert.match(start, /href="\/en\/asia\/".*Asia section/i);
+  assert.match(start, /every article and guide in either language/i);
+  assert.match(analysis, /complete archive in English/i);
   assert.doesNotMatch(homepage, /Risk intelligence,\s*translated/i);
   assert.doesNotMatch(homepage, /curated access layer/i);
   assert.doesNotMatch(`${analysisArchive}\n${guides}\n${layout}`, /selected .+ translated|intentionally limited|English layer exposes/iu);

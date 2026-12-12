@@ -2,6 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 <BaseLayout
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/agent-bench/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/agent-bench/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/agent-bench/', Astro.site).toString() },
+  ]}
   title="l0g Agent Bench — performance vérifiable des agents"
   description="Benchmark déterministe FR/EN de l’Agent Surface et du serveur MCP l0g : recherche, sources primaires, parité, asOf, refus, fraîcheur et typage des claims."
 >
@@ -31,24 +36,4 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   </main>
 </BaseLayout>
 
-<script>
-  const score = document.querySelector<HTMLElement>('#score')!;
-  const versions = document.querySelector<HTMLElement>('#versions')!;
-  const categories = document.querySelector<HTMLElement>('#categories')!;
-  const labels: Record<string, string> = { retrieval: 'Document attendu dans le top 3', parity: 'Parité FR / EN', 'primary-source': 'Source primaire attendue', 'as-of': 'Comportement asOf', refusal: 'Refus sans preuve', freshness: 'Fraîcheur', classification: 'Typage des claims' };
-  fetch('/api/v1/agent-bench.json').then((response) => response.json()).then((data) => {
-    if (!data.summary) throw new Error('résultat CI indisponible');
-    score.textContent = `${data.summary.passed}/${data.summary.total} · ${Math.round(data.summary.score * 100)} %`;
-    versions.textContent = `Agent ${data.surfaces.agentSurfaceVersion} · MCP ${data.surfaces.mcpServerVersion}`;
-    Object.entries(data.summary.categories as Record<string, { passed: number; total: number }>).forEach(([key, value]) => {
-      const row = document.createElement('div');
-      row.className = 'flex justify-between gap-4 border border-paper/15 p-4 text-paper';
-      const name = document.createElement('span');
-      name.textContent = labels[key] || key;
-      const result = document.createElement('strong');
-      result.textContent = `${value.passed}/${value.total}`;
-      row.append(name, result);
-      categories.append(row);
-    });
-  }).catch(() => { score.textContent = 'en attente du build CI'; });
-</script>
+<script src="../scripts/agent-bench.ts"></script>

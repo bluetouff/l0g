@@ -1,5 +1,5 @@
 import {
-  buildSignalChartSnapshot,
+  buildSignalChartSnapshot, englishChartSummary, englishChartPeriod,
   SIGNAL_CHART_DAY_MS,
   type SignalChartPoint,
   type SignalChartSeries,
@@ -13,10 +13,11 @@ const PAD_TOP = 32;
 const PAD_BOTTOM = 48;
 const PLOT_WIDTH = WIDTH - PAD_X * 2;
 const PLOT_HEIGHT = HEIGHT - PAD_TOP - PAD_BOTTOM;
+const english = document.documentElement.lang === 'en';
 const EVIDENCE_LABELS: Record<SignalChartPoint['evidence'], string> = {
-  'operational-archive': 'historique opérationnel',
-  'attested-archive': 'archive attestée',
-  'current-snapshot': 'point courant',
+  'operational-archive': english ? 'operational log' : 'historique opérationnel',
+  'attested-archive': english ? 'attested archive' : 'archive attestée',
+  'current-snapshot': english ? 'current snapshot' : 'point courant',
 };
 
 function svgElement<K extends keyof SVGElementTagNameMap>(name: K, attributes: Record<string, string | number> = {}) {
@@ -26,7 +27,7 @@ function svgElement<K extends keyof SVGElementTagNameMap>(name: K, attributes: R
 }
 
 function formatDate(value: string | number) {
-  return new Intl.DateTimeFormat('fr-FR', {
+  return new Intl.DateTimeFormat(english ? 'en-GB' : 'fr-FR', {
     day: 'numeric',
     month: 'long',
     year: 'numeric',
@@ -35,11 +36,16 @@ function formatDate(value: string | number) {
 }
 
 function formatAxisDate(value: number) {
-  return new Intl.DateTimeFormat('fr-FR', {
+  return new Intl.DateTimeFormat(english ? 'en-GB' : 'fr-FR', {
     day: 'numeric',
     month: 'short',
     timeZone: 'UTC',
   }).format(new Date(value));
+}
+
+function methodLabel(version: string | null) {
+  if (english) return version ? `Method v${version}` : 'Method version unavailable';
+  return version ? `méthode v${version}` : 'méthode non versionnée';
 }
 
 function plural(count: number, singular: string, pluralForm: string) {
@@ -113,9 +119,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
     if (tooltipName) tooltipName.textContent = item.name;
     if (tooltipValue) tooltipValue.textContent = `${point.value}/100`;
     if (tooltipEvidence) tooltipEvidence.textContent = EVIDENCE_LABELS[point.evidence];
-    if (tooltipMethod) tooltipMethod.textContent = point.methodologyVersion
-      ? `méthode v${point.methodologyVersion}`
-      : 'méthode non versionnée';
+    if (tooltipMethod) tooltipMethod.textContent = methodLabel(point.methodologyVersion);
     chartTooltip.hidden = false;
     const plotRect = chartPlot.getBoundingClientRect();
     const rootRect = root.getBoundingClientRect();
@@ -129,6 +133,11 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
 
   function renderSummary() {
     const snapshot = buildSignalChartSnapshot(series, start, end);
+    if (english) {
+      chartSummary.textContent = englishChartSummary(snapshot);
+      chartSubtitle.textContent = englishChartPeriod(start, end);
+      return;
+    }
     const strongest = snapshot.strongest;
     const missing = snapshot.counts.missing
       ? ` ${plural(snapshot.counts.missing, 'comparaison manque', 'comparaisons manquent')} faute de baseline.`
@@ -196,7 +205,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
         const group = svgElement('g', { transform: `translate(${x} ${y})` });
         group.classList.add('chart-point');
         const title = svgElement('title');
-        title.textContent = `${item.name} · ${formatDate(point.date)} · ${point.value}/100 · ${EVIDENCE_LABELS[point.evidence]} · ${point.methodologyVersion ? `méthode v${point.methodologyVersion}` : 'méthode non versionnée'}`;
+        title.textContent = `${item.name} · ${formatDate(point.date)} · ${point.value}/100 · ${EVIDENCE_LABELS[point.evidence]} · ${methodLabel(point.methodologyVersion)}`;
         group.append(title);
         if (point.evidence === 'current-snapshot') {
           group.append(svgElement('rect', {
@@ -227,7 +236,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
           stroke: 'transparent',
           tabindex: 0,
           role: 'button',
-          'aria-label': `${item.name}, ${formatDate(point.date)}, ${point.value} sur 100, ${EVIDENCE_LABELS[point.evidence]}, ${point.methodologyVersion ? `méthode version ${point.methodologyVersion}` : 'méthode non versionnée'}`,
+          'aria-label': `${item.name}, ${formatDate(point.date)}, ${point.value} ${english ? 'out of' : 'sur'} 100, ${EVIDENCE_LABELS[point.evidence]}, ${methodLabel(point.methodologyVersion)}`,
         });
         hit.addEventListener('pointerenter', () => showTooltip(point, item, x, y));
         hit.addEventListener('pointerdown', (event) => {
@@ -269,7 +278,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
     const parsedStart = Date.parse(`${startInput.value}T00:00:00Z`);
     const parsedEnd = Date.parse(`${endInput.value}T23:59:59.999Z`);
     if (!Number.isFinite(parsedStart) || !Number.isFinite(parsedEnd) || parsedStart > parsedEnd) {
-      startInput.setCustomValidity('La date de début doit précéder la date de fin.');
+      startInput.setCustomValidity(english ? 'Choose a start date no later than the end date.' : 'La date de début doit précéder la date de fin.');
       startInput.reportValidity();
       return;
     }

@@ -1,0 +1,47 @@
+---
+import EnglishReferencePage from '../../../components/EnglishReferencePage.astro';
+import { methodologyPagesEn } from '../../../config/methodology-en.ts';
+import { methodologyUpdatedIso, type MethodologyPage } from '../../../config/methodology.ts';
+import { SIGNAL_KEYS, riskSignalMeta } from '../../../config/risk-signals.ts';
+
+export function getStaticPaths() {
+  return methodologyPagesEn.map(page => ({ params: { slug: page.slug }, props: { page } }));
+}
+interface Props { page: MethodologyPage }
+const { page } = Astro.props;
+const french = `/methodologie/${page.slug}/`;
+const series = SIGNAL_KEYS.map(key => riskSignalMeta[key]).find(meta => meta.methodology.endsWith(french))?.identity;
+---
+<EnglishReferencePage title={page.title} description={page.description} category={page.shortLabel}
+  introduction={page.question} updated={page.updatedIso ?? methodologyUpdatedIso} french={french}
+  datasets={page.sources}
+  sections={[
+    { title: 'Reading the indicator', items: page.quickRead },
+    { title: 'Interpreting the results', items: page.interpretation },
+    { title: 'Limitations', items: page.limits },
+    { title: 'Useful applications', items: page.useFor },
+    { title: 'Conclusions to avoid', items: page.notFor },
+    { title: 'Reproducing the calculation', items: page.reproducibility },
+  ]}>
+  <p slot="links"><a href={page.dashboardUrl}>Open {page.label}</a> · <a href={page.repoUrl}>Source code</a></p>
+  {page.slug !== '13flow' && <section>
+    <h2>Comparing readings over time</h2>
+    <p>The dashboards share a scale from 0 to 100. Each indicator measures a different risk over its own time horizon and updates at its own pace. Compare a reading with its own history. A score of 43 for the US economy and 45 for the yen carry trade can describe very different conditions.</p>
+  </section>}
+  <section>
+    <h2>Calculation</h2>
+    <ul>{page.calculation.map(text => <li>{text}</li>)}</ul>
+    {page.formula && <pre><code>{page.formula}</code></pre>}
+  </section>
+  <section slot="related">
+    <h2>Historical observations</h2>
+    {series ? (
+      <>
+        <p>Series <code>{series.seriesId}</code> uses methodology version {series.methodologyVersion}. Version tracking began on {series.methodologyEffectiveFrom}. Earlier observations have no version identifier.</p>
+        <p><a href={`/en/series/${series.slug}/`}>Explore the series</a>{['csv','json','ndjson'].map(format => (
+          <> · <a href={`/api/v1/signals/${series.slug}/history.${format}`}>{format.toUpperCase()}</a></>
+        ))}</p>
+      </>
+    ) : <a href="/en/backtests/">Explore historical risk signals</a>}
+  </section>
+</EnglishReferencePage>

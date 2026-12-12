@@ -22,11 +22,11 @@ It is tempting to call that yield intervention.
 
 The mechanism requires more precision.
 
-## What Treasury actually changed
+## Treasury doubles the ceiling on long-term bond buybacks
 
-U.S. **[Treasury buybacks](/glossaire/treasury-buyback/)** did not begin this week.
+U.S. **[Treasury buybacks](/en/glossary/treasury-buyback/)** did not begin this week.
 
-The current programme has existed since May 2024. Liquidity-support operations provide a regular opportunity to sell previously issued securities in the secondary market, including **[off-the-run](/glossaire/off-the-run/)** bonds: older issues that are less liquid than the most recent benchmarks. Our [guide to the Treasury market](/en/guides/read-us-treasuries-market/) explains that distinction and the formation of long-term yields.
+The current programme has existed since May 2024. Liquidity-support operations provide a regular opportunity to sell previously issued securities in the secondary market, including **[off-the-run](/en/glossary/off-the-run/)** bonds: older issues that are less liquid than the most recent benchmarks. Our [guide to the Treasury market](/en/guides/read-us-treasuries-market/) explains that distinction and the formation of long-term yields.
 
 There are two official objectives.
 
@@ -307,7 +307,7 @@ That is useful when the objective is to restore confidence.
 
 It becomes more dangerous if used repeatedly.
 
-## What to watch next
+## Signals from the next round of buybacks
 
 The first test is obvious: **what happens during the next sharp long-end selloff?**
 
@@ -347,7 +347,7 @@ It may also create tomorrow the question Treasury debt managers spent decades tr
 
 **at what price does Washington become a buyer?**
 
-### What this article establishes
+### The changes Treasury announced
 
 Treasury raised from $2 billion to at least $4 billion the cap on several long-end buybacks. The change came outside the Quarterly Refunding schedule published only two weeks earlier, after a sharp rise in yields.
 
@@ -355,7 +355,7 @@ The programme was originally described as regular, predictable, non-tactical and
 
 Buybacks increase Treasury's financing needs. They are therefore not QE, and their mechanical impact on net debt or average maturity remains limited.
 
-### What this article does not establish
+### Open questions about Treasury’s intentions
 
 There is no official ceiling on the 30-year Treasury yield.
 

@@ -2,10 +2,18 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import EnglishGuidesLayout from '../layouts/EnglishGuidesLayout.astro';
+import { signalNamesEn } from '../lib/signal-series-en.ts';
 import L0gGlyph from '../components/L0gGlyph.astro';
 import RiskProvenance from '../components/RiskProvenance.astro';
 import SectionSignature from '../components/SectionSignature.astro';
 import { isRiskSignalUnavailable, riskSignalMeta } from '../config/risk-signals.ts';
+
+interface Props { english?: boolean; }
+const { english = false } = Astro.props;
+const Layout = english ? EnglishGuidesLayout : BaseLayout;
+const t = (fr: string, en: string) => english ? en : fr;
+const names: Record<string, { shortName: string }> = signalNamesEn;
 
 type RiskSignal = {
   key: string;
@@ -37,10 +45,10 @@ function readRiskSnapshot(): RiskSnapshot {
 }
 
 function formatDate(value?: string | null) {
-  if (!value) return 'date non publiée';
+  if (!value) return t("date non publiée", "date unavailable");
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'date non publiée';
-  return date.toLocaleString('fr-FR', {
+  if (Number.isNaN(date.getTime())) return t("date non publiée", "date unavailable");
+  return date.toLocaleString(t("fr-FR", "en-GB"), {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -57,110 +65,110 @@ const nodes = [
   {
     id: 'geopolitique',
     index: '01',
-    label: 'Géopolitique',
-    copy: 'Routes, sanctions et capacités physiques peuvent modifier l’offre avant d’apparaître dans les agrégats macro.',
+    label: t('Géopolitique', 'Geopolitics'),
+    copy: t('Routes, sanctions et capacités physiques peuvent modifier l’offre avant d’apparaître dans les agrégats macro.', 'Sanctions, shipping routes and production limits can affect supplies long before the change appears in economic data.'),
     signals: [] as string[],
   },
   {
     id: 'energie',
     index: '02',
-    label: 'Énergie',
-    copy: 'Prix, stocks, raffinage, fret et courbes distinguent rupture physique et prime de risque.',
+    label: t('Énergie', 'Energy'),
+    copy: t('Prix, stocks, raffinage, fret et courbes distinguent rupture physique et prime de risque.', 'Prices, stocks, refining, freight rates and futures curves help distinguish an actual shortage from the premium buyers pay for risk.'),
     signals: ['energie'],
   },
   {
     id: 'inflation',
     index: '03',
-    label: 'Inflation & activité',
-    copy: 'Les coûts importés n’ont pas tous la même persistance ni le même passage aux prix finaux.',
+    label: t('Inflation & activité', 'Inflation and growth'),
+    copy: t('Les coûts importés n’ont pas tous la même persistance ni le même passage aux prix finaux.', 'Some increases in import costs last longer than others. How much reaches consumers varies too.'),
     signals: ['us', 'eu'],
   },
   {
     id: 'banques-centrales',
     index: '04',
-    label: 'Banques centrales',
-    copy: 'La réaction dépend du mandat, de la persistance du choc, du crédit et de l’état du bilan.',
+    label: t('Banques centrales', 'Central banks'),
+    copy: t('La réaction dépend du mandat, de la persistance du choc, du crédit et de l’état du bilan.', 'Central banks weigh their mandate, how long the shock may last, credit conditions and the state of their balance sheets.'),
     signals: [] as string[],
   },
   {
     id: 'yen',
     index: '05',
-    label: 'Dollar, yen & carry',
-    copy: 'Taux, change et volatilité conditionnent le coût du levier et le risque de débouclage.',
+    label: t('Dollar, yen & carry', 'Dollar, yen and carry trades'),
+    copy: t('Taux, change et volatilité conditionnent le coût du levier et le risque de débouclage.', 'Interest rates, exchange rates and volatility affect the cost of borrowing and the risk that investors will have to unwind their trades.'),
     signals: ['yen'],
   },
   {
     id: 'liquidite',
     index: '06',
-    label: 'Liquidité & repo',
-    copy: 'Réserves, collatéral et capacité de bilan déterminent comment un choc se finance ou s’amplifie.',
+    label: t('Liquidité & repo', 'Liquidity and repo'),
+    copy: t('Réserves, collatéral et capacité de bilan déterminent comment un choc se finance ou s’amplifie.', 'Banks can absorb a shock or amplify it depending on their reserves, available collateral and capacity to lend.'),
     signals: [] as string[],
   },
   {
     id: 'dette',
     index: '07',
-    label: 'Dette & crédit privé',
-    copy: 'Le refinancement transmet les taux vers budgets, covenants, défauts et valorisations hors marché.',
+    label: t('Dette & crédit privé', 'Debt and private credit'),
+    copy: t('Le refinancement transmet les taux vers budgets, covenants, défauts et valorisations hors marché.', 'As borrowers refinance, new rates affect their budgets, their ability to meet loan conditions, default risk and private asset valuations.'),
     signals: ['debt'],
   },
 ];
 
 const channels = [
   {
-    title: 'Géopolitique vers énergie',
-    mechanism: 'Un événement ne devient un choc énergétique que s’il affecte volumes, routes, coûts de transport ou capacités.',
-    confirms: 'Flux physiques, fret, assurances, stocks et courbe du brut évoluent dans le même sens.',
-    contradicts: 'Les volumes restent stables et seule la prime de risque de court terme augmente.',
+    title: t('Géopolitique vers énergie', 'Geopolitics and energy'),
+    mechanism: t('Un événement ne devient un choc énergétique que s’il affecte volumes, routes, coûts de transport ou capacités.', 'A political event can disrupt energy markets if it changes supply volumes, shipping routes, transport costs or production capacity.'),
+    confirms: t('Flux physiques, fret, assurances, stocks et courbe du brut évoluent dans le même sens.', 'Physical flows, freight rates, insurance costs, inventories and the crude oil futures curve all point to the same disruption.'),
+    contradicts: t('Les volumes restent stables et seule la prime de risque de court terme augmente.', 'Volumes hold steady while only the short-term risk premium rises.'),
     sources: [
       ['EIA', 'https://www.eia.gov/petroleum/supply/weekly/'],
       ['OPEC', 'https://www.opec.org/opec_web/en/publications/338.htm'],
     ],
   },
   {
-    title: 'Énergie vers inflation',
-    mechanism: 'Le choc passe par les coûts directs, le transport, les intrants et parfois les anticipations.',
-    confirms: 'Prix producteurs, composantes énergie et mesures sous-jacentes montrent une diffusion persistante.',
-    contradicts: 'Le mouvement reste cantonné à l’énergie et se renverse avant la diffusion.',
+    title: t('Énergie vers inflation', 'Energy and inflation'),
+    mechanism: t('Le choc passe par les coûts directs, le transport, les intrants et parfois les anticipations.', 'A rise in energy prices can feed through to other prices via direct costs, transport, production inputs and sometimes inflation expectations.'),
+    confirms: t('Prix producteurs, composantes énergie et mesures sous-jacentes montrent une diffusion persistante.', 'Producer prices, energy prices and measures of underlying inflation show that increases are spreading and persisting.'),
+    contradicts: t('Le mouvement reste cantonné à l’énergie et se renverse avant la diffusion.', 'Energy prices reverse course before the increases spread to other goods and services.'),
     sources: [
       ['BLS', 'https://www.bls.gov/schedule/'],
       ['Eurostat', 'https://ec.europa.eu/eurostat/web/main/data/database'],
     ],
   },
   {
-    title: 'Inflation vers banques centrales',
-    mechanism: 'La réponse monétaire dépend de la persistance, de l’emploi, du crédit et des anticipations.',
-    confirms: 'Décisions, projections et communication officielle révisent la trajectoire attendue.',
-    contradicts: 'La banque centrale traite le choc comme temporaire ou la faiblesse de l’activité domine.',
+    title: t('Inflation vers banques centrales', 'Inflation and monetary policy'),
+    mechanism: t('La réponse monétaire dépend de la persistance, de l’emploi, du crédit et des anticipations.', 'Central banks consider how long inflation might persist, employment, credit conditions and public expectations.'),
+    confirms: t('Décisions, projections et communication officielle révisent la trajectoire attendue.', 'Policy decisions, projections and official statements point to a change in the expected path of rates.'),
+    contradicts: t('La banque centrale traite le choc comme temporaire ou la faiblesse de l’activité domine.', 'The central bank treats the shock as temporary or gives more weight to weak growth.'),
     sources: [
       ['Federal Reserve', 'https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm'],
-      ['BCE', 'https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html'],
+      [t('BCE', 'ECB'), 'https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html'],
     ],
   },
   {
-    title: 'Taux et change vers carry',
-    mechanism: 'Le différentiel de taux attire le financement, mais change et volatilité peuvent rendre le levier instable.',
-    confirms: 'Appréciation du yen, hausse de volatilité et débouclage d’actifs risqués apparaissent ensemble.',
-    contradicts: 'Le change bouge sans contraction du levier ni contagion visible.',
+    title: t('Taux et change vers carry', 'Interest rates, currencies and carry trades'),
+    mechanism: t('Le différentiel de taux attire le financement, mais change et volatilité peuvent rendre le levier instable.', 'A gap between interest rates encourages borrowing in the cheaper currency. Exchange rate swings can quickly erase the gain on a leveraged trade.'),
+    confirms: t('Appréciation du yen, hausse de volatilité et débouclage d’actifs risqués apparaissent ensemble.', 'The yen strengthens, volatility rises and investors sell risky assets to repay their borrowing.'),
+    contradicts: t('Le change bouge sans contraction du levier ni contagion visible.', 'Exchange rates move while borrowing holds steady and other markets appear unaffected.'),
     sources: [
       ['BIS', 'https://data.bis.org/'],
       ['Yen Carry Monitor', 'https://yct.l0g.fr'],
     ],
   },
   {
-    title: 'Financement vers liquidité',
-    mechanism: 'Réserves, émissions du Trésor, collatéral et bilan des dealers déterminent le coût du financement garanti.',
-    confirms: 'SOFR, volumes repo et usage des facilités signalent une tension cohérente.',
-    contradicts: 'Le repo absorbe les dates sensibles sans écart durable aux taux administrés.',
+    title: t('Financement vers liquidité', 'Funding costs and liquidity'),
+    mechanism: t('Réserves, émissions du Trésor, collatéral et bilan des dealers déterminent le coût du financement garanti.', 'The cost of borrowing against collateral depends on reserves, Treasury issuance, available collateral and the capacity of dealers to take on assets.'),
+    confirms: t('SOFR, volumes repo et usage des facilités signalent une tension cohérente.', 'The secured overnight financing rate (SOFR), repo volumes and demand for central bank facilities all point to tighter funding.'),
+    contradicts: t('Le repo absorbe les dates sensibles sans écart durable aux taux administrés.', 'The repo market handles peak funding dates and rates stay close to the levels set by the central bank.'),
     sources: [
       ['New York Fed', 'https://www.newyorkfed.org/markets/reference-rates/sofr'],
       ['Fed H.4.1', 'https://www.federalreserve.gov/releases/h41/'],
     ],
   },
   {
-    title: 'Liquidité vers dette et crédit',
-    mechanism: 'Un financement plus cher ou moins disponible se transmet aux refinancements, aux spreads et aux conditions de crédit.',
-    confirms: 'Spreads, défauts, non-accruals et concessions de refinancement se dégradent.',
-    contradicts: 'Les émissions restent ouvertes et les défauts ne suivent pas la tension de marché.',
+    title: t('Liquidité vers dette et crédit', 'Liquidity and credit'),
+    mechanism: t('Un financement plus cher ou moins disponible se transmet aux refinancements, aux spreads et aux conditions de crédit.', 'More expensive or scarcer funding can make it harder to refinance debt, drive up spreads and tighten lending terms.'),
+    confirms: t('Spreads, défauts, non-accruals et concessions de refinancement se dégradent.', 'Spreads widen and more borrowers default. Lenders stop accruing interest on more loans and tighten refinancing terms.'),
+    contradicts: t('Les émissions restent ouvertes et les défauts ne suivent pas la tension de marché.', 'Borrowers can still issue debt and defaults remain stable despite market stress.'),
     sources: [
       ['FRED', 'https://fred.stlouisfed.org/'],
       ['SEC EDGAR', 'https://www.sec.gov/edgar/search/'],
@@ -169,40 +177,44 @@ const channels = [
 ];
 ---
 
-<BaseLayout
-  title="Radar des transmissions de risque"
-  description="Le Radar l0g relie énergie, inflation, banques centrales, devises, liquidité, dette et crédit sans les réduire à un score global."
+<Layout
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/radar/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/radar/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/radar/', Astro.site).toString() },
+  ]}
+  title={t("Radar des transmissions de risque", "How risk spreads through the economy")}
+  description={t("Le Radar l0g relie énergie, inflation, banques centrales, devises, liquidité, dette et crédit sans les réduire à un score global.", "Follow the links between energy, inflation, central banks, currencies, liquidity and credit. Compare the data that support or challenge each link.")}
   sidebar={false}
 >
   <article class="radar-page" data-pagefind-body>
     <header class="radar-hero instrument-plate rise">
       <div class="radar-hero-head">
         <div>
-          <p class="mono-label">// radar l0g · transmissions</p>
-          <h1>Voir comment le risque circule.</h1>
+          <p class="mono-label">{t("// radar l0g · transmissions", "// l0g radar · risk transmission")}</p>
+          <h1>{t("Voir comment le risque circule.", "How risk spreads through the economy")}</h1>
         </div>
         <L0gGlyph name="observe" size="lg" />
       </div>
       <p>
-        Les cinq instruments l0g restent séparés. Le Radar montre les canaux à tester
-        entre eux, puis les observations capables de confirmer ou de contredire chaque transmission.
+        {t("Les cinq instruments l0g restent séparés. Le Radar montre les canaux à tester\n        entre eux, puis les observations capables de confirmer ou de contredire chaque transmission.", "Our five indicators track different risks. Explore how trouble in one market might reach another and which data would help you check the link.")}
       </p>
       <div class="radar-rule">
-        <strong>Pas de score global.</strong>
-        <span>Une ligne représente une hypothèse de transmission, pas une causalité statistiquement estimée.</span>
+        <strong>{t("Pas de score global.", "Read each score separately.")}</strong>
+        <span>{t("Une ligne représente une hypothèse de transmission, pas une causalité statistiquement estimée.", "Each line suggests a possible connection. The map does not measure cause and effect.")}</span>
       </div>
     </header>
 
     <section class="radar-section" aria-labelledby="map-title">
       <SectionSignature
         index="01"
-        eyebrow="carte de lecture"
-        title="Du choc au refinancement"
+        eyebrow={t("carte de lecture", "risk map")}
+        title={t("Du choc au refinancement", "From disruption to refinancing")}
         id="map-title"
-        description={`Snapshot assemblé le ${formatDate(snapshot.updated)}. Ouvrez chaque chiffre pour vérifier sa provenance.`}
+        description={t(`Snapshot assemblé le ${formatDate(snapshot.updated)}. Ouvrez chaque chiffre pour vérifier sa provenance.`, `Snapshot date (Paris time) · ${formatDate(snapshot.updated)}. Expand any reading to see its source.`)}
       />
 
-      <div class="transmission-map" role="list" aria-label="Canaux de transmission suivis par l0g">
+      <div class="transmission-map" role="list" aria-label={t("Canaux de transmission suivis par l0g", "Risk transmission channels tracked by l0g")}>
         <div class="map-route" aria-hidden="true">
           <svg viewBox="0 0 1000 520" preserveAspectRatio="none">
             <defs>
@@ -239,13 +251,13 @@ const channels = [
               return (
                 <div class="node-signal">
                   <div>
-                    <span>{riskSignalMeta[key].identity.shortName}</span>
+                    <span>{english ? names[key]?.shortName : riskSignalMeta[key].identity.shortName}</span>
                     <strong>
-                      {unavailable ? 'INDISPONIBLE' : signal.value ?? '—'}
+                      {english ? (unavailable ? 'UNAVAILABLE' : signal.value ?? 'n/a') : unavailable ? 'INDISPONIBLE' : signal.value ?? '—'}
                       {!unavailable && <small>/{signal.scale ?? 100}</small>}
                     </strong>
                   </div>
-                  <RiskProvenance signal={signal} compact />
+                  <RiskProvenance english={english} signal={signal} compact />
                 </div>
               );
             })}
@@ -257,10 +269,10 @@ const channels = [
     <section class="radar-section" aria-labelledby="channels-title">
       <SectionSignature
         index="02"
-        eyebrow="tests de transmission"
-        title="Tests de confirmation et de réfutation"
+        eyebrow={t("tests de transmission", "evidence")}
+        title={t("Tests de confirmation et de réfutation", "Testing each link in the chain")}
         id="channels-title"
-        description="Ces fiches empêchent le Radar de devenir une simple carte narrative : chaque lien doit pouvoir échouer."
+        description={t("Ces fiches empêchent le Radar de devenir une simple carte narrative : chaque lien doit pouvoir échouer.", "Each scenario pairs evidence that would support it with observations that would cast doubt on it.")}
       />
       <div class="channel-list">
         {channels.map((channel, index) => (
@@ -274,17 +286,17 @@ const channels = [
               <p>{channel.mechanism}</p>
               <dl>
                 <div>
-                  <dt>Confirme</dt>
+                  <dt>{t("Confirme", "Supporting evidence")}</dt>
                   <dd>{channel.confirms}</dd>
                 </div>
                 <div>
-                  <dt>Contredit</dt>
+                  <dt>{t("Contredit", "Counterevidence")}</dt>
                   <dd>{channel.contradicts}</dd>
                 </div>
               </dl>
             </div>
             <div class="channel-sources">
-              <span>Sources à recouper</span>
+              <span>{t("Sources à recouper", "Sources to compare")}</span>
               {channel.sources.map(([label, href]) => <a href={href} target="_blank" rel="noopener">{label} ↗</a>)}
             </div>
           </article>
@@ -295,19 +307,19 @@ const channels = [
     <section class="radar-section radar-actions" aria-labelledby="continue-title">
       <SectionSignature
         index="03"
-        eyebrow="approfondir"
-        title="Passer de la carte à la preuve"
+        eyebrow={t("approfondir", "further reading")}
+        title={t("Passer de la carte à la preuve", "Check the underlying data")}
         id="continue-title"
       />
       <div>
-        <a href="/maintenant/"><strong>Maintenant</strong><span>Mouvements récents, importance et prochaines vérifications.</span></a>
-        <a href="/risk-diff/"><strong>Mouvements récents</strong><span>Audit sur 1, 7 et 30 jours.</span></a>
-        <a href="/series/"><strong>Historique</strong><span>Dates, points et provenance des signaux.</span></a>
-        <a href="/dashboards/"><strong>Tableaux de bord</strong><span>Ouvrir chaque instrument spécialisé.</span></a>
+        <a href={t("/maintenant/", "/en/now/")}><strong>{t("Maintenant", "Today on l0g")}</strong><span>{t("Mouvements récents, importance et prochaines vérifications.", "Recent changes, why they matter and where to look next.")}</span></a>
+        <a href={t("/risk-diff/", "/en/risk-diff/")}><strong>{t("Mouvements récents", "Changes in risk")}</strong><span>{t("Audit sur 1, 7 et 30 jours.", "Compare readings over 1, 7 and 30 days.")}</span></a>
+        <a href={t("/series/", "/en/series/")}><strong>{t("Historique", "Historical data")}</strong><span>{t("Dates, points et provenance des signaux.", "Check dates, values and sources for each indicator.")}</span></a>
+        <a href={t("/dashboards/", "/en/dashboards/")}><strong>{t("Tableaux de bord", "Dashboards")}</strong><span>{t("Ouvrir chaque instrument spécialisé.", "Explore the individual dashboards.")}</span></a>
       </div>
     </section>
   </article>
-</BaseLayout>
+</Layout>
 
 <style>
   .radar-page { max-width: 1120px; margin: 0 auto; }

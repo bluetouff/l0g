@@ -1,6 +1,7 @@
 ---
 import { getCollection, type CollectionEntry } from 'astro:content';
 import type { GetStaticPathsOptions } from 'astro';
+import { pairedPages } from '../lib/edition-links';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnalysisPagination from '../components/AnalysisPagination.astro';
 import ConfluenceEntry from '../components/ConfluenceEntry.astro';
@@ -90,6 +91,7 @@ const needCards = [
 ---
 
 <BaseLayout
+  alternateLinks={isFirst ? pairedPages('/', '/en/', Astro.site) : []}
   title={pageTitle}
   description={pageDescription}
   ogImage={isFirst ? '/og/home/l0g-finance-v2.jpg' : '/og-default.png'}

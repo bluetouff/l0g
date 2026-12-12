@@ -21,7 +21,7 @@ This article proposes as exhaustive a map as possible of the potential contagion
 
 ---
 
-## Part 1: The question of size, a battle of definitions
+## Part 1. Why estimates of the market vary
 
 When the French press reports that "private credit weighs $2 trillion", that figure is defensible but incomplete. The real range, according to the institutions that publish serious estimates, stretches from $1.5 trillion to more than $30 trillion depending on the definition used.
 
@@ -43,7 +43,7 @@ This concentration is not trivial. The larger the market grows, the further down
 
 ---
 
-## Part 2: The five bridges to the regulated banking system
+## Part 2. Five ways regulated banks are exposed
 
 The myth of "isolated" private credit rests on a superficial reading of bank balance sheets. In reality, there are at least five documented transmission channels between private-credit funds and regulated banks.
 
@@ -81,7 +81,7 @@ The conclusion of this first analysis is clear: the "isolated private credit" th
 
 ---
 
-## Part 3: Crypto / private-credit porosity, the invisible bridge
+## Part 3. How crypto markets connect to private credit
 
 The great blind spot of mainstream analysis concerns the bridge between private credit and the crypto / DeFi ecosystem. This contagion channel now exists, and it works both ways. It was mostly set up between 2024 and 2026, and it is recent enough to have escaped the vigilance of traditional regulators.
 
@@ -115,7 +115,7 @@ During the storm, USDe briefly fell to $0.65 on Binance, an apparent depeg of 35
 
 The problem was one of *infrastructure fragility*: Binance's internal oracle read its own order book, only $8 million deep, instead of aggregating external prices. With a USDe supply of $9 billion, that gives a depth ratio of 0.09%. Compared with USDC: $40 billion of supply, $2 billion+ of Binance depth, ratio 5%. In other words, USDe is about 55 times more fragile than USDC in terms of liquidity ratio on the dominant exchange. A single sale of $90 million was enough to move the price by 35%.
 
-Lasting consequence: Ethena processed more than $3 billion of redemptions in 8 hours, USDe supply falling from $14.8 billion in October to $7.6 billion at the end of November, a fall of more than 50%. The governance token ENA, for its part, went from an all-time high of $1.52 to about $0.11 on 18 May 2026, a fall of more than 92%. The protocol's proclaimed resilience is real at the level of the central mechanism, but the leverage loops around it (Pendle PT, Aave, Morpho) were massively unwound.
+Ethena processed more than $3 billion in redemptions in 8 hours. USDe supply fell from $14.8 billion in October to $7.6 billion at the end of November, a drop of just under half. The governance token ENA, for its part, went from an all-time high of $1.52 to about $0.11 on 18 May 2026, a fall of more than 92%. The protocol's proclaimed resilience is real at the level of the central mechanism, but the leverage loops around it (Pendle PT, Aave, Morpho) were massively unwound.
 
 #### The six structural risks of USDe
 
@@ -136,7 +136,7 @@ And in the other direction: USDe is now accepted as collateral on Aave V4 ($4.91
 
 ---
 
-## Part 4: The bond channel, stablecoins, Treasuries and Japanese yields
+## Part 4. Stablecoin reserves, US Treasuries and Japanese yields
 
 The probably most systemic, and most paradoxical, channel passes through the US Treasury market. It connects private credit, stablecoins, US sovereign yields and the Japanese bond market into a single loop of interdependence.
 
@@ -176,7 +176,7 @@ It is this loop that makes the current system particularly hard to model. Tradit
 
 ---
 
-## Part 5: Contagion scenarios, three trajectories
+## Part 5. Three scenarios for contagion
 
 On the basis of the preceding map, I propose three distinct scenarios for the next 12 to 24 months, in increasing order of severity.
 
@@ -202,7 +202,7 @@ This scenario is improbable because (1) private-credit funds themselves have lit
 
 ---
 
-## Conclusion: what the numbers really say
+## Where private credit losses could spread
 
 The argument "private credit weighs $2 trillion, it is too small to be systemic" is doubly wrong. First, because the real size, on a broad definition, approaches $3 trillion and the potential addressable market exceeds $30 trillion. Second, and above all, because raw size has never been the right indicator of systemic risk.
 

@@ -1,8 +1,9 @@
 ---
+import { pairedPages } from '../../lib/edition-links';
 import EnglishGuidesLayout from '../../layouts/EnglishGuidesLayout.astro';
 import SearchPage from '../../components/SearchPage.astro';
 ---
 
-<EnglishGuidesLayout title="Search the English edition" description="Find l0g investigations, guides, definitions and tools by subject and year. Local search without tracking." robots="noindex,follow">
+<EnglishGuidesLayout title="Search the English edition" description="Find l0g investigations, guides, definitions and tools by subject and year. Local search without tracking." robots="noindex,follow" alternateLinks={pairedPages('/recherche/', '/en/search/', Astro.site)}>
   <SearchPage lang="en" />
 </EnglishGuidesLayout>

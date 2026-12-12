@@ -3,6 +3,7 @@ import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
 import * as yaml from 'js-yaml';
 import { analysisTools } from '../src/config/analysis-tools.ts';
+import { scanHtmlElements } from '../src/lib/html-utils.ts';
 
 const read = path => readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
 const frontmatter = path => yaml.load(read(path).split('---')[1]);
@@ -30,8 +31,49 @@ test('the catalogue has unique identities and valid local standalone routes', ()
       if (tool.placement === 'article') continue;
       const url = new URL(copy.href, 'https://l0g.fr');
       assert.equal(url.origin, 'https://l0g.fr');
-      assert.ok(existsSync(new URL(`../src/pages${url.pathname.replace(/\/$/, '')}.astro`, import.meta.url)), copy.href);
+      if (existsSync(new URL(`../src/pages${url.pathname.replace(/\/$/, '')}.astro`, import.meta.url))) continue;
+      assert.match(copy.href, language === 'fr' ? /^\/outils\/[a-z0-9-]+\/$/ : /^\/en\/tools\/[a-z0-9-]+\/$/);
+      assert.ok(existsSync(new URL(`../public${copy.href}index.html`, import.meta.url)), copy.href);
     }
+  }
+});
+
+test('standalone HTML calculators share assets, inputs, CSP and paired article links', () => {
+  const calculators = analysisTools.filter(tool => tool.placement !== 'article' && existsSync(new URL(`../public${tool.fr.href}index.html`, import.meta.url)));
+  assert.ok(calculators.length >= 4);
+  for (const tool of calculators) {
+    const french = articlePath(tool.fr.articleHref, 'fr');
+    const english = articlePath(tool.en.articleHref, 'en');
+    assert.equal(frontmatter(english.path).sourceArticle, french.slug, tool.id);
+    const versions = [french, english].map((article, index) => {
+      const lang = index === 0 ? 'fr' : 'en';
+      const href = tool[lang].href;
+      const url = new URL(href, 'https://l0g.fr');
+      const html = scanHtmlElements(read(`public${href}index.html`));
+      const tags = name => html.filter(el => el.name === name).map(el => el.attributes);
+      assert.equal(tags('html')[0].get('lang'), lang, href);
+      assert.equal(tags('link').find(el => el.get('rel') === 'canonical')?.get('href'), url.href, href);
+      for (const locale of ['fr', 'en']) {
+        const alternate = tags('link').find(el => el.get('rel') === 'alternate' && el.get('hreflang') === locale);
+        assert.equal(alternate?.get('href'), 'https://l0g.fr' + tool[locale].href, href);
+      }
+      assert.ok(read(article.path).includes(href), href);
+      const policy = tags('meta').find(el => el.get('http-equiv') === 'Content-Security-Policy')?.get('content');
+      assert.match(policy, /script-src-attr 'none'/, href);
+      assert.match(policy, tool.id === 'aluminium-scrap' ? /connect-src 'self';/ : /connect-src 'none';/, href);
+      const scripts = tags('script').map(el => el.get('src'));
+      const styles = tags('link').filter(el => el.get('rel') === 'stylesheet').map(el => el.get('href'));
+      const assets = [...scripts, ...styles].map(path => {
+        assert.ok(path);
+        const asset = new URL(path, url);
+        assert.equal(asset.origin, url.origin);
+        assert.ok(existsSync(new URL(`../public${asset.pathname}`, import.meta.url)), path);
+        return asset.href;
+      });
+      const inputs = tags('input').map(el => ['id', 'name', 'min', 'max', 'step', 'value'].map(attr => el.get(attr)));
+      return { inputs, assets, policy };
+    });
+    assert.deepEqual(versions[0], versions[1], tool.id);
   }
 });
 

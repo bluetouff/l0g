@@ -1,28 +1,12 @@
 ---
-import { existsSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { evidenceSnapshot, fileMeta } from '../lib/site-evidence.ts';
+import '../styles/evidence-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FreshnessBadge from '../components/FreshnessBadge.astro';
 import TrustBar from '../components/TrustBar.astro';
 
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const buildTime = new Date();
-
-function readJSON<T>(rel: string, fallback: T): T {
-  try {
-    return JSON.parse(readFileSync(join(process.cwd(), rel), 'utf-8')) as T;
-  } catch {
-    return fallback;
-  }
-}
-
-function fileMeta(rel: string, href: string, label: string, role: string) {
-  const abs = join(process.cwd(), rel);
-  if (!existsSync(abs)) return { rel, href, label, role, ok: false, size: null, mtime: null };
-  const st = statSync(abs);
-  return { rel, href, label, role, ok: true, size: st.size, mtime: st.mtime };
-}
 
 function bytes(n: number | null) {
   if (n == null) return 'n/a';
@@ -45,34 +29,7 @@ function fr(value?: string | Date | null) {
   });
 }
 
-function gitLog() {
-  try {
-    const raw = execFileSync('git', [
-      'log',
-      '-n',
-      '12',
-      '--date=short',
-      '--pretty=format:%H%x1f%h%x1f%ad%x1f%s',
-    ], { cwd: process.cwd(), encoding: 'utf-8' });
-    return raw
-      .split('\n')
-      .filter(Boolean)
-      .map((line) => {
-        const [hash, shortHash, date, subject] = line.split('\x1f');
-        return { hash, shortHash, date, subject };
-      });
-  } catch {
-    return [];
-  }
-}
-
-const risk = readJSON<{ updated?: string }>('public/risk.json', {});
-const confluence = readJSON<{ updated?: string }>('public/confluence.json', {});
-const events = readJSON<{ updated?: string }>('public/risk-events.json', {});
-const pkg = readJSON<{ overrides?: Record<string, string> }>('package.json', {});
-
-const commits = gitLog();
-const latestCommit = commits[0];
+const { risk, confluence, events, pkg, commits, latestCommit } = evidenceSnapshot();
 
 const artefacts = [
   fileMeta('public/risk.json', '/api/v1/risk.json', 'risk.json', 'Signaux de risque publiés en JSON, normalisés par instrument.'),
@@ -154,11 +111,17 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/preuves/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/evidence/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/preuves/', Astro.site).toString() },
+  ]}
   title="Preuves & changelog"
   description="Journal public de traçabilité l0g : commits récents, artefacts publiés, surfaces sécurité, snapshots et liens de vérification."
   ogImage="/og-status.png"
   sidebar={false}
 >
+  <div class="service-evidence">
   <script type="application/ld+json" is:inline set:html={safeJsonLd} />
 
   <article class="proof-page rise" data-pagefind-body>
@@ -233,172 +196,5 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     </section>
   </article>
 
-  <style>
-    .proof-page { max-width: 64rem; }
-    .proof-hero {
-      padding-bottom: 2.2rem;
-      border-bottom: 1px solid var(--color-line);
-    }
-    .proof-title {
-      margin-top: 1rem;
-      max-width: 48rem;
-      font-size: clamp(2rem, 4.5vw, 3rem);
-      line-height: 1.14;
-      letter-spacing: 0.02em;
-      color: var(--color-bright);
-    }
-    .proof-lede {
-      margin-top: 1.15rem;
-      max-width: 48rem;
-      border-left: 2px solid var(--color-signal);
-      padding-left: 1rem;
-      font-family: var(--font-read);
-      font-size: clamp(1.05rem, 2vw, 1.2rem);
-      line-height: 1.66;
-      color: var(--color-paper);
-    }
-    .proof-build {
-      margin-top: 1rem;
-      color: var(--color-muted);
-    }
-    .proof-build a { color: var(--color-signal); }
-    .proof-section { margin-top: 3rem; }
-    .split {
-      display: grid;
-      gap: 1.2rem;
-    }
-    @media (min-width: 820px) {
-      .split { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); }
-    }
-    .commit-list,
-    .fresh-list {
-      margin-top: 1rem;
-      border: 1px solid var(--color-line);
-      border-radius: 8px;
-      background: color-mix(in srgb, var(--color-surface) 42%, transparent);
-      overflow: hidden;
-    }
-    .commit-row {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
-      gap: 0.8rem;
-      align-items: center;
-      border-bottom: 1px solid var(--color-line);
-      padding: 0.75rem 0.85rem;
-      text-decoration: none;
-      transition: background 0.15s;
-    }
-    .commit-row:last-child { border-bottom: 0; }
-    .commit-row:hover {
-      background: color-mix(in srgb, var(--color-signal) 6%, transparent);
-    }
-    .commit-hash,
-    .commit-row time,
-    .fresh-row span,
-    .fresh-row em,
-    .artefact-card em,
-    .guarantee-card span {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .commit-hash { color: var(--color-signal); }
-    .commit-row strong {
-      color: var(--color-paper);
-      font-size: 0.9rem;
-      line-height: 1.4;
-    }
-    .commit-row time,
-    .fresh-row span,
-    .fresh-row em,
-    .artefact-card em {
-      color: var(--color-muted);
-    }
-    .empty {
-      padding: 1rem;
-      color: var(--color-muted);
-    }
-    .fresh-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.8rem;
-      border-bottom: 1px solid var(--color-line);
-      padding: 0.78rem 0.85rem;
-    }
-    .fresh-row:last-child { border-bottom: 0; }
-    .artefact-grid,
-    .guarantee-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.8rem;
-      margin-top: 1rem;
-    }
-    @media (min-width: 760px) {
-      .artefact-grid,
-      .guarantee-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
-    .artefact-card,
-    .guarantee-card {
-      border: 1px solid var(--color-line);
-      border-radius: 8px;
-      background: color-mix(in srgb, var(--color-surface) 42%, transparent);
-      padding: 1rem;
-      text-decoration: none;
-      transition: border-color 0.18s, background 0.18s;
-    }
-    .artefact-card {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap: 0.45rem 0.7rem;
-      align-items: start;
-    }
-    .artefact-card:hover,
-    .guarantee-card:hover {
-      border-color: color-mix(in srgb, var(--color-signal) 45%, transparent);
-      background: color-mix(in srgb, var(--color-signal) 5%, transparent);
-    }
-    .proof-dot {
-      width: 0.55rem;
-      height: 0.55rem;
-      margin-top: 0.42rem;
-      border-radius: 999px;
-      background: var(--color-amber);
-    }
-    .proof-dot.ok {
-      background: var(--color-signal);
-      box-shadow: 0 0 10px color-mix(in srgb, var(--color-signal) 45%, transparent);
-    }
-    .artefact-card strong {
-      color: var(--color-bright);
-      font-family: var(--font-display);
-    }
-    .artefact-card span:not(.proof-dot),
-    .artefact-card em {
-      grid-column: 2;
-    }
-    .artefact-card span:not(.proof-dot),
-    .guarantee-card p {
-      color: var(--color-muted);
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
-    .guarantee-card {
-      display: grid;
-      gap: 0.55rem;
-    }
-    .guarantee-card span {
-      color: var(--color-signal);
-    }
-    .guarantee-card p {
-      margin: 0;
-    }
-    @media (max-width: 640px) {
-      .commit-row {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.35rem;
-      }
-    }
-  </style>
+  </div>
 </BaseLayout>

@@ -1,6 +1,10 @@
 /** Short orientation labels for existing controls and outputs. No scenario values. */
 export interface ToolPreview { fr: [string, string, string]; en: [string, string, string]; }
 export const toolPreviews: Record<string, ToolPreview> = {
+  'aluminium-scrap': {fr:['Déchets triés','Capacité et commandes','Métal récupéré'],en:['Sorted scrap','Capacity and orders','Metal recovered']},
+  'cocoa-financing': {fr:['Coût du lot','Crédit et délai de paiement','Marge et financement manquant'],en:['Cost of the cocoa','Credit and payment terms','Profit and funding gap']},
+  'car-depreciation': {fr:['Prix d’achat','Revente et durée','Décote mensuelle'],en:['Purchase price','Resale value and lease term','Monthly depreciation']},
+  'aircraft-engine-lease': {fr:['Jours au sol','Loyer et frais de remise en service','Loyer d’équilibre'],en:['Days grounded','Lease and installation costs','Break-even daily rent']},
   'crisis-replay': {fr:['Moment de la crise','Perspective de lecture','Transmission du choc'],en:['Moment in the crisis','Reading perspective','Shock transmission']},
   'airfare-bots-article': {fr:['Recherches du bot','Reconnaissance du voyageur','Offres et prix du billet'],en:['Bot searches','Traveller recognition','Offers and ticket price']},
   'asmlproductivity-article': {fr:['Cadence de production','Durée de l’arrêt','Volume et rattrapage'],en:['Production throughput','Downtime','Output and catch-up']},

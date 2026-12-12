@@ -1,0 +1,39 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+---
+<EnglishGuidesLayout
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/agent-bench/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/agent-bench/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/agent-bench/', Astro.site).toString() },
+  ]}
+  title="l0g Agent Bench results"
+  description="Check how the l0g MCP server and Agent Surface handle searches, sources, dates and unsupported requests in French and English."
+>
+  <article class="mx-auto max-w-5xl px-5 py-16">
+    <p class="mono-label glow">// l0g agent bench</p>
+    <h1 class="mt-4 text-4xl font-black text-paper md:text-6xl">Can an agent find the right document?</h1>
+    <p class="mt-6 max-w-3xl text-lg leading-relaxed text-paper/80">
+      We run 44 fixed questions in French and English against the published MCP server. The tests check whether the expected documents appear in the top three results, whether primary sources match and whether both languages offer the same coverage. They also test the <code>asOf</code> date filter, responses to unsupported requests, data freshness and the distinction between observations, inferences, estimates and scenarios. No language model runs during the tests.
+    </p>
+
+    <section class="mt-10 grid gap-4 md:grid-cols-3" aria-live="polite">
+      <div class="border border-paper/20 p-5"><span class="mono-label">score</span><strong id="score" class="mt-2 block text-3xl text-signal">Loading…</strong></div>
+      <div class="border border-paper/20 p-5"><span class="mono-label">versions</span><strong id="versions" class="mt-2 block text-lg text-paper">…</strong></div>
+      <div class="border border-paper/20 p-5"><span class="mono-label">method</span><strong class="mt-2 block text-lg text-paper">Fixed rules, no LLM</strong></div>
+    </section>
+
+    <section class="mt-12">
+      <h2 class="text-2xl font-bold text-paper">Results by task</h2>
+      <div id="categories" class="mt-5 grid gap-3 md:grid-cols-2"></div>
+    </section>
+
+    <section class="mt-12 border-l-2 border-signal pl-5">
+      <h2 class="text-2xl font-bold text-paper">Check the results</h2>
+      <p class="mt-3 text-paper/75">The build workflow attests to the origin of the JSON file containing the score, a hash of the test cases, the versions tested and every individual result.</p>
+      <p class="mt-4"><a class="link-term" href="/api/v1/agent-bench.json">Open the JSON results →</a></p>
+    </section>
+  </article>
+</EnglishGuidesLayout>
+
+<script src="../../../scripts/agent-bench.ts"></script>

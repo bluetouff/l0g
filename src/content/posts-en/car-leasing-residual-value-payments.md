@@ -94,7 +94,7 @@ Compare total payments over the same term, with the same mileage and services. A
 
 ## Try changing the next owner’s price
 
-The [depreciation lab](/outils/leasing-decote/?lang=en) lets you change the acquisition price, expected resale value and common term for the two scenarios. It shows monthly depreciation, the difference between the scenarios and the resale value needed to match the original depreciation component.
+Compare two cars over the same lease term in the [depreciation calculator](/en/tools/car-lease-depreciation/). Enter the purchase price and expected resale value of each car to see how much value each loses per month. You can also find the resale price that would make monthly depreciation the same for both cars.
 
 **It is not a lease quote.** There is no invented market interest rate, no commercial pricing feed and no claim to calculate an all-in payment. The tool isolates one relationship that real offers combine with many other inputs.
 

@@ -7,12 +7,12 @@ import { serializeInlineScriptData } from '../../../lib/security.ts';
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'l0g analysis tools',
-  description: 'Interactive, sourced, free and tracker-free economic simulators.', url: `${SITE}/en/tools/`, inLanguage: 'en',
+  description: 'Free economic calculators with links to the data and reporting behind each one.', url: `${SITE}/en/tools/`, inLanguage: 'en',
   mainEntity: { '@type': 'ItemList', numberOfItems: analysisTools.length, itemListElement: analysisTools.map((tool, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'WebApplication', name: tool.en.title, url: `${SITE}${tool.en.href}`, description: tool.en.description, applicationCategory: 'EducationalApplication', isAccessibleForFree: true } })) },
 };
 ---
 
-<EnglishGuidesLayout seoTitle="Economic analysis tools and simulators | l0g" ogTitle="The interactive l0g analysis lab" title="Analysis laboratory" description="Interactive economic tools to test assumptions, understand mechanisms and continue reading l0g investigations. Free, sourced and tracker-free." alternateLinks={[
+<EnglishGuidesLayout seoTitle="Economic analysis tools and simulators | l0g" ogTitle="Explore the numbers behind our investigations" title="Economic calculators and tools" description="Explore the economics behind l0g investigations. Try different assumptions with free calculators that run in your browser and link to their sources." alternateLinks={[
   { hreflang: 'en', href: new URL('/en/tools/', Astro.site).toString() },
   { hreflang: 'fr', href: new URL('/outils/', Astro.site).toString() },
   { hreflang: 'x-default', href: new URL('/outils/', Astro.site).toString() },

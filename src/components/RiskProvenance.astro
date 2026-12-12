@@ -1,4 +1,5 @@
 ---
+import { signalNamesEn } from '../lib/signal-series-en.ts';
 import { isRiskSignalUnavailable, riskSignalMeta } from '../config/risk-signals.ts';
 
 interface RiskSignal {
@@ -21,41 +22,56 @@ interface RiskSignal {
 interface Props {
   signal: RiskSignal;
   compact?: boolean;
+  english?: boolean;
 }
 
-const { signal, compact = false } = Astro.props;
+const { signal, compact = false, english = false } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
+const identity = signalNamesEn[signal.key as keyof typeof signalNamesEn];
+const levels = new Map([
+  ['Très faible', 'Very low'], ['Faible', 'Low'], ['Modéré', 'Moderate'], ['Modérée', 'Moderate'],
+  ['Élevé', 'High'], ['Élevée', 'High'], ['Très élevé', 'Very high'], ['Critique', 'Critical'],
+  ['Extrême', 'Extreme'], ['Neutre', 'Neutral'], ['Tendu', 'Tight'], ['Vigilance', 'Watch'],
+]);
+const level = english && signal.level ? levels.get(signal.level) ?? signal.level : signal.level;
 const meta = riskSignalMeta[signal.key];
 const sourceDate = signal.sourceUpdatedAt ?? signal.sourcePublishedAt ?? null;
 const unavailable = isRiskSignalUnavailable(signal);
 
 function formatDate(value?: string | null) {
-  if (!value) return 'non publiée';
+  if (!value) return t('non publiée', 'unpublished');
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return 'date invalide';
-  return date.toLocaleString('fr-FR', {
+  if (Number.isNaN(date.getTime())) return t('date invalide', 'invalid date');
+  return date.toLocaleString(t('fr-FR', 'en-GB'), {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
     hour: '2-digit',
     minute: '2-digit',
     timeZone: 'Europe/Paris',
+    ...(english && { timeZoneName: 'short' as const }),
   });
 }
 
 const quality =
   signal.sourceStatus === 'fallback'
-    ? 'repli best effort'
+    ? t('repli best effort', 'fallback reading')
     : signal.timelinessStatus === 'stale'
-      ? 'source ancienne'
+      ? t('source ancienne', 'stale source')
       : signal.qualityStatus === 'nominal'
-        ? 'nominale'
+        ? t('nominale', 'nominal')
         : signal.qualityStatus === 'official-delayed'
-          ? 'officielle différée'
+          ? t('officielle différée', 'delayed official data')
           : signal.qualityStatus === 'degraded'
-            ? 'dégradée'
-            : 'partielle ou non qualifiée';
+            ? t('dégradée', 'degraded')
+            : t('partielle ou non qualifiée', 'partial or unclassified');
 
-const citation = [
+const citation = english ? [
+  identity?.name ?? meta?.label ?? signal.key,
+  unavailable || signal.value == null ? 'reading unavailable' : `${signal.value}/${signal.scale ?? 100}`,
+  !unavailable && level ? `risk level ${level}` : null,
+  `source date ${formatDate(sourceDate)}`, meta?.source, 'via l0g.fr',
+].filter(Boolean).join(' · ') : [
   meta?.identity?.citationName ?? meta?.label ?? signal.key,
   unavailable ? 'signal indisponible' : `${signal.value ?? 'valeur indisponible'}/${signal.scale ?? 100}`,
   !unavailable && signal.level ? `niveau ${signal.level}` : null,
@@ -68,30 +84,30 @@ const citation = [
 <details class:list={['risk-provenance', compact && 'is-compact']}>
   <summary>
     <span class="proof-mark" aria-hidden="true">i</span>
-    <span>{unavailable ? 'Vérifier ce signal' : 'Vérifier ce chiffre'}</span>
+    <span>{english ? 'Check the source' : unavailable ? 'Vérifier ce signal' : 'Vérifier ce chiffre'}</span>
     <b aria-hidden="true">+</b>
   </summary>
   <div class="proof-panel">
     <div class="proof-reading">
-      <span>{meta?.identity?.shortName ?? meta?.label ?? signal.key}</span>
+      <span>{english ? identity?.shortName ?? signal.key : meta?.identity?.shortName ?? meta?.label ?? signal.key}</span>
       <strong>
         {unavailable ? '—' : signal.value ?? '—'}
         {!unavailable && <small> / {signal.scale ?? 100}</small>}
       </strong>
-      <em>{unavailable ? 'indisponible' : signal.level ?? 'niveau non publié'}</em>
+      <em>{unavailable ? t('indisponible', 'unavailable') : level ?? t('niveau non publié', 'risk level unavailable')}</em>
     </div>
 
     <dl>
       <div>
-        <dt>Donnée source</dt>
+        <dt>{t('Donnée source', 'Source date')}</dt>
         <dd>{formatDate(sourceDate)}</dd>
       </div>
       <div>
-        <dt>Récupérée par l0g</dt>
+        <dt>{t('Récupérée par l0g', 'Retrieved by l0g')}</dt>
         <dd>{formatDate(signal.retrievedAt ?? signal.lastSuccessAt)}</dd>
       </div>
       <div>
-        <dt>Qualité</dt>
+        <dt>{t('Qualité', 'Quality')}</dt>
         <dd>{quality}</dd>
       </div>
       {unavailable && signal.fallbackReason && (
@@ -101,18 +117,19 @@ const citation = [
         </div>
       )}
       <div>
-        <dt>Unité</dt>
-        <dd>score normalisé propre à cet instrument</dd>
+        <dt>{t('Unité', 'Unit')}</dt>
+        <dd>{t('score normalisé propre à cet instrument', 'score on this indicator’s own scale')}</dd>
       </div>
     </dl>
 
-    {meta?.calculation?.summary && <p class="proof-method">{meta.calculation.summary}</p>}
-    {meta?.calculation?.formula?.length ? (
+    {english && <p class="proof-method">See the methodology for the formula, thresholds and limitations of this indicator.</p>}
+    {!english && meta?.calculation?.summary && <p class="proof-method">{meta.calculation.summary}</p>}
+    {!english && meta?.calculation?.formula?.length ? (
       <ol class="proof-formula">
         {meta.calculation.formula.map((step) => <li>{step}</li>)}
       </ol>
     ) : null}
-    {!meta?.calculation?.summary && (
+    {!english && !meta?.calculation?.summary && (
       <p class="proof-method">
         La formule détaillée, les seuils et les limites sont publiés dans la méthodologie de l’instrument.
       </p>
@@ -126,13 +143,13 @@ const citation = [
 
     <div class="proof-actions">
       {meta?.source && <a href={meta.source} target="_blank" rel="noopener">Source ↗</a>}
-      {meta?.methodology && <a href={meta.methodology}>Méthode</a>}
+      {meta?.methodology && <a href={english ? meta.methodology.replace('/methodologie/', '/en/methodology/') : meta.methodology}>{t('Méthode', 'Methodology')}</a>}
       <button type="button" data-copy-provenance data-citation={citation}>
-        Copier la citation
+        {t('Copier la citation', 'Copy citation')}
       </button>
     </div>
     <p class="proof-caveat">
-      Ce score n’est ni une probabilité, ni une recommandation, ni une composante d’un indice global.
+      {t('Ce score n’est ni une probabilité, ni une recommandation, ni une composante d’un indice global.', 'Use this score to compare one indicator over time. It gives neither a probability nor investment advice and is separate from the other scores.')}
     </p>
   </div>
 </details>
@@ -143,14 +160,15 @@ const citation = [
       button.dataset.bound = 'true';
       button.addEventListener('click', async () => {
         const citation = button.dataset.citation ?? '';
+        const english = document.documentElement.lang === 'en';
         try {
           await navigator.clipboard.writeText(citation);
-          button.textContent = 'Citation copiée';
+          button.textContent = english ? 'Citation copied' : 'Citation copiée';
         } catch {
-          button.textContent = 'Copie indisponible';
+          button.textContent = english ? 'Copy unavailable' : 'Copie indisponible';
         }
         window.setTimeout(() => {
-          button.textContent = 'Copier la citation';
+          button.textContent = english ? 'Copy citation' : 'Copier la citation';
         }, 1800);
       });
     }

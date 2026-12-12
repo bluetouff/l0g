@@ -16,7 +16,7 @@ A Reuters article of 12 June 2026 reports that a BlackRock/HPS private-credit fu
 
 This phenomenon highlights the concrete workings of **semi-liquid** private-credit funds and, for many retail investors or family offices, the operational discovery of **gating mechanisms**.
 
-## What is a semi-liquid private-credit fund?
+## How semi-liquid private credit funds offer access to cash
 
 Private credit mainly designates senior secured direct loans granted to mid-market companies (often with an EBITDA of several tens to hundreds of millions of dollars). These loans are generally floating-rate, with credit spreads, and held to maturity (typical [duration](/en/glossary/duration/) 5-7 years). They offer attractive yields relative to listed public credit, with historically lower volatility and low correlation to equity/bond markets.
 
@@ -24,11 +24,11 @@ To widen access beyond traditional institutional investors, managers developed v
 
 Unlike classic private-equity funds (7-10-year or longer lock-ups with sporadic distributions), these vehicles promise **periodic liquidity**: redemption windows (tender offers) generally quarterly. This is what makes them "semi-liquid". In exchange, they keep the advantage of private-credit yields (distributions often monthly or quarterly from the interest received).
 
-## The liquidity mechanism and gating: how it works concretely
+## How a fund limits redemptions
 
-The fund periodically organises an offer to redeem a certain percentage of its shares in circulation. The very widespread practice on these private-credit vehicles is a **5% cap per quarter** (sometimes up to 25% for some interval funds, but 5% is the common standard for large tender-offer BDCs like HLEND or the Blackstone Private Credit Fund, BCRED).
+A fund periodically offers to buy back a share of its outstanding stock. A **5% cap per quarter** is common among large tender-offer BDCs such as HLEND and Blackstone Private Credit Fund (BCRED). Some interval funds set the limit as high as 25%, while many private credit funds stick to 5%.
 
-If redemption requests stay below or equal to the cap, the fund redeems everything (or pro rata if a slight excess). If requests largely exceed the cap, this is **gating**, the fund limits redemptions to the amount authorised by its liquidity policy (generally pro rata to the requests). Excess requests are deferred to the following windows or handled per the prospectus rules.
+When requests stay within the cap, investors can redeem the full amount they asked for. Once requests exceed the limit, the fund can restrict withdrawals, a practice known as **gating**. It usually pays each investor the same proportion of the amount requested. The prospectus sets out how to handle the balance, including whether requests carry over to the next redemption window.
 
 **Stated objective**: align the liquidity offered to investors with the illiquid nature of the underlying assets. Direct loans do not trade easily on a deep secondary market; a mass forced sale could entail significant discounts and hurt the net asset value ([NAV](/en/glossary/nav/)) of all remaining shareholders. Gating therefore protects the long-term investment strategy and avoids a "bank run" on illiquid assets.
 

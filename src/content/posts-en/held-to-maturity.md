@@ -1,64 +1,64 @@
 ---
 title: "Held to maturity"
 seoTitle: "Held-to-maturity: $214bn of unrealized bank losses | l0g"
-description: "US banks held $214.5bn of unrealized HTM bond losses in Q1 2026. They stay outside equity until sale; most banks filter AFS losses from regulatory capital."
+description: "US banks reported $214.5 billion in unrealised losses on bonds held to maturity in early 2026. A run can force a bank to sell long before those bonds mature."
 pubDate: 2026-07-29T09:00:00+02:00
 updatedDate: 2026-07-29T09:00:00+02:00
 tags: ["international", "banks", "accounting", "risk", "united-states"]
 draft: false
 sourceArticle: "detenu-jusqu-a-l-echeance-pertes-latentes"
-sourceUpdatedDate: 2026-07-28
+sourceUpdatedDate: 2026-07-29T09:00:00+02:00
 ---
 
-*A bond does not lie about its value: the market sets it every day. A bank, though, has a choice the market does not, the choice of whether to look. US accounting offers it, for that, a reassuringly named category, held-to-maturity, in which a bond stays recorded at its original cost, indifferent to its real value, as long as the bank promises not to sell it. At the end of March 2026, US banks lodged $214 billion of unrealized losses there, invisible on the balance sheet by the sole grace of a promise. The promise holds as long as nothing forces the sale. In March 2023, Silicon Valley Bank discovered, in a few hours, the fragility of that conditional.*
+*A bank can afford to wait years for a bond to repay its face value. A depositor can ask for their money back this afternoon. At the end of March 2026, US banks held securities worth $214.5 billion less on the market than the amounts they carried on their books in a category called “held to maturity”. How much that gap matters depends on whether depositors will give banks time to wait.*
 
-## Three drawers for one bond
+## How one bond can produce three different sets of accounts
 
-The same bond changes nature depending on the accounting drawer the bank files it in, and the choice of drawer governs the value the world will grant it. The first drawer, trading, marks the bond to market and runs the swings through profit and loss: the loss shows at once. The second, available-for-sale, also marks the bond to market, but lodges the loss in equity, without touching earnings: the loss shows, discreetly, on the balance sheet. The third, held-to-maturity, marks nothing at all. The bond stays at amortized cost, as if its value had not moved, and the loss appears nowhere, neither in earnings nor in equity. It exists economically, it is absent in the accounts.
+Imagine that a bank buys a Treasury bond just before interest rates rise. New bonds now pay more, so a buyer would offer less for the old one. Where will the bank report the loss? If it holds the bond for trading, it records the price change in earnings. If it classifies the bond as available for sale (AFS), the price change generally flows through other comprehensive income and reduces shareholders’ equity. If the bank intends and is able to hold the bond to maturity (HTM), it carries it at amortised cost. Readers can find the gap between that amount and market value in the disclosures.
 
-The scale of the silence can be measured. The FDIC's quarterly profile puts banks' total unrealized losses at [$325.1 billion in the first quarter of 2026, of which $214.5 billion in held-to-maturity and $110.6 billion in available-for-sale](https://www.fdic.gov/quarterly-banking-profile/quarterly-banking-profile-q1-2026). Two thirds of the loss, in other words, sleep in the one drawer where the rule permits not counting it. The rate rise of 2022 gouged the price of the long bonds bought when money was free; held-to-maturity made it possible not to keep the ledger of it.
+The [FDIC’s first-quarter report](https://www.fdic.gov/quarterly-banking-profile/quarterly-banking-profile-q1-2026) puts total unrealised losses on securities at $325.1 billion in the first quarter of 2026. Of that amount, $214.5 billion was in HTM portfolios and $110.6 billion in AFS portfolios. Roughly two thirds of the shortfall sat in the category where a drop in market prices leaves the carrying amount unchanged. Long-term bonds bought at low yields had fallen sharply as rates rose in 2022.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 300" role="img" aria-label="Split of US banks' unrealized securities losses between held-to-maturity and available-for-sale in the first quarter of 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
   <rect width="720" height="300" fill="#0c0d10"/>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">$325 billion of losses, two thirds invisible</text>
+  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">$325 billion in unrealised securities losses</text>
   <text x="32" y="59" fill="#8b909b" font-size="12">Unrealized securities losses, US banks, Q1 2026, in billions of dollars.</text>
-  <text x="60" y="104" fill="#ff4d87" font-size="12">Held-to-maturity, never marked to market</text>
+  <text x="60" y="104" fill="#ff4d87" font-size="12">Held to maturity, carried at amortised cost</text>
   <rect x="60" y="114" width="470" height="30" fill="#ff4d87"/>
   <text x="538" y="136" fill="#ff4d87" font-size="14" font-weight="700">214.5</text>
-  <text x="60" y="178" fill="#f5b13d" font-size="12">Available-for-sale, marked but filtered from capital</text>
+  <text x="60" y="178" fill="#f5b13d" font-size="12">Available for sale, carried at fair value</text>
   <rect x="60" y="188" width="242" height="30" fill="#f5b13d"/>
   <text x="310" y="210" fill="#f5b13d" font-size="14" font-weight="700">110.6</text>
   <line x1="60" y1="240" x2="660" y2="240" stroke="#2a2c33" stroke-width="1"/>
-  <text x="60" y="266" fill="#d6d9df" font-size="12">The largest share of the loss sits where accounting allows not looking at it.</text>
+  <text x="60" y="266" fill="#d6d9df" font-size="12">Two thirds of the gap came from the held-to-maturity portfolio.</text>
   <text x="60" y="286" fill="#8b909b" font-size="10">Source: FDIC, Quarterly Banking Profile, first quarter 2026.</text>
 </svg>
-<figcaption>Of $325 billion in unrealized losses, $214 billion are classified held-to-maturity, a category that removes them from the balance sheet as long as the bonds are held. The amount is not hidden in the fraudulent sense: it is disclosed in a footnote, then taken out of the numbers everyone watches.</figcaption>
+<figcaption>US banks reported $214.5 billion of unrealised losses on securities held to maturity and $110.6 billion on securities available for sale in the first quarter of 2026. Source: FDIC, Quarterly Banking Profile.</figcaption>
 </figure>
 
-## The move of 2022
+## Why banks reclassified bonds as rates rose
 
-The rule offers more than shelter, it offers an exit. A bank whose available-for-sale securities were bleeding into equity as rates rose could reclassify them into held-to-maturity, freezing the loss at the transfer date and, from then on, ceasing to remark it. In January 2024, Fifth Third thus transferred [$12.6 billion of securities from available-for-sale to held-to-maturity, carrying $994 million of unrealized losses out of the reach of remeasurement](https://www.sec.gov/Archives/edgar/data/35527/000003552724000088/fitb-20231231.htm). The operation erases not a cent of loss; it moves it to the blind spot.
+As rates rose, banks could move qualifying AFS securities into the HTM portfolio. The loss at the transfer date stayed on the books, but subsequent rate changes no longer affected the bonds’ carrying value in the same way. In January 2024, [Fifth Third transferred $12.6 billion of securities](https://www.sec.gov/Archives/edgar/data/35527/000003552724000088/fitb-20231231.htm) with unrealised losses of $994 million. The transfer changed how the bank would report future price moves.
 
-Academics watched that move closely, and their conclusion is uncomfortable. A study by the Becker Friedman Institute in Chicago on [bank fragility and reclassification into held-to-maturity](https://bfi.uchicago.edu/insight/research-summary/bank-fragility-and-reclassification-of-securities-into-htm/) shows that the banks reclassifying the most were also, on average, the most fragile: the accounting move was not neutral, it signalled a strain it served precisely to mask. The gesture that renders the loss invisible is also the one that betrays its weight.
+Researchers at the University of Chicago’s Becker Friedman Institute found that [the banks that reclassified the most securities](https://bfi.uchicago.edu/insight/research-summary/bank-fragility-and-reclassification-of-securities-into-htm/) were, on average, also the most fragile. The transfers themselves gave investors a reason to take a closer look at funding and liquidity.
 
-## The filter that neutralizes even the visible losses
+## Why capital ratios can tell a different story
 
-The visible part of the loss, that of available-for-sale securities, nonetheless does not dent the banks' stated strength, and the reason is a second device, less known than the first. Regulatory capital, the famous ratio that measures solvency, excludes these losses thanks to an option, the AOCI filter, which [about 99% of US banks have used](https://bfi.uchicago.edu/wp-content/uploads/2023/04/BFI_WP_2023-53_update.pdf). In plain terms, a bank can display a comfortable capital ratio while carrying, in its equity, losses that genuinely impoverish it. Held-to-maturity removes the loss from the balance sheet; the AOCI filter removes from regulatory capital the part of the loss the balance sheet does acknowledge. Between the two sieves, the number that governs confidence, the solvency ratio, ignores most of the gap between the bonds' book value and their real value.
+Even a loss visible in shareholders’ equity can leave a bank’s regulatory capital ratio unchanged. Eligible banks can exclude certain items recorded in accumulated other comprehensive income (AOCI) when they calculate regulatory capital. [About 99% of US banks used that option](https://bfi.uchicago.edu/wp-content/uploads/2023/04/BFI_WP_2023-53_update.pdf) in the period studied. To understand how a rise in rates affected a bank, a reader therefore needs to check both the market value of its HTM securities and the treatment of AFS losses in its capital calculation.
 
-## March 2023, the promise that breaks
+## Silicon Valley Bank ran out of time
 
-The defensive reasoning is solid, and it must be laid out before it is tested. A government bond held to maturity repays its principal in full; its market loss is only a bump along the road, bound to fade as the bond nears its term. Held to the end, it costs nothing. In that light, held-to-maturity does not mask a loss, it avoids recording a loss that will never be one. The argument is right, on one condition, a single one: that the bank can actually hold to maturity, hence that it is never forced to sell.
+If a government repays a bond in full at maturity, the holder receives its face value even after a steep fall in the market price. The bank still earns the old, lower coupon. And if depositors withdraw money faster than the bank can raise cash elsewhere, it may have to sell at a loss.
 
-Silicon Valley Bank lived the fall of that condition in real time. Sitting on a base of volatile deposits, it had piled up long bonds classified held-to-maturity, whose unrealized losses did not appear in its ratios. When its depositors moved to withdraw their funds, it had to sell those securities to find cash, and the sale turned, in a few hours, an accounting non-loss into a real and fatal one. The "held-to-maturity" category is a bet on calm; a run is exactly the stress that voids the bet, at the precise moment the hidden loss turns lethal. The accounting had given no warning, not by error, but by design. To postpone the fatal instant, SVB had, moreover, funded itself at the window of the Federal Home Loan Banks, that [lender of next-to-last resort](/en/analysis/the-lender-of-next-to-last-resort/) which lets a bank push back the sale, and thus the recognition, a little longer.
+Silicon Valley Bank illustrates the danger. Its long-dated HTM securities had fallen in value, and it had already borrowed from the [Federal Home Loan Banks](/en/analysis/the-lender-of-next-to-last-resort/). The [Federal Reserve’s account of the failure](https://www.federalreserve.gov/publications/2023-April-SVB-Executive-Summary.htm) makes an important distinction. On 8 March 2023 the bank’s parent announced that it had sold $21 billion of **available-for-sale** securities and was recording a $1.8 billion after-tax loss. The run accelerated the following day. The losses on its separate HTM portfolio showed how costly it could be to raise yet more cash by selling bonds.
 
-## The remedy in reverse
+## The limits of the proposed capital reform
 
-The lesson of 2023 had been drawn, on paper. The major prudential reform known as the Basel III endgame planned to remove the AOCI filter for banks above one hundred billion dollars in assets, forcing them to make their available-for-sale losses finally weigh on their capital, with a [phase-in beginning 1 July 2025](https://www.congress.gov/crs-product/IN12231). The correction aimed straight at SVB's flaw. It had two limits, though: it touched only available-for-sale, never held-to-maturity where the largest share of the loss sleeps, and it covered only the biggest banks.
+After the 2023 failures, US regulators proposed removing the AOCI filter for banks with more than $100 billion in assets. The original proposal envisaged [phasing in the change from 1 July 2025](https://www.congress.gov/crs-product/IN12231). That would have brought AFS losses into more banks’ capital calculations while leaving the accounting treatment of HTM securities intact.
 
-Those limits are now the least of it, because the reform itself is ebbing. Signals from the Federal Reserve point to a [capital-neutral Basel III endgame in 2026](https://www.bloomberg.com/professional/insights/financial-services/fed-remarks-points-to-capital-neutral-basel-iii-endgame-in-2026/), a polite formula for saying the tightening will be gutted. The regulatory unwinding we documented elsewhere, that [rollback on bank capital](/en/analysis/basel-iii-rollback-us-regulators-bank-capital), carries away with it the one measure that answered directly the cause of the most spectacular failure since 2008. Three years after SVB, the flaw is wider than it was then in held-to-maturity terms, and the warning light someone had set out to switch back on is being unscrewed.
+By 2026, [Bloomberg reported signals from the Fed](https://www.bloomberg.com/professional/insights/financial-services/fed-remarks-points-to-capital-neutral-basel-iii-endgame-in-2026/) that the final package might leave aggregate capital requirements broadly unchanged. Our [analysis of the proposed changes to bank capital rules](/en/analysis/basel-iii-rollback-us-regulators-bank-capital) examines how that debate evolved. The effect on an individual bank would still depend on its asset mix and the final treatment of unrealised losses.
 
-One must guard against catastrophism, and the qualification is the same as the defence: most of these $214 billion will fade if the banks are never forced to sell, and many will not be. The danger is not a $214 billion hole opening tomorrow. It is narrower, and more insidious: the accounting certifies that a bank is fine right up to the instant it is not, and the condition that turns the invisible loss into a fatal one, a deposit flight, is precisely the one no balance sheet displays. Held to maturity is not a lie, it is a promise, and a promise is worth only the stability that lets it stand. The market, for its part, does not file its prices in drawers. It knows the value of a bank's bonds before the bank does, and it does not wait for the run to remind it.
+A depositor deciding whether to leave money with a bank and a regulator assessing its solvency face different questions. Many of the bonds behind that $214.5 billion shortfall will mature without the bank ever having to sell them. The practical question is how much cash the bank can raise if depositors leave early, and how much it would lose in the process.
 
 ---
 

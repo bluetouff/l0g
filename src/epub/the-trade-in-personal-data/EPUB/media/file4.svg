@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 440" style="width:100%;height:auto" role="img" aria-labelledby="traces02-en-perimetre-title traces02-en-perimetre-desc" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="480" height="440" fill="#0b0d10"/>
+<title id="traces02-en-perimetre-title">The scope of advertising transparency</title>
+<desc id="traces02-en-perimetre-desc">A simplified payment chain connects a buying platform, intermediary sellers and a publisher. Separately paid service providers and other data recipients are not necessarily identified by that chain alone.</desc>
+<rect x="0" y="0" width="480" height="440" fill="#0c0e10"/>
+<text x="20" y="32" font-size="24" fill="#f0f4fa" font-weight="500" text-anchor="start">Advertising transparency</text>
+<text x="20" y="62" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">SupplyChain · version 1.0</text>
+<text x="20" y="106" font-size="21" fill="#72e5df" font-weight="500" text-anchor="start">Payment for advertising space</text>
+<text x="62" y="150" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Buying platform</text>
+<line x1="32" y1="145" x2="32" y2="180" stroke="#72e5df" stroke-width="1.5"/><polyline points="28,174 32,180 36,174" fill="none" stroke="#72e5df" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="62" y="193" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Sellers / intermediaries</text>
+<line x1="32" y1="188" x2="32" y2="223" stroke="#72e5df" stroke-width="1.5"/><polyline points="28,217 32,223 36,217" fill="none" stroke="#72e5df" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="62" y="236" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Site or app publisher</text>
+<line x1="20" y1="259" x2="460" y2="259" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="294" font-size="22" fill="#f0f4fa" font-weight="500" text-anchor="start">Outside this scope</text>
+<text x="20" y="325" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Providers paid separately</text>
+<text x="20" y="354" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Other recipients of data</text>
+<line x1="20" y1="374" x2="460" y2="374" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="407" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">A complete payment chain is not</text>
+<text x="20" y="433" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">a complete record of data flows.</text>
+</svg>

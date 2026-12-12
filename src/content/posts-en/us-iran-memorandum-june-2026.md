@@ -1,6 +1,6 @@
 ---
-title: "The US-Iran MoU: a ceasefire that destabilises more than it soothes"
-description: "The memorandum of understanding signed on 17 June at the Palace of Versailles between Washington and Tehran, in force at once, stops the fire but settles nothing. It validates Iranian leverage over Hormuz, sidelines Israel and fractures a US political class now critical on both flanks. A sourced read of the geopolitical consequences and the US political risk."
+title: "The US-Iran ceasefire leaves Washington divided over Hormuz"
+description: "The 17 June agreement signed at Versailles extended the ceasefire while giving Iran leverage over the Strait of Hormuz. Critics in both US parties questioned its terms."
 pubDate: 2026-07-14T15:20:00+02:00
 updatedDate: 2026-07-14T15:20:00+02:00
 tags: ["iran", "united states", "geopolitics", "oil", "trump", "us politics"]
@@ -9,16 +9,16 @@ sourceArticle: "mou-usa-iran-juin-2026"
 sourceUpdatedDate: 2026-06-18
 ---
 
-*On the announcement of the deal on 15 June, markets applauded: the S&P 500 closed up 1.6%, near its record, and oil fell nearly 5%, to its lowest since early March. That is perhaps the only simple thing in this memorandum.*
+*When the US and Iran announced their deal on 15 June, the S&P 500 closed up 1.6%, near its record. Oil fell nearly 5% to its lowest level since early March. For ships crossing the Strait of Hormuz, the deal offered just 60 days of free passage.*
 
-On 17 June, Donald Trump signed with Iran a memorandum of understanding, a 14-point MoU, over a dinner with Emmanuel Macron at the Palace of Versailles, the day after the G7. The agreement took effect at once: the Strait of Hormuz reopens and the US naval blockade is lifted. It extends the ceasefire of the war launched on 28 February, when the United States and Israel had struck Iran and killed its supreme leader. The strait becomes free again, but for 60 days only, the blockade disappears within 30 days, Iran can export its oil from the signing, and sanctions relief remains conditional on Iranian compliance. Everything else, starting with the nuclear file, is deferred to a final agreement to be negotiated in 60 days. This is the direct sequel to [the 2026 Iran war](/en/analysis/the-2026-iran-war-economic-political-earthquake/) and [the reopening of Hormuz](/en/analysis/hormuz-reopens-three-oil-scenarios/).
+On 17 June, the day after the G7, Donald Trump signed a 14-point memorandum of understanding with Iran over dinner with Emmanuel Macron at the Palace of Versailles. The MoU took effect immediately. It extended the ceasefire in the war that began on 28 February, when the United States and Israel struck Iran and killed its supreme leader. Under its terms, ships would have free passage through the Strait of Hormuz for 60 days. Washington had 30 days to lift its naval blockade. Iran could resume oil exports on signing, with further sanctions relief conditional on compliance. The parties had 60 days to negotiate a final agreement, including the terms of Iran’s nuclear programme. We covered the economic stakes in our analyses of [the 2026 Iran war](/en/analysis/the-2026-iran-war-economic-political-earthquake/) and [the reopening of Hormuz](/en/analysis/hormuz-reopens-three-oil-scenarios/).
 
-## What the MoU settles, and what it dodges
+## A deadline for nuclear talks
 
-The market relief rests on one fact: the route that carries about 20% of world energy reopens. But most of the substantive issues are pushed back. The highly enriched uranium remains buried under the bombed sites, with no public Iranian commitment to surrender it. Trump told the New York Times that Iran would be allowed to enrich at a low level, reversing the total-dismantlement demand that had justified the war. The text also provides for a reconstruction plan of at least $300bn, backed by the United States and regional Gulf partners.
+The prospect of reopening a route that carries about 20% of the world’s energy helped reassure markets. The nuclear negotiations could prove harder. The highly enriched uranium remains buried under the bombed sites, with no public Iranian commitment to surrender it. Trump told the New York Times that Iran would be allowed to enrich at a low level, reversing the total-dismantlement demand that had justified the war. The text also provides for a reconstruction plan of at least $300bn, backed by the United States and regional Gulf partners.
 
 <figure>
-<svg viewBox="0 0 720 290" width="100%" role="img" aria-label="What the MoU settles now and what it defers" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono Variable', ui-monospace, monospace">
+<svg style="width:100%;height:auto" viewBox="0 0 720 290" width="100%" role="img" aria-label="What the MoU settles now and what it defers" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono Variable', ui-monospace, monospace">
 <text x="20" y="26" fill="#5eead4" font-size="17">The 14-point MoU: settled now, deferred</text>
 <line x1="360" y1="48" x2="360" y2="230" stroke="#8b909b" stroke-opacity="0.35" stroke-width="1"/>
 <text x="40" y="68" fill="#5eead4" font-size="14">Settled now</text>
@@ -40,14 +40,14 @@ The market relief rests on one fact: the route that carries about 20% of world e
 </svg>
 </figure>
 
-For the specialists, this is not peace. The Stimson Center and the Atlantic Council underline that the MoU resolves neither the nuclear file, nor the missiles, nor Iranian support for regional militias, that bilateral relations are not restored and that nothing substantial is secured. The most awkward reminder is that Trump claims to have ended a war he himself started.
+Analysts at the Stimson Center and the Atlantic Council point out how much remains unresolved. The parties still disagree over Iran’s nuclear programme, its missiles and its support for regional militias. Diplomatic relations remain suspended. Trump now claims credit for ending a war he helped start.
 
-## The imbalance of concessions
+## The concessions on each side
 
-The detail circulating, relayed notably by Washington Post journalist Aaron Blake and cross-checked by Axios and Fortune, shows a very asymmetric exchange. On the US side: ceasefire, lifting of the naval blockade, withdrawal of forces within 30 days, reconstruction funding, a commitment to lift "all types of sanctions", waivers for oil exports, and asset unfreezing. On the Iranian side, two lines: return Hormuz traffic to its pre-war level, under Iranian arrangements, and "reiterate" that it will not seek the weapon. Concrete and irreversible on one side; on the other, the restoration of a strait that Tehran itself had closed, and the repetition of a promise it was already making.
+Accounts by Washington Post journalist Aaron Blake, Axios and Fortune suggest Washington offered far more than Tehran. Alongside the ceasefire, the US commitments included lifting the naval blockade, withdrawing forces within 30 days, backing reconstruction, lifting "all types of sanctions", granting waivers for oil exports and releasing frozen assets. Iran would restore pre-war traffic through Hormuz on its own terms and "reiterate" its pledge to refrain from seeking a nuclear weapon. Tehran had itself closed the strait and had already made that pledge.
 
 <figure>
-<svg viewBox="0 0 720 340" width="100%" role="img" aria-label="US concessions versus Iranian concessions in the MoU" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono Variable', ui-monospace, monospace">
+<svg style="width:100%;height:auto" viewBox="0 0 720 340" width="100%" role="img" aria-label="US concessions versus Iranian concessions in the MoU" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono Variable', ui-monospace, monospace">
 <text x="20" y="26" fill="#5eead4" font-size="17">A one-way exchange: who concedes what</text>
 <line x1="360" y1="48" x2="360" y2="280" stroke="#8b909b" stroke-opacity="0.35" stroke-width="1"/>
 <text x="40" y="68" fill="#ff4d87" font-size="14">What Washington gives (7)</text>
@@ -72,20 +72,20 @@ The detail circulating, relayed notably by Washington Post journalist Aaron Blak
 </svg>
 </figure>
 
-On the money, caution with the big numbers. The reconstruction fund is announced at around $300bn, but Vice President Vance asserts it would be funded by a "Gulf coalition", not by Washington, and conditioned on compliance with nuclear commitments. The asset unfreezing, for its part, is counted in tens of billions, not hundreds: the draft reported by the Mehr agency mentions $24bn over the 60 days of negotiation, a figure Washington calls "completely false", drawn from a total stock estimated at around a hundred billion of which only a fraction is liquid, on the order of $30 to $50bn per the JCPOA precedent. The defensible order of magnitude is therefore a potential financial benefit north of $300bn, spread out and conditional, not an immediate transfer of 600.
+Vice President Vance said a "Gulf coalition" would finance the proposed $300bn reconstruction fund and that Iran would first have to meet its nuclear commitments. A separate proposal concerns Iran’s frozen assets. A draft cited by the Mehr news agency envisaged releasing $24bn over the 60 days of negotiations, a figure Washington called "completely false". Estimates put the total frozen at around a hundred billion dollars. The precedent of the JCPOA suggests that only $30 to $50bn may be liquid. Iran could eventually benefit by more than $300bn if the various conditions are met. An immediate transfer of $600bn looks implausible.
 
-## Why it destabilises
+## Iran’s leverage over shipping
 
-The strategic problem is simple to state: the deal validates the leverage Iran seized by force. Reopening a strait that was free before the war, lifting its own blockade and unfreezing assets, is to reward the energy hostage-taking. The strait's free passage lasts only 60 days anyway: the chief Iranian negotiator has already warned that Tehran will then collect fees on traffic, and called the MoU a failure for Washington. Tehran, whose leadership has become even more opaque after the death of its chiefs, believes it has won the standoff, and intelligence assessments cited by CNN indicate a resumption of drone production and military reconstruction, while the stock of more than 440 kg of enriched uranium remains beyond any control, deferred to the final agreement.
+Before the war, ships enjoyed free passage through Hormuz. Tehran has turned that freedom into a bargaining chip. The chief Iranian negotiator has called the deal a failure for Washington and warned that Iran will charge ships to use the strait after 60 days. The deaths of senior Iranian leaders have made it harder to judge who now makes decisions in Tehran. Intelligence assessments cited by CNN suggest Iran has resumed drone production and begun rebuilding its military. Negotiators still have to agree how to account for more than 440 kg of enriched uranium.
 
-Second shockwave: Israel was kept out of the negotiations, conducted via Qatar. Netanyahu was caught off guard, and Trump criticised him publicly after an Israeli strike on Beirut, while Israel-Hezbollah fighting continues in Lebanon, whose inclusion in the ceasefire is itself contested. A major ally sidelined and displeased is the risk of a unilateral action that would blow up the 60 days. Finally, tolerating Iranian enrichment creates a proliferation precedent that worries the Gulf capitals.
+Israel had no seat at the talks conducted through Qatar. The deal caught Netanyahu by surprise, and Trump publicly criticised him after an Israeli strike on Beirut. Fighting between Israel and Hezbollah continues in Lebanon, where the two sides dispute whether the ceasefire applies. A unilateral Israeli strike could derail the 60 days of negotiations. Gulf governments also worry about the precedent Washington would set by accepting Iranian enrichment.
 
 ## The political crisis brewing in Washington
 
-This is perhaps where the deal is most explosive. It fractures Trump's own camp. Republican hawks, Ted Cruz, Lindsey Graham, Roger Wicker, Thom Tillis, and former adviser John Bolton, judge the agreement weaker than the 2015 JCPOA, the very one Trump had denounced. A White House confidant speaks of a "low-rent humiliation". Facing them, the wing hostile to endless wars and candidates worried about gasoline prices ahead of the midterms mostly want out.
+Republican hawks including Ted Cruz, Lindsey Graham, Roger Wicker, Thom Tillis and former adviser John Bolton consider the agreement weaker than the 2015 JCPOA that Trump himself denounced. One White House confidant called it a "low-rent humiliation". Other Republicans want to end a long war, a priority they share with candidates worried about petrol prices ahead of the midterms.
 
 <figure>
-<svg viewBox="0 0 720 280" width="100%" role="img" aria-label="The fracture of the Republican camp over the Iran deal" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono Variable', ui-monospace, monospace">
+<svg style="width:100%;height:auto" viewBox="0 0 720 280" width="100%" role="img" aria-label="The fracture of the Republican camp over the Iran deal" xmlns="http://www.w3.org/2000/svg" font-family="'JetBrains Mono Variable', ui-monospace, monospace">
 <text x="20" y="26" fill="#5eead4" font-size="17">A Republican camp fractured over the deal</text>
 <rect x="20" y="46" width="215" height="150" rx="8" fill="none" stroke="#ff4d87" stroke-opacity="0.6"/>
 <text x="34" y="72" fill="#ff4d87" font-size="14">Hawks: against</text>
@@ -116,11 +116,11 @@ This is perhaps where the deal is most explosive. It fractures Trump's own camp.
 </svg>
 </figure>
 
-Three fault lines make the situation politically unstable. The narrative first: Trump launched the war to dismantle the Iranian nuclear programme, and he exits by authorising it at a low level, which frontally contradicts Pete Hegseth and the casus belli. The cost next: an unpopular war, at least $29bn and 13 US service members killed, to reopen a route that was already open. The method finally: Congress discovered the text as it was already circulating abroad, and the Senate advanced a war-powers measure. With a falling approval rating and midterms approaching, Trump is in a classic bind: a majority of Americans reject the war, but the price of exiting it, money and enrichment for Tehran, is precisely what his own hawkish base will not forgive. The criticism has moreover spilled beyond his camp: Senate Democratic leader Chuck Schumer judges that Iran won on nearly every one of the 14 points and that the country is worse off than before the war. Trump, for his part, added that he found it acceptable for Iran to keep some ballistic missiles, and warned that absent a final agreement within 60 days, they would go back to bombing.
+Trump went to war to dismantle Iran’s nuclear programme. Accepting limited enrichment would contradict both that goal and Pete Hegseth’s public position. The war has cost at least $29bn and the lives of 13 US service members. One result is a deal to reopen a shipping route that was open before the fighting. Members of Congress first saw the text when it was already circulating abroad, and the Senate advanced a measure on presidential war powers. As his approval rating falls ahead of the midterms, Trump faces a public largely opposed to the war and Republican hawks angry at the prospect of giving Tehran access to funds and allowing it to enrich uranium. Senate Democratic leader Chuck Schumer said Iran had won on nearly all 14 points and the US was worse off than before the war. Trump said he could accept Iran keeping some ballistic missiles. He also warned that bombing would resume if the parties failed to reach a final agreement in 60 days.
 
-## The strategic balance sheet
+## The next 60 days
 
-This memorandum stops the fire, and that is real. But it settles none of the causes of the conflict, it enshrines Iran's strategic gain, it cracks the axis with Israel, and it opens trench warfare in a US political class critical on both flanks, six months from the midterms. The destabilisation is therefore not a paradox: a ceasefire that distributes rewards without closing anything leaves all the tensions active, simply displaced from the battlefield to the negotiating table and Congress. Now signed and in force, the agreement opens a 60-day countdown: the delegations' meeting on Friday in Switzerland is to launch the nuclear talks, but a unilateral Israeli strike, the reinstatement of Hormuz fees or a deadlock on uranium would be enough to reignite everything. Oil fell 5%. The risk, for its part, only changed address.
+The ceasefire gives negotiators 60 days to resolve disputes over uranium and shipping while Trump faces criticism from both parties ahead of the midterms. The two delegations were due to open nuclear talks in Switzerland on Friday. A unilateral Israeli strike, renewed fees at Hormuz or a deadlock over enrichment could each unravel the deal. The 5% fall in oil prices shows how much traders welcomed the prospect of peace. Iran’s leverage over the strait will matter long after those first cargoes pass through.
 
 ## Sources
 

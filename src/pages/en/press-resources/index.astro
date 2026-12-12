@@ -1,12 +1,19 @@
 ---
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import { englishSeries } from '../../../lib/signal-series-en.ts';
 import { buildSignalHistorySurface } from '../../../lib/signal-history.ts';
 import { getCollection } from 'astro:content';
 import { pressInvestigations } from '../../../config/press-investigations.ts';
+import { latestWeeklyEdition, weeklyPackageRoot } from '../../../config/weekly-editions.ts';
+import { englishWeeklyEditions } from '../../../config/weekly-editions-en.ts';
+import { buildWeeklyCitationText, weeklyChartDimensions } from '../../../lib/weekly-package.ts';
 import PressInvestigationPackages from '../../../components/PressInvestigationPackages.astro';
 const citationDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Europe/Paris' });
 
 const analyses = await getCollection('postsEn', ({ data }) => !data.draft);
+const weekly = latestWeeklyEdition(englishWeeklyEditions(analyses));
+const weeklyRoot = weeklyPackageRoot(weekly);
+const weeklyChart = weeklyChartDimensions(weekly);
 const investigations = pressInvestigations.map((resource) => {
   const { id } = resource;
   const entry = analyses.find((post) => post.id === id);
@@ -14,7 +21,7 @@ const investigations = pressInvestigations.map((resource) => {
   return { ...entry, resource };
 });
 
-const history = buildSignalHistorySurface();
+const instruments = buildSignalHistorySurface().instruments.map(englishSeries);
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const pageUrl = `${SITE}/en/press-resources/`;
 const jsonLd = {
@@ -29,7 +36,7 @@ const jsonLd = {
   license: 'https://creativecommons.org/licenses/by/4.0/',
   mainEntity: {
     '@type': 'ItemList',
-    itemListElement: [...history.instruments.map((series) => ({ name: series.name, url: series.page })),
+    itemListElement: [...instruments.map((series) => ({ name: series.name, url: series.page })),
       ...investigations.map((entry) => ({ name: entry.data.title, url: `${SITE}/en/analysis/${entry.id}/` })),
     ].map((resource, index) => ({
       '@type': 'ListItem',
@@ -79,6 +86,28 @@ const jsonLd = {
       </div>
     </section>
 
+    <section class="press-section split" aria-labelledby="weekly-title">
+      <div class="info-card">
+        <p class="mono-label glow">// <a href="/en/weekly/">l0g Weekly</a> · Issue {weekly.issue}</p>
+        <h2 id="weekly-title"><a href={`${weeklyRoot}/`}>{weekly.title}</a></h2>
+        <p>{weekly.description}</p>
+        <p class="citation">{buildWeeklyCitationText(weekly)}</p>
+      </div>
+      <div class="info-card">
+        <img src={`${weeklyRoot}/chart.svg`} alt={`${weekly.chart.title}. ${weekly.chart.subtitle}`} width={weeklyChart.width} height={weeklyChart.height} loading="lazy" decoding="async" />
+        <p>{weekly.chart.note}</p>
+        <nav class="format-links" aria-label="This week’s links and downloads">
+          <a href={weekly.analysis.href}>Cover story</a>
+          <a href={`${weeklyRoot}/chart.svg`} download>SVG</a>
+          <a href={`${weeklyRoot}/data.csv`} download>CSV</a>
+          <a href={`${weeklyRoot}/citation.txt`}>Citation</a>
+          <a href={`${weeklyRoot}/linkedin.txt`}>LinkedIn</a>
+          <a href={`${weeklyRoot}/thread-x.txt`}>X thread</a>
+          <a href={`${weeklyRoot}/`}>Full issue</a>
+        </nav>
+      </div>
+    </section>
+
     <PressInvestigationPackages locale="en" />
 
     <section class="press-section" id="investigations">
@@ -113,7 +142,7 @@ const jsonLd = {
       <p class="mono-label glow">// recurring series</p>
       <h2>Chart, data, method and citation.</h2>
       <div class="resource-grid">
-        {history.instruments.map((series) => {
+        {instruments.map((series) => {
           const embed = `<figure>\n  <img src="${series.downloads.svg}" alt="${series.name}" width="1200" height="630">\n  <figcaption>Source: l0g.fr, ${series.citationName}, CC BY 4.0.</figcaption>\n</figure>`;
           return (
             <section class="resource-card">

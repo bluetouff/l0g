@@ -90,3 +90,24 @@ export function buildSignalChartSnapshot(
 
   return { start: safeStart, end: safeEnd, series: visibleSeries, moves, counts, strongest };
 }
+
+/** One version for the first render and subsequent browser date selections. */
+export function englishChartSummary(snapshot: SignalChartSnapshot) {
+  const { counts, strongest } = snapshot;
+  const comparable = counts.up + counts.down + counts.flat;
+  const movement = comparable
+    ? `${counts.up} rose, ${counts.down} fell and ${counts.flat} stayed within half a point of their starting value.`
+    : 'No series has comparable readings for this period.';
+  const largest = strongest?.delta != null && strongest.delta !== 0
+    ? ` The biggest move was in ${strongest.name} (${strongest.delta > 0 ? '+' : ''}${Number(strongest.delta.toFixed(1))} ${Math.abs(strongest.delta) === 1 ? 'point' : 'points'}).`
+    : '';
+  const missing = counts.missing && comparable
+    ? ` A like-for-like comparison is unavailable for ${counts.missing} ${counts.missing === 1 ? 'indicator' : 'indicators'}.`
+    : '';
+  return movement + largest + missing;
+}
+
+export function englishChartPeriod(start: number, end: number) {
+  const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+  return `${date.format(start)} to ${date.format(end)} (UTC). We compare the latest reading with the last one published at or before the start of the period.`;
+}

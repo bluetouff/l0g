@@ -1,7 +1,7 @@
 ---
 import type { GlossaryReferencePage } from '../config/glossary-reference-fr.ts';
 import TreasuryBuybackMechanism from './TreasuryBuybackMechanism.astro';
-interface Props { reference: GlossaryReferencePage; lang?: 'fr' | 'en' }
+interface Props { reference: GlossaryReferencePage; lang?: 'fr' | 'en'; heading?: string }
 const { reference, lang = 'fr' } = Astro.props;
 const fr = lang === 'fr';
 const groups = [
@@ -12,7 +12,7 @@ const groups = [
 ---
 <section class="term-reference" aria-labelledby="reference-title">
   <p class="eyebrow">{fr ? 'FICHE DE RÉFÉRENCE' : 'REFERENCE PAGE'} · <time datetime={reference.updatedIso}>{reference.updatedIso}</time></p>
-  <h2 id="reference-title">{fr ? 'Lire une opération de rachat' : 'Reading a buyback operation'}</h2>
+  <h2 id="reference-title">{Astro.props.heading ?? (fr ? 'Lire une opération de rachat' : 'Reading a buyback operation')}</h2>
   <p class="standfirst">{reference.standfirst}</p>
   <aside class="dated-fact"><h3>{reference.datedFact.label}</h3><p>{reference.datedFact.text}</p><a href={reference.datedFact.sourceHref}>{fr ? 'Source primaire' : 'Primary source'}</a></aside>
   <div class="reference-body">

@@ -1,15 +1,17 @@
 ---
 import {
-  buildSignalChartSnapshot,
+  buildSignalChartSnapshot, englishChartSummary, englishChartPeriod,
   SIGNAL_CHART_DAY_MS,
   type SignalChartSeries,
 } from '../lib/signal-chart.ts';
 
 interface Props {
   series: SignalChartSeries[];
+  english?: boolean;
 }
 
-const { series } = Astro.props;
+const { series, english = false } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
 const width = 920;
 const height = 360;
 const padX = 50;
@@ -23,42 +25,42 @@ const snapshot = buildSignalChartSnapshot(series, start, absoluteEnd);
 const xFor = (date: string) => padX + Math.max(0, Math.min(1, (Date.parse(date) - start) / Math.max(1, absoluteEnd - start))) * (width - padX * 2);
 const yFor = (value: number) => height - padBottom - (value / 100) * (height - padTop - padBottom);
 const payload = JSON.stringify(series);
-const formatDate = (value: number) => new Intl.DateTimeFormat('fr-FR', { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(value));
+const formatDate = (value: number) => new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(value));
 const plural = (count: number, singular: string, pluralForm: string) => `${count} ${count === 1 ? singular : pluralForm}`;
 const strongest = snapshot.strongest;
 const strongestText = strongest?.delta != null
   ? ` Plus fort mouvement : ${strongest.name}, ${strongest.delta > 0 ? '+' : ''}${strongest.delta.toFixed(1).replace('.0', '')} points.`
   : '';
-const summaryText = `Depuis sept jours : ${plural(snapshot.counts.up, 'score monte', 'scores montent')}, ${plural(snapshot.counts.down, 'baisse', 'baissent')}, ${plural(snapshot.counts.flat, 'reste stable', 'restent stables')}.${strongestText}`;
+const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours : ${plural(snapshot.counts.up, 'score monte', 'scores montent')}, ${plural(snapshot.counts.down, 'baisse', 'baissent')}, ${plural(snapshot.counts.flat, 'reste stable', 'restent stables')}.${strongestText}`;
 ---
 
 <div class="signal-chart" data-signal-history-chart>
   <span data-chart-data hidden>{payload}</span>
 
-  <p class="chart-answer" data-chart-summary aria-live="polite">{summaryText}</p>
+  <p class="chart-answer" data-chart-summary aria-live="polite">{english && !allTimes.length ? 'No data available.' : summaryText}</p>
 
   <div class="chart-toolbar">
-    <div class="window-buttons" aria-label="Période du graphique">
+    <div class="window-buttons" aria-label={t('Période du graphique', 'Chart period')}>
       <button type="button" data-window="1" aria-pressed="false">24 h</button>
-      <button type="button" class="is-active" data-window="7" aria-pressed="true">7 j</button>
-      <button type="button" data-window="30" aria-pressed="false">30 j</button>
-      <button type="button" data-window="free" aria-pressed="false">libre</button>
+      <button type="button" class="is-active" data-window="7" aria-pressed="true">{t('7 j', '7 days')}</button>
+      <button type="button" data-window="30" aria-pressed="false">{t('30 j', '30 days')}</button>
+      <button type="button" data-window="free" aria-pressed="false">{t('libre', 'Custom')}</button>
     </div>
-    <p class="chart-hint">Cliquez une série pour l’isoler</p>
+    <p class="chart-hint">{t('Cliquez une série pour l’isoler', 'Select a series to view it on its own')}</p>
   </div>
 
   <div class="free-range" data-free-range hidden>
-    <label>Du <input type="date" data-range-start /></label>
-    <label>au <input type="date" data-range-end /></label>
-    <button type="button" data-range-apply>Afficher</button>
+    <label>{t('Du ', 'From ')}<input type="date" data-range-start /></label>
+    <label>{t('au ', 'To ')}<input type="date" data-range-end /></label>
+    <button type="button" data-range-apply>{t('Afficher', 'Apply')}</button>
   </div>
 
   <p class="chart-subtitle" data-chart-subtitle>
-    Fenêtre du {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(start))} au {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(absoluteEnd))}. La comparaison prend le dernier point publié au plus tard au début de la période.
+    {english ? (allTimes.length ? englishChartPeriod(start, absoluteEnd) : '') : <>Fenêtre du {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(start))} au {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(absoluteEnd))}. La comparaison prend le dernier point publié au plus tard au début de la période.</>}
   </p>
 
   <div class="chart-shell">
-    <svg data-chart-plot viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Historique quotidien comparé des cinq signaux de risque l0g, de 0 à 100">
+    <svg data-chart-plot viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t('Historique quotidien comparé des cinq signaux de risque l0g, de 0 à 100', 'Daily readings for the five l0g risk indicators on a scale of 0 to 100')}>
       <defs>
         <linearGradient id="series-chart-bg" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stop-color="#ff4d87" stop-opacity=".08" />
@@ -113,7 +115,7 @@ const summaryText = `Depuis sept jours : ${plural(snapshot.counts.up, 'score mon
     </div>
   </div>
 
-  <div class="chart-legend" aria-label="Séries affichées">
+  <div class="chart-legend" aria-label={t('Séries affichées', 'Visible series')}>
     {series.map((item) => (
       <button type="button" data-series-toggle={item.key} aria-pressed="false" style={`--series-color: ${item.color}`}>
         <svg viewBox="0 0 30 8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke={item.color} stroke-width="2.8" stroke-dasharray={item.dashPattern} /></svg>
@@ -122,10 +124,10 @@ const summaryText = `Depuis sept jours : ${plural(snapshot.counts.up, 'score mon
     ))}
   </div>
 
-  <div class="evidence-legend" aria-label="Niveaux de preuve">
-    <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="var(--color-surface)" stroke="currentColor" stroke-width="1.5" /></svg>historique opérationnel</span>
-    <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="currentColor" /></svg>archive attestée</span>
-    <span><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" rx="1" fill="currentColor" /></svg>point courant</span>
+  <div class="evidence-legend" aria-label={t('Niveaux de preuve', 'Data sources')}>
+    <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="var(--color-surface)" stroke="currentColor" stroke-width="1.5" /></svg>{t('historique opérationnel', 'operational log')}</span>
+    <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="currentColor" /></svg>{t('archive attestée', 'attested archive')}</span>
+    <span><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" rx="1" fill="currentColor" /></svg>{t('point courant', 'current snapshot')}</span>
   </div>
 </div>
 

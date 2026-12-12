@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 398" style="width:100%;height:auto" role="img" aria-labelledby="traces05-en-2-title traces05-en-2-desc" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="480" height="398" fill="#0b0d10"/>
+<title id="traces05-en-2-title">Four copies, one deletion</title>
+<desc id="traces05-en-2-desc">Fictional example. After deletion only from the live database, the profile remains in the test copy, export and backup. An unfiltered restore brings the profile back. These states illustrate a mechanism using no real personal data.</desc>
+<rect x="0" y="0" width="480" height="398" fill="#0c0e10"/>
+<text x="20" y="32" font-size="23" fill="#f0f4fa" font-weight="500" text-anchor="start">Four copies, one deletion</text>
+<text x="20" y="62" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Fictional example · one profile’s status</text>
+<text x="20" y="114" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Live database</text>
+<text x="460" y="114" font-size="22" fill="#72e5df" font-weight="400" text-anchor="end">Removed</text>
+<line x1="20" y1="133" x2="460" y2="133" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="169" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Test copy</text>
+<text x="460" y="169" font-size="22" fill="#f2c875" font-weight="400" text-anchor="end">Present</text>
+<line x1="20" y1="188" x2="460" y2="188" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="224" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Export</text>
+<text x="460" y="224" font-size="22" fill="#f2c875" font-weight="400" text-anchor="end">Present</text>
+<line x1="20" y1="243" x2="460" y2="243" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="279" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Backup</text>
+<text x="460" y="279" font-size="22" fill="#f2c875" font-weight="400" text-anchor="end">Present</text>
+<line x1="20" y1="298" x2="460" y2="298" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="341" font-size="22" fill="#72e5df" font-weight="500" text-anchor="start">Restore without filtering</text>
+<text x="20" y="375" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">→ The profile returns to the database</text>
+</svg>

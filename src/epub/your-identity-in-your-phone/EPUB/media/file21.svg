@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 360 1080" width="100%" role="img" aria-labelledby="receipt-en-title receipt-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
+<title id="receipt-en-title">THE RECEIPT FOR YOUR IDENTITY</title>
+<desc id="receipt-en-desc">The future EUDI log must record the service, the data requested and presented and the reason for failure, then feed a dashboard for erasure requests and reporting.</desc>
+<rect x="1" y="1" width="358" height="1078" rx="16" fill="#0c0d10" stroke="#2b3038"/>
+<text x="18" y="38" fill="#f5f6f8" font-size="13.5" font-weight="700">THE RECEIPT FOR</text>
+<text x="18" y="58" fill="#f5f6f8" font-size="13.5" font-weight="700">YOUR IDENTITY</text>
+<text x="18" y="82" fill="#8b909b" font-size="8.6">Minimum log required by the EUDI framework</text>
+
+<rect x="26" y="112" width="308" height="650" rx="14" fill="#f5f6f8" stroke="#5eead4"/>
+<text x="46" y="148" fill="#0c0d10" font-size="11" font-weight="700">EUDI TRANSACTION</text>
+<line x1="46" y1="164" x2="314" y2="164" stroke="#c7cbd3"/>
+
+<text x="46" y="198" fill="#4d5461" font-size="8.7">STATUS</text>
+<text x="46" y="222" fill="#c81e63" font-size="10.2" font-weight="700">NOT COMPLETED</text>
+
+<text x="46" y="260" fill="#4d5461" font-size="8.7">DATE AND TIME</text>
+<text x="46" y="284" fill="#0c0d10" font-size="9.8">transaction timestamp</text>
+
+<text x="46" y="322" fill="#4d5461" font-size="8.7">REQUESTING SERVICE</text>
+<text x="46" y="346" fill="#0c0d10" font-size="9.8">name and contact details</text>
+<text x="46" y="368" fill="#0c0d10" font-size="9.8">unique identifier and Member State</text>
+
+<text x="46" y="406" fill="#4d5461" font-size="8.7">DATA REQUESTED</text>
+<text x="46" y="430" fill="#0c0d10" font-size="9.8">types of attributes requested</text>
+
+<text x="46" y="468" fill="#4d5461" font-size="8.7">DATA PRESENTED</text>
+<text x="46" y="492" fill="#0c0d10" font-size="9.8">types of attributes disclosed</text>
+
+<text x="46" y="530" fill="#4d5461" font-size="8.7">REASON FOR FAILURE</text>
+<rect x="44" y="546" width="272" height="80" rx="9" fill="#fff5f7" stroke="#c81e63"/>
+<text x="58" y="574" fill="#7f123f" font-size="9.2">technical or functional reason</text>
+<text x="58" y="596" fill="#7f123f" font-size="9.2">for the incomplete transaction</text>
+
+<line x1="46" y1="650" x2="314" y2="650" stroke="#c7cbd3"/>
+<text x="46" y="684" fill="#4d5461" font-size="8.7">LOG SAFEGUARDS</text>
+<text x="46" y="708" fill="#0f766e" font-size="9.5">integrity, authenticity, confidentiality</text>
+<text x="46" y="732" fill="#4d5461" font-size="8.5">Provider access: prior consent required</text>
+
+<path d="M180 762 V804" stroke="#5eead4" stroke-width="2"/>
+<path d="M174 796 L180 806 L186 796" fill="#5eead4"/>
+
+<rect x="22" y="812" width="316" height="190" rx="14" fill="#10211f" stroke="#5eead4"/>
+<text x="38" y="842" fill="#5eead4" font-size="10.5" font-weight="700">COMMON DASHBOARD</text>
+<text x="38" y="874" fill="#f5f6f8" font-size="9.6">View services and exchanged data</text>
+<text x="38" y="902" fill="#f5f6f8" font-size="9.6">Request erasure of personal data</text>
+<text x="38" y="930" fill="#f5f6f8" font-size="9.6">Report a suspicious request</text>
+<text x="38" y="958" fill="#aeb4bf" font-size="8.7">A trace may help prove the incident</text>
+<text x="38" y="980" fill="#aeb4bf" font-size="8.7">It does not itself trigger compensation</text>
+
+<text x="180" y="1040" text-anchor="middle" fill="#f5b13d" font-size="9.2" font-weight="700">EVIDENCE COMES BEFORE REMEDY</text>
+</svg>

@@ -13,11 +13,11 @@ draft: false
 
 *The 10-K is the most complete document available on a U.S.-listed company, and the most intimidating one. Dozens or hundreds of standardized pages, much of them legal boilerplate. The skill is not to read everything. It is to know where the signal hides: risk factors that changed year over year, management’s discussion, and the footnotes to the accounts. This guide gives the map and the reading order.*
 
-Start with the definition. Form 10-K is the annual report a listed company files with the [SEC](/glossaire/#sec) under the Securities Exchange Act. In a standardized format, it brings together the business description, risks, audited financial statements and management’s analysis. Its standardization is its strength: it lets you compare a company with itself over time, and with its peers.
+Start with the definition. Form 10-K is the annual report a listed company files with the [SEC](/en/glossary/sec/) under the Securities Exchange Act. In a standardized format, it brings together the business description, risks, audited financial statements and management’s analysis. Its standardization is its strength: it lets you compare a company with itself over time, and with its peers.
 
 ## When it lands, and for whom
 
-The 10-K is filed on [EDGAR](/glossaire/#edgar) within a deadline that depends on company size, measured by public float. Large accelerated filers, with a public float of at least **$700 million**, have **60 days** after fiscal year-end. Accelerated filers, between **$75 million and $700 million**, have **75 days**. Others have **90 days**. That calendar determines when information arrives, and therefore when to read it.
+The 10-K is filed on [EDGAR](/en/glossary/edgar/) within a deadline that depends on company size, measured by public float. Large accelerated filers, with a public float of at least **$700 million**, have **60 days** after fiscal year-end. Accelerated filers, between **$75 million and $700 million**, have **75 days**. Others have **90 days**. That calendar determines when information arrives, and therefore when to read it.
 
 ## The map of the document
 

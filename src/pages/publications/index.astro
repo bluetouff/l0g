@@ -1,4 +1,5 @@
 ---
+import { SITE_URL } from '../../config/entities.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import SupportCard from '../../components/SupportCard.astro';
@@ -18,11 +19,11 @@ const isFirst = page.currentPage === 1;
   description={isFirst
     ? 'Les essais et enquêtes l0g réunis en éditions numériques gratuites, structurées et vérifiables.'
     : `Catalogue des publications numériques l0g, page ${page.currentPage} sur ${page.totalPages}. Essais et enquêtes gratuits en EPUB, avec leurs sources et références.`}
-  alternateLinks={isFirst ? [
-    { hreflang: 'fr', href: 'https://l0g.fr/publications/' },
-    { hreflang: 'en', href: 'https://l0g.fr/en/publications/' },
-    { hreflang: 'x-default', href: 'https://l0g.fr/publications/' },
-  ] : []}
+  alternateLinks={[
+    { hreflang: 'fr', href: `${SITE_URL}${publicationPageHref('fr', page.currentPage)}` },
+    { hreflang: 'en', href: `${SITE_URL}${publicationPageHref('en', page.currentPage)}` },
+    { hreflang: 'x-default', href: `${SITE_URL}${publicationPageHref('fr', page.currentPage)}` },
+  ]}
   ogImage="/og/catalogue/publications-fr-v1.jpg"
   ogImageAlt="Les enquêtes l0g en livres. Le catalogue des éditions EPUB, illustré par une bibliothèque de verre sombre et des liens de sources cyan et rose."
 >

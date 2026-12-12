@@ -1,7 +1,7 @@
 ---
-title: "Reading a bank stress test: DFAST, CCAR and the stress buffer"
-description: "A reference guide to reading the Fed's annual bank stress test: the difference between DFAST and CCAR, the tailor-made apocalypse scenario, the mechanics that project losses, revenues and the capital ratio over nine quarters, the Stress Capital Buffer that follows and sets each bank's room for buybacks, and the limits of the exercise, starting with its blind spot on liquidity runs. With the 2026 test as the thread."
-summary: "Each year, the Federal Reserve puts the largest U.S. banks through a severe hypothetical recession and publishes whether they survive. The test has two parts: DFAST, the quantitative test of solvency under stress, and CCAR, which judges the ability to distribute capital. Its most important output is the Stress Capital Buffer, a firm-specific capital requirement that sets each bank's room for dividends and buybacks. Reading it requires understanding the scenario, the CET1 drawdown, the loss composition and the limits of the exercise, including its silence on the liquidity risk that actually killed Silicon Valley Bank."
+title: "How the Fed’s bank stress tests affect dividends and buybacks"
+description: "The Fed projects nine quarters of losses and revenues to assess how much capital banks could lose in a crisis. Follow the 2026 test from recession scenario to dividends and buybacks."
+summary: "The Federal Reserve uses a hypothetical recession to test the solvency of large U.S. banks. Learn how DFAST and CCAR fit together, how a fall in the CET1 capital ratio affects the Stress Capital Buffer and why a bank that passes can still face a run on deposits."
 pubDate: 2026-07-13T04:50:00+02:00
 updatedDate: 2026-07-13T04:50:00+02:00
 sourceGuide: "lire-un-stress-test-bancaire"
@@ -11,17 +11,17 @@ category: fed
 draft: false
 ---
 
-*Once a year, the Federal Reserve inflicts an imaginary apocalypse on the largest U.S. banks, a stock-market collapse, a jobless spike, a property crash, then publishes the verdict: who survives, and with how much capital. The stress test is the closest thing to an X-ray of bank soundness, and it concretely shapes how much each bank can return to shareholders. It is also a contested ritual, at once illuminating and misleading, because it measures one danger well and almost entirely ignores the one that, in reality, brings banks down. This guide explains how to read it, what it says and what it leaves out. The 2026 test serves as the illustration.*
+*Every year, the Federal Reserve estimates how much capital the largest U.S. banks would have left after a severe recession, a stock market crash and a property slump. The results help determine how much cash banks can return to shareholders. Why, then, might a bank that passes the test still end up in trouble? This guide uses the 2026 exercise to explain the risks the Fed models and the ones that can slip through.*
 
-## DFAST and CCAR: two names, one exercise
+## How DFAST and CCAR fit together
 
-The exercise carries two acronyms often confused, which in fact answer two distinct questions. [DFAST](/glossaire/dfast/), the Dodd-Frank Act Stress Test, is the quantitative part, born of the 2010 law: it asks about survival. Would the bank keep its capital above regulatory minimums if a severe recession struck? [CCAR](/glossaire/ccar/), the Comprehensive Capital Analysis and Review, is the capital-planning part: it asks about distribution. Can the bank pay dividends and buy back its shares while staying sound under stress? The first tests resilience, the second draws the consequences for capital policy.
+Two acronyms appear throughout the Fed’s publications. Each answers a different question. [DFAST](/en/glossary/dfast/), the Dodd-Frank Act Stress Test, is the quantitative part, born of the 2010 law: it asks about survival. Would the bank keep its capital above regulatory minimums if a severe recession struck? [CCAR](/en/glossary/ccar/), the Comprehensive Capital Analysis and Review, is the capital-planning part: it asks about distribution. Can the bank pay dividends and buy back its shares while staying sound under stress? The first tests resilience, the second draws the consequences for capital policy.
 
-The test covers only large banks, those above $100 billion in assets, sorted into categories by size and complexity. In 2026, thirty-two firms were subject to it. Smaller banks, such as the regionals, are exempt, a point that is not trivial, as we will see, because it is precisely there that some recent flaws have lodged, described in our [guide to reading a bank's soundness](/en/guides/read-bank-health/).
+The test covers only large banks, those above $100 billion in assets, sorted into categories by size and complexity. In 2026, thirty-two firms were subject to it. Smaller banks fall outside the test. Some recent failures have occurred among regional lenders, as our [guide to bank financial health](/en/guides/read-bank-health/) explains.
 
-## The scenario: a tailor-made apocalypse
+## The Fed’s severely adverse scenario
 
-The heart of the test is the "severely adverse" scenario, a chain of catastrophes the Fed designs itself each year and publishes in February. It does not claim to predict the next crisis, but to subject banks to a shock calibrated to hurt. The 2026 one illustrates the exercise well.
+Each February the Fed publishes a hypothetical sequence of shocks that it calls the “severely adverse” scenario. The exercise asks how much damage banks could withstand if several markets fell together. The 2026 scenario gives an idea of the scale of that test.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 300" role="img" aria-label="The severely adverse scenario of the 2026 stress test" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -48,11 +48,11 @@ The heart of the test is the "severely adverse" scenario, a chain of catastrophe
 <figcaption>A <strong>58%</strong> equity crash, a VIX at <strong>72</strong>, unemployment at <strong>10%</strong> and commercial real estate down <strong>39%</strong>: the scenario is a perfect storm, built to test balance sheets. Source: Federal Reserve.</figcaption>
 </figure>
 
-A baseline scenario, milder, serves as a comparison, and the Fed sometimes adds an exploratory element to probe an emerging risk. But it is the severely adverse scenario that makes the headline, because it is the one that sets capital. The fact that banks know it in advance is both a strength, transparency, and a weakness, the incentive to optimize to it, to which we will return.
+A milder baseline scenario provides a comparison, and the Fed sometimes adds an exploratory element to probe an emerging risk. But it is the severely adverse scenario that makes the headline, because it is the one that sets capital. The fact that banks know it in advance is both a strength, transparency, and a weakness, the incentive to optimize to it, to which we will return.
 
-## The mechanics: losses, revenues, capital
+## Projecting losses, revenues and capital
 
-Once the scenario is set, the Fed simulates, quarter by quarter over nine quarters, what it would do to each bank. On one side, it projects losses: loan defaults, trading write-downs, operational losses. On the other, it projects the revenue the bank would keep earning despite the crisis, [pre-provision net revenue](/glossaire/ppnr/) or PPNR, the first cushion absorbing losses. The difference, applied to equity, traces the path of the [CET1](/glossaire/cet1/) ratio throughout the shock.
+Once the scenario is set, the Fed simulates, quarter by quarter over nine quarters, what it would do to each bank. On one side, it projects losses: loan defaults, trading write-downs, operational losses. On the other, it projects the revenue the bank would keep earning despite the crisis, [pre-provision net revenue](/en/glossary/ppnr/) or PPNR, the first cushion absorbing losses. The difference, applied to equity, traces the path of the [CET1](/en/glossary/cet1/) ratio throughout the shock.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 290" role="img" aria-label="The 2026 stress test result: the drawdown of the capital ratio" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -77,23 +77,23 @@ Once the scenario is set, the Fed simulates, quarter by quarter over nine quarte
 <figcaption>The aggregate ratio falls from <strong>12.8% to 11.2%</strong> at its low, a 1.6-point drawdown, before recovering. It stays well above the <strong>4.5%</strong> minimum, despite about <strong>$625 billion</strong> of loan losses. All pass. Source: Federal Reserve.</figcaption>
 </figure>
 
-The 2026 result is reassuring on paper, as it is almost every year: the thirty-two banks pass, the aggregate ratio cedes only 1.6 points and stays far above the floor. But reading a stress test does not stop at that "pass." The real lesson lies elsewhere, in the figure the test produces for each bank that will constrain it all year.
+All thirty-two banks passed in 2026. Their aggregate capital ratio fell 1.6 percentage points and remained well above the minimum. For shareholders, the more useful figure is the capital buffer each bank must maintain over the following year.
 
-## The real point: the Stress Capital Buffer
+## How the Stress Capital Buffer works
 
-The test's most important output is not the binary verdict, it is the [Stress Capital Buffer](/glossaire/scb/). Its calculation is simple in principle: take the starting CET1 ratio, subtract the lowest point reached during the nine quarters of stress, and add the dividends planned over a year, with a 2.5% floor. The result becomes a firm-specific capital requirement, added to the bank's minimums.
+The projected decline in capital helps determine each bank’s [Stress Capital Buffer](/en/glossary/scb/). Its calculation is simple in principle: take the starting CET1 ratio, subtract the lowest point reached during the nine quarters of stress, and add the dividends planned over a year, with a 2.5% floor. The result becomes a firm-specific capital requirement, added to the bank's minimums.
 
 The stakes are large, because this buffer sets the bank's room to manoeuvre. The more a bank suffers in the scenario, the higher its buffer, and the less capital it has left to distribute in dividends and buybacks. The stress test is therefore no consequence-free exam: it fixes, bank by bank, how much capital each must retain rather than return. It is the channel through which a poor result is paid for in fewer buybacks, which explains the attention investors give it. In 2026, notably, the Fed froze the buffer requirements while finalizing a revision of its framework, a point worth dwelling on.
 
 ## The limits of the exercise
 
-A careful reader never takes a stress test at face value, because its limits matter as much as its results. The first is that it models the last war. Its scenarios draw on past crises, a 2008-style recession, and nothing guarantees the next shock will resemble them. The second is that the scenario is known in advance: banks can shape their balance sheets to look good in it, which improves the score without necessarily strengthening real resilience. The third is that it is a point-in-time snapshot, quickly outdated as portfolios shift.
+The test has several limitations. The first concerns the choice of shocks. Its scenarios draw on past crises, a 2008-style recession, and nothing guarantees the next shock will resemble them. The second is that the scenario is known in advance: banks can shape their balance sheets to look good in it, which improves the score without necessarily strengthening real resilience. The third is that it is a point-in-time snapshot, quickly outdated as portfolios shift.
 
-The fourth limit is the gravest, and it goes to the heart of the matter. The test measures solvency, the ability to absorb losses, but barely liquidity, the ability to honour sudden withdrawals. Yet it was a liquidity run, not a solvency shortfall, that killed Silicon Valley Bank in 2023, a bank that was not even subject to the test. The most common way banks fail, a deposit flight at the speed of an app, is precisely the one the stress test captures least. Passing the test is therefore no blank cheque, as several voices in the sector recalled at the very moment when regulation, with the framework revision and the lightening of Basel III, was loosening the capital constraint. A clean bill of solvency says nothing about vulnerability to a run.
+The fourth limitation matters most during a bank run. The test focuses on whether a bank can absorb losses. It says much less about how quickly the bank can raise cash to meet withdrawals. Yet it was a liquidity run, not a solvency shortfall, that killed Silicon Valley Bank in 2023, a bank that was not even subject to the test. The most common way banks fail, a deposit flight at the speed of an app, is precisely the one the stress test captures least. Passing the test is therefore no blank cheque, as several voices in the sector recalled at the very moment when regulation, with the framework revision and the lightening of Basel III, was loosening the capital constraint. A clean bill of solvency says nothing about vulnerability to a run.
 
 ## Reading the stress test in practice
 
-In practice, a few reflexes draw the real signal from a stress test. The calendar first: scenarios appear in February, results in June, and the resulting buffer applies thereafter. The number to isolate is not the collective "pass or fail," but the CET1 drawdown bank by bank, since a large drawdown betrays a high exposure to the scenario's losses. The resulting stress buffer says how much capital the bank must retain, hence its capacity to buy back shares. The loss composition reveals where the balance sheet is fragile, commercial real estate, credit cards, trading. And pre-provision revenue measures the cushion that absorbs the shock before capital.
+The Fed publishes scenarios in February and results in June. The new buffer applies later. Compare the decline in each bank’s CET1 ratio to see which balance sheets are most exposed. Look for the largest losses in commercial real estate, credit cards or trading. Revenue before provisions helps absorb those losses before they eat into capital. The resulting buffer determines how much capital the bank must retain and how much it can use for share buybacks.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 330" role="img" aria-label="How to read a bank stress test result" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -121,7 +121,7 @@ In practice, a few reflexes draw the real signal from a stress test. The calenda
 <figcaption>Five things outrank the binary verdict: the capital drawdown, the stress buffer it produces, the source of losses, the revenue cushion, and above all what the test does not see, <strong>the liquidity run</strong>. l0g reading.</figcaption>
 </figure>
 
-Above all, read the test for what it is, a solvency exam under a known scenario, not a guarantee of survival. It complements the grid of our [guide to bank soundness](/en/guides/read-bank-health/), which adds what the test neglects, liquidity, unrealized losses and deposit structure. The stress test says a bank would absorb a modeled recession. It does not say it would survive a panic of its own depositors, and it is that second question that history has shown to be the deadlier.
+A stress test tells you how a bank might weather the recession the Fed modelled. Our [guide to bank soundness](/en/guides/read-bank-health/) takes up the next question. If depositors rushed to withdraw their money, how much cash could the bank raise, and what losses would it incur selling assets?
 
 ## Sources and further reading
 
@@ -129,6 +129,6 @@ Above all, read the test for what it is, a solvency exam under a known scenario,
 - [Federal Reserve, 2026 stress test scenarios](https://www.federalreserve.gov/publications/2026-stress-test-scenarios.htm): equities -58%, VIX 72, unemployment 10%, commercial real estate -39%.
 - [Bank Policy Institute, "The 2026 Federal Reserve Stress Test Results: A Framework in Transition"](https://bpi.com/the-2026-federal-reserve-stress-test-results-a-framework-in-transition/): the framework revision and the frozen buffers.
 - Forbes (M. Rodriguez Valladares), "2026 Bank Stress-Test Results Are Not A Green Light For Lower Capital": the limits of the exercise.
-- l0g, [Q2 bank earnings, reading the risk](/posts/resultats-bancaires-t2-2026-lire-le-risque/) and [Commercial real estate and the refinancing wall](/posts/immobilier-commercial-mur-refinancement-2026-maillon-regional/).
+- l0g, [Q2 bank earnings, reading the risk](/en/analysis/q2-2026-bank-earnings-reading-the-risk/) and [Commercial real estate and the refinancing wall](/en/analysis/commercial-real-estate-refinancing-wall/).
 - Related guides: [Reading a bank's soundness](/en/guides/read-bank-health/) and [Reading CLOs and leveraged loans](/en/guides/read-clos-and-leveraged-loans/).
 </content>

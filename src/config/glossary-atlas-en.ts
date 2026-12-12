@@ -1,4 +1,4 @@
-// English translations of Atlas fiches (progressive rollout, pack by pack).
+import { shortDefinitionsEn } from './glossary-terms-en.ts';
 // Slugs mirror the French glossary entries in glossary.ts; links point to English siblings only.
 import type { GlossaryGraphLink, GlossaryKnowledgeGraph } from './glossary.ts';
 
@@ -6797,4 +6797,5 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
   {"slug": "incrementalite", "sigle": "Incrementality", "nom": "The additional effect caused by an intervention", "def": "The additional effect caused by an intervention compared with the outcome that would have occurred without it. In advertising, a sale attributed to a click might have happened without the campaign. Estimating the causal effect requires a credible comparison, often built through a randomized experiment.", "guide": "/en/analysis/amazon-ads-price-of-a-click/", "sectionTitle": "Digital economy", "accent": "var(--color-accent)", "robots": "noindex,follow", "atlas": {"articles": [{"label": "Amazon Ads and the FTC case", "href": "/en/analysis/amazon-ads-price-of-a-click/", "kind": "article"}], "sources": [{"label": "Gordon et al., 2019", "href": "https://www.kellogg.northwestern.edu/academics-research/research/detail/2019/a-comparison-of-approaches-to-advertising-measurement-evidence-from/", "kind": "source"}], "related": ["acos", "roas"]}},
 ];
 
-export const glossaryAtlasEnBySlug = new Map(glossaryAtlasEn.map((entry) => [entry.slug, entry]));
+export const glossaryEntriesEn = [...glossaryAtlasEn, ...shortDefinitionsEn];
+export const glossaryAtlasEnBySlug = new Map(glossaryEntriesEn.map((entry) => [entry.slug, entry]));

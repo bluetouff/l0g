@@ -1,0 +1,251 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import '../../../styles/backtests-page.css';
+import { serializeInlineScriptData } from '../../../lib/security.ts';
+import TrustBar from '../../../components/TrustBar.astro';
+import FreshnessBadge from '../../../components/FreshnessBadge.astro';
+import { datasetCreatorEntity } from '../../../config/entities.ts';
+import { buildSignalHistorySurface } from '../../../lib/signal-history.ts';
+
+import { englishSeries } from '../../../lib/signal-series-en.ts';
+
+const history = buildSignalHistorySurface();
+const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
+const observations = history.observations;
+const changes = history.levelChanges;
+const instruments = history.instruments.map(englishSeries).map((instrument) => {
+  const rows = observations.filter((row) => row.instrument === instrument.key);
+  const current = history.current[instrument.key];
+  return {
+    ...instrument,
+    observations: rows.length,
+    current,
+    changes: changes.filter((row) => row.instrument === instrument.key).length,
+  };
+});
+
+const trustItems = [
+  { label: 'point-in-time', href: '#contrat' },
+  { label: 'Series directory', href: '/en/series/' },
+  { label: 'CSV + NDJSON', href: '#exports' },
+  { label: 'hashes', href: '/api/v1/integrity.json' },
+  { label: 'Methods', href: '/en/methodology/' },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  '@id': `${site}/en/backtests/#dataset`,
+  name: 'l0g risk indicator history',
+  description:
+    'Point-in-time data for audits and backtesting, available in JSON, NDJSON and CSV.',
+  url: `${site}/en/backtests/`,
+  inLanguage: 'en',
+  isAccessibleForFree: true,
+  license: 'https://creativecommons.org/licenses/by/4.0/',
+  creator: datasetCreatorEntity,
+  distribution: [
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/json',
+      contentUrl: `${site}/api/v1/signals/history.json`,
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'application/x-ndjson',
+      contentUrl: `${site}/api/v1/signals/history.ndjson`,
+    },
+    {
+      '@type': 'DataDownload',
+      encodingFormat: 'text/csv',
+      contentUrl: `${site}/api/v1/signals/history.csv`,
+    },
+  ],
+};
+---
+
+<EnglishGuidesLayout
+  title="Backtesting l0g risk indicators"
+  description="Download historical observations, risk alerts and versioned series for backtesting in CSV, JSON and NDJSON formats."
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/backtests/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/backtests/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/backtests/', Astro.site).toString() },
+  ]}
+>
+  <div class="service-backtests">
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
+
+  <article class="bt-page rise" data-pagefind-body>
+    <section class="bt-hero">
+      <p class="mono-label glow">// backtests</p>
+      <h1 class="bt-title font-display glow">Try the indicators on historical data</h1>
+      <p class="bt-lede">
+        Did an indicator flag trouble before the market moved? Download the readings l0g recorded at the time and test the idea yourself. Each series has a name and a date so other readers can check and reproduce your results.
+      </p>
+      <TrustBar items={trustItems} ariaLabel="Data and methods" />
+    </section>
+
+    <section class="bt-section bt-split" id="contrat">
+      <div>
+        <p class="mono-label glow">// point-in-time records</p>
+        <p class="bt-p">
+          A fair test uses only information available on the date in question. Each record distinguishes the observation date (<code>observedAt</code>), the time the source published it (<code>sourcePublishedAt</code>), when l0g retrieved it (<code>retrievedAt</code>) and when we calculated the indicator (<code>computedAt</code>).
+        </p>
+        <p class="bt-p">
+          Use <code>observation</code> rows for your time series. A <code>level-change</code> row records an alert when an indicator crosses a threshold. You can audit the alert separately because it contains only part of the underlying observation.
+        </p>
+      </div>
+      <div class="bt-metrics">
+        <div>
+          <span>observations</span>
+          <strong>{history.coverage.observations}</strong>
+        </div>
+        <div>
+          <span>indicators</span>
+          <strong>{history.coverage.instruments.length}</strong>
+        </div>
+        <div>
+          <span>level changes</span>
+          <strong>{history.coverage.levelChanges}</strong>
+        </div>
+        <div>
+          <span>latest reading</span>
+          <strong class="date">
+            {history.coverage.lastObservedAt ? <FreshnessBadge locale="en" date={new Date(history.coverage.lastObservedAt)} compact /> : 'n/a'}
+          </strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="bt-section" aria-label="How data reaches the archive">
+      <p class="mono-label glow">// from source to backtest</p>
+      <svg class="bt-flow" viewBox="0 0 920 220" role="img" aria-label="Sources, snapshot, archive, backtest">
+        <defs>
+          <linearGradient id="btLine" x1="0" x2="1">
+            <stop offset="0" stop-color="#5eead4" />
+            <stop offset="1" stop-color="#ff4d87" />
+          </linearGradient>
+        </defs>
+        <rect x="20" y="34" width="180" height="106" rx="8" fill="rgba(94,234,212,.08)" stroke="#5eead4" />
+        <text x="42" y="70" fill="#e7fff9" font-size="17" font-family="monospace">sources</text>
+        <text x="42" y="102" fill="#9aa3af" font-size="13" font-family="monospace">FRED · ECB · CFTC</text>
+        <text x="42" y="124" fill="#9aa3af" font-size="13" font-family="monospace">Treasury · Massive</text>
+
+        <rect x="270" y="34" width="180" height="106" rx="8" fill="rgba(122,162,247,.08)" stroke="#7aa2f7" />
+        <text x="292" y="70" fill="#e7fff9" font-size="17" font-family="monospace">snapshot</text>
+        <text x="292" y="102" fill="#9aa3af" font-size="13" font-family="monospace">risk.json</text>
+        <text x="292" y="124" fill="#9aa3af" font-size="13" font-family="monospace">debt-risk.json</text>
+
+        <rect x="520" y="34" width="180" height="106" rx="8" fill="rgba(255,209,102,.08)" stroke="#ffd166" />
+        <text x="542" y="70" fill="#e7fff9" font-size="17" font-family="monospace">archive</text>
+        <text x="542" y="102" fill="#9aa3af" font-size="13" font-family="monospace">observations</text>
+        <text x="542" y="124" fill="#9aa3af" font-size="13" font-family="monospace">hash + dates</text>
+
+        <rect x="720" y="34" width="180" height="106" rx="8" fill="rgba(255,77,135,.08)" stroke="#ff4d87" />
+        <text x="742" y="70" fill="#e7fff9" font-size="17" font-family="monospace">backtest</text>
+        <text x="742" y="102" fill="#9aa3af" font-size="13" font-family="monospace">CSV · NDJSON</text>
+        <text x="742" y="124" fill="#9aa3af" font-size="13" font-family="monospace">public replay</text>
+
+        <path d="M 205 86 L 264 86" stroke="url(#btLine)" stroke-width="3" />
+        <path d="M 455 86 L 514 86" stroke="url(#btLine)" stroke-width="3" />
+        <path d="M 705 86 L 714 86" stroke="url(#btLine)" stroke-width="3" />
+        <path d="M 75 174 L 845 174" stroke="#2f3640" stroke-width="1" />
+        <circle cx="170" cy="174" r="5" fill="#5eead4" />
+        <circle cx="360" cy="174" r="5" fill="#7aa2f7" />
+        <circle cx="610" cy="174" r="5" fill="#ffd166" />
+        <circle cx="810" cy="174" r="5" fill="#ff4d87" />
+      </svg>
+    </section>
+
+    <section class="bt-section" id="exports">
+      <p class="mono-label glow">// exports</p>
+      <div class="bt-export-grid">
+        <a href="/api/v1/signals/history.json" class="bt-export">
+          <span>JSON</span>
+          <strong>/api/v1/signals/history.json</strong>
+          <em>Full archive with rules, coverage, observations and alerts</em>
+        </a>
+        <a href="/api/v1/signals/history.ndjson" class="bt-export">
+          <span>NDJSON</span>
+          <strong>/api/v1/signals/history.ndjson</strong>
+          <em>One record per line for automated monitoring and analysis</em>
+        </a>
+        <a href="/api/v1/signals/history.csv" class="bt-export">
+          <span>CSV</span>
+          <strong>/api/v1/signals/history.csv</strong>
+          <em>Tabular data for pandas, R, DuckDB or a spreadsheet</em>
+        </a>
+        <a href="/api/v1/signals/schema.json" class="bt-export">
+          <span>SCHEMA</span>
+          <strong>/api/v1/signals/schema.json</strong>
+          <em>Machine-readable definition of the published records</em>
+        </a>
+        <a href="/en/series/" class="bt-export">
+          <span>DIRECTORY</span>
+          <strong>/en/series/</strong>
+          <em>Names to cite, permanent identifiers and downloads for each indicator</em>
+        </a>
+      </div>
+    </section>
+
+    <section class="bt-section">
+      <p class="mono-label glow">// indicators</p>
+      <div class="bt-table">
+        <div class="bt-row head">
+          <span>instrument</span>
+          <span>value</span>
+          <span>observations</span>
+          <span>alerts</span>
+          <span>method</span>
+        </div>
+        {instruments.map((item) => (
+          <div class="bt-row" data-signal-row={item.key}>
+            <span>
+              <strong><a href={`/en/series/${item.slug}/`}>{item.name}</a></strong>
+              <em>{item.seriesId}</em>
+            </span>
+            <span data-signal-value>{item.current?.value ?? 'n/a'}{item.current ? `/${item.current.scale}` : ''}</span>
+            <span>{item.observations}</span>
+            <span>{item.changes}</span>
+            <span class="row-links">
+              <a href={item.downloads.csv}>CSV</a>
+              <a href={item.methodology}>method {item.methodologyVersion}</a>
+            </span>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <script src="../../../scripts/backtests.js"></script>
+
+    <section class="bt-section bt-split">
+      <div>
+        <p class="mono-label glow">// pandas example</p>
+        <pre class="bt-code"><code>{`import pandas as pd
+
+url = "https://l0g.fr/api/v1/signals/thermometre-stress-dette/history.csv"
+df = pd.read_csv(url, parse_dates=["observedAt", "retrievedAt"])
+df = df.sort_values("seriesDate")
+
+# Indicator observed at time T.
+# Calculate subsequent returns separately using market data.
+signal = df[["seriesDate", "value", "level", "methodologyVersion", "snapshotHash"]]`}</code></pre>
+      </div>
+      <div class="bt-note">
+        <p class="mono-label">// market data</p>
+        <p>
+          The archive records the indicator reading at a given time. To test how the market performed afterwards, add returns, prices or benchmarks from a dated source of market data.
+        </p>
+      </div>
+    </section>
+
+    <section class="bt-section bt-note wide">
+      <p class="mono-label">// series continuity</p>
+      <p>
+        The verifiable record begins with the first Black Box snapshot on 16 July 2026. Each site build adds a snapshot and its hash, leaving earlier records intact. Gaps stay visible. A reading carries the label <code>unversioned-legacy</code> if the producer’s revision is missing or fails to match the manifest.
+      </p>
+    </section>
+  </article>
+  </div>
+</EnglishGuidesLayout>

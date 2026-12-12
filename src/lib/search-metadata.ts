@@ -25,7 +25,7 @@ export function searchContentType(path: string): SearchContentType {
   if (/^\/(?:guides|en\/guides)\/.+/.test(path)) return 'guide';
   if (/^\/(?:glossaire|en\/glossary)(?:\/|$)/.test(path)) return 'glossary';
   if (/^\/(?:outils|en\/tools)(?:\/|$)/.test(path)) return 'tool';
-  if (/^\/(?:dossiers|sujet|sujets|en\/topics|atlas|en\/atlas)(?:\/|$)/.test(path)) return 'dossier';
+  if (/^\/(?:dossiers|sujet|sujets|en\/topics|en\/subjects|atlas|en\/atlas)(?:\/|$)/.test(path)) return 'dossier';
   return 'page';
 }
 

@@ -1,4 +1,5 @@
 ---
+import { primaryInstitutionsEn, primarySourceUrlEn } from '../../../config/primary-sources-en.ts';
 import PageHero from '../../../components/PageHero.astro';
 import CollectionFilter from '../../../components/CollectionFilter.astro';
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
@@ -13,13 +14,22 @@ const groups = [
 
 <EnglishGuidesLayout
   title="Sources"
-  description="The l0g source doctrine: primary data first, official filings and regulators before aggregators, reference financial press for context, and explicit caveats for estimates."
+  description="How l0g checks sources: primary data first, official filings and regulators before aggregators, reference financial press for context, and explicit caveats for estimates."
   alternateLinks={[{ hreflang: 'en', href: `${site}/en/sources/` }, { hreflang: 'fr', href: `${site}/sources/` }, { hreflang: 'x-default', href: `${site}/sources/` }]}
 >
   <article class="source-page rise" data-pagefind-body>
-    <PageHero index="04" kicker="sources" title="Original documents," highlight="clear boundaries." glyph="source" description="Official datasets, filings, central banks and regulators: the starting points for sourced analysis." />
+    <PageHero index="04" kicker="sources" title="Where to find" highlight="the original documents" glyph="source" description="Official datasets, filings, central banks and regulators: the starting points for sourced analysis." />
     <section data-filter-collection>
       <CollectionFilter label="Find a source" placeholder="SEC, inflation, energy…" lang="en" />
+    <h2>Guides to the original records</h2>
+    <div class="source-grid">
+      {primaryInstitutionsEn.map(source => (
+        <div data-filter-card>
+          <h3><a class="link-term" href={primarySourceUrlEn(source.slug)}>{source.name}</a></h3>
+          <p>{source.description}</p>
+        </div>
+      ))}
+    </div>
     <section class="source-grid">
       {groups.map(([title, items]) => (
         <div data-filter-card>
@@ -35,7 +45,7 @@ const groups = [
     <section>
       <h2>How l0g uses secondary sources</h2>
       <p>
-        Reference financial press is used for context, chronology, interviews and market color. When a secondary source reports a specific number or rule,
+        We use financial reporting to establish timelines and find interviews, market context and competing accounts. When a secondary source reports a specific number or rule,
         l0g tries to trace it back to the primary release, filing, table or statute.
       </p>
     </section>
@@ -43,8 +53,7 @@ const groups = [
     <section>
       <h2>How uncertainty is handled</h2>
       <p>
-        Estimates, model outputs and unofficial datasets are useful only when labeled as such. l0g avoids presenting them as observed facts.
-        A good source is not only reputable; it must also be the right source for the claim being made.
+        We label estimates and explain who produced them. A company filing can tell you how much the company plans to spend. To find out how much it spent, check the cash flow statement for the period.
       </p>
     </section>
   </article>

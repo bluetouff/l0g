@@ -13,15 +13,15 @@ draft: false
 
 *Form 13F is the most cited window into the portfolios of major U.S. managers, and one of the most misread. It is a rear-view mirror: a quarterly snapshot of long positions, published up to 45 days after quarter-end, with no shorts, no hedges, no off-balance-sheet exposure. This guide explains how the filing works, how to read it on EDGAR, and how to avoid the misreadings that turn public data into a trap.*
 
-In one sentence, to fix the vocabulary: Form 13F is a quarterly filing the [SEC](/glossaire/#sec) requires from institutional investment managers exercising investment discretion over more than **$100 million** in eligible U.S. securities. It lists their long positions within **45 days** after quarter-end. Everything else, both its uses and its traps, follows from that definition.
+In one sentence, to fix the vocabulary: Form 13F is a quarterly filing the [SEC](/en/glossary/sec/) requires from institutional investment managers exercising investment discretion over more than **$100 million** in eligible U.S. securities. It lists their long positions within **45 days** after quarter-end. Everything else, both its uses and its traps, follows from that definition.
 
-## Where 13F comes from, and what it is for
+## Why Congress introduced Form 13F
 
 The form comes from Section 13(f) of the Securities Exchange Act of 1934, added by Congress in **1975**. The stated goal was to increase transparency around the holdings of large institutional investors and, by doing so, strengthen confidence in the integrity of U.S. markets. The underlying idea: if individuals and regulators can see which securities the biggest players hold, the market is less opaque.
 
 Fifty years later, 13F has become raw material for an entire industry: “superinvestor” tracking websites, strategies that replicate star managers, academic research on flows. That popularity creates an illusion of precision that must be defused immediately. 13F was never designed as a real-time investment signal. It was designed as an instrument of retrospective transparency. The distinction changes everything.
 
-## Who must file, and on what calendar
+## Filing requirements and deadlines
 
 The trigger is discretion, not wealth. Any “institutional investment manager” exercising investment discretion over at least **$100 million** of eligible securities, measured on the last trading day of any month during the calendar year, must file. The category is broad: investment advisers, banks, insurers, brokers, pension funds, family offices and even some companies. It covers both U.S. and foreign managers, as long as they use the means of U.S. interstate commerce.
 
@@ -29,15 +29,15 @@ The $100 million threshold was set in the late 1970s and has never been raised. 
 
 The calendar is strict. Once the threshold is crossed, the manager files within **45 days** after the end of the calendar year, then within 45 days after each of the first three quarters of the following year. In practice, deadlines fall around **February 14** for Q4, **May 15**, **August 14** and **November 14**. The obligation continues as long as the threshold is met, and an error found in a past filing requires an immediate amendment.
 
-## What a 13F contains
+## Inside a 13F holdings report
 
 A filing has three blocks: a cover page, a summary page, and most importantly an information table in **XML**, the usable core. Each row describes a position: issuer name, security class, **CUSIP**, market value in dollars at quarter-end, number of shares or principal amount, nature of investment discretion and voting authority, and a decisive field, `putCall`, which tells you whether the row is a PUT or CALL option.
 
-The universe of “13(f)” securities is defined by an official list the SEC updates each quarter. It includes U.S.-listed equities, some options and warrants, shares of certain [ETFs](/glossaire/#etf), and some convertible debt securities. A commonly missed point: open-end fund shares, traditional mutual funds, are not 13(f) securities and never appear. The official list is the only arbiter of eligibility, and it changes from quarter to quarter.
+The universe of “13(f)” securities is defined by an official list the SEC updates each quarter. It includes U.S.-listed equities, some options and warrants, shares of certain [ETFs](/en/glossary/etf/), and some convertible debt securities. A commonly missed point: open-end fund shares, traditional mutual funds, are not 13(f) securities and never appear. The official list is the only arbiter of eligibility, and it changes from quarter to quarter.
 
 ## How to read it on EDGAR, step by step
 
-Everything is public and free on [EDGAR](/glossaire/#edgar), the SEC database. The process is simple.
+Everything is public and free on [EDGAR](/en/glossary/edgar/), the SEC database. The process is simple.
 
 First, identify the filer. Search for the manager by name or CIK in EDGAR, then filter filings by type. The holding report carries the code `13F-HR`; a `13F-NT` is only a notice indicating that another manager reports the securities on its behalf; a `/A` suffix marks an amendment.
 
@@ -63,7 +63,7 @@ Finally, confidential treatment. A manager can ask the SEC to delay publication 
 
 A rear-view mirror is still useful when crossed with other mirrors. The right practice is never to read a 13F alone, but to compare it with signals of a different nature.
 
-[Form 4](/glossaire/#form-4) is its natural complement. Insider transactions are reported within two business days, making them much fresher and more directional than 13F: an executive buying their own shares commits personal capital almost in real time. Where 13F is slow and long-only, Form 4 is fast and signed. 13D and 13G beneficial ownership filings, triggered from 5% of capital, add an intent layer, with 13D often signaling activist purpose.
+[Form 4](/en/glossary/form-4/) is its natural complement. Insider transactions are reported within two business days, making them much fresher and more directional than 13F: an executive buying their own shares commits personal capital almost in real time. Where 13F is slow and long-only, Form 4 is fast and signed. 13D and 13G beneficial ownership filings, triggered from 5% of capital, add an intent layer, with 13D often signaling activist purpose.
 
 Confluence between managers matters just as much. A position simultaneously increased by several respected firms weighs more than an isolated bet, however large. That is exactly the logic used in <a href="https://13flow.eu" rel="noopener">13FLOW</a>, which cross-checks 13F filings and Form 4 insider filings to surface convergence between slow institutional flows and fast insider signals. None of these signals is sufficient on its own. Their overlap reduces noise.
 

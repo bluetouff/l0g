@@ -54,7 +54,7 @@ const qrByNetwork: Record<string, string> = { bitcoin: bitcoinQr, ethereum: ethe
     {en
       ? 'Send the asset shown on its own network. Check the address, network and fees before confirming. Transactions are public and irreversible.'
       : 'Envoyez l’actif indiqué sur son réseau d’origine. Vérifiez l’adresse, le réseau et les frais avant de confirmer. Les transactions sont publiques et irréversibles.'}
-    {' '}<a href="/rgpd/#bitcoin">{en ? 'Privacy' : 'Confidentialité'} <span aria-hidden="true">↗</span></a>
+    {' '}<a href={en ? '/en/privacy/#bitcoin' : '/rgpd/#bitcoin'}>{en ? 'Privacy' : 'Confidentialité'} <span aria-hidden="true">↗</span></a>
   </p>
 </section>
 

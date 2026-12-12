@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, 
 import { tmpdir } from 'node:os';
 import { dirname, join, normalize, relative, resolve } from 'node:path';
 import test from 'node:test';
+import { englishCollectedEditions } from '../src/config/english-collected-editions.mjs';
 import { assertEpubEntriesMatchSource, readEpubEntries } from './epub-test-archive.mjs';
 
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
@@ -420,3 +421,46 @@ test('le catalogue et la home gardent leurs cartes lisibles sur mobile', async (
   assert.match(spotlight, /@media \(max-width: 680px\)[\s\S]*?grid-template-columns: repeat\(2, minmax\(0, 1fr\)\)/u);
   assert.match(spotlight, /@media \(max-width: 680px\)[\s\S]*?\.publication-actions a \{ width: 100%; \}/u);
 });
+
+for (const book of englishCollectedEditions) {
+  test(`${book.title} is available in English on the site and offline`, () => {
+    const source = join(ROOT, 'src/epub', book.directory);
+    const archive = join(ROOT, 'public', book.epub);
+    assertEpubEntriesMatchSource(archive, source, listFiles(source));
+    const opf = readFileSync(join(source, 'EPUB/content.opf'), 'utf8');
+    assert.match(opf, /<dc:language>en<\/dc:language>/u);
+    assert.ok(opf.includes(`<dc:source>https://l0g.fr${book.path}</dc:source>`));
+    assert.ok(opf.includes(`<dc:date>${book.date}</dc:date>`));
+    assert.ok(opf.includes(`<meta property="dcterms:modified">${book.modified}</meta>`));
+    assert.equal(opf.includes('Creative Commons Attribution'), !book.isEssay);
+    assert.equal(opf.includes('All rights reserved'), book.isEssay);
+    assert.equal(listFiles(join(source, 'EPUB/media')).filter(path => path.endsWith('.svg')).length, book.figureCount);
+    assert.deepEqual(readFileSync(join(ROOT, 'public', book.cover)), readFileSync(join(source, 'EPUB/media/cover.jpg')));
+    const landing = readFileSync(join(ROOT, 'src/pages/en/publications', `${book.directory}.astro`), 'utf8');
+    assert.ok(landing.includes(`publication="${book.key}"`));
+    const french = readFileSync(join(ROOT, 'src/pages/publications', `${book.french}.astro`), 'utf8');
+    assert.ok(french.includes(`hreflang="en" href="${book.path}"`));
+    for (const chapter of book.chapters) {
+      const file = `ch${String(chapter.number + (book.isEssay ? 5 : 1)).padStart(3, '0')}.xhtml`;
+      const body = readFileSync(join(source, 'EPUB/text', file), 'utf8');
+      assert.ok(body.includes(chapter.title), `${file}: ${chapter.title}`);
+      if (chapter.route) {
+        const slug = chapter.route.split('/').filter(Boolean).at(-1);
+        assert.ok(['md', 'mdx'].some(ext => existsSync(join(ROOT, 'src/content/posts-en', `${slug}.${ext}`))));
+        assert.ok(body.includes(`https://l0g.fr${chapter.route}`));
+      }
+    }
+    for (const file of textualFiles(source).filter(path => /\.(?:xhtml|ncx|opf)$/u.test(path))) {
+      const text = readFileSync(file, 'utf8');
+      if (file.endsWith('.xhtml')) assert.match(text, /<html\b[^>]*\blang="en"/u);
+      assert.doesNotMatch(text, /<(?:script|iframe|object|embed)\b|\son[a-z]+\s*=|\b(?:src|href)="javascript:/iu);
+      for (const reference of localReferences(text)) {
+        const [target, fragment] = reference.split('#');
+        const targetFile = target ? resolve(dirname(file), decodeURI(target)) : file;
+        assert.ok(!relative(source, targetFile).startsWith('..'), reference);
+        assert.ok(existsSync(targetFile), reference);
+        if (fragment) assert.ok(readFileSync(targetFile, 'utf8').includes(`id="${decodeURIComponent(fragment)}"`), reference);
+      }
+    }
+  });
+}

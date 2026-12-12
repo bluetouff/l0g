@@ -15,7 +15,7 @@ draft: false
 
 ## The principle: capturing a rate gap
 
-The [carry trade](/glossaire/carry-trade/) rests on an interest-rate asymmetry between two currencies. An investor borrows in a low-yielding currency, the [funding currency](/glossaire/devise-de-financement/), and converts the proceeds to invest in a higher-yielding asset, often denominated in another currency. As long as the exchange rate holds still, they pocket the difference between the two yields, what markets call the carry, or the pickup.
+The [carry trade](/en/glossary/carry-trade/) rests on an interest-rate asymmetry between two currencies. An investor borrows in a low-yielding currency, the [funding currency](/en/glossary/devise-de-financement/), and converts the proceeds to invest in a higher-yielding asset, often denominated in another currency. As long as the exchange rate holds still, they pocket the difference between the two yields, what markets call the carry, or the pickup.
 
 Take a deliberately simple example. Borrowing in yen costs about 1% a year; investing the proceeds in U.S. bonds earns close to 4%. The gap, about 3 points, is the gross income of the carry, earned without committing much of your own capital. Repeated across trillions of dollars and amplified by leverage, this mechanism drives a large share of global capital flows. It explains why a low-rate currency can stay weak for a long time: as long as the carry works, everyone is selling it.
 
@@ -72,11 +72,11 @@ This is the most important point, and the most misunderstood. The carry trade is
 <figcaption>The payoff line climbs slowly, step by step, then drops all at once. It is the profile of an insurance seller: a regular premium, then a sudden claim. <strong>The carry thrives on calm and dies in panic.</strong></figcaption>
 </figure>
 
-This nature explains two characteristic behaviours. First, the carry loves quiet: the lower the volatility, the safer it looks and the more capital flows in, which compresses volatility further, in a self-reinforcing loop. Second, it hates surprises: a volatility shock, even one unrelated to the currency, can be enough to send capital fleeing and reverse the move. The [VIX](/glossaire/vix/) and currency-volatility indices are, on that score, leading barometers of the carry's health.
+This nature explains two characteristic behaviours. First, the carry loves quiet: the lower the volatility, the safer it looks and the more capital flows in, which compresses volatility further, in a self-reinforcing loop. Second, it hates surprises: a volatility shock, even one unrelated to the currency, can be enough to send capital fleeing and reverse the move. The [VIX](/en/glossary/vix/) and currency-volatility indices are, on that score, leading barometers of the carry's health.
 
 ## Leverage, the accelerator both ways
 
-A 3-point gap makes no one rich if it applies to little capital. The carry trade only becomes significant with leverage, obtained in several ways: in the FX forward market, where you take a position far larger than your stake; via [repo](/glossaire/repo/), pledging the securities bought to borrow again; or through derivatives that replicate the exposure without tying up the notional. Ten-times leverage multiplies the carry's return by ten, but also the loss if it reverses.
+A 3-point gap makes no one rich if it applies to little capital. The carry trade only becomes significant with leverage, obtained in several ways: in the FX forward market, where you take a position far larger than your stake; via [repo](/en/glossary/repo/), pledging the securities bought to borrow again; or through derivatives that replicate the exposure without tying up the notional. Ten-times leverage multiplies the carry's return by ten, but also the loss if it reverses.
 
 Leverage introduces a second danger, more insidious than a simple loss: the margin call. When the position turns, the lender demands more collateral. To provide it, the investor must sell assets, often the most liquid in the portfolio, including those with nothing to do with the carry. This is the channel through which an accident confined to the yen contaminates equities, credit or crypto on the other side of the world.
 
@@ -84,7 +84,7 @@ Leverage introduces a second danger, more insidious than a simple loss: the marg
 
 The dreaded scenario has a name, the unwind. It is triggered when the funding currency strengthens abruptly, which typically happens when the central bank that issues it raises rates, or when a market shock sparks a rush to safety. The first losses trigger margin calls, which force sales, which strengthen the funding currency further as it is bought back in a panic, which deepen the losses of the other holders: the spiral is under way.
 
-The reference episode is 5 August 2024. A rate hike by the Bank of Japan, combined with weak U.S. data, triggered a lightning rebound in the yen. The unwind that followed sank the Nikkei 12.4% in a single session, its worst since the 1987 crash, drove the VIX volatility index above 65, and dragged down assets as distant as bitcoin. The Bank for International Settlements devoted a bulletin to the shock, whose lesson fits in one sentence: a carry unwind never stays confined to its home market. We extended this analysis in our article on [the carry trade caught out by Japanese long rates](/en/analysis/the-yen-carry-trade/) and the one on [the dollar-yen unwind risk](/posts/dollar-yen-intervention-risque-carry-2026/).
+The reference episode is 5 August 2024. A rate hike by the Bank of Japan, combined with weak U.S. data, triggered a lightning rebound in the yen. The unwind that followed sank the Nikkei 12.4% in a single session, its worst since the 1987 crash, drove the VIX volatility index above 65, and dragged down assets as distant as bitcoin. The Bank for International Settlements devoted a bulletin to the shock, whose lesson fits in one sentence: a carry unwind never stays confined to its home market. We extended this analysis in our article on [the carry trade caught out by Japanese long rates](/en/analysis/the-yen-carry-trade/) and the one on [the dollar-yen unwind risk](/en/analysis/dollar-yen-intervention-carry-unwind/).
 
 ## The dials to watch
 
@@ -117,7 +117,7 @@ The carry gives no warning, but it leaves traces. Four dials help gauge its tens
 
 Our [yen futures case study](/en/analysis/yen-163412-net-short-contracts-before-shock/) illustrates the difference between measuring positions before a shock and observing their subsequent unwind.
 
-The first is the rate gap: it is what pays the trade, and its compression, when the funding central bank tightens or the others ease, reduces its appeal. The second is FX implied volatility: low, it lulls; a spike wakes it and triggers sales. The third is speculative positioning, published weekly by the [CFTC](/glossaire/cftc/) in its [COT](/en/glossary/cot/) report: an extreme short position on the yen betrays a crowded trade, hence vulnerable to the slightest reversal. The fourth is the exchange rate itself relative to the thresholds where an [FX intervention](/glossaire/intervention-de-change/) becomes likely, since that intervention can be the spark of the unwind. The l0g [Yen Carry Monitor](/methodologie/yen-carry/) aggregates precisely these signals.
+The first is the rate gap: it is what pays the trade, and its compression, when the funding central bank tightens or the others ease, reduces its appeal. The second is FX implied volatility: low, it lulls; a spike wakes it and triggers sales. The third is speculative positioning, published weekly by the [CFTC](/en/glossary/cftc/) in its [COT](/en/glossary/cot/) report: an extreme short position on the yen betrays a crowded trade, hence vulnerable to the slightest reversal. The fourth is the exchange rate itself relative to the thresholds where an [FX intervention](/en/glossary/intervention-de-change/) becomes likely, since that intervention can be the spark of the unwind. The l0g [Yen Carry Monitor](/en/methodology/yen-carry/) aggregates precisely these signals.
 
 ## Reading the carry in practice
 
@@ -130,6 +130,6 @@ Reading it therefore means looking beyond the rate gap that feeds it, toward the
 - [Bank for International Settlements, Bulletin no. 90, "The market turbulence and carry trade unwind of August 2024"](https://www.bis.org/publ/bisbull90.pdf): anatomy of the 5 August 2024 unwind.
 - [Bank of Japan, monetary policy decisions](https://www.boj.or.jp/en/mopo/mpmdeci/index.htm/): the path of Japanese rates, the bedrock of the [yen carry](/en/glossary/yen-carry/).
 - [CFTC, Commitments of Traders](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm): speculative positioning on the yen and currencies.
-- l0g, [Yen carry trade: the fuse in Japanese bonds](/en/analysis/the-yen-carry-trade/) and [Dollar-yen: the unwind risk](/posts/dollar-yen-intervention-risque-carry-2026/).
+- l0g, [Yen carry trade: the fuse in Japanese bonds](/en/analysis/the-yen-carry-trade/) and [Dollar-yen: the unwind risk](/en/analysis/dollar-yen-intervention-carry-unwind/).
 - Related guides: [Reading VIX and MOVE volatility](/en/guides/read-vix-move-volatility/), [Reading the CFTC COT report](/en/guides/read-cftc-cot-report/) and [Reading the dollar: DXY and cross-currency basis](/en/guides/read-dollar-dxy-cross-currency-basis/).
 </content>

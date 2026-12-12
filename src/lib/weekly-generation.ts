@@ -99,8 +99,8 @@ function splitWords(value: string, maxLength: number) {
   return chunks;
 }
 
-function splitWithoutRewriting(value: string, maxLength: number) {
-  const sentences = [...new Intl.Segmenter('fr', { granularity: 'sentence' }).segment(value.trim())]
+function splitWithoutRewriting(value: string, maxLength: number, lang: 'fr' | 'en') {
+  const sentences = [...new Intl.Segmenter(lang, { granularity: 'sentence' }).segment(value.trim())]
     .map(({ segment }) => segment.trim())
     .filter(Boolean);
   const chunks: string[] = [];
@@ -123,8 +123,8 @@ function splitWithoutRewriting(value: string, maxLength: number) {
   return chunks;
 }
 
-export function buildWeeklyThread(parts: string[]) {
-  const chunks = parts.flatMap((part) => splitWithoutRewriting(part, 266));
+export function buildWeeklyThread(parts: string[], lang: 'fr' | 'en' = 'fr') {
+  const chunks = parts.flatMap((part) => splitWithoutRewriting(part, 266, lang));
   const total = chunks.length;
   return chunks.map((chunk, index) => `${index + 1}/${total} ${chunk}`);
 }

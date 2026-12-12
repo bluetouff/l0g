@@ -1,0 +1,359 @@
+---
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import PostCard from '../../../components/PostCard.astro';
+import RiskProvenance from '../../../components/RiskProvenance.astro';
+import { ACCENT_HEX } from '../../../config/topics.ts';
+import { subjectMonitoring } from '../../../config/subjects-en.ts';
+import { subjectPages } from '../../../lib/subject-pages-en.ts';
+import { signalNamesEn } from '../../../lib/signal-series-en.ts';
+import { isRiskSignalUnavailable, riskSignalMeta, type RiskSignalKey } from '../../../config/risk-signals.ts';
+import { readingTime } from '../../../lib/reading-time.ts';
+import { serializeInlineScriptData } from '../../../lib/security.ts';
+
+type RiskSignal = {
+  key: RiskSignalKey;
+  value?: number | null;
+  scale?: number | null;
+  level?: string | null;
+  sourceStatus?: string | null;
+  qualityStatus?: string | null;
+  timelinessStatus?: string | null;
+  sourceUpdatedAt?: string | null;
+  sourcePublishedAt?: string | null;
+  retrievedAt?: string | null;
+  lastSuccessAt?: string | null;
+  warnings?: string[];
+};
+
+function readSignals(): RiskSignal[] {
+  try {
+    const snapshot = JSON.parse(readFileSync(join(process.cwd(), 'public/risk.json'), 'utf-8'));
+    return snapshot.indices ?? [];
+  } catch {
+    return [];
+  }
+}
+
+function dateLabel(value?: Date | string | null) {
+  if (!value) return 'date unavailable';
+  const date = value instanceof Date ? value : new Date(value);
+  if (Number.isNaN(date.getTime())) return 'date unavailable';
+  return date.toLocaleDateString('en-GB', { timeZone: 'Europe/Paris', day: '2-digit', month: 'short', year: 'numeric' });
+}
+
+export async function getStaticPaths() {
+  const { items } = await subjectPages();
+  return items.filter(({ topic }) => topic.href.startsWith('/en/subjects/')).map(({ topic, matched }) => ({
+    params: { slug: topic.slug },
+    props: { topic, matched },
+  }));
+}
+
+const { topic, matched } = Astro.props;
+const topicAccent = ACCENT_HEX[topic.accent] ?? ACCENT_HEX.teal;
+const monitoring = subjectMonitoring(topic.slug);
+const latest = matched[0] ?? null;
+const recent = matched.slice(0, 5);
+const signals = readSignals();
+const relatedSignals = monitoring.relatedSignals
+  .map((key) => signals.find((signal) => signal.key === key))
+  .filter(Boolean) as RiskSignal[];
+const canonical = new URL(topic.href, Astro.site).href;
+const topicJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  '@id': `${canonical}#dossier`,
+  url: canonical,
+  name: topic.label,
+  inLanguage: 'en',
+  description: topic.blurb,
+  about: {
+    '@type': 'Thing',
+    name: topic.label,
+    description: topic.question,
+  },
+  mainEntity: {
+    '@type': 'ItemList',
+    itemListElement: [
+      ...topic.entryPoints.map((entry, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: entry.label,
+        url: new URL(entry.href, Astro.site).toString(),
+      })),
+      ...matched.map((post, index) => ({
+        '@type': 'ListItem',
+        position: topic.entryPoints.length + index + 1,
+        name: post.data.title,
+        url: new URL(`/en/analysis/${post.id}/`, Astro.site).toString(),
+      })),
+    ],
+  },
+};
+---
+
+<EnglishGuidesLayout title={topic.label} description={topic.blurb}
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL(`/sujet/${topic.slug}/`, Astro.site).href },
+    { hreflang: 'en', href: canonical },
+  ]}>
+
+
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(topicJsonLd)} />
+
+  <article data-pagefind-body>
+  <section class="rise" data-topic-pillar={topic.slug}>
+    <p class="mono-label">
+      <a href="/en/subjects/" class="link-term" style="color: var(--color-signal)">// topics</a>
+      <span class="text-muted"> / {topic.label}</span>
+    </p>
+    <h1 class="mt-3 font-display text-4xl leading-none tracking-wider glow sm:text-5xl">
+      {topic.label}
+    </h1>
+    <p class="mt-4 max-w-2xl text-muted">{topic.blurb}</p>
+    <p class="mt-4 max-w-2xl text-bright">
+      <strong>{topic.question}</strong>
+    </p>
+    <p class="mono-label mt-3 text-muted">
+      {topic.entryPoints.length} reference{topic.entryPoints.length === 1 ? '' : 's'}
+      <span aria-hidden="true"> · </span>
+      {matched.length} article{matched.length === 1 ? '' : 's'}
+    </p>
+  </section>
+
+  <section class="dossier-state pt-8" aria-labelledby="etat-documente">
+    <div class="state-head">
+      <div>
+        <p class="mono-label" style={`color:${topicAccent}`}>// ongoing coverage</p>
+        <h2 id="etat-documente">Latest analysis</h2>
+      </div>
+      <span>{latest ? dateLabel(latest.data.updatedDate ?? latest.data.pubDate) : 'Awaiting publication'}</span>
+    </div>
+    {latest ? (
+      <a href={`/en/analysis/${latest.id}/`} class="state-reading instrument-plate" style={`--plate-accent:${topicAccent}`}>
+        <span>Featured article</span>
+        <strong>{latest.data.title}</strong>
+        <p>{latest.data.description}</p>
+        <small>Read the article <i aria-hidden="true">›</i></small>
+      </a>
+    ) : (
+      <div class="state-reading instrument-plate" style={`--plate-accent:${topicAccent}`}>
+        <strong>No articles published yet.</strong>
+        <p>In the meantime, see the reference guide below.</p>
+      </div>
+    )}
+    <p class="state-caveat">
+      This summary reflects the latest article as of the date shown. See the article for the original sources and the limits of the evidence.
+    </p>
+  </section>
+
+  <section class="monitoring-grid pt-10" aria-label="Questions and counterarguments">
+    <article class="monitor-card watch-card">
+      <p class="mono-label">// developments to watch</p>
+      <h2>Open questions</h2>
+      <ol>
+        {monitoring.watch.map((item, index) => (
+          <li><span>{String(index + 1).padStart(2, '0')}</span><p>{item}</p></li>
+        ))}
+      </ol>
+    </article>
+    <article class="monitor-card counter-card">
+      <p class="mono-label">// counterarguments</p>
+      <h2>Reasons to reconsider</h2>
+      <ul>
+        {monitoring.counterSignals.map((item) => <li>{item}</li>)}
+      </ul>
+      <p class="counter-note">These developments would give us reason to revisit the assumptions behind our analysis.</p>
+    </article>
+  </section>
+
+  <section class="pt-10" aria-labelledby="prochains-points">
+    <p class="mono-label" style={`color:${topicAccent}`}>// release calendar</p>
+    <h2 id="prochains-points" class="section-title">Sources to follow</h2>
+    <p class="section-copy">
+      Check the publisher’s calendar for exact release dates.
+    </p>
+    <div class="checkpoint-grid">
+      {monitoring.checkpoints.map((checkpoint) => (
+        <a href={checkpoint.href} target="_blank" rel="noopener" class="checkpoint-card">
+          <span>{checkpoint.cadence}</span>
+          <strong>{checkpoint.label}</strong>
+          <p>{checkpoint.detail}</p>
+          <small>{checkpoint.source} ↗</small>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  {relatedSignals.length > 0 && (
+    <section class="pt-10" aria-labelledby="instruments-relies">
+      <p class="mono-label" style={`color:${topicAccent}`}>// related indicators</p>
+      <h2 id="instruments-relies" class="section-title">Risk indicators in context</h2>
+      <p class="section-copy">
+        Use each indicator to follow a particular trend. Open the source details to check its date and method.
+      </p>
+      <div class="related-signal-grid">
+        {relatedSignals.map((signal) => {
+          const unavailable = isRiskSignalUnavailable(signal) || signal.value == null;
+          return (
+          <article class="related-signal instrument-plate" style={`--plate-accent:${topicAccent}`}>
+            <div>
+              <span>{signalNamesEn[signal.key].shortName}</span>
+              <strong>
+                {unavailable ? 'Unavailable' : signal.value}
+                {!unavailable && <small>/{signal.scale ?? 100}</small>}
+              </strong>
+            </div>
+            <p>{signalNamesEn[signal.key].description}</p>
+            <RiskProvenance signal={signal} compact english />
+            <a class="link-term" href={`/en/series/${riskSignalMeta[signal.key].identity.slug}/`}>Historical readings</a>
+          </article>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  {recent.length > 0 && (
+    <section class="pt-10" aria-labelledby="timeline-recente">
+      <p class="mono-label" style={`color:${topicAccent}`}>// timeline</p>
+      <h2 id="timeline-recente" class="section-title">Recent reporting</h2>
+      <div class="topic-timeline">
+        {recent.map((post, index) => {
+          const date = post.data.updatedDate ?? post.data.pubDate;
+          return (
+            <a href={`/en/analysis/${post.id}/`}>
+              <span class="timeline-rail" aria-hidden="true"><i></i></span>
+              <time datetime={date.toISOString()}>{dateLabel(date)}</time>
+              <strong>{post.data.title}</strong>
+              <small>{index === 0 ? 'latest article' : 'earlier coverage'}</small>
+            </a>
+          );
+        })}
+      </div>
+    </section>
+  )}
+
+  <section class="pt-10" aria-labelledby="parcours">
+    <p class="mono-label" style="color: var(--color-signal)">// background</p>
+    <h2 id="parcours" class="mt-2 font-display text-2xl tracking-wider text-bright">Start here</h2>
+    <p class="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
+      The guides explain how the subject works. The glossary defines the terms, and the methodology pages show how we calculate each score. The articles below follow events as they unfolded.
+    </p>
+    <div class="mt-5 grid gap-3 sm:grid-cols-2">
+      {topic.entryPoints.map((entry) => (
+        <a
+          href={entry.href}
+          class="pillar-card block rounded-xl border border-line p-4"
+          style={`--topic-accent:${topicAccent}`}
+        >
+          <span class="mono-label" style="color: var(--topic-accent)">// {entry.kind}</span>
+          <h3 class="mt-2 font-semibold text-bright">{entry.label}</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted">{entry.detail}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="pb-4 pt-10" aria-labelledby="analyses-datees">
+    <p class="mono-label" style="color: var(--color-signal)">// archive</p>
+    <h2 id="analyses-datees" class="mt-2 font-display text-2xl tracking-wider text-bright">
+      All articles
+    </h2>
+    {
+      matched.map((post, i) => (
+        <PostCard
+          lang="en"
+          url={`/en/analysis/${post.id}/`}
+          title={post.data.title}
+          description={post.data.description}
+          pubDate={post.data.pubDate}
+          updatedDate={post.data.updatedDate}
+          tags={post.data.tags}
+          readingTime={readingTime(post.body)}
+          index={i + 1}
+          accent={topicAccent}
+          accentLabel={topic.label}
+        />
+      ))
+    }
+    {matched.length === 0 && <p class="text-muted">No articles published yet.</p>}
+  </section>
+
+  <nav class="mono-label border-t border-dashed border-line py-6">
+    <a href="/en/subjects/" class="link-term">← all topics</a>
+  </nav>
+
+  </article>
+
+  <style>
+    .dossier-state { border-top: 1px solid var(--color-line); margin-top: 2rem; }
+    .state-head { display: flex; justify-content: space-between; gap: 1rem; align-items: end; }
+    .state-head h2,
+    .section-title,
+    .monitor-card h2 { margin-top: 0.4rem; color: var(--color-bright); font-family: var(--font-display); font-size: 1.45rem; line-height: 1.2; }
+    .state-head > span { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .state-reading { display: block; margin-top: 1rem; padding: 1.1rem; }
+    .state-reading > span { color: var(--topic-accent, var(--color-signal)); font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .state-reading > strong { display: block; margin-top: 0.6rem; color: var(--color-bright); font-family: var(--font-display); font-size: 1.25rem; line-height: 1.3; }
+    .state-reading > p { max-width: 44rem; margin-top: 0.55rem; color: var(--color-paper); font-size: 0.8rem; line-height: 1.6; }
+    .state-reading > small { display: block; margin-top: 0.8rem; color: var(--color-signal); font-family: var(--font-mono); font-size: 0.6rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .state-caveat { margin-top: 0.65rem; color: var(--color-muted); font-size: 0.68rem; line-height: 1.55; }
+    .monitoring-grid { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 1rem; }
+    .monitor-card { border: 1px solid var(--color-line); border-radius: 12px 3px 12px 12px; padding: 1rem; background: var(--surface-elevated); }
+    .monitor-card .mono-label { color: var(--color-signal); }
+    .counter-card .mono-label { color: var(--color-accent); }
+    .watch-card ol { display: grid; gap: 0.65rem; margin-top: 1rem; }
+    .watch-card li { display: grid; grid-template-columns: 1.8rem minmax(0, 1fr); gap: 0.55rem; align-items: start; }
+    .watch-card li span { color: var(--color-signal); font-family: var(--font-mono); font-size: 0.58rem; padding-top: 0.12rem; }
+    .watch-card li p { color: var(--color-paper); font-size: 0.75rem; line-height: 1.55; }
+    .counter-card ul { margin-top: 1rem; padding-left: 1rem; color: var(--color-paper); font-size: 0.75rem; line-height: 1.6; }
+    .counter-card li::marker { color: var(--color-accent); }
+    .counter-note { margin-top: 1rem; border-left: 1px solid var(--color-accent); padding-left: 0.65rem; color: var(--color-muted); font-size: 0.66rem; line-height: 1.5; }
+    .section-copy { max-width: 42rem; margin-top: 0.55rem; color: var(--color-muted); font-size: 0.78rem; line-height: 1.6; }
+    .checkpoint-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .checkpoint-card { display: flex; min-width: 0; flex-direction: column; border: 1px solid var(--color-line); border-radius: 10px 3px 10px 10px; padding: 0.85rem; background: var(--color-surface); }
+    .checkpoint-card > span { color: var(--color-amber); font-family: var(--font-mono); font-size: 0.56rem; letter-spacing: 0.06em; text-transform: uppercase; }
+    .checkpoint-card > strong { margin-top: 0.55rem; color: var(--color-bright); font-size: 0.78rem; line-height: 1.4; }
+    .checkpoint-card > p { margin-top: 0.45rem; color: var(--color-muted); font-size: 0.68rem; line-height: 1.5; }
+    .checkpoint-card > small { margin-top: auto; padding-top: 0.75rem; color: var(--color-signal); font-family: var(--font-mono); font-size: 0.58rem; }
+    .checkpoint-card:hover { border-color: color-mix(in srgb, var(--color-signal) 50%, var(--color-line)); }
+    .related-signal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; margin-top: 1rem; }
+    .related-signal { padding: 0.9rem; }
+    .related-signal > div { display: flex; justify-content: space-between; gap: 0.75rem; align-items: baseline; }
+    .related-signal > div span { color: var(--color-paper); font-size: 0.73rem; font-weight: 650; }
+    .related-signal > div strong { color: var(--color-signal); font-family: var(--font-display); font-size: 1.35rem; }
+    .related-signal > div small { color: var(--color-muted); font-size: 0.55rem; }
+    .related-signal > p { margin-top: 0.55rem; color: var(--color-muted); font-size: 0.67rem; line-height: 1.5; }
+    .topic-timeline { position: relative; display: grid; gap: 0; margin-top: 1rem; }
+    .topic-timeline a { display: grid; grid-template-columns: 1.2rem 7rem minmax(0, 1fr) auto; gap: 0.65rem; align-items: center; min-height: 3.3rem; border-bottom: 1px solid var(--color-line); padding: 0.5rem 0; }
+    .timeline-rail { position: relative; align-self: stretch; width: 1px; margin-left: 0.45rem; background: color-mix(in srgb, var(--color-signal) 35%, var(--color-line)); }
+    .timeline-rail i { position: absolute; top: 50%; left: 50%; width: 0.48rem; height: 0.48rem; border: 1px solid var(--color-signal); border-radius: 50%; background: var(--color-ink); transform: translate(-50%, -50%); }
+    .topic-timeline time { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.58rem; text-transform: uppercase; }
+    .topic-timeline strong { color: var(--color-paper); font-size: 0.76rem; line-height: 1.4; }
+    .topic-timeline small { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.53rem; text-transform: uppercase; }
+    .topic-timeline a:first-child strong,
+    .topic-timeline a:hover strong { color: var(--color-signal); }
+    .pillar-card {
+      transition: border-color 0.2s, background 0.2s, transform 0.2s;
+    }
+    .pillar-card:hover {
+      border-color: color-mix(in srgb, var(--topic-accent) 60%, transparent);
+      background: color-mix(in srgb, var(--topic-accent) 6%, transparent);
+      transform: translateY(-1px);
+    }
+    @media (max-width: 720px) {
+      .monitoring-grid,
+      .checkpoint-grid,
+      .related-signal-grid { grid-template-columns: 1fr; }
+      .topic-timeline a { grid-template-columns: 1.2rem minmax(0, 1fr); gap: 0.35rem 0.6rem; padding: 0.75rem 0; }
+      .timeline-rail { grid-row: 1 / 4; }
+      .topic-timeline time,
+      .topic-timeline strong,
+      .topic-timeline small { grid-column: 2; }
+      .state-head { display: grid; }
+    }
+  </style>
+</EnglishGuidesLayout>

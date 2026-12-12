@@ -1,0 +1,200 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import '../../../styles/privacy-page.css';
+---
+
+<EnglishGuidesLayout
+  title="Legal information and privacy"
+  description="Who publishes l0g.fr, how we handle your data and the choices you have under the GDPR when you read, contact or support l0g."
+  alternateLinks={[
+    { hreflang: 'fr', href: new URL('/rgpd/', Astro.site).toString() },
+    { hreflang: 'en', href: new URL('/en/privacy/', Astro.site).toString() },
+    { hreflang: 'x-default', href: new URL('/rgpd/', Astro.site).toString() },
+  ]}
+>
+  <div class="service-privacy">
+  <section class="rise" data-pagefind-ignore>
+    <p class="mono-label glow" style="color: var(--color-signal)">// legal information &amp; privacy</p>
+    <h1 class="mt-3 font-display text-4xl leading-none tracking-wider glow sm:text-5xl">
+      Who runs l0g and how we use your data
+    </h1>
+    <p class="rgpd-lede">
+      This notice identifies the publisher of l0g and explains how we handle data when you
+      visit l0g.fr, when we measure readership on our server, when you contact us or when
+      you contribute through Stripe or in cryptocurrency.
+    </p>
+    <span class="rgpd-meta">Last updated 24 November 2026</span>
+  </section>
+
+  <section class="mt-8" data-pagefind-ignore>
+    <div class="rgpd-note">
+      This notice covers the editorial site l0g.fr. Signing in to <a class="link-term" href="https://watch.l0g.fr/">l0g Watch</a> involves a user account,
+      a server session and private preferences. Watch has its own <a class="link-term" href="https://watch.l0g.fr/confidentialite">privacy notice (in French)</a> and <a class="link-term" href="/en/watch-terms/">subscription terms</a>.
+    </div>
+  </section>
+
+  <section class="mt-14" data-pagefind-ignore>
+    <p class="mono-label glow" style="color: var(--color-signal)">// legal information</p>
+    <div class="specs card mt-4">
+      <div class="spec"><span class="spec-k">Operator</span><span class="spec-v">l0g, Olivier Laurelli, sole trader (entrepreneur individuel, EI)</span></div>
+      <div class="spec"><span class="spec-k">SIREN</span><span class="spec-v">809 005 010</span></div>
+      <div class="spec"><span class="spec-k">Contact</span><span class="spec-v"><a class="link-term" href="mailto:olivier@l0g.fr">olivier@l0g.fr</a> · <a class="link-term" href="tel:+33695328721">+33 6 95 32 87 21</a></span></div>
+      <div class="spec"><span class="spec-k">Publisher</span><span class="spec-v">Olivier Laurelli, director of publication</span></div>
+      <div class="spec"><span class="spec-k">VAT</span><span class="spec-v">Not applicable</span></div>
+      <div class="spec"><span class="spec-k">Hosting</span><span class="spec-v">l0g, Olivier Laurelli (EI), SIREN 809 005 010, Chartres (28000), France, +33 6 95 32 87 21. The operator manages the dedicated server.</span></div>
+      <div class="spec"><span class="spec-k">Site</span><span class="spec-v">l0g.fr serves static pages and runs its application in your browser. The site has no user account database or mailing list. The separate watch.l0g.fr service falls outside this description.</span></div>
+      <div class="spec"><span class="spec-k">Ownership</span><span class="spec-v">l0g / Olivier Laurelli (EI). The <a class="link-term" href="https://github.com/bluetouff/l0g/blob/main/LICENSE" rel="noopener">licence file in the repository</a> explains the terms for code, text, data and third-party material.</span></div>
+    </div>
+  </section>
+
+  <section class="mt-14" data-pagefind-ignore>
+    <p class="mono-label glow" style="color: var(--color-signal)">// data controller</p>
+    <div class="rgpd-note">
+      Olivier Laurelli, the sole trader who operates l0g, is the data controller.
+      You can reach him at <a class="link-term" href="mailto:olivier@l0g.fr">olivier@l0g.fr</a> or on <a class="link-term" href="tel:+33695328721">+33 6 95 32 87 21</a>.
+    </div>
+  </section>
+
+  <section class="mt-14" data-pagefind-ignore>
+    <p class="mono-label glow" style="color: var(--color-signal)">// how we use data</p>
+    <p class="m-p">l0g collects only the data the operator needs for the purposes described below.</p>
+    <div class="leak-list">
+      <article class="leak card" style="--c: var(--color-signal)">
+        <span class="leak-h">Server logs and readership statistics</span>
+        <p class="leak-d">
+          The server logs your IP address, the time of the request, the resource you requested,
+          the referrer and your browser’s user agent. These logs help keep the site secure and
+          available, diagnose errors and produce aggregate traffic figures using
+          <strong class="text-bright">GoAccess</strong> on our own server. A separate report
+          counts only successful GET requests for HTML pages (HTTP 200), excluding known crawlers,
+          feeds, assets, API and MCP requests and internal user agents.
+        </p>
+        <ul class="leak-sub">
+          <li><strong class="text-bright">Legal basis.</strong> The operator’s legitimate interest in securing, maintaining and measuring use of the service.</li>
+          <li><strong class="text-bright">Recipient.</strong> Olivier Laurelli, as server administrator.</li>
+          <li><strong class="text-bright">Retention.</strong> The server keeps the current log and 14 daily archives. It automatically deletes the oldest archive at each rotation.</li>
+          <li><strong class="text-bright">Measurement.</strong> We mask IP addresses before compiling statistics and never build profiles of individual readers.</li>
+          <li><strong class="text-bright">Human readership.</strong> We aggregate requests by date, page and referring domain, using only the logs still available. You can select up to 91 days, but log rotation limits actual coverage. Each report replaces earlier totals. It contains no IP addresses, referrer paths, sessions or user-agent strings. We omit days, pages and domains with fewer than five HTML GET requests.</li>
+        </ul>
+      </article>
+      <article class="leak card" style="--c: var(--color-accent)">
+        <span class="leak-h">MCP server usage</span>
+        <p class="leak-d">
+          The MCP server groups technical metrics by day and endpoint. These cover initial connections,
+          <code class="rgpd-code">tools/list</code>, tool calls, successes and errors, response times
+          and response sizes. When a client supplies <code class="rgpd-code">clientInfo.name</code>,
+          the server assigns the name to one of eight fixed categories or to
+          <code class="rgpd-code">other</code>. To improve this classification, the service keeps a
+          standardised label without the version number in a private file for seven days.
+          Only the server can access these labels, and only in aggregate once a label appears at least
+          five times. The labels remain private.
+        </p>
+        <ul class="leak-sub">
+          <li><strong class="text-bright">Exclusions.</strong> We filter out l0g’s internal user agents before aggregation. These statistics retain no IP or network addresses, fingerprints, sessions, cookies, user-agent strings, request contents or response contents.</li>
+          <li><strong class="text-bright">Purpose.</strong> To measure use, performance and adoption of the public MCP interface.</li>
+          <li><strong class="text-bright">Legal basis.</strong> The operator’s legitimate interest in maintaining the public service and measuring its use.</li>
+          <li><strong class="text-bright">Retention.</strong> A rolling 91 days for counters and seven days for the standardised diagnostic labels in <code class="rgpd-code">other</code>.</li>
+          <li><strong class="text-bright">Publication.</strong> Public categories and series have a privacy threshold of five observations (k=5). Repeat activity counts days when someone uses <code class="rgpd-code">get_risk_state</code> after its first observed day. It gives no estimate of returning users or callers.</li>
+        </ul>
+      </article>
+      <article class="leak card" style="--c: var(--color-topic-blue)">
+        <span class="leak-h">Email enquiries</span>
+        <p class="leak-d">
+          When you write to us, the operator receives the information you choose to share,
+          including your email address, your name if supplied, your message and the technical
+          details that accompany it.
+        </p>
+        <ul class="leak-sub">
+          <li><strong class="text-bright">Purpose.</strong> To read and answer your enquiry and keep a useful record of the exchange.</li>
+          <li><strong class="text-bright">Legal basis.</strong> Depending on your message, the operator’s legitimate interest in handling correspondence or steps you ask the operator to take before entering into a contract.</li>
+          <li><strong class="text-bright">Recipients.</strong> Olivier Laurelli and the technical providers needed to deliver email.</li>
+          <li><strong class="text-bright">Retention.</strong> As long as needed to handle your enquiry and follow up, then for any further period required by law.</li>
+        </ul>
+      </article>
+      <article class="leak card" style="--c: var(--color-amber)">
+        <span class="leak-h">Voluntary contributions through Stripe</span>
+        <p class="leak-d">
+          When support links are active, Stripe hosts the payment page you open by following one.
+          Until then, l0g loads no Stripe scripts or trackers. Stripe sends us the transaction
+          details needed to record your support and meet accounting obligations. Contributions
+          do not give you access to Watch.
+        </p>
+        <ul class="leak-sub">
+          <li><strong class="text-bright">Data.</strong> Identity and billing details you give Stripe, amount, date, currency, transaction status and reference.</li>
+          <li><strong class="text-bright">Purposes.</strong> To process contributions, answer questions, prevent errors and keep accounting records.</li>
+          <li><strong class="text-bright">Legal basis.</strong> Carrying out the contribution you request and complying with statutory accounting obligations.</li>
+          <li><strong class="text-bright">Recipients.</strong> The operator and Stripe, which processes payment.</li>
+          <li><strong class="text-bright">Transfers.</strong> Stripe describes processing locations and safeguards in its <a class="link-term" href="https://stripe.com/privacy" rel="noopener">privacy policy</a>.</li>
+          <li><strong class="text-bright">Retention.</strong> As long as processing requires, then for the statutory period for accounting records.</li>
+        </ul>
+      </article>
+      <article class="leak card" style="--c: var(--color-amber)">
+        <span class="leak-h" id="bitcoin">Voluntary contributions in cryptocurrency</span>
+        <p class="leak-d">
+          Our support page displays public Bitcoin, Ethereum and Solana addresses. We generate the QR
+          codes locally. You can contribute without giving l0g your name or email address. A compatible
+          wallet opens only when you follow the link.
+        </p>
+        <p class="leak-d">
+          Transactions, addresses and amounts are public on each network. The receiving address
+          makes it possible to link transactions. <a class="link-term" href="https://bitcoin.org/en/protect-your-privacy" rel="noopener">Bitcoin.org</a> explains how this works for Bitcoin. Your wallet provider’s own privacy policy may also apply.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <section class="mt-14" data-pagefind-ignore>
+    <p class="mono-label glow" style="color: var(--color-signal)">// cookies and local storage</p>
+    <ul class="nope">
+      <li>l0g.fr sets no cookies and embeds no advertising networks, tracking pixels or social media. The weekly edition collects no addresses and uses no mailing list. Watch explains its strictly necessary session cookie in its own notice.</li>
+      <li>Your browser saves your theme under <code class="rgpd-code">l0g-theme</code>. This preference stays on your device. You can clear it in your browser settings.</li>
+      <li>To let you resume reading, your browser saves your place in up to 20 articles under <code class="rgpd-code">l0g-reading-positions</code>. It ignores positions over 30 days old and deletes them the next time it accesses this storage. These details stay in this browser. Revising an article invalidates the saved position. You can clear a single position from the article or use the button below to clear all of them.</li>
+      <li>We measure readership locally from server logs without third-party analytics scripts.</li>
+      <li>l0g hosts the fonts and search files. Searches run in your browser.</li>
+      <li>Pages on l0g do not automatically load third-party scripts, frames, images, fonts or widgets.</li>
+    </ul>
+    <button type="button" class="link-term mt-4" data-clear-reading hidden>Clear all saved reading positions</button>
+    <p class="m-p" role="status" data-clear-reading-status></p>
+  </section>
+
+  <section class="mt-14" data-pagefind-ignore>
+    <p class="mono-label glow" style="color: var(--color-signal)">// your rights under the GDPR</p>
+    <div class="rgpd-note">
+      You may ask for access to your personal data, corrections, erasure or restrictions on processing.
+      You may also object to processing based on legitimate interests for reasons relating to your
+      particular circumstances. Email <a class="link-term" href="mailto:olivier@l0g.fr">olivier@l0g.fr</a>.
+      We will ask for proof of identity only if there are reasonable doubts about the requester’s
+      identity. You can give instructions on the handling of your data after your death. You can also
+      file a complaint with <a class="link-term" href="https://www.cnil.fr/fr/plaintes" rel="noopener">CNIL</a>,
+      the French data protection authority.
+    </div>
+  </section>
+
+  <section class="mt-14" data-pagefind-ignore>
+    <p class="mono-label glow" style="color: var(--color-signal)">// external links and automated decisions</p>
+    <div class="rgpd-note">
+      Your browser contacts external sites only when you follow a link. l0g does not profile
+      individual visitors or make automated decisions that have legal or similar effects on them.
+    </div>
+  </section>
+
+  <hr class="hairline mt-12" />
+  <a href="/en/" class="mono-label link-term inline-block mt-5">$ cd ..</a>
+  </div>
+  <script>
+    import { READING_STORAGE_KEY } from '../../../lib/reading-position.ts';
+    const button = document.querySelector<HTMLButtonElement>('[data-clear-reading]');
+    const status = document.querySelector<HTMLElement>('[data-clear-reading-status]');
+    if (button && status) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        try {
+          localStorage.removeItem(READING_STORAGE_KEY);
+          status.textContent = 'All saved reading positions on this device have been cleared.';
+        } catch {
+          status.textContent = 'Browser storage is unavailable. You can clear it in your browser settings.';
+        }
+      });
+    }
+  </script>
+</EnglishGuidesLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 452" style="width:100%;height:auto" role="img" aria-labelledby="traces04-en-3-title traces04-en-3-desc" font-family="Arial, Helvetica, sans-serif"><rect x="0" y="0" width="480" height="452" fill="#0b0d10"/>
+<title id="traces04-en-3-title">Four amounts, four different scopes</title>
+<desc id="traces04-en-3-desc">Nominal US dollars, not comparable or additive. Approximately 20 million in alleged nationwide GM proceeds in 2020–2024; approximately 2 million per year in the first Omnicom work order of December 2017; 475,944.49 in Govplace award obligations for 2020–2021; 420,000 in the CDC–SafeGraph one-year contract for 2021–2022. These records do not establish a universal price per person.</desc>
+<rect x="0" y="0" width="480" height="452" fill="#0c0e10"/>
+<text x="20" y="32" font-size="23" fill="#f0f4fa" font-weight="500" text-anchor="start">Four amounts, four different scopes</text>
+<text x="20" y="62" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Nominal US dollars · separate records</text>
+<text x="20" y="110" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">GM</text>
+<text x="460" y="110" font-size="23" fill="#72e5df" font-weight="500" text-anchor="end">≈ $20m</text>
+<text x="20" y="140" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Alleged proceeds · 2020–2024</text>
+<line x1="20" y1="159" x2="460" y2="159" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="190" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Omnicom</text>
+<text x="460" y="190" font-size="23" fill="#72e5df" font-weight="500" text-anchor="end">≈ $2m / year</text>
+<text x="20" y="220" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Contracted fee · December 2017</text>
+<line x1="20" y1="239" x2="460" y2="239" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="270" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">Govplace</text>
+<text x="460" y="270" font-size="23" fill="#72e5df" font-weight="500" text-anchor="end">$475,944.49</text>
+<text x="20" y="300" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">Obligations · 2020–2021</text>
+<line x1="20" y1="319" x2="460" y2="319" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="350" font-size="22" fill="#f0f4fa" font-weight="400" text-anchor="start">CDC / SafeGraph</text>
+<text x="460" y="350" font-size="23" fill="#72e5df" font-weight="500" text-anchor="end">$420,000</text>
+<text x="20" y="380" font-size="21" fill="#b8c8db" font-weight="400" text-anchor="start">One-year contract · 2021–2022</text>
+<line x1="20" y1="399" x2="460" y2="399" stroke="#344352" stroke-width="1.5"/>
+<text x="20" y="430" font-size="21" fill="#f2c875" font-weight="400" text-anchor="start">These amounts must not be added</text>
+</svg>

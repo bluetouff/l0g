@@ -1,0 +1,482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html><html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en"><head><meta charset="utf-8" /><meta name="generator" content="l0g" /><title>A national ID on an American phone</title><link rel="stylesheet" type="text/css" href="../styles/stylesheet1.css" /></head><body epub:type="bodymatter"><section id="article-7"><p class="chapter-kicker">Chapter 7</p><h1>A national ID on an American phone</h1><p class="chapter-dek">Stores, NFC, hardware keys and attestation: France controls its ID app, but not every layer deciding whether it runs.</p><p class="chapter-meta">28 August 2026 · <a href="https://l0g.fr/en/analysis/your-identity-in-your-phone-7-a-sovereign-identity-on-an-american-phone/">Read online</a></p><p><em>The identity card is issued by the French State. France Identité says its servers are hosted in the Interior Ministry’s cloud. Its one-time identity credentials carry a public electronic seal. Yet installing the application currently means going through Google Play or Apple’s App Store. Protecting its keys requires security functions supplied by the phone. Deciding whether an app instance deserves trust requires a legitimacy check.</em></p>
+<p><em>Sovereignty does not disappear at that point. It moves down the stack. The State remains responsible for identity, but it does not manufacture the iPhone, Android, the cryptographic components or the stores distributing its application. A decision made beneath France Identité therefore depends on several layers, some controlled by Apple, Google or device manufacturers.</em></p>
+<p><em>That dependency can be useful. Compatible phones provide secure environments, update systems and hardware able to protect keys. The problem starts when a citizen cannot learn why a device was rejected, the State does not publish its compatibility matrix, and incompatibility closes the fast path to training funds, a public grant or a company filing.</em></p>
+<p><em>This is part seven of l0g’s investigation <strong>Your identity in your phone</strong>. Part one followed <a href="ch002.xhtml#article-1">the data and logs behind France Identité</a>. Part two measured <a href="ch003.xhtml#article-2">the practical cost of alternatives</a>. Part three examined <a href="ch004.xhtml#article-3">sovereignty under contract</a>. Part four followed <a href="ch005.xhtml#article-4">age becoming an access credential</a>. Part five tested <a href="ch006.xhtml#article-5">the day digital identity stops responding</a>. Part six followed <a href="ch007.xhtml#article-6">the bill behind a free proof</a>.</em></p>
+<p><em><a href="https://l0g.fr/posts/votre-identite-dans-un-telephone-7-une-identite-souveraine-sur-un-telephone-americain/">Read the original article in French</a>.</em></p>
+<h2 id="c7-key-points">Key points</h2>
+<ul>
+<li>The official site lists a bank-card-sized electronic ID, adulthood and a phone running at least Android 11 with NFC or iOS 16.6.</li>
+<li>The two consumer download channels presented are Google Play and the App Store. L0g found no official production channel outside those stores as of 28 August 2026.</li>
+<li>Public testimonies on the French government’s Services Publics+ platform report a “missing security mechanisms” message on devices running Android 11, 13, 14 or 15, sometimes after the app had previously worked.</li>
+<li>Those testimonies do not measure a failure rate. They show that the public requirements do not always explain the technical decision.</li>
+<li>France Identité’s website still presents its certified digital identity as the route into FranceConnect+ for Mon Compte Formation, MaPrimeRénov’ and the INPI business portal. A rejected phone may therefore lead to a slower route, a qualified certificate, an agent or travel.</li>
+<li>EU law requires designated gatekeepers to provide effective, free interoperability with the same operating-system, hardware and software features they use for their own services.</li>
+<li>The same framework requires the wallet’s application components to be open-source licensed.</li>
+<li>Those two rights do not by themselves prove that an independent distribution channel, a public attestation root or an immediate remedy for false rejection exists.</li>
+<li>The 2023 CSPN reports evaluated Android 1.2.4 and iOS 1.2.3, then developed by Atos. They covered app legitimacy proof and a full source-code review of those exact versions.</li>
+<li>Two ANSSI decisions dated 21 May 2025 subsequently qualified Android and iOS 1.3.X from 1.3.7 at the elementary level, relying in part on those reports. They were valid until 7 February 2026.</li>
+<li>The iOS decision nevertheless describes the CSPN report as covering version 1.2.4, while the public ANSSI-CSPN-2023/21 report says 1.2.3. L0g treats this as a documentary inconsistency and draws no conclusion from it about product security.</li>
+<li>The ANSSI catalogue consulted on 28 August 2026 publishes no renewal decision and its dedicated page lists France Identité among schemes undergoing certification. The public record therefore does not support describing versions distributed after that date as covered by a currently valid decision.</li>
+<li>Public documentation does not confirm whether France Identité currently uses Play Integrity, Android Key Attestation, App Attest or a mechanism specific to SGIN.</li>
+<li>The EU technical architecture distinguishes application integrity from key security. Its reference service can consume the Android Keystore attestation chain and an iOS format based on App Attest, but it is published for testing and development.</li>
+<li>The App Store says “Data Not Collected”, based on a declaration Apple says it has not verified. Google Play says the app may collect personal information and device identifiers and may share personal information. Different taxonomies mean these labels alone do not prove a contradiction or abusive collection.</li>
+<li>Useful sovereignty is an exit capability: distribute, sign, update, attest, explain a refusal, correct an error and preserve an alternative path.</li>
+</ul>
+<h2 id="c7-frances-identity-card-is-downloaded-through-two-private-stores">France’s identity card is downloaded through two private stores</h2>
+<p>The <a href="https://france-identite.gouv.fr/">official France Identité website</a> currently presents two download routes: Google Play for Android and the App Store for iOS.</p>
+<p>The visible requirements are easy to understand:</p>
+<pre><code class="language-text">New French electronic identity card
+Age 18 or over
+Android 11 with NFC
+or iOS 16.6 minimum
+</code></pre>
+<p>That simplicity is useful to the public. It does not describe the full trust chain.</p>
+<p>This concerns almost the entire French mobile market. The <a href="https://www.arcep.fr/cartes-et-donnees/nos-publications-chiffrees/transition-ipv6/barometre-annuel-de-la-transition-vers-ipv6-en-france.html">2026 Arcep barometer</a> uses a 61% Android and 39% iOS split, based on data collected in early 2025 from the four main operators. <a href="https://www.insee.fr/fr/statistiques/8660210">Insee</a> estimates that 84.2% of people aged 15 or over owned a smartphone in 2025, compared with 48.5% of those aged 75 or over. The mobile wallet therefore relies on mass infrastructure without being universal.</p>
+<p>A digital identity application cannot accept every environment. It must establish that its code has not been altered, secrets are protected, the device is not manifestly compromised and keys used for credentials cannot be copied freely.</p>
+<p>The service must therefore answer another question:</p>
+<blockquote>
+<p><strong>Is this phone trustworthy enough to carry a high-assurance identity?</strong></p>
+</blockquote>
+<p>That answer may depend on the app, the SGIN backend, the operating system, the manufacturer, verified boot, security patches, a cryptographic chip and, depending on the mechanism selected, an Apple or Google service.</p>
+<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="The five trust layers beneath France Identité">
+<img src="../media/file17.svg" class="infographic-image" alt="France Identité relies on public and private layers, from sovereign identity to the phone operating system, store and hardware." />
+<figcaption>Identity remains sovereign, but practical access depends on a technical stack whose layers are not all controlled by the State.</figcaption>
+</figure>
+<h2 id="c7-android-11-and-nfc-leave-part-of-compatibility-unexplained">Android 11 and NFC leave part of compatibility unexplained</h2>
+<p>The French government’s <a href="https://www.plus.transformation.gouv.fr/">Services Publics+</a> platform contains several accounts from users whose phones appear to meet the published requirements but receive a message saying that missing security mechanisms prevent France Identité from running.</p>
+<p>The public accounts include:</p>
+<ul>
+<li><a href="https://www.plus.transformation.gouv.fr/experiences/4917636_lapplication-france-identite-ne-fonctionne-pas">a device running Android 13</a>;</li>
+<li><a href="https://www.plus.transformation.gouv.fr/experiences/6434356_visiblement-france-identite-est-inutile">a phone running Android 15</a>;</li>
+<li><a href="https://www.plus.transformation.gouv.fr/experiences/6188801_doogee-v10-pas-compatible">an Android 11 model with NFC</a>;</li>
+<li><a href="https://www.plus.transformation.gouv.fr/experiences/7390785_franceidentite-inoperant-du-jour-au-lendemain">devices that worked before becoming incompatible</a>.</li>
+</ul>
+<p>These reports are not a representative sample. Users facing a problem have more reason to publish than satisfied users. The “similar experience” button cannot produce a failure rate. Some incompatibilities may be fully justified by the device’s security state.</p>
+<p>They nevertheless establish two useful points.</p>
+<h3>The public requirements are incomplete</h3>
+<p>An Android version and the presence of NFC do not fully explain why a device is accepted or rejected.</p>
+<h3>The message is not actionable enough</h3>
+<p>Public information does not say whether the failure is caused by:</p>
+<pre><code class="language-text">The cryptographic chip
+Verified boot
+Manufacturer certification
+Security-patch level
+Google Play Services
+Application signature
+An NFC configuration
+An unlocked bootloader
+A false positive
+</code></pre>
+<p>The difference matters. A user may be able to restore NFC, install an update or relock a device. They cannot add absent hardware, repair a rejected attestation chain or make a manufacturer patch its firmware.</p>
+<p>In the public France Identité documentation reviewed by l0g on 28 August 2026, we found no matrix listing required mechanisms, supported models, rejection causes or matching error codes.</p>
+<h2 id="c7-a-rejected-phone-can-delay-an-economic-transaction">A rejected phone can delay an economic transaction</h2>
+<p><a href="https://france-identite.gouv.fr/identite-numerique-certifiee/">Certified France Identité</a> currently opens FranceConnect+ access to Mon Compte Formation, MaPrimeRénov’ and the INPI business portal.</p>
+<p>Rejecting the phone does not remove the underlying right. Alternatives exist. Their practical cost differs.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Procedure</th><th>Published alternative</th><th>Documented friction</th></tr></thead><tbody><tr><td>Mon Compte Formation</td><td><a href="https://www.moncompteformation.gouv.fr/espace-public/je-ne-remplis-pas-les-conditions-pour-utiliser-franceconnect">Manual identity check</a></td><td>About four weeks, with a paper route that may take longer</td></tr><tr><td>France Rénov’</td><td><a href="https://france-renov.gouv.fr/foire-aux-questions/compte">Email account and postal verification</a></td><td>Letter announced within 12 days</td></tr><tr><td>INPI</td><td><a href="https://www.inpi.fr/faq/890">Advanced signature based on a qualified certificate</a></td><td>External provider, more technical process; an agent may be used</td></tr><tr><td>Voting proxy</td><td><a href="https://www.service-public.gouv.fr/particuliers/actualites/A18658">In-person identity check</a></td><td>Travel to an authorised authority</td></tr></tbody></table>
+<p>These are neither guaranteed deadlines nor l0g measurements. They come from the official routes, also examined in <a href="ch003.xhtml#article-2">part two</a>.</p>
+<p>The financial cost can therefore take several forms:</p>
+<pre><code class="language-text">Replacing a phone earlier than planned
+Buying a qualified certificate
+Paying an agent
+Travelling
+Waiting for a letter
+Missing a deadline or course session
+Using staff or adviser time
+</code></pre>
+<p>No evidence automatically assigns those costs to Apple, Google or France Titres. The final service, its alternative route and the user’s circumstances determine the actual loss.</p>
+<p>The liability question remains:</p>
+<blockquote>
+<p><strong>When a phone meeting the published requirements is wrongly rejected, who pays for the replacement route?</strong></p>
+</blockquote>
+<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Economic propagation of a rejected phone">
+<img src="../media/file18.svg" class="infographic-image" alt="A rejected phone can make France Identité and then FranceConnect+ unavailable, pushing the user to slower or paid alternatives." />
+<figcaption>The economic risk does not come from the physical identity card. It appears when the rejected device is the key to the fast route.</figcaption>
+</figure>
+<h2 id="c7-eu-law-itself-recognises-the-dependency">EU law itself recognises the dependency</h2>
+<p><a href="https://eur-lex.europa.eu/eli/reg/2024/1183/oj">Regulation (EU) 2024/1183</a> contains a provision rarely highlighted in consumer-facing communication.</p>
+<p>Article 12b requires designated gatekeepers to provide wallet providers with effective interoperability and free access to the same operating-system, hardware and software features they use for their own services.</p>
+<p>In practical terms, Europe recognises that a public wallet may need platform-controlled functions such as:</p>
+<pre><code class="language-text">NFC
+Secure components
+Biometrics
+Key storage
+Operating-system interfaces
+Distribution and installation
+</code></pre>
+<p>That right matters. It limits a gatekeeper’s ability to reserve a critical function for its own wallet.</p>
+<p>It does not prove that every dependency has been resolved.</p>
+<p>Access to an interface does not automatically answer:</p>
+<ul>
+<li>who controls the cryptographic root;</li>
+<li>which service attests the device;</li>
+<li>what recovery time applies after an outage;</li>
+<li>how an integrity verdict can be challenged;</li>
+<li>how an urgent fix can be distributed without a store;</li>
+<li>how an older phone remains supported;</li>
+<li>who pays after false rejection.</li>
+</ul>
+<p>EU law creates a right of access. The investigation must still measure its technical and operational implementation.</p>
+<h2 id="c7-beyond-open-source-the-trust-root">Beyond open source: the trust root</h2>
+<p>The same regulation requires the source code of application components installed on the phone to be open-source licensed. Limited exceptions remain possible for certain components not installed on the device, where duly justified.</p>
+<p>France Titres still says the mobile application code will be published “soon” on its <a href="https://france-identite.gouv.fr/securite-application/">security page</a>.</p>
+<p>Publication would allow scrutiny of:</p>
+<pre><code class="language-text">Requested permissions
+Network flows
+Embedded SDKs
+Local credential management
+Environment checks
+External dependencies
+Error-message logic
+</code></pre>
+<p>It would not automatically provide control of the layers beneath the code.</p>
+<p>A cryptographic key may be generated in:</p>
+<ul>
+<li>Android Keystore;</li>
+<li>a trusted execution environment;</li>
+<li>StrongBox where available;</li>
+<li>an iPhone Secure Enclave.</li>
+</ul>
+<p>The server issuing identity then needs evidence that the key is genuinely protected in the claimed environment. That is <a href="https://l0g.fr/en/glossary/#attestation">attestation</a>.</p>
+<p>The EU <a href="https://github.com/eu-digital-identity-wallet/eudi-doc-standards-and-technical-specifications/blob/main/docs/technical-specifications/ts3-wallet-unit-attestation.md">Wallet Unit Attestation specification</a> distinguishes:</p>
+<ul>
+<li>a wallet-instance attestation, proving application integrity;</li>
+<li>a key attestation, describing available cryptographic protection.</li>
+</ul>
+<p>The <a href="https://github.com/eu-digital-identity-wallet/eudi-srv-wallet-provider">reference wallet-provider service</a> can consume an Android Keystore chain and an iOS format based on App Attest. Its own warning says it is built strictly for testing and development and, by default, validates no platform attestations.</p>
+<p>That documentation does not automatically describe production France Identité.</p>
+<p>It illustrates the underlying issue:</p>
+<pre><code class="language-text">Wallet code
+can be public and auditable
+
+Wallet key
+can be protected by the phone
+
+Evidence of that protection
+may chain to a Google root or an Apple service
+</code></pre>
+<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Two European rights and three practical limits">
+<img src="../media/file19.svg" class="infographic-image" alt="EU law requires open code and access to platform features, without by itself proving independent distribution, attestation or remedy." />
+<figcaption>Open source and interoperability are strong safeguards. Operational sovereignty also requires controlled distribution, attestation and remedy.</figcaption>
+</figure>
+<h2 id="c7-anssi-assessments-define-a-precise-scope">ANSSI assessments define a precise scope</h2>
+<p>The <a href="https://messervices.cyber.gouv.fr/visas/ANSSI-CSPN-2023-22-rapport.pdf">Android CSPN report</a> and <a href="https://messervices.cyber.gouv.fr/visas/ANSSI-CSPN-2023-21-rapport.pdf">iOS report</a> are especially useful because their scope is explicit.</p>
+<p>They cover:</p>
+<pre><code class="language-text">Android 1.2.4
+and iOS 1.2.3
+
+Developer: Atos France
+Sponsor: French Interior Ministry
+Evaluation centre: AMOSSYS
+</code></pre>
+<p>The evaluated security functions include:</p>
+<ul>
+<li>secure personal-code management;</li>
+<li>secure backend communication;</li>
+<li>secure communication with the identity card;</li>
+<li>generation of an application-legitimacy proof;</li>
+<li>protection of identity data;</li>
+<li>backend authorisation of the mobile application.</li>
+</ul>
+<p>The evaluator reviewed the full source code of the products concerned. Android was tested on a Pixel 6a running Android 13 and a rooted Pixel 4a running Android 10. iOS was tested on an iPhone 11 and a jailbroken iPhone X running iOS 16.</p>
+<p>Those reports are reassuring for the evaluated versions. They do not, on their own, describe the status of versions distributed in 2026.</p>
+<p>The <a href="https://messervices.cyber.gouv.fr/visas/2025_791_np.pdf">Android qualification decision no. 791</a> and <a href="https://messervices.cyber.gouv.fr/visas/2025_792_np.pdf">iOS decision no. 792</a>, both dated 21 May 2025, extended the scope to version 1.3.X from 1.3.7. They relied on the 2023 CSPN reports and two AMOSSYS assessments of the backend and product. Their level was “elementary” and they were valid until 7 February 2026. The separate certification of the electronic identification means at the “high” assurance level showed the same end date. The iOS decision describes ANSSI-CSPN-2023/21 as a report on version 1.2.4, whereas the public report identifies version 1.2.3. This discrepancy is recorded as an inconsistency in the official corpus, without extrapolation.</p>
+<p>On 28 August 2026, the <a href="https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/decouvrir-les-solutions-certifiees-qualifiees/">ANSSI catalogue</a> published no more recent France Identité decision. The <a href="https://cyber.gouv.fr/offre-de-service/solutions-certifiees-et-qualifiees/services-de-securite-evalue/solutions-en-cours-de-qualification/moyens-didentification-electronique-mie/">electronic identification means page</a> listed the service among schemes undergoing certification, while France Identité’s own page continued to claim the highest security level. L0g does not infer from this discrepancy that the service is legally invalid. It records that no renewed public decision was found by the collection date.</p>
+<p>Six limitations therefore remain visible:</p>
+<ol>
+<li>the CSPN reports cover exact 1.2 versions;</li>
+<li>the 2025 decisions did cover 1.3.X from 1.3.7, contrary to what reading the 2023 reports alone might suggest;</li>
+<li>the iOS decision and its reference report do not give the same 1.2 version number;</li>
+<li>those decisions displayed an end date of 7 February 2026;</li>
+<li>the 2023 reports do not establish who develops and maintains production versions distributed in August 2026;</li>
+<li>the evaluated builds were installed through Firebase invitations as APK or IPA files, not from public stores.</li>
+</ol>
+<p>The assessments therefore establish that a legitimacy proof existed and was examined. They do not disclose the current mechanism or the entire production distribution chain.</p>
+<h2 id="c7-two-channels-one-platform-dependency">Two channels, one platform dependency</h2>
+<h3>Android: outside-Play distribution is technically possible</h3>
+<p>Android allows a signed APK to be distributed outside Google Play. <a href="https://developer.android.com/guide/app-bundle/faq">Android documentation</a> also says that the App Bundle format is open and can be supported by other stores.</p>
+<p>France Identité’s site does not offer a public APK or alternative store. This investigation identified no official production channel outside Google Play.</p>
+<p>Another question remains open: <strong>who holds the Android production signing key?</strong></p>
+<p>Google offers <a href="https://developer.android.com/studio/publish/app-signing">Play App Signing</a>, which protects and manages the signing key used for APKs distributed through Play. A developer wishing to use the same key across stores can provide its own signing key. France Identité’s exact configuration is not public.</p>
+<p>These five issues must therefore be separated:</p>
+<pre><code class="language-text">Technical ability to install an APK
+Legal ability to distribute it
+Control of the signing key
+Backend acceptance of the binary
+Operation without Google Play Services
+</code></pre>
+<p>An official APK would be a true fallback only if all five were under control.</p>
+<h3>iOS: alternative distribution remains Apple-notarised</h3>
+<p>Within the European Union, Apple permits <a href="https://developer.apple.com/support/web-distribution-eu/">distribution through an alternative marketplace or directly from a website</a> under specified conditions.</p>
+<p>That route still uses:</p>
+<ul>
+<li>the Apple Developer Program;</li>
+<li>App Store Connect;</li>
+<li>an Apple-generated distribution package;</li>
+<li>Apple notarisation;</li>
+<li>iOS installation mechanisms.</li>
+</ul>
+<p>Apple says applications distributed outside the App Store must meet <a href="https://developer.apple.com/help/app-store-connect/managing-alternative-distribution/submit-for-notarization/">notarisation requirements</a>. An app identified as known malware can be prevented from launching.</p>
+<p>That security protects users. It also confirms that leaving the App Store is not enough to make an iOS application independent of Apple.</p>
+<h2 id="c7-attestation-protects-the-wallet-and-creates-a-power-to-refuse">Attestation protects the wallet and creates a power to refuse</h2>
+<p>Google documents several mechanisms available to developers. One of them, Play Integrity, processes:</p>
+<ul>
+<li>request parameters;</li>
+<li>application package name, version and signing certificate;</li>
+<li>Google Play licence status;</li>
+<li>a key-attestation certificate;</li>
+<li>a device-attestation token;</li>
+<li>optionally, information about the security environment.</li>
+</ul>
+<p>Google says those data are encrypted, are not transferred to third parties and are deleted after a fixed retention period. (<a href="https://developer.android.com/google/play/integrity/terms">Play Integrity documentation</a>)</p>
+<p>We do not know whether France Identité uses that service.</p>
+<p>Android hardware attestation can also produce a certificate chain describing a key stored in a secure environment. Android documentation says that chain can terminate in a Google-held root of trust. (<a href="https://developer.android.com/identity/digital-credentials/credential-issuer/keystore-attestation">Android Keystore documentation</a>)</p>
+<p>On Apple devices, App Attest lets a server verify that a key belongs to a genuine app instance. Apple says the private key is stored in the Secure Enclave, where no process can directly read or modify it. Initial attestation contacts an Apple server. Reinstallation, migration or restoration requires a new key. (<a href="https://developer.apple.com/documentation/DeviceCheck/establishing-your-app-s-integrity">Apple App Attest documentation</a>)</p>
+<p>We also do not know whether France Identité uses App Attest.</p>
+<p>These mechanisms have a legitimate purpose: preventing a counterfeit application or compromised device from receiving sensitive credentials.</p>
+<p>They also create a binary decision:</p>
+<pre><code class="language-text">Attestation recognised
+→ the backend may continue
+
+Attestation absent or rejected
+→ digital identity may become unusable
+</code></pre>
+<p>The critical issue is not the control’s existence. It is the absence of a public procedure describing:</p>
+<ul>
+<li>the exact reason shown to the user;</li>
+<li>the actor able to correct the verdict;</li>
+<li>the resolution time;</li>
+<li>the fallback mode;</li>
+<li>who bears the loss.</li>
+</ul>
+<h2 id="c7-two-stores-two-privacy-declarations">Two stores, two privacy declarations</h2>
+<p>The <a href="https://apps.apple.com/fr/app/france-identit%C3%A9/id1590142959">French App Store page</a> says “Data Not Collected”. Apple states that this information was supplied by the developer and has not been verified by Apple.</p>
+<p>The <a href="https://play.google.com/store/apps/details?id=fr.gouv.franceidentite&#x26;hl=fr">Google Play page</a> says the application may:</p>
+<ul>
+<li>collect personal information;</li>
+<li>collect device or other identifiers;</li>
+<li>share personal information with third parties;</li>
+<li>encrypt data in transit;</li>
+<li>allow users to request deletion.</li>
+</ul>
+<p>Those two pages are not directly comparable.</p>
+<p>Apple and Google use different definitions, categories and questionnaires. The iOS and Android versions may also have different dependencies. Sharing with a public service required for the feature may be classified differently from advertising collection.</p>
+<p>France Identité’s <a href="https://france-identite.gouv.fr/politique-de-confidentialite/confidentialite-fi/">privacy policy</a> confirms that the SGIN server processes identity-card data, contact data and a mobile-device identifier. It also says the application does not process data for commercial or advertising purposes.</p>
+<p>A store table is therefore not enough to accuse either party of a false statement.</p>
+<p>What is needed is a common matrix:</p>
+<pre><code class="language-text">Data item
+iOS application
+Android application
+SGIN
+Apple
+Google
+Manufacturer
+Purpose
+Retention
+Recipient
+</code></pre>
+<p>That would explain why two official storefronts describe the same identity service so differently.</p>
+<h2 id="c7-tool-does-your-phone-open-your-rights">Tool: does your phone open your rights?</h2>
+<p>The cards below are a documentary diagnostic, not a hardware test. They separate public requirements, observed signals and remaining unknowns.</p>
+<div class="device-tool" aria-label="Documentary diagnostic of France Identité compatibility">
+<section>
+<p class="reading-box-title">Android 11 or later, NFC, app working</p>
+<div>
+<p><strong>Status:</strong> public criteria satisfied and operation observed on the device.</p>
+<p><strong>Residual risk:</strong> an operating-system, manufacturer, application or integrity-policy update may change the result.</p>
+<p><strong>Keep available:</strong> physical ID, another FranceConnect+ provider where available and the relying service’s alternative procedure.</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">Android 11 or later and NFC, but “security mechanisms missing”</p>
+<div>
+<p><strong>Status:</strong> documented public signal, not a measured failure rate.</p>
+<p><strong>Checks without bypass:</strong> system patches, Play Protect certification, NFC, restart, possible unlocked bootloader, exact model and full message.</p>
+<p><strong>Missing information:</strong> the technical error code and the component actually rejected.</p>
+<p><strong>Economic exposure:</strong> manual CPF route, France Rénov’ letter, certificate or agent for INPI depending on the procedure.</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">Android without Google services, alternative ROM or unlocked bootloader</p>
+<div>
+<p><strong>Status:</strong> France Identité compatibility is not generally documented.</p>
+<p><strong>Security issue:</strong> an unlocked bootloader or unknown attestation chain may legitimately reduce assurance.</p>
+<p><strong>Sovereignty question:</strong> can a secure Android system not recognised by Google reach high assurance through another root?</p>
+<p><strong>To test:</strong> installation, first launch, NFC reading and backend recognition on a laboratory device, without bypassing controls.</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">iPhone running iOS 16.6 or later</p>
+<div>
+<p><strong>Status:</strong> public requirement satisfied, subject to hardware compatibility and security policy.</p>
+<p><strong>Dependencies:</strong> App Store for the current public channel; Apple signing, installation and secure-environment mechanisms.</p>
+<p><strong>Unknown:</strong> whether France Identité currently uses App Attest.</p>
+<p><strong>Partial exit:</strong> alternative EU distribution exists but still relies on App Store Connect and Apple notarisation.</p>
+</div>
+</section>
+<section>
+<p class="reading-box-title">No compatible smartphone</p>
+<div>
+<p><strong>Status:</strong> mobile France Identité unavailable, physical identity remains valid.</p>
+<p><strong>Consequence:</strong> access depends on each relying service’s alternative route.</p>
+<p><strong>Possible cost:</strong> delay, letter, travel, qualified certificate, agent or phone replacement.</p>
+<p><strong>Red line:</strong> lack of a smartphone must not cause the loss of the underlying right.</p>
+</div>
+</section>
+</div>
+<h2 id="c7-the-l0g-test-must-separate-security-from-exclusion">The l0g test must separate security from exclusion</h2>
+<p>A serious investigation will not try to bypass France Identité’s protections. It must measure their effect without compromising a real identity.</p>
+<p>The planned device matrix includes:</p>
+<pre><code class="language-text">Recent Google-certified Android
+Older but maintained Android 11 device
+Android without Google services
+Android with unlocked bootloader
+Android with alternative ROM
+Huawei with or without Google services
+IPhone at the minimum version
+Recent iPhone
+Phone without a configured store account
+</code></pre>
+<p>For each device:</p>
+<pre><code class="language-text">App visible in store
+Installation permitted
+First launch
+Message and error code
+NFC reading
+Identity creation
+FranceConnect recognition
+FranceConnect+ recognition
+Update channel
+Offline mode
+Support response
+</code></pre>
+<p>Modified devices will test whether controls detect non-compliant environments, not how to evade them.</p>
+<p>The final article must publish model, OS version, patch level, bootloader state and outcome. A rejected phone must never be called “secure” merely because it looks recent or runs a recent Android version.</p>
+<h2 id="c7-sovereignty-is-an-exit-capability">Sovereignty is an exit capability</h2>
+<p>The word is too often treated as a label. For France Identité, it can be converted into observable tests.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<table><thead><tr><th>Capability</th><th>Practical test</th></tr></thead><tbody><tr><td>Distribute</td><td>Can the State provide the app through an official channel outside Google Play or the App Store?</td></tr><tr><td>Sign</td><td>Who holds the Android and iOS production keys?</td></tr><tr><td>Update</td><td>What deadline applies to a critical fix?</td></tr><tr><td>Attest</td><td>Which root proves application and hardware integrity?</td></tr><tr><td>Explain</td><td>Does the citizen receive the precise cause of rejection?</td></tr><tr><td>Correct</td><td>Can France Titres overturn a false positive without waiting for the manufacturer?</td></tr><tr><td>Replace</td><td>Can another security mechanism be used?</td></tr><tr><td>Continue</td><td>Does the relying service preserve a degraded route?</td></tr><tr><td>Compensate</td><td>Who reimburses the cost of erroneous incompatibility?</td></tr></tbody></table>
+<p>No modern administration will manufacture the processor, modem, screen, operating system and store of every phone. The reasonable objective is not autarky.</p>
+<p>It is to know the dependencies, secure access rights, control the keys, test exit routes and protect the citizen when an external layer makes a mistake.</p>
+<h2 id="c7-the-answers-that-should-be-published">The answers that should be published</h2>
+<p>France Titres could remove much of the uncertainty without revealing exploitable secrets.</p>
+<p>A public document could specify:</p>
+<pre><code class="language-text">Required security mechanisms
+Accepted device families
+Minimum patch level
+Whether Play Integrity is used
+Whether Android Key Attestation is used
+Whether App Attest is used
+Data sent to Apple or Google
+Owner of application-signing keys
+Official distribution channels
+Error codes and appeals
+Rejection rates by cause
+Fallback mode and correction times
+</code></pre>
+<p>There would be no need to publish precise anti-fraud thresholds or details enabling bypass. Cause categories and an appeal procedure would already make the system far more intelligible.</p>
+<p>Apple and Google should also answer questions about availability commitments, metadata retention, correction times and whether a public wallet can use an independent attestation root.</p>
+<h2 id="c7-method-and-limitations">Method and limitations</h2>
+<p>This article is based on public sources available on <strong>28 August 2026</strong>: France Titres documentation, App Store and Google Play pages, 2023 CSPN reports, ANSSI decisions and catalogue, the revised eIDAS regulation, Android and Apple documentation, official EUDI reference repositories, Insee and Arcep statistics, and testimonies published on Services Publics+.</p>
+<p>The l0g method separates five levels of proof:</p>
+<pre><code class="language-text">ESTABLISHED
+Published law, report, statistic or configuration
+
+DECLARED
+Statement by France Titres, a platform or a user
+
+INFERRED
+Reasonable conclusion drawn from several sources
+
+UNKNOWN
+Unpublished information
+
+TO TEST
+Behaviour to verify on a controlled device
+</code></pre>
+<p>Services Publics+ testimonies are used only to select test scenarios. They cannot measure frequency, market share or liability.</p>
+<p>L0g has not observed France Identité network traffic, analysed its production binary, obtained its SBOM, reviewed contracts with Apple or Google, or received confirmation about Play Integrity, App Attest or control of signing keys.</p>
+<p>The descriptions of Android attestation, App Attest and the EUDI implementation document available or proposed mechanisms. They do not prove that France Identité currently uses them.</p>
+<h2 id="c7-a-public-identity-must-survive-its-phone">A public identity must survive its phone</h2>
+<p>The smartphone gives France Identité security, distribution and usability that a State would struggle to recreate alone. Apple and Google are not an anomaly merely because they are present. They provide industrial infrastructure that the public service uses.</p>
+<p>The risk begins when that infrastructure becomes an opaque condition.</p>
+<p>A citizen may meet the published requirements, hold a valid identity card and own a recent phone, then receive a refusal they cannot understand, correct or challenge before a deadline. The physical identity remains valid. The fast digital route disappears.</p>
+<p>Europe has responded with two powerful principles: open the code and require platform access. Those principles still need to become production capabilities: a fallback channel, controlled keys, explainable attestation, measured compatibility and rapid remedy.</p>
+<p>Useful sovereignty is not visible in the flag on the welcome screen.</p>
+<blockquote>
+<p><strong>It is measured on the day the State must run, repair or replace its digital identity without asking the citizen to buy another phone to recover their rights.</strong></p>
+</blockquote></section></body></html>

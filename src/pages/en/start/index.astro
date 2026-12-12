@@ -5,14 +5,14 @@ import { existsSync } from 'node:fs';
 
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const hasApi = existsSync(new URL('../api/index.astro', import.meta.url));
-const hasMcp = existsSync(new URL('../mcp/index.astro', import.meta.url));
-const hasAgentSurface = existsSync(new URL('../agent-surface/index.astro', import.meta.url));
+const hasMcp = existsSync(new URL('../mcp.astro', import.meta.url));
+const hasAgentSurface = existsSync(new URL('../agent-surface.astro', import.meta.url));
 const steps = [
-  ['1', 'Read the latest investigations', '/en/analysis/', 'Start with sourced reporting on macro, credit, technology, policy and the machinery that transmits risk across markets.'],
-  ['2', 'Choose a durable reference guide', '/en/guides/', 'Use the guides when you need to read a balance sheet, a public dataset, a market instrument or a regulatory text.'],
-  ['3', 'Explore the financing atlases', '/en/atlas/', 'Follow AI, private credit and oil financing through dated relationships; inspect each claim, source and limitation.'],
-  ['4', 'Follow Asia through the global system', '/en/asia/', 'Trace Japan, Korea, China, Taiwan and Hong Kong through currencies, credit, commodities and global portfolios.'],
-  ['5', 'Audit the evidence', '/en/methodology/', 'Check the methodology, source hierarchy, uncertainty and correction paths behind the editorial work.'],
+  ['1', 'Read the latest investigations', '/en/analysis/', 'Find out how a decision by one bank, company or government can affect markets elsewhere.'],
+  ['2', 'Choose a reference guide', '/en/guides/', 'Use the guides when you need to read a balance sheet, a public dataset, a market instrument or a regulatory text.'],
+  ['3', 'Explore the financing atlases', '/en/atlas/', 'See which lenders, investors and companies are involved in AI, private credit and oil deals.'],
+  ['4', 'Explore our coverage of Asia', '/en/asia/', 'Trace Japan, Korea, China, Taiwan and Hong Kong through currencies, credit, commodities and global portfolios.'],
+  ['5', 'Check the figures', '/en/methodology/', 'See how we calculate the indicators and where the data comes from.'],
   ['6', 'Reuse the public data', hasApi ? '/en/api/' : '/api/', 'Query JSON, NDJSON, the evidence graph, risk snapshots and signal history for reproducible workflows.'],
 ];
 
@@ -89,7 +89,7 @@ const tracks = [
       Reading paths
     </h1>
     <p class="mt-5 max-w-2xl text-paper text-lg leading-8">
-      l0g is an independent publication about macro, opaque finance, credit, market plumbing, technology, public policy and systemic risk. Its English edition combines investigations, reference guides and open data for readers who want the mechanism as well as the outcome.
+      Choose a subject below to find an investigation, a guide to the financial terms and the data behind the story.
     </p>
   </section>
 
@@ -130,7 +130,7 @@ const tracks = [
   <section class="note rise">
     <p class="mono-label glow" style="color: var(--color-signal)">// editorial scope</p>
     <p>
-      The French corpus remains broader. English editions are selected and edited for an international audience, with the French source linked when one exists. The selection is global: Asia is a strong reading path, not the publication's only centre of gravity.
+      Read every article and guide in either language. Select FR to open the French edition of the same piece. Our <a href="/en/asia/" class="link-term">Asia section</a> brings together stories about trade, investment and currency markets across the region.
     </p>
     {hasAgentSurface && hasMcp && <p class="mt-3">For agent workflows, start with <a href="/en/agent-surface/" class="link-term">Agent Surface</a> or connect to the <a href="/en/mcp/" class="link-term">read-only MCP server</a>.</p>}
   </section>

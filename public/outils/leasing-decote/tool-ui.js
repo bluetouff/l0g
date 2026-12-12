@@ -3,7 +3,7 @@
   const host = document.querySelector('[data-lease-tool]');
   if (!host || !globalThis.L0gLeaseDepreciation) return;
   const model = globalThis.L0gLeaseDepreciation;
-  let lang = new URLSearchParams(location.search).get('lang') === 'en' ? 'en' : 'fr';
+  let lang = (new URLSearchParams(location.search).get('lang') ?? document.documentElement.lang) === 'en' ? 'en' : 'fr';
   const form = host.querySelector('form');
   const keys = ['purchaseA', 'resaleA', 'purchaseB', 'resaleB', 'months'];
   const dictionary = {
@@ -26,19 +26,19 @@
       theme: 'Clair / sombre', switchLang: 'Read in English', back: 'Lire l’article',
     },
     en: {
-      title: 'The depreciation lab',
-      subtitle: 'A new-car price tells only part of the story. Change the resale assumption to isolate the value lost each month.',
+      title: 'Car lease depreciation calculator',
+      subtitle: 'A cheaper car can lose more value each month. Compare two cars by changing how much you expect each to sell for at the end of the lease.',
       flag: 'FICTIONAL SCENARIOS · NOT A QUOTE',
-      instruction: 'Two scenarios share one term. The starting values are invented and do not represent a commercial offer.',
-      first: 'A · Baseline', second: 'B · Scenario', purchase: 'Price paid by the lessor (€)', resale: 'Expected resale value (€)', months: 'Common term (months)',
-      presetLabel: 'Load a case from the article', presetPrice: 'Only purchase price falls', presetSame: 'The reductions cancel out', presetReverse: 'Resale falls by more', reset: 'Reset',
+      instruction: 'Both leases run for the same number of months. The figures below are examples.',
+      first: 'Car A', second: 'Car B', purchase: 'Price paid by the lessor (€)', resale: 'Expected resale value (€)', months: 'Lease term (months)',
+      presetLabel: 'Load a case from the article', presetPrice: 'Lower purchase price only', presetSame: 'Both prices fall equally', presetReverse: 'Resale value falls further', reset: 'Reset',
       result: 'The depreciation calculation', aResult: 'A · Monthly depreciation', bResult: 'B · Monthly depreciation', difference: 'Monthly difference B − A', totalA: 'Total depreciation A', totalB: 'Total depreciation B',
-      threshold: 'Resale B needed to match A', notApplicable: 'Not available', same: 'Both scenarios have the same depreciation component.', more: 'B needs a larger monthly amount to cover depreciation.', less: 'B needs a smaller monthly amount to cover depreciation.',
-      thresholdText: 'At this resale value for B, monthly depreciation would match A.', impossible: 'No non-negative threshold within this model: even at a €0 resale value, B still has less depreciation than A.',
+      threshold: 'Resale value for B to match A', notApplicable: 'Not available', same: 'Both cars lose the same amount each month.', more: 'Car B loses more value each month.', less: 'Car B loses less value each month.',
+      thresholdText: 'At this resale value for B, monthly depreciation would match A.', impossible: 'Even if car B were worth nothing at the end of the lease, it would still lose less value than car A.',
       sensitivity: 'A €1,000 reduction in expected resale value adds', unit: 'per month', sensitivityEnd: 'to monthly depreciation, at the same purchase price and over this term.',
       error: 'Fill in all amounts. Purchase prices: €1 to €1,000,000. Resale: from zero to the corresponding purchase price. Term: 1 to 120 whole months.',
       limits: 'The model isolates (purchase − resale) ÷ months. It excludes upfront payments, financing, taxes, selling or return charges, services and profit margin. Resale is an assumption, not a guarantee or necessarily a purchase-option price.',
-      methodTitle: 'Why is there no interest rate?', method: 'To make one mechanism visible. This is not an estimate of a lease payment you would be offered. All values must use the same tax basis; no tax is calculated. The model does not cover cars that appreciate in value.',
+      methodTitle: 'Why is there no interest rate?', method: 'This calculation focuses on how much value each car loses. An actual lease payment would include other costs. Use the same tax basis throughout, as the calculator leaves taxes out. It only covers cars whose value stays the same or falls.',
       sourceLabel: 'Mechanism: CFPB, Regulation M (§ 1013.4). French contracts: Service Public, LOA / LLD.',
       privacy: 'Local calculation. No account, API, storage or transmission of your inputs.',
       theme: 'Light / dark', switchLang: 'Lire en français', back: 'Read the article',
@@ -80,6 +80,7 @@
     document.documentElement.lang = lang;
     document.title = dictionary[lang].title + ' · l0g';
     host.querySelectorAll('[data-i18n]').forEach(el => { const value = dictionary[lang][el.dataset.i18n]; if (value) el.textContent = value; });
+    host.querySelector('[data-lang]').lang = lang === 'fr' ? 'en' : 'fr';
     const back = host.querySelector('[data-back]');
     const offline = host.dataset.offline === 'true';
     back.href = offline ? (lang === 'fr' ? 'LIRE-FR.html' : 'READ-EN.html') : (lang === 'fr' ? '/posts/leasing-auto-prix-revente-mensualite/' : '/en/analysis/car-leasing-residual-value-payments/');

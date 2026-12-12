@@ -48,6 +48,7 @@ export type WeeklyEditorial = {
 };
 
 export type WeeklyEdition = {
+  lang?: 'fr' | 'en';
   issue: number;
   slug: string;
   publishedAt: string;
@@ -230,13 +231,16 @@ export function latestWeeklyEdition(editions = weeklyEditions) {
 }
 
 export function weeklyPackageRoot(edition: WeeklyEdition) {
-  return `/hebdo/${edition.slug}`;
+  return `${edition.lang === 'en' ? '/en/weekly' : '/hebdo'}/${edition.slug}`;
 }
 
 export function weeklySitemapLastmods(site = 'https://l0g.fr') {
   const origin = site.replace(/\/$/, '');
-  return new Map(weeklyEditions.map((edition) => [
-    `${origin}/hebdo/${edition.slug}/`,
-    new Date(edition.editorial?.reviewedAt ?? edition.publishedAt).toISOString(),
-  ]));
+  const dates = new Map<string, string>();
+  for (const edition of weeklyEditions) {
+    const date = new Date(edition.editorial?.reviewedAt ?? edition.publishedAt).toISOString();
+    dates.set(`${origin}/hebdo/${edition.slug}/`, date);
+    dates.set(`${origin}/en/weekly/${edition.slug}/`, date);
+  }
+  return dates;
 }

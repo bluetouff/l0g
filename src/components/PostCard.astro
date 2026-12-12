@@ -14,9 +14,10 @@ interface Props {
   index?: number;
   accent?: string;
   accentLabel?: string;
+  lang?: 'fr' | 'en';
 }
 const {
-  url, title, description, pubDate, updatedDate,
+  lang = 'fr', url, title, description, pubDate, updatedDate,
   readingTime, index, accent = 'var(--color-signal)', accentLabel,
 } = Astro.props;
 const refDate = updatedDate ?? pubDate;
@@ -28,13 +29,13 @@ const nn = index != null ? String(index).padStart(2, '0') : null;
   <span class="feed-rail" aria-hidden="true"></span>
   <span class="feed-body">
     <span class="feed-meta">
-      <span class="feed-date"><PublicationDates pubDate={pubDate} updatedDate={updatedDate} /></span>
+      <span class="feed-date"><PublicationDates pubDate={pubDate} updatedDate={updatedDate} lang={lang} /></span>
       {readingTime && <span class="mono-label text-muted">· {readingTime} min</span>}
-      <FreshnessBadge date={refDate} compact />
+      <FreshnessBadge locale={lang} date={refDate} compact />
       {accentLabel && <span class="topic-chip">{accentLabel}</span>}
     </span>
-    <span class="feed-title">{keepFrenchPunctuation(title)}</span>
-    <span class="feed-desc">{keepFrenchPunctuation(description)}</span>
+    <span class="feed-title">{lang === 'en' ? title : keepFrenchPunctuation(title)}</span>
+    <span class="feed-desc">{lang === 'en' ? description : keepFrenchPunctuation(description)}</span>
   </span>
   <span class="feed-arrow" aria-hidden="true">&rsaquo;</span>
 </a>
