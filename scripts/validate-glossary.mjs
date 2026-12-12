@@ -1436,11 +1436,12 @@ for (const [slug, source, related] of [
   assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.sectionTitle, 'Énergie & géopolitique');
   assert.equal(en.sectionTitle, 'Energy & geopolitics');
-  for (const [entry, winterAnalysis] of [
-    [fr, '/posts/gaz-europe-hiver-2026-2027/'],
-    [en, '/en/analysis/europe-gas-winter-2026-2027/'],
+  for (const [entry, winterAnalysis, withdrawalAnalysis] of [
+    [fr, '/posts/gaz-europe-hiver-2026-2027/', '/posts/gaz-europe-capacite-soutirage/'],
+    [en, '/en/analysis/europe-gas-winter-2026-2027/', '/en/analysis/europe-gas-storage-withdrawal-capacity/'],
   ]) {
     const articles = slug === 'gaz-coussin' ? [entry.guide] : [entry.guide, winterAnalysis];
+    articles.push(withdrawalAnalysis);
     assert.deepEqual(entry.atlas.sources.map(item => item.href), [source]);
     assert.deepEqual(entry.atlas.articles.map(item => item.href), articles);
     assert.deepEqual(entry.atlas.related, related);
