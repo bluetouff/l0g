@@ -177,11 +177,11 @@ const aggregateStatus = aggregateDate
     </nav>
   </div>
 
-  <div class="grid grid-cols-2 gap-3 lg:grid-cols-5">
+  <div class="risk-grid">
     {
       items.map((it) => (
         <article
-          class="risk-tile card group block p-4"
+          class="risk-tile card group"
           data-risk={it.key}
           data-degraded={isDegraded(it.signal) ? 'true' : 'false'}
         >
@@ -227,17 +227,16 @@ const aggregateStatus = aggregateDate
             </span>
           </a>
           <a class="risk-proof-link" href={`/maintenant/#signal-${it.key}`}>
-            <span aria-hidden="true">i</span> Vérifier ce chiffre
+            <span aria-hidden="true">i</span> Vérifier<span class="sr-only"> le chiffre {it.label}</span>
           </a>
         </article>
       ))
     }
   </div>
   <p class="risk-caveat">
-    Scores 0-100 normalisés par instrument : ils ne mesurent ni le même phénomène,
-    ni le même horizon. À lire comme un tableau de bord consolidé de signaux, pas comme un
-    indice unique de risque systémique. Collecte best effort : chaque carte date sa source et
-    signale tout repli. <span id="risk-updated">{aggregateStatus}</span>
+    Scores 0-100 normalisés par instrument. Chaque indicateur suit sa propre méthode et son propre horizon.
+    Les cartes précisent la date de la source et tout recours à une valeur de repli.
+    <span id="risk-updated">{aggregateStatus}</span>
   </p>
 </section>
 
@@ -274,35 +273,27 @@ const aggregateStatus = aggregateDate
     background: var(--color-line-strong);
     overflow: hidden;
   }
-  .risk-tile-main { display: block; }
-  .risk-app-cta {
+  .risk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
+  .risk-tile.card { display: flex; flex-direction: column; min-width: 0; padding: .875rem .75rem .4rem; }
+  .risk-tile-main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .risk-tile[data-degraded="true"] .risk-status { color: var(--color-amber); }
+  #risk-updated { display: block; margin-top: .3rem; font: .72rem/1.6 var(--font-mono); }
+  .risk-app-cta, .risk-proof-link {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
-    margin-top: 0.7rem;
-    color: var(--color-paper);
-    font-family: var(--font-mono);
-    font-size: 0.58rem;
-    font-weight: 650;
-    letter-spacing: 0.055em;
+    gap: .35rem;
+    margin-top: .6rem;
+    font: 650 .66rem var(--font-mono);
+    letter-spacing: .055em;
     text-transform: uppercase;
   }
-  .risk-tile-main:hover .risk-app-cta { color: var(--color-signal); }
+  .risk-app-cta { color: var(--color-paper); }
   .risk-proof-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.38rem;
-    margin-top: 0.58rem;
+    min-height: 2.25rem;
     border-top: 1px solid var(--color-line);
-    padding-top: 0.58rem;
     color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: 0.56rem;
-    font-weight: 650;
-    letter-spacing: 0.055em;
-    text-transform: uppercase;
   }
-  .risk-proof-link span {
+  .risk-proof-link span[aria-hidden] {
     display: inline-grid;
     width: 0.95rem;
     height: 0.95rem;
@@ -311,7 +302,7 @@ const aggregateStatus = aggregateDate
     border-radius: 50%;
     font-size: 0.54rem;
   }
-  .risk-proof-link:hover { color: var(--color-signal); }
+  .risk-tile-main:hover .risk-app-cta, .risk-proof-link:hover { color: var(--color-signal); }
   .risk-dashboard-link {
     border-radius: 8px;
     outline-offset: 4px;
@@ -325,6 +316,8 @@ const aggregateStatus = aggregateDate
     transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
   }
   .risk-reading {
+    flex-wrap: wrap;
+    row-gap: .15rem;
     min-height: 2.3rem;
   }
   .risk-value {
@@ -332,22 +325,25 @@ const aggregateStatus = aggregateDate
     font-size: 2rem;
   }
   .risk-level {
-    font-size: 0.68rem;
+    letter-spacing: .035em;
+    font-size: .68rem;
     line-height: 1.35;
   }
   .risk-caveat {
     margin-top: 0.75rem;
-    max-width: 48rem;
+    font-family: var(--font-read);
     color: var(--color-muted);
     font-size: 0.78rem;
     line-height: 1.55;
   }
   .risk-status {
+    flex: 1;
+    overflow-wrap: anywhere;
     min-height: 1.9rem;
     margin-top: 0.55rem;
     color: var(--color-muted);
     font-family: var(--font-mono);
-    font-size: 0.62rem;
+    font-size: .7rem;
     line-height: 1.45;
   }
   .risk-history-link {
@@ -356,5 +352,22 @@ const aggregateStatus = aggregateDate
   }
   .risk-tile[data-degraded='true'] {
     border-color: color-mix(in srgb, var(--color-amber) 50%, var(--color-line));
+  }
+  @media (max-width: 760px) {
+    .risk-tile.card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; align-items: center; padding: .875rem; }
+    .risk-grid { grid-template-columns: 1fr; }
+    .risk-tile-main { display: grid; grid-template-columns: minmax(3.75rem, auto) 1fr; gap: .45rem .8rem; }
+    .risk-tile-main > :first-child, .risk-track, .risk-status { grid-column: 2; }
+    .risk-tile-main .risk-reading { grid-column: 1; grid-row: 1 / 4; flex-direction: column; align-items: center; align-self: center; margin: 0; }
+    .risk-track, .risk-tile .risk-status { margin-top: 0; min-height: 0; }
+    .risk-tile .risk-proof-link { border-top: 0; border-left: 1px solid var(--color-line); padding-left: .65rem; margin: 0; min-height: 2.75rem; flex-direction: column; justify-content: center; }
+    .risk-app-cta { display: none; }
+    .risk-level { font-size: .61rem; letter-spacing: normal; text-align: center; max-width: 12ch; }
+    .risk-history-link { padding: .4rem 0; }
+  }
+  @media (max-width: 360px) {
+    .risk-tile.card { padding: .7rem .5rem; gap: .3rem; }
+    .risk-tile-main { column-gap: .45rem; }
+    .risk-tile .risk-proof-link { padding-left: .4rem; }
   }
 </style>

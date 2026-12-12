@@ -1,0 +1,95 @@
+---
+interface Props { lang: 'fr' | 'en'; summary: boolean }
+const { lang, summary } = Astro.props;
+const en = lang === 'en';
+---
+
+<div class="analysis-bar" data-pagefind-ignore>
+  <details class="brief">
+    <summary aria-label={summary ? (en ? '30-second summary' : 'Résumé en 30 secondes') : undefined}>{summary ? (en ? '30 sec' : '30 s') : (en ? 'Overview' : 'Résumé')} <span aria-hidden="true">+</span></summary>
+    <slot name="brief" />
+  </details>
+  <slot />
+  <slot name="contents" />
+  <button type="button" aria-controls="reading-context reading-actions" aria-expanded="false" hidden>
+    {en ? 'Reading' : 'Lecture'} <span aria-hidden="true">•••</span>
+  </button>
+</div>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('.analysis-bar > button');
+  if (toggle && CSS.supports('selector(:has(*))')) {
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      toggle.setAttribute('aria-expanded', String(toggle.getAttribute('aria-expanded') !== 'true'));
+    });
+  }
+</script>
+
+<style>
+  :global(.analysis-page .post-head) { margin-bottom: .25rem; }
+  :global(.analysis-page .post-head .article-primary-image) { margin: .95rem 0 .45rem; }
+  :global(.analysis-page .post-breadcrumb) { margin-bottom: .65rem; }
+  .analysis-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .2rem 1.35rem;
+    align-items: center;
+    border-bottom: 1px solid var(--color-line);
+    padding-block: .25rem;
+    margin-bottom: 1.2rem;
+    font: 500 .88rem/1.4 var(--font-read);
+  }
+  .analysis-bar :global(.article-source-files),
+  .analysis-bar :global(.article-navigator.inline) {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    min-width: 0;
+    font: inherit;
+  }
+  .analysis-bar :global(details.article-navigator > summary),
+  .analysis-bar :global(details > summary),
+  .analysis-bar button:not([hidden]) {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    list-style: none;
+    gap: .5rem;
+    min-height: 2.75rem;
+    padding: 0;
+    color: var(--color-paper);
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .analysis-bar :global(summary::-webkit-details-marker),
+  .analysis-bar :global(summary small) { display: none; }
+  .analysis-bar :global(#source-files-title) { color: inherit; font: inherit; }
+  .analysis-bar .brief summary,
+  .analysis-bar :global(details[open] > summary),
+  .analysis-bar :global(summary:hover),
+  .analysis-bar button:hover,
+  .analysis-bar button[aria-expanded=true] { color: var(--color-signal); }
+  .analysis-bar :global(details[open]), .analysis-bar :global(.article-source-files:has(details[open])) { flex-basis: 100%; min-width: 0; }
+  .brief[open] summary span { transform: rotate(45deg); }
+  .analysis-bar button { margin-left: auto; }
+  .analysis-bar button span { color: var(--color-nav-idle); letter-spacing: .1em; }
+  .analysis-bar :global(:is(button, summary):focus-visible) { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  /* Leave the selection tools, modal and focus-mode exit available when folded. */
+  .analysis-bar:has(> button[aria-expanded=false]:not([hidden])) ~ :global(.article-secondary),
+  .analysis-bar:has(> button[aria-expanded=false]:not([hidden])) ~ :global(.article-reading-actions .reader-action) { display: none; }
+  .analysis-bar:has(> button[aria-expanded=false]:not([hidden])) ~ :global(.article-reading-actions) { margin: 0; }
+  @media (max-width: 640px) {
+    .analysis-bar { gap: .1rem .85rem; font-size: .81rem; margin-bottom: .9rem; }
+    .analysis-bar :global(details > summary) { gap: .3rem; }
+    .analysis-bar button span { display: none; }
+  }
+  @media (max-width: 359px) {
+    .analysis-bar { column-gap: .55rem; font-size: .77rem; }
+  }
+  @media print { .analysis-bar { display: none; } }
+</style>

@@ -1,46 +1,107 @@
 ---
 import { toolPreviews } from '../config/tool-previews.ts';
 import type { AnalysisTool } from '../config/analysis-tools.ts';
-interface Props { tool: AnalysisTool; lang?: 'fr' | 'en'; index?: number; featured?: boolean; }
-const { tool, lang = 'fr' } = Astro.props;
+interface Props { tool: AnalysisTool; lang?: 'fr' | 'en'; index: number; image?: string; }
+const { tool, lang = 'fr', index, image } = Astro.props;
 const copy = tool[lang];
 const isFr = lang === 'fr';
 const preview = toolPreviews[tool.id]?.[lang];
 ---
 
 <article class="analysis-tool-card" data-tool={tool.id} data-filter-card>
-  <p class="analysis-tool-kind">{copy.eyebrow}<span>{tool.placement === 'article' ? (isFr ? 'Dans l’analyse' : 'Inside the analysis') : (isFr ? 'Outil autonome' : 'Standalone tool')}</span></p>
-  <h3>{copy.title}</h3>
-  <p class="analysis-tool-question">{copy.question}</p>
-  <p class="analysis-tool-description">{copy.description}</p>
-  {preview && <div class="tool-preview" aria-label={isFr ? 'Aperçu du parcours dans l’outil' : 'Preview of the tool workflow'}>
-    <div class="preview-inputs"><span class="preview-label">{isFr ? 'À explorer' : 'Explore'}</span><span>{preview[0]}</span><span>{preview[1]}</span></div>
-    <span class="preview-connector" aria-hidden="true">→</span>
-    <div class="preview-output"><span class="preview-label">{isFr ? 'À lire' : 'Read'}</span><span>{preview[2]}</span></div>
-  </div>}
-  <footer>
-    <a class="analysis-tool-open" href={copy.href}>{isFr ? 'Explorer l’outil' : 'Explore the tool'}<span aria-hidden="true">↗</span></a>
-    <a class="analysis-tool-article" href={copy.articleHref}>{isFr ? 'L’enquête et ses sources' : 'The investigation and sources'}<span aria-hidden="true">→</span></a>
-  </footer>
+  <h3>
+    <button type="button" class="tool-select" data-tool-select aria-controls={`preview-${tool.id}`} disabled>
+      <span class="tool-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+      <span><span class="tool-label">{copy.title}</span><span class="analysis-tool-question">{copy.question}</span></span>
+      <span class="tool-arrow" aria-hidden="true"></span>
+    </button>
+  </h3>
+  <div data-tool-panel id={`preview-${tool.id}`}>
+    <div class="tool-sheet">
+      {image && <img src={image} alt="" width="1200" height="630" loading="lazy" decoding="async" />}
+      <div class="tool-copy">
+        <p class="analysis-tool-kind">{copy.eyebrow}<span>{tool.placement === 'article' ? (isFr ? 'Dans l’analyse' : 'Inside the analysis') : (isFr ? 'Outil autonome' : 'Standalone tool')}</span></p>
+        <p class="tool-panel-title">{copy.title}</p>
+        <p class="analysis-tool-description">{copy.description}</p>
+        {preview && <div class="tool-preview" aria-label={isFr ? 'Aperçu du parcours dans l’outil' : 'Preview of the tool workflow'}>
+          <div class="preview-inputs"><span class="preview-label">{isFr ? 'À explorer' : 'Explore'}</span><span>{preview[0]}</span><span>{preview[1]}</span></div>
+          <span class="preview-connector" aria-hidden="true">→</span>
+          <div class="preview-output"><span class="preview-label">{isFr ? 'À lire' : 'Read'}</span><span>{preview[2]}</span></div>
+        </div>}
+        <footer>
+          <a class="analysis-tool-open" href={copy.href}>{isFr ? 'Explorer l’outil' : 'Explore the tool'}<span aria-hidden="true">↗</span></a>
+          <a class="analysis-tool-article" href={copy.articleHref}>{isFr ? 'L’enquête et ses sources' : 'The investigation and sources'}<span aria-hidden="true">→</span></a>
+        </footer>
+      </div>
+    </div>
+  </div>
 </article>
 
 <style>
-  .analysis-tool-card { display:flex; flex-direction:column; min-width:0; padding:1.3rem 0 1.2rem; border-top:1px solid var(--color-line); }
-  .analysis-tool-kind { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.3rem .7rem; margin:0 0 .8rem; color:var(--color-signal); font:400 .66rem/1.6 var(--font-read); }
-  .analysis-tool-kind span { color:var(--color-muted); }
-  h3 { margin:0; color:var(--color-bright); font:500 1.14rem/1.4 var(--font-read); letter-spacing:-.015em; }
-  .analysis-tool-question { margin:.6rem 0 0; color:var(--color-paper); font:450 .9rem/1.65 var(--font-read); }
-  .analysis-tool-description { margin:.55rem 0 1rem; color:var(--color-muted); font:400 .82rem/1.75 var(--font-read); }
-  footer { display:flex; align-items:baseline; justify-content:space-between; flex-wrap:wrap; gap:.35rem 1rem; margin-top:auto; padding-top:.3rem; }
-  footer a { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; text-decoration:underline; text-underline-offset:4px; font:450 .77rem/1.6 var(--font-read); }
-  .analysis-tool-open { color:var(--color-signal); text-decoration-color:color-mix(in srgb,var(--color-signal) 40%,transparent); }
-  .analysis-tool-article { color:var(--color-muted); text-decoration-color:var(--color-line-strong); }
-  footer a:hover { color:var(--color-bright); text-decoration-color:currentColor; }
-  footer a:focus-visible { outline:2px solid var(--color-signal); outline-offset:4px; }
-  .tool-preview { display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.9fr);gap:.7rem;align-items:center;border:1px solid var(--color-line);border-radius:10px;padding:.8rem;margin:0 0 1rem;background:linear-gradient(120deg,color-mix(in srgb,var(--color-signal) 3%,transparent),transparent 60%,color-mix(in srgb,var(--color-accent) 3%,transparent));font:400 .73rem/1.6 var(--font-read); }
+  .analysis-tool-card { min-width: 0; border-bottom: 1px solid var(--color-line); }
+  .tool-select {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: clamp(.65rem, 1.4vw, 1.25rem);
+    width: 100%;
+    align-items: center;
+    padding: 1.15rem .8rem;
+    color: var(--color-bright);
+    text-align: left;
+    font: 520 1.075rem/1.35 var(--font-read);
+  }
+  .tool-select:enabled { cursor: pointer; }
+  .tool-number, .tool-arrow { color: var(--color-nav-idle); font: 400 .8rem var(--font-mono); }
+  .tool-select:enabled .tool-arrow::after { content: '→'; font-size: 1.2rem; }
+  .tool-select[aria-expanded=true] {
+    background: linear-gradient(90deg, color-mix(in srgb,var(--color-signal) 8%,transparent),transparent);
+    box-shadow: inset 2px 0 var(--color-signal);
+  }
+  .tool-select[aria-expanded=true] :is(.tool-number,.tool-label,.tool-arrow), .tool-select:hover .tool-label { color: var(--color-signal); }
+  .analysis-tool-question { display: block; margin-top: .25rem; color: var(--color-nav-idle); font: 400 .91rem/1.5 var(--font-read); }
+  .tool-sheet { border-radius: var(--radius-panel); border: 1px solid var(--color-line); background: var(--color-surface); overflow: hidden; }
+  .tool-sheet img { display: block; width: 100%; height: auto; aspect-ratio: 40/21; object-fit: cover; }
+  .tool-copy { padding: clamp(1rem, 2vw, 1.5rem); }
+  .analysis-tool-kind { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .6rem; color: var(--color-signal); font: .72rem/1.5 var(--font-mono); }
+  .analysis-tool-kind span { color: var(--color-nav-idle); }
+  .tool-panel-title { margin: .8rem 0; font: 550 1.4rem/1.3 var(--font-mono); letter-spacing: -.03em; text-wrap: balance; }
+  .analysis-tool-description { margin: .55rem 0 1.1rem; color: var(--color-prose); font: 400 .965rem/1.6 var(--font-read); }
+  footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem .8rem; }
+  footer a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font: 500 .85rem/1.45 var(--font-read); }
+  .analysis-tool-open { color: var(--color-ink); background: var(--color-signal); border-radius: .5rem; padding: 0 .85rem; }
+  .analysis-tool-article { color: var(--color-paper); }
+  footer a:hover { text-decoration: underline; text-underline-offset: .25rem; }
+  footer a:focus-visible, .tool-select:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+  @media(min-width:861px) {
+    :global([data-tool-list][data-enhanced]) .analysis-tool-card:not([hidden]) { display: contents; }
+    :global([data-tool-list][data-enhanced]) h3 { grid-column: 1; align-self: start; border-bottom: 1px solid var(--color-line); }
+    :global([data-tool-list][data-enhanced]) [data-tool-panel] { grid-column: 2; grid-row: 1 / -1; min-width: 0; }
+    :global([data-tool-list][data-enhanced]) .tool-sheet {
+      position: sticky;
+      top: 1rem;
+      max-height: calc(100dvh - 2rem);
+      overflow-y: auto;
+    }
+  }
+  @media(max-width:860px) {
+    .tool-sheet { margin-bottom: .85rem; }
+    .tool-select { padding: .9rem .5rem; font-size: 1rem; }
+    .tool-select:enabled .tool-arrow::after { content: '+'; }
+    .tool-select[aria-expanded=true] .tool-arrow::after { content: '−'; }
+    .tool-panel-title, .analysis-tool-kind { display: none; }
+    .tool-copy { display: flex; flex-direction: column; }
+    .tool-copy .analysis-tool-description { order: 1; margin: .6rem 0 0; }
+    .tool-copy .tool-preview { font-size: .79rem; margin-bottom: .7rem; }
+    .tool-copy footer { column-gap: .5rem; }
+    .tool-copy footer a { font-size: .8rem; }
+    .tool-copy .analysis-tool-open { padding-inline: .65rem; }
+    .analysis-tool-description { font-size: .9rem; margin-top: 0; }
+    .tool-sheet img { max-height: 10rem; }
+  }
+  .tool-preview { display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.9fr);gap:.7rem;align-items:center;border:1px solid var(--color-line);border-radius:10px;padding:.8rem;margin:0 0 1rem;background:linear-gradient(120deg,color-mix(in srgb,var(--color-signal) 3%,transparent),transparent 60%,color-mix(in srgb,var(--color-accent) 3%,transparent));font:400 .82rem/1.55 var(--font-read); }
   .preview-inputs,.preview-output { display:grid;gap:.35rem; }
   .preview-inputs>span:not(.preview-label) { border-bottom:1px solid var(--color-line);padding-bottom:.25rem;color:var(--color-paper); }
-  .preview-label { color:var(--color-muted);font:400 .6rem/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.05em; }
+  .preview-label { color:var(--color-muted);font:400 .67rem/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.05em; }
   .preview-output>span:last-child { color:var(--color-signal); }
   .preview-connector { color:var(--color-accent);font-size:1rem; }
   @media(max-width:360px) { .tool-preview { gap:.5rem;padding:.65rem; } }

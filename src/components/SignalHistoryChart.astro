@@ -59,69 +59,71 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
     {english ? (allTimes.length ? englishChartPeriod(start, absoluteEnd) : '') : <>Fenêtre du {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(start))} au {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(absoluteEnd))}. La comparaison prend le dernier point publié au plus tard au début de la période.</>}
   </p>
 
-  <div class="chart-shell">
-    <svg data-chart-plot viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t('Historique quotidien comparé des cinq signaux de risque l0g, de 0 à 100', 'Daily readings for the five l0g risk indicators on a scale of 0 to 100')}>
-      <defs>
-        <linearGradient id="series-chart-bg" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="#ff4d87" stop-opacity=".08" />
-          <stop offset=".48" stop-color="#7aa2f7" stop-opacity=".025" />
-          <stop offset="1" stop-color="#5eead4" stop-opacity=".06" />
-        </linearGradient>
-        <filter id="series-chart-glow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="3" result="blur" />
-          <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
-      </defs>
-      <rect x={padX} y={padTop} width={width - padX * 2} height={height - padTop - padBottom} rx="8" fill="url(#series-chart-bg)" />
-      {[0, 25, 50, 75, 100].map((tick) => {
-        const y = yFor(tick);
-        return (
-          <g>
-            <line x1={padX} y1={y} x2={width - padX} y2={y} class="grid-line" />
-            <text x="8" y={y + 4} class="axis-label">{tick}</text>
-          </g>
-        );
-      })}
-      <g data-series-layer filter="url(#series-chart-glow)">
-        {snapshot.series.map((item) => {
-          const coordinates = item.visiblePoints.map((point) => ({ point, x: xFor(point.date), y: yFor(point.value) }));
-          const path = coordinates.map(({ x, y }, index) => `${index ? 'L' : 'M'} ${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
+  <div class="chart-comparison">
+    <div class="chart-shell">
+      <svg data-chart-plot viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t('Historique quotidien comparé des cinq signaux de risque l0g, de 0 à 100', 'Daily readings for the five l0g risk indicators on a scale of 0 to 100')}>
+        <defs>
+          <linearGradient id="series-chart-bg" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#ff4d87" stop-opacity=".08" />
+            <stop offset=".48" stop-color="#7aa2f7" stop-opacity=".025" />
+            <stop offset="1" stop-color="#5eead4" stop-opacity=".06" />
+          </linearGradient>
+        </defs>
+        <rect data-grid-background x={padX} y={padTop} width={width - padX * 2} height={height - padTop - padBottom} rx="8" fill="url(#series-chart-bg)" />
+        {[0, 25, 50, 75, 100].map((tick) => {
+          const y = yFor(tick);
           return (
             <g>
-              <path d={path} fill="none" stroke={item.color} stroke-width="2.8" stroke-dasharray={item.dashPattern} stroke-linejoin="round" stroke-linecap="round" />
-              {coordinates.map(({ point, x, y }) => point.evidence === 'current-snapshot' ? (
-                <rect x={x - 4} y={y - 4} width="8" height="8" rx="1" fill={item.color} stroke="#f8fafc" stroke-width="1.2">
-                  <title>{`${item.name} · ${point.date.slice(0, 10)} · ${point.value}/100`}</title>
-                </rect>
-              ) : (
-                <circle cx={x} cy={y} r="3.6" fill={point.evidence === 'attested-archive' ? item.color : '#0b0f14'} stroke={item.color} stroke-width="1.4">
-                  <title>{`${item.name} · ${point.date.slice(0, 10)} · ${point.value}/100`}</title>
-                </circle>
-              ))}
+              <line x1={padX} y1={y} x2={width - padX} y2={y} class="grid-line" />
+              <text x="8" y={y + 4} class="axis-label">{tick}</text>
             </g>
           );
         })}
-      </g>
-      <text data-axis-start x={padX} y={height - 13} class="axis-label">{formatDate(start)}</text>
-      <text data-axis-end x={width - padX} y={height - 13} text-anchor="end" class="axis-label">{formatDate(absoluteEnd)}</text>
-    </svg>
+        <g data-series-layer>
+          {snapshot.series.map((item) => {
+            const coordinates = item.visiblePoints.map((point) => ({ point, x: xFor(point.date), y: yFor(point.value) }));
+            const path = coordinates.map(({ x, y, point }, index) => `${index && coordinates[index - 1].point.methodologyVersion === point.methodologyVersion ? 'L' : 'M'} ${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
+            return (
+              <g>
+                <path d={path} fill="none" stroke={item.color} stroke-width="2.8" stroke-dasharray={item.dashPattern} stroke-linejoin="round" stroke-linecap="round" />
+                {coordinates.map(({ point, x, y }) => point.evidence === 'current-snapshot' ? (
+                  <rect x={x - 4} y={y - 4} width="8" height="8" rx="1" fill={item.color} stroke="#f8fafc" stroke-width="1.2">
+                    <title>{`${item.name} · ${point.date.slice(0, 10)} · ${point.value}/100`}</title>
+                  </rect>
+                ) : (
+                  <circle cx={x} cy={y} r="3.6" fill={point.evidence === 'attested-archive' ? item.color : 'var(--color-surface)'} stroke={item.color} stroke-width="1.4">
+                    <title>{`${item.name} · ${point.date.slice(0, 10)} · ${point.value}/100`}</title>
+                  </circle>
+                ))}
+              </g>
+            );
+          })}
+        </g>
+        <text data-axis-start x={padX} y={height - 13} class="axis-label">{formatDate(start)}</text>
+        <text data-axis-end x={width - padX} y={height - 13} text-anchor="end" class="axis-label">{formatDate(absoluteEnd)}</text>
+      </svg>
 
-    <div class="chart-tooltip" data-chart-tooltip hidden aria-live="polite">
-      <strong data-tooltip-name></strong>
-      <time data-tooltip-date></time>
-      <span class="tooltip-score" data-tooltip-value></span>
-      <span data-tooltip-evidence></span>
-      <span data-tooltip-method></span>
+      <div class="chart-tooltip" data-chart-tooltip hidden aria-live="polite">
+        <strong data-tooltip-name></strong>
+        <time data-tooltip-date></time>
+        <span class="tooltip-score" data-tooltip-value></span>
+        <span data-tooltip-evidence></span>
+        <span data-tooltip-method></span>
+      </div>
     </div>
-  </div>
 
-  <div class="chart-legend" aria-label={t('Séries affichées', 'Visible series')}>
-    {series.map((item) => (
-      <button type="button" data-series-toggle={item.key} aria-pressed="false" style={`--series-color: ${item.color}`}>
-        <svg viewBox="0 0 30 8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke={item.color} stroke-width="2.8" stroke-dasharray={item.dashPattern} /></svg>
-        {item.name}
-      </button>
-    ))}
+    <div class="chart-legend" aria-label={t('Séries affichées', 'Visible series')}>
+      <div class="legend-heading"><span>{t('Série', 'Series')}</span><span>Score</span><span>{t('Écart', 'Change')}</span></div>
+      {snapshot.moves.map(({ key, name, latest, delta }, index) => (
+        <button type="button" data-series-toggle={key} aria-pressed="false" style={`--series-color: ${series[index].color}`}>
+          <svg viewBox="0 0 30 8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke={series[index].color} stroke-width="2.8" stroke-dasharray={series[index].dashPattern} /></svg>
+          <span>{name}</span>
+          <strong data-series-score>{latest?.value ?? t('n/d', 'n/a')}</strong>
+          <span data-series-delta>{delta == null ? t('n/d', 'n/a') : (delta > 0 ? '+' : '') + delta}</span>
+        </button>
+      ))}
+      <p>{t('Écart en points. Une comparaison indisponible est signalée par « n/d ».', 'Change in points. Unavailable comparisons are marked “n/a”.')}</p>
+    </div>
   </div>
 
   <div class="evidence-legend" aria-label={t('Niveaux de preuve', 'Data sources')}>
@@ -147,31 +149,58 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
   .free-range { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin-top: .75rem; border: 1px solid var(--color-line); border-radius: 8px; padding: .75rem; }
   .free-range[hidden] { display: none; }
   .free-range label { display: grid; gap: .3rem; color: var(--color-muted); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
-  .free-range input { border: 1px solid var(--color-line); border-radius: 6px; padding: .42rem .55rem; background: var(--color-surface); color: var(--color-paper); color-scheme: dark; font-family: var(--font-mono); }
+  .free-range input { border: 1px solid var(--color-line); border-radius: 6px; padding: .42rem .55rem; background: var(--color-surface); color: var(--color-paper); color-scheme: inherit; font-family: var(--font-mono); }
   .free-range button { border-color: var(--color-signal); color: var(--color-bright); }
   .chart-subtitle { margin-top: .75rem; color: var(--color-muted); font-family: var(--font-mono); font-size: .7rem; line-height: 1.55; }
-  .chart-shell { position: relative; margin-top: .7rem; border: 1px solid var(--color-line); border-radius: 12px; padding: .55rem; overflow: hidden; background: radial-gradient(circle at 70% 0%, rgba(122,162,247,.08), transparent 36%), color-mix(in srgb, var(--color-surface) 62%, #07090d); box-shadow: 0 18px 55px rgba(0,0,0,.18); }
-  .chart-shell::after { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, transparent 0 3px, rgba(255,255,255,.012) 3px 4px); content: ''; }
+  .chart-comparison { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.1rem; align-items: start; }
+  .chart-shell { position: relative; border: 1px solid var(--color-line); border-radius: 12px; padding: .6rem; overflow: hidden; background: var(--color-surface); }
   .chart-shell svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; touch-action: manipulation; }
-  :global(.grid-line) { stroke: rgba(154,163,175,.2); stroke-width: 1; }
-  :global(.axis-label) { fill: #9aa3af; font-family: var(--font-mono); font-size: 12px; }
+  .chart-shell .grid-line { stroke: var(--color-line-strong); stroke-dasharray: 3 4; stroke-width: 1; }
+  .chart-shell .axis-label { fill: var(--color-nav-idle); font-family: var(--font-mono); font-size: 12px; }
   :global(.chart-point:focus-within > :not(title):not(:last-child)) { filter: brightness(1.35); }
-  .chart-tooltip { position: absolute; z-index: 4; width: min(15rem, calc(100% - 16px)); border: 1px solid color-mix(in srgb, var(--color-signal) 55%, var(--color-line)); border-radius: 9px; padding: .72rem .8rem; background: rgba(7,9,13,.96); color: var(--color-paper); font-family: var(--font-mono); font-size: .7rem; line-height: 1.45; box-shadow: 0 12px 35px rgba(0,0,0,.4); pointer-events: none; }
+  .chart-tooltip { position: absolute; z-index: 4; width: min(15rem, calc(100% - 16px)); border: 1px solid color-mix(in srgb, var(--color-signal) 55%, var(--color-line)); border-radius: 9px; padding: .72rem .8rem; background: var(--color-surface); color: var(--color-paper); font-family: var(--font-mono); font-size: .7rem; line-height: 1.45; box-shadow: 0 12px 35px rgba(0,0,0,.4); pointer-events: none; }
   .chart-tooltip[hidden] { display: none; }
   .chart-tooltip strong, .chart-tooltip span, .chart-tooltip time { display: block; }
   .chart-tooltip strong { color: var(--color-bright); }
   .chart-tooltip time { margin-top: .25rem; color: var(--color-muted); }
   .chart-tooltip .tooltip-score { margin: .35rem 0; color: var(--color-signal); font-size: 1.25rem; font-weight: 700; }
-  .chart-legend { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .45rem; margin-top: .7rem; }
-  .chart-legend button { display: flex; align-items: center; gap: .45rem; min-width: 0; border: 1px solid var(--color-line); border-radius: 8px; padding: .52rem .62rem; background: color-mix(in srgb, var(--color-surface) 54%, transparent); color: var(--color-muted); font-family: var(--font-mono); font-size: .67rem; line-height: 1.3; text-align: left; cursor: pointer; transition: border-color .15s ease, opacity .15s ease, transform .15s ease; }
-  .chart-legend button:hover, .chart-legend button:focus-visible { border-color: var(--series-color); color: var(--color-bright); transform: translateY(-1px); }
-  .chart-legend button.is-selected { border-color: var(--series-color); background: color-mix(in srgb, var(--series-color) 10%, var(--color-surface)); color: var(--color-bright); box-shadow: inset 3px 0 0 var(--series-color); }
-  .chart-legend button.is-muted { opacity: .38; }
-  .chart-legend svg { width: 1.7rem; height: .5rem; flex: 0 0 auto; }
+  .chart-legend { display: grid; min-width: 0; }
+  .chart-legend button, .legend-heading {
+    display: grid;
+    grid-template-columns: 1.35rem minmax(0, 1fr) 3.2rem 3.35rem;
+    align-items: center;
+    gap: .6rem;
+    min-height: 3.55rem;
+    padding: .55rem .65rem;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    font: 480 .875rem/1.35 var(--font-read);
+    color: var(--color-paper);
+    cursor: pointer;
+  }
+  .legend-heading { min-height: 0; color: var(--color-nav-idle); font: .7rem var(--font-mono); text-transform: uppercase; cursor: auto; }
+  .legend-heading span:first-child { grid-column: span 2; }
+  .chart-legend button:is(:hover, :focus-visible, .is-selected) {
+    background: color-mix(in srgb, var(--series-color) 8%, transparent);
+    box-shadow: inset 2px 0 var(--series-color);
+  }
+  .chart-legend :is(strong, span:last-child, .legend-heading span) { text-align: right; font-family: var(--font-mono); }
+  .chart-legend .legend-heading span:first-child { text-align: left; }
+  .chart-legend strong { color: var(--series-color); font-size: 1.13rem; font-weight: 550; }
+  .chart-legend svg { width: 100%; height: auto; }
+  .chart-legend p { color: var(--color-nav-idle); font: .8rem/1.5 var(--font-read); margin-top: .75rem; }
   .evidence-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .65rem; color: var(--color-muted); font-family: var(--font-mono); font-size: .68rem; }
   .evidence-legend span { display: inline-flex; align-items: center; gap: .35rem; }
   .evidence-legend svg { width: .8rem; height: .8rem; color: var(--color-paper); }
-  @media (min-width: 760px) { .chart-legend { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+  .signal-chart { container-type: inline-size; }
+  @container (min-width: 54rem) {
+    .chart-comparison { grid-template-columns: minmax(0, 1.9fr) minmax(20rem, 1fr); gap: 1.75rem; }
+  }
+  .signal-chart .chart-answer { font: 450 1rem/1.5 var(--font-read); }
+  .signal-chart .window-buttons button, .free-range input { min-height: 2.75rem; font-size: .84rem; }
+  .chart-hint, .chart-subtitle, .evidence-legend { font-size: .78rem; color: var(--color-nav-idle); }
+  .window-buttons { flex-wrap: wrap; }
+  .chart-shell :global(.chart-point:focus-within) { outline: 1px solid var(--color-paper); }
   @media (max-width: 560px) {
     .chart-toolbar { align-items: flex-start; flex-direction: column; }
     .chart-hint { order: -1; }

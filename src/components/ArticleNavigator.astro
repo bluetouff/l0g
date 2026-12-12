@@ -45,7 +45,7 @@ const copy = en
 {variant === 'inline' ? ((visibleHeadings.length > 0 || terms.length > 0) && (
   <details class="article-navigator inline" data-pagefind-ignore>
     <summary>
-      <span>{copy.summary}</span>
+      <span title={copy.summary}>{en ? 'Contents' : 'Sommaire'}</span>
       <small>{visibleHeadings.length} {en ? `section${visibleHeadings.length === 1 ? '' : 's'}` : `étape${visibleHeadings.length === 1 ? '' : 's'}`}{terms.length > 0 && <> · {terms.length} {en ? `key term${terms.length === 1 ? '' : 's'}` : `notion${terms.length > 1 ? 's' : ''}`}</>}</small>
     </summary>
     <div class="navigator-body">

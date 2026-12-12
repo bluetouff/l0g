@@ -60,3 +60,14 @@ test('home CSS omits only article and search selectors, preserving shared and in
   assert.match(result, /\.nav-tab/);
   assert.match(result, /\.reading-discovery \[hidden\]/);
 });
+
+test('home decorations follow the rendered markup without pruning mixed or interactive selectors', () => {
+  const html = '<span class="l0g-glyph glyph-terminal"><span class="glyph-line"></span></span>';
+  const css = '.glyph-terminal .glyph-line{top:32%}.glyph-read .glyph-line{top:36%}.glyph-read,.nav-tab{color:red}.instrument-plate::after,.link-term:hover{opacity:.5}.discovery-actions{gap:1em}';
+  const result = homeCriticalCss(css, html);
+  assert.match(result, /top:32%/);
+  assert.doesNotMatch(result, /top:36%|opacity/);
+  assert.match(result, /\.glyph-read,\.nav-tab/);
+  assert.match(result, /\.discovery-actions/);
+  assert.equal(homeCriticalCss(css), css);
+});

@@ -6,12 +6,10 @@ import {
 } from '../lib/signal-chart.ts';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
-const WIDTH = 920;
 const HEIGHT = 360;
 const PAD_X = 50;
 const PAD_TOP = 32;
 const PAD_BOTTOM = 48;
-const PLOT_WIDTH = WIDTH - PAD_X * 2;
 const PLOT_HEIGHT = HEIGHT - PAD_TOP - PAD_BOTTOM;
 const english = document.documentElement.lang === 'en';
 const EVIDENCE_LABELS: Record<SignalChartPoint['evidence'], string> = {
@@ -78,6 +76,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
   const chartSubtitle = subtitle;
   const chartTooltip = tooltip;
   const chartPlot = plot;
+  let width = chartPlot.viewBox.baseVal.width;
 
   let series: SignalChartSeries[];
   try {
@@ -103,7 +102,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
 
   function xFor(date: string) {
     const ratio = Math.max(0, Math.min(1, (Date.parse(date) - start) / Math.max(1, end - start)));
-    return PAD_X + ratio * PLOT_WIDTH;
+    return PAD_X + ratio * (width - 2 * PAD_X);
   }
 
   function yFor(value: number) {
@@ -122,17 +121,16 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
     if (tooltipMethod) tooltipMethod.textContent = methodLabel(point.methodologyVersion);
     chartTooltip.hidden = false;
     const plotRect = chartPlot.getBoundingClientRect();
-    const rootRect = root.getBoundingClientRect();
-    const cssX = plotRect.left - rootRect.left + (x / WIDTH) * plotRect.width;
+    const rootRect = chartPlot.parentElement!.getBoundingClientRect();
+    const cssX = plotRect.left - rootRect.left + (x / width) * plotRect.width;
     const cssY = plotRect.top - rootRect.top + (y / HEIGHT) * plotRect.height;
     const tooltipWidth = chartTooltip.offsetWidth;
-    const left = Math.max(8, Math.min(root.clientWidth - tooltipWidth - 8, cssX - tooltipWidth / 2));
+    const left = Math.max(8, Math.min(rootRect.width - tooltipWidth - 8, cssX - tooltipWidth / 2));
     chartTooltip.style.left = `${left}px`;
     chartTooltip.style.top = `${Math.max(8, cssY - chartTooltip.offsetHeight - 16)}px`;
   }
 
-  function renderSummary() {
-    const snapshot = buildSignalChartSnapshot(series, start, end);
+  function renderSummary(snapshot: ReturnType<typeof buildSignalChartSnapshot>) {
     if (english) {
       chartSummary.textContent = englishChartSummary(snapshot);
       chartSubtitle.textContent = englishChartPeriod(start, end);
@@ -140,7 +138,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
     }
     const strongest = snapshot.strongest;
     const missing = snapshot.counts.missing
-      ? ` ${plural(snapshot.counts.missing, 'comparaison manque', 'comparaisons manquent')} faute de baseline.`
+      ? ` ${plural(snapshot.counts.missing, 'comparaison manque', 'comparaisons manquent')} faute de point de référence.`
       : '';
     const strongestText = strongest?.delta != null
       ? ` Plus fort mouvement : ${strongest.name}, ${strongest.delta > 0 ? '+' : ''}${strongest.delta.toFixed(1).replace('.0', '')} points.`
@@ -151,12 +149,17 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
     chartSubtitle.textContent = `Fenêtre du ${formatDate(start)} au ${formatDate(end)}. La comparaison prend le dernier point publié au plus tard au début de la période.`;
   }
 
-  function renderLegendState() {
+  function renderLegendState(moves: ReturnType<typeof buildSignalChartSnapshot>['moves']) {
     root.querySelectorAll<HTMLButtonElement>('[data-series-toggle]').forEach((button) => {
       const selected = isolatedKey === button.dataset.seriesToggle;
       button.setAttribute('aria-pressed', String(selected));
       button.classList.toggle('is-selected', selected);
-      button.classList.toggle('is-muted', isolatedKey !== null && !selected);
+      const move = moves.find(item => item.key === button.dataset.seriesToggle);
+      const unavailable = english ? 'n/a' : 'n/d';
+      const delta = move?.delta;
+      button.querySelector('[data-series-score]')!.textContent = String(move?.latest?.value ?? unavailable);
+      button.querySelector('[data-series-delta]')!.textContent = delta == null
+        ? unavailable : (delta > 0 ? '+' : '') + String(delta);
     });
   }
 
@@ -177,18 +180,6 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
         return `${continuous ? 'L' : 'M'} ${x.toFixed(2)} ${y.toFixed(2)}`;
       }).join(' ');
 
-      if (coordinates.length > 1) {
-        const glow = svgElement('path', {
-          d: pathData,
-          fill: 'none',
-          stroke: item.color,
-          'stroke-width': 9,
-          'stroke-opacity': 0.12,
-          'stroke-linecap': 'round',
-          'stroke-linejoin': 'round',
-        });
-        chartLayer.append(glow);
-      }
       const path = svgElement('path', {
         d: pathData,
         fill: 'none',
@@ -223,7 +214,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
             cx: 0,
             cy: 0,
             r: 3.6,
-            fill: point.evidence === 'attested-archive' ? item.color : '#0b0f14',
+            fill: point.evidence === 'attested-archive' ? item.color : 'var(--color-surface)',
             stroke: item.color,
             'stroke-width': point.evidence === 'attested-archive' ? 1 : 1.7,
           }));
@@ -249,8 +240,8 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
         chartLayer.append(group);
       }
     }
-    renderSummary();
-    renderLegendState();
+    renderSummary(snapshot);
+    renderLegendState(snapshot.moves);
   }
 
   root.querySelectorAll<HTMLButtonElement>('[data-window]').forEach((button) => {
@@ -301,6 +292,19 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
   chartPlot.addEventListener('pointerdown', (event) => {
     if (event.target === chartPlot) hideTooltip();
   });
+  // Keep the text and point markers at their intended size on narrow plots.
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(([entry]) => {
+      const nextWidth = Math.round(entry.contentRect.width);
+      if (nextWidth < 2 * PAD_X || nextWidth === width) return;
+      width = nextWidth;
+      chartPlot.setAttribute('viewBox', '0 0 ' + width + ' ' + HEIGHT);
+      chartPlot.querySelector('[data-grid-background]')?.setAttribute('width', String(width - 2 * PAD_X));
+      chartPlot.querySelectorAll('.grid-line').forEach(line => line.setAttribute('x2', String(width - PAD_X)));
+      chartEndLabel.setAttribute('x', String(width - PAD_X));
+      renderChart();
+    }).observe(chartPlot);
+  }
   root.dataset.ready = 'true';
   renderChart();
 });

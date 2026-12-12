@@ -9,7 +9,7 @@ const { rows, fallback } = selectSourceFiles(evidence);
 ---
 <section class="article-source-files" id="article-source-files" aria-labelledby="source-files-title" data-pagefind-ignore>
   <details>
-    <summary><span><small>{en?'Open the documents':'Ouvrir les documents'}</small><span id="source-files-title">{en?'The source documents':'Les pièces du dossier'}</span></span><span aria-hidden="true">+</span></summary>
+    <summary><span><small>{en?'Open the documents':'Ouvrir les documents'}</small><span id="source-files-title">Sources</span></span><span aria-hidden="true">+</span></summary>
     <div class="source-files-body">
       <p>{en?'The documents cited in the analysis and, where identified, their associated passages. An automatically detected association is not a verified claim.':'Les documents cités dans l’analyse et, lorsqu’ils sont repérés, les passages associés. Un rapprochement automatique ne vaut pas validation d’une affirmation.'}</p>
       {rows.length ? <ol>{rows.map(({claim,ref})=><li>

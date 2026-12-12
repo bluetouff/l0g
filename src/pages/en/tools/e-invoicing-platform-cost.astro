@@ -43,11 +43,12 @@ const jsonLd = {
 >
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
 
+  <div class="cost-intro">
   <PageHero
     index="03"
     kicker="electronic invoicing"
-    title="The full cost extends beyond the displayed price"
-    description="The calculator compares only figures that can be derived from public price lists. Quotes, integration, support and exit costs stay in the unknown column."
+    title="E-invoicing costs over 36 months"
+    description="Compare published prices using your invoice volume and number of users. Integration, support and exit costs require separate quotes."
     secondary="Pricing snapshot taken on 22 August 2026. No quality ranking and no data transmission."
     glyph="observe"
     accent="var(--color-signal)"
@@ -57,6 +58,8 @@ const jsonLd = {
       { value: 'local', label: 'zero tracker' },
     ]}
   />
+
+  </div>
 
   <InvoicePlatformCostCalculator lang="en" mode="full" />
 
@@ -75,6 +78,10 @@ const jsonLd = {
 </EnglishGuidesLayout>
 
 <style>
+  .cost-intro :global(.page-hero) { background: none; padding: 0; border: 0; box-shadow: none; }
+  .cost-intro :global(.page-hero h1) { max-width: none; }
+  .cost-intro :global(.page-hero-lede), .cost-intro :global(.page-hero-secondary) { max-width: 80ch; }
+  .cost-intro :global(.page-hero-stats) { margin-top: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--color-line); }
   .tool-reading { display: grid; gap: 0.9rem; margin-top: 1rem; }
   .tool-reading article { min-width: 0; border: 1px solid var(--color-line); border-radius: 12px; padding: 1rem; background: color-mix(in srgb, var(--color-surface) 72%, transparent); }
   .tool-reading .mono-label { color: var(--color-signal); }

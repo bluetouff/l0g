@@ -8,6 +8,7 @@ import { glossaryEntriesEn } from '../../../config/glossary-atlas-en.ts';
 import { glossarySearchText, textContainsGlossaryToken } from '../../../lib/glossary-matching.mjs';
 import { topics, postMatchesTopic } from '../../../config/topics.ts';
 import { englishSubjectLink } from '../../../config/subjects-en.ts';
+import AnalysisBar from '../../../components/AnalysisBar.astro';
 import ArticleSourceFiles from '../../../components/ArticleSourceFiles.astro';
 import { discoveryTool } from '../../../lib/reading-discovery.ts';
 import { getCollection, render } from 'astro:content';
@@ -181,32 +182,13 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
   <script type="application/ld+json" is:inline set:html={safeLd} />
 
   <div class="en-article-shell">
-  <article class="rise max-w-2xl" data-pagefind-body>
+  <article class="rise max-w-2xl analysis-page" data-pagefind-body>
     <header class="post-head mb-10">
       <p class="mono-label glow post-kicker">// analysis</p>
 
       <h1 class="post-title mt-3 font-display text-[clamp(1.9rem,4.5vw,3rem)] leading-tight tracking-wider glow">
         {post.data.title}
       </h1>
-
-      <ArticleSourceFiles evidence={evidence} body={post.body ?? ''} lang="en" />
-      {discoveryTool(`/en/analysis/${post.id}/`, 'en') && <a class="article-tool-shortcut" href={discoveryTool(`/en/analysis/${post.id}/`, 'en')}>{'Test the assumptions'} <span aria-hidden="true">↗</span></a>}
-
-      <ReadingResume body={post.body} lang="en" />
-
-      <ArticleHeroImage
-        src={ogImage}
-        alt={`Illustration for the analysis: ${post.data.title}`}
-      />
-
-      <ArticleQuickTake
-        fact={post.data.quickTake?.fact ?? post.data.description}
-        importance={post.data.quickTake?.importance}
-        uncertainty={post.data.quickTake?.uncertainty}
-        readingTime={rt}
-        lang="en"
-        mode={post.data.quickTake ? 'summary' : 'presentation'}
-      />
 
       <div class="post-meta mono-label mt-6">
         <a href="/en/about/" rel="author" class="link-term post-author">By Olivier Laurelli / bluetouff</a>
@@ -223,39 +205,54 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
         <span>{rt} min read</span>
       </div>
       <ArticleRevisionNote note={post.data.revisionNote} date={post.data.updatedDate} lang="en" />
-
-      <div class="article-secondary">
-        <details class="article-context">
-          <summary data-pagefind-ignore><span>Sources and reading context</span><span class="article-context-toggle" aria-hidden="true">+</span></summary>
-          <div class="article-context-body">
-            {post.data.tags.length > 0 && <p class="en-context-topics"><span>Topics</span><span class="post-tags">{post.data.tags.map((tag) => <span class="text-signal">#{tag}</span>)}</span></p>}
-            <div class="en-trust" data-pagefind-ignore>
-              <FreshnessBadge date={updated} compact locale="en" />
-              <a href="/en/reference-sites/">primary sources</a>
-              <a href="/en/privacy/">privacy</a>
-            </div>
-            {belongsToAsiaPath && (
-              <a class="context-path" href="/en/asia/">
-                <span>// reading path</span>
-                <strong>Asia in the global financial system</strong>
-                <em>Follow the rates, currencies, credit and capital flows around this analysis.</em>
-              </a>
-            )}
-          </div>
-        </details>
-      </div>
-
       {translationIsStale && (
         <p class="stale-note" data-pagefind-ignore>
           Translation freshness warning: the French source was revised after this English version.
         </p>
       )}
+      {discoveryTool(`/en/analysis/${post.id}/`, 'en') && <a class="article-tool-shortcut" href={discoveryTool(`/en/analysis/${post.id}/`, 'en')}>{'Test the assumptions'} <span aria-hidden="true">↗</span></a>}
+      <ReadingResume body={post.body} lang="en" />
 
+      <ArticleHeroImage
+        src={ogImage}
+        alt={`Illustration for the analysis: ${post.data.title}`}
+      />
     </header>
 
-    <ArticleNavigator headings={headings} terms={terms} topics={relatedTopics} lang="en" variant="inline" />
-
-    <div class="article-reading-actions" data-pagefind-ignore>
+    <AnalysisBar lang="en" summary={Boolean(post.data.quickTake)}>
+      <ArticleQuickTake
+        slot="brief"
+        fact={post.data.quickTake?.fact ?? post.data.description}
+        importance={post.data.quickTake?.importance}
+        uncertainty={post.data.quickTake?.uncertainty}
+        readingTime={rt}
+        lang="en"
+        mode={post.data.quickTake ? 'summary' : 'presentation'}
+      />
+      <ArticleSourceFiles evidence={evidence} body={post.body ?? ''} lang="en" />
+      <ArticleNavigator slot="contents" headings={headings} terms={terms} topics={relatedTopics} lang="en" variant="inline" />
+    </AnalysisBar>
+    <div class="article-secondary" id="reading-context">
+      <details class="article-context">
+        <summary data-pagefind-ignore><span>Sources and reading context</span><span class="article-context-toggle" aria-hidden="true">+</span></summary>
+        <div class="article-context-body">
+          {post.data.tags.length > 0 && <p class="en-context-topics"><span>Topics</span><span class="post-tags">{post.data.tags.map((tag) => <span class="text-signal">#{tag}</span>)}</span></p>}
+          <div class="en-trust" data-pagefind-ignore>
+            <FreshnessBadge date={updated} compact locale="en" />
+            <a href="/en/reference-sites/">primary sources</a>
+            <a href="/en/privacy/">privacy</a>
+          </div>
+          {belongsToAsiaPath && (
+            <a class="context-path" href="/en/asia/">
+              <span>// reading path</span>
+              <strong>Asia in the global financial system</strong>
+              <em>Follow the rates, currencies, credit and capital flows around this analysis.</em>
+            </a>
+          )}
+        </div>
+      </details>
+    </div>
+    <div id="reading-actions" class="article-reading-actions" data-pagefind-ignore>
       <ReadingLibrary lang="en" articleTitle={post.data.title} />
       <ReaderActions path={Astro.url.pathname} title={post.data.title} lang="en" />
       <ArticleTools lang="en" title={post.data.title} terms={linkedTerms} />

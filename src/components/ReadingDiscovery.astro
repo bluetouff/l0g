@@ -21,8 +21,8 @@ const t = (fr: string, en: string) => lang === 'en' ? en : fr;
     </div>
     <div class="discovery-options">
       <label class="discovery-check"><input type="checkbox" name="tool" /> {t('Avec simulateur', 'With a calculator')}</label>
-      <label class="discovery-check"><input type="checkbox" name="unread" /> {t('Masquer les articles lus', 'Hide articles I’ve read')}</label>
-      <button class="discovery-reset" type="reset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6" /></svg>{t('Réinitialiser', 'Reset filters')}</button>
+      <label class="discovery-check"><input type="checkbox" name="unread" /> {t('Masquer les lus', 'Hide articles I’ve read')}</label>
+      <button class="discovery-reset" type="reset"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 10a9 9 0 1 1 2.6 8.4M3 4v6h6" /></svg><span>{t('Réinitialiser', 'Reset filters')}</span></button>
     </div>
   </form>
   <div class="discovery-visit" data-visit-panel hidden>

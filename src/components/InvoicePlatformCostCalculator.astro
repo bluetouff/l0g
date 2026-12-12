@@ -104,7 +104,7 @@ const currency = new Intl.NumberFormat(isFr ? 'fr-FR' : 'en-GB', {
 
   <div class="ipc-grid">
     <form class="ipc-controls" aria-labelledby={`${id}-inputs`} method="dialog" autocomplete="off">
-      <h3 id={`${id}-inputs`}>{copy.preset}</h3>
+      <h3 id={`${id}-inputs`}>{isFr ? 'Votre profil' : 'Your profile'}</h3>
 
       <label class="ipc-field ipc-field--wide">
         <span>{copy.preset}</span>
@@ -139,6 +139,11 @@ const currency = new Intl.NumberFormat(isFr ? 'fr-FR' : 'en-GB', {
       <div class="ipc-results-head">
         <h3 id={`${id}-results`}>{copy.results}</h3>
         <span data-summary>{INVOICE_PLATFORM_COST_DEFAULTS.monthlyFlows} {isFr ? 'flux/mois' : 'flows/month'}</span>
+      </div>
+      <div class="ipc-columns" aria-hidden="true">
+        <span>{isFr ? 'Offre et conditions' : 'Plan and terms'}</span>
+        <span>{isFr ? 'Par mois' : 'Monthly'}</span>
+        <span>{isFr ? 'Sur 36 mois' : '36 months'}</span>
       </div>
       <div class="ipc-card-list" data-results aria-live="polite">
         {initialResults.map((result) => (
@@ -312,65 +317,113 @@ const currency = new Intl.NumberFormat(isFr ? 'fr-FR' : 'en-GB', {
 </script>
 
 <style>
-  .ipc-tool { --ipc-accent: #5eead4; --ipc-warn: #f5b13d; min-width: 0; max-width: 100%; overflow: hidden; margin: 1.4rem 0 1.8rem; border: 1px solid color-mix(in srgb, var(--ipc-accent) 32%, var(--color-line)); border-radius: 16px 4px 16px 16px; padding: clamp(0.9rem, 3vw, 1.35rem); background: radial-gradient(115% 120% at 0 0, color-mix(in srgb, var(--ipc-accent) 8%, transparent), transparent 65%), color-mix(in srgb, var(--color-surface) 94%, #080b10); box-shadow: var(--shadow-elevated); }
+  .ipc-tool { --ipc-accent: var(--color-signal); --ipc-warn: var(--color-amber); font-family: var(--font-read); container-type: inline-size; min-width: 0; max-width: 100%; overflow: clip; margin: 1.4rem 0 1.8rem; border: 1px solid color-mix(in srgb, var(--ipc-accent) 32%, var(--color-line)); border-radius: 16px 4px 16px 16px; padding: clamp(0.9rem, 3vw, 1.35rem); background: radial-gradient(115% 120% at 0 0, color-mix(in srgb, var(--ipc-accent) 8%, transparent), transparent 65%), color-mix(in srgb, var(--color-surface) 94%, #080b10); box-shadow: var(--shadow-elevated); }
   .ipc-head { display: grid; gap: 0.8rem; min-width: 0; }
   .ipc-eyebrow, .ipc-badge, h3, .ipc-links a, .ipc-card-title span, .ipc-snapshot { font-family: var(--font-mono); }
-  .ipc-eyebrow { margin: 0; color: var(--ipc-accent); font-size: 0.64rem; font-weight: 750; letter-spacing: 0.1em; }
+  .ipc-eyebrow { margin: 0; color: var(--ipc-accent); font-size: .85rem; font-weight: 750; letter-spacing: 0.1em; }
   .ipc-head h2 { margin: 0.35rem 0 0; color: var(--color-bright); font-family: var(--font-display); font-size: var(--section-title-size); line-height: 1.12; overflow-wrap: anywhere; }
-  .ipc-head div > p:last-child { max-width: 52rem; margin: 0.55rem 0 0; color: var(--color-muted); font-size: 0.82rem; line-height: 1.6; }
-  .ipc-badge { align-self: start; justify-self: start; border: 1px solid color-mix(in srgb, var(--ipc-accent) 45%, transparent); border-radius: 999px; padding: 0.35rem 0.55rem; color: var(--ipc-accent); font-size: 0.58rem; white-space: nowrap; }
+  .ipc-head div > p:last-child { max-width: 52rem; margin: 0.55rem 0 0; color: var(--color-nav-idle); font-size: 0.82rem; line-height: 1.6; }
+  .ipc-badge { align-self: start; justify-self: start; border: 1px solid color-mix(in srgb, var(--ipc-accent) 45%, transparent); border-radius: 999px; padding: 0.35rem 0.55rem; color: var(--ipc-accent); font-size: .75rem; white-space: nowrap; }
   .ipc-grid { display: grid; gap: 0.8rem; margin-top: 1rem; min-width: 0; }
-  .ipc-controls, .ipc-results { min-width: 0; max-width: 100%; border: 1px solid var(--color-line); border-radius: 11px; padding: 0.9rem; background: color-mix(in srgb, var(--color-bg) 58%, transparent); }
-  h3 { margin: 0; color: var(--color-paper); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .ipc-controls, .ipc-results { min-width: 0; max-width: 100%; border: 1px solid var(--color-line); border-radius: 11px; padding: 0.9rem; background: color-mix(in srgb, var(--color-ink) 58%, transparent); }
+  h3 { margin: 0; color: var(--color-paper); font-size: .85rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .ipc-controls h3 { margin-bottom: 1rem; }
   .ipc-field { display: grid; gap: 0.35rem; min-width: 0; }
-  .ipc-field span { color: var(--color-paper); font-size: 0.68rem; line-height: 1.35; }
+  .ipc-field span { color: var(--color-paper); font-size: .85rem; line-height: 1.35; }
   .ipc-field--wide { grid-column: 1 / -1; }
-  select, input[type='number'] { width: 100%; min-width: 0; max-width: 100%; border: 1px solid var(--color-line); border-radius: 7px; padding: 0.5rem 0.55rem; background: var(--color-bg); color: var(--color-bright); font-family: var(--font-mono); font-size: 0.68rem; }
+  select, input[type='number'] {
+    width: 100%; min-width: 0; min-height: 2.85rem;
+    padding: .55rem .7rem;
+    background: var(--color-surface);
+    border: 1px solid var(--color-line-strong);
+    border-radius: 7px;
+    color: var(--color-bright);
+    font: 500 1rem/1.35 var(--font-mono);
+  }
+  .ipc-number-grid .ipc-field { grid-template-rows: 1fr auto; align-items: end; }
   .ipc-number-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin-top: 0.8rem; }
   .ipc-checks { display: grid; gap: 0.5rem; margin-top: 0.8rem; border: 1px dashed var(--color-line); border-radius: 8px; padding: 0.65rem; }
-  .ipc-checks label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; align-items: start; color: var(--color-muted); font-size: 0.66rem; line-height: 1.4; }
-  input[type='checkbox'] { margin-top: 0.1rem; accent-color: var(--ipc-accent); }
+  .ipc-checks label { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.5rem; align-items: start; color: var(--color-nav-idle); font-size: .85rem; line-height: 1.4; }
+  input[type='checkbox'] { width: 1.1rem; height: 1.1rem; margin-top: .1rem; accent-color: var(--ipc-accent); }
   input:focus-visible, select:focus-visible, summary:focus-visible, a:focus-visible { outline: 2px solid var(--ipc-accent); outline-offset: 2px; }
-  .ipc-snapshot { margin: 0.75rem 0 0; color: var(--color-muted); font-size: 0.58rem; }
+  .ipc-snapshot { margin: 0.75rem 0 0; color: var(--color-nav-idle); font-size: .75rem; }
   .ipc-results-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem; align-items: center; }
-  .ipc-results-head span { color: var(--ipc-accent); font-family: var(--font-mono); font-size: 0.62rem; }
+  .ipc-results-head span { color: var(--ipc-accent); font-family: var(--font-mono); font-size: .85rem; }
   .ipc-card-list { display: grid; gap: 0.55rem; margin-top: 0.75rem; min-width: 0; }
-  .ipc-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; min-width: 0; border: 1px solid color-mix(in srgb, var(--ipc-accent) 30%, var(--color-line)); border-radius: 9px; padding: 0.75rem; background: color-mix(in srgb, var(--ipc-accent) 4%, var(--color-bg)); }
+  .ipc-card { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.65rem; min-width: 0; border: 1px solid color-mix(in srgb, var(--ipc-accent) 30%, var(--color-line)); border-radius: 9px; padding: 0.75rem; background: color-mix(in srgb, var(--ipc-accent) 4%, var(--color-ink)); }
   .ipc-card.is-unknown { border-color: color-mix(in srgb, var(--ipc-warn) 35%, var(--color-line)); }
   .ipc-card-main { min-width: 0; }
   .ipc-card-title { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.35rem 0.7rem; }
   .ipc-card-title h4 { min-width: 0; margin: 0; color: var(--color-bright); font-size: 0.78rem; overflow-wrap: anywhere; }
-  .ipc-card-title span { color: var(--ipc-accent); font-size: 0.55rem; text-transform: uppercase; }
+  .ipc-card-title span { color: var(--ipc-accent); font-size: .75rem; text-transform: uppercase; }
   .ipc-card.is-unknown .ipc-card-title span { color: var(--ipc-warn); }
-  .ipc-card-main > p { margin: 0.35rem 0 0; color: var(--color-muted); font-size: 0.62rem; line-height: 1.45; overflow-wrap: anywhere; }
+  .ipc-card-main > p { margin: 0.35rem 0 0; color: var(--color-nav-idle); font-size: .85rem; line-height: 1.45; overflow-wrap: anywhere; }
   .ipc-card-main .ipc-result-note { color: var(--color-paper); }
-  .ipc-card-main a { display: inline-block; max-width: 100%; margin-top: 0.35rem; color: var(--ipc-accent); font-family: var(--font-mono); font-size: 0.56rem; overflow-wrap: anywhere; }
+  .ipc-card-main a { display: inline-block; max-width: 100%; margin-top: 0.35rem; color: var(--ipc-accent); font-family: var(--font-mono); font-size: .75rem; overflow-wrap: anywhere; }
   .ipc-price { min-width: 0; border-top: 1px dashed var(--color-line); padding-top: 0.55rem; }
   .ipc-price strong { display: block; color: var(--ipc-accent); font-family: var(--font-mono); font-size: 1rem; line-height: 1.2; overflow-wrap: anywhere; }
   .ipc-card.is-unknown .ipc-price strong { color: var(--ipc-warn); font-size: 0.76rem; }
-  .ipc-price small { display: block; margin-top: 0.2rem; color: var(--color-muted); font-family: var(--font-mono); font-size: 0.58rem; }
-  .ipc-disclaimer { margin: 0.8rem 0 0; border-left: 2px solid var(--ipc-warn); padding-left: 0.6rem; color: var(--color-muted); font-size: 0.64rem; line-height: 1.5; }
+  .ipc-price small { display: block; margin-top: 0.2rem; color: var(--color-nav-idle); font-family: var(--font-mono); font-size: .75rem; }
+  .ipc-disclaimer { margin: 0.8rem 0 0; border-left: 2px solid var(--ipc-warn); padding-left: 0.6rem; color: var(--color-nav-idle); font-size: .85rem; line-height: 1.5; }
   .ipc-details { display: grid; gap: 0.5rem; margin-top: 0.8rem; min-width: 0; }
   .ipc-details details { min-width: 0; border: 1px solid var(--color-line); border-radius: 8px; padding: 0.65rem 0.75rem; }
-  .ipc-details summary { color: var(--color-paper); font-family: var(--font-mono); font-size: 0.65rem; cursor: pointer; }
-  .ipc-details p, .ipc-details li { color: var(--color-muted); font-size: 0.64rem; line-height: 1.55; overflow-wrap: anywhere; }
+  .ipc-details summary { color: var(--color-paper); font-family: var(--font-mono); font-size: .85rem; cursor: pointer; }
+  .ipc-details p, .ipc-details li { color: var(--color-nav-idle); font-size: .85rem; line-height: 1.55; overflow-wrap: anywhere; }
   .ipc-details code { color: var(--ipc-accent); white-space: normal; overflow-wrap: anywhere; }
   .ipc-details ul, .ipc-details ol { padding-left: 1.1rem; }
   .ipc-details li + li { margin-top: 0.45rem; }
   .ipc-details li a { color: var(--color-paper); overflow-wrap: anywhere; }
   .ipc-details li span { display: block; }
   .ipc-links { display: flex; flex-wrap: wrap; gap: 0.7rem 1rem; margin-top: 0.8rem; }
-  .ipc-links a { max-width: 100%; color: var(--ipc-accent); font-size: 0.63rem; overflow-wrap: anywhere; text-decoration: none; }
-  @media (min-width: 620px) {
+  .ipc-links a { max-width: 100%; color: var(--ipc-accent); font-size: .85rem; overflow-wrap: anywhere; text-decoration: none; }
+  .ipc-columns { display: none; }
+  .ipc-tool--full { box-shadow: none; background: none; border: 0; padding: 0; }
+  .ipc-tool--full .ipc-head { display: none; }
+  .ipc-tool--full .ipc-controls { padding: clamp(1rem, 2vw, 1.45rem); background: var(--color-surface); }
+  .ipc-tool--full .ipc-results { border: 0; padding: 0; background: none; }
+  .ipc-tool--full h3 { margin-block: .2rem 1rem; font: 560 1.12rem/1.4 var(--font-mono); letter-spacing: -.025em; text-transform: none; }
+  .ipc-tool--full .ipc-card-list { gap: 0; margin: 0; }
+  .ipc-tool--full .ipc-card { padding: 1rem 0; border: 0; border-bottom: 1px solid var(--color-line); border-radius: 0; background: none; }
+  .ipc-tool--full .ipc-card-title h4 { font: 570 1.05rem/1.35 var(--font-read); }
+  .ipc-tool--full .ipc-card-title span { font-size: .67rem; }
+  .ipc-tool--full .ipc-card-main a { font: 510 .82rem/1.6 var(--font-read); text-decoration: underline; text-underline-offset: .15rem; }
+  .ipc-tool--full .ipc-price { font-variant-numeric: tabular-nums; }
+  .ipc-tool--full .ipc-price small { font-size: .88rem; }
+  .ipc-tool--full .ipc-price strong { font-size: 1.18rem; }
+  .ipc-tool--full .is-unknown .ipc-price strong { font-size: .88rem; }
+  .ipc-tool--full .ipc-checks { border: 0; border-bottom: 1px solid var(--color-line); padding: .6rem 0 1.2rem; gap: .75rem; }
+  .ipc-tool--full .ipc-number-grid { gap: 1rem; }
+  .ipc-tool--full .ipc-grid { gap: 2rem; }
+  @container (min-width: 35rem) {
     .ipc-card { grid-template-columns: minmax(0, 1fr) minmax(8.5rem, auto); align-items: center; }
     .ipc-price { border-top: 0; border-left: 1px dashed var(--color-line); padding: 0 0 0 0.75rem; text-align: right; }
   }
-  @media (min-width: 760px) {
+  @container (min-width: 52rem) {
     .ipc-head { grid-template-columns: minmax(0, 1fr) auto; }
     .ipc-grid { grid-template-columns: minmax(17rem, 0.72fr) minmax(0, 1.28fr); align-items: start; }
     .ipc-controls { position: sticky; top: 1rem; }
     .ipc-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .ipc-tool--full { padding: 1.35rem; }
+    .ipc-results-head { align-items: baseline; }
+  }
+  @container (min-width: 62rem) {
+    .ipc-tool--full .ipc-card, .ipc-columns { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem 7rem; gap: .8rem; }
+    .ipc-columns {
+      border-block: 1px solid var(--color-line-strong);
+      padding: .8rem 0;
+      color: var(--color-nav-idle);
+      font: 500 .72rem/1.5 var(--font-mono);
+      text-transform: uppercase;
+      letter-spacing: .06em;
+    }
+    .ipc-columns span:not(:first-child) { text-align: right; }
+    .ipc-tool--full .ipc-price { display: contents; }
+    .ipc-tool--full .ipc-price strong { grid-area: 1 / 3; }
+    .ipc-tool--full .ipc-price small { grid-area: 1 / 2; }
+    .ipc-tool--full .is-unknown .ipc-price strong { grid-column: 2 / 4; }
+    .ipc-tool--full .is-unknown .ipc-price small { display: none; }
+  }
+  @media (max-height: 750px) {
+    .ipc-tool .ipc-controls { position: static; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
 </style>

@@ -15,6 +15,7 @@ for (const form of document.querySelectorAll<HTMLFormElement>('[data-collection-
     for(const card of cards){const visible=collectionMatches(text.get(card)!,words);card.hidden=!visible;if(visible)count++;}
     for(const group of groups)group.hidden=!cards.some(card=>group.contains(card)&&!card.hidden);
     for(const target of targets)target.hidden=groups.find(group=>group.id===target.dataset.filterTarget)?.hidden??false;
+    collection.dispatchEvent(new Event('collection-filtered'));
     status.textContent=count ? (en?`${count} of ${cards.length} entries`:`${count} résultat${count>1?'s':''} sur ${cards.length}`) : (en?'No result. Try another term.':'Aucun résultat. Essayez un autre terme.');
   }
   form.hidden=false;render();

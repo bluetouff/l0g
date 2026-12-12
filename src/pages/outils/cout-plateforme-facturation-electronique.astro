@@ -44,11 +44,12 @@ const jsonLd = {
 >
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
 
+  <div class="cost-intro">
   <PageHero
     index="03"
     kicker="facturation électronique"
-    title="Le coût complet dépasse le prix affiché"
-    description="Le calculateur compare seulement ce qui peut être chiffré à partir des grilles publiques. Il laisse les devis, l’intégration, le support et les coûts de sortie dans la catégorie inconnue."
+    title="Le coût d’une plateforme sur 36 mois"
+    description="Comparez les tarifs publics selon votre volume de factures et vos besoins. Intégration, support et coûts de sortie restent à chiffrer sur devis."
     secondary="Photographie tarifaire au 22 août 2026. Aucun classement de qualité, aucune donnée envoyée."
     glyph="observe"
     accent="var(--color-signal)"
@@ -59,16 +60,18 @@ const jsonLd = {
     ]}
   />
 
+  </div>
+
   <InvoicePlatformCostCalculator lang="fr" mode="full" />
 
   <section class="tool-reading" data-pagefind-body>
     <article>
-      <p class="mono-label">// ce que chiffre l’outil</p>
+      <p class="mono-label">// périmètre du calcul</p>
       <h2>Le coût direct public</h2>
       <p>Le résultat additionne les éléments tarifaires explicitement publiés et applicables au profil saisi. Un prix sur devis, un quota ambigu ou une fonction non documentée ne devient jamais zéro.</p>
     </article>
     <article>
-      <p class="mono-label">// ce qu’il ne chiffre pas</p>
+      <p class="mono-label">// hors calcul</p>
       <h2>Le temps, la qualité et la dépendance</h2>
       <p>Le support, la sécurité, l’intégration, les économies de saisie, les commissions de paiement et le coût de sortie exigent un devis ou un audit contractuel séparé.</p>
     </article>
@@ -76,6 +79,10 @@ const jsonLd = {
 </BaseLayout>
 
 <style>
+  .cost-intro :global(.page-hero) { background: none; padding: 0; border: 0; box-shadow: none; }
+  .cost-intro :global(.page-hero h1) { max-width: none; }
+  .cost-intro :global(.page-hero-lede), .cost-intro :global(.page-hero-secondary) { max-width: 80ch; }
+  .cost-intro :global(.page-hero-stats) { margin-top: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--color-line); }
   .tool-reading { display: grid; gap: 0.9rem; margin-top: 1rem; }
   .tool-reading article { min-width: 0; border: 1px solid var(--color-line); border-radius: 12px; padding: 1rem; background: color-mix(in srgb, var(--color-surface) 72%, transparent); }
   .tool-reading .mono-label { color: var(--color-signal); }

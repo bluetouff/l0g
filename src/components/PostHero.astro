@@ -9,17 +9,15 @@ interface Props {
   description: string;
   pubDate: Date;
   updatedDate?: Date;
-  tags?: string[];
   readingTime?: number;
   accent?: string;
-  accentLabel?: string;
   imageSrc?: string;
   lang?: 'fr' | 'en';
   headingLevel?: 'h2' | 'h3';
 }
 const {
   url, title, description, pubDate, updatedDate, imageSrc,
-  readingTime, accent = 'var(--color-signal)', accentLabel,
+  readingTime, accent = 'var(--color-signal)',
   lang = 'fr', headingLevel = 'h2',
 } = Astro.props;
 const refDate = updatedDate ?? pubDate;
@@ -31,11 +29,7 @@ const summary = en ? description : keepFrenchPunctuation(description);
 
 <a href={url} class="post-hero" style={`--a:${accent}`}>
   <article class="post-hero-inner">
-    <div class="hero-top">
-      <span class="hero-mark">{en ? 'Featured investigation' : 'À la une'}</span>
-      {accentLabel && <span class="topic-chip">{accentLabel}</span>}
-    </div>
-
+    {en && <span class="hero-mark">Featured investigation</span>}
     <Heading class="hero-title">{headline}</Heading>
 
     <div class:list={['hero-summary', { 'has-image': Boolean(imageSrc) }]}>
@@ -53,7 +47,7 @@ const summary = en ? description : keepFrenchPunctuation(description);
 </a>
 
 <style>
-  .post-hero { display: block; color: inherit; text-decoration: none; }
+  .post-hero { container-type: inline-size; display: block; color: inherit; text-decoration: none; }
   .post-hero-inner {
     min-width: 0;
     padding: clamp(1rem, 2vw, 1.3rem);
@@ -65,28 +59,19 @@ const summary = en ? description : keepFrenchPunctuation(description);
   }
   .post-hero:hover .post-hero-inner { border-color: color-mix(in srgb, var(--a) 55%, var(--color-line)); }
   .post-hero:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 4px; border-radius: var(--radius-panel); }
-  .hero-top { display: flex; align-items: center; flex-wrap: wrap; gap: .35rem .8rem; }
-  .hero-mark, .topic-chip { font: 600 .62rem/1.5 var(--font-mono); letter-spacing: .065em; text-transform: uppercase; }
-  .hero-mark { color: var(--a); }
-  .topic-chip { border-left: 1px solid var(--color-line); padding-left: .8rem; color: var(--color-muted); }
+  .hero-mark { display: block; margin-bottom: .65rem; color: var(--a); font: 600 .62rem/1.5 var(--font-mono); letter-spacing: .065em; text-transform: uppercase; }
   .hero-title {
-    margin: .65rem 0 0;
+    margin: 0;
     color: var(--color-bright);
-    font-family: var(--font-display);
-    font-size: var(--section-title-size);
-    font-weight: 600;
-    line-height: 1.3;
+    font: 600 var(--section-title-size)/1.3 var(--font-display);
     letter-spacing: -.025em;
-    overflow-wrap: normal;
-    word-break: normal;
-    hyphens: none;
+    text-wrap: balance;
     transition: color .18s;
   }
   .post-hero:hover .hero-title { color: var(--a); }
   .hero-summary { display: grid; align-items: center; gap: .75rem; margin-top: .85rem; }
-  .hero-summary.has-image { grid-template-columns: 5.25rem minmax(0, 1fr); }
+  .hero-summary.has-image { grid-template-columns: min(30%, 13.75rem) minmax(0, 1fr); }
   .hero-image {
-    display: block;
     width: 100%;
     height: auto;
     aspect-ratio: 40 / 21;
@@ -94,27 +79,27 @@ const summary = en ? description : keepFrenchPunctuation(description);
     border: 1px solid var(--color-line);
     border-radius: calc(var(--radius-panel) / 2);
   }
-  .hero-desc {
-    min-width: 0;
-    margin: 0;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
-    color: var(--color-paper);
-    font: .91rem/1.6 var(--font-read);
-  }
-  .hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .85rem; margin-top: .95rem; border-top: 1px solid var(--color-line); padding-top: .7rem; }
-  .hero-date, .hero-reading-time, .hero-cta { font: 500 .65rem/1.6 var(--font-mono); }
-  .hero-date { color: var(--color-muted); }
-  .hero-reading-time { color: var(--color-muted); }
+  .hero-desc { margin: 0; color: var(--color-prose); font: .95rem/1.5 var(--font-read); }
+  .hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .85rem; margin-top: .95rem; border-top: 1px solid var(--color-line); padding-top: .7rem; font: 500 .65rem/1.6 var(--font-mono); color: var(--color-muted); }
   .hero-cta { display: inline-flex; align-items: center; gap: .4rem; margin-left: auto; color: var(--a); }
   .hero-arrow { font-size: 1rem; line-height: 1; }
-  @media (min-width: 640px) {
-    .hero-summary.has-image { grid-template-columns: min(35%, 13.75rem) minmax(0, 1fr); gap: 1.15rem; }
-    .hero-desc { -webkit-line-clamp: 3; font-size: .95rem; }
-  }
   @media (prefers-reduced-motion: reduce) {
     .post-hero-inner, .hero-title { transition: none; }
+  }
+
+  @container (min-width: 39rem) {
+    .post-hero-inner:has(.hero-image) {
+      display: grid;
+      grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+      grid-template-rows: auto auto 1fr;
+      gap: .625rem 1.35rem;
+      padding: 1.0625rem;
+    }
+    .hero-summary.has-image { display: contents; }
+    .hero-mark { grid-column: 2; margin: 0; }
+    .hero-image { grid-area: 1 / 1 / 4 / 2; height: 100%; min-height: 0; }
+    .hero-mark ~ .hero-summary .hero-image { grid-row-end: 5; }
+    .hero-title { font-size: 1.3125rem; line-height: 1.26; }
+    .hero-meta { align-self: end; margin-top: .25rem; gap: .5rem .75rem; }
   }
 </style>

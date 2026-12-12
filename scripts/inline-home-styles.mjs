@@ -5,9 +5,17 @@ const stylesheetPattern = /<link rel="stylesheet" href="(\/_astro\/[^"?#]+\.css)
 
 // The home has neither a Markdown body nor Pagefind results. Keep their shared
 // styles on every other route, without transferring them in the home document.
-export function homeCriticalCss(css) {
+export function homeCriticalCss(css, html) {
   const root = postcss.parse(css);
   root.walkRules(rule => {
+    // These decorations are static. Only ship the variants used on this home.
+    if (html && rule.selectors?.every(selector => {
+      const decoration = selector.match(/^\.(glyph-[a-z]+|instrument-plate|link-term)\b/)?.[1];
+      return decoration && !html.includes(decoration);
+    })) {
+      rule.remove();
+      return;
+    }
     if (rule.selectors?.every(selector => /\.prose\b|\.pagefind-ui(?:\b|__)|\.pf-(?:search|page)\b/.test(selector))) rule.remove();
   });
   root.walkAtRules(rule => { if (rule.nodes?.length === 0) rule.remove(); });
@@ -24,7 +32,7 @@ export async function inlineHomeStylesheetLinks(dir) {
 
   const styles = new Map(await Promise.all([...new Set(hrefs)].map(async (href) => {
     const css = await readFile(new URL(`.${href}`, dir), 'utf8');
-    return [href, homeCriticalCss(css).replace(/<\/style/gi, '<\\/style')];
+    return [href, homeCriticalCss(css, html).replace(/<\/style/gi, '<\\/style')];
   })));
 
   let bytes = 0;
