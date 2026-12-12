@@ -65,7 +65,7 @@ test('English guides keep the same MCP paths, public metrics and API datasets as
     assert.ok(guide.includes("new URL('/agents/', Astro.site)"));
     assert.ok(guide.includes('data-mcp-usage') && guide.includes('data-human-traffic') && guide.includes('data-http-traffic'));
     assert.ok(guide.includes('scripts/agent-usage.ts'));
-    assert.ok(guide.includes('https://l0g.fr/api/mcp/usage'));
+    assert.ok(guide.split('\n').some(line => line.trim() === "'curl -s https://l0g.fr/api/mcp/usage',"));
     assert.ok(guide.includes('MCP_COMPACT_PUBLIC_PATH'));
     assert.doesNotMatch(guide, /\/en\/en\/|\/api\/en\//u);
   }

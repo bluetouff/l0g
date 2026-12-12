@@ -60,6 +60,20 @@ const readingLinks = [
 const terms = [...glossaryEntriesEn].sort((a,b) => a.sigle.localeCompare(b.sigle, 'en', {numeric: true}));
 const labels = new Set(terms.flatMap(entry => [entry.sigle.toLowerCase(), entry.nom.toLowerCase(), entry.slug]));
 const extra = readingLinks.filter(([label]) => !labels.has(label.toLowerCase()));
+
+// Preserve bookmarks from the former list when the new card uses its bilingual slug.
+const legacyFragments = new Map([
+  ['blocage-dynamique', 'dynamic-blocking'],
+  ['cac', 'collective-action-clause-cac'],
+  ['commerce-agentique', 'agentic-commerce'],
+  ['compte-courant', 'current-account'],
+  ['decote-souveraine', 'sovereign-haircut'],
+  ['defaut-souverain', 'sovereign-default'],
+  ['genius', 'genius-act'],
+  ['hs', 'hs-code'],
+  ['pib', 'gdp'],
+  ['reserves-bancaires', 'bank-reserves'],
+]);
 ---
 
 <EnglishLayout
@@ -78,7 +92,7 @@ const extra = readingLinks.filter(([label]) => !labels.has(label.toLowerCase()))
     <div class="term-grid">
       {terms.map((entry) => (
         <article class="term-card" data-filter-card id={entry.slug}>
-          <a href={`/en/glossary/${entry.slug}/`}>{entry.sigle}</a>
+          <a id={legacyFragments.get(entry.slug)} href={`/en/glossary/${entry.slug}/`}>{entry.sigle}</a>
           {entry.sigle !== entry.nom && <span class="term-name">{entry.nom}</span>}
           <p>{entry.def}</p>
         </article>
@@ -105,6 +119,7 @@ const extra = readingLinks.filter(([label]) => !labels.has(label.toLowerCase()))
   .gloss-section { margin-top: 2.4rem; color: var(--color-signal); }
   .term-grid { display: grid; gap: .8rem; margin-top: 1rem; }
   .term-card { border: 1px solid var(--color-line); border-radius: 10px; padding: .9rem; background: color-mix(in srgb, var(--color-surface) 64%, transparent); }
+  .term-card a[id] { scroll-margin-block-start: 7rem; }
   .term-card a { color: var(--color-signal); font-family: var(--font-mono); font-weight: 450; text-decoration: none; }
   .term-card p { margin-top: .4rem; color: var(--color-muted); line-height: 1.55; }
   @media (min-width: 760px) { .term-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
