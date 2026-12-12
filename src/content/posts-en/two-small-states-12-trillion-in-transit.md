@@ -7,6 +7,7 @@ tags: ["ireland", "luxembourg", "investment funds", "europe", "capital flows", "
 draft: false
 sourceArticle: "deux-petits-etats-12000-milliards-transit"
 sourceUpdatedDate: 2026-08-01
+quickTake: {"fact": "On 31 March 2026, Irish funds including money market funds and Luxembourg collective investment undertakings had combined net assets of €11,874.8 billion.", "importance": "The total measures assets in two major legal and operational fund domiciles. It says little about local savings or financing for their economies.", "uncertainty": "The €12,301.4 billion total combines Ireland’s end-March figure with Luxembourg’s end-May figure. A same-date comparison requires the earlier Luxembourg reading."}
 ---
 
 *At 31 March 2026, funds domiciled in Ireland reported €5.667 trillion in net assets, including money market funds. Luxembourg’s collective investment funds reported €6.2078 trillion. Together they held €11.8748 trillion, close to €12 trillion. Using Luxembourg’s more recent May figure of €6.6344 trillion alongside Ireland’s March figure would put the total at €12.3014 trillion, but that mixes reporting dates. The sums reflect the role of Ireland and Luxembourg as centres for managing capital from around the world. Domestic savings alone tell us little about the size of their fund industries.*

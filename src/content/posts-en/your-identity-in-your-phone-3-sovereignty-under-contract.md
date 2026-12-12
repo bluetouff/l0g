@@ -10,6 +10,7 @@ tags: ["France Identité", "France Titres", "digital identity", "digital soverei
 draft: false
 sourceArticle: "votre-identite-dans-un-telephone-3-l-identite-souveraine-sous-contrat"
 sourceUpdatedDate: 2026-08-28T14:30:00+02:00
+quickTake: {"fact": "The updated programme cost is €107.4 million. Seven SGIN framework agreements have a combined ceiling of €44.7 million, distinct from payments already made.", "importance": "Several contractors share the apps, backend, security, specialist work and testing. An identity failure can delay benefits, training or a business filing.", "uncertainty": "Assessing the state’s ability to take over would require consolidated contracts, orders, exit plans, responsibilities and code ownership records."}
 ---
 
 *France Identité is a State application. Its servers are said to run on the French Interior Ministry cloud. The electronic seal on its credentials relies on the ministry’s digital directorate and on keys protected in ANSSI-qualified equipment. Yet its software core, expertise, security, mobile apps, backend and interoperability environments are also divided among seven framework contracts.*
@@ -380,7 +381,7 @@ The promise should nevertheless become testable:
 
 An incomplete repository published after each release would provide limited transparency. Reproducible builds would go further by allowing a compiled binary from public source to be compared with the one distributed through app stores.
 
-## Who holds what?
+## Custody of identity data
 
 <div class="instrument-plate" style="padding:1.1rem;--plate-accent:#5eead4">
 <p class="mono-label" style="margin:0;color:#5eead4">L0G TOOL // WHO HOLDS WHAT?</p>

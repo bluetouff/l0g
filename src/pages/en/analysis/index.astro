@@ -1,9 +1,12 @@
 ---
 import { getCollection } from 'astro:content';
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
-import AnalysisList from '../../../components/AnalysisList.astro';
+import AnalysisPagination from '../../../components/AnalysisPagination.astro';
+import ReadingDiscovery from '../../../components/ReadingDiscovery.astro';
+import ReadingLibrary from '../../../components/ReadingLibrary.astro';
+import DiscoveryCard from '../../../components/DiscoveryCard.astro';
 import EnglishDossierLinks from '../../../components/EnglishDossierLinks.astro';
-import { readingTime } from '../../../lib/reading-time.ts';
+import { buildDiscoveryCatalog } from '../../../lib/reading-discovery.ts';
 import { sortPostsByPublicationDate } from '../../../lib/content-order.mjs';
 
 const PAGE_SIZE = 20;
@@ -13,16 +16,11 @@ const all = sortPostsByPublicationDate(await getCollection('postsEn', ({ data })
 const total = all.length;
 const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
-const items = all.slice(0, PAGE_SIZE).map((p, i) => ({
-  id: p.id,
-  title: p.data.title,
-  description: p.data.description,
-  pubDate: p.data.pubDate,
-  updatedDate: p.data.updatedDate,
-  tag: p.data.tags[0],
-  rt: readingTime(p.body),
-  index: i + 1,
-}));
+const current = 1;
+const start = 0;
+const originals = await getCollection('posts', ({ data }) => !data.draft);
+const entries = buildDiscoveryCatalog(all.slice(start, start + PAGE_SIZE), 'en', originals);
+const pageHref = (n: number) => n <= 1 ? '/en/analysis/' : `/en/analysis/page/${n}/`;
 
 const canonical = new URL('/en/analysis/', Astro.site).toString();
 ---
@@ -51,12 +49,21 @@ const canonical = new URL('/en/analysis/', Astro.site).toString();
   </section>
 
   <EnglishDossierLinks />
+  <ReadingLibrary lang="en" />
 
   {
     total === 0 ? (
       <p class="mt-10 text-muted">No English analysis is published yet.</p>
     ) : (
-      <AnalysisList items={items} currentPage={1} totalPages={totalPages} />
+      <>
+        <ReadingDiscovery entries={entries} lang="en">
+          {entries.map((entry, index) => <DiscoveryCard entry={entry} index={start + index + 1} lang="en" />)}
+        </ReadingDiscovery>
+        <div data-discovery-pagination>
+          <AnalysisPagination currentPage={current} totalPages={totalPages} pageHref={pageHref}
+            ariaLabel="Analysis pages" previousLabel="Prev" nextLabel="Next" />
+        </div>
+      </>
     )
   }
 </EnglishGuidesLayout>

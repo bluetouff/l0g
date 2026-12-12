@@ -126,7 +126,7 @@ export function bakeInsuranceSvg(source,chapter) {
   defs.children.unshift(element('style',{type:'text/css'},[text(insuranceSvgFontCss(chapter))]));
   const result=serialize(tree);if(XMLValidator.validate(result)!==true)throw new Error('Invalid baked SVG XML');return result;
 }
-const passiveJsx=Object.freeze({p:['class','className'],details:[],summary:[],a:['href','aria-label','target','rel'],ol:['class','className'],li:['id'],strong:[],sup:['className'],span:['className']});
+const passiveJsx=Object.freeze({p:['class','className'],details:[],summary:[],a:['href','aria-label','target','rel'],ol:['class','className','role'],li:['id'],strong:[],sup:['className'],span:['className']});
 function attributes(node,allowed){const result=Object.create(null);for(const a of node.attributes){if(a.type!=='mdxJsxAttribute'||typeof a.value!=='string'||!allowed.includes(a.name)||Object.hasOwn(result,a.name))throw new Error('Non-literal or unexpected MDX attribute');result[a.name]=a.value;}return result;}
 export function insuranceArticleSource(chapter,lang){
   if(!['fr','en'].includes(lang)||!/^[-a-z0-9]+$/u.test(chapter.slug))throw new Error('Unsafe article path');
@@ -176,7 +176,10 @@ export async function renderInsuranceArticle(source,chapter,offset=0){
       ]);
     }
     if(!Object.hasOwn(passiveJsx,n.name))throw new Error(`Unapproved MDX element: ${n.name}`);
-    const p=attributes(n,passiveJsx[n.name]);if(p.target&&p.target!=='_blank')throw new Error('Unexpected link target');if(p.rel&&p.rel!=='noopener noreferrer')throw new Error('Unexpected link rel');delete p.target;delete p.rel;if(p['aria-label']){p.ariaLabel=p['aria-label'];delete p['aria-label'];}if(p.className){if(!/^[a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*)*$/u.test(p.className))throw new Error('Invalid EPUB class');p.className=p.className.split(/\s+/u);}if(p.class){p.className=p.class.split(/\s+/u);delete p.class;}
+    const p=attributes(n,passiveJsx[n.name]);
+    if (Object.hasOwn(p, 'role') && p.role !== 'list') throw new Error('Unexpected role');
+    delete p.role;
+    if(p.target&&p.target!=='_blank')throw new Error('Unexpected link target');if(p.rel&&p.rel!=='noopener noreferrer')throw new Error('Unexpected link rel');delete p.target;delete p.rel;if(p['aria-label']){p.ariaLabel=p['aria-label'];delete p['aria-label'];}if(p.className){if(!/^[a-z][a-z0-9-]*(?: [a-z][a-z0-9-]*)*$/u.test(p.className))throw new Error('Invalid EPUB class');p.className=p.className.split(/\s+/u);}if(p.class){p.className=p.class.split(/\s+/u);delete p.class;}
     let children=state.all(n);if(['p','summary'].includes(n.name)&&children.length===1&&children[0].tagName==='p')children=children[0].children;
     const tag=n.name==='details'?'section':n.name==='summary'?'p':n.name;
     if(n.name==='summary')p.className=['reading-box-title'];

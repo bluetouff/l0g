@@ -7,6 +7,9 @@ import styles from '../styles/reading-discovery.css?url&no-inline';
 const root = document.querySelector<HTMLElement>('[data-reading-discovery]');
 if (root) void loadReadingStyles(styles).then(() => initialize(root)).catch(() => { /* The static feed and pagination remain usable. */ });
 function initialize(root: HTMLElement) {
+  const en = root.dataset.lang === 'en';
+  const t = (fr: string, english: string) => en ? english : fr;
+  const visitKey = en ? `${VISIT_STORAGE_KEY}:en` : VISIT_STORAGE_KEY;
   const form = root.querySelector<HTMLFormElement>('form')!;
   const results = root.querySelector<HTMLElement>('[data-discovery-results]')!;
   const template = root.querySelector<HTMLTemplateElement>('template')!;
@@ -20,11 +23,13 @@ function initialize(root: HTMLElement) {
   let catalog: Promise<DiscoveryEntry[]> | undefined;
   const load = () => catalog ??= (async () => {
     try {
-      const response = await fetch('/api/v1/reading-catalog.json',{cache:'no-cache'});
+      const response = await fetch(en ? '/api/v1/en/reading-catalog.json' : '/api/v1/reading-catalog.json',{cache:'no-cache'});
       if (!response.ok) throw new Error('catalogue indisponible');
       const body = await response.text(); if (body.length > 5_000_000) throw new Error('catalogue trop volumineux');
       const data = JSON.parse(body);
-      if (data?.version !== 1 || !Array.isArray(data.entries) || data.entries.length > 2000 || !data.entries.every(validDiscoveryEntry)) throw new Error('catalogue invalide');
+      if (data?.version !== 1 || !Array.isArray(data.entries) || data.entries.length > 2000 || !data.entries.every((entry: unknown) =>
+        validDiscoveryEntry(entry) && entry.path.startsWith('/en/') === en &&
+        (!entry.tool || entry.tool.startsWith('/en/') === en))) throw new Error('catalogue invalide');
       return data.entries as DiscoveryEntry[];
     } catch (e) { catalog = undefined; throw e; }
   })();
@@ -37,14 +42,14 @@ function initialize(root: HTMLElement) {
       const button = card.querySelector<HTMLButtonElement>('[data-card-save]')!;
       button.hidden = false; const saved = paths?.has(card.dataset.path ?? '') ?? false;
       button.setAttribute('aria-pressed', String(saved));
-      card.querySelector('[data-save-label]')!.textContent = saved ? 'Dans ma liste' : 'À lire plus tard';
+      card.querySelector('[data-save-label]')!.textContent = saved ? t('Dans ma liste', 'Saved') : t('À lire plus tard', 'Save for later');
       const badge = card.querySelector<HTMLElement>('[data-card-new]')!;
       const published = Date.parse(card.dataset.published ?? ''); const updated = Date.parse(card.dataset.updated ?? '');
       badge.hidden = marker === undefined || !(published > marker || updated > marker);
-      badge.textContent = marker !== undefined && published > marker ? 'Nouveau depuis votre passage' : 'Mis à jour depuis votre passage';
+      badge.textContent = marker !== undefined && published > marker ? t('Nouveau depuis votre passage', 'New since your last visit') : t('Mis à jour depuis votre passage', 'Updated since your last visit');
     }
   }
-  const date = (value: string) => new Date(value).toLocaleDateString('fr-FR',{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});
+  const date = (value: string) => new Date(value).toLocaleDateString(t('fr-FR', 'en-GB'),{day:'numeric',month:'short',year:'numeric',timeZone:'Europe/Paris'});
   function fillPreview(preview: HTMLElement, summary: NonNullable<DiscoveryEntry['summary']>) {
     for (const node of preview.querySelectorAll<HTMLElement>('[data-summary-field]')) node.textContent = summary[node.dataset.summaryField as keyof typeof summary];
     preview.querySelector<HTMLElement>('dl')!.hidden = false;
@@ -60,14 +65,14 @@ function initialize(root: HTMLElement) {
     card.querySelector('.feed-title')!.textContent = entry.title; card.querySelector('.feed-desc')!.textContent = entry.description;
     const meta = card.querySelector('.feed-meta')!; meta.replaceChildren();
     const time = document.createElement('time'); time.dateTime = entry.published; time.textContent = date(entry.published); meta.append(time);
-    if (entry.updated && Date.parse(entry.updated)>Date.parse(entry.published)) { const update = document.createElement('span'); update.textContent = `Mis à jour le ${date(entry.updated)}`; meta.append(update); }
+    if (entry.updated && Date.parse(entry.updated)>Date.parse(entry.published)) { const update = document.createElement('span'); update.textContent = `${t('Mis à jour le', 'Updated')} ${date(entry.updated)}`; meta.append(update); }
     const details = document.createElement('span'); details.textContent = `${entry.minutes} min · ${entry.topicLabel}`; meta.append(details);
     const preview = card.querySelector<HTMLElement>('[data-card-preview]')!; preview.hidden = !entry.summary;
     if (entry.summary) fillPreview(preview,entry.summary);
-    const revision = card.querySelector<HTMLElement>('[data-card-revision]')!; revision.hidden = !entry.revisionNote; revision.textContent = entry.revisionNote ? `Révision : ${entry.revisionNote}` : '';
+    const revision = card.querySelector<HTMLElement>('[data-card-revision]')!; revision.hidden = !entry.revisionNote; revision.textContent = entry.revisionNote ? `${t('Révision :', 'Revision')} ${entry.revisionNote}` : '';
     const tool = card.querySelector<HTMLAnchorElement>('[data-card-tool]')!; tool.hidden = !entry.tool;
     if (entry.tool) tool.href = entry.tool; else tool.removeAttribute('href');
-    card.querySelector('[data-card-save]')!.setAttribute('aria-label',`Garder pour plus tard : ${entry.title}`);
+    card.querySelector('[data-card-save]')!.setAttribute('aria-label',`${t('Garder pour plus tard :', 'Save for later')} ${entry.title}`);
     return card;
   }
   async function render() {
@@ -79,22 +84,22 @@ function initialize(root: HTMLElement) {
       results.replaceChildren(...initial); more.hidden = true; if (pagination) pagination.hidden = false;
       status.textContent = ''; results.removeAttribute('aria-busy'); updateSaved(); return;
     }
-    results.setAttribute('aria-busy','true'); status.textContent = 'Recherche dans toutes les archives…';
+    results.setAttribute('aria-busy','true'); status.textContent = t('Recherche dans toutes les archives…', 'Searching the archive…');
     try {
       const entries = await load(); if (id !== request) return;
       const completed = new Set<string>();
       let storageWarning = '';
-      if (hideRead) { try { localStorage.getItem(WORKSPACE_KEY); for (const item of readWorkspace(localStorage).completed) completed.add(item.path); } catch { storageWarning = ' Le suivi local est indisponible : aucun article masqué.'; } }
+      if (hideRead) { try { localStorage.getItem(WORKSPACE_KEY); for (const item of readWorkspace(localStorage).completed) completed.add(item.path); } catch { storageWarning = t(' Le suivi local est indisponible : aucun article masqué.', ' Local reading history is unavailable. Showing all matches.'); } }
       const selected = filterDiscovery(entries,filter).filter(item=>!hideRead||!completed.has(item.path));
       const active = document.activeElement instanceof HTMLElement && document.activeElement.matches('[data-reader-toggle]') ? document.activeElement.closest('[data-discovery-card]') : null;
       const activeIndex = active ? Array.from(results.children).indexOf(active) : -1;
       results.replaceChildren(...selected.slice(0,visible).map(cardFor)); more.hidden = selected.length <= visible;
       if (pagination) pagination.hidden = true;
-      status.textContent = selected.length ? `${selected.length} analyse${selected.length>1?'s':''} · ${Math.min(visible,selected.length)} affichée${Math.min(visible,selected.length)>1?'s':''} · toutes les archives` : 'Aucune analyse ne correspond. Essayez une autre sélection.';
+      status.textContent = selected.length ? t(`${selected.length} analyse${selected.length>1?'s':''} · ${Math.min(visible,selected.length)} affichée${Math.min(visible,selected.length)>1?'s':''} · toutes les archives`, `Showing ${Math.min(visible,selected.length)} of ${selected.length} matching article${selected.length === 1 ? "" : "s"}`) : t('Aucune analyse ne correspond. Essayez une autre sélection.', 'No matches. Try changing the filters.');
       status.textContent += storageWarning;
       updateSaved();
       if (activeIndex >= 0) (results.children[Math.min(activeIndex,results.children.length-1)]?.querySelector<HTMLElement>('[data-reader-toggle]') ?? form.querySelector<HTMLElement>('[name=unread]'))?.focus({preventScroll:true});
-    } catch { if (id === request) { status.textContent = 'Le catalogue est indisponible. Les dernières analyses restent accessibles ; vous pouvez réessayer.'; results.replaceChildren(...initial); if (pagination) pagination.hidden = false; more.hidden = true; updateSaved(); } }
+    } catch { if (id === request) { status.textContent = t('Le catalogue est indisponible. Les dernières analyses restent accessibles ; vous pouvez réessayer.', 'The archive is unavailable. You can still read this page or try again.'); results.replaceChildren(...initial); if (pagination) pagination.hidden = false; more.hidden = true; updateSaved(); } }
     finally { if (id === request) results.removeAttribute('aria-busy'); }
   }
   results.addEventListener('toggle', async event => {
@@ -102,9 +107,9 @@ function initialize(root: HTMLElement) {
     if (!(preview instanceof HTMLDetailsElement) || !preview.matches('[data-card-preview]') || !preview.open || preview.dataset.ready) return;
     const path = preview.closest<HTMLElement>('[data-discovery-card]')?.dataset.path;
     const message = preview.querySelector<HTMLElement>('[data-preview-message]')!;
-    message.textContent = 'Chargement du résumé…';
+    message.textContent = t('Chargement du résumé…', 'Loading summary…');
     try { const entry = (await load()).find(e=>e.path===path); if (!entry?.summary) throw new Error('summary unavailable'); fillPreview(preview,entry.summary); }
-    catch { message.replaceChildren(); const link=document.createElement('a'); if(isReadingPath(path))link.href=path+'#quick-take-title'; link.textContent='Résumé indisponible ici. Ouvrir l’analyse ↗'; message.append(link); }
+    catch { message.replaceChildren(); const link=document.createElement('a'); if(isReadingPath(path))link.href=path+'#quick-take-title'; link.textContent=t('Résumé indisponible ici. Ouvrir l’analyse ↗', 'Summary unavailable. Open the article ↗'); message.append(link); }
   },true);
   form.hidden = false;
   form.addEventListener('submit',e=>e.preventDefault());
@@ -120,8 +125,8 @@ function initialize(root: HTMLElement) {
       const saved = readSavedArticles(localStorage).some(e=>e.path===path);
       if (!writeSavedArticle(localStorage,path,saved?null:{path,title,savedAt:Date.now()})) throw new Error('storage unavailable');
       updateSaved(); window.dispatchEvent(new StorageEvent('storage',{key:LIBRARY_STORAGE_KEY}));
-      status.textContent = saved ? 'Article retiré de votre liste.' : 'Article gardé dans ce navigateur.';
-    } catch { status.textContent = 'Le stockage du navigateur est indisponible. Votre liste n’a pas été modifiée.'; }
+      status.textContent = saved ? t('Article retiré de votre liste.', 'Article removed from your list.') : t('Article gardé dans ce navigateur.', 'Article saved in this browser.');
+    } catch { status.textContent = t('Le stockage du navigateur est indisponible. Votre liste n’a pas été modifiée.', 'Browser storage is unavailable. Your list is unchanged.'); }
   });
   document.addEventListener('close',updateSaved,true);
   window.addEventListener('storage',e=>{if (!e.key || e.key===LIBRARY_STORAGE_KEY) updateSaved();if (!e.key || e.key===WORKSPACE_KEY) refreshRead();});
@@ -129,21 +134,21 @@ function initialize(root: HTMLElement) {
   window.addEventListener(WORKSPACE_EVENT,refreshRead);
   async function visitSummary() {
     visitFilter.hidden = true;
-    if (marker === undefined) { visitCopy.textContent = 'Votre repère commence ici, sur cet appareil. Aucun compte ni suivi distant.'; return; }
-    visitCopy.textContent = `Repère local : ${date(new Date(marker).toISOString())}.`;
+    if (marker === undefined) { visitCopy.textContent = t('Votre repère commence ici, sur cet appareil. Aucun compte ni suivi distant.', 'This browser remembers your visit locally. No account or tracking is required.'); return; }
+    visitCopy.textContent = `${t('Repère local :', 'Last visit on this device')} ${date(new Date(marker).toISOString())}.`;
     try { const entries = await load(); const count = filterDiscovery(entries,{topic:'',duration:'',tool:false,since:marker}).length;
-      visitCopy.textContent = count ? `${count} analyse${count>1?'s nouvelles ou révisées':' nouvelle ou révisée'} depuis votre repère.` : 'Vous êtes à jour : aucune analyse nouvelle ou révisée depuis votre repère.'; visitFilter.hidden = count===0;
-    } catch { visitCopy.textContent += ' Le décompte est momentanément indisponible.'; }
+      visitCopy.textContent = count ? t(`${count} analyse${count>1?'s nouvelles ou révisées':' nouvelle ou révisée'} depuis votre repère.`, `${count} new or updated article${count === 1 ? "" : "s"} since your last visit.`) : t('Vous êtes à jour : aucune analyse nouvelle ou révisée depuis votre repère.', 'You’re up to date. No new or revised articles since your last visit.'); visitFilter.hidden = count===0;
+    } catch { visitCopy.textContent += t(' Le décompte est momentanément indisponible.', ' The count is temporarily unavailable.'); }
   }
   try {
-    marker = visitTime(localStorage.getItem(VISIT_STORAGE_KEY));
-    if (marker === undefined) localStorage.setItem(VISIT_STORAGE_KEY,new Date().toISOString());
+    marker = visitTime(localStorage.getItem(visitKey));
+    if (marker === undefined) localStorage.setItem(visitKey,new Date().toISOString());
     root.querySelector<HTMLElement>('[data-visit-panel]')!.hidden=false; void visitSummary();
   } catch { /* No false claim that a marker was saved. */ }
   visitFilter.addEventListener('click',()=>{since=marker;visible=20;void render();});
   root.querySelector('[data-visit-mark]')!.addEventListener('click',()=>{
-    try {const now = Date.now();localStorage.setItem(VISIT_STORAGE_KEY,new Date(now).toISOString());marker=now;since=undefined;void visitSummary();updateSaved();void render();}
-    catch {visitCopy.textContent='Le stockage du navigateur est indisponible : repère non modifié.';}
+    try {const now = Date.now();localStorage.setItem(visitKey,new Date(now).toISOString());marker=now;since=undefined;void visitSummary();updateSaved();void render();}
+    catch {visitCopy.textContent=t('Le stockage du navigateur est indisponible : repère non modifié.', 'Browser storage is unavailable. Your last visit is unchanged.');}
   });
   updateSaved();
   for (const preview of results.querySelectorAll<HTMLElement>('[data-card-preview]')) preview.hidden = false;

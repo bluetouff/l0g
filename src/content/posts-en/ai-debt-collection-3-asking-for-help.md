@@ -1,6 +1,6 @@
 ---
-title: 'When AI asks you to pay: what happens when you ask for help'
-seoTitle: 'AI debt collection: what happens when you ask for help | l0g'
+title: 'Asking for help when AI collects a debt'
+seoTitle: 'AI debt collection and requests for help | l0g'
 description: How AI detects vulnerability, routes people to support and handles sensitive information. An investigation into what happens after an alert.
 pubDate: '2026-09-24T16:56:18+02:00'
 updatedDate: '2026-09-24T16:56:18+02:00'
@@ -9,6 +9,7 @@ draft: false
 ogImage: /illustrations/news/ia-recouvrement-aide-v1.jpg
 sourceArticle: ia-recouvrement-3-appel-aide
 sourceUpdatedDate: '2026-09-24T16:56:18+02:00'
+quickTake: {"fact": "Ophelos says its detection of vulnerable customers also helps select automated replies.", "importance": "Performance depends on which difficulties go unnoticed and how staff respond to alerts.", "uncertainty": "The public material offers no independent measure of these outcomes in French cases."}
 ---
 
 **When AI asks you to pay · Part 3**
@@ -49,7 +50,7 @@ A meaningful audit would connect each interpretation to its source: the relevant
 
 A concise note can be useful to the next member of staff. Its usefulness is also why traceability matters. The reader needs to know what it summarises, what it assumes and what still needs to be asked.
 
-## What an absent alert can tell us
+## The limits of silent alerts
 
 The most visible error is an unwarranted alert: the system flags a difficulty that a review does not confirm. Evaluators call this a *false positive*. A *false negative* is the opposite: a difficulty present in the reference assessment is not detected by the system.
 

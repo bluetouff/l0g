@@ -9,6 +9,7 @@ tags: ["Banks", "Europe", "DORA", "Cloud", "Operational risk"]
 draft: false
 sourceArticle: "les-fournisseurs-invisibles-du-risque-bancaire-europeen"
 sourceUpdatedDate: 2026-09-30T14:14:31+02:00
+quickTake: {"fact": "The ECB says cloud spending rose from about 4% of banks’ IT budgets in 2021 to 17% in 2025.", "importance": "One provider’s outage can disrupt several banks at once. DORA introduces European oversight of critical providers.", "uncertainty": "The speech gives little detail on the sample. Potential losses from a widespread outage remain unquantified."}
 ---
 
 Customers choose a bank. They rarely choose the companies that host its services, carry its data or supply its software. Different banks can depend on the same infrastructure. That shared dependency gives incidents a route across institutions whose balance sheets and teams are otherwise separate.

@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/scpi-dette-refinancement-v1.jpg
 sourceArticle: scpi-dette-cessions-refinancement
 sourceUpdatedDate: '2026-09-13T19:20:28+02:00'
+quickTake: {"fact": "Primopierre is directing asset sale proceeds to creditors. LF Grand Paris Patrimoine acknowledged exceeding its leverage ceiling at end-2025.", "importance": "Repaying lenders can reduce debt and leave investors with less total income.", "uncertainty": "Some contracts and subsidiary maturities remain unavailable. A leverage breach alone does not establish a bank loan default."}
 ---
 
 *SCPI: measuring the risk, part 5 of 6. Research cut-off: 13 September 2026.*

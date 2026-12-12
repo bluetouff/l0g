@@ -28,11 +28,71 @@ On June 17, 2026, the Fed kept its policy-rate target range at **3.50% to 3.75%*
 
 The content surprised markets. The median policy rate for end-2026 came in at **3.8%**, versus **3.4%** in March. In one quarter, the message inverted: the March median still implied a cut by year-end, while the June median implied a hike relative to the current rate. Of the eighteen 2026 dots, one saw a cut, eight saw no change, and nine saw at least one hike. The reason was visible in the other variables: the median 2026 PCE inflation projection jumped from **2.7%** to **3.6%**, core PCE from **2.7%** to **3.3%**, while growth was lowered from **2.4%** to **2.2%** and unemployment to **4.3%**. Seventeen of the eighteen participants saw inflation risks tilted upward.
 
+<figure class="infographic" style="padding-bottom:1.75rem">
+<svg viewBox="0 0 360 176" role="img" aria-label="Where the 18 Fed participants stood. June 2026 projections · end-2026 rate vs June target. Each dot represents one participant. Nine projected a higher rate, eight no change and one a lower rate." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Where the 18 Fed participants stood</text>
+<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">June 2026 projections · end-2026 rate vs June target</text>
+<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="12" y="79" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Lower rate</text>
+<text x="347" y="79" text-anchor="end" font-size="12" font-weight="500" fill="currentColor">1</text>
+<circle cx="125" cy="75" r="4.6" fill="var(--color-accent)"/>
+<text x="12" y="116" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">No change</text>
+<text x="347" y="116" text-anchor="end" font-size="12" font-weight="500" fill="currentColor">8</text>
+<circle cx="125" cy="112" r="4.6" fill="currentColor"/>
+<circle cx="147" cy="112" r="4.6" fill="currentColor"/>
+<circle cx="169" cy="112" r="4.6" fill="currentColor"/>
+<circle cx="191" cy="112" r="4.6" fill="currentColor"/>
+<circle cx="213" cy="112" r="4.6" fill="currentColor"/>
+<circle cx="235" cy="112" r="4.6" fill="currentColor"/>
+<circle cx="257" cy="112" r="4.6" fill="currentColor"/>
+<circle cx="279" cy="112" r="4.6" fill="currentColor"/>
+<text x="12" y="153" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Higher rate</text>
+<text x="347" y="153" text-anchor="end" font-size="12" font-weight="500" fill="currentColor">9</text>
+<circle cx="125" cy="149" r="4.6" fill="var(--color-signal)"/>
+<circle cx="147" cy="149" r="4.6" fill="var(--color-signal)"/>
+<circle cx="169" cy="149" r="4.6" fill="var(--color-signal)"/>
+<circle cx="191" cy="149" r="4.6" fill="var(--color-signal)"/>
+<circle cx="213" cy="149" r="4.6" fill="var(--color-signal)"/>
+<circle cx="235" cy="149" r="4.6" fill="var(--color-signal)"/>
+<circle cx="257" cy="149" r="4.6" fill="var(--color-signal)"/>
+<circle cx="279" cy="149" r="4.6" fill="var(--color-signal)"/>
+<circle cx="301" cy="149" r="4.6" fill="var(--color-signal)"/>
+</svg>
+<figcaption>Each dot represents one participant. Nine projected a higher rate, eight no change and one a lower rate. Source · Federal Reserve, 17 June 2026 SEP.</figcaption>
+</figure>
+
 ## Reading the path, neutral rate and market gap
 
 Beyond the current year, the dot plot draws a path. In June 2026, the median peaked at **3.8%** at end-2026, then slipped to **3.6%** at end-2027 and **3.4%** at end-2028: the committee saw a near-term tightening partly unwound later. The far-right point, the longer-run projection, deserves special attention. It represents the level to which each variable would converge under appropriate policy and in the absence of new shocks. For the policy rate, it is the estimate of the neutral rate, the famous r-star, neither accommodative nor restrictive. In June 2026 it sat around **3%**, well below the current rate: the Fed judged itself restrictive.
 
 The most useful reflex is not to read the median alone, but to compare it with the market. Fed funds futures, summarized by tools such as FedWatch, show the path markets actually price. Before the June meeting, that market expected no 2026 cut and leaned toward a hike by year-end. The median dots converged toward that reading. When dots and market align, the signal strengthens. When they diverge, one of them is wrong, and that gap becomes the thing to watch. Positioning in rate futures, visible through the [CFTC COT report](/en/guides/read-cftc-cot-report/), usefully completes the read.
+
+<figure class="infographic" style="padding-bottom:1.75rem">
+<svg viewBox="0 0 360 176" role="img" aria-label="March and June projections for 2026. Medians in % · March on the left, June on the right. The median end-year policy rate moved from 3.4% to 3.8%. Both inflation medians also rose." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">March and June projections for 2026</text>
+<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Medians in % · March on the left, June on the right</text>
+<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="12" y="79" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Policy rate</text>
+<path d="M224 75H280" stroke="currentColor" stroke-width="1" opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="224" cy="75" r="3" fill="currentColor"/>
+<circle cx="280" cy="75" r="4" fill="var(--color-signal)"/>
+<text x="216" y="79" text-anchor="end" font-size="10" font-weight="400" fill="currentColor">3.4</text>
+<text x="288" y="79" text-anchor="start" font-size="10.5" font-weight="550" fill="var(--color-signal)">3.8</text>
+<text x="12" y="116" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">PCE inflation</text>
+<path d="M126 112H252" stroke="currentColor" stroke-width="1" opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="126" cy="112" r="3" fill="currentColor"/>
+<circle cx="252" cy="112" r="4" fill="var(--color-signal)"/>
+<text x="118" y="116" text-anchor="end" font-size="10" font-weight="400" fill="currentColor">2.7</text>
+<text x="260" y="116" text-anchor="start" font-size="10.5" font-weight="550" fill="var(--color-signal)">3.6</text>
+<text x="12" y="153" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Core PCE</text>
+<path d="M126 149H210" stroke="currentColor" stroke-width="1" opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="126" cy="149" r="3" fill="currentColor"/>
+<circle cx="210" cy="149" r="4" fill="var(--color-signal)"/>
+<text x="118" y="153" text-anchor="end" font-size="10" font-weight="400" fill="currentColor">2.7</text>
+<text x="218" y="153" text-anchor="start" font-size="10.5" font-weight="550" fill="var(--color-signal)">3.3</text>
+</svg>
+<figcaption>The median end-year policy rate moved from 3.4% to 3.8%. Both inflation medians also rose. Source · Federal Reserve, June 2026 SEP tables.</figcaption>
+</figure>
 
 ## Reading traps
 
@@ -52,4 +112,11 @@ Read properly, the dot plot remains useful: it reveals the committee’s reactio
 
 ---
 
-**Main sources:** Federal Reserve, FOMC projections, June 17, 2026, accessible version; Federal Reserve, June 2026 SEP projection tables; FRED Blog, “FOMC Summary of Economic Projections, June 2026”; CNBC, “Fed holds rates steady,” June 17, 2026; Bondsavvy, “June 2026 Fed Dot Plot”; StockTitan, “Fed Holds Rates June 2026; Dot Plot Flips to a Hike.”
+## Sources
+
+- [Federal Reserve, FOMC projections, June 17, 2026, accessible version](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260617.htm)
+- [Federal Reserve, June 2026 SEP projection tables](https://www.federalreserve.gov/monetarypolicy/files/fomcprojtabl20260617.pdf)
+- [FRED Blog, “FOMC Summary of Economic Projections, June 2026”](https://fredblog.stlouisfed.org/2026/06/fomc-summary-of-economic-projections-june-2026/)
+- [CNBC, “Fed holds rates steady,” June 17, 2026](https://www.cnbc.com/2026/06/17/fed-interest-rate-decision-june-2026.html)
+- [Bondsavvy, “June 2026 Fed Dot Plot”](https://www.bondsavvy.com/fixed-income-investments-blog/fed-dot-plot)
+- [StockTitan, Fed decision and dot plot, 17 June 2026](https://www.stocktitan.net/articles/fed-rate-decision-june-17-2026)

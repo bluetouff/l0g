@@ -1,5 +1,5 @@
 ---
-title: 'AI is asking you to pay: what you can check'
+title: 'AI debt collection and your right to check the records'
 seoTitle: 'AI debt collection: data, rights and remedies | l0g'
 description: 'Accessing a calculated profile, understanding a decision and checking a debt: useful rights, their limits and
   the separate remedies in France and the EU.'
@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/ia-recouvrement-droits-v1.jpg
 sourceArticle: ia-recouvrement-6-verifier-droits
 sourceUpdatedDate: '2026-09-25T12:14:02+02:00'
+quickTake: {"fact": "The EU Court of Justice treats certain calculated assessments of willingness to pay as personal data.", "importance": "Obtaining a profile, understanding a decision and disputing a debt involve different procedures.", "uncertainty": "This document review included no authenticated individual file, interview or platform test."}
 ---
 
 **AI is asking you to pay · Part 6**
@@ -64,7 +65,7 @@ The right to access personal data remains applicable even where Article 22’s p
 
 Where trade secrets are invoked, the 2025 judgment requires allegedly protected information to be provided to the competent authority or court. It must balance the competing interests to determine the extent of access. <a href="https://curia.europa.eu/jcms/upload/docs/application/pdf/2025-02/cp250022fr.pdf" aria-label="Source 9">[9]</a>
 
-## What access records can reveal
+## Tracing access to personal data
 
 Records of computer operations may contain relevant information too. In Pankki S, decided on 22 June 2023, the Court recognised a right to obtain the dates and purposes of consultations of personal data. The case concerned data consultations within a bank. <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX%3A62021CJ0579" aria-label="Source 8">[8]</a>
 

@@ -1,7 +1,7 @@
 ---
 title: 'French SCPI funds: the price of getting out'
 seoTitle: 'French SCPI resale prices: discounts and liquidity | l0g'
-ogTitle: 'SCPI funds: what buyers pay and sellers receive'
+ogTitle: 'SCPI funds, purchase prices and net sale proceeds'
 description: 'French SCPI resale prices, fees and trading volumes. Four documented cases explain discounts and what investors can expect when seeking to sell.'
 tags: ['SCPI', 'Real estate', 'Liquidity', 'Savings', 'Risk']
 sourceArticle: scpi-prix-revente-decote-marche-secondaire
@@ -10,6 +10,7 @@ pubDate: '2026-09-13T10:25:44+02:00'
 updatedDate: '2026-09-13T10:25:44+02:00'
 draft: false
 ogImage: /illustrations/news/scpi-prix-sortie-v1.jpg
+quickTake: {"fact": "Published trades show large gaps relative to redemption prices or underlying asset values.", "importance": "A price achieved on a few units offers no assurance that everyone can sell at that price or find a buyer.", "uncertainty": "The relative contributions of property risk, illiquidity and expectations to each discount remain unclear."}
 ---
 
 *SCPI: measuring the risk, part 2 of 6. Documentary research closed on 13 September 2026. Transactions examined: March–August 2026.*
@@ -241,7 +242,7 @@ Property appraisals also show deterioration in some portfolios. LF Grand Paris P
 
 A stripped-down, hypothetical balance sheet illustrates the principle. Properties worth 100, funded with debt of 40, leave 60 for investors. If the properties fall to 80 while debt stays at 40, only 40 remains. Property values have fallen 20%, but net assets have fallen by one-third. A unit’s underlying value can therefore decline faster than the buildings’ value, even before resale conditions enter the calculation.
 
-## What a resale changes for the fund
+## The impact of a resale on the fund
 
 The secondary market can still serve a useful purpose. An investor replacing another as shareholder does not, in itself, require the fund to sell a building. The money paid to the seller is not a new subscription adding that amount to the collective property portfolio. The offering documents distinguish these transfer mechanisms. ([Élysées Pierre](https://www.reim.hsbc.fr/-/media/files/attachments/reim/bibliotheque-de-documents/ep-documentation-reglementaire/note-information-elysees-pierre); [Primopierre](https://www.praemiareim.fr/documents/14836074/14836293/2026%2B08%2B01%2BPRIMOPIERRE%2BNote%2Bd%2Binformation%2Bv1c.pdf/9f7ca363-89d3-c809-5bda-e0990c3bea00))
 

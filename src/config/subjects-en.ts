@@ -236,6 +236,13 @@ export function subjectMonitoring(slug: string): TopicMonitoring {
   };
 }
 
+export function englishSubjectLink(topic: Topic) {
+  return {
+    label: copy[topic.slug].label,
+    href: topic.href ? '/en/topics/ai-financing/' : `/en/subjects/${topic.slug}/`,
+  };
+}
+
 export function englishSubjects(guides: Array<{id: string; data: {sourceGuide: string; draft?: boolean}}>) {
   const links = new Map(guides.filter(guide => !guide.data.draft).map(guide => [`/guides/${guide.data.sourceGuide}/`, `/en/guides/${guide.id}/`]));
   return topics.map(topic => {

@@ -1,4 +1,5 @@
 ---
+import { englishDashboard } from '../../../lib/dashboard-en.ts';
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import TrustBar from '../../../components/TrustBar.astro';
@@ -174,7 +175,7 @@ const trustItems = [
 
               <footer class="mt-auto flex items-center flex-wrap gap-4 pt-5">
                 <a
-                  href={d.l0gEntry?.href ?? d.href}
+                  href={d.l0gEntry?.href ?? englishDashboard(d.href)}
                   target={d.l0gEntry ? undefined : '_blank'}
                   rel={d.l0gEntry ? undefined : 'noopener noreferrer'}
                   class="fiche-cta"
@@ -182,7 +183,7 @@ const trustItems = [
                   {d.l0gEntry?.label ?? "Open dashboard"} <span aria-hidden="true">›</span>
                 </a>
                 {d.l0gEntry && (
-                  <a href={d.href} target="_blank" rel="noopener noreferrer" class="link-term text-xs">
+                  <a href={englishDashboard(d.href)} target="_blank" rel="noopener noreferrer" class="link-term text-xs">
                     Open 13FLOW
                   </a>
                 )}

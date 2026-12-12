@@ -11,6 +11,7 @@ tags: ["OpenAI", "Anthropic", "Nvidia", "Artificial intelligence", "Credit", "Da
 draft: false
 sourceArticle: openai-note-credit-garantie-nvidia-ipo
 sourceUpdatedDate: '2026-09-09T10:16:02+02:00'
+quickTake: {"fact": "Nvidia’s guarantee template ties expiry to the rating of OpenAI or its leasing entity. The precise threshold is redacted.", "importance": "A rating can lower the customer’s funding cost and change the remedies available to campus lenders.", "uncertainty": "Future ratings are unknown. The net effect of expiry depends on tenant credit, remaining protections and undisclosed terms."}
 ---
 
 <style>

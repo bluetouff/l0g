@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/anthropic-ipo-compute-v1.jpg"
 sourceArticle: "anthropic-ipo-calcul-valorisation-risque-macro"
 sourceUpdatedDate: "2026-09-29T07:55:26+02:00"
+quickTake: {"fact": "Reuters reports that Anthropic is considering a valuation above $2 trillion for its planned IPO. Final pricing remains open.", "importance": "Compute purchases, customer payments and investor funding follow different schedules. Contracts decide who finances the gap.", "uncertainty": "Prospectus figures come from Reuters as the full S-1 was unavailable for direct review. Company announcements and hypothetical calculations are labelled separately."}
 ---
 
 **A possible valuation above $2 trillion.** The figure reported by Reuters for Anthropic’s proposed IPO captures attention. Behind it lies an industrial financing question: who puts up the money between ordering computing capacity and customers paying enough to fund the operation? [Reuters, September 28, 2026](https://www.reuters.com/business/finance/anthropics-ipo-prospectus-shows-sweeping-ai-vision-surging-costs-2026-09-28/)

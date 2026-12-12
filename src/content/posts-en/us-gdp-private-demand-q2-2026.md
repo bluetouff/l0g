@@ -7,6 +7,7 @@ tags: ["united-states", "gdp", "inflation", "fed"]
 draft: false
 sourceArticle: "pib-americain-demande-privee-t2-2026"
 sourceUpdatedDate: 2026-08-02
+quickTake: {"fact": "Real US GDP grew at a 1.5% annual rate in Q2 2026, while real final sales to private domestic purchasers rose 3.9%.", "importance": "Consumer spending and private fixed investment held up better than the headline GDP slowdown suggests.", "uncertainty": "The advance estimate was subject to revision on 26 August and in the annual update on 30 September."}
 ---
 
 *The same official release offers two nearly opposite readings of the US economy. Real GDP grew by only **1.5%** in the second quarter of 2026. Yet [private domestic demand](/en/glossary/#private-domestic-final-sales), restricted to consumption and private fixed investment, accelerated to **3.9%**. There is no contradiction. The first figure measures total domestic production, including trade, inventories and government. The second isolates the private domestic engine. The gap shows why a GDP headline alone can tell the wrong economic story.*

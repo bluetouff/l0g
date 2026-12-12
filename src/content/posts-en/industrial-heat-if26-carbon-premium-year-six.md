@@ -9,6 +9,7 @@ tags: ["Industry", "Energy", "Carbon", "Europe", "Finance"]
 draft: false
 sourceArticle: "chaleur-industrielle-if26-prime-carbone-sixieme-annee"
 sourceUpdatedDate: 2026-09-30T15:57:22+02:00
+quickTake: {"fact": "IF26 provides for €1 billion and a fixed premium on eligible heat over five years.", "importance": "Grid connections, energy costs and operations after support ends determine whether a project is viable.", "uncertainty": "The call has yet to open. The plant, prices and cash flows in the model are hypothetical."}
 ---
 
 A factory needs steam tomorrow morning. It can keep burning gas, install an electric boiler or, where the required temperature and available heat sources allow, invest in a heat pump. That decision commits the business to years of production. It involves an energy bill, a grid connection and equipment that must be paid for long before the first product made with the new heat is sold.

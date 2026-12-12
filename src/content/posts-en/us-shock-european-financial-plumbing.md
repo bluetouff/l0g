@@ -7,6 +7,7 @@ tags: ["investment funds", "nbfi", "liquidity", "systemic risk", "banks", "unite
 draft: false
 sourceArticle: "choc-americain-plomberie-financiere-europeenne"
 sourceUpdatedDate: 2026-08-01
+quickTake: {"fact": "Euro area banks fund 15% of assets on average through liabilities to non-bank financial intermediaries. About 60% of that funding comes from very short-term deposits and repos. Claims on non-banks account for about 10% of bank assets.", "importance": "A US price shock can reach Europe through funds seeking cash and banks losing funding or cutting credit and leverage to non-banks.", "uncertainty": "These aggregates cover all non-bank intermediaries, including firms beyond Irish and Luxembourg funds. They cannot predict the likelihood or size of the next shock."}
 ---
 
 *A US asset can lose value without causing a European crisis. Transmission starts only when the loss becomes a need for cash: fund redemptions, collateral to deliver, a derivative to margin or bank funding to roll. It intensifies if several funds sell at the same time and the banks financing them shrink their balance sheets. The risk does not lie in an Irish or Luxembourg address by itself. It lies in the chain connecting a global portfolio, a vehicle domiciled in Europe and European banks. That chain is documented. Its full activation is not.*

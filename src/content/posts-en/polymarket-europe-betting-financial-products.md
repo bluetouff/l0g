@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/polymarket-europe-finance-v1.jpg"
 sourceArticle: "polymarket-europe-paris-produits-financiers"
 sourceUpdatedDate: "2026-09-28T11:44:05+02:00"
+quickTake: {"fact": "Polymarket advocates a European financial framework. ESMA points to restrictions on binary contracts sold to retail investors.", "importance": "Legal classification determines eligible products, customers and operator duties. Buyers can also pay more than the displayed price.", "uncertainty": "The scope of any licence is unclear. The French block is contested, and US proceedings involve New York State."}
 ---
 
 Rain is forecast for Saturday. On a screen, the question has two answers and a price. Suppose you pay $40 for one hundred contracts, each worth a dollar if “yes” is the winning answer. You will receive $100 or lose your $40. Calling the transaction a bet or a financial instrument does not change that arithmetic. It can, however, change the rules governing whether the business may sell it to you.

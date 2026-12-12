@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/defi-gateways-access-2026-v1.jpg"
 sourceArticle: "defi-intermediaires-acces-mica"
 sourceUpdatedDate: "2026-10-01T18:14:17+02:00"
+quickTake: {"fact": "On 30 September 2026, ESMA proposed regulating the service of providing access to DeFi.", "importance": "An interface can select protocols and collect fees while underlying contracts govern withdrawals and liquidations.", "uncertainty": "The proposal awaits review. Holding keys or using a licensed provider cannot guarantee a liquid exit or recovery of principal."}
 ---
 
 Connect a wallet, enter an amount, sign. The screen makes the transaction feel self-directed. Consider a hypothetical journey: a user chooses an app, swaps tokens and supplies some of the proceeds to a lending protocol. The user keeps the keys, while someone else has selected the products on display, prepared the transaction and perhaps set a fee.

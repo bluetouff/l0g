@@ -10,6 +10,7 @@ tags: ["France Identité", "ÉduConnect", "age assurance", "digital identity", "
 draft: false
 sourceArticle: "votre-identite-dans-un-telephone-4-votre-age-devient-une-autorisation"
 sourceUpdatedDate: 2026-08-28T17:11:15+02:00
+quickTake: {"fact": "Since June 2026, eligible state secondary pupils can use ÉduConnect through France Identité to prove they are at least 15. The recipient sees the age threshold alone.", "importance": "Software can now grant access based on age. Errors or per-check fees can affect access to content, purchases and regulated services.", "uncertainty": "Public information is incomplete on accepting services, the protocol, log contents and rejection rates."}
 ---
 
 *On 5 June 2026, three words appeared in France Identité's release history: “age-proof presentation”. The terms published by the French state describe a function that is separate from the full digital identity reserved for adults. An eligible student in a public secondary school can now ask the app to attest that they are at least fifteen, using their ÉduConnect account.*
@@ -454,7 +455,7 @@ The terms allocate roles. They do not publish a single appeal route, a correctio
 
 Minimisation protects against excessive disclosure. It does not solve fragmented liability.
 
-## Who knows what?
+## Access to identity information
 
 <div class="instrument-plate" style="padding:1.1rem;--plate-accent:#5eead4">
 <p class="mono-label" style="margin:0;color:#5eead4">L0G TOOL // WHO KNOWS WHAT?</p>

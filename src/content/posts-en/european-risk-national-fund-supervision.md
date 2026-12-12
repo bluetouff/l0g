@@ -7,6 +7,7 @@ tags: ["investment funds", "European supervision", "systemic risk", "LDI funds",
 draft: false
 sourceArticle: "risque-europeen-supervision-nationale-fonds"
 sourceUpdatedDate: 2026-08-01
+quickTake: {"fact": "In September 2022, the UK 30-year gilt yield rose 140 basis points in four sessions. The Bank of England puts margin and collateral calls on LDI funds and pension schemes above £70 billion.", "importance": "The economic exposure was British, yet many vehicles were authorised in Ireland and Luxembourg. The Bank of England stabilised the market while European authorities coordinated supervision.", "uncertainty": "National authorities oversee funds with ESMA and ESRB coordination. Proposed changes only partly address gaps in the consolidated view and direct EU powers."}
 ---
 
 *The problem is not an absence of supervisors. An Irish fund answers to the Central Bank of Ireland, a Luxembourg manager to the CSSF, ESMA promotes supervisory convergence and the ESRB monitors systemic risk. The problem emerges when the vehicle, manager, investor and threatened market fall under different countries. Each authority may then see an accurate slice of the case without any one of them necessarily holding both the complete map and the power to act on every link. The UK liability-driven investment crisis of 2022 made that fragmentation visible.*

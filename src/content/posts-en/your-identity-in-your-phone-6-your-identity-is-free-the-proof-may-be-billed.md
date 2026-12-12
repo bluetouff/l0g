@@ -10,6 +10,7 @@ tags: ["France Identité", "FranceConnect+", "EUDI Wallet", "digital identity", 
 draft: false
 sourceArticle: "votre-identite-dans-un-telephone-6-votre-identite-est-gratuite-la-preuve-peut-etre-facturee"
 sourceUpdatedDate: 2026-08-28T20:34:00+02:00
+quickTake: {"fact": "Private services using FranceConnect+ may need contracts with private identity providers and pay by usage. DINUM supplies the usage figures.", "importance": "The EU wallet must remain free for individuals. Businesses and governments may pay for proofs, signatures, certificates, integration and redress, with costs reaching consumers or public budgets.", "uncertainty": "There is no consolidated disclosure of tariffs, billed volumes, discounts, minimums or future charges for public providers and EUDI attestations."}
 ---
 
 *The citizen clicks a free button. The online service receives an identity at substantial or high assurance level. Nothing appears on the user’s bank statement. Yet the official FranceConnect+ documentation already describes a possible commercial relationship: a private service contracts with private identity providers, usage may be billed according to consumption, and DINUM supplies the relevant volumes.*

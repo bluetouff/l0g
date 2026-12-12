@@ -10,6 +10,7 @@ updatedDate: '2026-09-06T20:22:35+02:00'
 draft: false
 sourceArticle: leasing-auto-prix-revente-mensualite
 sourceUpdatedDate: '2026-09-06T20:22:35+02:00'
+quickTake: {"fact": "In the example, the purchase price falls €3,000 and expected resale value falls €6,000. Monthly depreciation rises €83.33 over 36 months.", "importance": "Expectations for the used market already influence the price of new leases.", "uncertainty": "The example implies neither a general rise in lease payments nor an automatic change to signed contracts."}
 ---
 
 The next owner of your car is already influencing your lease payment. You have not met them. The leasing company probably has not either. But the amount they might pay in a few years is part of the deal you are being offered today.

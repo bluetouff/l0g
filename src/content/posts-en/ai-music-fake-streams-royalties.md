@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/musique-ia-faux-streams-v1.jpg"
 sourceArticle: "musique-ia-fausses-ecoutes-revenus-streaming"
 sourceUpdatedDate: "2026-09-28T14:32:46+02:00"
+quickTake: {"fact": "Qobuz says it excludes 60% of streams of tracks it identifies as AI-generated from royalties because it classifies those streams as fraudulent.", "importance": "In a pro rata system, artificial plays that escape detection can dilute legitimate rights holders’ earnings.", "uncertainty": "Platform figures cover different populations and cannot establish a global loss. Both simulations are hypothetical."}
 ---
 
 Press play on an album and the counter does more than measure popularity. It helps decide where money goes. On Spotify, music revenue is allocated to rights holders according to their share of the streams that count towards payment. Software that simulates an audience can therefore redirect income without winning a single new listener. [Spotify explains that allocation system itself](https://loudandclear.byspotify.com/faq/).
@@ -100,7 +101,7 @@ Above all, two plays of the same file can mean opposite things. In one, a person
 
 This distinction also matters for legitimate creators. DistroKid accepts music made with AI tools subject to rights requirements and prohibitions on impersonation and mass-generated spam. Distribution does not guarantee acceptance by every streaming service. [The distributor’s rules](https://support.distrokid.com/hc/en-us/articles/41182362733715-Can-I-Upload-Music-Made-With-AI-Tools-to-DistroKid).
 
-## What does “99% accurate” really tell an artist?
+## How useful is “99% accuracy” to a musician?
 
 The question sounds technical until a flag makes an album harder to find or prevents someone from being paid.
 

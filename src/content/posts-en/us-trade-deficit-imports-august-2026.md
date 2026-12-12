@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/us-trade-deficit-equipment-2026-v1.jpg"
 sourceArticle: "deficit-commercial-americain-importations-aout-2026"
 sourceUpdatedDate: "2026-10-01T19:33:33+02:00"
+quickTake: {"fact": "The Census Bureau’s advance estimate puts the August 2026 US goods deficit at $132.6 billion. Capital goods contributed most to the monthly widening across six categories.", "importance": "Imported equipment counts towards investment. GDP accounting deducts foreign production through imports. Domestic output and future income require separate analysis.", "uncertainty": "August services figures are pending. Broad categories obscure AI’s share, volumes and investment returns."}
 ---
 
 A machine arrives at a US port. Its value enters the import statistics. A few weeks later, it may be installed in a factory or a data centre. The purchase now tells two stories: money spent with a foreign supplier, and productive equipment acquired in the United States. Understanding the trade deficit means following the shipment beyond customs.

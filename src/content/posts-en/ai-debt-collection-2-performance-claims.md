@@ -9,6 +9,7 @@ draft: false
 ogImage: /illustrations/news/ia-recouvrement-gains-v1.jpg
 sourceArticle: ia-recouvrement-2-gains-annonces
 sourceUpdatedDate: '2026-09-24T13:00:45+02:00'
+quickTake: {"fact": "The studies cover different populations, time periods and outcomes.", "importance": "Performance extends beyond the conversation to payments, promises kept and disputes resolved.", "uncertainty": "The evidence cannot establish an overall effect on French collections or debtors’ circumstances."}
 ---
 
 **When AI asks you to pay · Part 2**
@@ -25,7 +26,7 @@ A system might be excellent at securing commitments without tracking whether the
 
 *This documentary investigation draws on company publications, original research and supervisory material available on 24 September 2026. Findings from other countries are not presented as measurements of the French market. No individual case file or production-system test is used.*
 
-## What sits behind a recovery claim
+## How collectors calculate recovery rates
 
 A brochure distributed by Intrum Belgium under the title *AI in Credit Management 2025* reports a **6% improvement in collection results over 120 days**, a **13% reduction in collection costs** over that period and a satisfaction score rising from **4.21 to 4.38**. Its results page gives no calendar dates, group sizes or precise construction of the comparison. Publication through the Belgian business does not, by itself, identify the population being measured. <a href="#ia2-en-s02" aria-label="Source 2">[2]</a>
 
@@ -154,7 +155,7 @@ An avoided contact, an abandoned call and a resolved request are not interchange
 
 The US Consumer Financial Protection Bureau documented complaints about repetitive automated journeys and difficulties reaching human support in a June 2023 report on financial-service chatbots. It supplies situations worth monitoring, not a failure rate for today's European platforms. <a href="#ia2-en-s11" aria-label="Source 11">[11]</a>
 
-## What remains after the payment
+## After the debtor pays
 
 On **27 July 2026**, the UK's Financial Conduct Authority published a review of consumer-outcome monitoring. It highlights the limits of using activity measures as substitutes for actual effects and the value of combining different sources of evidence. The review concerns firms subject to the UK Consumer Duty. It is neither a review of French debt collection nor a statement of French law. <a href="#ia2-en-s12" aria-label="Source 12">[12]</a>
 
@@ -168,7 +169,7 @@ A strong validation package would bring together cohorts defined before analysis
 
 It would also examine benefits for people who do not pay: an unfounded demand withdrawn, a referral to suitable support or revised arrangements when circumstances change. Collections might remain unchanged while the handling of the case improves substantially.
 
-## What the evidence supports
+## The evidence for improved recovery
 
 The publications examined describe commercial gains and credible opportunities to simplify collection. They do not establish a market-wide causal effect of AI in French debt collection, or an average benefit for the people concerned. Local comparisons, psychological scenarios and overseas field experiments do not fill that gap simply by being added together.
 

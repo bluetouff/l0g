@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/clarity-senat-crypto-v1.jpg
 sourceArticle: clarity-apres-le-vote-49-50
 sourceUpdatedDate: "2026-09-16T11:30:00+02:00"
+quickTake: {"fact": "The US Senate rejected cloture on the motion to proceed to CLARITY. The vote was 49 to 50 with one senator absent, short of the 60 required.", "importance": "The compromise remains a bill. The SEC and CFTC are preparing measures under existing powers.", "uncertainty": "Passage requires a new coalition. Opponents cite the president’s crypto interests among several objections."}
 ---
 
 Crypto businesses were looking to the Senate for an answer to a practical question: which rules will they have to follow, and which regulator will oversee them? On **September 15, 2026**, they mainly received another delay. The Senate failed to clear a procedural hurdle toward considering CLARITY. The official tally was **49 in favor, 50 against and one senator not voting**, against a threshold of 60. [1](https://www.senate.gov/legislative/LIS/roll_call_votes/vote1192/vote_119_2_00234.htm)
@@ -20,7 +21,7 @@ Donald Trump’s financial interests in crypto occupy a particular place in the 
 
 *Checked on September 16, 2026. The compromise provisions and agency proposals discussed below are not presented as rules already in force.*
 
-## What the Senate actually decided
+## The Senate vote and its scope
 
 The [CLARITY Act](/en/glossary/clarity/) would, among other things, divide oversight of digital assets between the **Securities and Exchange Commission**, which regulates securities markets, and the **Commodity Futures Trading Commission**, which oversees commodity derivatives among other responsibilities. Our [analysis of the bill](/en/analysis/clarity-act-bill-text-sectoral-impact-analysis/) examines that architecture.
 
@@ -150,7 +151,7 @@ Federal midterm elections are scheduled for **November 3, 2026**. The Senate’s
 
 These are conditional scenarios. We assign no probabilities to them. In each, the SEC and CFTC can continue work within their jurisdictions; their activity does not depend entirely on another CLARITY vote.
 
-## What would move the debate forward
+## The next steps for the bill
 
 A further vote will be informative if new supporters can be identified. Any revised ethics compromise will need scrutiny of its definitions, exceptions, trust arrangements and enforcement powers. At the SEC, the proposal will need to be compared with any final rule after consultation. At the CFTC, publication of a proposed rule would allow an examination of the actual powers invoked and obligations imposed.
 

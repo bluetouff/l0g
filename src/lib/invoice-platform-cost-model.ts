@@ -541,6 +541,9 @@ export function calculateInvoicePlatformCosts(
     });
 }
 
+export const INVOICE_PLATFORM_COST_FORMULA_EN =
+  '36-month TCO = base price + volume charges + users and entities + integration + archiving and support + required products + payments + exit costs';
+
 export const INVOICE_PLATFORM_COST_FORMULA =
   'TCO 36 mois = prix direct + volume + utilisateurs et entités + intégration + archivage et support + produits nécessaires + paiements + sortie';
 

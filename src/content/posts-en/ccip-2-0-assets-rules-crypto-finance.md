@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/ccip-2-actifs-regles-v1.jpg"
 sourceArticle: "ccip-2-0-actifs-regles-crypto-finance"
 sourceUpdatedDate: "2026-09-28T19:27:37+02:00"
+quickTake: {"fact": "Chainlink announced CCIP 2.0 on 28 September 2026. Users can configure additional verifiers, transfer checks and early execution.", "importance": "Issuers can circulate assets across more networks and set delivery conditions.", "uncertainty": "Legal rights, liquidity and revenue depend on separate arrangements. Execution before finality introduces reorganisation risk."}
 ---
 
 An asset manager can issue a fund on one blockchain and still fail to reach investors on another. A bank can own a perfectly valid asset that cannot serve as collateral in the system where it needs funding. The security exists. So does the liquidity. That does not mean they can meet.

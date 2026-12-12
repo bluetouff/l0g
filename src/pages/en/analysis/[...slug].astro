@@ -1,6 +1,13 @@
 ---
+import CitationBox from '../../../components/CitationBox.astro';
+import FreshnessBadge from '../../../components/FreshnessBadge.astro';
 import ArticleReadingDock from '../../../components/ArticleReadingDock.astro';
 import { buildArticleEvidence } from '../../../lib/article-evidence.ts';
+import ArticleEvidence from '../../../components/ArticleEvidence.astro';
+import { glossaryEntriesEn } from '../../../config/glossary-atlas-en.ts';
+import { glossarySearchText, textContainsGlossaryToken } from '../../../lib/glossary-matching.mjs';
+import { topics, postMatchesTopic } from '../../../config/topics.ts';
+import { englishSubjectLink } from '../../../config/subjects-en.ts';
 import ArticleSourceFiles from '../../../components/ArticleSourceFiles.astro';
 import { discoveryTool } from '../../../lib/reading-discovery.ts';
 import { getCollection, render } from 'astro:content';
@@ -69,7 +76,6 @@ const updatedLabel = fmt(updated);
 const isoPub = post.data.pubDate.toISOString();
 const isoUpd = updated.toISOString();
 const rt = readingTime(post.body);
-const evidence = buildArticleEvidence(post.body ?? '', { published:post.data.pubDate, updated:post.data.updatedDate });
 const ogImage = post.data.ogImage ?? `/og/en/${post.id}.png`;
 const socialCard = articleSocialCard(post, 'en');
 
@@ -86,6 +92,25 @@ const primaryImage = {
   caption: post.data.title,
   representativeOfPage: true,
 };
+const evidence = buildArticleEvidence(post.body ?? '', {
+  published: post.data.pubDate, updated: post.data.updatedDate, title: post.data.title, url,
+});
+const linkedTerms = articleGlossaryTerms(post.body ?? '');
+const articleText = glossarySearchText(`${post.data.title} ${post.data.description} ${post.body ?? ''}`);
+const terms = linkedTerms.filter(term => term.href.startsWith('/en/')).slice(0, 2);
+if (terms.length < 2) {
+  const matches = glossaryEntriesEn.filter(({ sigle }) =>
+    sigle.length >= 3 && sigle.length <= 32 && textContainsGlossaryToken(articleText, sigle)
+  ).sort((a, b) => b.sigle.length - a.sigle.length);
+  for (const { sigle, nom, def, slug } of matches) {
+    const href = `/en/glossary/${slug}/`;
+    if (!terms.some(term => term.href === href)) terms.push({ label: sigle, name: nom, definition: def, href });
+    if (terms.length === 2) break;
+  }
+}
+const relatedTopics = sourcePost ? topics
+  .filter(topic => postMatchesTopic(sourcePost.data.tags, topic, sourcePost.id))
+  .slice(0, 3).map(englishSubjectLink) : [];
 const frUrl = sourcePost ? new URL(`/posts/${sourcePost.id}/`, Astro.site).toString() : new URL('/', Astro.site).toString();
 const sourceUpdated = sourcePost ? (sourcePost.data.updatedDate ?? sourcePost.data.pubDate) : post.data.sourceUpdatedDate;
 const translationIsStale = sourcePost && isTranslationStale(sourceUpdated, post.data.sourceUpdatedDate);
@@ -205,7 +230,7 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
           <div class="article-context-body">
             {post.data.tags.length > 0 && <p class="en-context-topics"><span>Topics</span><span class="post-tags">{post.data.tags.map((tag) => <span class="text-signal">#{tag}</span>)}</span></p>}
             <div class="en-trust" data-pagefind-ignore>
-              <span>dated revision: {updatedLabel}</span>
+              <FreshnessBadge date={updated} compact locale="en" />
               <a href="/en/reference-sites/">primary sources</a>
               <a href="/en/privacy/">privacy</a>
             </div>
@@ -228,12 +253,12 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
 
     </header>
 
-    <ArticleNavigator headings={headings} lang="en" variant="inline" />
+    <ArticleNavigator headings={headings} terms={terms} topics={relatedTopics} lang="en" variant="inline" />
 
     <div class="article-reading-actions" data-pagefind-ignore>
       <ReadingLibrary lang="en" articleTitle={post.data.title} />
       <ReaderActions path={Astro.url.pathname} title={post.data.title} lang="en" />
-      <ArticleTools lang="en" title={post.data.title} terms={articleGlossaryTerms(post.body ?? '')} />
+      <ArticleTools lang="en" title={post.data.title} terms={linkedTerms} />
     </div>
     <div class="prose" data-reading-body>
       <Content />
@@ -273,12 +298,17 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       <em>This analysis is not investment advice.</em>
     </p>
 
-    <div class="citation-en" data-pagefind-ignore>
-      <p class="mono-label">// cite this analysis</p>
-      <p>
-        l0g, “{post.data.title}”, l0g.fr, published {fmt(post.data.pubDate)}, updated {updatedLabel}, {url}
-      </p>
-    </div>
+    <ArticleEvidence evidence={evidence} sourceBody={post.body ?? ''} lang="en" />
+
+    <section class="revision-box" data-pagefind-ignore>
+      <h2 class="mono-label">Revision history</h2>
+      <p>Published <time datetime={isoPub}>{publishedLabel}</time>.
+        {post.data.updatedDate ? <> Last revised <time datetime={isoUpd}>{updatedLabel}</time>.</> : ' No revisions published.'}</p>
+      <p>See our <a href="/en/editorial-protocol/">corrections policy</a> and <a href="/en/editorial-changelog/">editorial change log</a>.</p>
+    </section>
+
+    <CitationBox title={post.data.title} url={url} kind="analysis" locale="en"
+      published={post.data.pubDate} updated={post.data.updatedDate} />
 
     <AiEditorialDisclosure lang="en" />
 
@@ -289,7 +319,7 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
 
   <aside data-site-aside class="en-article-sidebar" aria-label="Reading navigation and services" data-pagefind-ignore>
     <SupportCard lang="en" />
-    <ArticleNavigator headings={headings} lang="en" />
+    <ArticleNavigator headings={headings} terms={terms} topics={relatedTopics} lang="en" />
     <ArticleServices lang="en" />
   </aside>
   </div>
@@ -323,6 +353,9 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
 </script>
 
 <style>
+  .revision-box { margin-block: 2rem; padding-block: 1rem; border-block: 1px solid var(--color-border); }
+  .revision-box p { margin-top: .5rem; font: .9rem/1.6 var(--font-read); }
+  .revision-box a { color: var(--color-signal); text-decoration: underline; }
   .en-article-shell {
     display: grid;
     width: 100%;
@@ -451,18 +484,6 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
     color: var(--color-accent);
     font-size: 0.92rem;
     line-height: 1.5;
-  }
-  .citation-en {
-    margin-top: 2rem;
-    padding: 1rem;
-    border: 1px dashed var(--color-line);
-    border-radius: 12px;
-    color: var(--color-muted);
-    font-size: 0.86rem;
-    line-height: 1.6;
-  }
-  .citation-en p {
-    overflow-wrap: anywhere;
   }
   @media (min-width: 1024px) {
     .en-article-shell {

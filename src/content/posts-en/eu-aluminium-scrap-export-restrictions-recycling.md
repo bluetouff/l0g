@@ -10,6 +10,7 @@ tags: [Aluminium, Commodities, Europe, Trade, Recycling]
 draft: false
 sourceArticle: dechets-aluminium-europe-exportations-recyclage
 sourceUpdatedDate: '2026-09-06T08:43:54+02:00'
+quickTake: {"fact": "In 2024 the EU exported 1,257,620 tonnes of aluminium waste and scrap and imported 656,430 tonnes, according to WITS and UN Comtrade.", "importance": "Export restrictions can lower remelters’ bills while cutting the returns to collection and sorting.", "uncertainty": "The final proposal was unavailable on 6 September 2026. Aggregate figures obscure the capacity to process individual grades."}
 ---
 
 A discarded window frame, a drinks can and an automotive casting can all appear under the same customs heading: aluminium waste and scrap. To the business collecting them, they are products to sell. To a plant that wants to remelt them, they are an input to buy. Restricting exports changes the bargaining position on both sides.

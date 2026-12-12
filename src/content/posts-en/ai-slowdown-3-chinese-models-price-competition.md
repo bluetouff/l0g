@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/ia-modeles-chinois-concurrence-v1.jpg"
 sourceArticle: "ia-ralentissement-3-modeles-chinois-prix-concurrence"
 sourceUpdatedDate: "2026-09-27T14:07:52+02:00"
+quickTake: {"fact": "Cursor says it built Composer 2 and 2.5 on Kimi K2.5 with further training. A Chinese model can thus power a competing product.", "importance": "A reliable, permitted alternative can put pressure on prices before it tops every benchmark. Costs include corrections and migration.", "uncertainty": "Performance figures come from DeepSeek. Labour costs are simulated, vendor margins are unknown and licence terms vary by product."}
 ---
 
 <p class="edition-link"><a href="/en/publications/the-price-of-slowing-down/">Read all six parts in the free book The Price of Slowing Down (EPUB).</a></p>
@@ -32,7 +33,7 @@ Cursor illustrates where the value can move. Its report describes further traini
 
 Openness can therefore reduce a model developer’s pricing power while strengthening an application that users like. Competitive advantage may shift towards integration, distribution or service. It does not necessarily vanish.
 
-## The licence determines who can sell what
+## The scope of the sales licence
 
 The contract attached to the download matters. **Chinese models do not share a single licence.** DeepSeek V4.1 Flash uses the [MIT licence](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash/raw/main/LICENSE), allowing commercial use and redistribution subject to its notice requirements. The [Qwen3.8-27B repository](https://huggingface.co/Qwen/Qwen3.8-27B) identifies Apache 2.0. Those terms cannot be assumed to cover every model carrying the Qwen name.
 

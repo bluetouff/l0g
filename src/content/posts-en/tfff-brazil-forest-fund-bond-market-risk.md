@@ -10,6 +10,7 @@ tags: ["Brazil", "TFFF", "Forests", "Climate finance", "Bonds", "Debt"]
 draft: false
 sourceArticle: tfff-forets-bresil-fonds-obligations-risques
 sourceUpdatedDate: '2026-09-09T13:52:57+02:00'
+quickTake: {"fact": "The TFFF charter adopted on 22 July 2026 makes forest payments conditional on resources from its investment fund.", "importance": "Protecting lenders could mean cutting distributions to forest countries before reducing sponsor compensation.", "uncertainty": "The $125 billion figure is a capital target. Final financial rules and payment regularity remain to be verified."}
 ---
 
 <style>

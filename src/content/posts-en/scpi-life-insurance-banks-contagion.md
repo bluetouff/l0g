@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/scpi-assurance-vie-banques-v1.jpg
 sourceArticle: scpi-assurance-vie-banques-contagion
 sourceUpdatedDate: '2026-09-13T20:22:00+02:00'
+quickTake: {"fact": "Praemia says Primopierre’s first matched trades contributed to adjustments in Capimmo’s valuation.", "importance": "Policyholders can see their investment fall in value while redemption timing creates a cash need for the insurer.", "uncertainty": "The evidence cannot quantify combined bank and insurer losses attributable to French property funds."}
 ---
 
 *SCPI: measuring the risk, part 6 of 6. Research cut-off: 13 September 2026.*
@@ -59,7 +60,7 @@ A policy statement presents an investment value. Explaining how it moved may req
 <figcaption>Capimmo, second quarter 2026. The first link is reported by the manager; the second shows the unit-linked mechanism, subject to contractual guarantees. The precise contribution of Primopierre remains to be reconciled. Sources: <a href="https://www.praemiareim.fr/documents/14836074/29090339/Praemia_REPORTING_TRIMESTRIEL_Capimmo_T2_2026%2BVDEF.pdf/49194fe7-e2ae-d612-7008-5962c4ac06a6">Praemia, p. 1</a>; <a href="https://www.abe-infoservice.fr/fr/assurance/assurance-vie/que-faut-il-savoir-avant-de-souscrire-beneficier-dun-conseil-adapte-comprendre-et-comparer-les">ABE Infoservice</a>.</figcaption>
 </figure>
 
-## What the insurer commits to paying
+## Payments guaranteed by the insurer
 
 French *assurance-vie* is a life insurance contract also used to hold savings and investments. The policy can contain different investment options, each with its own risks. For a unit-linked option, the policy’s euro value moves with the underlying investment. The insurer’s commitment concerns the number of units, not a fixed euro value. Market risk therefore sits with the policyholder, subject to any additional contractual guarantees. The word “insurance” does not protect the capital in every investment option. [Source: ABE Infoservice](https://www.abe-infoservice.fr/fr/assurance/assurance-vie/que-faut-il-savoir-avant-de-souscrire-beneficier-dun-conseil-adapte-comprendre-et-comparer-les)
 
@@ -91,7 +92,7 @@ The same report supplies the material counterargument. Praemia judges liquidity 
 
 The AMF also distinguishes civil companies from SCPI and OPCI vehicles: the former do not receive the same AMF product approval. That does not mean their manager and insurer operate without supervision. It means the vehicle’s rules and the policy’s rules must be examined separately. [Source: AMF](https://www.amf-france.org/fr/espace-epargnants/comprendre-les-produits-financiers/placements-collectifs/immobilier-scpi-opci/placements-collectifs-investir-dans-une-societe-civile-detenant-de-limmobilier)
 
-## What sits inside banks’ €558 billion exposure
+## Inside banks’ €558 billion exposure
 
 For banks, the starting dataset is different. The ACPR survey covering five major French banking groups reports **€558 billion of broadly defined commercial real estate exposure at 31 December 2025**. Its table separates **€527.9 billion of lending exposures** from **€30.1 billion of own-account investments**. Within the lending figure, **€238.7 billion relates to property businesses**. It is a subset, not another sum to add. [Source: ACPR, Table 1, p. 4](https://acpr.banque-france.fr/system/files/2026-07/20260724_AS184_financement_immobilier_commercial_2025.pdf)
 

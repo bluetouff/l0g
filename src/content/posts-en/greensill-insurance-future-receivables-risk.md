@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/greensill-creances-assurance-v1.jpg"
 sourceArticle: "greensill-assurance-creances-futures-risque"
 sourceUpdatedDate: "2026-09-28T21:17:13+02:00"
+quickTake: {"fact": "On 25 September 2026, IAG announced a confidential settlement of Credit Suisse claims totalling A$2.8 billion plus interest.", "importance": "The case brings together a sale yet to happen, conditional insurance cover and cash unavailable at withdrawal.", "uncertainty": "The final cost to each party remains undisclosed."}
 ---
 
 A manufacturer has delivered an order. Its customer will pay in three months, but materials for the next order must be bought now. A finance provider advances most of the invoice value and waits for the customer’s payment instead. The service bridges the gap between making a sale and collecting the money. The receivable is that right to payment, which the finance provider acquires.

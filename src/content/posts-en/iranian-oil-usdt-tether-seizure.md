@@ -10,6 +10,7 @@ ogImage: /illustrations/news/iran-usdt-tether-v1.jpg
 draft: false
 sourceArticle: petrole-iranien-usdt-tether-saisie
 sourceUpdatedDate: "2026-09-15T15:34:48Z"
+quickTake: {"fact": "On 14 September 2026, Manhattan prosecutors filed a complaint targeting about 61.19 million USDT at ten addresses frozen in 2025.", "importance": "The proposed seizure relies on Tether destroying and reissuing tokens while holders retain their private keys.", "uncertainty": "The source of the funds remains an allegation. Forfeiture requires court approval and on-chain execution has not been verified."}
 ---
 
 *The most revealing detail in the US case concerning Iranian oil money is a footnote. To carry out the seizure, Tether is to destroy the targeted tokens and issue replacements for transfer into US government custody. The procedure described does not require the holders to hand over their private keys. A public blockchain can carry money whose issuer still controls important parts of its operation.* [Complaint, page 3, footnote 1](https://www.justice.gov/usao-sdny/media/1461216/dl#page=3).

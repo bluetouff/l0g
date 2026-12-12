@@ -1,6 +1,6 @@
 ---
 title: France’s €211bn business-aid figure distorts the budget debate
-seoTitle: 'France’s €211bn business aid: what the total measures | l0g'
+seoTitle: 'Inside France’s €211bn in business aid | l0g'
 ogTitle: 'France’s €211bn business support: unpacking the total'
 ogImage: /illustrations/news/aides-entreprises-211-milliards-v1.jpg
 description: Loans, guarantees and tax relief do not measure the same public cost. Why France’s €211bn headline cannot fund an election manifesto.
@@ -10,6 +10,7 @@ tags: ["Public finance", "Tax policy", "Business support", "France", "Analysis"]
 draft: false
 sourceArticle: aides-entreprises-211-milliards-chiffre-trompeur
 sourceUpdatedDate: '2026-09-10T15:25:44+02:00'
+quickTake: {"fact": "The French Senate’s 2023 estimate combines €41 billion from Bpifrance, €88 billion in tax measures, €75 billion in social contribution relief and €7 billion in selected subsidies.", "importance": "The total mixes different instruments. Treating it as cash grants or potential savings would overstate what the calculation measures.", "uncertainty": "A line-by-line breakdown and an estimate of the proceeds from abolishing the schemes remain unavailable."}
 ---
 
 <style>

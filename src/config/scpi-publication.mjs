@@ -14,7 +14,7 @@ const chapters = {
     ['scpi-assurance-vie-banques-contagion', 'SCPI : qui porte les pertes ?', 'Les associés, l’assurance-vie et les banques prêteuses.'],
   ],
   en: [
-    ['french-scpi-exit-queues-liquidity-register-reset', 'French SCPI funds: what lies behind the fall in exit queues', 'What the registers reveal about requests to leave.'],
+    ['french-scpi-exit-queues-liquidity-register-reset', 'French SCPI funds and the decline in withdrawal queues', 'How funds record and clear withdrawal requests.'],
     ['french-scpi-resale-prices-liquidity-discounts', 'French SCPI funds: the price of getting out', 'Transactions, volumes and the cost of selling.'],
     ['french-scpi-yields-income-dividends-reserves', 'SCPI: the income behind the yield', 'Distributions, their sources and retained earnings.'],
     ['french-scpi-office-vacancy-rent-free-incentives', 'French office SCPI funds: the cost of empty space', 'Leasing, rent-free periods and refurbishment costs.'],

@@ -7,6 +7,7 @@ tags: ["yen", "carry trade", "cftc", "cot", "boj", "mof", "positioning", "market
 draft: false
 sourceArticle: "yen-163412-contrats-vendeurs-avant-choc"
 sourceUpdatedDate: 2026-08-02
+quickTake: {"fact": "On 28 July 2026, non-commercial traders were net short 163,412 CME yen futures contracts, 88.7% of the largest short position in 170 weeks.", "importance": "Intervention in a heavily short market can accelerate yen buying and the unwinding of positions funded in yen.", "uncertainty": "Friday’s COT report captures Tuesday positions. This reading predates the 30 and 31 July moves and covers only part of the global carry trade."}
 ---
 
 *The chart was published after the shock, but its data stop before it. The latest available [Commitments of Traders](/en/glossary/cot/) report describes positions held at the close on Tuesday, 28 July. It therefore cannot yet see the foreign-exchange moves of 30 and 31 July. Its value lies elsewhere: it measures the quantity of short-yen bets already in place before the market was hit.*
@@ -113,7 +114,7 @@ The chart does not prove that the carry has already unwound. It establishes a mo
 
 The next question is falsifiable. If the 4 August COT shows a sharp reduction in the net short position, the result will be consistent with a futures unwind around the shock without proving its cause on its own. If the position remains near its current level, the yen move will have mostly reflected other channels or an adjustment still invisible in this report.
 
-The [Yen Carry Monitor](https://yct.l0g.fr) tracks this series alongside the exchange rate and the policy-rate differential. It should be read according to its [methodology](/en/methodology/): as a risk-monitoring tool, not a comprehensive measure of global carry. For transmission into other assets, see our analysis of [dollar-yen and unwind risk](/en/analysis/dollar-yen-intervention-carry-unwind/) and the [Japanese bond channel](/en/analysis/the-yen-carry-trade/).
+The [Yen Carry Monitor](https://yct.l0g.fr/en/) tracks this series alongside the exchange rate and the policy-rate differential. It should be read according to its [methodology](/en/methodology/): as a risk-monitoring tool, not a comprehensive measure of global carry. For transmission into other assets, see our analysis of [dollar-yen and unwind risk](/en/analysis/dollar-yen-intervention-carry-unwind/) and the [Japanese bond channel](/en/analysis/the-yen-carry-trade/).
 
 ## Sources
 

@@ -8,6 +8,7 @@ tags: ["ai", "united-states", "trade", "investment"]
 draft: false
 sourceArticle: "boom-americain-ia-vraiment-americain"
 sourceUpdatedDate: 2026-08-04T11:00:00+02:00
+quickTake: {"fact": "Fed researchers estimate that about 90% of high-tech equipment used in the US comes from abroad. A separate Q1 2026 Fed proxy puts the contribution of computer equipment at 0.59 percentage points of growth, with related net exports subtracting 0.45 points.", "importance": "Investment spending in the US can differ sharply from domestic production and the value added that stays in the country.", "uncertainty": "National accounts have no separate AI line. Software, data centre, equipment and trade proxies include other uses."}
 ---
 
 *The boom is American in its centre of gravity: capital, hyperscalers, software, data centres and final demand. Its industrial chain is far less American. According to [Federal Reserve staff estimates](https://www.federalreserve.gov/econres/notes/feds-notes/technology-shocks-the-ai-boomandthe-u-s-current-account-20260714.html), roughly **90% of high-tech equipment** used in the United States is sourced abroad. This dependence does not make investment illusory. It requires three figures that are often conflated to be kept separate: spending committed, output produced on US territory and value captured by US firms.*

@@ -36,7 +36,7 @@ export const recouvrementBookEn = {
 export const recouvrementChaptersEn = [
   ['ai-debt-collection-1-who-decides-reminder', 'Who decides the next step?', 'Creditor, collector, score and chatbot: identifying the powers behind a reminder.', 'decisions', 2],
   ['ai-debt-collection-2-performance-claims', 'Examining the performance claims', 'Collections, costs and satisfaction: finding the comparison and the follow-up period.', 'gains', 2],
-  ['ai-debt-collection-3-asking-for-help', 'What happens when you ask for help', 'From recognising a difficulty to providing support and protecting personal disclosures.', 'aide', 2],
+  ['ai-debt-collection-3-asking-for-help', 'Asking for help when AI collects a debt', 'From recognising a difficulty to providing support and protecting personal disclosures.', 'aide', 2],
   ['ai-debt-collection-4-correcting-the-record', 'Correcting the record all the way through', 'Disputes, agreements and payment tools: getting the correction into the operations.', 'correction', 1],
   ['ai-debt-collection-5-contracts-accountability', 'Contracts and accountability', 'Data recipients, reuse and service continuity across a chain of providers.', 'contrats', 1],
   ['ai-debt-collection-6-data-rights', 'Data rights and remedies', 'Accessing a profile, seeking an explanation and keeping procedures and deadlines distinct.', 'droits', 1],

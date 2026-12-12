@@ -31,6 +31,24 @@ Exchange flows are watched closely by institutional crypto desks. Coins moving o
 
 A withdrawal is no longer automatically a retail cold-storage signal.
 
+<figure class="infographic" style="padding-bottom:1.75rem">
+<svg viewBox="0 0 360 176" role="img" aria-label="Bitcoin held on exchanges. Approximate balances · million BTC. Custody changes can move coins out of exchange wallets without a sale." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Bitcoin held on exchanges</text>
+<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Approximate balances · million BTC</text>
+<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 64V160" stroke="currentColor" stroke-width="0.8" opacity="0.42" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="12" y="84" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Feb 2020</text>
+<path d="M130 80H275" stroke="currentColor" stroke-width="1" opacity="0.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 80H275.0" stroke="var(--color-signal)" stroke-width="5" opacity="0.88" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="347" y="84" text-anchor="end" font-size="11" font-weight="500" fill="currentColor">3.20</text>
+<text x="12" y="139" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Late Apr 2026</text>
+<path d="M130 135H275" stroke="currentColor" stroke-width="1" opacity="0.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 135H238.75" stroke="var(--color-accent)" stroke-width="5" opacity="0.88" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="347" y="139" text-anchor="end" font-size="11" font-weight="500" fill="currentColor">2.40</text>
+</svg>
+<figcaption>Custody changes can move coins out of exchange wallets without a sale. Source · TRdesk and Glassnode.</figcaption>
+</figure>
+
 ## Valuation: realised cap, MVRV, SOPR, NVT
 
 On-chain data makes possible a kind of valuation that does not exist in traditional markets: an estimate of the market's cost basis.
@@ -41,6 +59,25 @@ SOPR, the spent output profit ratio, asks whether coins moved on a given day wer
 
 None of these ratios should be read alone or across assets without context. Bitcoin and Ethereum do not play the same role, and the same level can mean different things on different networks.
 
+<figure class="infographic" style="padding-bottom:1.75rem">
+<svg viewBox="0 0 360 176" role="img" aria-label="Bitcoin’s market value relative to cost. MVRV = market capitalisation ÷ realised capitalisation. A ratio of one puts market value at realised cost. Higher historical readings are reference points, not trading rules." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Bitcoin’s market value relative to cost</text>
+<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">MVRV = market capitalisation ÷ realised capitalisation</text>
+<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 105H342" stroke="currentColor" stroke-width="1" opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M18 105H99" stroke="var(--color-accent)" stroke-width="3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M99 105H301" stroke="var(--color-signal)" stroke-width="3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="99" cy="105" r="3" fill="currentColor"/>
+<circle cx="301" cy="105" r="3" fill="currentColor"/>
+<text x="99" y="86" text-anchor="middle" font-size="12" font-weight="550" fill="currentColor">1×</text>
+<text x="301" y="86" text-anchor="middle" font-size="12" font-weight="550" fill="currentColor">≈ 3.5×</text>
+<text x="18" y="130" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Below cost</text>
+<text x="99" y="149" text-anchor="middle" font-size="10" font-weight="400" fill="currentColor">At cost</text>
+<text x="342" y="130" text-anchor="end" font-size="10.5" font-weight="400" fill="currentColor">Historical exuberance</text>
+</svg>
+<figcaption>A ratio of one puts market value at realised cost. Higher historical readings are reference points, not trading rules. Source · Glassnode and Newhedge.</figcaption>
+</figure>
+
 ## DeFi: TVL and double counting
 
 In decentralised finance, the flagship metric is total value locked, or TVL: the dollar value of assets deposited in protocols. The open reference is DefiLlama, whose protocol adapters are public and auditable.
@@ -48,6 +85,24 @@ In decentralised finance, the flagship metric is total value locked, or TVL: the
 By mid-June 2026, total DeFi TVL was around **$71.8 billion** across more than 450 chains, down about **37%** year-to-date and almost **60%** below the November 2021 peak of roughly **$177 billion**. Ethereum concentrated about **53%** of TVL, showing reconcentration rather than unstoppable multichain diffusion.
 
 TVL has three traps. First, it rises when token prices rise, even without new capital inflow. Second, double counting is real: an asset can be deposited, tokenised and redeposited across protocols. Third, TVL is not the size of the crypto market. [Stablecoin](/en/glossary/stablecoin/) market capitalisation, around **$314 billion** in mid-2026, was more than four times DeFi TVL.
+
+<figure class="infographic" style="padding-bottom:1.75rem">
+<svg viewBox="0 0 360 176" role="img" aria-label="Capital recorded in DeFi. Total value locked · approximate USD billions. Token prices and repeated use of collateral can change this total independently of net deposits." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Capital recorded in DeFi</text>
+<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Total value locked · approximate USD billions</text>
+<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 64V160" stroke="currentColor" stroke-width="0.8" opacity="0.42" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="12" y="84" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Nov 2021 peak</text>
+<path d="M130 80H275" stroke="currentColor" stroke-width="1" opacity="0.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 80H275.0" stroke="var(--color-signal)" stroke-width="5" opacity="0.88" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="347" y="84" text-anchor="end" font-size="11" font-weight="500" fill="currentColor">177</text>
+<text x="12" y="139" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Mid-Jun 2026</text>
+<path d="M130 135H275" stroke="currentColor" stroke-width="1" opacity="0.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M130 135H188.82" stroke="var(--color-accent)" stroke-width="5" opacity="0.88" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="347" y="139" text-anchor="end" font-size="11" font-weight="500" fill="currentColor">71.8</text>
+</svg>
+<figcaption>Token prices and repeated use of collateral can change this total independently of net deposits. Source · DefiLlama snapshots cited by CoinLaw.</figcaption>
+</figure>
 
 ## The limits of public transaction records
 
@@ -73,4 +128,12 @@ The blockchain made public what traditional finance often hides: balances, trans
 
 ---
 
-**Main sources:** Glassnode research on exchange metrics and address clustering; Glassnode documentation for active addresses, MVRV, SOPR, NVT and realised price; Newhedge on the MVRV ratio and its origin; TRdesk on Bitcoin exchange reserves and ETF custody; DefiLlama methodology and TVL/stablecoin data; CoinLaw DeFi market statistics based on DefiLlama snapshots; Bitget Academy on exchange reserves and interpretation limits.
+## Sources
+
+- [Glassnode research on exchange metrics and address clustering](https://research.glassnode.com/exchange-metrics/)
+- [Glassnode documentation for active addresses, MVRV, SOPR, NVT and realised price](https://docs.glassnode.com/basic-api/endpoints/indicators)
+- [Newhedge on the MVRV ratio and its origin](https://newhedge.io/bitcoin/mvrv)
+- [TRdesk on Bitcoin exchange reserves and ETF custody](https://trdesk.com/exchange-reserve)
+- [DefiLlama methodology and TVL/stablecoin data](https://defillama.com/)
+- [CoinLaw DeFi market statistics based on DefiLlama snapshots](https://coinlaw.io/decentralized-finance-market-statistics/)
+- [Bitget Academy on exchange reserves and interpretation limits](https://www.bitget.com/academy/btc-exchange-reserve)

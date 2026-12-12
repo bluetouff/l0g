@@ -31,11 +31,50 @@ Cboe uses S&P 500 options around the 30-day horizon to calculate VIX. To express
 
 MOVE describes yield volatility. To interpret it for a bond portfolio, check its [duration](/en/glossary/duration/), a measure of how sensitive prices are to yields. For the same small change in yields, a portfolio with longer duration will typically see a larger price move. MOVE helps put the rate move in context, while the [Treasury market guide](/en/guides/read-us-treasuries-market/) explains the mechanics of the underlying bond market.
 
+<figure class="infographic" style="padding-bottom:1.75rem">
+<svg viewBox="0 0 360 176" role="img" aria-label="Reading implied volatility in its own units. Option inputs and annualised measures. MOVE tracks US yield volatility. VIX tracks S&amp;P 500 return volatility. Compare each series with its own history." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Reading implied volatility in its own units</text>
+<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Option inputs and annualised measures</text>
+<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="12" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">US swap options</text>
+<path d="M149 76H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="149" cy="76" r="2" fill="var(--color-signal)"/>
+<text x="208" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">MOVE · basis points</text>
+<text x="12" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">S&amp;P 500 options</text>
+<path d="M149 114H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="149" cy="114" r="2" fill="var(--color-signal)"/>
+<text x="208" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">VIX · percent</text>
+<text x="12" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">VIX options</text>
+<path d="M149 152H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="149" cy="152" r="2" fill="var(--color-signal)"/>
+<text x="208" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">VVIX · volatility of VIX</text>
+</svg>
+<figcaption>MOVE tracks US yield volatility. VIX tracks S&amp;P 500 return volatility. Compare each series with its own history. Source · ICE and Cboe methodologies.</figcaption>
+</figure>
+
 ## When MOVE and VIX diverge
 
 If MOVE rises while VIX stays steady, options are pricing a larger change in rates. Check where Treasury yields moved and whether the timing lines up with a Fed decision, an inflation release or a debt auction. If VIX rises on its own, start with the equity market and check whether the move was concentrated in a sector or broad across the S&P 500. The indices tell you where to look for an explanation.
 
 Both can rise in a broad shock. During the March 2020 selloff, [Cboe recorded a VIX close of **82.69** on March 16](https://cdn.cboe.com/resources/government_relations/COVID-19-Handout-May-2020.pdf), in annualized percent. [ICE reported MOVE in the **160s** that month](https://www.ice.com/insights/market-pulse/fixed-income-with-harley-bassman-bad), in annualized basis points. ICE’s retrospective gives a monthly description, so an exact MOVE close for March 16 is unavailable in that source. The episode shows both markets repricing volatility during the same selloff.
+
+<figure class="infographic" style="padding-bottom:1.75rem">
+<svg viewBox="0 0 360 176" role="img" aria-label="Two readings from the March 2020 shock. Separate units and observation windows. Cboe gives an exact daily close. ICE describes MOVE over the month, so the two numbers cannot serve as a same-day spread." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Two readings from the March 2020 shock</text>
+<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Separate units and observation windows</text>
+<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="15" y="77" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">VIX · 16 March close</text>
+<text x="345" y="77" text-anchor="end" font-size="11" font-weight="400" fill="currentColor">MOVE · March</text>
+<path d="M180 64V155" stroke="currentColor" stroke-width="0.8" opacity="0.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="15" y="111" text-anchor="start" font-size="19" font-weight="500" fill="var(--color-signal)">82.69%</text>
+<text x="345" y="111" text-anchor="end" font-size="19" font-weight="500" fill="var(--color-accent)">160s bp</text>
+<text x="15" y="137" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Annualised S&amp;P 500</text>
+<text x="15" y="151" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">return volatility</text>
+<text x="345" y="137" text-anchor="end" font-size="10.5" font-weight="400" fill="currentColor">Annualised US yield</text>
+<text x="345" y="151" text-anchor="end" font-size="10.5" font-weight="400" fill="currentColor">volatility</text>
+</svg>
+<figcaption>Cboe gives an exact daily close. ICE describes MOVE over the month, so the two numbers cannot serve as a same-day spread. Source · Cboe and ICE, March 2020 accounts linked above.</figcaption>
+</figure>
 
 ## VIX futures and VVIX
 

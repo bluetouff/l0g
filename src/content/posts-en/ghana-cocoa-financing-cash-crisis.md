@@ -10,6 +10,7 @@ tags: ["cocoa", "Ghana", "commodities", "credit", "risk"]
 draft: false
 sourceArticle: cacao-ghana-financement-tresorerie
 sourceUpdatedDate: 2026-09-06T12:51:06+02:00
+quickTake: {"fact": "The producer price fell to GHS 41,392 per tonne in February 2026 and stayed there for the June light crop.", "importance": "Buyers need credit to pay for the harvest before receiving sales proceeds, even when margins are positive.", "uncertainty": "Reform and debt settlement announcements leave actual payment times for individual growers unclear."}
 ---
 
 A guaranteed price does not guarantee a payment date. That distinction sits at the centre of Ghana’s cocoa problem. A government can legislate for a better share of export earnings and a public agency can repay bondholders without answering the question that matters to a grower: how long after delivering the beans will the money arrive?

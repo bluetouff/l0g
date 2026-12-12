@@ -1,4 +1,5 @@
 ---
+import { englishDashboard } from '../../../lib/dashboard-en.ts';
 import EnglishReferencePage from '../../../components/EnglishReferencePage.astro';
 import { methodologyPagesEn } from '../../../config/methodology-en.ts';
 import { methodologyUpdatedIso, type MethodologyPage } from '../../../config/methodology.ts';
@@ -23,7 +24,7 @@ const series = SIGNAL_KEYS.map(key => riskSignalMeta[key]).find(meta => meta.met
     { title: 'Conclusions to avoid', items: page.notFor },
     { title: 'Reproducing the calculation', items: page.reproducibility },
   ]}>
-  <p slot="links"><a href={page.dashboardUrl}>Open {page.label}</a> · <a href={page.repoUrl}>Source code</a></p>
+  <p slot="links"><a href={englishDashboard(page.dashboardUrl)}>Open {page.label}</a> · <a href={page.repoUrl}>Source code</a></p>
   {page.slug !== '13flow' && <section>
     <h2>Comparing readings over time</h2>
     <p>The dashboards share a scale from 0 to 100. Each indicator measures a different risk over its own time horizon and updates at its own pace. Compare a reading with its own history. A score of 43 for the US economy and 45 for the yen carry trade can describe very different conditions.</p>

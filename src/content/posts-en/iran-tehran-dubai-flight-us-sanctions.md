@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/iran-vols-sanctions-v1.jpg"
 sourceArticle: "iran-vol-teheran-dubai-sanctions-americaines"
 sourceUpdatedDate: "2026-09-26T10:59:26+02:00"
+quickTake: {"fact": "The UAE suspended Iranian airlines’ flights on 24 September. The following day Reuters reported suspensions at the four Iraqi airports concerned.", "importance": "US pressure reaches passengers through local decisions and services airlines rely on. Foreign partners can also face sanctions exposure.", "uncertainty": "Baghdad is seeking an exemption. Worldwide cancellations and the measures’ military effects remain unquantified."}
 ---
 
 The ticket had already been issued. On September 24, 2026, an Iran Airtour service from Tehran to Dubai was cancelled shortly before departure, according to a passenger interviewed by [AFP](https://www.malaymail.com/news/world/2026/09/24/iranian-airlines-grounded-in-uae-as-us-sanctions-squeeze-international-flights/236392). The journey was meant to connect two Middle Eastern countries. A third country, the United States, had helped make it impossible.

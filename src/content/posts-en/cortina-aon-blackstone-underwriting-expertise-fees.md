@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/cortina-underwriting-v1.jpg"
 sourceArticle: "cortina-aon-blackstone-remuneration-souscription"
 sourceUpdatedDate: "2026-10-10T12:00:00+02:00"
+quickTake: {"fact": "In interviews on 2 October, TransRe criticised the use of lead underwriters’ work. Aon endorsed paying them in principle but withheld Cortina’s terms.", "importance": "Competition between capital providers also depends on who funds the teams assessing risks and negotiating contracts.", "uncertainty": "Final approval, fees, capital commitments and Cortina’s eventual structure remain undisclosed."}
 ---
 
 A reinsurance quote can fit on a single line. Getting to that line may require a team to examine claims records, compare models, negotiate exclusions and decide how much loss its company is prepared to bear. When other capital providers take a share of the cover on the terms that team has developed, several balance sheets benefit from the work. The cost of producing it still has to be paid.

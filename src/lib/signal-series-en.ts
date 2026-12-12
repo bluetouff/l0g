@@ -1,3 +1,4 @@
+import { englishDashboard } from './dashboard-en.ts';
 import type { SignalSeriesMetadata } from './signal-history.ts';
 
 export const signalNamesEn = {
@@ -28,7 +29,7 @@ export const signalNamesEn = {
   },
 };
 
-// Keep the original data files, IDs, release dates and method versions intact.
+// Localise the presentation while retaining the series ID and methodology version.
 export function englishSeries(series: SignalSeriesMetadata) {
   const identity = signalNamesEn[series.key];
   const page = `https://l0g.fr/en/series/${series.slug}/`;
@@ -36,7 +37,15 @@ export function englishSeries(series: SignalSeriesMetadata) {
     ...series,
     ...identity,
     page,
-    downloads: { ...series.downloads, svg: `${page}chart.svg` },
+    source: englishDashboard(series.source),
+    dashboardLabel: identity.shortName,
+    label: identity.shortName,
+    downloads: {
+      json: `${page}history.json`,
+      ndjson: `${page}history.ndjson`,
+      csv: `${page}history.csv`,
+      svg: `${page}chart.svg`,
+    },
     methodology: series.methodology.replace('/methodologie/', '/en/methodology/'),
     methodologyChangelog: 'https://l0g.fr/en/editorial-changelog/',
     citationName: identity.name,

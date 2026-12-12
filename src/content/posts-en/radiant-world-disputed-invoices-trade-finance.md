@@ -1,7 +1,7 @@
 ---
 title: "Radiant World: the disputed invoices behind trade finance"
 seoTitle: "Radiant World: disputed invoices and credit risk | l0g"
-ogTitle: "Radiant World: what does an invoice really finance?"
+ogTitle: "Radiant World and the purpose of invoice financing"
 description: "The Radiant World disputes explained: Mizuho’s exposure, Incomlend’s role, Glencore’s response and the limits of the reported trade finance amounts."
 pubDate: "2026-09-16T09:20:00+02:00"
 updatedDate: "2026-09-16T09:20:00+02:00"
@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/radiant-world-creances-v1.jpg
 sourceArticle: radiant-world-factures-contestees-financement
 sourceUpdatedDate: "2026-09-16T09:20:00+02:00"
+quickTake: {"fact": "Mizuho and a funder on Incomlend dispute receivables linked to Radiant World. Glencore alleges document forgery.", "importance": "Financing depends on how much is still owed and who holds payment rights as well as the buyer’s solvency.", "uncertainty": "The allegations are contested. A total net loss cannot yet be calculated."}
 ---
 
 A bank advances money to a trader because a major buyer is expected to pay an invoice a few weeks later. What happens when that buyer says it does not recognise the debt? That question runs through the disputes surrounding iron ore trader Radiant World.
@@ -170,7 +171,7 @@ This does not establish that Mizuho performed no earlier checks. The relevant qu
 
 A partial payment, a credit note or a delivery dispute can alter the recoverable balance of a perfectly genuine sale. Checking the original transaction and tracking what remains collectible are complementary tasks.
 
-## What a digital registry can contribute
+## The role of a digital registry
 
 The Association of Banks in Singapore describes its **Trade Finance Registry** as a way to detect multiple financing across banks. It also describes a connection to SGTraDex for checking transport-document issuance at source, including with shipping companies. Connections to other jurisdictions are intended to improve coverage of transactions outside Singapore. [12](https://www.abs.org.sg/industry-guidelines/compliance-and-risk-management/trade-finance-registry)
 

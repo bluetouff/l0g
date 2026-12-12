@@ -1,5 +1,5 @@
 ---
-title: "SFR: what a break-up would mean for your phone bill"
+title: "SFR, a break-up and the cost of your phone plan"
 seoTitle: "SFR break-up: phone bills, networks and competition | l0g"
 description: "France’s proposed SFR break-up would split customers between Bouygues, Free and Orange. What would happen to prices, networks and the freedom to switch?"
 pubDate: "2026-09-28T09:15:52+02:00"
@@ -8,6 +8,7 @@ sourceArticle: "sfr-rachat-partage-operateur-prix-forfaits"
 sourceUpdatedDate: "2026-09-28T09:15:52+02:00"
 draft: false
 ogImage: "/illustrations/news/sfr-partage-forfaits-v1.jpg"
+quickTake: {"fact": "Bouygues, Free and Orange announced an agreement to acquire SFR’s operations at an enterprise value of €20.35 billion, subject to adjustments and approvals.", "importance": "The deal would reduce the number of mobile network operators in mainland France. Promotions, discounts and wholesale access will shape switching options.", "uncertainty": "Future prices, migration terms and employment protections remain open. The timetable depends in part on competition review."}
 ---
 
 *Documentary analysis current through 28 September 2026.*

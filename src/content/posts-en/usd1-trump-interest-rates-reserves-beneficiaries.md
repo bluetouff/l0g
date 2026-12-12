@@ -9,6 +9,7 @@ tags: ["Crypto", "Stablecoins", "USD1", "Interest rates", "United States"]
 draft: false
 sourceArticle: "usd1-trump-taux-interets-reserves-beneficiaires"
 sourceUpdatedDate: "2026-10-01T07:49:02+02:00"
+quickTake: {"fact": "USD1’s terms give holders no right to interest on reserves. The Trump family has a stake in the business.", "importance": "With balances held constant, one extra percentage point of yield could generate tens of millions in additional gross revenue.", "uncertainty": "Commercial agreements and current distributions provide too little detail to estimate Donald Trump’s personal proceeds."}
 ---
 
 Someone keeps 10,000 USD1 in a wallet for a year. Without making any transfers, they still have 10,000 tokens at the end. The dollars held against those tokens may have earned interest in the meantime. At an illustrative 4% yield, a fully interest-bearing $10,000 would generate $400 in gross income. USD1’s contract excludes any holder entitlement to reserve interest. Direct BitGo redemption is reserved for registered clients who meet account and compliance requirements; a user without a BitGo account must use another route. [1](#source-1)

@@ -204,3 +204,27 @@ test('la valeur native courante reste distincte de la normalisation 0-100', asyn
     await rm(temporary, { force: true, recursive: true });
   }
 });
+
+test('English downloads preserve observations, dates, source IDs and methodology versions', async () => {
+  const { buildSignalSeriesSurface } = await import('../src/lib/signal-history.ts');
+  const { englishHistory } = await import('../src/lib/signal-downloads-en.ts');
+  const { englishLevel, englishFallback } = await import('../src/lib/dashboard-en.ts');
+  assert.equal(englishLevel('Détendu'), 'Calm');
+  assert.equal(englishLevel('Non suivi'), 'Untracked');
+  assert.equal(englishLevel(null), null);
+  assert.equal(englishLevel('New source label'), 'New source label');
+  for (const key of ['us', 'eu', 'energie', 'debt', 'yen']) {
+    const source = buildSignalSeriesSurface(key);
+    const translated = englishHistory(key);
+    assert.deepEqual(translated.coverage, source.coverage);
+    assert.equal(translated.current?.recordId, source.current?.recordId);
+    for (const field of ['observations', 'levelChanges']) {
+      const data = ({ label, name, shortName, citationName, methodologyUrl, methodologyChangelogUrl,
+        level, previousLevel, currentLevel, limitations, ...record }) => record;
+      const canonical = source[field].map(data).map(row => Object.hasOwn(row, 'fallbackReason')
+        ? { ...row, fallbackReason: englishFallback(row.fallbackReason) }
+        : row);
+      assert.deepEqual(translated[field].map(data), canonical, key);
+    }
+  }
+});

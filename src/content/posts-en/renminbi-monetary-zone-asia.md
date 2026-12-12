@@ -10,6 +10,7 @@ tags: ["macro", "china", "asia", "renminbi", "dollar"]
 draft: false
 sourceArticle: "renminbi-zone-monetaire-asie"
 sourceUpdatedDate: 2026-08-31T09:50:00+02:00
+quickTake: {"fact": "Cross-border renminbi settlements between China and ASEAN reached 8.9 trillion yuan in 2024. RMB use in Central Asia rose 53.9% year on year.", "importance": "The shift is most visible in the ability to trade, borrow and settle with China without routinely going through the dollar.", "uncertainty": "The renminbi still represents a small share of global reserves and depends heavily on the dollar in currency markets."}
 ---
 
 *The story is tempting: Asia is “de-dollarising” and switching to the yuan. The data tell a subtler story. The renminbi is not replacing the dollar. It is gradually becoming the operating currency of an economic space centred on China: first for payments, increasingly for funding, and much less for savings. That is less spectacular than a change in the world’s dominant currency. It is also much more tangible.*

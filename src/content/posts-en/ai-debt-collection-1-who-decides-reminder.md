@@ -9,6 +9,7 @@ draft: false
 ogImage: /illustrations/news/ia-recouvrement-decisions-v1.jpg
 sourceArticle: ia-recouvrement-1-qui-decide-relance
 sourceUpdatedDate: '2026-09-24T11:04:57+02:00'
+quickTake: {"fact": "Intrum’s French notice describes automated scoring that can steer a debt towards court proceedings.", "importance": "The key issues are how much authority the system has, whether the debt is valid and how errors can be corrected.", "uncertainty": "The notice leaves actual checks and individual outcomes unclear."}
 ---
 
 **When AI asks you to pay · Part 1**
@@ -114,7 +115,7 @@ Nor does a click establish an ability to pay. Silence may have several explanati
 
 Deployment claims also need the right level of precision. In a statement published on **25 July 2025**, Intrum listed France among the countries where Ophelos had gone live. The announcement did not identify the modules active in each portfolio. A national rollout is not evidence that generative AI is used throughout the business or that collection operates autonomously from end to end. <a href="#ia1-en-s12" aria-label="Source 12">[12]</a>
 
-## What does referral for judicial recovery actually mean?
+## When a debt collector refers a case for legal action
 
 Intrum’s French notice states the company’s view that its automated decisions have no legal or similarly significant effect because contractual rights remain unchanged. It also says a person can request human reassessment and that human experts regularly supervise AI responses and decision logic. That stated supervision does not establish prior review of every case. These remain the company’s descriptions, without an established regulatory endorsement. <a href="#ia1-en-s01" aria-label="Source 1">[1]</a>
 

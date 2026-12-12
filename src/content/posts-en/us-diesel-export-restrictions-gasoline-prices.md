@@ -1,6 +1,6 @@
 ---
 title: "The diesel America wants to keep"
-seoTitle: "US diesel exports: what restrictions could change | l0g"
+seoTitle: "How US diesel export limits could affect supply | l0g"
 description: "Washington is weighing diesel export restraints. EIA prices, refinery output and European supply explain the possible effects on fuel costs."
 pubDate: "2026-09-26T12:44:20+02:00"
 tags: ["energy", "diesel", "United States", "refining", "trade", "Europe"]
@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/diesel-exportations-raffinage-v1.jpg"
 sourceArticle: "diesel-americain-exportations-prix-essence"
 sourceUpdatedDate: "2026-09-26T12:44:20+02:00"
+quickTake: {"fact": "US road diesel reached $6.529 a gallon on 21 September, up 9.4% in two weeks. Washington is discussing export restrictions.", "importance": "Refineries produce several fuels together. If diesel outlets close and plants slow down, petrol supply can also fall.", "uncertainty": "As of 26 September, there was no confirmed blanket 90-day ban. Scope, duration and price effects remain open."}
 ---
 
 US on-highway diesel averaged **$6.529 per US gallon on September 21, 2026**, including taxes, up from $5.967 on September 7. That is a 9.4% increase, calculated from the [US Energy Information Administration’s surveys](https://www.eia.gov/petroleum/supply/weekly/archive/2026/2026_09_23/pdf/table14.pdf). For a business that has to keep trucks running, the appeal of keeping more fuel at home is easy to understand. Why send it overseas when domestic customers are paying so much?

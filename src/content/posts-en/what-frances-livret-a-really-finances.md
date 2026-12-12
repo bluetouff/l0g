@@ -1,6 +1,6 @@
 ---
-title: "What France's Livret A really finances"
-seoTitle: "What does France's Livret A finance? €440bn mapped | l0g"
+title: "Where France’s Livret A deposits go"
+seoTitle: "France’s Livret A and the allocation of €440bn | l0g"
 ogTitle: "Inside France's Livret A balance sheet"
 description: "At end-2025, Livret A held €440bn. Trace savings through banks and Caisse des Dépôts into social housing, SMEs and €116bn of French public debt."
 pubDate: 2026-08-25T15:40:00+02:00
@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/livret-a-france-balance-sheet-v1.jpg"
 sourceArticle: "ce-que-votre-livret-a-finance-vraiment"
 sourceUpdatedDate: 2026-08-25T15:40:00+02:00
+quickTake: {"fact": "Livret A is a regulated deposit. The money enters two sets of accounts, those of banks and the Fonds d’épargne.", "importance": "At end-2025, the fund held nearly €116 billion in French OATs alongside €244.9 billion in long-term loans.", "uncertainty": "Pooling makes it impossible to trace each euro in an individual account to a home, small business or bond."}
 ---
 
 *France's Livret A promises three simple things: savings available on demand, an interest rate set under public rules and tax-free interest. The other side of the account is far less visible. At the end of 2025, French Livrets A held **€440 billion**. Part of that money had entered a public balance sheet that finances housing over several decades and also held nearly **€116 billion of French government debt**. This arrangement does not turn each saver into the owner of a government bond. It collectively transforms liquid deposits into long-term loans and securities. [Banque de France, 2025 regulated savings report](https://www.banque-france.fr/fr/publications-et-statistiques/publications/rapport-sur-lepargne-reglementee-2025), [Caisse des Dépôts, 2025 Savings Fund report](https://www.caissedesdepots.fr/sites/ms-cdc-fr/files/2026-05/Rapport_fonds_d_epargne_2025.pdf)*

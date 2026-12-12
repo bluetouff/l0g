@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/tungstene-kennametal-v1.jpg
 sourceArticle: tungstene-stocks-tresorerie-kennametal
 sourceUpdatedDate: '2026-09-12T22:30:00+02:00'
+quickTake: {"fact": "Kennametal reported $342.4 million in net income attributable to the company for the year to 30 June 2026. Operations consumed $4 million in cash.", "importance": "Building inventory and paying suppliers in advance ties up cash before sales bring it back in. Margins can rise even as cash drains away.", "uncertainty": "Kennametal has not disclosed detailed volumes. Management estimated the timing gap between price and cost changes. Later bank drawdowns fall outside the figures available for this review."}
 ---
 
 *Kennametal earned $342.4 million in fiscal 2026, yet its operations used $4 million of cash. More expensive tungsten, costlier inventories and payments made ahead of delivery help explain the gap. The toolmaker’s [annual accounts](https://www.sec.gov/Archives/edgar/data/55242/000162828026056143/kmt-20260630.htm) expose a less visible requirement of industrial resilience: somebody has to finance the wait.*

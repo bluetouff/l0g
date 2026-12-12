@@ -87,7 +87,7 @@ What import prices really bring is a **leading** signal: they capture pressures 
 
 The figures in the release are accurate, and that is to the credit of those who relay them. But the honest reading is more nuanced than the headline. The monthly rise is overwhelmingly driven by fuel, a volatile item; the 25% annualisation is an artifice; the real information is the firmness of prices excluding energy and the strength of export prices; and these indices complement the CPI, they do not replace it.
 
-To track these dynamics over time rather than on a single release, the [US macro risk](https://us.l0g.fr) dashboard aggregates the inflation and price-pressure series. One figure does not make a trend. One month of fuel does not make an inflation regime.
+To track these dynamics over time rather than on a single release, the [US macro risk](https://us.l0g.fr/?lang=en) dashboard aggregates the inflation and price-pressure series. One figure does not make a trend. One month of fuel does not make an inflation regime.
 
 ---
 

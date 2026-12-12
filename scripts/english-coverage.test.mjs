@@ -26,6 +26,19 @@ for (const [section, key] of [['posts', 'sourceArticle'], ['guides', 'sourceGuid
   });
 }
 
+test('every published French quick take has a complete English counterpart', () => {
+  const summaries = new Map(
+    published('posts-en').map(({ data }) => [data.sourceArticle, data.quickTake]),
+  );
+  for (const { data, slug } of published('posts')) {
+    if (!data.quickTake) continue;
+    const translated = summaries.get(slug);
+    for (const key of ['fact', 'importance', 'uncertainty']) {
+      assert.ok(translated?.[key]?.trim(), `${slug}: missing English quickTake.${key}`);
+    }
+  }
+});
+
 test('the language switch follows the declared local translation', () => {
   const links = pairedPages('/posts/exemple/', '/en/analysis/example/');
   assert.equal(editionPath(links, 'fr'), '/posts/exemple/');

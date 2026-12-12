@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/bitget-cles-signature-v1.jpg"
 sourceArticle: "bitget-vol-387-millions-cles-signature"
 sourceUpdatedDate: "2026-09-26T18:13:02+02:00"
+quickTake: {"fact": "Bitget estimates that thieves took $387.5 million in assets on 24 September 2026. The exchange says it plans to resume withdrawals from 28 September.", "importance": "If an attacker can fool the checks before signing, the key can approve a fraudulent instruction while remaining secret. Customers then have to wait for the exchange to restore withdrawals.", "uncertainty": "Bitget says the keys remained secure and it can cover the losses. The independent technical report and final recovery figures are still pending."}
 ---
 
 The balance on the screen can stay unchanged while withdrawals stop. That is the situation Bitget describes following its **September 24, 2026 attack**. The exchange now estimates that **$387.5 million in assets was transferred to attacker-controlled addresses**, up from its initial $351.6 million figure. It attributes the revision to Zcash and TRON transfers omitted from the first count. Both estimates concern the same attack; the eventual net loss will also depend on recoveries. [Initial notice](https://www.bitget.com/support/articles/12560603896024), [revised estimate](https://www.bitget.com/support/articles/12560603896108).
@@ -78,7 +79,7 @@ Suspension may serve a legitimate security purpose: replenishing a vulnerable pa
 
 **French residents were already subject to a separate arrangement before the attack.** Bitget’s March 13, 2026 notice set out the closure of positions and transfer of remaining assets to a licensed provider, with transfers beginning April 8. The global restart schedule published after the theft should therefore not be presented as automatically applicable to those former accounts. This article does not establish their individual status. [Notice for French users](https://www.bitget.com/support/articles/12560603873710).
 
-## What the protection fund promises
+## The protection fund’s commitments
 
 In its September 24 notice, Bitget put its **protection fund above $464 million** and said it covered the loss. The fund’s public page describes a bitcoin reserve and claims assessed by the company for platform-wide incidents. It is Bitget’s own protection mechanism, whose conditions and actual deployment matter. [Dated statement](https://www.bitget.com/support/articles/12560603896024), [fund rules](https://www.bitget.com/promotion/protection-fund).
 

@@ -10,6 +10,7 @@ draft: false
 sourceArticle: fed-hausses-taux-longs-prime-terme
 sourceUpdatedDate: "2026-09-14T11:17:01.997Z"
 ogImage: /illustrations/news/fed-taux-longs-v1.jpg
+quickTake: {"fact": "The Fed’s target range stood at 3.50–3.75% ahead of the 15–16 September meeting. The ten-year Treasury yielded 4.96% on 11 September.", "importance": "A hike can lower long yields if expected future rates or risk compensation fall far enough. Treasury buybacks aim to support market liquidity.", "uncertainty": "The surprise and policy message matter. Term premium estimates arrive too late to explain the latest moves in real time."}
 ---
 
 *A Fed rate hike can coincide with falling long-term yields when investors revise down the interest rates they expect over the coming years or accept less compensation for the risks of holding long bonds. The September 2026 meeting gives us a dated example of how quickly those yields can change direction.*

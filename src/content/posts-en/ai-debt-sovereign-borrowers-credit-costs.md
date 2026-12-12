@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/dette-ia-credit-v1.jpg
 sourceArticle: dette-ia-concurrence-etats-taux-credit
 sourceUpdatedDate: "2026-09-16T14:03:00+02:00"
+quickTake: {"fact": "Amazon issued $37 billion and €14.5 billion in bonds in March 2026 for general corporate purposes.", "importance": "The wave of AI infrastructure funding competes for investor capital and can shift portfolio allocations.", "uncertainty": "A broad increase in borrowing costs attributable to AI remains unproven. Monetary policy and company-specific risks also matter."}
 ---
 
 *Amazon, Alphabet and their peers are raising vast sums in bond markets. So is the US Treasury. That overlap deserves scrutiny, but it does not by itself explain rising yields. The clearest evidence so far concerns the price investors demand for taking technology companies’ risks. A broader increase in borrowing costs caused by AI remains a hypothesis to test.*
@@ -79,7 +80,7 @@ The government-bond yield itself can also be decomposed. The approach presented 
 
 AI-related borrowing could put pressure on that premium if it increased the amount of interest-rate risk investors had to absorb. But AI could also change expectations for growth, inflation or monetary policy. The claim that “AI is pushing up rates” therefore covers several potential mechanisms, with very different economic implications.
 
-## What investors need from a bond
+## Bond investors’ requirements
 
 A bond manager working with a fixed budget must make choices. An attractive new technology bond might lead to smaller purchases of industrial debt, or a reduction in government-bond holdings. Competition would then operate through prices: other issuers might have to offer better terms. That is a plausible chain of events, not an automatic one.
 

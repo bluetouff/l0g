@@ -1,6 +1,6 @@
 ---
 title: 'Tariff refunds: who gets to keep the money?'
-seoTitle: 'Tariff refunds: what happens to consumers’ money? | l0g'
+seoTitle: 'Tariff refunds and consumers’ money | l0g'
 ogTitle: 'Walmart, Dollar Tree and FedEx: following the tariff refunds'
 description: 'Walmart, Dollar Tree and FedEx are receiving tariff refunds. Their accounts and consumer lawsuits show how the money may reach the original buyers.'
 pubDate: '2026-09-12T18:11:01+02:00'
@@ -10,6 +10,7 @@ tags: ['United States', 'tariffs', 'consumers', 'retail', 'accounting', 'Walmart
 draft: false
 sourceArticle: droits-douane-milliards-rembourses-consommateurs
 sourceUpdatedDate: '2026-09-12T18:11:01+02:00'
+quickTake: {"fact": "Walmart and Dollar Tree report earnings benefits. FedEx records a liability to refund customers.", "importance": "Refunds follow customs records. The buyers who originally paid higher prices may be different from the recipients.", "uncertainty": "The share returned to earlier buyers is unknown. The cited lawsuits contain allegations."}
 ---
 
 US companies are recovering tariffs struck down by the Supreme Court. Customers who paid higher prices have a straightforward question: will any of that money come back to them?
@@ -92,7 +93,7 @@ The first difference is the recipient. A shopper who did not pay the earlier pre
 
 **Tomorrow’s discount does not necessarily repay yesterday’s buyer.** It may be a valuable commercial policy, a response to competition and a useful deployment of refunded money. None of those possibilities makes it a retrospective refund ledger.
 
-## FedEx records what it owes customers
+## How FedEx records its obligations to customers
 
 FedEx illustrates why receiving money and earning it are not interchangeable.
 

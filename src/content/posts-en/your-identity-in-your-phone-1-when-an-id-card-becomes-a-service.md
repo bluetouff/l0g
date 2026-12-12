@@ -10,6 +10,7 @@ tags: ["France Identité", "digital identity", "eIDAS", "EUDI Wallet", "privacy"
 draft: false
 sourceArticle: "votre-identite-dans-un-telephone-1-la-carte-d-identite-qui-devient-un-service"
 sourceUpdatedDate: 2026-08-28T11:38:00+02:00
+quickTake: {"fact": "France Titres reports more than 4.5 million users. Since 24 June 2026, passengers can show the app at bag drop and boarding in French airports.", "importance": "Each digital ID check involves a software transaction between a credential, phone, servers and recipient.", "uncertainty": "Public documents agree on prompt deletion of identity attributes but differ on server data, retention periods and log contents."}
 ---
 
 *Since 24 June 2026, France Identité can be shown when checking a bag and boarding a flight at every French airport. The physical document is still mandatory for the other stages of the journey. The scene captures the transition now under way: identity has entered the phone without yet leaving the wallet.*
@@ -30,7 +31,7 @@ sourceUpdatedDate: 2026-08-28T11:38:00+02:00
 - The privacy notice, the DPIA and the decree do not present the same scope and retention periods with the same clarity. That documentary mismatch is not evidence of a hidden database.
 - A public field-by-field data dictionary would show which data are processed, where, why, for how long and by whom.
 
-## What France Identité allows at French airports
+## Using France Identité at French airports
 
 At bag drop or the boarding gate, the passenger opens France Identité and displays the vertical digital card. It contains the information the airline needs to check: name, first name and photograph.
 
@@ -135,7 +136,7 @@ The European framework is intended to add credentials recognised across borders:
 
 France Titres coordinated the POTENTIAL and APTITUDE pilots. They covered opening a bank account, registering a SIM card, a mobile driving licence, qualified electronic signatures, cross-border prescriptions, transport tickets, travel documents, vehicle registration, strong customer authentication and payment initiation. [These scenarios are documented as pilots](https://france-identite.gouv.fr/potential-aptitude/), not as a list of features already available in daily use.
 
-## What the user counter measures
+## How the service counts users
 
 On 13 February 2024, when the app was opened to the public, the Interior Ministry reported 100,000 users. On 27 March 2026, it celebrated four million. In July, France Titres reported more than 4.5 million.
 
@@ -372,7 +373,7 @@ The CNIL focused on this risk. It considered three-year logs for creation, consu
 
 The issue therefore extends beyond the fields visible in a proof. Modest metadata, repeated over three years, may reconstruct patterns of use.
 
-## What the security certifications cover
+## The scope of security certifications
 
 France Titres says it obtained first-level security certification and elementary qualification for the Android and iOS apps. The certified digital identity targets a high assurance level. These statements matter: they indicate that a defined scope and version were assessed against reference standards.
 

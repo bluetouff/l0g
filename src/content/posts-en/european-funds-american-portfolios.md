@@ -7,6 +7,7 @@ tags: ["investment funds", "united states", "europe", "capital flows", "nbfi", "
 draft: false
 sourceArticle: "fonds-europeens-portefeuilles-americains"
 sourceUpdatedDate: 2026-08-01
+quickTake: {"fact": "Irish investment funds excluding money market funds recorded €135 billion in net equity and bond transactions in Q1 2026. US securities accounted for €66 billion.", "importance": "The ECB also reports a 2.7 percentage point rise in the US share of euro area non-banks’ equity purchases since end-2023 and a 1.5 point decline in the euro area share.", "uncertainty": "Irish funds can have British, US or European owners. The €66 billion flow alone cannot measure European savings leaving the region."}
 ---
 
 *The channel to the United States is measurable. Its owner is harder to identify. In the first quarter of 2026, investment funds domiciled in Ireland made €135 billion of net purchases in equities and debt securities. US securities absorbed €66 billion, almost half. But that €66 billion is not automatically European savings. It identifies the country of the issuer bought by an Irish fund, not the residence of the investor holding the fund's shares. A second statistic is needed. ECB data show that euro area residents are indeed heavily exposed to the United States and that funds are their main route into US equities.*

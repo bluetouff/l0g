@@ -10,6 +10,7 @@ tags: ["France Identité", "FranceConnect+", "digital identity", "eIDAS", "EUDI 
 draft: false
 sourceArticle: "votre-identite-dans-un-telephone-2-facultative-mais-a-quel-prix"
 sourceUpdatedDate: 2026-08-28T13:36:00+02:00
+quickTake: {"fact": "EU law makes wallet use voluntary and protects non-users from disadvantage. FranceConnect also requires an equally secure alternative.", "importance": "Across four procedures, the alternative adds about four weeks, two weeks, an external signing certificate or an in-person visit, depending on the service.", "uncertainty": "Agencies rarely publish actual waiting times, abandonment rates or entitlements lost while waiting. The impact of the documented gap remains unclear."}
 ---
 
 *To buy training through France’s personal training account without FranceConnect+, Mon Compte Formation announces a manual identity check taking about four weeks. To create a France Rénov’ account without FranceConnect+, the postal check may take two weeks. To amend or close a company, the alternative requires an advanced electronic signature based on a qualified certificate. To establish a voting proxy, it still requires an in-person identity check.*
@@ -92,7 +93,6 @@ Legal voluntariness and practical equivalence are therefore not the same thing.
 <text x="18" y="31" fill="#f5f6f8" font-size="15.5" font-weight="700">OFFICIAL ROUTES COMPARED</text>
 <text x="18" y="53" fill="#8b909b" font-size="9.5">Official conditions on 28 August 2026.</text>
 <text x="18" y="67" fill="#8b909b" font-size="9.5">Not completion times measured by l0g.</text>
-
 <rect x="14" y="88" width="332" height="210" rx="12" fill="#101319" stroke="#5eead4"/>
 <text x="28" y="116" fill="#5eead4" font-size="13" font-weight="700">MON COMPTE FORMATION</text>
 <rect x="28" y="132" width="304" height="58" rx="8" fill="#10211f" stroke="#2e8f82"/>
@@ -103,7 +103,6 @@ Legal voluntariness and practical equivalence are therefore not the same thing.
 <text x="40" y="242" fill="#f5f6f8" font-size="10.5">Manual review: about 4 weeks</text>
 <text x="40" y="260" fill="#aeb4bf" font-size="9.5">The paper route may take longer.</text>
 <text x="28" y="287" fill="#6f7580" font-size="8.5">Source: Mon Compte Formation.</text>
-
 <rect x="14" y="316" width="332" height="210" rx="12" fill="#101319" stroke="#7aa2f7"/>
 <text x="28" y="344" fill="#7aa2f7" font-size="13" font-weight="700">FRANCE RÉNOV’</text>
 <rect x="28" y="360" width="304" height="58" rx="8" fill="#141a28" stroke="#506fb2"/>
@@ -114,7 +113,6 @@ Legal voluntariness and practical equivalence are therefore not the same thing.
 <text x="40" y="470" fill="#f5f6f8" font-size="10.5">Email account: postal identity check</text>
 <text x="40" y="488" fill="#aeb4bf" font-size="9.5">The step may take 2 weeks.</text>
 <text x="28" y="515" fill="#6f7580" font-size="8.5">Source: France Rénov’ portal.</text>
-
 <rect x="14" y="544" width="332" height="210" rx="12" fill="#101319" stroke="#f5b13d"/>
 <text x="28" y="572" fill="#f5b13d" font-size="13" font-weight="700">INPI BUSINESS PORTAL</text>
 <rect x="28" y="588" width="304" height="58" rx="8" fill="#1b1b14" stroke="#9f7626"/>
@@ -125,7 +123,6 @@ Legal voluntariness and practical equivalence are therefore not the same thing.
 <text x="40" y="698" fill="#f5f6f8" font-size="10.5">Qualified certificate and external signing</text>
 <text x="40" y="716" fill="#aeb4bf" font-size="9.5">Download, sign and upload the PDF.</text>
 <text x="28" y="743" fill="#6f7580" font-size="8.5">Source: INPI. No average delay published.</text>
-
 <rect x="14" y="772" width="332" height="210" rx="12" fill="#101319" stroke="#a78bfa"/>
 <text x="28" y="800" fill="#a78bfa" font-size="13" font-weight="700">VOTING PROXY</text>
 <rect x="28" y="816" width="304" height="58" rx="8" fill="#171426" stroke="#7561b4"/>
@@ -136,7 +133,6 @@ Legal voluntariness and practical equivalence are therefore not the same thing.
 <text x="40" y="926" fill="#f5f6f8" font-size="10.5">Online or paper request</text>
 <text x="40" y="944" fill="#aeb4bf" font-size="9.5">Then an in-person identity check.</text>
 <text x="28" y="971" fill="#6f7580" font-size="8.5">Source: Service-Public.</text>
-
 <rect x="14" y="999" width="332" height="24" rx="7" fill="#15171b" stroke="#343943"/>
 <text x="180" y="1015" text-anchor="middle" fill="#aeb4bf" font-size="8.5">A published route is not yet a measured performance.</text>
 </svg>
@@ -264,7 +260,6 @@ Nor should they be presented as a certain measure of the public applications ava
 <rect x="1" y="1" width="358" height="618" rx="14" fill="#0c0d10" stroke="#2b3038"/>
 <text x="18" y="31" fill="#f5f6f8" font-size="15" font-weight="700">ACCESSIBILITY: LATEST SCORED AUDIT</text>
 <text x="18" y="53" fill="#8b909b" font-size="9.5">RAAM 1.0, 23 May 2025, pre-production builds</text>
-
 <rect x="16" y="82" width="328" height="156" rx="12" fill="#101319" stroke="#7aa2f7"/>
 <text x="30" y="111" fill="#7aa2f7" font-size="13" font-weight="700">iOS</text>
 <text x="330" y="111" text-anchor="end" fill="#f5f6f8" font-size="19" font-weight="700">35.14%</text>
@@ -273,7 +268,6 @@ Nor should they be presented as a certain measure of the public applications ava
 <rect x="30" y="156" width="105.42" height="15" rx="7.5" fill="#7aa2f7"/>
 <text x="30" y="199" fill="#ff85ad" font-size="11" font-weight="700">STATUS: NON-COMPLIANT</text>
 <text x="30" y="219" fill="#8b909b" font-size="9">External audit published by France Titres.</text>
-
 <rect x="16" y="256" width="328" height="156" rx="12" fill="#101319" stroke="#5eead4"/>
 <text x="30" y="285" fill="#5eead4" font-size="13" font-weight="700">ANDROID</text>
 <text x="330" y="285" text-anchor="end" fill="#f5f6f8" font-size="19" font-weight="700">36.11%</text>
@@ -282,14 +276,12 @@ Nor should they be presented as a certain measure of the public applications ava
 <rect x="30" y="330" width="108.33" height="15" rx="7.5" fill="#5eead4"/>
 <text x="30" y="373" fill="#ff85ad" font-size="11" font-weight="700">STATUS: NON-COMPLIANT</text>
 <text x="30" y="393" fill="#8b909b" font-size="9">External audit published by France Titres.</text>
-
 <rect x="16" y="430" width="328" height="130" rx="12" fill="#1b1b14" stroke="#f5b13d"/>
 <text x="30" y="457" fill="#f5b13d" font-size="11" font-weight="700">DO NOT CONFUSE</text>
 <text x="30" y="481" fill="#f5f6f8" font-size="9.5">• Not the share of users able to use the app.</text>
 <text x="30" y="502" fill="#f5f6f8" font-size="9.5">• Not an audit dated August 2026.</text>
 <text x="30" y="523" fill="#f5f6f8" font-size="9.5">• Pre-production could differ from public builds.</text>
 <text x="30" y="544" fill="#aeb4bf" font-size="9">The reviewed page shows no newer mobile score.</text>
-
 <text x="18" y="584" fill="#6f7580" font-size="8.5">Source: France Identité accessibility statement.</text>
 <text x="18" y="600" fill="#6f7580" font-size="8.5">Reviewed 28 August 2026.</text>
 </svg>
@@ -397,44 +389,37 @@ A digital identity can remain voluntary without providing a strictly identical r
 <text x="18" y="31" fill="#f5f6f8" font-size="16" font-weight="700">THE TEST FOR REAL VOLUNTARINESS</text>
 <text x="18" y="53" fill="#8b909b" font-size="9.5">Six dimensions. No opaque aggregate score.</text>
 <line x1="34" y1="92" x2="34" y2="711" stroke="#39414d" stroke-width="3"/>
-
 <circle cx="34" cy="119" r="9" fill="#5eead4"/>
 <rect x="56" y="84" width="286" height="88" rx="10" fill="#10211f" stroke="#5eead4"/>
 <text x="72" y="111" fill="#5eead4" font-size="12" font-weight="700">1. ACCESS</text>
 <text x="72" y="134" fill="#f5f6f8" font-size="9.5">Is there a complete route without the right</text>
 <text x="72" y="151" fill="#f5f6f8" font-size="9.5">phone, identity card or NFC gesture?</text>
-
 <circle cx="34" cy="223" r="9" fill="#7aa2f7"/>
 <rect x="56" y="188" width="286" height="88" rx="10" fill="#141a28" stroke="#7aa2f7"/>
 <text x="72" y="215" fill="#7aa2f7" font-size="12" font-weight="700">2. DELAY</text>
 <text x="72" y="238" fill="#f5f6f8" font-size="9.5">Is the extra time published, measured</text>
 <text x="72" y="255" fill="#f5f6f8" font-size="9.5">and compatible with the deadline?</text>
-
 <circle cx="34" cy="327" r="9" fill="#f5b13d"/>
 <rect x="56" y="292" width="286" height="88" rx="10" fill="#1b1b14" stroke="#f5b13d"/>
 <text x="72" y="319" fill="#f5b13d" font-size="12" font-weight="700">3. COST</text>
 <text x="72" y="342" fill="#f5f6f8" font-size="9.5">Postage, travel, certificate, provider</text>
 <text x="72" y="359" fill="#f5f6f8" font-size="9.5">or additional equipment?</text>
-
 <circle cx="34" cy="431" r="9" fill="#a78bfa"/>
 <rect x="56" y="396" width="286" height="88" rx="10" fill="#171426" stroke="#a78bfa"/>
 <text x="72" y="423" fill="#a78bfa" font-size="12" font-weight="700">4. COMPLEXITY</text>
 <text x="72" y="446" fill="#f5f6f8" font-size="9.5">How many stages, documents</text>
 <text x="72" y="463" fill="#f5f6f8" font-size="9.5">and interfaces are added?</text>
-
 <circle cx="34" cy="535" r="9" fill="#60a5fa"/>
 <rect x="56" y="500" width="286" height="88" rx="10" fill="#111b28" stroke="#60a5fa"/>
 <text x="72" y="527" fill="#60a5fa" font-size="12" font-weight="700">5. ASSISTANCE</text>
 <text x="72" y="550" fill="#f5f6f8" font-size="9.5">Can a person get the filing completed</text>
 <text x="72" y="567" fill="#f5f6f8" font-size="9.5">without surrendering authentication secrets?</text>
-
 <circle cx="34" cy="639" r="9" fill="#ff85ad"/>
 <rect x="56" y="604" width="286" height="104" rx="10" fill="#21151c" stroke="#ff85ad"/>
 <text x="72" y="631" fill="#ff85ad" font-size="12" font-weight="700">6. PRESERVATION OF THE RIGHT</text>
 <text x="72" y="654" fill="#f5f6f8" font-size="9.5">Is the initial filing date protected?</text>
 <text x="72" y="671" fill="#f5f6f8" font-size="9.5">Can delay cost the training, grant,</text>
 <text x="72" y="688" fill="#f5f6f8" font-size="9.5">company filing or election?</text>
-
 <rect x="16" y="739" width="328" height="42" rx="9" fill="#21151c" stroke="#ff85ad"/>
 <text x="180" y="757" text-anchor="middle" fill="#ff85ad" font-size="9.5" font-weight="700">RED LINE</text>
 <text x="180" y="773" text-anchor="middle" fill="#f5f6f8" font-size="9">The alternative arrives too late to have its effect.</text>

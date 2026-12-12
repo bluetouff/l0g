@@ -8,6 +8,7 @@ sourceArticle: "nvidia-du-gpu-a-l-obligation-data-center"
 sourceUpdatedDate: 2026-08-11T16:00:00+02:00
 tags: ["nvidia", "artificial intelligence", "data centers", "securitization", "private credit", "investigation"]
 draft: false
+quickTake: {"fact": "Lambda deployed NVIDIA HGX B200 clusters at COL4. Cologix subsequently closed $525 million in notes backed by that data centre.", "importance": "A site with stable operations can refinance existing debt and free capital for new infrastructure.", "uncertainty": "The public record leaves open whether the collateral includes GPUs, whether Lambda alone covers debt service and whether the deal belongs to Nvidia’s $500 billion programme."}
 ---
 
 On 3 June 2025, Cologix and Lambda announced the installation of NVIDIA HGX B200-accelerated clusters inside COL4, a data center in Columbus, Ohio. Supermicro systems and Blackwell GPUs would give Midwestern companies access to computing capacity for training, fine-tuning and running artificial-intelligence models.

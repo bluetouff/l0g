@@ -10,6 +10,7 @@ pubDate: '2026-09-13T12:15:51+02:00'
 updatedDate: '2026-09-13T12:15:51+02:00'
 draft: false
 ogImage: /illustrations/news/scpi-dividendes-reserves-v1.jpg
+quickTake: {"fact": "Primopierre reported a 3.62% distribution rate for 2025, up from 3.54% in 2024, even as the gross dividend per unit fell 28.5%.", "importance": "Investors need to check both the reference price and the source of the distribution to understand their income.", "uncertainty": "These cases cannot predict future dividends or establish a common risk across all French property funds."}
 ---
 
 *SCPI: measuring the risk, part 3 of 6. Research cut-off: 13 September 2026. Evidence covers 2024–2025 accounts and first-half 2026 distributions.*

@@ -1,6 +1,6 @@
 ---
 title: "Nvidia: the $500 billion that does not exist yet"
-seoTitle: "Nvidia $500bn AI financing: what is committed? | l0g"
+seoTitle: "Nvidia’s $500bn AI plan and firm commitments | l0g"
 description: "Nvidia follow-up: up to $105bn in guarantees for an OpenAI campus, disclosed conditions and redacted terms, alongside the original financing investigation."
 pubDate: 2026-08-11T14:50:00+02:00
 updatedDate: 2026-09-08T13:10:04+02:00
@@ -8,6 +8,7 @@ sourceArticle: "nvidia-500-milliards-qui-n-existent-pas-encore"
 sourceUpdatedDate: 2026-09-08T13:10:04+02:00
 tags: ["nvidia", "artificial intelligence", "data centers", "private credit", "infrastructure", "investigation"]
 draft: false
+quickTake: {"fact": "Since the 11 August analysis, Nvidia has disclosed guarantees capped at $105 billion for an SB Energy campus leased to an OpenAI subsidiary.", "importance": "The SEC filings of 17 and 26 August 2026 help trace how the parties divide risk.", "uncertainty": "The conditional ceiling measures neither expected losses nor capital raised. The published guarantee template still redacts some terms."}
 ---
 
 <section class="prose" id="september-2026-follow-up" aria-labelledby="nvidia-follow-up-title" style="border:1px solid var(--color-line);border-top:3px solid var(--color-signal);border-radius:4px 4px 12px 12px;padding:clamp(1rem,3vw,1.5rem);background:var(--color-surface);scroll-margin-top:2rem">
@@ -204,7 +205,7 @@ Another estimate, cited by the [Structured Finance Association](https://structur
 
 The serious question is not whether $500 billion of financing needs can be found. It is how much genuinely new capital will be supplied, how much leverage will be used, who the borrowers will be, how losses will be allocated and what mobilised means in Nvidia's accounting.
 
-## What is established
+## Documented commitments
 
 - Six memorandums of understanding were signed.
 - The definitive agreements had not been executed when Nvidia published its release.
@@ -214,7 +215,7 @@ The serious question is not whether $500 billion of financing needs can be found
 - Brookfield described $5 billion committed, a fund targeting $10 billion of equity and the capacity to acquire up to $100 billion of assets with co-investors and financing.
 - Apollo and Blackstone had already launched compute-financing transactions worth tens of billions of dollars.
 
-## What remains hypothetical
+## Possible financing scenarios
 
 - The $500 billion will actually be mobilised.
 - The total represents new and additional capital.

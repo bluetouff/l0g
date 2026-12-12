@@ -3980,7 +3980,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     "whyNow": "Google Search data sharing combines entry criteria, shared costs and protection of individuals.",
     "articles": [
       {
-        "label": "Google: what is access to our searches worth?",
+        "label": "Google and the price of access to our searches",
         "href": "/en/analysis/google-search-data-access-cost-privacy/",
         "kind": "article"
       }
@@ -4470,7 +4470,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     def: 'An operator that buys wholesale access to one or more mobile networks to sell its own services, without owning a radio network. It designs its offers and remains responsible for the services supplied to its customers. Its ability to compete depends partly on wholesale prices and the terms for switching host networks.',
     guide: '/en/analysis/sfr-breakup-phone-bill-networks-competition/',
     atlas: {
-      articles: [{ label: 'SFR: what a break-up would mean for your phone bill', href: '/en/analysis/sfr-breakup-phone-bill-networks-competition/', kind: 'article' }],
+      articles: [{ label: 'SFR, a break-up and the cost of your phone plan', href: '/en/analysis/sfr-breakup-phone-bill-networks-competition/', kind: 'article' }],
       sources: [{ label: 'Arcep, MVNO definition and list', href: 'https://www.arcep.fr/mes-demarches-et-services/acteurs-regules/operateurs-telecoms/liste-des-mvno.html', kind: 'source' }],
     },
   },

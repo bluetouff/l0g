@@ -10,6 +10,7 @@ ogTitle: 'Yen and Treasuries: the levers behind Bessent’s bet'
 ogImage: /illustrations/news/bessent-yen-treasuries-v1.jpg
 sourceArticle: bessent-yen-dette-americaine-fima-rachats
 sourceUpdatedDate: '2026-09-09T17:52:06+02:00'
+quickTake: {"fact": "Japan’s 3 August 2026 statement confirms coordinated intervention and an intention to use FIMA. It identifies no specific drawdown.", "importance": "Mobilising reserves without selling them and easing bond turnover can support markets while leaving funding to repay.", "uncertainty": "The impact of Bessent’s remarks on private leverage and prices remains unclear. Both numerical examples are hypothetical."}
 ---
 
 <style>
@@ -37,7 +38,7 @@ Yet there is a substantive connection between the currency market and Treasury f
 
 **The common thread is the capacity of investors to hold their positions.** A public buyer can make an inventory easier to sell. A funding facility can make an outright sale unnecessary. A credible intervention threat can make a currency bet less attractive. None of those mechanisms eliminates the underlying need for financing, or gives the policymaker control over every response.
 
-## What Bessent knows about Japan’s intentions
+## Bessent’s insight into Japan’s intentions
 
 At Southern Methodist University, Bessent linked his confidence to his knowledge of what the Bank of Japan and Japanese policymakers might do. That is an advantage he claims to possess. The confidential information to which he refers has not been made public. <sup class="bsy26-ref"><a href="#bsy26-en-s2" aria-label="Source 2">[2]</a></sup>
 

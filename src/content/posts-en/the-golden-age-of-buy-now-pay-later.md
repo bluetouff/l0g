@@ -151,7 +151,7 @@ Cards appear in national credit files. Pay-in-four is far less visible there. Th
 
 That $848 is not the balance due on a given day. More importantly, it is not one person's total BNPL debt. A provider may not see purchases financed by competitors. The same borrower can therefore stack several payment schedules without any platform seeing all upcoming debits. Because loans are short, they can also disappear quickly from balance sheets while absorbing a large share of the next few paycheques. This burden per user, more than the number of users, is the reason for concern.
 
-The available buffer is thin. According to the [BEA](https://www.bea.gov/news/2026/personal-income-and-outlays-june-2026), the personal saving rate was only 2.7% of disposable income in June 2026. The average does not describe every household because saving is concentrated among the well-off. The [l0g US Macro Dashboard](https://us.l0g.fr) tracks this PSAVERT series over time. Reading its decline alongside card debt, 401(k) withdrawals and BNPL late payments shows how little protection remains at the bottom of the distribution.
+The available buffer is thin. According to the [BEA](https://www.bea.gov/news/2026/personal-income-and-outlays-june-2026), the personal saving rate was only 2.7% of disposable income in June 2026. The average does not describe every household because saving is concentrated among the well-off. The [l0g US Macro Dashboard](https://us.l0g.fr/?lang=en) tracks this PSAVERT series over time. Reading its decline alongside card debt, 401(k) withdrawals and BNPL late payments shows how little protection remains at the bottom of the distribution.
 
 ## Trump did not create the divide, but he is making it worse
 

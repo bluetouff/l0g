@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/starlink-controle-connexion-v1.jpg"
 sourceArticle: "starlink-ukraine-controle-connexion"
 sourceUpdatedDate: "2026-09-26T14:49:02+02:00"
+quickTake: {"fact": "On 24 September 2026, Alexander Stubb asked Musk to expand Ukrainian access to Starlink, including in Russia.", "importance": "Terminals depend on provider permissions, contracts and infrastructure. Service continuity requires checking each link.", "uncertainty": "The sources reviewed do not confirm an expansion in response. Ukrainian contracts and the technical findings on the Polish fire remain incomplete."}
 ---
 
 On September 24, 2026, Finnish President Alexander Stubb urged Elon Musk to expand Ukraine’s access to Starlink into Russian-occupied Ukrainian territory and Russia itself. In an [interview with Reuters](https://www.internazionale.it/ultime-notizie-reuters/2026/09/24/finnish-leader-pleads-with-musk-to-help-ukraine-hit-russian-missile-launchers) in New York, he argued that this could help Kyiv strike ballistic missile launchers. The report confirmed neither an agreement nor a corresponding change in service.

@@ -9,6 +9,7 @@ tags: ["macro", "dollar", "central banks", "currency"]
 draft: false
 sourceArticle: "2000-milliards-billets-100-dollars-invisibles"
 sourceUpdatedDate: 2026-08-16
+quickTake: {"fact": "At end-2025, 19.9 billion $100 notes were worth $1,988.8 billion, or 83% of the value of all US currency notes in circulation.", "importance": "The denomination serves as a global store of value and provides the Fed with an interest-free liability.", "uncertainty": "The notes cannot be located directly. Fed methods put roughly 60–70% of $100 bills abroad at end-2022."}
 ---
 
 *There are more $100 bills than $1 bills. The Federal Reserve counted **19.9 billion** hundred-dollar notes at the end of 2025, compared with 15.2 billion greenbacks bearing George Washington's portrait. Gathered in one place, all those Benjamin Franklins would weigh about **19,900 tonnes**. Yet the largest denomination remains discreet in everyday American life. The contradiction disappears once payment is separated from storage: the $100 bill is less a checkout currency than a global reserve that can be held in the hand, hidden in a safe and carried offline.*

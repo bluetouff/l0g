@@ -8,6 +8,7 @@ tags: ["United States", "productivity", "wages", "employment", "inflation"]
 draft: false
 sourceArticle: "productivite-americaine-salaire-reel-derriere"
 sourceUpdatedDate: 2026-09-05T13:24:21+02:00
+quickTake: {"fact": "US nonfarm business productivity grew at a 1.4% annual rate in Q2 2026. Revised BLS figures put nominal compensation growth at 2.6%, real compensation at −3.3% and unit labour costs at 1.2%.", "importance": "The productivity headline held steady while the gap between hourly output and purchasing power widened slightly.", "uncertainty": "These annualised quarterly rates cannot isolate household outcomes or the effects of AI or policy. Figures were checked against the BLS release of 3 September and BEA release of 26 August 2026."}
 ---
 
 *The September 3 revision leaves the Q2 2026 productivity gain unchanged. It makes the loss of purchasing power in hourly compensation slightly steeper: a 3.3% annual rate, against 3.1% in the preliminary estimate. Output per hour and real compensation remain distinct measures.*
@@ -97,7 +98,7 @@ It does identify three mistakes worth avoiding.
 
 This distinction also matters for markets. A company can report stronger margins because productivity improves. At economy level, sustained demand still requires households to have real income or another sustainable way to fund spending. The September 3 release cannot choose between those paths. It does rule out treating them as the same thing.
 
-## What the revision leaves open
+## Unanswered questions after the revision
 
 The September 3 release confirms the 1.4% productivity gain and makes the annualised quarterly decline in real compensation slightly steeper. It does not turn one quarter into a trend. The four-quarter comparison is quieter: productivity +2.2%, real hourly compensation -0.1% and unit labour costs +1.4%. The next quarterly observation will be the preliminary Q3 estimate, scheduled by the BLS for November 5, 2026. [BLS](https://www.bls.gov/news.release/archives/prod2_09032026.htm)
 

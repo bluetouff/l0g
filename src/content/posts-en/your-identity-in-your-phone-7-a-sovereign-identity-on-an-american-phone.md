@@ -10,6 +10,7 @@ tags: ["France Identité", "Apple", "Google", "Android", "iOS", "EUDI", "DMA", "
 draft: false
 sourceArticle: "votre-identite-dans-un-telephone-7-une-identite-souveraine-sur-un-telephone-americain"
 sourceUpdatedDate: 2026-08-28T21:00:00+02:00
+quickTake: {"fact": "France Identité requires adults to have an electronic ID card and Android 11 with NFC or iOS 16.6. Some apparently eligible users report rejections citing missing security features.", "importance": "A rejected device can block the France Identité route to FranceConnect+ and force slower procedures, paid certification, representation or travel.", "uncertainty": "Public documentation leaves questions about device attestation, control of app signing keys, official distribution outside app stores and appeals against erroneous refusals."}
 ---
 
 *The identity card is issued by the French State. France Identité says its servers are hosted in the Interior Ministry’s cloud. Its one-time identity credentials carry a public electronic seal. Yet installing the application currently means going through Google Play or Apple’s App Store. Protecting its keys requires security functions supplied by the phone. Deciding whether an app instance deserves trust requires a legitimacy check.*

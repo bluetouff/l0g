@@ -11,6 +11,7 @@ tags: [Aviation, Industry, Risk, Finance]
 draft: false
 sourceArticle: moteurs-avion-penurie-maintenance-location
 sourceUpdatedDate: '2026-09-06T11:34:19+02:00'
+quickTake: {"fact": "IATA estimates that engine leasing cost airlines an extra $2.6 billion in 2025. Lessors’ profits are a separate figure.", "importance": "Scarce spare engines and repair capacity redistribute costs, revenue and bargaining power.", "uncertainty": "Public data cannot isolate a global scarcity premium. Signs of improvement vary by engine family."}
 ---
 
 A grounded aircraft does not stop costing money. It stops earning the revenue that was meant to cover some of those costs. When an engine is unavailable, leasing a replacement may get the aircraft flying again. What the airline is buying is not simply a piece of machinery. It is access to flying days it would otherwise lose.

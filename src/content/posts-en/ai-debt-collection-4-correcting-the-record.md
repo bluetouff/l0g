@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/ia-recouvrement-correction-v1.jpg
 sourceArticle: ia-recouvrement-4-corriger-dossier
 sourceUpdatedDate: '2026-09-25T08:00:07+02:00'
+quickTake: {"fact": "Intrum warns of a delay before payments appear. PAIR warns of possible delays in receiving funds. The CFPB also documents an automated check reversing a deferral at Enova.", "importance": "Disputes need following through to the affected records and transactions. Commercial, GDPR and court deadlines differ.", "uncertainty": "This review could verify neither an individual case nor error rates for French platforms."}
 ---
 
 **When AI asks you to pay · Part 4**

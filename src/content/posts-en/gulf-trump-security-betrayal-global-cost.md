@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/golfe-promesse-brisee-v1.jpg"
 sourceArticle: "golfe-trump-promesse-securite-trahison-cout-mondial"
 sourceUpdatedDate: "2026-10-21"
+quickTake: {"fact": "The US commitment to Qatar predates a war that badly damaged the country’s gas industry.", "importance": "The costs borne by partners and importing countries offer another measure of how much protection the pledge provides.", "uncertainty": "The record does not establish a complete US withdrawal. The global cost remains unknown."}
 ---
 
 <link rel="stylesheet" href="/styles/gulf-security-7b1a4d10c4.css" />

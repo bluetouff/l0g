@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/assurance-selection-risques-v1.jpg"
 sourceArticle: "assurance-resiliation-sinistre-non-responsable-selection-risques"
 sourceUpdatedDate: "2026-09-29T00:27:05+02:00"
+quickTake: {"fact": "After surveying 14 organisations, France’s ACPR questioned the use of no-fault claims in cancellations in July 2026.", "importance": "Expected costs influence renewal. Customers can lose cover even when someone else caused the damage.", "uncertainty": "The survey cannot measure a nationwide wave of non-renewals in 2026 after two no-fault accidents."}
 ---
 
 **A driver can be blameless and still become a customer their insurer no longer wants. Rising claims costs help explain that decision. They do not justify every non-renewal, or establish that the insurance industry is in financial distress.**

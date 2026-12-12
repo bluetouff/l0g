@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/soufre-golfe-v1.jpg
 sourceArticle: soufre-crise-golfe-engrais-nickel
 sourceUpdatedDate: '2026-09-12T19:47:00+02:00'
+quickTake: {"fact": "In its 3 September 2026 update, Mosaic forecast an extended phosphate shutdown in Louisiana while continuing ammonia production at Faustina.", "importance": "The same reagent connects hydrocarbons, fertiliser and some metallurgical processes. Costs can take months to reach the accounts.", "uncertainty": "Tensions predate the war. The data cannot isolate global output lost to sulphur shortages alone."}
 ---
 
 <style>

@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/scpi-bureaux-vacance-v1.jpg
 sourceArticle: scpi-bureaux-vacance-franchises-loyers-travaux
 sourceUpdatedDate: '2026-09-13T15:35:28+02:00'
+quickTake: {"fact": "New leases can coincide with tenants vacating even more space. Occupancy figures tell only part of the rent collection story.", "importance": "Vacancies, rent-free periods and building work determine when investors receive income.", "uncertainty": "Portfolios face different pressures. Nationwide renovation costs and a common path for income declines remain uncertain."}
 ---
 
 *SCPI: measuring risk, part 4 of 6. Research cut-off: 13 September 2026.*
@@ -28,7 +29,7 @@ ImmoStat recorded **6.571 million square metres of immediately available office 
 
 A separate set of figures points to pressure within the funds. ASPIM and IEIF report that the financial occupancy rate for office SCPI funds fell from **91.2% in 2023 to 88.8% in 2025**, a decline of 2.4 percentage points. That annual industry aggregate covers a different population and period from the Paris-region figures for the first half of 2026. The observations are compatible; they are not interchangeable points in a single data series. [ASPIM–IEIF, 15 May 2026](https://www.aspim.fr/actualites/collecte-et-performance-des-fonds-immobiliers-grand-public-au-premier-trimestre-2026-et-principaux-indicateurs-des-scpi-en-2025/)
 
-## What financial occupancy includes
+## How funds calculate financial occupancy
 
 The French **[financial occupancy rate](/en/glossary/tof/)**, known in French as *taux d’occupation financier* (TOF), relates billed rent and certain rental values recognised under industry conventions to the portfolio’s potential rental income. It is weighted by rent, not simply by square metres. The methodology includes space under rent-free arrangements, space made available to a future tenant, vacant premises under a sale agreement and certain qualifying major refurbishment projects. [ASPIM methodology, October 2025, pp. 2–4](https://www.pierrepapier.fr/wp-content/uploads/2025/10/2025_10_Modalites-de-calcul-et-de-publication.pdf)
 

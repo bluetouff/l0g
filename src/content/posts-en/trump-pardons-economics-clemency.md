@@ -9,6 +9,7 @@ pubDate: '2026-09-24T18:06:23+02:00'
 updatedDate: '2026-09-24T18:06:23+02:00'
 draft: false
 ogImage: /illustrations/news/graces-trump-clemence-v1.jpg
+quickTake: {"fact": "A firm disclosed $960,000 in lobbying for Joseph Schwartz, whom Trump later pardoned.", "importance": "Clemency can also cancel obligations to compensate victims.", "uncertainty": "The influence of lobbying and the amount still recoverable remain unknown."}
 ---
 
 **Firms report fees for pursuing Trump pardons, while some recipients obtain relief from financial obligations. For victims, a presidential signature can change the prospects of recovering money. Three cases reveal how the economics of clemency work.**
@@ -39,7 +40,7 @@ The instruments also differ. A **pardon** expresses presidential forgiveness. A 
 
 That latitude gives alternative routes for presenting a case potential value. The criteria the president actually used still require examination in each case.
 
-## What an intermediary can sell
+## Services an intermediary can sell
 
 An economic analysis should distinguish work on an application from a claimed ability to get it considered.
 

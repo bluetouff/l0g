@@ -8,6 +8,7 @@ sourceUpdatedDate: "2026-10-13T10:11:44+02:00"
 tags: ["cybersecurity", "Danfoss", "retail", "insurance", "operational risk"]
 draft: false
 ogImage: "/illustrations/news/danfoss-cyber-defrost-v1.jpg"
+quickTake: {"fact": "CERT-FR confirmed widespread compromises of Danfoss AK-SM and AK-SC controllers. Retailers reported refrigeration outages and spoiled goods.", "importance": "The losses bring together product security, remote access, maintenance and store operations. Damages, contracts and warranties will determine the bill.", "uncertainty": "The entry point, specific flaws involved, each provider’s role and the total cost remain publicly unconfirmed."}
 ---
 
 A supermarket can recover control of its refrigeration and still have lost the contents. That asymmetry gives the Danfoss affair its economic force: even where equipment can be restored, food exposed to an unsafe temperature history may already have lost its commercial value.

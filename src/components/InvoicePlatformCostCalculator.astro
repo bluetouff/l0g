@@ -3,6 +3,7 @@ import {
   INVOICE_PLATFORM_COST_DATA_DATE,
   INVOICE_PLATFORM_COST_DEFAULTS,
   INVOICE_PLATFORM_COST_FORMULA,
+  INVOICE_PLATFORM_COST_FORMULA_EN,
   INVOICE_PLATFORM_COST_LIMITS_EN,
   INVOICE_PLATFORM_COST_LIMITS_FR,
   INVOICE_PLATFORM_COST_MODEL_VERSION,
@@ -165,7 +166,7 @@ const currency = new Intl.NumberFormat(isFr ? 'fr-FR' : 'en-GB', {
   <div class="ipc-details">
     <details>
       <summary>{copy.method}</summary>
-      <p><code>{INVOICE_PLATFORM_COST_FORMULA}</code></p>
+      <p><code>{isFr ? INVOICE_PLATFORM_COST_FORMULA : INVOICE_PLATFORM_COST_FORMULA_EN}</code></p>
       <ul>{limits.map((item) => <li>{item}</li>)}</ul>
     </details>
     <details>

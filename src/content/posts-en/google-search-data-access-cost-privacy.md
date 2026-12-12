@@ -1,5 +1,5 @@
 ---
-title: "Google: what is access to our searches worth?"
+title: "Google and the price of access to our searches"
 seoTitle: "Google Search data: access costs, DMA and privacy | l0g"
 description: "Google challenges search data sharing. An analysis of the DMA, eligibility thresholds, future access costs and the safeguards for personal data."
 pubDate: "2026-10-01T16:41:06+02:00"
@@ -9,6 +9,7 @@ tags: ["Google", "DMA", "Personal data", "Competition", "AI"]
 draft: false
 sourceArticle: "google-donnees-recherche-prix-acces-vie-privee"
 sourceUpdatedDate: "2026-10-01T16:41:06+02:00"
+quickTake: {"fact": "The European decision sets terms for eligible search engines, including some chatbots, to pay for Google Search observations.", "importance": "Data prices and compliance costs will determine which competitors can use the access in practice.", "uncertainty": "The final tariff, litigation outcome and usefulness of the delivered file remain open."}
 ---
 
 A search engine also learns in the space between a question and a click. Someone typing “leak under sink” may want a plumber, a repair manual or a replacement part. The results they inspect, their position on the page and subsequent reformulations offer clues. At scale, these interactions become a resource for improving search. Interpreting them requires care: prominent links attract more attention. [8](#source-8) [9](#source-9)

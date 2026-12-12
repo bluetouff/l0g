@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/tariff-cashflow-2026-v1.jpg"
 sourceArticle: droits-douane-tresorerie-proces-section-301
 sourceUpdatedDate: "2026-09-30T22:38:50+02:00"
+quickTake: {"fact": "The July tariffs face legal challenges. A general refund remains uncertain.", "importance": "Even companies that pass the tariff on to buyers must cover it until customers pay.", "uncertainty": "The outcome and scope of litigation are open. Company figures are illustrative."}
 ---
 
 A shipment with a customs value of $1 million can create an extra $125,000 funding requirement before it generates any customer cash. In the fictional business we follow here, the goods are sold two months after the tariff is paid. The customer pays a month later. For ninety days, the importer must find the money elsewhere. Commercial deadlines keep running while the court examines the challenge.

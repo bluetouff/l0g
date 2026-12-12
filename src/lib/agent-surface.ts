@@ -1,3 +1,5 @@
+import { englishDateLabel, englishKind } from './evidence-en.ts';
+import { primaryInstitutionsEn } from '../config/primary-sources-en.ts';
 import type { CollectionEntry } from 'astro:content';
 import { createHash } from 'node:crypto';
 import { claimReviewById, claimReviewRegistry } from '../config/claim-reviews.ts';
@@ -3511,7 +3513,8 @@ function articleEvidence(post: PostEntry) {
     updated: post.data.updatedDate,
     url,
     title,
-    articleSlug: post.id,
+    // Reviews refer to the wording of the original article only.
+    articleSlug: post.collection === 'posts' ? post.id : undefined,
   });
   parsedArticleEvidence.set(url, { body, title, published, updated, evidence });
   return evidence;
@@ -4086,7 +4089,58 @@ export function buildSourcesSurface(posts: PostEntry[]) {
 }
 
 export function buildEvidenceGraphSurface(posts: PostEntry[]) {
-  const claimsSurface = buildClaimsSurface(posts);
+  return evidenceGraph(buildClaimsSurface(posts).claims, false);
+}
+
+export function buildEnglishClaimsSurface(posts: PostEntry[]) {
+  const articles = sortPosts(posts.filter((post) => post.collection === 'postsEn'));
+  const claims = articles.flatMap((post) =>
+    buildArticleEvidenceRecord(post, { globalClaimIds: true }).claims.map((claim) => ({
+      ...claim,
+      kind: englishKind(claim.kind),
+      confidence: claim.confidence === 'structurée' ? 'structured' : claim.confidence,
+      dateLabel: englishDateLabel(claim.dateLabel),
+      claimDateLabel: englishDateLabel(claim.claimDateLabel),
+      observationDateLabel: englishDateLabel(claim.observationDateLabel),
+      classifier: {
+        ...claim.classifier,
+        caveat: 'The classifier uses wording and defaults to fact for cited statements without recognised markers. Check the original document.',
+      },
+      references: claim.references.map(ref => ({
+        ...ref, kind: ref.kind && englishKind(ref.kind),
+        label: ref.label.replace(/^Article l0g/, 'l0g article'),
+        dateLabel: englishDateLabel(ref.dateLabel),
+        sourcePublicationDateLabel: ref.sourcePublicationDateLabel && englishDateLabel(ref.sourcePublicationDateLabel),
+      })),
+    }))
+  );
+  const references = claims.flatMap(claim => claim.references.map(ref => ({
+    ...ref, claimId: claim.id, canonicalId: claim.canonicalId, articleSlug: claim.articleSlug, language: claim.language,
+  })));
+  return {
+    version: AGENT_VERSION, generated: generatedAt(), language: 'en',
+    counts: {
+      articles: articles.length, claims: claims.length, references: references.length,
+      reviewedClaims: claims.filter(claim => claim.reviewStatus === 'reviewed').length,
+    },
+    policy: {
+      canonical: `${AGENT_SITE}/api/v1/claims.json`,
+      selection: 'Up to three passages per English article, selected automatically. The French editorial review applies only to the original wording.',
+      correctionPolicy: `${AGENT_SITE}/en/editorial-protocol/`,
+    },
+    claims, references, license: 'CC BY 4.0', attribution: 'l0g.fr',
+  };
+}
+
+export function buildEnglishEvidenceGraphSurface(posts: PostEntry[]) {
+  return evidenceGraph(buildEnglishClaimsSurface(posts).claims, true);
+}
+
+function evidenceGraph(
+  claims: ReturnType<typeof buildClaimsSurface>['claims'] | ReturnType<typeof buildEnglishClaimsSurface>['claims'],
+  english: boolean
+) {
+  const institutions = english ? primaryInstitutionsEn : primaryInstitutions;
   const nodeMap = new Map<string, {
     id: string;
     type: 'article' | 'claim' | 'reference' | 'host' | 'primarySource' | 'dataset';
@@ -4130,13 +4184,13 @@ export function buildEvidenceGraphSurface(posts: PostEntry[]) {
     if (!edgeMap.has(id)) edgeMap.set(id, { id, from: edge.from, to: edge.to, type: edge.type, meta: edge.meta ?? {} });
   };
 
-  for (const source of primaryInstitutions) {
+  for (const source of institutions) {
     const sourceId = `primarySource:${source.slug}`;
     addNode({
       id: sourceId,
       type: 'primarySource',
       label: source.shortName,
-      url: `${AGENT_SITE}/sources/${source.slug}/`,
+      url: `${AGENT_SITE}${english ? '/en' : ''}/sources/${source.slug}/`,
       meta: {
         name: source.name,
         category: source.category,
@@ -4162,7 +4216,7 @@ export function buildEvidenceGraphSurface(posts: PostEntry[]) {
     }
   }
 
-  for (const claim of claimsSurface.claims) {
+  for (const claim of claims) {
     const articleId = claim.language === 'fr' ? `article:${claim.articleSlug}` : `article:en:${claim.articleSlug}`;
     const claimId = `claim:${claim.id}`;
     addNode({
@@ -4238,7 +4292,7 @@ export function buildEvidenceGraphSurface(posts: PostEntry[]) {
       addEdge({ from: claimId, to: refId, type: 'cites', meta: { kind: reference.kind, dateLabel: reference.dateLabel } });
       addEdge({ from: refId, to: hostId, type: 'hostedBy' });
 
-      for (const source of primaryInstitutions) {
+      for (const source of institutions) {
         const sourceHosts = [source.url, ...source.datasets.map((dataset) => dataset.url)]
           .map((url) => hostFromHref(url))
           .filter(Boolean);
@@ -4271,7 +4325,12 @@ export function buildEvidenceGraphSurface(posts: PostEntry[]) {
       primarySources: nodes.filter((node) => node.type === 'primarySource').length,
       datasets: nodes.filter((node) => node.type === 'dataset').length,
     },
-    graphPolicy: {
+    graphPolicy: english ? {
+      relation: 'English articles, passages, references, hosts, primary sources and datasets.',
+      traversal: 'Follow links from the article to a passage, reference and source. Shared hosts only identify related material.',
+      caveat: 'The graph records automatically detected links. Editorial reviews of the French wording are separate.',
+      correctionPolicy: `${AGENT_SITE}/en/editorial-protocol/`,
+    } : {
       relation: 'Graphe dérivé des relations article → claim → référence, enrichi par hôtes, sources primaires et datasets.',
       traversal:
         'Le parcours de preuve direct doit rester directionnel : article → claim → référence → hôte/source primaire → dataset. Les autres claims partageant un hôte, une source ou un dataset relèvent du contexte relié.',

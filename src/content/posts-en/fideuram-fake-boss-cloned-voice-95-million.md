@@ -8,6 +8,7 @@ sourceArticle: "fideuram-faux-patron-voix-clonee-95-millions"
 sourceUpdatedDate: 2026-09-26T08:20:00+02:00
 draft: false
 ogImage: "/illustrations/news/fideuram-voix-clonee-v1.jpg"
+quickTake: {"fact": "Reuters reports that about €95 million was transferred in February 2026 after a fake executive message and a call impersonating a lawyer.", "importance": "A call and email can appear to corroborate each other even when the same fraudsters control both. Verification needs an independent source.", "uncertainty": "Press figures still need reconciling. The final loss and the internal checks that failed remain unclear."}
 ---
 
 **Roughly €95 million transferred in February 2026 in response to a fabricated request.** On 25 September, Reuters reported a fraud at Fideuram, Intesa Sanpaolo’s private banking arm. Some funds were recovered; the ultimate cost remains to be established. [Reuters](https://whbl.com/2026/09/25/ai-messaging-scam-costs-italys-top-bank-intesa-millions-sources-say/)

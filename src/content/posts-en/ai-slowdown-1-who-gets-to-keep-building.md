@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/ia-ralentissement-evaluation-v1.jpg"
 sourceArticle: "ia-ralentissement-1-qui-pourra-continuer"
 sourceUpdatedDate: "2026-09-27T12:11:07+02:00"
+quickTake: {"fact": "Anthropic says it will fund assessors at Accenture, already a commercial partner for Claude. Proposed AI oversight schemes give assessors differing powers.", "importance": "Assessment fees, delays and market access conditions can affect established labs and new entrants differently.", "uncertainty": "Full partnership terms remain private. Investment figures are projections and several oversight schemes are still proposals."}
 ---
 
 <p class="edition-link"><a href="/en/publications/the-price-of-slowing-down/">Read all six parts in the free book The Price of Slowing Down (EPUB).</a></p>

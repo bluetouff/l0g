@@ -1,5 +1,5 @@
 ---
-title: "What really happens when a country stops paying its debt?"
+title: "When a country stops paying its debt"
 seoTitle: "Sovereign default: who pays after debt restructuring? | l0g"
 ogTitle: "When a state stops paying, who carries the loss?"
 description: "Ecuador, Argentina, Greece, Russia and Germany show how sovereign default reallocates losses across creditors, banks, taxpayers and households."
@@ -10,6 +10,7 @@ draft: false
 ogImage: "/illustrations/news/sovereign-default-loss-transfer-v1.jpg"
 sourceArticle: "defaut-souverain-qui-paie-vraiment"
 sourceUpdatedDate: 2026-08-24T08:00:00+02:00
+quickTake: {"fact": "In 2008, Ecuador stopped payments on two international issues totalling $3.2 billion and later bought most of them back at a steep discount. Other debt remained outstanding.", "importance": "Default can reduce debt while shifting losses to creditors, banks, pension funds, taxpayers or households exposed to devaluation and shortages.", "uncertainty": "Crises often precede default, making it hard to attribute poverty or recovery to the payment suspension alone."}
 ---
 
 *On 12 December 2008, Rafael Correa announced that Ecuador would not pay roughly $31 million of interest due on an international bond. The gesture was spectacular. The following year, Quito repurchased 91% of the defaulted securities after setting a price of 35 cents per dollar of face value. It looked as though $3.2 billion of debt had vanished with the stroke of a pen. Six years later, however, the country returned to the market to borrow $2 billion at 7.95%. Between those dates lies the entire mechanism of a [sovereign default](/en/glossary/#sovereign-default): debt can be reduced, but the loss never disappears. It changes balance sheet, calendar and sometimes victim.*

@@ -1,4 +1,5 @@
 ---
+import { englishLevel } from '../../../lib/dashboard-en.ts';
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import TrustBar from '../../../components/TrustBar.astro';
 import { readFileSync } from 'node:fs';
@@ -28,12 +29,6 @@ function formatDate(value: unknown) {
   });
 }
 
-const levels = new Map([
-  ['Très faible', 'Very low'], ['Faible', 'Low'], ['Modéré', 'Moderate'], ['Modérée', 'Moderate'],
-  ['Élevé', 'High'], ['Élevée', 'High'], ['Très élevé', 'Very high'], ['Critique', 'Critical'],
-  ['Extrême', 'Extreme'], ['Neutre', 'Neutral'], ['Tendu', 'Tight'], ['Vigilance', 'Watch'],
-]);
-
 // Use the very same archive and inputs as /api/v1/black-box.json. Its
 // publication dates and hashes belong to the original records in both editions.
 const { posts, guides } = await loadAgentContent();
@@ -45,7 +40,7 @@ const latestSignals = (latest?.signals ?? []).map(signal => ({
   observedAt: formatDate(signal.observedAt),
   value: typeof signal.value === 'number' && Number.isFinite(signal.value) ? signal.value : 'n/a',
   scale: typeof signal.scale === 'number' && Number.isFinite(signal.scale) ? signal.scale : 'n/a',
-  level: typeof signal.level === 'string' ? levels.get(signal.level) ?? signal.level : 'n/a',
+  level: typeof signal.level === 'string' ? englishLevel(signal.level) : 'n/a',
 }));
 const latestSources = [...new Map(latestSignals
   .filter(signal => signal.sourceUrl)

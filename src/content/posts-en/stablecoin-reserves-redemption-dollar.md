@@ -9,6 +9,7 @@ tags: ["Crypto", "Stablecoins", "Dollar", "Regulation", "Liquidity"]
 draft: false
 sourceArticle: "stablecoin-reserves-delai-remboursement-dollar"
 sourceUpdatedDate: 2026-09-30T17:49:53+02:00
+quickTake: {"fact": "The Fed proposes a two-business-day redemption period for stablecoin issuers under its supervision, with exceptions.", "importance": "Issuers need to turn reserves into spendable dollars. Access, fees, banking relationships and speed all matter.", "uncertainty": "The rule remains a draft. Redemption times come from issuers, and the scenarios use hypothetical amounts."}
 ---
 
 Imagine a business paid in stablecoins on a Friday. Its wallet shows 100,000 units, each intended to be worth one dollar. Its supplier expects a bank transfer. Between the wallet and that payment sit a possible buyer, an issuer, the issuer’s banks and several compliance checks. The wallet balance says little about when the invoice can actually be paid.

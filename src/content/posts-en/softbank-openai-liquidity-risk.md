@@ -8,6 +8,7 @@ tags: ["AI", "credit", "liquidity", "OpenAI", "SoftBank"]
 draft: false
 sourceArticle: "softbank-openai-risque-liquidite"
 sourceUpdatedDate: 2026-08-06T11:35:34+02:00
+quickTake: {"fact": "On 5 August, a company owned by Vision Fund 2 signed a $10 billion loan guaranteed by SoftBank Group. A steep fall in the fair value of OpenAI preference shares could trigger a demand for cash collateral and early repayment.", "importance": "SoftBank could face a cash call simply because an unlisted investment lost value, even if it kept the shares and made every payment on time.", "uncertainty": "The trigger, initial deposit, valuation discounts and detailed pricing method remain private. The 6 August report said the borrower expected to draw the funds in August."}
 ---
 
 *A financing contract does not settle OpenAI’s value. It sets out what happens if that value falls far enough to become a cash issue.*

@@ -45,7 +45,7 @@
 <text x="150" y="450" fill="#e2e9f0" font-size="12">the more complete recovery is, the more the system must prove the balance.</text>
 <text x="52" y="477" fill="#d8e1e9" font-size="12">Double-spending resistance still depends on the final protocol and hardware.</text>
 </g>
-<g class="offline-en-mobile" transform="scale(2.1714)" display="none">
+<g class="offline-en-mobile" transform="scale(2.1686)" display="none">
 <rect width="350" height="249" rx="9" fill="#0b0f14"></rect>
 <text x="15" y="22" fill="#f7f9fc" font-size="13" font-weight="760">OFFLINE: VISIBLE AT THE EDGES</text>
 <text x="15" y="36" fill="#94a3b8" font-size="8">The local payment seeks cash-like privacy.</text>

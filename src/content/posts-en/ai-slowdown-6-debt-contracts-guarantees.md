@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/ia-dettes-contrats-garanties-v1.jpg"
 sourceArticle: "ia-ralentissement-6-dettes-contrats-garanties"
 sourceUpdatedDate: "2026-09-27T19:05:58+02:00"
+quickTake: {"fact": "In August, CoreWeave announced a $2.6 billion facility lasting about five years against initial customer contracts averaging roughly three years.", "importance": "Renewals, early repayment terms and guarantees determine who must provide cash in a slowdown. Protections vary by facility.", "uncertainty": "Some amortisation terms are undisclosed. The simulations model hypothetical outcomes without assuming an actual default or guarantee call."}
 ---
 
 <p class="edition-link"><a href="/en/publications/the-price-of-slowing-down/">Read all six parts in the free book The Price of Slowing Down (EPUB).</a></p>

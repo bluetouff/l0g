@@ -60,9 +60,45 @@ A zero-days-to-expiry option expires during the trading day. A high share of suc
 
 [Cboe’s later positioning analysis](https://www.cboe.com/insights/posts/0-dt-es-decoded-positioning-trends-and-market-impact) reports balanced customer activity and limited estimated net hedging in its sample. That finding does not establish the impact on every day or on another underlying. It also does not support a claim that dealer hedging generally represents a fixed large share of index trading. This guide therefore uses no unsourced market-wide percentage.
 
+<figure class="infographic" style="padding-bottom:1.75rem">
+<svg viewBox="0 0 360 176" role="img" aria-label="Gross activity and the dealer’s net book. Offsetting trades · schematic exposure, no market data. Opposing flows can offset. Volume alone leaves the sign and size of the dealer’s hedge unknown." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Gross activity and the dealer’s net book</text>
+<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Offsetting trades · schematic exposure, no market data</text>
+<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="12" y="77" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Customer buys</text>
+<text x="348" y="77" text-anchor="end" font-size="11" font-weight="400" fill="currentColor">Customer sells</text>
+<path d="M18 94H168m-6 -5l6 5 -6 5" stroke="var(--color-signal)" stroke-width="1.8" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 94H192m6 -5l-6 5 6 5" stroke="var(--color-accent)" stroke-width="1.8" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M180 82V126m-4 -5l4 5 4 -5" stroke="currentColor" stroke-width="1.2" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="180" y="146" text-anchor="middle" font-size="11" font-weight="500" fill="currentColor">Residual exposure drives the hedge</text>
+</svg>
+<figcaption>Opposing flows can offset. Volume alone leaves the sign and size of the dealer’s hedge unknown. Source · Cboe positioning studies linked above.</figcaption>
+</figure>
+
 ## Volatility and time also change delta
 
 Vanna describes how delta changes with implied volatility; charm describes its change with time. The hedge direction depends on the portfolio and option characteristics. Falling implied volatility cannot, by itself, establish that dealers must buy the market. The [OIC discussion of second-order Greeks](https://prd-web.optionseducation.org/news/may-office-hours-faqs) provides the definitions.
+
+<figure class="infographic" style="padding-bottom:1.75rem">
+<svg viewBox="0 0 360 176" role="img" aria-label="Three ways an option’s delta can change. Local sensitivities · other inputs held constant. A delta hedge may need adjusting even when the underlying price stays flat. The sign depends on the position." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Three ways an option’s delta can change</text>
+<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Local sensitivities · other inputs held constant</text>
+<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="12" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Underlying price</text>
+<path d="M149 76H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="149" cy="76" r="2" fill="var(--color-signal)"/>
+<text x="208" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Gamma</text>
+<text x="12" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Implied volatility</text>
+<path d="M149 114H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="149" cy="114" r="2" fill="var(--color-signal)"/>
+<text x="208" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Vanna</text>
+<text x="12" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Time passing</text>
+<path d="M149 152H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="149" cy="152" r="2" fill="var(--color-signal)"/>
+<text x="208" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Charm</text>
+</svg>
+<figcaption>A delta hedge may need adjusting even when the underlying price stays flat. The sign depends on the position. Source · Options Industry Council, second-order Greeks.</figcaption>
+</figure>
 
 ## GameStop requires its own evidence
 
@@ -78,4 +114,4 @@ Compare the possible hedge size with the liquidity available when execution woul
 
 ## Sources and revision
 
-The links above provide the OIC definitions, Cboe’s dated analyses and the SEC staff’s GameStop finding. The diagram is schematic and the delta example is hypothetical. The October 15 revision removes unsupported trading-share figures and causal claims, corrects the GameStop example and qualifies the interpretation of gamma-flip estimates.
+The links above provide the OIC definitions, Cboe’s dated analyses and the SEC staff’s GameStop finding. The diagrams are schematic and the delta example is hypothetical. The October 15 revision removes unsupported trading-share figures and causal claims, corrects the GameStop example and qualifies the interpretation of gamma-flip estimates.

@@ -883,6 +883,10 @@ function csvCell(value: unknown) {
 }
 
 export function buildSignalHistoryCsv(key?: SignalKey, history = buildSignalHistorySurface()) {
+  return observationsCsv(history.observations.filter((item) => !key || item.instrument === key));
+}
+
+export function observationsCsv(observations: SignalObservation[]) {
   const headers = [
     'seriesDate',
     'instrument',
@@ -920,7 +924,6 @@ export function buildSignalHistoryCsv(key?: SignalKey, history = buildSignalHist
     'backtestUsable',
     'limitations',
   ];
-  const observations = history.observations.filter((item) => !key || item.instrument === key);
   const rows = observations.map((observation) =>
     headers.map((header) => csvCell(observation[header as keyof SignalObservation])).join(',')
   );

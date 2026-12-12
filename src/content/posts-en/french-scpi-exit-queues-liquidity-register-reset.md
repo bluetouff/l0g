@@ -1,5 +1,5 @@
 ---
-title: 'French SCPI funds: what lies behind the fall in exit queues'
+title: 'French SCPI funds and the decline in withdrawal queues'
 seoTitle: 'French SCPI funds: exit queues and liquidity in 2026 | l0g'
 ogTitle: 'French property funds: when the exit register starts afresh'
 description: 'The value of pending SCPI units fell 31%. Register resets, repricing and Primopierre’s trades explain the limits of this liquidity indicator.'
@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/scpi-retraits-registres-v1.jpg
 sourceArticle: scpi-retraits-parts-attente-liquidite-registres
 sourceUpdatedDate: '2026-09-13T08:56:09+02:00'
+quickTake: {"fact": "ASPIM and IEIF reported a 31% drop in the national value of units awaiting redemption at 30 June 2026.", "importance": "Moving to another register can cancel requests without paying investors.", "uncertainty": "Published data give only a partial account of what happened to earlier requests."}
 ---
 
 *SCPI: measuring the risk, Part 1 of 6. Research cut-off: 13 September 2026. National statistics refer to 30 June 2026.*

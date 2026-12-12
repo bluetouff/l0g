@@ -1,4 +1,6 @@
 ---
+import CitationBox from '../../../components/CitationBox.astro';
+import FreshnessBadge from '../../../components/FreshnessBadge.astro';
 import { getCollection, render } from 'astro:content';
 import '../../../styles/central-bank-figures.css';
 import { guideSocialCard } from '../../../lib/guide-social.mjs';
@@ -132,7 +134,7 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       </div>
 
       <div class="en-trust" data-pagefind-ignore>
-        <span>dated revision: {updatedLabel}</span>
+        <FreshnessBadge date={updated} compact locale="en" />
         <a href={frUrl}>French original</a>
         <a href="/en/reference-sites/">primary sources</a>
         <a href="/en/privacy/">privacy</a>
@@ -178,12 +180,8 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       <em>This guide is not investment advice.</em>
     </p>
 
-    <div class="citation-en" data-pagefind-ignore>
-      <p class="mono-label">// cite this guide</p>
-      <p>
-        l0g, “{guide.data.title}”, l0g.fr, published {fmt(guide.data.pubDate)}, updated {updatedLabel}, {url}
-      </p>
-    </div>
+    <CitationBox title={guide.data.title} url={url} kind="guide" locale="en"
+      published={guide.data.pubDate} updated={guide.data.updatedDate} />
 
     <AiEditorialDisclosure lang="en" />
 
@@ -328,18 +326,6 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
     color: var(--color-accent);
     font-size: 0.92rem;
     line-height: 1.5;
-  }
-  .citation-en {
-    margin-top: 2rem;
-    padding: 1rem;
-    border: 1px dashed var(--color-line);
-    border-radius: 12px;
-    color: var(--color-muted);
-    font-size: 0.86rem;
-    line-height: 1.6;
-  }
-  .citation-en p {
-    overflow-wrap: anywhere;
   }
   @media (min-width: 960px) {
     .en-guide-shell {

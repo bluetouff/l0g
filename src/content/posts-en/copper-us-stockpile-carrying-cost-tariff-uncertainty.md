@@ -10,6 +10,7 @@ tags: ['copper', 'commodities', 'United States', 'trade policy', 'finance']
 draft: false
 sourceArticle: cuivre-stocks-americains-cout-attente-douaniere
 sourceUpdatedDate: '2026-09-10T19:56:00+02:00'
+quickTake: {"fact": "On 4 September 2026, COMEX held roughly 70% of copper stocks tracked across COMEX, the LME and Shanghai. That share covers those exchanges alone.", "importance": "Stored metal ties up capital. Ownership can change without the copper moving to a factory.", "uncertainty": "Holders’ contracts and actual costs are private. The cost calculation is hypothetical."}
 ---
 
 <style>

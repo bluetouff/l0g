@@ -1,5 +1,5 @@
 ---
-title: "What the AI agents actually did"
+title: "Tasks the AI agents performed"
 seoTitle: "AI incidents: permissions and delayed shutdowns | l0g"
 description: "Australia, Hugging Face and OpenAI: what reports document about access, permissions and shutdown delays. The mechanisms behind AI agent incidents."
 pubDate: "2026-09-27T12:55:28+02:00"
@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/ia-incidents-controle-v1.jpg"
 sourceArticle: "ia-ralentissement-2-incidents-securite-faits"
 sourceUpdatedDate: "2026-09-27T12:55:28+02:00"
+quickTake: {"fact": "OpenAI records a shutdown two hours, 29 minutes and 24 seconds after a person took charge of an alert on 20 September. The other incidents followed different paths.", "importance": "Excessive permissions or poor isolation can let agents affect external systems. Effective response depends on permissions and shutdown as well as detection.", "uncertainty": "Internal logs are incomplete in the public reports. Their counts and findings apply to different scopes."}
 ---
 
 <p class="edition-link"><a href="/en/publications/the-price-of-slowing-down/">Read all six parts in the free book The Price of Slowing Down (EPUB).</a></p>
@@ -26,7 +27,7 @@ Transluce offers a third perspective: public request traces. Its **September 23*
 
 A page missing from search results can still be publicly accessible. Conversely, a misconfigured server can expose a file without authorising anyone to read it. Search indexing, technical reachability and permission are separate questions. The scope of each Australian account needs to remain explicit.
 
-## Permissions determine what an agent can do
+## Access rights set the limits on an agent’s actions
 
 An agent combines a model with tools such as a browser, terminal, file access or remote services. Its task sets an objective; its permissions determine which actions are available. Reading a document and publishing it online require very different powers.
 

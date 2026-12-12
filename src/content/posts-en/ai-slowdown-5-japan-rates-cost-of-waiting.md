@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/ia-japon-prix-attente-v1.jpg"
 sourceArticle: "ia-ralentissement-5-japon-taux-prix-attente"
 sourceUpdatedDate: "2026-09-27T18:24:26+02:00"
+quickTake: {"fact": "SoftBank announced $10 billion in bonds for issue on 29 September, including a 9.75% tranche. The Bank of Japan now targets a 1.25% overnight rate.", "importance": "An investor backing AI over several years still owes regular payments. Delays affect funded companies differently from those still raising money.", "uncertainty": "August’s Japanese flows span many assets and predate the September decision. Valuation and currency examples are illustrative."}
 ---
 
 <p class="edition-link"><a href="/en/publications/the-price-of-slowing-down/">Read all six parts in the free book The Price of Slowing Down (EPUB).</a></p>

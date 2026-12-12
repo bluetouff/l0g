@@ -10,6 +10,7 @@ tags: ['United States', 'Donald Trump', 'fiscal policy', 'public debt', 'tariffs
 draft: false
 sourceArticle: trump-5000-dollars-dividende-promesse-dette
 sourceUpdatedDate: '2026-09-11T08:43:13+02:00'
+quickTake: {"fact": "On 9 September 2026, Trump promised $5,000 per adult US citizen if Republicans retained both houses of Congress.", "importance": "Without fresh revenue or offsetting savings, the transfer would widen the deficit. The accounts already include tariff receipts.", "uncertainty": "Eligibility, funding and timing are unsettled. The CRFB cost estimate assumes payment in 2027."}
 ---
 
 *Analysis closed on the morning of September 11, 2026, Paris time, before the release of US inflation data for August.*

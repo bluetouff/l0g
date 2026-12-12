@@ -9,6 +9,7 @@ draft: false
 ogImage: "/illustrations/news/ai-credit-jupiter-hyperion-v1.jpg"
 sourceArticle: "quand-le-credit-commence-a-trier-l-ia"
 sourceUpdatedDate: "2026-09-29T19:52:43+02:00"
+quickTake: {"fact": "Reuters, citing the FT, reports that $18 billion in Jupiter loans were quoted at 89–91 cents on 18 September. Oracle and Meta also report substantial financing needs.", "importance": "Power connections, customer advances, leases and guarantees determine who bears the risk and pays for capital.", "uncertainty": "The Jupiter quotes are dated press observations. S&P’s Hyperion analysis uses its original 2025 model."}
 ---
 
 *A huge order book can coexist with a construction project that is hard to finance. In New Mexico, loans tied to Oracle are being offered below par. In Louisiana, Hyperion relies on Meta’s leases and guarantees. The two structures show how the cost of capital can shape which AI projects reach operation.*

@@ -1,4 +1,5 @@
 ---
+import { calculationsEn, englishFallback, englishDashboard, englishLevel, englishWarning } from '../lib/dashboard-en.ts';
 import { signalNamesEn } from '../lib/signal-series-en.ts';
 import { isRiskSignalUnavailable, riskSignalMeta } from '../config/risk-signals.ts';
 
@@ -28,13 +29,9 @@ interface Props {
 const { signal, compact = false, english = false } = Astro.props;
 const t = (fr: string, en: string) => english ? en : fr;
 const identity = signalNamesEn[signal.key as keyof typeof signalNamesEn];
-const levels = new Map([
-  ['Très faible', 'Very low'], ['Faible', 'Low'], ['Modéré', 'Moderate'], ['Modérée', 'Moderate'],
-  ['Élevé', 'High'], ['Élevée', 'High'], ['Très élevé', 'Very high'], ['Critique', 'Critical'],
-  ['Extrême', 'Extreme'], ['Neutre', 'Neutral'], ['Tendu', 'Tight'], ['Vigilance', 'Watch'],
-]);
-const level = english && signal.level ? levels.get(signal.level) ?? signal.level : signal.level;
+const level = english ? englishLevel(signal.level ?? null) : signal.level;
 const meta = riskSignalMeta[signal.key];
+const calculation = english ? calculationsEn[signal.key] : meta?.calculation;
 const sourceDate = signal.sourceUpdatedAt ?? signal.sourcePublishedAt ?? null;
 const unavailable = isRiskSignalUnavailable(signal);
 
@@ -113,7 +110,7 @@ const citation = english ? [
       {unavailable && signal.fallbackReason && (
         <div>
           <dt>Cause</dt>
-          <dd>{signal.fallbackReason}</dd>
+          <dd>{english ? englishFallback(signal.fallbackReason) : signal.fallbackReason}</dd>
         </div>
       )}
       <div>
@@ -122,11 +119,11 @@ const citation = english ? [
       </div>
     </dl>
 
-    {english && <p class="proof-method">See the methodology for the formula, thresholds and limitations of this indicator.</p>}
-    {!english && meta?.calculation?.summary && <p class="proof-method">{meta.calculation.summary}</p>}
-    {!english && meta?.calculation?.formula?.length ? (
+    {english && !calculation && <p class="proof-method">See the methodology for the formula, thresholds and limitations of this indicator.</p>}
+    {calculation?.summary && <p class="proof-method">{calculation.summary}</p>}
+    {calculation?.formula?.length ? (
       <ol class="proof-formula">
-        {meta.calculation.formula.map((step) => <li>{step}</li>)}
+        {calculation.formula.map((step) => <li>{step}</li>)}
       </ol>
     ) : null}
     {!english && !meta?.calculation?.summary && (
@@ -137,12 +134,12 @@ const citation = english ? [
 
     {signal.warnings?.length ? (
       <ul class="proof-warnings">
-        {signal.warnings.map((warning) => <li>{warning}</li>)}
+        {signal.warnings.map((warning) => <li>{english ? englishWarning(warning) : warning}</li>)}
       </ul>
     ) : null}
 
     <div class="proof-actions">
-      {meta?.source && <a href={meta.source} target="_blank" rel="noopener">Source ↗</a>}
+      {meta?.source && <a href={english ? englishDashboard(meta.source) : meta.source} target="_blank" rel="noopener">Source ↗</a>}
       {meta?.methodology && <a href={english ? meta.methodology.replace('/methodologie/', '/en/methodology/') : meta.methodology}>{t('Méthode', 'Methodology')}</a>}
       <button type="button" data-copy-provenance data-citation={citation}>
         {t('Copier la citation', 'Copy citation')}

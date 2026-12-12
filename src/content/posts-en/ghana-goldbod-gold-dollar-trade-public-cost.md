@@ -10,6 +10,7 @@ ogImage: /illustrations/news/ghana-goldbod-or-cedi-v1.jpg
 draft: false
 sourceArticle: ghana-or-cedi-goldbod-cout-devises
 sourceUpdatedDate: '2026-09-10T18:06:59+02:00'
+quickTake: {"fact": "GoldBod reports generating $1.315 billion in foreign exchange in August 2026. Profit and net reserve growth are separate measures.", "importance": "The reform shifts costs towards GoldBod and the state. Prices, fees and financing determine the impact on public finances.", "uncertainty": "The consolidated result and a full reconciliation of IMF and Bank of Ghana loss figures remain unavailable."}
 ---
 
 <style>

@@ -10,6 +10,7 @@ tags: ["France Identité", "FranceConnect+", "digital identity", "recovery", "re
 draft: false
 sourceArticle: "votre-identite-dans-un-telephone-5-le-jour-ou-votre-identite-ne-repond-plus"
 sourceUpdatedDate: 2026-08-28T19:00:58+02:00
+quickTake: {"fact": "Three wrong entries block the France Identité code and, according to France Diplomatie, automatically revoke certification. FranceConnect+ still requires the ID card.", "importance": "Financial losses can arise when recovery takes longer than the deadline for training, benefits or business filings.", "uncertainty": "No consolidated figures cover the time to revoke a device, restore identity and regain FranceConnect+ certification."}
 ---
 
 *Consider a fictional case designed to test service continuity. It is 11:40 p.m., and the stated deadline for a company-closure filing is midnight. The phone was lost on a train. The digital identity is certified, but it is no longer accessible. The money has not vanished. Neither has the company. Yet the software key that simplified the signature is no longer in its owner’s hand.*
@@ -37,7 +38,7 @@ sourceUpdatedDate: 2026-08-28T19:00:58+02:00
 - The terms exclude certain financial losses described as indirect damages and consequences of some interruptions. Their legal effect cannot be inferred from the contractual text alone.
 - The future EUDI Wallet is not restored like a simple phone backup. The European specification describes an encrypted migration object, re-issuance of identifiers and device-bound attestations, copying of non-device-bound attestations and restoration of the transaction log.
 
-## What the physical ID card protects after a phone theft
+## The value of a physical ID after phone theft
 
 The first duty of this investigation is to discard the most dramatic scenario when the evidence does not support it.
 

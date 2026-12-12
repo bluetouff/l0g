@@ -3,12 +3,20 @@ import type { ArticleEvidence, EvidenceLink } from '../lib/article-evidence.ts';
 import { primarySourceUrl } from '../config/primary-sources.ts';
 import { articleEvidenceDocumentLabels, articleEvidenceLinkLabel } from '../lib/article-evidence-presentation.ts';
 
+import { englishDateLabel, englishKind, evidenceLabelsEn } from '../lib/evidence-en.ts';
+import { primarySourceUrlEn } from '../config/primary-sources-en.ts';
+
 interface Props {
+  lang?: 'fr' | 'en';
   evidence: ArticleEvidence;
   sourceBody?: string;
 }
 
-const { evidence, sourceBody = '' } = Astro.props;
+const { evidence, sourceBody = '', lang = 'fr' } = Astro.props;
+const en = lang === 'en';
+const t = (fr: string, english: string) => en ? english : fr;
+const dateLabel = (label: string) => en ? englishDateLabel(label) : label;
+const kind = (label: string) => en ? englishKind(label) : label;
 const documentLabels = articleEvidenceDocumentLabels(sourceBody);
 const linkLabel = (link: EvidenceLink) => articleEvidenceLinkLabel(link, documentLabels);
 const primaryShown = evidence.primary.slice(0, 6);
@@ -16,17 +24,16 @@ const secondaryShown = evidence.secondary.slice(0, 8);
 const dataShown = evidence.internalData.slice(0, 6);
 const contextShown = evidence.context.slice(0, 10);
 const claimsShown = evidence.claims.slice(0, 3);
-const badges = evidence.badges;
-const depth = evidence.depth;
+const { badges, depth } = en ? evidenceLabelsEn(evidence) : evidence;
 const reviewedCount = evidence.claims.filter((claim) => claim.reviewStatus === 'reviewed').length;
 const automatedCount = evidence.claims.length - reviewedCount;
 const directDocuments = [...new Map(
   [
     ...evidence.primary.flatMap((item) => item.links.map((link) => ({ ...link, sourceName: item.source.shortName }))),
-    ...evidence.secondary.map((link) => ({ ...link, sourceName: link.host ?? 'Source externe' })),
+    ...evidence.secondary.map((link) => ({ ...link, sourceName: link.host ?? t('Source externe', 'External source') })),
   ].map((link) => [link.href, link]),
 ).values()].slice(0, 3);
-const depthMode = depth.automated ? 'Profondeur automatique' : 'Profondeur relue';
+const depthMode = depth.automated ? t('Profondeur automatique', 'Automated assessment') : t('Profondeur relue', 'Editorial assessment');
 const claimTone: Record<string, string> = {
   fait: 'claim-fact',
   estimation: 'claim-estimate',
@@ -38,36 +45,35 @@ const claimTone: Record<string, string> = {
 <aside class="evidence-box" aria-labelledby="evidence-title" data-pagefind-ignore>
   <div class="evidence-head">
     <div>
-      <h2 id="evidence-title">Sources et vérification</h2>
+      <h2 id="evidence-title">{t('Sources et vérification', 'Sources and verification')}</h2>
       <p class="evidence-note">
-        Retrouvez les documents cités et les passages auxquels ils sont associés.
-        Le repérage automatique d’un lien ne valide pas une affirmation.
+        {t('Retrouvez les documents cités et les passages auxquels ils sont associés. Le repérage automatique d’un lien ne valide pas une affirmation.', 'Follow the links to compare each passage with the cited document. Matching a link automatically does not verify a claim.')}
       </p>
     </div>
-    <div class="evidence-counts" aria-label="Résumé de traçabilité">
-      {reviewedCount > 0 && <span>{reviewedCount} relation{reviewedCount > 1 ? 's' : ''} relue{reviewedCount > 1 ? 's' : ''} dans le registre éditorial</span>}
-      <span>{automatedCount} passage{automatedCount > 1 ? 's' : ''} repéré{automatedCount > 1 ? 's' : ''} automatiquement</span>
+    <div class="evidence-counts" aria-label={t('Résumé de traçabilité', 'Source coverage')}>
+      {reviewedCount > 0 && <span>{en ? `${reviewedCount} editorially reviewed` : <> {reviewedCount} relation{reviewedCount > 1 ? 's' : ''} relue{reviewedCount > 1 ? 's' : ''} dans le registre éditorial</>}</span>}
+      <span>{automatedCount} passage{automatedCount === 1 ? '' : 's'} {en ? 'identified automatically' : `repéré${automatedCount === 1 ? '' : 's'} automatiquement`}</span>
     </div>
   </div>
 
-  {directDocuments.length > 0 ? <ul class="evidence-documents" aria-label="Quelques documents cités">
+  {directDocuments.length > 0 ? <ul class="evidence-documents" aria-label={t('Quelques documents cités', 'Selected references')}>
     {directDocuments.map((link) => <li>
       <a href={link.href} target="_blank" rel="noopener">
         <span>{linkLabel(link)}</span><small>{link.sourceName}</small>
       </a>
     </li>)}
-  </ul> : <p class="evidence-empty">Aucun document externe repéré automatiquement. Les références présentes dans le texte restent à consulter.</p>}
+  </ul> : <p class="evidence-empty">{t('Aucun document externe repéré automatiquement. Les références présentes dans le texte restent à consulter.', 'See the references in the text. The scan found no external documents.')}</p>}
 
   <details class="evidence-details">
     <summary class="evidence-toggle">
-      Examiner les passages et les références repérées
+      {t('Examiner les passages et les références repérées', 'Check passages against their sources')}
       <span class="evidence-toggle-hint">{evidence.stats.claimRelations} passage{evidence.stats.claimRelations > 1 ? 's' : ''}</span>
     </summary>
 
-    <div class="evidence-badges" aria-label="Niveaux de preuve détectés">
+    <div class="evidence-badges" aria-label={t('Niveaux de preuve détectés', 'Evidence types')}>
     <span class="depth-badge" title={depth.detail}>
       <span aria-hidden="true">{depth.score}</span>
-      profondeur : {depth.label}
+      {t('profondeur', 'evidence')} · {depth.label}
     </span>
     {badges.length > 0 && (
       <>
@@ -82,38 +88,37 @@ const claimTone: Record<string, string> = {
     </div>
 
     <p class="depth-note">
-      {depthMode} : {depth.detail}. Les niveaux “preuve directe” et “reproduction”
-      demandent une relation relue entre une affirmation précise et sa source.
+      {depthMode} · {depth.detail}. {t('Les niveaux “preuve directe” et “reproduction” demandent une relation relue entre une affirmation précise et sa source.', 'Direct evidence and reproduction require a reviewer to check the specific claim against its source.')}
     </p>
 
     <section class="claim-section">
-      <h3 class="evidence-h">Passages et sources associées</h3>
+      <h3 class="evidence-h">{t('Passages et sources associées', 'Passages and references')}</h3>
       {claimsShown.length > 0 ? (
         <ol class="claim-list">
           {claimsShown.map((claim) => (
-            <li class={`claim-item ${claimTone[claim.kind]}`}>
+            <li id={en ? claim.id : undefined} class={`claim-item ${claimTone[claim.kind]}`}>
               <div class="claim-top">
-                <span>{claim.kind}</span>
-                <time datetime={claim.dateIso}>{claim.dateLabel}</time>
+                <span>{kind(claim.kind)}</span>
+                <time datetime={claim.dateIso}>{dateLabel(claim.dateLabel)}</time>
                 <span class={`review-badge ${claim.reviewStatus === 'reviewed' ? 'reviewed' : 'unreviewed'}`}>
-                  {claim.reviewStatus === 'reviewed' ? 'revue humaine' : 'classification heuristique'}
+                  {claim.reviewStatus === 'reviewed' ? t('revue humaine', 'human review') : t('classification heuristique', 'automated classification')}
                 </span>
               </div>
               <p class="claim-review-note">
                 {claim.reviewStatus === 'reviewed'
-                  ? claim.reviewNote ?? 'Relation relue dans le registre éditorial.'
-                  : 'Association non relue : le type du passage et son lien avec la source sont repérés par heuristique lexicale, puis restent à vérifier dans le document cité.'}
+                  ? claim.reviewNote ?? t('Relation relue dans le registre éditorial.', 'An editor reviewed the link to this source.')
+                  : en ? 'The wording and nearby link suggest a connection. Check the original document before citing this passage.' : 'Association non relue : le type du passage et son lien avec la source sont repérés par heuristique lexicale, puis restent à vérifier dans le document cité.'}
               </p>
               <p>{claim.claim}</p>
               <div class="claim-refs">
                 {claim.references.map((ref) => (
                   <a href={ref.href} target={ref.href.startsWith('http') ? '_blank' : undefined} rel={ref.href.startsWith('http') ? 'noopener' : undefined}>
-                    <span>{ref.kind ?? ref.host ?? 'référence'}</span>
+                    <span>{kind(ref.kind ?? ref.host ?? t('référence', 'reference'))}</span>
                     <strong>{linkLabel(ref)}</strong>
                     {ref.sourcePublicationDateIso || ref.dateIso ? (
-                      <time datetime={ref.sourcePublicationDateIso ?? ref.dateIso}>{ref.sourcePublicationDateLabel ?? ref.dateLabel}</time>
+                      <time datetime={ref.sourcePublicationDateIso ?? ref.dateIso}>{dateLabel(ref.sourcePublicationDateLabel ?? ref.dateLabel ?? '')}</time>
                     ) : (
-                      <span>{ref.sourcePublicationDateLabel ?? ref.dateLabel ?? 'date source non détectée'}</span>
+                      <span>{dateLabel(ref.sourcePublicationDateLabel ?? ref.dateLabel ?? 'date source non détectée')}</span>
                     )}
                   </a>
                 ))}
@@ -122,25 +127,25 @@ const claimTone: Record<string, string> = {
           ))}
         </ol>
       ) : (
-        <p class="evidence-empty">Aucune relation affirmation-source détectée automatiquement.</p>
+        <p class="evidence-empty">{t('Aucune relation affirmation-source détectée automatiquement.', 'The scan found no claim linked to a source.')}</p>
       )}
     </section>
 
     <div class="evidence-grid">
       <section class="evidence-panel">
-        <h3 class="evidence-h">Sources primaires</h3>
+        <h3 class="evidence-h">{t('Sources primaires', 'Primary sources')}</h3>
         {primaryShown.length > 0 ? (
           <ul class="evidence-list">
             {primaryShown.map((item) => (
               <li>
-                <a href={primarySourceUrl(item.source.slug)}>{item.source.shortName}</a>
-                <span>source liée à au moins une référence cliquable</span>
+                <a href={en ? primarySourceUrlEn(item.source.slug) : primarySourceUrl(item.source.slug)}>{item.source.shortName}</a>
+                <span>{t('source liée à au moins une référence cliquable', 'At least one reference links to this institution.')}</span>
                 {item.links.length > 0 && (
                   <span class="primary-links">
                     {item.links.map((link) => (
                       <a href={link.href} target="_blank" rel="noopener">
                         <span>{linkLabel(link)}</span>
-                        {link.dateLabel && <time datetime={link.dateIso}>{link.dateLabel}</time>}
+                        {link.dateLabel && <time datetime={link.dateIso}>{dateLabel(link.dateLabel)}</time>}
                       </a>
                     ))}
                   </span>
@@ -149,61 +154,62 @@ const claimTone: Record<string, string> = {
             ))}
           </ul>
         ) : (
-          <p class="evidence-empty">Aucune institution primaire du registre l0g détectée automatiquement.</p>
+          <p class="evidence-empty">{t('Aucune institution primaire du registre l0g détectée automatiquement.', 'The scan did not identify an institution in the l0g registry.')}</p>
         )}
       </section>
 
       <section class="evidence-panel">
-        <h3 class="evidence-h">Sources secondaires</h3>
+        <h3 class="evidence-h">{t('Sources secondaires', 'Secondary sources')}</h3>
         {secondaryShown.length > 0 ? (
           <ul class="evidence-list">
             {secondaryShown.map((link) => (
               <li>
                 <a href={link.href} target="_blank" rel="noopener">{link.host ?? link.label}</a>
                 <span>{linkLabel(link)}</span>
-                {link.dateLabel && <time datetime={link.dateIso}>{link.dateLabel}</time>}
+                {link.dateLabel && <time datetime={link.dateIso}>{dateLabel(link.dateLabel)}</time>}
               </li>
             ))}
           </ul>
         ) : (
-          <p class="evidence-empty">Pas de source secondaire externe isolée.</p>
+          <p class="evidence-empty">{t('Pas de source secondaire externe isolée.', 'No additional external source identified.')}</p>
         )}
       </section>
 
       <section class="evidence-panel">
-        <h3 class="evidence-h">Données internes</h3>
+        <h3 class="evidence-h">{t('Données internes', 'Data and dashboards')}</h3>
         {dataShown.length > 0 ? (
           <ul class="evidence-list">
             {dataShown.map((link) => (
               <li>
                 <a href={link.href}>{linkLabel(link)}</a>
-                <span>{link.kind}</span>
-                {link.dateLabel && <time datetime={link.dateIso}>{link.dateLabel}</time>}
+                <span>{kind(link.kind ?? '')}</span>
+                {link.dateLabel && <time datetime={link.dateIso}>{dateLabel(link.dateLabel)}</time>}
               </li>
             ))}
           </ul>
         ) : (
-          <p class="evidence-empty">Aucun dataset ou dashboard l0g lié explicitement.</p>
+          <p class="evidence-empty">{t('Aucun dataset ou dashboard l0g lié explicitement.', 'No links to l0g datasets or dashboards.')}</p>
         )}
       </section>
 
       <section class="evidence-panel">
-        <h3 class="evidence-h">Contexte l0g</h3>
+        <h3 class="evidence-h">{t('Contexte l0g', 'Related coverage')}</h3>
         {contextShown.length > 0 ? (
           <ul class="evidence-list">
             {contextShown.map((link) => (
               <li>
                 <a href={link.href}>{linkLabel(link)}</a>
-                <span>{link.kind}</span>
-                {link.dateLabel && <time datetime={link.dateIso}>{link.dateLabel}</time>}
+                <span>{kind(link.kind ?? '')}</span>
+                {link.dateLabel && <time datetime={link.dateIso}>{dateLabel(link.dateLabel)}</time>}
               </li>
             ))}
           </ul>
         ) : (
-          <p class="evidence-empty">Aucun renvoi interne de contexte détecté.</p>
+          <p class="evidence-empty">{t('Aucun renvoi interne de contexte détecté.', 'No related internal links found.')}</p>
         )}
       </section>
     </div>
+    {en && <p class="depth-note">Download the English <a href="/api/v1/en/claims.json">claim index</a> or <a href="/api/v1/en/evidence-graph.json">evidence graph</a> (JSON).</p>}
   </details>
 </aside>
 

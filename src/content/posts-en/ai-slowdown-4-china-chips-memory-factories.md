@@ -8,6 +8,7 @@ draft: false
 ogImage: "/illustrations/news/ia-chine-puces-usines-v1.jpg"
 sourceArticle: "ia-ralentissement-4-chine-puces-memoire-usines"
 sourceUpdatedDate: "2026-09-27T15:22:17+02:00"
+quickTake: {"fact": "Huawei unveiled Atlas 960E and CXMT announced production of G5 memory. Systems, mobile memory and high-bandwidth memory follow distinct industrial timelines.", "importance": "A usable alternative can give customers a choice before the supply chain becomes self-sufficient. Delivered performance and total cost determine its appeal.", "uncertainty": "The claims come from manufacturers. Volumes, yields and comparable costs still need verification. Both charts are illustrative."}
 ---
 
 <p class="edition-link"><a href="/en/publications/the-price-of-slowing-down/">Read all six parts in the free book The Price of Slowing Down (EPUB).</a></p>

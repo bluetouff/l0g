@@ -7,6 +7,7 @@ tags: ["recession", "economic indicators", "consumption", "employment", "united 
 draft: false
 sourceArticle: "strip-clubs-annoncent-ils-recessions"
 sourceUpdatedDate: 2026-08-02
+quickTake: {"fact": "A Texas study found that revenue at 123 clubs moved with several economic measures in 2005–2008. It did not establish that revenue fell before recessions.", "importance": "Turning an economic intuition into a leading indicator requires a stable, frequent series tested across cycles, including false positives.", "uncertainty": "l0g found no public national series on dancers’ tips. Even temporary employment has signalled weakness since 2022 without an ensuing NBER-dated recession."}
 ---
 
 *No, strip clubs do not possess a secret recession detector. The intuition behind the "Stripper Index" is nonetheless reasonable: optional leisure spending may fall as soon as customers feel poorer. A Texas study even confirms that club revenues moved with the local economy before and during the 2008 crisis. But no work we found shows that dancers' tips or club attendance consistently lead US recessions. The strongest signal in this odd selection comes from somewhere with far less neon: temporary staffing agencies.*

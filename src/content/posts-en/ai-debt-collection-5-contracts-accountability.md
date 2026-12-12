@@ -10,6 +10,7 @@ draft: false
 ogImage: /illustrations/news/ia-recouvrement-contrats-v1.jpg
 sourceArticle: ia-recouvrement-5-contrats-responsabilites
 sourceUpdatedDate: '2026-09-25T10:50:27+02:00'
+quickTake: {"fact": "Intrum describes different roles across services. Ophelos names some providers in its global notice but gives no complete chain for a French case.", "importance": "The contracts need checking against actual powers of control and recovery. Specific duties apply to some credit servicers.", "uncertainty": "Signed contracts, the recipients of an individual file and recovery test results were unavailable."}
 ---
 
 **AI is asking you to pay · Part 5**
