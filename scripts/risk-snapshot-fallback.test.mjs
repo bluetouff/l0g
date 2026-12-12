@@ -122,9 +122,22 @@ async function runSnapshot(t, { debt = { score: { current_stress: null } }, aggr
   const code = `
     import { readFileSync } from 'node:fs';
     const responses = JSON.parse(readFileSync(process.argv[1], 'utf8'));
-    globalThis.fetch = async (url) => {
+    globalThis.fetch = async (url, options) => {
+      if (options.redirect !== 'error') throw new Error('Unrestricted redirect');
       if (!Object.hasOwn(responses, url)) throw new Error('Unexpected test URL');
       if (responses[url] === null) throw new Error('Fixture provider unavailable');
+      if (typeof responses[url] === 'string') {
+        const bytes = Buffer.from(responses[url]);
+        let offset = 0;
+        return new Response(new ReadableStream({
+          pull(controller) {
+            if (offset >= bytes.length) return controller.close();
+            controller.enqueue(bytes.subarray(offset, offset + 65536));
+            offset += 65536;
+          },
+          cancel() { console.log('fixture stream cancelled'); },
+        }, { highWaterMark: 0 }));
+      }
       return Response.json(responses[url]);
     };
     await import(${JSON.stringify(updater)});
@@ -232,4 +245,46 @@ test('public operational metadata discards local provenance and keeps public con
   assert.equal(redacted.fallbackReason, 'Détail technique retiré de la publication.');
   assert.deepEqual(redacted.warnings, ['Série officielle différée.', 'Détail technique retiré de la publication.']);
   assert.equal(publicDiagnosticText('Lecture %2Fsrv%2Ffixture%2Finput'), redacted.fallbackReason);
+});
+
+test('the three public exports keep valid data and exclude unrecognized response fields', async (t) => {
+  const filingEvents = { version: 1, status: 'ok', events: [] };
+  const state = await runSnapshot(t, {
+    debt: availableDebt,
+    aggregateValue: { ...aggregate, extra: 'unexpected' },
+    confluenceValue: { ...confluence, filingEvents, extra: 'unexpected' },
+  });
+  assert.equal(state.result.status, 0, state.result.stderr);
+  assert.ok(state.risk.aggregateRetrievedAt);
+  assert.equal(state.snapshot.signal.value, 53);
+  assert.deepEqual(state.confluence.items, confluence.items);
+  assert.deepEqual(state.confluence.filingEvents, filingEvents);
+  assert.equal(Object.hasOwn(state.risk, 'extra'), false);
+  assert.equal(Object.hasOwn(state.confluence, 'extra'), false);
+});
+
+test('the decoded stream limit applies even without Content-Length', async (t) => {
+  const body = JSON.stringify({ ...confluence, sourceStatus: 'ok', fallbackUsed: false });
+  const limit = 2_000_000;
+  const exact = body + ' '.repeat(limit - Buffer.byteLength(body));
+  const ok = await runSnapshot(t, { confluenceValue: exact });
+  assert.equal(ok.confluence.sourceStatus, 'ok');
+  const over = await runSnapshot(t, { confluenceValue: exact + ' ' });
+  assert.equal(over.confluence.sourceStatus, 'fallback');
+  assert.match(over.result.stdout, /fixture stream cancelled/);
+  assert.match(over.confluence.fallbackReason, /volumineuse/);
+  assert.deepEqual(over.confluence.items, []);
+});
+
+test('invalid upstream documents fail closed without quoting response bytes', async (t) => {
+  const state = await runSnapshot(t, {
+    aggregateValue: { ...aggregate, nested: { constructor: 'unexpected' } },
+    debt: 'fixture-not-json',
+    confluenceValue: { ...confluence, extra: Array.from({ length: 40 }).reduce(v => [v], null) },
+  });
+  assertCoherentFallback(state);
+  assert.equal(state.risk.aggregateRetrievedAt, null);
+  assert.equal(state.confluence.sourceStatus, 'fallback');
+  assert.deepEqual(state.confluence.items, []);
+  assert.doesNotMatch(JSON.stringify(state), /fixture-not-json/);
 });

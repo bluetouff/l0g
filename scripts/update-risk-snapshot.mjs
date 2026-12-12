@@ -11,7 +11,7 @@ const MAX_REMOTE_BYTES = 2_000_000;
 
 function trustedUrl(value, expectedHost, label) {
   const parsed = new URL(value);
-  if (parsed.protocol !== 'https:' || parsed.hostname !== expectedHost || parsed.username || parsed.password) {
+  if (parsed.protocol !== 'https:' || parsed.hostname !== expectedHost || parsed.port || parsed.username || parsed.password) {
     throw new Error(`${label}: URL HTTPS ou hôte refusé`);
   }
   return parsed.href;
@@ -113,24 +113,63 @@ function compactIssue(issue) {
 async function fetchJson(url, label) {
   const response = await fetch(url, {
     signal: AbortSignal.timeout(15_000),
+    redirect: 'error',
     headers: {
       accept: 'application/json',
       'user-agent': 'l0g-risk-snapshot/2.0 (+https://l0g.fr/api/)',
     },
   });
-  if (!response.ok) {
-    throw new Error(`${label} indisponible: HTTP ${response.status}`);
-  }
   const declaredLength = Number(response.headers.get('content-length') || 0);
-  if (declaredLength > MAX_REMOTE_BYTES) throw new Error(`${label}: réponse trop volumineuse`);
-  const body = await response.text();
-  if (Buffer.byteLength(body, 'utf8') > MAX_REMOTE_BYTES) throw new Error(`${label}: réponse trop volumineuse`);
-  return JSON.parse(body);
+  if (!response.ok || declaredLength > MAX_REMOTE_BYTES) {
+    await response.body?.cancel();
+    if (!response.ok) throw new Error(`${label} indisponible: HTTP ${response.status}`);
+    throw new Error(`${label}: réponse trop volumineuse`);
+  }
+  if (!response.body) throw new Error(`${label}: réponse vide`);
+
+  // Content-Length may be absent or describe the compressed representation.
+  // Exiting the loop cancels the stream before reading any further chunks.
+  const bytes = new Uint8Array(MAX_REMOTE_BYTES);
+  let length = 0;
+  for await (const chunk of response.body) {
+    if (chunk.byteLength > MAX_REMOTE_BYTES - length) {
+      throw new Error(`${label}: réponse trop volumineuse`);
+    }
+    bytes.set(chunk, length);
+    length += chunk.byteLength;
+  }
+  let data;
+  try {
+    const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes.subarray(0, length));
+    data = JSON.parse(text);
+  } catch {
+    // Parser diagnostics may contain fragments of a private upstream response.
+    throw new Error(`${label}: réponse JSON invalide`);
+  }
+  if (!data || typeof data !== 'object' || Array.isArray(data)) {
+    throw new Error(`${label}: objet JSON attendu`);
+  }
+  validateTree(data);
+  return data;
+}
+
+function validateTree(value, depth = 0) {
+  if (depth > 32 || (typeof value === 'number' && !Number.isFinite(value))) {
+    throw new Error('Structure ou valeur numérique non prise en charge.');
+  }
+  if (!value || typeof value !== 'object') return;
+  for (const [key, child] of Object.entries(value)) {
+    if (key === '__proto__' || key === 'constructor' || key === 'prototype') {
+      throw new Error('Clé JSON réservée.');
+    }
+    validateTree(child, depth + 1);
+  }
 }
 
 function atomicJsonWrite(path, value) {
-  // Flux intentionnel : seuls deux producteurs HTTPS fixes alimentent des JSON
-  // bornés, parsés et publiés comme données, jamais comme code exécutable.
+  if (![RISK_PATH, DEBT_SNAPSHOT_PATH, CONFLUENCE_PATH].includes(path)) {
+    throw new Error('Destination de publication inconnue.');
+  }
   const temporary = `${path}.tmp-${process.pid}`;
   writeFileSync(temporary, `${JSON.stringify(publicOperationalData(value), null, 2)}\n`, { encoding: 'utf8', flag: 'wx' });
   renameSync(temporary, path);
@@ -246,7 +285,7 @@ function mergeAggregate(previous, aggregate) {
   });
   return {
     ...previous,
-    ...aggregate,
+    software: aggregate.software,
     schema: aggregate.schema || 'https://l0g.fr/schemas/risk-aggregate.json',
     version: aggregate.version || '1-legacy',
     generated: attemptedAt,
@@ -275,7 +314,14 @@ function confluenceContract(value) {
   if (!isoOrNull(value.lastAttemptAt) || !isoOrNull(value.lastSuccessAt)) {
     throw new Error('confluence: dates de santé absentes');
   }
-  return value;
+  // Only publish the fields of the producer's v2 contract.
+  const fields = [
+    'schema', 'version', 'generated', 'updated', 'retrievedAt', 'lastAttemptAt', 'lastSuccessAt',
+    'sourceStatus', 'qualityStatus', 'fallbackUsed', 'fallbackReason', 'staleAfter', 'ageSeconds',
+    'timelinessStatus', 'provenanceStatus', 'source', 'freshness', 'filingEvents', 'items',
+    'lastKnownCount', 'note',
+  ];
+  return Object.fromEntries(fields.filter(key => Object.hasOwn(value, key)).map(key => [key, value[key]]));
 }
 
 function confluenceFallback(previous, reason) {
