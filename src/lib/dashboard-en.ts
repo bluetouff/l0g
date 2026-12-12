@@ -1,7 +1,7 @@
 // The data endpoints retain their canonical URLs in both languages.
 export function englishDashboard(url: string) {
-  if (/^https:\/\/yct\.l0g\.fr\/?$/.test(url)) return 'https://yct.l0g.fr/en/';
-  return url.replace(/^https:\/\/(us|euro|energie|debt)\.l0g\.fr\/?$/, 'https://$1.l0g.fr/?lang=en');
+  if (/^https:\/\/(yct|euro)\.l0g\.fr\/?$/.test(url)) return new URL('/en/', url).href;
+  return url.replace(/^https:\/\/(us|energie|debt)\.l0g\.fr\/?$/, 'https://$1.l0g.fr/?lang=en');
 }
 
 const labels = new Map([
