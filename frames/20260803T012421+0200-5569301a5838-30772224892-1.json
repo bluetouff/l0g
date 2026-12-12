@@ -288,7 +288,7 @@
       "sourceStatus": "fallback",
       "qualityStatus": "degraded",
       "fallbackUsed": true,
-      "fallbackReason": "[Errno 13] Permission denied: '/opt/macro_dashboard/venv/bin/python'",
+      "fallbackReason": "Détail technique retiré de la publication.",
       "pointInTime": true,
       "backtestUsable": true,
       "limitations": [
@@ -368,9 +368,9 @@
         "sourceStatus": "fallback",
         "qualityStatus": "degraded",
         "fallbackUsed": true,
-        "fallbackReason": "[Errno 13] Permission denied: '/opt/macro_dashboard/venv/bin/python'",
+        "fallbackReason": "Détail technique retiré de la publication.",
         "warnings": [
-          "[Errno 13] Permission denied: '/opt/macro_dashboard/venv/bin/python'"
+          "Détail technique retiré de la publication."
         ],
         "coverageStatus": "partial",
         "coverage": {
@@ -1077,5 +1077,8 @@
     "La frame prouve les octets et métadonnées archivés, pas la vérité économique des modèles.",
     "Les claims restent canoniques en français ; les traductions pointent vers ces preuves sans duplication."
   ],
-  "frameHash": "e2e357bec949c54aca2b578bc0fe1f5bfa8d0e1102a1ff16f0ec8bd3011bb2ff"
+  "frameHash": "e2e357bec949c54aca2b578bc0fe1f5bfa8d0e1102a1ff16f0ec8bd3011bb2ff",
+  "redaction": {
+    "publicContentSha256": "dccd6b108bf3c11d4dcfa4b7e4681fdedb5c21c58f5aed0e0976bfda24ce7c48"
+  }
 }
