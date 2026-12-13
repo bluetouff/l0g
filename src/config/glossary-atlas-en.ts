@@ -479,7 +479,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/analysis/google-ozans-who-pays-for-the-infrastructure/',
     ...energySection, robots: 'noindex,follow',
     atlas: {
-      articles: [{ label: 'Google at Ozans: financing the infrastructure', href: '/en/analysis/google-ozans-who-pays-for-the-infrastructure/', detail: 'Connection assets shared 70/30, backup links and the scope of collective funding.', kind: 'article' }],
+      articles: [{ label: 'Google at Ozans: financing the infrastructure', href: '/en/analysis/google-ozans-who-pays-for-the-infrastructure/', detail: 'Connection assets shared 70/30, backup links and the scope of collective funding.', kind: 'article' }, { label: 'Who pays when French data centres book power they may never use?', href: '/en/analysis/france-data-centres-grid-capacity-cost/', kind: 'article' }],
       sources: [
         { label: 'Order of 30 November 2017, Article 1', href: 'https://www.legifrance.gouv.fr/loda/id/JORFTEXT000036128734', detail: 'A 30% allowance for connecting consumption facilities to public high-voltage HTB networks; current version checked on 6 November 2026.', kind: 'source' },
         { label: 'CRE, connection and access to the network', href: 'https://www.cre.fr/electricite/reseaux-delectricite/raccordement-et-acces-au-reseau.html', detail: 'Financial terms: partial tariff funding of connections, the applicant’s contribution and tariff funding of reinforcement.', kind: 'source' },
