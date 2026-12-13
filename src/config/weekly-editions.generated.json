@@ -7040,5 +7040,406 @@
       "windowStart": "2026-11-29T08:30:00+01:00",
       "windowEnd": "2026-12-06T08:30:00+01:00"
     }
+  },
+  {
+    "issue": 20,
+    "slug": "2026-12-13",
+    "publishedAt": "2026-12-13T08:30:00+01:00",
+    "title": "L’Hebdo du 13 décembre. Pourquoi le gaz peut manquer avant la fin des réserves",
+    "description": "Édition automatisée du 13 décembre : 23 analyses publiées, avec un focus construit uniquement à partir de métadonnées éditoriales déjà publiées.",
+    "analysis": {
+      "title": "Pourquoi le gaz peut manquer avant la fin des réserves",
+      "href": "/posts/gaz-europe-capacite-soutirage/",
+      "update": "De 80 % à 30 % de remplissage, le débit maximal chute de 80 % en Belgique et reste stable au Danemark."
+    },
+    "lead": "Dans les données de l’ACER, les stockages français peuvent livrer jusqu’à 2 247 GWh par jour à 80 % de remplissage et 1 543 GWh à 30 %.",
+    "number": {
+      "value": "23",
+      "label": "analyses publiées du 6 décembre à 08 h 30 au 13 décembre à 08 h 30",
+      "context": "Décompte automatique des articles publics non brouillons. Il ne mesure ni l’importance des sujets ni leur audience."
+    },
+    "mechanism": "Un fournisseur peut posséder assez de gaz pour finir l’hiver et devoir en racheter pour livrer ses clients le jour où la demande culmine.",
+    "test": "Le débit maximal dépend du site. Pour évaluer le risque local, il faut aussi connaître la demande du jour et les livraisons qui peuvent arriver à temps.",
+    "limits": [
+      "Le focus est le dernier article de la fenêtre possédant une fiche structurée ; ce choix ne constitue pas un classement d’importance.",
+      "L’édition réutilise uniquement des métadonnées éditoriales déjà publiées et n’ajoute aucun chiffre économique.",
+      "Le graphique mesure une cadence de publication, pas la portée économique des sujets."
+    ],
+    "chart": {
+      "title": "23 analyses publiées en sept jours",
+      "subtitle": "du 6 décembre à 08 h 30 au 13 décembre à 08 h 30, heure de Paris.",
+      "note": "Le graphique compte les publications. Il ne classe ni les sujets ni leur importance.",
+      "observationDate": "2026-12-13",
+      "sourceLabel": "l0g.fr, métadonnées éditoriales publiques",
+      "sourceUrl": "https://l0g.fr/",
+      "csvValueColumn": "published_analyses",
+      "calloutLabel": "LA SEMAINE EN CHIFFRES",
+      "points": [
+        {
+          "label": "dim 06/12",
+          "shortLabel": "dim 06/12",
+          "value": 4,
+          "valueLabel": "4",
+          "nature": "analyses publiées",
+          "scope": "2026-12-06",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "lun 07/12",
+          "shortLabel": "lun 07/12",
+          "value": 1,
+          "valueLabel": "1",
+          "nature": "analyse publiée",
+          "scope": "2026-12-07",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "mar 08/12",
+          "shortLabel": "mar 08/12",
+          "value": 1,
+          "valueLabel": "1",
+          "nature": "analyse publiée",
+          "scope": "2026-12-08",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "mer 09/12",
+          "shortLabel": "mer 09/12",
+          "value": 3,
+          "valueLabel": "3",
+          "nature": "analyses publiées",
+          "scope": "2026-12-09",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "jeu 10/12",
+          "shortLabel": "jeu 10/12",
+          "value": 7,
+          "valueLabel": "7",
+          "nature": "analyses publiées",
+          "scope": "2026-12-10",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "ven 11/12",
+          "shortLabel": "ven 11/12",
+          "value": 4,
+          "valueLabel": "4",
+          "nature": "analyses publiées",
+          "scope": "2026-12-11",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "sam 12/12",
+          "shortLabel": "sam 12/12",
+          "value": 3,
+          "valueLabel": "3",
+          "nature": "analyses publiées",
+          "scope": "2026-12-12",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "dim 13/12",
+          "shortLabel": "dim 13/12",
+          "value": 0,
+          "valueLabel": "0",
+          "nature": "analyses publiées",
+          "scope": "2026-12-13",
+          "tone": "accent",
+          "additive": true
+        }
+      ]
+    },
+    "quote": "Dans les données de l’ACER, les stockages français peuvent livrer jusqu’à 2 247 GWh par jour à 80 % de remplissage et 1 543 GWh à 30 %.",
+    "linkedin": "23 analyses publiées sur l0g du 6 décembre à 08 h 30 au 13 décembre à 08 h 30.\n\nFocus structuré : Pourquoi le gaz peut manquer avant la fin des réserves.\n\nDans les données de l’ACER, les stockages français peuvent livrer jusqu’à 2 247 GWh par jour à 80 % de remplissage et 1 543 GWh à 30 %.\n\nPourquoi le lire : Un fournisseur peut posséder assez de gaz pour finir l’hiver et devoir en racheter pour livrer ses clients le jour où la demande culmine.\n\nLimite à garder : Le débit maximal dépend du site. Pour évaluer le risque local, il faut aussi connaître la demande du jour et les livraisons qui peuvent arriver à temps.\n\nÉdition, graphique de cadence, CSV et archives : https://l0g.fr/hebdo/2026-12-13/",
+    "threadX": [
+      "1/5 L’Hebdo l0g du 13 décembre compte 23 analyses publiées. Focus : Pourquoi le gaz peut manquer avant la fin des réserves.",
+      "2/5 Dans les données de l’ACER, les stockages français peuvent livrer jusqu’à 2 247 GWh par jour à 80 % de remplissage et 1 543 GWh à 30 %.",
+      "3/5 Pourquoi le lire : Un fournisseur peut posséder assez de gaz pour finir l’hiver et devoir en racheter pour livrer ses clients le jour où la demande culmine.",
+      "4/5 Limite : Le débit maximal dépend du site. Pour évaluer le risque local, il faut aussi connaître la demande du jour et les livraisons qui peuvent arriver à temps.",
+      "5/5 Édition, graphique, CSV et analyses : https://l0g.fr/hebdo/2026-12-13/"
+    ],
+    "sources": [
+      {
+        "label": "Pourquoi le gaz peut manquer avant la fin des réserves",
+        "href": "/posts/gaz-europe-capacite-soutirage/",
+        "role": "Analyse publiée le 12 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia au Sénat, les dons du PAC d’Anthropic et l’avenir de Jensen Huang",
+        "href": "/posts/nvidia-huang-anthropic-financement-senat/",
+        "role": "Analyse publiée le 12 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Qui fixe le prix de la dette japonaise ?",
+        "href": "/posts/japon-prix-dette/",
+        "role": "Analyse publiée le 12 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Le Trésor américain rachète six milliards de dollars de dette à rabais",
+        "href": "/posts/tresor-americain-rachats-obligations-liquidite/",
+        "role": "Analyse publiée le 11 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Chez DWS, sortir d’un fonds immobilier peut prendre un an de plus",
+        "href": "/posts/fonds-immobiliers-europe-liquidite-contagion/",
+        "role": "Analyse publiée le 11 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Le Brésil emprunte en yuans et compte encaisser des dollars",
+        "href": "/posts/yuan-obligations-panda-dollar/",
+        "role": "Analyse publiée le 11 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "La dette de l’IA s’installe dans les portefeuilles européens",
+        "href": "/posts/dette-ia-portefeuilles-obligataires-europe/",
+        "role": "Analyse publiée le 11 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia veut garder la propriété de ses serveurs Vera Rubin chez les clouds régionaux",
+        "href": "/posts/nvidia-livraisons-taiwan-controle-export/",
+        "role": "Analyse publiée le 10 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "La Fed relève ses taux et Warsh veut revoir le dot plot",
+        "href": "/posts/fed-warsh-dot-plot-communication-taux/",
+        "role": "Analyse publiée le 10 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nscale freine le chantier d’Anthropic à Monarch",
+        "href": "/posts/nvidia-nscale-monarch-anthropic/",
+        "role": "Analyse publiée le 10 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Batteries européennes, la dépendance au graphite se joue avant l’assemblage",
+        "href": "/posts/mine-batterie-graphite-dependance/",
+        "role": "Analyse publiée le 10 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Les ados australiens restent sur les réseaux malgré la limite des 16 ans",
+        "href": "/posts/australie-reseaux-sociaux-mineurs-evaluation/",
+        "role": "Analyse publiée le 10 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "La Fed relève ses taux. Qui prête encore à l’IA ?",
+        "href": "/posts/fed-credit-ia-coreweave-oracle/",
+        "role": "Analyse publiée le 10 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Les 300 millions de TikTok détournés vers les chantiers de Trump",
+        "href": "/posts/tiktok-trump-detournement-300-millions/",
+        "role": "Analyse publiée le 10 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Changer les serrures d’Internet",
+        "href": "/posts/changer-serrures-internet-migration-cryptographique/",
+        "role": "Analyse publiée le 9 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Un loyer plafonné, un bail à décrocher",
+        "href": "/posts/encadrement-loyers-ville-habitable/",
+        "role": "Analyse publiée le 9 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Jensen Huang sous serment, Megaspeed dans l’acte d’accusation",
+        "href": "/posts/nvidia-huang-senat-megaspeed/",
+        "role": "Analyse publiée le 9 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "À trois heures du matin, combien d’actions à ce prix ?",
+        "href": "/posts/trading-nocturne-actions-prix-liquidite/",
+        "role": "Analyse publiée le 8 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Chez Meta, les escrocs achètent leur audience",
+        "href": "/posts/meta-publicites-frauduleuses/",
+        "role": "Analyse publiée le 7 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Le yuan a aussi ses banquiers occidentaux",
+        "href": "/posts/yuan-bnp-citi-paiements-cips/",
+        "role": "Analyse publiée le 6 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "L’IA sur le compte d’un autre",
+        "href": "/posts/ia-acces-voles-faux-revendeurs/",
+        "role": "Analyse publiée le 6 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Ormuz, le pétrole change de navire",
+        "href": "/posts/ormuz-petrole-navettes-transbordements/",
+        "role": "Analyse publiée le 6 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Uber, DoorDash et le prix d’un refus",
+        "href": "/posts/remuneration-algorithmique-prix-du-travail/",
+        "role": "Analyse publiée le 6 décembre 2026 ; sources, méthode et limites dans le dossier."
+      }
+    ],
+    "sourcesEyebrow": "// analyses et leurs sources",
+    "includedAnalyses": [
+      {
+        "title": "Pourquoi le gaz peut manquer avant la fin des réserves",
+        "href": "/posts/gaz-europe-capacite-soutirage/",
+        "publishedAt": "2026-12-12T16:04:00.000Z"
+      },
+      {
+        "title": "Nvidia au Sénat, les dons du PAC d’Anthropic et l’avenir de Jensen Huang",
+        "href": "/posts/nvidia-huang-anthropic-financement-senat/",
+        "publishedAt": "2026-12-12T11:43:33.000Z"
+      },
+      {
+        "title": "Qui fixe le prix de la dette japonaise ?",
+        "href": "/posts/japon-prix-dette/",
+        "publishedAt": "2026-12-12T08:49:00.000Z"
+      },
+      {
+        "title": "Le Trésor américain rachète six milliards de dollars de dette à rabais",
+        "href": "/posts/tresor-americain-rachats-obligations-liquidite/",
+        "publishedAt": "2026-12-11T16:05:52.000Z"
+      },
+      {
+        "title": "Chez DWS, sortir d’un fonds immobilier peut prendre un an de plus",
+        "href": "/posts/fonds-immobiliers-europe-liquidite-contagion/",
+        "publishedAt": "2026-12-11T13:40:42.000Z"
+      },
+      {
+        "title": "Le Brésil emprunte en yuans et compte encaisser des dollars",
+        "href": "/posts/yuan-obligations-panda-dollar/",
+        "publishedAt": "2026-12-11T11:48:39.000Z"
+      },
+      {
+        "title": "La dette de l’IA s’installe dans les portefeuilles européens",
+        "href": "/posts/dette-ia-portefeuilles-obligataires-europe/",
+        "publishedAt": "2026-12-11T11:01:51.000Z"
+      },
+      {
+        "title": "Nvidia veut garder la propriété de ses serveurs Vera Rubin chez les clouds régionaux",
+        "href": "/posts/nvidia-livraisons-taiwan-controle-export/",
+        "publishedAt": "2026-12-10T22:10:50.000Z"
+      },
+      {
+        "title": "La Fed relève ses taux et Warsh veut revoir le dot plot",
+        "href": "/posts/fed-warsh-dot-plot-communication-taux/",
+        "publishedAt": "2026-12-10T12:03:54.000Z"
+      },
+      {
+        "title": "Nscale freine le chantier d’Anthropic à Monarch",
+        "href": "/posts/nvidia-nscale-monarch-anthropic/",
+        "publishedAt": "2026-12-10T11:09:54.000Z"
+      },
+      {
+        "title": "Batteries européennes, la dépendance au graphite se joue avant l’assemblage",
+        "href": "/posts/mine-batterie-graphite-dependance/",
+        "publishedAt": "2026-12-10T10:12:33.000Z"
+      },
+      {
+        "title": "Les ados australiens restent sur les réseaux malgré la limite des 16 ans",
+        "href": "/posts/australie-reseaux-sociaux-mineurs-evaluation/",
+        "publishedAt": "2026-12-10T09:39:02.000Z"
+      },
+      {
+        "title": "La Fed relève ses taux. Qui prête encore à l’IA ?",
+        "href": "/posts/fed-credit-ia-coreweave-oracle/",
+        "publishedAt": "2026-12-10T07:46:25.000Z"
+      },
+      {
+        "title": "Les 300 millions de TikTok détournés vers les chantiers de Trump",
+        "href": "/posts/tiktok-trump-detournement-300-millions/",
+        "publishedAt": "2026-12-10T00:00:00.000Z"
+      },
+      {
+        "title": "Changer les serrures d’Internet",
+        "href": "/posts/changer-serrures-internet-migration-cryptographique/",
+        "publishedAt": "2026-12-09T14:01:37.000Z"
+      },
+      {
+        "title": "Un loyer plafonné, un bail à décrocher",
+        "href": "/posts/encadrement-loyers-ville-habitable/",
+        "publishedAt": "2026-12-09T11:17:53.000Z"
+      },
+      {
+        "title": "Jensen Huang sous serment, Megaspeed dans l’acte d’accusation",
+        "href": "/posts/nvidia-huang-senat-megaspeed/",
+        "publishedAt": "2026-12-09T09:40:01.000Z"
+      },
+      {
+        "title": "À trois heures du matin, combien d’actions à ce prix ?",
+        "href": "/posts/trading-nocturne-actions-prix-liquidite/",
+        "publishedAt": "2026-12-08T22:08:00.000Z"
+      },
+      {
+        "title": "Chez Meta, les escrocs achètent leur audience",
+        "href": "/posts/meta-publicites-frauduleuses/",
+        "publishedAt": "2026-12-07T15:04:00.000Z"
+      },
+      {
+        "title": "Le yuan a aussi ses banquiers occidentaux",
+        "href": "/posts/yuan-bnp-citi-paiements-cips/",
+        "publishedAt": "2026-12-06T18:23:00.000Z"
+      },
+      {
+        "title": "L’IA sur le compte d’un autre",
+        "href": "/posts/ia-acces-voles-faux-revendeurs/",
+        "publishedAt": "2026-12-06T16:32:00.000Z"
+      },
+      {
+        "title": "Ormuz, le pétrole change de navire",
+        "href": "/posts/ormuz-petrole-navettes-transbordements/",
+        "publishedAt": "2026-12-06T15:28:00.000Z"
+      },
+      {
+        "title": "Uber, DoorDash et le prix d’un refus",
+        "href": "/posts/remuneration-algorithmique-prix-du-travail/",
+        "publishedAt": "2026-12-06T12:09:00.000Z"
+      }
+    ],
+    "briefs": [
+      {
+        "title": "Pourquoi le gaz peut manquer avant la fin des réserves",
+        "href": "/posts/gaz-europe-capacite-soutirage/",
+        "topic": "analyse",
+        "fact": "Dans les données de l’ACER, les stockages français peuvent livrer jusqu’à 2 247 GWh par jour à 80 % de remplissage et 1 543 GWh à 30 %.",
+        "importance": "Un fournisseur peut posséder assez de gaz pour finir l’hiver et devoir en racheter pour livrer ses clients le jour où la demande culmine.",
+        "uncertainty": "Le débit maximal dépend du site. Pour évaluer le risque local, il faut aussi connaître la demande du jour et les livraisons qui peuvent arriver à temps."
+      },
+      {
+        "title": "Le Trésor américain rachète six milliards de dollars de dette à rabais",
+        "href": "/posts/tresor-americain-rachats-obligations-liquidite/",
+        "topic": "liquidité",
+        "fact": "Le 2 décembre, le Trésor a retenu 6 milliards de dollars de nominal sur 75,775 milliards d’offres de vente. Presque tout le rachat porte sur une obligation qui arrive à échéance en 2041.",
+        "importance": "Les rachats donnent aux investisseurs une occasion régulière de céder des titres anciens. D’autres opérations servent à lisser les paiements du Trésor.",
+        "uncertainty": "Le prix hors intérêts courus se calcule à partir des offres retenues. Le coût net pour le contribuable dépend du financement de remplacement."
+      },
+      {
+        "title": "La dette de l’IA s’installe dans les portefeuilles européens",
+        "href": "/posts/dette-ia-portefeuilles-obligataires-europe/",
+        "topic": "macro",
+        "fact": "Le 5 novembre 2026, Alphabet a levé 6 milliards d’euros en obligations, avec des échéances allant jusqu’en 2045.",
+        "importance": "Les grands groupes technologiques américains pèsent déjà près de 8 % du segment à plus de dix ans dans l’indice d’obligations d’entreprise en euros étudié par la BCE.",
+        "uncertainty": "Les portefeuilles se réorientent à la marge. Le surcoût éventuel pour les autres emprunteurs européens reste à mesurer."
+      },
+      {
+        "title": "Nscale freine le chantier d’Anthropic à Monarch",
+        "href": "/posts/nvidia-nscale-monarch-anthropic/",
+        "topic": "financement IA",
+        "fact": "Le 9 décembre, Nscale annonce une réduction progressive des travaux à Monarch, en Virginie-Occidentale, faute d’avoir réuni tout le financement.",
+        "importance": "Les paiements d’Anthropic commencent à mesure que les capacités sont livrées et acceptées. Nscale doit financer d’abord le chantier et les équipements.",
+        "uncertainty": "Le versement du milliard supplémentaire de Nvidia et la signature de la garantie évoquée pour un prêt relais restent à confirmer."
+      }
+    ],
+    "automation": {
+      "strategy": "published-metadata-v1",
+      "generatedAt": "2026-12-13T11:28:40.659Z",
+      "windowStart": "2026-12-06T08:30:00+01:00",
+      "windowEnd": "2026-12-13T08:30:00+01:00"
+    }
   }
 ]
