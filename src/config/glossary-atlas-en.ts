@@ -2156,6 +2156,17 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     }
   },
   {
+    slug: 'participant-autorise', sigle: 'Authorised participant', nom: 'Broker authorised to create or redeem baskets',
+    def: 'A firm under contract to create or redeem baskets of shares directly with an exchange-traded product. Settlement can involve assets or cash, depending on the product. Its trades can help bring share prices closer to the value of the underlying assets.',
+    guide: '/en/analysis/bitcoin-quantum-who-decides/', sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', robots: 'noindex,follow',
+    atlas: {
+      intuition: 'Individuals sell shares on the exchange. An authorised participant can also collect shares and return the basket to the fund.',
+      articles: [{ label: 'Bitcoin and the choice facing IBIT investors', href: '/en/analysis/bitcoin-quantum-who-decides/', kind: 'article' }],
+      sources: [{ label: 'iShares Bitcoin Trust ETF, third-quarter 2026 Form 10-Q', href: 'https://www.sec.gov/Archives/edgar/data/1980994/000143774926035539/ibit20260930_10q.htm', detail: 'IBIT creation and redemption terms.', kind: 'source' }],
+      related: ['etf', 'btc'],
+    },
+  },
+  {
     "slug": "etf",
     "sigle": "ETF",
     "nom": "Exchange-Traded Fund",
@@ -3079,7 +3090,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     def: 'Cryptographic constructions run on classical computers and designed to resist known quantum attacks. Signatures help verify the origin and integrity of messages; key encapsulation mechanisms establish shared secrets. Deployment concerns the protocols, software and equipment using those mechanisms. Bitcoin is one migration case, involving protocol rules and existing outputs.',
     atlas: {
       intuition: 'A standardised primitive becomes part of a protocol, compatible equipment and a migration path.',
-      articles: [{ label: 'Bitcoin’s quantum migration: the cost of changing keys', href: '/en/analysis/bitcoin-quantum-cost-changing-keys/', kind: 'article' }, { label: 'Quantum threat: Washington’s race to change its digital locks', href: '/en/analysis/america-digital-secrets-post-quantum-migration/', detail: 'Retained data, signatures, suppliers and migration of federal systems.', kind: 'article' }],
+      articles: [{ label: 'Bitcoin’s quantum upgrade and IBIT governance', href: '/en/analysis/bitcoin-quantum-who-decides/', kind: 'article' }, { label: 'Bitcoin’s quantum migration: the cost of changing keys', href: '/en/analysis/bitcoin-quantum-cost-changing-keys/', kind: 'article' }, { label: 'Quantum threat: Washington’s race to change its digital locks', href: '/en/analysis/america-digital-secrets-post-quantum-migration/', detail: 'Retained data, signatures, suppliers and migration of federal systems.', kind: 'article' }],
       sources: [{ label: 'NIST FIPS 204', href: 'https://csrc.nist.gov/pubs/fips/204/final', kind: 'source' }, { label: 'NIST FIPS 203', href: 'https://csrc.nist.gov/pubs/fips/203/final', kind: 'source' }],
       related: ['poids-de-transaction', 'btc', 'agilite-cryptographique'],
     },
