@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="792" viewBox="0 0 1120 792" role="img" aria-labelledby="titre detail" xml:lang="en"><title id="titre">How much of the loan has been repaid?</title><desc id="detail">Of $1,004.571m borrowed, $175.489m has been offset. Of the $829.082m left, $706.518m is classified as current.</desc>
+<defs>
+<linearGradient id="lg0"><stop stop-color="#5eead4" stop-opacity=".07"/><stop offset="1" stop-color="#5eead4" stop-opacity=".6"/></linearGradient><pattern id="diag0" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg1"><stop stop-color="#ffb849" stop-opacity=".07"/><stop offset="1" stop-color="#ffb849" stop-opacity=".6"/></linearGradient><pattern id="diag1" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg2"><stop stop-color="#93b9ff" stop-opacity=".07"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".6"/></linearGradient><pattern id="diag2" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg3"><stop stop-color="#ff5587" stop-opacity=".07"/><stop offset="1" stop-color="#ff5587" stop-opacity=".6"/></linearGradient><pattern id="diag3" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg4"><stop stop-color="#adb6c5" stop-opacity=".07"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".6"/></linearGradient><pattern id="diag4" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" stroke-width="1.25" opacity=".6"/></pattern>
+</defs>
+<rect x="0" y="0" width="1120" height="792" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="15" y="15" width="1090" height="762" rx="14" fill="none" stroke="#30343e" stroke-width="1.3" opacity="1"/>
+<text id="tx1" x="44" y="51" fill="#5eead4" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.85">l0g.fr</text>
+<text id="tx2" x="131" y="50" fill="#adb6c5" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">/   AI    /    DEBT</text>
+<text id="tx3" x="1076" y="50" fill="#5eead4" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">02   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-size="34" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.8">How much of the loan has been repaid?</text>
+<text id="tx5" x="44" y="129" fill="#adb6c5" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Cerebras   /   Principal and offsets in US$ millions   /   January to September 2026</text>
+<path d="M44 149L1076 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<rect x="44" y="177" width="16" height="16" rx="2" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx6" x="69" y="192" fill="#adb6c5" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Outstanding</text>
+<rect x="326" y="177" width="16" height="16" rx="2" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx7" x="351" y="192" fill="#adb6c5" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Offset this quarter</text>
+<rect x="684" y="177" width="16" height="16" rx="2" fill="#828da0" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx8" x="709" y="192" fill="#adb6c5" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Previously offset</text>
+<text id="tx9" x="44" y="258" fill="#f5f6f8" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">January</text>
+<rect x="181" y="233" width="714" height="36" rx="3" fill="#828da0" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="181" y="233" width="714.0" height="36" rx="3" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx10" x="1076" y="258" fill="#adb6c5" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">START</text>
+<text id="tx11" x="193" y="258" fill="#091115" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">1,004.571</text>
+<path d="M895.0 269L895.0 306" fill="none" stroke="#828da0" stroke-width="1" opacity="1" stroke-dasharray="3 4"/>
+<text id="tx12" x="44" y="331" fill="#f5f6f8" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Mar 31</text>
+<rect x="181" y="306" width="714" height="36" rx="3" fill="#828da0" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="181" y="306" width="698.6136589648715" height="36" rx="3" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="879.6136589648715" y="306" width="15.386341035128428" height="36" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx13" x="1076" y="331" fill="#ffb849" font-size="19" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="end" letter-spacing="0">−21.648</text>
+<text id="tx14" x="193" y="331" fill="#091115" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">982.923</text>
+<path d="M879.6136589648715 342L879.6136589648715 379" fill="none" stroke="#828da0" stroke-width="1" opacity="1" stroke-dasharray="3 4"/>
+<text id="tx15" x="44" y="404" fill="#f5f6f8" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Jun 30</text>
+<rect x="181" y="379" width="714" height="36" rx="3" fill="#828da0" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="181" y="379" width="652.6429849159492" height="36" rx="3" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="833.6429849159492" y="379" width="45.970674048922376" height="36" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx16" x="1076" y="404" fill="#ffb849" font-size="19" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="end" letter-spacing="0">−64.679</text>
+<text id="tx17" x="193" y="404" fill="#091115" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">918.244</text>
+<path d="M833.6429849159492 415L833.6429849159492 452" fill="none" stroke="#828da0" stroke-width="1" opacity="1" stroke-dasharray="3 4"/>
+<text id="tx18" x="44" y="477" fill="#f5f6f8" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Sep 30</text>
+<rect x="181" y="452" width="714" height="36" rx="3" fill="#828da0" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="181" y="452" width="589.2709903033235" height="36" rx="3" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="770.2709903033235" y="452" width="63.37199461262569" height="36" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx19" x="1076" y="477" fill="#ffb849" font-size="19" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="end" letter-spacing="0">−89.162</text>
+<text id="tx20" x="193" y="477" fill="#091115" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">829.082</text>
+<path d="M181 488L44 559H1076L770.2709903033235 488Z" fill="url(#lg0)" stroke="none" stroke-width="0" opacity="0.25" />
+<path d="M181 488L44 559" fill="none" stroke="#5eead4" stroke-width="1.1" opacity="0.68" stroke-dasharray="4 4"/>
+<path d="M770.2709903033235 488L1076 559" fill="none" stroke="#5eead4" stroke-width="1.1" opacity="0.68" stroke-dasharray="4 4"/>
+<text id="tx21" x="554" y="536" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="-0.3">September 30 balance  ·  split by maturity</text>
+<rect x="44" y="560" width="879.4384343165091" height="47" rx="3" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="923.4384343165091" y="560" width="152.56156568349093" height="47" rx="3" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx22" x="61" y="591" fill="#091115" font-size="22" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="0">706.518</text>
+<text id="tx23" x="1062" y="591" fill="#091115" font-size="21" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="0">122.564</text>
+<text id="tx24" x="44" y="640" fill="#5eead4" font-size="20" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Current  ·  85.2%</text>
+<text id="tx25" x="1076" y="640" fill="#93b9ff" font-size="20" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="end" letter-spacing="0">Non-current  ·  14.8%</text>
+<path d="M44 709L1076 709" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx26" x="44" y="737" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Sources · Cerebras, March, June and September 2026 Forms 10-Q, Note 10 [S04, S05, S01].</text>
+<text id="tx27" x="44" y="761" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">l0g calculations. The lower bar rescales the outstanding balance. A limit on certain credits is redacted.</text>
+</svg>

@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="804" viewBox="0 0 1120 804" role="img" aria-labelledby="titre detail" xml:lang="fr"><title id="titre">Le milliard circule une fois, la dette baisse ensuite</title><desc id="detail">Le prêt finance les dépenses autorisées de Cerebras. Si une facture de 100 $ est entièrement imputée, le capital baisse de 100 $ sans nouvel encaissement.</desc>
+<defs>
+<linearGradient id="lg0"><stop stop-color="#5eead4" stop-opacity=".07"/><stop offset="1" stop-color="#5eead4" stop-opacity=".6"/></linearGradient><pattern id="diag0" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg1"><stop stop-color="#ffb849" stop-opacity=".07"/><stop offset="1" stop-color="#ffb849" stop-opacity=".6"/></linearGradient><pattern id="diag1" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg2"><stop stop-color="#93b9ff" stop-opacity=".07"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".6"/></linearGradient><pattern id="diag2" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg3"><stop stop-color="#ff5587" stop-opacity=".07"/><stop offset="1" stop-color="#ff5587" stop-opacity=".6"/></linearGradient><pattern id="diag3" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg4"><stop stop-color="#adb6c5" stop-opacity=".07"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".6"/></linearGradient><pattern id="diag4" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" stroke-width="1.25" opacity=".6"/></pattern>
+</defs>
+<rect x="0" y="0" width="1120" height="804" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="15" y="15" width="1090" height="774" rx="14" fill="none" stroke="#30343e" stroke-width="1.3" opacity="1"/>
+<text id="tx1" x="44" y="51" fill="#5eead4" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.85">l0g.fr</text>
+<text id="tx2" x="131" y="50" fill="#adb6c5" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">/   IA        /    CONTRAT</text>
+<text id="tx3" x="1076" y="50" fill="#5eead4" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">01   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-size="34" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.8">Le milliard circule une fois, la dette baisse ensuite</text>
+<text id="tx5" x="44" y="129" fill="#adb6c5" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">OpenAI et Cerebras   /   Du financement de janvier 2026 au règlement d’une facture</text>
+<path d="M44 149L1076 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx6" x="44" y="188" fill="#5eead4" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="start" letter-spacing="0">01   LE VIREMENT  /  JANVIER 2026</text>
+<rect x="44" y="218" width="234" height="146" rx="10" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<rect x="406" y="218" width="294" height="146" rx="10" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<rect x="828" y="218" width="248" height="146" rx="10" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<rect x="130" y="247" width="50" height="31" rx="4" fill="#13161c" stroke="#5eead4" stroke-width="1.3" opacity="1"/>
+<rect x="136" y="243" width="50" height="31" rx="4" fill="#13161c" stroke="#5eead4" stroke-width="1.3" opacity="1"/>
+<rect x="142" y="239" width="50" height="31" rx="4" fill="#13161c" stroke="#5eead4" stroke-width="1.3" opacity="1"/>
+<circle cx="167" cy="255" r="8" fill="none" stroke="#5eead4" stroke-width="1.8" opacity="1"/>
+<text id="tx7" x="161" y="309" fill="#f5f6f8" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="-0.3">OpenAI</text>
+<text id="tx8" x="161" y="336" fill="#adb6c5" font-size="16" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="-0.3">Prêteur</text>
+<rect x="530" y="250" width="46" height="29" rx="5" fill="none" stroke="#5eead4" stroke-width="1.7" opacity="1"/>
+<path d="M540 250v-6a13 13 0 0 1 26 0v6" fill="none" stroke="#5eead4" stroke-width="2.4" opacity="1" />
+<circle cx="553" cy="262" r="3" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M553 262L553 270" fill="none" stroke="#5eead4" stroke-width="2" opacity="1" />
+<text id="tx9" x="553" y="309" fill="#f5f6f8" font-size="21" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="-0.3">Compte de Cerebras</text>
+<text id="tx10" x="553" y="336" fill="#adb6c5" font-size="16" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="-0.3">Fonds affectés</text>
+<rect x="930" y="233" width="44" height="44" rx="8" fill="#13161c" stroke="#5eead4" stroke-width="1.4" opacity="1"/>
+<rect x="942.276" y="237.18" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="946.324" y="237.18" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="950.372" y="237.18" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="954.42" y="237.18" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="958.468" y="237.18" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="938.228" y="241.228" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="942.276" y="241.228" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="946.324" y="241.228" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="950.372" y="241.228" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="954.42" y="241.228" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="958.468" y="241.228" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="962.516" y="241.228" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="934.18" y="245.276" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="938.228" y="245.276" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="942.276" y="245.276" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="946.324" y="245.276" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="950.372" y="245.276" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="954.42" y="245.276" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="958.468" y="245.276" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="962.516" y="245.276" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="966.564" y="245.276" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="934.18" y="249.324" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="938.228" y="249.324" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="942.276" y="249.324" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="946.324" y="249.324" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="950.372" y="249.324" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="954.42" y="249.324" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="958.468" y="249.324" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="962.516" y="249.324" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="966.564" y="249.324" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="934.18" y="253.372" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="938.228" y="253.372" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="942.276" y="253.372" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="946.324" y="253.372" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="950.372" y="253.372" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="954.42" y="253.372" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="958.468" y="253.372" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="962.516" y="253.372" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="966.564" y="253.372" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="934.18" y="257.42" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="938.228" y="257.42" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="942.276" y="257.42" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="946.324" y="257.42" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="950.372" y="257.42" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="954.42" y="257.42" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="958.468" y="257.42" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="962.516" y="257.42" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="966.564" y="257.42" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="934.18" y="261.468" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="938.228" y="261.468" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="942.276" y="261.468" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="946.324" y="261.468" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="950.372" y="261.468" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="954.42" y="261.468" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="958.468" y="261.468" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="962.516" y="261.468" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="966.564" y="261.468" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="938.228" y="265.516" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="942.276" y="265.516" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.5900000000000001"/>
+<rect x="946.324" y="265.516" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="950.372" y="265.516" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="954.42" y="265.516" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="958.468" y="265.516" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="962.516" y="265.516" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<rect x="942.276" y="269.564" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.7"/>
+<rect x="946.324" y="269.564" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.81"/>
+<rect x="950.372" y="269.564" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="954.42" y="269.564" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.37"/>
+<rect x="958.468" y="269.564" width="3.2119999999999997" height="3.2119999999999997" rx="1" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.48"/>
+<path d="M937.3333333333334 233L937.3333333333334 227" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<path d="M937.3333333333334 277L937.3333333333334 283" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<path d="M944.6666666666666 233L944.6666666666666 227" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<path d="M944.6666666666666 277L944.6666666666666 283" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<path d="M952.0 233L952.0 227" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<path d="M952.0 277L952.0 283" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<path d="M959.3333333333334 233L959.3333333333334 227" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<path d="M959.3333333333334 277L959.3333333333334 283" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<path d="M966.6666666666666 233L966.6666666666666 227" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<path d="M966.6666666666666 277L966.6666666666666 283" fill="none" stroke="#5eead4" stroke-width="1" opacity="1" />
+<text id="tx11" x="952" y="309" fill="#f5f6f8" font-size="21" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="-0.3">Infrastructure</text>
+<text id="tx12" x="952" y="336" fill="#adb6c5" font-size="16" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="-0.3">Dépenses autorisées</text>
+<path d="M286 288L397 288" fill="none" stroke="#5eead4" stroke-width="2" opacity="1" />
+<path d="M397 288l-13.2 -8.0l-0.0 16.0Z" fill="#5eead4" stroke="#5eead4" stroke-width="1" opacity="1" />
+<text id="tx13" x="340" y="270" fill="#5eead4" font-size="16" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="-0.3">Prêt</text>
+<path d="M708 288L819 288" fill="none" stroke="#5eead4" stroke-width="2" opacity="1" />
+<path d="M819 288l-13.2 -8.0l-0.0 16.0Z" fill="#5eead4" stroke="#5eead4" stroke-width="1" opacity="1" />
+<text id="tx14" x="762" y="270" fill="#5eead4" font-size="16" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="-0.3">Achats</text>
+<text id="tx15" x="44" y="404" fill="#adb6c5" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Capital initial   </text>
+<text id="tx16" x="252" y="404" fill="#5eead4" font-size="27" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">1 004 571 259 $</text>
+<path d="M44 433L1076 433" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx17" x="44" y="472" fill="#ffb849" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="start" letter-spacing="0">02   LE RÈGLEMENT  /  EXEMPLE SIMPLIFIÉ</text>
+<rect x="44" y="497" width="302" height="167" rx="10" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<path d="M68 522h27.36l10.64 10.64v37.24h-38Z" fill="#13161c" stroke="#ffb849" stroke-width="1.8" opacity="1" />
+<path d="M95.36 522v10.64h10.64" fill="none" stroke="#ffb849" stroke-width="1.6" opacity="1" />
+<path d="M74.08 540.24L99.16 540.24" fill="none" stroke="#ffb849" stroke-width="2" opacity="1" />
+<path d="M74.08 548.6L99.16 548.6" fill="none" stroke="#ffb849" stroke-width="2" opacity="1" />
+<path d="M74.08 556.96L91.56 556.96" fill="none" stroke="#ffb849" stroke-width="2" opacity="1" />
+<text id="tx18" x="127" y="557" fill="#ffb849" font-size="34" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">100 $</text>
+<text id="tx19" x="68" y="606" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Facture de Cerebras</text>
+<text id="tx20" x="68" y="632" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">entièrement imputable</text>
+<path d="M346 581L388 581" fill="none" stroke="#ffb849" stroke-width="2" opacity="1" />
+<path d="M388 581V547Q388 534 401 534H419" fill="none" stroke="#ffb849" stroke-width="2" opacity="1" />
+<path d="M388 581V614Q388 627 401 627H419" fill="none" stroke="#5eead4" stroke-width="2" opacity="1" />
+<path d="M417 534L439 534" fill="none" stroke="#ffb849" stroke-width="2" opacity="1" />
+<path d="M439 534l-11.549999999999999 -7.0l-0.0 14.0Z" fill="#ffb849" stroke="#ffb849" stroke-width="1" opacity="1" />
+<path d="M417 627L439 627" fill="none" stroke="#5eead4" stroke-width="2" opacity="1" />
+<path d="M439 627l-11.549999999999999 -7.0l-0.0 14.0Z" fill="#5eead4" stroke="#5eead4" stroke-width="1" opacity="1" />
+<circle cx="388" cy="581" r="5" fill="#ffb849" stroke="#0c0d10" stroke-width="1.3" opacity="1"/>
+<rect x="446" y="497" width="630" height="74" rx="10" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx21" x="468" y="542" fill="#f5f6f8" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Capital que doit Cerebras</text>
+<text id="tx22" x="1050" y="545" fill="#ffb849" font-size="30" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">−100 $</text>
+<rect x="446" y="590" width="630" height="74" rx="10" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx23" x="468" y="635" fill="#f5f6f8" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Argent frais reçu par Cerebras</text>
+<text id="tx24" x="1050" y="638" fill="#5eead4" font-size="30" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">0 $</text>
+<path d="M44 721L1076 721" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx25" x="44" y="749" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Sources · Cerebras, contrat § 7.f et acte §§ 1–4 [S02, S03], 10-Q, note 10 [S01].</text>
+<text id="tx26" x="44" y="773" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Dollars américains. Exemple hors intérêts. Les conditions tarifaires détaillées sont occultées.</text>
+</svg>

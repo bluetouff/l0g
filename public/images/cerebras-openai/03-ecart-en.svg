@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="820" viewBox="0 0 1120 820" role="img" aria-labelledby="titre detail" xml:lang="en"><title id="titre">Billings and revenue move at different speeds</title><desc id="detail">Q3 offsets were $89.162m against $72.4m in sales. Published Q1 and Q2 revenue adds to $73.7m versus $74.4m for the half.</desc>
+<defs>
+<linearGradient id="lg0"><stop stop-color="#5eead4" stop-opacity=".07"/><stop offset="1" stop-color="#5eead4" stop-opacity=".6"/></linearGradient><pattern id="diag0" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg1"><stop stop-color="#ffb849" stop-opacity=".07"/><stop offset="1" stop-color="#ffb849" stop-opacity=".6"/></linearGradient><pattern id="diag1" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg2"><stop stop-color="#93b9ff" stop-opacity=".07"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".6"/></linearGradient><pattern id="diag2" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg3"><stop stop-color="#ff5587" stop-opacity=".07"/><stop offset="1" stop-color="#ff5587" stop-opacity=".6"/></linearGradient><pattern id="diag3" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg4"><stop stop-color="#adb6c5" stop-opacity=".07"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".6"/></linearGradient><pattern id="diag4" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" stroke-width="1.25" opacity=".6"/></pattern>
+</defs>
+<rect x="0" y="0" width="1120" height="820" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="15" y="15" width="1090" height="790" rx="14" fill="none" stroke="#30343e" stroke-width="1.3" opacity="1"/>
+<text id="tx1" x="44" y="51" fill="#5eead4" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.85">l0g.fr</text>
+<text id="tx2" x="131" y="50" fill="#adb6c5" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">/   AI    /    CROSS-CHECK</text>
+<text id="tx3" x="1076" y="50" fill="#5eead4" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">03   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-size="34" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.8">Billings and revenue move at different speeds</text>
+<text id="tx5" x="44" y="129" fill="#adb6c5" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">OpenAI agreement   /   Quarterly amounts in US$ millions   /   2026</text>
+<path d="M44 149L1076 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<rect x="44" y="176" width="15" height="15" rx="2" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx6" x="69" y="190" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Billings credited to principal</text>
+<rect x="565" y="176" width="15" height="15" rx="2" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx7" x="590" y="190" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Reported OpenAI revenue</text>
+<path d="M135 229L135 468" fill="none" stroke="#30343e" stroke-width="1" opacity="1" stroke-dasharray="2 5"/>
+<text id="tx8" x="135" y="219" fill="#adb6c5" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">0</text>
+<path d="M299 229L299 468" fill="none" stroke="#30343e" stroke-width="1" opacity="1" stroke-dasharray="2 5"/>
+<text id="tx9" x="299" y="219" fill="#adb6c5" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">20</text>
+<path d="M463 229L463 468" fill="none" stroke="#30343e" stroke-width="1" opacity="1" stroke-dasharray="2 5"/>
+<text id="tx10" x="463" y="219" fill="#adb6c5" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">40</text>
+<path d="M627 229L627 468" fill="none" stroke="#30343e" stroke-width="1" opacity="1" stroke-dasharray="2 5"/>
+<text id="tx11" x="627" y="219" fill="#adb6c5" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">60</text>
+<path d="M791 229L791 468" fill="none" stroke="#30343e" stroke-width="1" opacity="1" stroke-dasharray="2 5"/>
+<text id="tx12" x="791" y="219" fill="#adb6c5" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">80</text>
+<path d="M955 229L955 468" fill="none" stroke="#30343e" stroke-width="1" opacity="1" stroke-dasharray="2 5"/>
+<text id="tx13" x="955" y="219" fill="#adb6c5" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">100</text>
+<text id="tx14" x="49" y="276" fill="#f5f6f8" font-size="22" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">Q1</text>
+<rect x="135" y="240" width="177.51359999999997" height="23" rx="2" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx15" x="322.5136" y="259" fill="#ffb849" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">21.648</text>
+<rect x="135" y="271" width="138.57999999999998" height="23" rx="2" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx16" x="283.58" y="290" fill="#93b9ff" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">16.9</text>
+<text id="tx17" x="49" y="357" fill="#f5f6f8" font-size="22" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">Q2</text>
+<rect x="135" y="321" width="530.3678" height="23" rx="2" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx18" x="675.3678" y="340" fill="#ffb849" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">64.679</text>
+<rect x="135" y="352" width="465.75999999999993" height="23" rx="2" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx19" x="610.76" y="371" fill="#93b9ff" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">56.8</text>
+<text id="tx20" x="49" y="438" fill="#f5f6f8" font-size="22" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">Q3</text>
+<rect x="135" y="402" width="731.1283999999999" height="23" rx="2" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx21" x="876.1283999999999" y="421" fill="#ffb849" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">89.162</text>
+<rect x="135" y="433" width="593.68" height="23" rx="2" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx22" x="738.68" y="452" fill="#93b9ff" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">72.4</text>
+<path d="M44 482L1076 482" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx23" x="44" y="519" fill="#93b9ff" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="start" letter-spacing="0">DETAIL  /  FIRST-HALF OPENAI REVENUE</text>
+<text id="tx24" x="44" y="564" fill="#adb6c5" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Q1 + Q2  /  16.9 + 56.8</text>
+<text id="tx25" x="44" y="612" fill="#93b9ff" font-size="41" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">73.7</text>
+<text id="tx26" x="384" y="564" fill="#adb6c5" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Reported half-year</text>
+<text id="tx27" x="384" y="612" fill="#f5f6f8" font-size="41" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">74.4</text>
+<text id="tx28" x="778" y="564" fill="#adb6c5" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Unexplained gap</text>
+<text id="tx29" x="778" y="612" fill="#ff5587" font-size="41" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">0.7</text>
+<path d="M340 539L340 625" fill="none" stroke="#30343e" stroke-width="1.3" opacity="1" />
+<path d="M727 539L727 625" fill="none" stroke="#30343e" stroke-width="1.3" opacity="1" />
+<rect x="44" y="647" width="1032" height="52" rx="6" fill="#13161c" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx30" x="61" y="680" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Maximum effect of rounding three figures to nearest</text>
+<text id="tx31" x="1055" y="680" fill="#ffb849" font-size="20" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="end" letter-spacing="0">$0.15m</text>
+<path d="M44 737L1076 737" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx32" x="44" y="765" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Sources · Cerebras, first three quarterly filings of 2026, Notes 2, 3 and 10 [S04, S05, S01]. l0g calculations.</text>
+<text id="tx33" x="44" y="789" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Bars measure different flows. The $0.7m gap concerns first-half sales only.</text>
+</svg>
