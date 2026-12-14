@@ -55,6 +55,12 @@ Where did the rest go? Mostly to people selling a different kind of share in the
 <figcaption style="font-size:.875rem;line-height:1.55">Widths show shares of net proceeds. Dividends came separately from the reserve. <a href="#source-S01">S01</a></figcaption>
 </figure>
 
+<aside aria-labelledby="strategy-update-2026-12-14" style="border:1px solid var(--color-line-strong);border-inline-start:3px solid var(--color-signal);border-radius:8px;padding:1rem 1.15rem;margin:1.75rem 0">
+<h2 id="strategy-update-2026-12-14" style="margin-top:0">December 14, 2026: Strategy raises its buyback cap</h2>
+<p>From December 7 to 13, Strategy raised <strong>$364.9 million net</strong> selling MSTR common shares. It used $307.2 million to buy back 3.34 million STRC shares, up from $292.7 million the previous week. Buybacks took a smaller share of the proceeds, though: <strong>84.2%, down from 91.6%</strong>. Of the rest, $23.8 million bought 500 bitcoin, the same number as the previous week, and $33.9 million went to cash.</p>
+<p>The board raised the cumulative buyback cap for preferred securities from $4 billion to $5 billion. Past buybacks count toward that cap, leaving $1.29 billion available under the program as of December 13. <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm">Strategy’s December 14, 2026 Form 8-K</a>.</p>
+</aside>
+
 ## The price of a place at the front of the line
 
 The appeal of buying those shares back becomes apparent when it comes time to pay dividends. An investor who holds STRC [preferred stock](/en/glossary/action-preferentielle/) gets paid ahead of a common shareholder. The same priority applies to claims on the company’s assets in a liquidation. That privilege could last a very long time. STRC has no maturity date. [S11](#source-S11) [S17](#source-S17)
