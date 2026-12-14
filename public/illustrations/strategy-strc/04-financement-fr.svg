@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="titre detail" xml:lang="fr"><title id="titre">Qui a payé les rachats de STRC ?</title><desc id="detail">834,3 M$ de rachats directement financés par MSTR représentent 65,7 % des fonds levés, mais 41,3 % de tous les rachats de STRC.</desc>
+<defs>
+<linearGradient id="l0"><stop stop-color="#5eead4" stop-opacity=".16"/><stop offset="1" stop-color="#5eead4" stop-opacity=".72"/></linearGradient><pattern id="s0" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l1"><stop stop-color="#ffb849" stop-opacity=".16"/><stop offset="1" stop-color="#ffb849" stop-opacity=".72"/></linearGradient><pattern id="s1" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l2"><stop stop-color="#93b9ff" stop-opacity=".16"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".72"/></linearGradient><pattern id="s2" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l3"><stop stop-color="#ff5587" stop-opacity=".16"/><stop offset="1" stop-color="#ff5587" stop-opacity=".72"/></linearGradient><pattern id="s3" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l4"><stop stop-color="#adb6c5" stop-opacity=".16"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".72"/></linearGradient><pattern id="s4" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" opacity=".57" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0" y="0" width="1000" height="660" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="16" y="16" width="968" height="628" rx="14" fill="none" stroke="#30343e" stroke-width="1.25" opacity="1"/>
+<text id="tx1" x="44" y="52" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="23" font-weight="500" letter-spacing="-0.85" text-anchor="start">l0g.fr</text>
+<text id="tx2" x="128" y="50" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">/   STRATEGY    /    FINANCEMENT</text>
+<text id="tx3" x="956" y="50" fill="#5eead4" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="end">04   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.8" text-anchor="start">Qui a payé les rachats de STRC ?</text>
+<text id="tx5" x="44" y="128" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start">Du 1ᵉʳ octobre au 6 décembre 2026  ·  Deux lectures des mêmes 834,3 millions de dollars</text>
+<path d="M44 149 L956 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx6" x="44" y="186" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="20" font-weight="500" letter-spacing="0" text-anchor="start">Ventes nettes de MSTR</text>
+<text id="tx7" x="956" y="187" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="25" font-weight="500" letter-spacing="-0.7" text-anchor="end">1 270,4 M$</text>
+<rect x="44" y="205" width="912" height="61" rx="5" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<rect x="44" y="205" width="598.9307304785893" height="61" rx="5" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx8" x="63" y="245" fill="#091115" font-family="Inter,DejaVu Sans,sans-serif" font-size="27" font-weight="500" letter-spacing="-0.7" text-anchor="start">65,7 %</text>
+<text id="tx9" x="935" y="243" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="17" font-weight="400" letter-spacing="0" text-anchor="end">Bitcoin et trésorerie</text>
+<path d="M44 266H642.9307304785893 C642.9307304785893 342 420.618126020888 345 420.618126020888 422H44Z" fill="#5eead4" stroke="none" stroke-width="0" opacity="0.12" />
+<path d="M44.0 266C44.0 342 44.0 345 44.0 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M93.9108942065491 266C93.9108942065491 342 75.384843835074 345 75.384843835074 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M143.8217884130982 266C143.8217884130982 342 106.76968767014799 345 106.76968767014799 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M193.73268261964733 266C193.73268261964733 342 138.154531505222 345 138.154531505222 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M243.64357682619644 266C243.64357682619644 342 169.53937534029598 345 169.53937534029598 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M293.5544710327456 266C293.5544710327456 342 200.92421917536998 345 200.92421917536998 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M343.46536523929467 266C343.46536523929467 342 232.309063010444 345 232.309063010444 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M393.3762594458438 266C393.3762594458438 342 263.693906845518 345 263.693906845518 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M443.2871536523929 266C443.2871536523929 342 295.07875068059195 345 295.07875068059195 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M493.19804785894195 266C493.19804785894195 342 326.463594515666 345 326.463594515666 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M543.1089420654912 266C543.1089420654912 342 357.84843835073997 345 357.84843835073997 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M593.0198362720403 266C593.0198362720403 342 389.233282185814 345 389.233282185814 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<path d="M642.9307304785893 266C642.9307304785893 342 420.618126020888 345 420.618126020888 422" fill="none" stroke="#5eead4" stroke-width="1" opacity="0.25" />
+<rect x="66" y="301" width="318" height="84" rx="9" fill="#0c0d10" stroke="#28554c" stroke-width="1" opacity="1"/>
+<text id="tx10" x="86" y="340" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" font-weight="500" letter-spacing="-0.7" text-anchor="start">834,3 M$</text>
+<text id="tx11" x="86" y="366" fill="#f5f6f8" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">MSTR   →   STRC</text>
+<text id="tx12" x="935" y="330" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="end">Les bandes font chacune 100 %</text>
+<text id="tx13" x="935" y="357" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="end">de leur propre total.</text>
+<rect x="44" y="422" width="912" height="61" rx="5" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<rect x="44" y="422" width="376.618126020888" height="61" rx="5" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx14" x="63" y="462" fill="#091115" font-family="Inter,DejaVu Sans,sans-serif" font-size="27" font-weight="500" letter-spacing="-0.7" text-anchor="start">41,3 %</text>
+<text id="tx15" x="935" y="460" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="17" font-weight="400" letter-spacing="0" text-anchor="end">Autres financements</text>
+<text id="tx16" x="44" y="523" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="20" font-weight="500" letter-spacing="0" text-anchor="start">Total des rachats de STRC</text>
+<text id="tx17" x="956" y="524" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="26" font-weight="500" letter-spacing="-0.7" text-anchor="end">2 020,3 M$</text>
+<text id="tx18" x="44" y="558" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="17" font-weight="400" letter-spacing="0" text-anchor="start">Autres fonds  ·  971,8 M$ de cash identifié, 21,8 M$ d’intérêts et 192,4 M$ non précisés.</text>
+<path d="M44 582 L956 582" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx19" x="44" y="608" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Sources  ·  Strategy, programmes ATM et rachats [S01–S10]. Financement immédiat indiqué par l’émetteur.</text>
+<text id="tx20" x="44" y="631" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Fonds en trésorerie fongibles. Écart de 0,1 M$ dans le détail publié des emplois des ventes [S03].</text>
+</svg>

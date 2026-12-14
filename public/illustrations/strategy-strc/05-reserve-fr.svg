@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="titre detail" xml:lang="fr"><title id="titre">Un transfert autorisé jusqu’à un milliard de dollars</title><desc id="detail">La réserve passe d’environ 4 750 à 3 730 M$ et USD Cash de 151,2 à environ 1 090 M$. Une réaffectation plafonnée à un milliard a été autorisée.</desc>
+<defs>
+<linearGradient id="l0"><stop stop-color="#5eead4" stop-opacity=".16"/><stop offset="1" stop-color="#5eead4" stop-opacity=".72"/></linearGradient><pattern id="s0" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l1"><stop stop-color="#ffb849" stop-opacity=".16"/><stop offset="1" stop-color="#ffb849" stop-opacity=".72"/></linearGradient><pattern id="s1" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l2"><stop stop-color="#93b9ff" stop-opacity=".16"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".72"/></linearGradient><pattern id="s2" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l3"><stop stop-color="#ff5587" stop-opacity=".16"/><stop offset="1" stop-color="#ff5587" stop-opacity=".72"/></linearGradient><pattern id="s3" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l4"><stop stop-color="#adb6c5" stop-opacity=".16"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".72"/></linearGradient><pattern id="s4" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" opacity=".57" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0" y="0" width="1000" height="660" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="16" y="16" width="968" height="628" rx="14" fill="none" stroke="#30343e" stroke-width="1.25" opacity="1"/>
+<text id="tx1" x="44" y="52" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="23" font-weight="500" letter-spacing="-0.85" text-anchor="start">l0g.fr</text>
+<text id="tx2" x="128" y="50" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">/   STRATEGY    /    TRÉSORERIE</text>
+<text id="tx3" x="956" y="50" fill="#5eead4" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="end">05   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.8" text-anchor="start">Un transfert autorisé jusqu’à un milliard de dollars</text>
+<text id="tx5" x="44" y="128" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start">Soldes publiés en millions de dollars  ·  15 et 22 novembre 2026  ·  Échelles identiques</text>
+<path d="M44 149 L956 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx6" x="44" y="185" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">15 NOV.  /  AVANT</text>
+<text id="tx7" x="956" y="185" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="end">22 NOV.  /  APRÈS</text>
+<path d="M258 207 C499.5 207 499.5 207 741 207 v223.79999999999998 C499.5 430.79999999999995 499.5 430.79999999999995 258 430.79999999999995Z" fill="#93b9ff" stroke="none" stroke-width="0" opacity="0.12" />
+<path d="M258 432.0 C499.5 432.0 499.5 458.79999999999995 741 458.79999999999995 v60.0 C499.5 518.8 499.5 492.0 258 492.0Z" fill="url(#l1)" stroke="none" stroke-width="0" opacity="0.9" />
+<path d="M258 520.0 C499.5 520.0 499.5 518.8 741 518.8 v5.3999999999999995 C499.5 524.1999999999999 499.5 525.4 258 525.4Z" fill="#5eead4" stroke="none" stroke-width="0" opacity="0.54" />
+<rect x="44" y="207" width="215" height="285.0" rx="6" fill="#192536" stroke="#93b9ff" stroke-width="1" opacity="1"/>
+<rect x="44" y="520.0" width="215" height="9.072" rx="2" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx8" x="62" y="238" fill="#93b9ff" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">USD RESERVE</text>
+<text id="tx9" x="62" y="282" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.7" text-anchor="start">≈ 4 750</text>
+<text id="tx10" x="62" y="311" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">DIVIDENDES</text>
+<text id="tx11" x="62" y="334" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">+ INTÉRÊTS</text>
+<rect x="45" y="432.0" width="213" height="60" rx="3" fill="url(#s1)" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx12" x="44" y="557" fill="#5eead4" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400" letter-spacing="0" text-anchor="start">USD CASH   151,2</text>
+<rect x="741" y="207" width="215" height="223.79999999999998" rx="6" fill="#192536" stroke="#93b9ff" stroke-width="1" opacity="1"/>
+<rect x="741" y="458.79999999999995" width="215" height="65.39999999999999" rx="2" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx13" x="759" y="238" fill="#93b9ff" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">USD RESERVE</text>
+<text id="tx14" x="759" y="282" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.7" text-anchor="start">≈ 3 730</text>
+<text id="tx15" x="759" y="311" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">DIVIDENDES</text>
+<text id="tx16" x="759" y="334" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">+ INTÉRÊTS</text>
+<text id="tx17" x="754" y="484" fill="#091115" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">USD CASH</text>
+<text id="tx18" x="754" y="515" fill="#091115" font-family="Inter,DejaVu Sans,sans-serif" font-size="27" font-weight="500" letter-spacing="-0.7" text-anchor="start">≈ 1 090</text>
+<text id="tx19" x="500" y="247" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="middle">DÉCISION DU CONSEIL</text>
+<text id="tx20" x="500" y="290" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" font-weight="500" letter-spacing="-0.7" text-anchor="middle">Jusqu’à 1 Md$</text>
+<text id="tx21" x="500" y="324" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="middle">vers la trésorerie disponible</text>
+<path d="M350 375 H650 M643 369 L650 375 L643 381" fill="none" stroke="#ffb849" stroke-width="2" opacity="1" />
+<rect x="339" y="458" width="323" height="31" rx="6" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx22" x="498" y="479" fill="#ffb849" font-family="DejaVu Sans Mono,monospace" font-size="14" font-weight="500" letter-spacing="0" text-anchor="middle">TRANSFERT ILLUSTRÉ AU PLAFOND</text>
+<text id="tx23" x="576" y="558" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="16" font-weight="400" letter-spacing="0" text-anchor="middle">Dividendes et rachats de la semaine détaillés ci-dessous</text>
+<path d="M44 582 L956 582" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx24" x="44" y="608" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Sources  ·  Strategy, 8-K des 16 et 23 novembre [S03, S04]. Autres sorties  ·  17,6 M$ de dividendes, 64,8 M$ de rachats.</text>
+<text id="tx25" x="44" y="631" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Schéma indicatif. Soldes arrondis. Le 8-K indique une autorisation maximale et les soldes après transfert.</text>
+</svg>

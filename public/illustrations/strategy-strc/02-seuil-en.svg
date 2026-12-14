@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="titre detail" xml:lang="en"><title id="titre">How many bitcoin would have kept the ratio flat?</title><desc id="detail">Keeping 185,550 sats per share required about 8,103 BTC. At $48,270 per BTC, the offering could have bought 6,623 BTC. Actual purchase was 500 BTC.</desc>
+<defs>
+<linearGradient id="l0"><stop stop-color="#5eead4" stop-opacity=".16"/><stop offset="1" stop-color="#5eead4" stop-opacity=".72"/></linearGradient><pattern id="s0" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l1"><stop stop-color="#ffb849" stop-opacity=".16"/><stop offset="1" stop-color="#ffb849" stop-opacity=".72"/></linearGradient><pattern id="s1" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l2"><stop stop-color="#93b9ff" stop-opacity=".16"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".72"/></linearGradient><pattern id="s2" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l3"><stop stop-color="#ff5587" stop-opacity=".16"/><stop offset="1" stop-color="#ff5587" stop-opacity=".72"/></linearGradient><pattern id="s3" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l4"><stop stop-color="#adb6c5" stop-opacity=".16"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".72"/></linearGradient><pattern id="s4" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" opacity=".57" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0" y="0" width="1000" height="660" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="16" y="16" width="968" height="628" rx="14" fill="none" stroke="#30343e" stroke-width="1.25" opacity="1"/>
+<text id="tx1" x="44" y="52" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="23" font-weight="500" letter-spacing="-0.85" text-anchor="start">l0g.fr</text>
+<text id="tx2" x="128" y="50" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">/   STRATEGY    /    DILUTION</text>
+<text id="tx3" x="956" y="50" fill="#5eead4" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="end">02   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.8" text-anchor="start">How many bitcoin would have kept the ratio flat?</text>
+<text id="tx5" x="44" y="128" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start">November 29 to December 6, 2026  ·  BTC, holding the final assumed diluted share count fixed</text>
+<path d="M44 149 L956 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<rect x="44" y="170" width="912" height="87" rx="9" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx6" x="66" y="197" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">SATS PER SHARE ON NOV 29</text>
+<text id="tx7" x="66" y="238" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.7" text-anchor="start">185,550</text>
+<text id="tx8" x="415" y="197" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">INCREASE IN ADSO</text>
+<text id="tx9" x="415" y="238" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.7" text-anchor="start">4,367,000</text>
+<text id="tx10" x="737" y="197" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">BTC REQUIRED</text>
+<text id="tx11" x="737" y="238" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.7" text-anchor="start">≈ 8,103</text>
+<text id="tx12" x="352" y="230" fill="#828da0" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.7" text-anchor="start">×</text>
+<text id="tx13" x="668" y="230" fill="#828da0" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.7" text-anchor="start">→</text>
+<path d="M50.0 274 L50.0 503" fill="none" stroke="#30343e" stroke-width="1.2" opacity="0.9" stroke-dasharray="4 4"/>
+<path d="M269.918548685672 274 L269.918548685672 503" fill="none" stroke="#30343e" stroke-width="1.2" opacity="0.9" stroke-dasharray="4 4"/>
+<path d="M489.837097371344 274 L489.837097371344 503" fill="none" stroke="#30343e" stroke-width="1.2" opacity="0.9" stroke-dasharray="4 4"/>
+<path d="M709.755646057016 274 L709.755646057016 503" fill="none" stroke="#30343e" stroke-width="1.2" opacity="0.9" stroke-dasharray="4 4"/>
+<path d="M941.0 274 L941.0 503" fill="none" stroke="#ffb849" stroke-width="1.2" opacity="0.9" stroke-dasharray="4 4"/>
+<rect x="50" y="307" width="891" height="27" rx="3" fill="#30343e" stroke="none" stroke-width="1" opacity="0.45"/>
+<rect x="50" y="307" width="891.0" height="27" rx="2" fill="#ffb849" stroke="none" stroke-width="1" opacity="0.26"/>
+<rect x="50" y="307" width="891.0" height="27" rx="2" fill="url(#s1)" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx14" x="55" y="297" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start">Flat ratio</text>
+<text id="tx15" x="935" y="297" fill="#ffb849" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="500" letter-spacing="0" text-anchor="end">8,103 BTC</text>
+<rect x="50" y="391" width="891" height="27" rx="3" fill="#30343e" stroke="none" stroke-width="1" opacity="0.45"/>
+<rect x="50" y="391" width="728.2602739726028" height="27" rx="2" fill="#93b9ff" stroke="none" stroke-width="1" opacity="0.92"/>
+<text id="tx16" x="55" y="381" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start">All proceeds spent on bitcoin</text>
+<text id="tx17" x="935" y="381" fill="#93b9ff" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="500" letter-spacing="0" text-anchor="end">6,623 BTC</text>
+<rect x="778.2602739726028" y="391" width="162.73972602739718" height="27" rx="0" fill="url(#s3)" stroke="none" stroke-width="1" opacity="1"/>
+<path d="M778.2602739726028 390 L778.2602739726028 420" fill="none" stroke="#ff5587" stroke-width="2" opacity="1" />
+<text id="tx18" x="859.6301369863014" y="411" fill="#f5f6f8" font-family="DejaVu Sans Mono,monospace" font-size="18" font-weight="500" letter-spacing="0" text-anchor="middle">−1,480</text>
+<rect x="50" y="475" width="891" height="27" rx="3" fill="#30343e" stroke="none" stroke-width="1" opacity="0.45"/>
+<rect x="50" y="475" width="54.979637171418" height="27" rx="2" fill="#5eead4" stroke="none" stroke-width="1" opacity="0.92"/>
+<text id="tx19" x="55" y="465" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start">Reported purchase</text>
+<text id="tx20" x="935" y="465" fill="#5eead4" font-family="DejaVu Sans Mono,monospace" font-size="19" font-weight="500" letter-spacing="0" text-anchor="end">500 BTC</text>
+<text id="tx21" x="50" y="555" fill="#ff5587" font-family="Inter,DejaVu Sans,sans-serif" font-size="21" font-weight="500" letter-spacing="0" text-anchor="start">Even spending the entire offering on bitcoin leaves a $71.4m gap.</text>
+<path d="M44 582 L956 582" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx22" x="44" y="608" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Sources  ·  Strategy, Forms 8-K [S01, S02] and Bitcoin Ledger [S13]. l0g uses the unrounded ratio.</text>
+<text id="tx23" x="44" y="631" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Assumes a uniform $48,270 price including fees. ADSO includes assumed conversions. 1 BTC = 100 million sats.</text>
+</svg>

@@ -602,6 +602,11 @@ const rawGlossarySections: GlossarySourceSection[] = [
       {"sigle": "Gestion passive", "nom": "Suivi d’un indice de référence", "def": "Stratégie visant à reproduire la performance d’un indice de référence selon ses règles. La réplication peut être complète, fondée sur un échantillon de titres ou synthétique selon le mandat. Les flux des investisseurs et les révisions de l’indice peuvent conduire à des transactions. Les frais et les conditions d’exécution peuvent créer un écart de performance.", "guide": "/posts/msci-indonesie-flottant-risque-indices/"},
       {"sigle": "Tracking error", "nom": "Volatilité de l’écart de rendement à l’indice", "def": "Écart-type, généralement annualisé, des différences de rendement périodiques entre un portefeuille et son indice de référence. La mesure réalisée utilise les rendements observés sur une fenêtre donnée ; la mesure prévisionnelle estime leur dispersion avec un modèle de risque. La fréquence, la fenêtre, la devise et la méthode d’annualisation doivent être précisées. La tracking difference désigne l’écart de performance sur une période et constitue une mesure distincte.", "guide": "/posts/msci-indonesie-flottant-risque-indices/"},
       {
+        sigle: 'Action préférentielle', nom: 'Action assortie de droits prioritaires',
+        def: 'Titre dont les conditions peuvent donner à son porteur la priorité sur les actionnaires ordinaires pour les dividendes ou le partage de l’actif en cas de liquidation. Le rang exact et les modalités de paiement dépendent de chaque émission.',
+        guide: '/posts/strategy-bitcoin-rachats-strc/',
+      },
+      {
         sigle: 'Participant autorisé', nom: 'Intermédiaire habilité à créer ou racheter des parts',
         def: 'Intermédiaire sous contrat qui peut demander la création ou le rachat de paniers de parts auprès d’un fonds coté. Selon le produit, le règlement passe par des actifs ou des espèces. Ses arbitrages peuvent rapprocher le cours de la part de la valeur des actifs du fonds.',
         guide: '/posts/bitcoin-postquantique-qui-decide/',
@@ -3338,6 +3343,12 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     articles: [{ label: 'Dette publique : le prix de la sortie', href: '/posts/dette-etats-06-prix-sortie/', kind: 'article' }, { label: 'Le prix du temps dans la dette française', href: '/posts/dette-francaise-prix-du-temps/', kind: 'article' }],
     sources: [{ label: 'DG Trésor, Trésor-Éco n°297, janvier 2022', href: 'https://www.tresor.economie.gouv.fr/Articles/aed3274b-b5a2-482d-a02d-09d0b9f339d6/files/dc0bde49-9fd8-4e29-bd30-fe069abb603b', detail: 'Sections 2.1 et 2.2 : lissage des remboursements et arbitrage entre coût et risque.', kind: 'source' }, { label: 'OCDE, Global Debt Report 2026', href: 'https://www.oecd.org/en/publications/global-debt-report-2026_e9d80efd-en/full-report/sovereign-borrowing-outlook_4470147b.html', detail: 'Chapitre 1 : maturités d’émission et risque de refinancement.', kind: 'source' }],
     related: ['btf', 'prime-de-terme'],
+  },
+  'action-preferentielle': {
+    intuition: 'Chez Strategy, le détenteur de STRC passe avant le porteur de MSTR pour les dividendes. Le taux de STRC peut changer chaque mois.',
+    articles: [{ label: 'Strategy et les rachats de STRC', href: '/posts/strategy-bitcoin-rachats-strc/', kind: 'article' }],
+    sources: [{ label: 'Strategy, certificat de la série STRC', href: 'https://www.sec.gov/Archives/edgar/data/1050446/000119312526437776/mstr-ex3_2.htm', detail: 'Rang et dividendes de STRC, sections 4 et 5.', kind: 'source' }],
+    related: ['dilution-du-capital', 'rachat-d-actions'],
   },
   'participant-autorise': {
     intuition: 'Un particulier vend ses parts en Bourse. Le participant autorisé peut aussi les rassembler et présenter le panier au fonds.',

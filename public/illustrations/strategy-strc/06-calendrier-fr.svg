@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="titre detail" xml:lang="fr"><title id="titre">Un dollar de dividende, jour après jour</title><desc id="detail">Au calendrier de décembre, 24 droits de 3 cents et 7 de 4 cents forment un dollar. Les 4, 5 et 6 décembre totalisent 10 cents payables le 7.</desc>
+<defs>
+<linearGradient id="l0"><stop stop-color="#5eead4" stop-opacity=".16"/><stop offset="1" stop-color="#5eead4" stop-opacity=".72"/></linearGradient><pattern id="s0" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l1"><stop stop-color="#ffb849" stop-opacity=".16"/><stop offset="1" stop-color="#ffb849" stop-opacity=".72"/></linearGradient><pattern id="s1" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l2"><stop stop-color="#93b9ff" stop-opacity=".16"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".72"/></linearGradient><pattern id="s2" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l3"><stop stop-color="#ff5587" stop-opacity=".16"/><stop offset="1" stop-color="#ff5587" stop-opacity=".72"/></linearGradient><pattern id="s3" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l4"><stop stop-color="#adb6c5" stop-opacity=".16"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".72"/></linearGradient><pattern id="s4" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" opacity=".57" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0" y="0" width="1000" height="660" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="16" y="16" width="968" height="628" rx="14" fill="none" stroke="#30343e" stroke-width="1.25" opacity="1"/>
+<text id="tx1" x="44" y="52" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="23" font-weight="500" letter-spacing="-0.85" text-anchor="start">l0g.fr</text>
+<text id="tx2" x="128" y="50" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">/   STRATEGY    /    DIVIDENDES</text>
+<text id="tx3" x="956" y="50" fill="#5eead4" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="end">06   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.8" text-anchor="start">Un dollar de dividende, jour après jour</text>
+<text id="tx5" x="44" y="128" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start">STRC  ·  Décembre 2026  ·  Cents par action selon la date d’inscription au registre</text>
+<path d="M44 149 L956 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx6" x="81" y="192" fill="#828da0" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="middle">LU</text>
+<text id="tx7" x="158" y="192" fill="#828da0" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="middle">MA</text>
+<text id="tx8" x="235" y="192" fill="#828da0" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="middle">ME</text>
+<text id="tx9" x="312" y="192" fill="#828da0" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="middle">JE</text>
+<text id="tx10" x="389" y="192" fill="#828da0" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="middle">VE</text>
+<text id="tx11" x="466" y="192" fill="#828da0" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="middle">SA</text>
+<text id="tx12" x="543" y="192" fill="#828da0" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="middle">DI</text>
+<rect x="122" y="208" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx13" x="130" y="226" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">01</text>
+<text id="tx14" x="180" y="255" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="199" y="208" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx15" x="207" y="226" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">02</text>
+<text id="tx16" x="257" y="255" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="276" y="208" width="70" height="60" rx="6" fill="#352813" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx17" x="284" y="226" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">03</text>
+<text id="tx18" x="334" y="255" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">4¢</text>
+<rect x="353" y="208" width="70" height="60" rx="6" fill="#122624" stroke="#f5f6f8" stroke-width="1.6" opacity="1"/>
+<text id="tx19" x="361" y="226" fill="#f5f6f8" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">04</text>
+<text id="tx20" x="411" y="255" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="430" y="208" width="70" height="60" rx="6" fill="#122624" stroke="#f5f6f8" stroke-width="1.6" opacity="1"/>
+<text id="tx21" x="438" y="226" fill="#f5f6f8" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">05</text>
+<text id="tx22" x="488" y="255" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="507" y="208" width="70" height="60" rx="6" fill="#352813" stroke="#f5f6f8" stroke-width="1.6" opacity="1"/>
+<text id="tx23" x="515" y="226" fill="#f5f6f8" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">06</text>
+<text id="tx24" x="565" y="255" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">4¢</text>
+<rect x="45" y="276" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx25" x="53" y="294" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">07</text>
+<text id="tx26" x="103" y="323" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="122" y="276" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx27" x="130" y="294" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">08</text>
+<text id="tx28" x="180" y="323" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="199" y="276" width="70" height="60" rx="6" fill="#352813" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx29" x="207" y="294" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">09</text>
+<text id="tx30" x="257" y="323" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">4¢</text>
+<rect x="276" y="276" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx31" x="284" y="294" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">10</text>
+<text id="tx32" x="334" y="323" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="353" y="276" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx33" x="361" y="294" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">11</text>
+<text id="tx34" x="411" y="323" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="430" y="276" width="70" height="60" rx="6" fill="#352813" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx35" x="438" y="294" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">12</text>
+<text id="tx36" x="488" y="323" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">4¢</text>
+<rect x="507" y="276" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx37" x="515" y="294" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">13</text>
+<text id="tx38" x="565" y="323" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="45" y="344" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx39" x="53" y="362" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">14</text>
+<text id="tx40" x="103" y="391" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="122" y="344" width="70" height="60" rx="6" fill="#352813" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx41" x="130" y="362" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">15</text>
+<text id="tx42" x="180" y="391" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">4¢</text>
+<rect x="199" y="344" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx43" x="207" y="362" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">16</text>
+<text id="tx44" x="257" y="391" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="276" y="344" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx45" x="284" y="362" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">17</text>
+<text id="tx46" x="334" y="391" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="353" y="344" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx47" x="361" y="362" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">18</text>
+<text id="tx48" x="411" y="391" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="430" y="344" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx49" x="438" y="362" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">19</text>
+<text id="tx50" x="488" y="391" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="507" y="344" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx51" x="515" y="362" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">20</text>
+<text id="tx52" x="565" y="391" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="45" y="412" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx53" x="53" y="430" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">21</text>
+<text id="tx54" x="103" y="459" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="122" y="412" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx55" x="130" y="430" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">22</text>
+<text id="tx56" x="180" y="459" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="199" y="412" width="70" height="60" rx="6" fill="#352813" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx57" x="207" y="430" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">23</text>
+<text id="tx58" x="257" y="459" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">4¢</text>
+<rect x="276" y="412" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx59" x="284" y="430" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">24</text>
+<text id="tx60" x="334" y="459" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="353" y="412" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx61" x="361" y="430" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">25</text>
+<text id="tx62" x="411" y="459" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="430" y="412" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx63" x="438" y="430" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">26</text>
+<text id="tx64" x="488" y="459" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="507" y="412" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx65" x="515" y="430" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">27</text>
+<text id="tx66" x="565" y="459" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="45" y="480" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx67" x="53" y="498" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">28</text>
+<text id="tx68" x="103" y="527" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="122" y="480" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx69" x="130" y="498" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">29</text>
+<text id="tx70" x="180" y="527" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="199" y="480" width="70" height="60" rx="6" fill="#122624" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx71" x="207" y="498" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">30</text>
+<text id="tx72" x="257" y="527" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">3¢</text>
+<rect x="276" y="480" width="70" height="60" rx="6" fill="#352813" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx73" x="284" y="498" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="start">31</text>
+<text id="tx74" x="334" y="527" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="-0.7" text-anchor="end">4¢</text>
+<path d="M353 268 V272 H575 C590 272 584 241 610 241 H631" fill="none" stroke="#f5f6f8" stroke-width="1.3" opacity="1" />
+<circle cx="631" cy="241" r="3" fill="#f5f6f8" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="645" y="179" width="311" height="182" rx="9" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx75" x="665" y="209" fill="#f5f6f8" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="500" letter-spacing="0" text-anchor="start">DU 4 AU 6 DÉCEMBRE</text>
+<text id="tx76" x="665" y="255" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="30" font-weight="500" letter-spacing="-0.7" text-anchor="start">3¢ + 3¢ + 4¢</text>
+<text id="tx77" x="665" y="298" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="32" font-weight="500" letter-spacing="-0.7" text-anchor="start">= 10¢</text>
+<text id="tx78" x="665" y="336" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="17" font-weight="400" letter-spacing="0" text-anchor="start">Paiement prévu le lundi 7</text>
+<text id="tx79" x="645" y="406" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">MOIS COMPLET</text>
+<text id="tx80" x="645" y="444" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="0" text-anchor="start">24 × 3¢</text>
+<text id="tx81" x="790" y="444" fill="#ffb849" font-family="Inter,DejaVu Sans,sans-serif" font-size="24" font-weight="500" letter-spacing="0" text-anchor="start">+ 7 × 4¢</text>
+<text id="tx82" x="645" y="500" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="38" font-weight="500" letter-spacing="-0.7" text-anchor="start">= 1,00 $</text>
+<text id="tx83" x="645" y="539" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start">Taux annuel de 12 %</text>
+<path d="M44 582 L956 582" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx84" x="44" y="608" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Sources  ·  Strategy, calendrier STRC [S18], 8-K [S04, S16] et certificat, § 5 [S17].</text>
+<text id="tx85" x="44" y="631" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Dividendes déclarés le 14 novembre. Les dates de paiement sont celles prévues par le conseil.</text>
+</svg>

@@ -2156,6 +2156,17 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     }
   },
   {
+    slug: 'action-preferentielle', sigle: 'Preferred stock', nom: 'Shares with priority rights',
+    def: 'Shares that can give holders priority over common shareholders for dividends or claims on assets in liquidation. Ranking and payment terms vary by issue.',
+    guide: '/en/analysis/strategy-bitcoin-strc-buybacks/', sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', robots: 'noindex,follow',
+    atlas: {
+      intuition: 'At Strategy, STRC holders rank ahead of MSTR holders for dividends. The STRC rate can change each month.',
+      articles: [{ label: 'Strategy and STRC buybacks', href: '/en/analysis/strategy-bitcoin-strc-buybacks/', kind: 'article' }],
+      sources: [{ label: 'Strategy, STRC certificate of designations', href: 'https://www.sec.gov/Archives/edgar/data/1050446/000119312526437776/mstr-ex3_2.htm', detail: 'STRC ranking and dividends, sections 4 and 5.', kind: 'source' }],
+      related: ['dilution-du-capital', 'rachat-d-actions'],
+    },
+  },
+  {
     slug: 'participant-autorise', sigle: 'Authorised participant', nom: 'Broker authorised to create or redeem baskets',
     def: 'A firm under contract to create or redeem baskets of shares directly with an exchange-traded product. Settlement can involve assets or cash, depending on the product. Its trades can help bring share prices closer to the value of the underlying assets.',
     guide: '/en/analysis/bitcoin-quantum-who-decides/', sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', robots: 'noindex,follow',

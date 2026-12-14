@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660" role="img" aria-labelledby="titre detail" xml:lang="en"><title id="titre">Why are there two rates of decline?</title><desc id="detail">A decline of about 3,802 satoshis before rounding endpoints. It is 2.03% of the September figure. On the December 2025 base, reported BTC Yield is −1.9% after rounding.</desc>
+<defs>
+<linearGradient id="l0"><stop stop-color="#5eead4" stop-opacity=".16"/><stop offset="1" stop-color="#5eead4" stop-opacity=".72"/></linearGradient><pattern id="s0" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l1"><stop stop-color="#ffb849" stop-opacity=".16"/><stop offset="1" stop-color="#ffb849" stop-opacity=".72"/></linearGradient><pattern id="s1" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l2"><stop stop-color="#93b9ff" stop-opacity=".16"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".72"/></linearGradient><pattern id="s2" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l3"><stop stop-color="#ff5587" stop-opacity=".16"/><stop offset="1" stop-color="#ff5587" stop-opacity=".72"/></linearGradient><pattern id="s3" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" opacity=".57" stroke-width="1.5"/></pattern>
+<linearGradient id="l4"><stop stop-color="#adb6c5" stop-opacity=".16"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".72"/></linearGradient><pattern id="s4" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" opacity=".57" stroke-width="1.5"/></pattern>
+</defs>
+<rect x="0" y="0" width="1000" height="660" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="16" y="16" width="968" height="628" rx="14" fill="none" stroke="#30343e" stroke-width="1.25" opacity="1"/>
+<text id="tx1" x="44" y="52" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="23" font-weight="500" letter-spacing="-0.85" text-anchor="start">l0g.fr</text>
+<text id="tx2" x="128" y="50" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">/   STRATEGY    /    METHOD</text>
+<text id="tx3" x="956" y="50" fill="#5eead4" font-family="DejaVu Sans Mono,monospace" font-size="15" font-weight="400" letter-spacing="0" text-anchor="end">08   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="31" font-weight="500" letter-spacing="-0.8" text-anchor="start">Why are there two rates of decline?</text>
+<text id="tx5" x="44" y="128" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="18" font-weight="400" letter-spacing="0" text-anchor="start">Gross bitcoin per assumed diluted share  ·  September 30 to December 6, 2026</text>
+<path d="M44 149 L956 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx6" x="44" y="198" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">DEC 31, 2025</text>
+<path d="M207 193 L670 193" fill="none" stroke="#30343e" stroke-width="2" opacity="1" />
+<path d="M207 193 L656.5724700000003 193" fill="none" stroke="#f5f6f8" stroke-width="6" opacity="1" />
+<circle cx="656.5724700000003" cy="193" r="7" fill="#f5f6f8" stroke="#0c0d10" stroke-width="1.5" opacity="1"/>
+<text id="tx7" x="946" y="199" fill="#f5f6f8" font-family="DejaVu Sans Mono,monospace" font-size="18" font-weight="400" letter-spacing="0" text-anchor="end">194,985.75 sats</text>
+<text id="tx8" x="44" y="250" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">SEP 30, 2026</text>
+<path d="M207 245 L670 245" fill="none" stroke="#30343e" stroke-width="2" opacity="1" />
+<path d="M207 245 L438.37184999999965 245" fill="none" stroke="#5eead4" stroke-width="6" opacity="1" />
+<circle cx="438.37184999999965" cy="245" r="7" fill="#5eead4" stroke="#0c0d10" stroke-width="1.5" opacity="1"/>
+<text id="tx9" x="946" y="251" fill="#5eead4" font-family="DejaVu Sans Mono,monospace" font-size="18" font-weight="400" letter-spacing="0" text-anchor="end">187,712.39 sats</text>
+<text id="tx10" x="44" y="302" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">DEC 6, 2026</text>
+<path d="M207 297 L670 297" fill="none" stroke="#30343e" stroke-width="2" opacity="1" />
+<path d="M207 297 L324.3216600000003 297" fill="none" stroke="#ffb849" stroke-width="6" opacity="1" />
+<circle cx="324.3216600000003" cy="297" r="7" fill="#ffb849" stroke="#0c0d10" stroke-width="1.5" opacity="1"/>
+<text id="tx11" x="946" y="303" fill="#ffb849" font-family="DejaVu Sans Mono,monospace" font-size="18" font-weight="400" letter-spacing="0" text-anchor="end">183,910.72 sats</text>
+<path d="M207.0 175 L207.0 312" fill="none" stroke="#828da0" stroke-width="1" opacity="0.48" stroke-dasharray="3 4"/>
+<text id="tx12" x="207.0" y="336" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="middle">180,000</text>
+<path d="M357.0 175 L357.0 312" fill="none" stroke="#828da0" stroke-width="1" opacity="0.48" stroke-dasharray="3 4"/>
+<text id="tx13" x="357.0" y="336" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="middle">185,000</text>
+<path d="M507.0 175 L507.0 312" fill="none" stroke="#828da0" stroke-width="1" opacity="0.48" stroke-dasharray="3 4"/>
+<text id="tx14" x="507.0" y="336" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="middle">190,000</text>
+<path d="M657.0 175 L657.0 312" fill="none" stroke="#828da0" stroke-width="1" opacity="0.48" stroke-dasharray="3 4"/>
+<text id="tx15" x="657.0" y="336" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="13" font-weight="400" letter-spacing="0" text-anchor="middle">195,000</text>
+<rect x="44" y="360" width="912" height="55" rx="7" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx16" x="63" y="395" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="19" font-weight="400" letter-spacing="0" text-anchor="start">September 30 to December 6</text>
+<text id="tx17" x="938" y="397" fill="#ff5587" font-family="Inter,DejaVu Sans,sans-serif" font-size="26" font-weight="500" letter-spacing="-0.7" text-anchor="end">−3,801.67 sats</text>
+<text id="tx18" x="44" y="455" fill="#5eead4" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">DIRECT CHANGE</text>
+<text id="tx19" x="44" y="492" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400" letter-spacing="0" text-anchor="start">BASE   187,712.39</text>
+<text id="tx20" x="44" y="548" fill="#5eead4" font-family="Inter,DejaVu Sans,sans-serif" font-size="39" font-weight="500" letter-spacing="-0.7" text-anchor="start">−2.03%</text>
+<text id="tx21" x="221" y="543" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="17" font-weight="400" letter-spacing="0" text-anchor="start">September base</text>
+<text id="tx22" x="519" y="455" fill="#f5f6f8" font-family="DejaVu Sans Mono,monospace" font-size="16" font-weight="400" letter-spacing="0" text-anchor="start">BTC YIELD  /  QTD</text>
+<text id="tx23" x="519" y="492" fill="#adb6c5" font-family="DejaVu Sans Mono,monospace" font-size="17" font-weight="400" letter-spacing="0" text-anchor="start">BASE   194,985.75</text>
+<text id="tx24" x="519" y="548" fill="#f5f6f8" font-family="Inter,DejaVu Sans,sans-serif" font-size="39" font-weight="500" letter-spacing="-0.7" text-anchor="start">−1.9%</text>
+<text id="tx25" x="696" y="543" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="17" font-weight="400" letter-spacing="0" text-anchor="start">Year-end 2025 base</text>
+<path d="M490 433 L490 557" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<path d="M44 582 L956 582" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx26" x="44" y="608" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Sources  ·  Strategy, Bitcoin Ledger [S13], Shares [S14], Notes [S15]. Truncated scale starts at 180,000 sats.</text>
+<text id="tx27" x="44" y="631" fill="#adb6c5" font-family="Inter,DejaVu Sans,sans-serif" font-size="15" font-weight="400" letter-spacing="0" text-anchor="start">Calculated before rounding. QTD BTC Yield is reported to one decimal. Gross exposure ignores senior claims.</text>
+</svg>
