@@ -30,6 +30,11 @@ const rawGlossarySections: GlossarySourceSection[] = [
   titre: 'Banques & gestion du bilan',
   accent: 'var(--color-topic-blue)',
   entries: [
+    {
+      sigle: 'Point de retrait privatif', nom: 'Retrait réservé aux clients du réseau',
+      def: 'Lieu où un commerçant ou un guichet partenaire remet des espèces aux clients du réseau qui lui a confié ce service. Dans le décompte français de 2025, le retrait se fait aux heures d’ouverture, sans obligation d’achat.',
+      guide: '/posts/retrait-especes-quinze-minutes-voiture-chartres-dreux/',
+    },
     { sigle: 'Syndication', nom: 'Organisation d’un prêt entre plusieurs prêteurs', def: 'Organisation d’un crédit accordé par plusieurs établissements à un même emprunteur. L’arrangeur prépare l’opération et rassemble les prêteurs. Le teneur de livre, ou bookrunner, coordonne les invitations et la diffusion d’informations aux participants. Chaque prêteur détient sa propre créance dans le cadre du contrat commun. Les engagements et les tirages suivent les conditions convenues.', guide: '/posts/nvidia-financement-garanties-pret-aolani/' },
     {"sigle": "EAD", "nom": "Exposure at default, exposition en cas de défaut", "guide": "/posts/banques-europeennes-ia-contrats-expositions/", "def": "Mesure prudentielle de l’exposition au risque de crédit en cas de défaut. Selon la méthode utilisée, elle inclut des positions au bilan et hors bilan, avec des facteurs de conversion et la prise en compte des protections. La date, le périmètre et les ajustements publiés permettent de rapprocher deux montants. L’EAD se distingue d’un encours de prêts tirés et d’une perte attendue."},
     {"sigle": "Test de moindre coût", "nom": "Comparaison des coûts de résolution pour le fonds de garantie américain", "def": "Dans le cadre ordinaire américain, comparaison des solutions de résolution d’une banque assurée visant à retenir la moins coûteuse pour le Deposit Insurance Fund. Le calcul tient compte des engagements futurs et conditionnels, avec actualisation des flux, justification des hypothèses et conservation des pièces. L’exception légale de risque systémique permet de déroger à cette exigence selon une procédure définie.", "guide": "/posts/fdic-valorisations-faillites-banques-2023/"},
@@ -3343,6 +3348,12 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     articles: [{ label: 'Dette publique : le prix de la sortie', href: '/posts/dette-etats-06-prix-sortie/', kind: 'article' }, { label: 'Le prix du temps dans la dette française', href: '/posts/dette-francaise-prix-du-temps/', kind: 'article' }],
     sources: [{ label: 'DG Trésor, Trésor-Éco n°297, janvier 2022', href: 'https://www.tresor.economie.gouv.fr/Articles/aed3274b-b5a2-482d-a02d-09d0b9f339d6/files/dc0bde49-9fd8-4e29-bd30-fe069abb603b', detail: 'Sections 2.1 et 2.2 : lissage des remboursements et arbitrage entre coût et risque.', kind: 'source' }, { label: 'OCDE, Global Debt Report 2026', href: 'https://www.oecd.org/en/publications/global-debt-report-2026_e9d80efd-en/full-report/sovereign-borrowing-outlook_4470147b.html', detail: 'Chapitre 1 : maturités d’émission et risque de refinancement.', kind: 'source' }],
     related: ['btf', 'prime-de-terme'],
+  },
+  'point-de-retrait-privatif': {
+    intuition: 'Deux personnes entrent dans le même commerce. Selon leur banque, une seule peut y retirer des billets sans rien acheter.',
+    articles: [{ label: 'Retirer des espèces sans voiture', href: '/posts/retrait-especes-quinze-minutes-voiture-chartres-dreux/', kind: 'article' }],
+    sources: [{ label: 'Banque de France, accès aux espèces à fin 2025', href: 'https://www.banque-france.fr/fr/publications-et-statistiques/publications/acces-du-public-aux-especes-actualisation-de-letat-des-lieux-fin-2025', detail: 'Note 2 sur les réseaux et les conditions du retrait.', kind: 'source' }],
+    related: ['cours-legal', 'euro-numerique'],
   },
   'action-preferentielle': {
     intuition: 'Chez Strategy, le détenteur de STRC passe avant le porteur de MSTR pour les dividendes. Le taux de STRC peut changer chaque mois.',

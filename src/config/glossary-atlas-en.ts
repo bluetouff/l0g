@@ -2156,6 +2156,17 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     }
   },
   {
+    slug: 'point-de-retrait-privatif', sigle: 'Network-only cash point', nom: 'Cash withdrawals for customers of a participating bank',
+    def: 'A shop or counter that supplies cash to customers of the banking network it represents. In the 2025 French figures, customers can withdraw money during opening hours without making a purchase.',
+    guide: '/en/analysis/cash-withdrawal-fifteen-minutes-car-chartres-dreux/', sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', robots: 'noindex,follow',
+    atlas: {
+      intuition: 'Two people walk into the same shop. Depending on where they bank, only one may be able to withdraw cash without buying anything.',
+      articles: [{ label: 'Getting cash without a car', href: '/en/analysis/cash-withdrawal-fifteen-minutes-car-chartres-dreux/', kind: 'article' }],
+      sources: [{ label: 'Banque de France, access to cash at the end of 2025', href: 'https://www.banque-france.fr/fr/publications-et-statistiques/publications/acces-du-public-aux-especes-actualisation-de-letat-des-lieux-fin-2025', detail: 'Note 2 on banking networks and access conditions.', kind: 'source' }],
+      related: ['cours-legal', 'euro-numerique'],
+    },
+  },
+  {
     slug: 'action-preferentielle', sigle: 'Preferred stock', nom: 'Shares with priority rights',
     def: 'Shares that can give holders priority over common shareholders for dividends or claims on assets in liquidation. Ranking and payment terms vary by issue.',
     guide: '/en/analysis/strategy-bitcoin-strc-buybacks/', sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', robots: 'noindex,follow',

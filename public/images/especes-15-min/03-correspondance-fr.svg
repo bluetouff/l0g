@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="752" viewBox="0 0 1120 752" role="img" aria-labelledby="titre detail" xml:lang="fr"><title id="titre">Trois minutes de plus à la maison</title><desc id="detail">À 14 h 31, le trajet direct prend 9 min 40 s à Chartres et 11 min 58 s à Dreux. À 14 h 34, il prendrait 51 min 40 s et 2 h 18 min 58 s.</desc>
+<defs>
+<linearGradient id="lg0"><stop stop-color="#5eead4" stop-opacity=".07"/><stop offset="1" stop-color="#5eead4" stop-opacity=".6"/></linearGradient><pattern id="diag0" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg1"><stop stop-color="#ffb849" stop-opacity=".07"/><stop offset="1" stop-color="#ffb849" stop-opacity=".6"/></linearGradient><pattern id="diag1" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg2"><stop stop-color="#93b9ff" stop-opacity=".07"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".6"/></linearGradient><pattern id="diag2" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg3"><stop stop-color="#ff5587" stop-opacity=".07"/><stop offset="1" stop-color="#ff5587" stop-opacity=".6"/></linearGradient><pattern id="diag3" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg4"><stop stop-color="#adb6c5" stop-opacity=".07"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".6"/></linearGradient><pattern id="diag4" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" stroke-width="1.25" opacity=".6"/></pattern>
+</defs>
+<rect x="0" y="0" width="1120" height="752" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="15" y="15" width="1090" height="722" rx="14" fill="none" stroke="#30343e" stroke-width="1.3" opacity="1"/>
+<text id="tx1" x="44" y="51" fill="#5eead4" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.85">l0g.fr</text>
+<text id="tx2" x="131" y="50" fill="#adb6c5" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">/   ESPÈCES    /    HORAIRES</text>
+<text id="tx3" x="1076" y="50" fill="#5eead4" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">03   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-size="34" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.8">Trois minutes de plus à la maison</text>
+<text id="tx5" x="44" y="129" fill="#adb6c5" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Dimanche 6 décembre 2026  ·  Départ à l’arrêt  ·  Arrivée au distributeur, marche finale comprise</text>
+<path d="M44 149L1076 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<rect x="45" y="174" width="16" height="16" rx="3" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx6" x="70" y="189" fill="#adb6c5" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Attente</text>
+<rect x="201" y="174" width="16" height="16" rx="3" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx7" x="226" y="189" fill="#adb6c5" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Bus</text>
+<rect x="357" y="174" width="16" height="16" rx="3" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx8" x="382" y="189" fill="#adb6c5" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Marche</text>
+<text id="tx9" x="1075" y="189" fill="#adb6c5" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">DURÉE DEPUIS L’ARRÊT</text>
+<path d="M236.0 224L236.0 536" fill="none" stroke="#30343e" stroke-width="1.5" opacity="0.9" stroke-dasharray="4 4"/>
+<text id="tx10" x="236.0" y="218" fill="#828da0" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">min</text>
+<path d="M304.55 224L304.55 536" fill="none" stroke="#ff5587" stroke-width="1.5" opacity="0.9" stroke-dasharray="4 4"/>
+<text id="tx11" x="304.55" y="218" fill="#ff5587" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">15</text>
+<path d="M373.1 224L373.1 536" fill="none" stroke="#30343e" stroke-width="1.5" opacity="0.9" stroke-dasharray="4 4"/>
+<text id="tx12" x="373.1" y="218" fill="#828da0" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">30</text>
+<path d="M510.20000000000005 224L510.20000000000005 536" fill="none" stroke="#30343e" stroke-width="1.5" opacity="0.9" stroke-dasharray="4 4"/>
+<text id="tx13" x="510.20000000000005" y="218" fill="#828da0" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">60</text>
+<path d="M647.3 224L647.3 536" fill="none" stroke="#30343e" stroke-width="1.5" opacity="0.9" stroke-dasharray="4 4"/>
+<text id="tx14" x="647.3" y="218" fill="#828da0" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">90</text>
+<path d="M784.4000000000001 224L784.4000000000001 536" fill="none" stroke="#30343e" stroke-width="1.5" opacity="0.9" stroke-dasharray="4 4"/>
+<text id="tx15" x="784.4000000000001" y="218" fill="#828da0" font-size="14" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="middle" letter-spacing="0">120</text>
+<text id="tx16" x="44" y="266" fill="#5eead4" font-size="17" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">14:31</text>
+<text id="tx17" x="126" y="266" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Chartres</text>
+<rect x="236" y="244" width="11.348833333333335" height="31" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="247.34883333333335" y="244" width="29.781166666666667" height="31" rx="0" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="277.13" y="244" width="3.0252638333333337" height="31" rx="0" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx18" x="1076" y="268" fill="#f5f6f8" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">9 min 40 s</text>
+<text id="tx19" x="44" y="333" fill="#5eead4" font-size="17" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">14:31</text>
+<text id="tx20" x="126" y="333" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Dreux</text>
+<rect x="236" y="311" width="4.570000000000001" height="31" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="240.57" y="311" width="36.56000000000001" height="31" rx="0" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="277.13" y="311" width="13.591180000000001" height="31" rx="0" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx21" x="1076" y="335" fill="#f5f6f8" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">11 min 58 s</text>
+<path d="M44 375L1076 375" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx22" x="44" y="439" fill="#ff5587" font-size="17" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">14:34</text>
+<text id="tx23" x="126" y="439" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Chartres</text>
+<rect x="236" y="417" width="203.28883333333334" height="31" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="439.28883333333334" y="417" width="29.781166666666667" height="31" rx="0" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="469.07" y="417" width="3.0252638333333337" height="31" rx="0" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx24" x="1076" y="441" fill="#f5f6f8" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">51 min 40 s</text>
+<text id="tx25" x="44" y="506" fill="#ff5587" font-size="17" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">14:34</text>
+<text id="tx26" x="126" y="506" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Dreux</text>
+<rect x="236" y="484" width="584.9600000000002" height="31" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="820.9600000000002" y="484" width="36.56000000000001" height="31" rx="0" fill="#93b9ff" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="857.5200000000002" y="484" width="13.591180000000001" height="31" rx="0" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx27" x="1076" y="508" fill="#f5f6f8" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">2 h 18 min 58 s</text>
+<rect x="44" y="553" width="1032" height="89" rx="9" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<text id="tx28" x="62" y="584" fill="#5eead4" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="start" letter-spacing="0">À PIED DÈS 14 H 34</text>
+<text id="tx29" x="62" y="620" fill="#f5f6f8" font-size="22" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Arrivée vers 14 h 54 aux Épars et 14 h 58 au Moulec.</text>
+<path d="M44 669L1076 669" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx30" x="44" y="697" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Sources  ·  Filibus D2, Linéad D et IGN [S07, S08, S10, S12]. Calculs l0g. Ligne rose à quinze minutes.</text>
+<text id="tx31" x="44" y="721" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Horaires théoriques. Barres sur une même échelle, avec attente du bus direct même si la marche est plus rapide.</text>
+</svg>

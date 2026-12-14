@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="752" viewBox="0 0 1120 752" role="img" aria-labelledby="titre detail" xml:lang="fr"><title id="titre">Le commerce de proximité fait gagner des minutes</title><desc id="detail">DAB seuls puis avec points privatifs, à 5 minutes 78,9 et 92,4 %, à 10 minutes 92,3 et 99,2 %, à 15 minutes 98,6 et 99,8 %.</desc>
+<defs>
+<linearGradient id="lg0"><stop stop-color="#5eead4" stop-opacity=".07"/><stop offset="1" stop-color="#5eead4" stop-opacity=".6"/></linearGradient><pattern id="diag0" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg1"><stop stop-color="#ffb849" stop-opacity=".07"/><stop offset="1" stop-color="#ffb849" stop-opacity=".6"/></linearGradient><pattern id="diag1" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg2"><stop stop-color="#93b9ff" stop-opacity=".07"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".6"/></linearGradient><pattern id="diag2" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg3"><stop stop-color="#ff5587" stop-opacity=".07"/><stop offset="1" stop-color="#ff5587" stop-opacity=".6"/></linearGradient><pattern id="diag3" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg4"><stop stop-color="#adb6c5" stop-opacity=".07"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".6"/></linearGradient><pattern id="diag4" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" stroke-width="1.25" opacity=".6"/></pattern>
+</defs>
+<rect x="0" y="0" width="1120" height="752" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="15" y="15" width="1090" height="722" rx="14" fill="none" stroke="#30343e" stroke-width="1.3" opacity="1"/>
+<text id="tx1" x="44" y="51" fill="#5eead4" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.85">l0g.fr</text>
+<text id="tx2" x="131" y="50" fill="#adb6c5" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">/   ESPÈCES    /    FRANCE</text>
+<text id="tx3" x="1076" y="50" fill="#5eead4" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">06   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-size="34" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.8">Le commerce de proximité fait gagner des minutes</text>
+<text id="tx5" x="44" y="129" fill="#adb6c5" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">France métropolitaine, fin 2025  ·  Part de la population étudiée à moins du temps indiqué en voiture</text>
+<path d="M44 149L1076 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<rect x="44" y="179" width="22" height="17" rx="2" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx6" x="78" y="194" fill="#f5f6f8" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Site avec DAB</text>
+<rect x="350" y="179" width="22" height="17" rx="2" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx7" x="384" y="194" fill="#f5f6f8" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Gain lié aux points privatifs</text>
+<text id="tx8" x="1075" y="194" fill="#adb6c5" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">PÉRIMÈTRE ÉLARGI</text>
+<text id="tx9" x="44" y="266" fill="#f5f6f8" font-size="24" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">5 min</text>
+<rect x="171" y="239" width="687" height="35" rx="2" fill="#30343e" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="171" y="239" width="542.043" height="35" rx="2" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="713.043" y="239" width="92.745" height="35" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx10" x="188" y="263" fill="#091115" font-size="19" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="start" letter-spacing="0">78,9 %</text>
+<text id="tx11" x="858" y="304" fill="#ffb849" font-size="17" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">+ 13,5 pts</text>
+<text id="tx12" x="1074" y="268" fill="#f5f6f8" font-size="30" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">92,4 %</text>
+<text id="tx13" x="44" y="382" fill="#f5f6f8" font-size="24" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">10 min</text>
+<rect x="171" y="355" width="687" height="35" rx="2" fill="#30343e" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="171" y="355" width="634.101" height="35" rx="2" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="805.101" y="355" width="47.40300000000004" height="35" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx14" x="188" y="379" fill="#091115" font-size="19" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="start" letter-spacing="0">92,3 %</text>
+<text id="tx15" x="858" y="420" fill="#ffb849" font-size="17" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">+ 6,9 pts</text>
+<text id="tx16" x="1074" y="384" fill="#f5f6f8" font-size="30" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">99,2 %</text>
+<text id="tx17" x="44" y="498" fill="#f5f6f8" font-size="24" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.7">15 min</text>
+<rect x="171" y="471" width="687" height="35" rx="2" fill="#30343e" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="171" y="471" width="677.382" height="35" rx="2" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="848.382" y="471" width="8.24400000000002" height="35" rx="0" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx18" x="188" y="495" fill="#091115" font-size="19" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="start" letter-spacing="0">98,6 %</text>
+<text id="tx19" x="858" y="536" fill="#ffb849" font-size="17" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">+ 1,2 pts</text>
+<text id="tx20" x="1074" y="500" fill="#f5f6f8" font-size="30" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">99,8 %</text>
+<path d="M44 566L1076 566" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx21" x="44" y="622" fill="#f5f6f8" font-size="22" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">À cinq minutes, le gain atteint 13,5 points. À quinze minutes, il tombe à 1,2 point.</text>
+<path d="M44 669L1076 669" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx22" x="44" y="697" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Source  ·  CNMP / Banque de France, rapport de juillet 2026, tableau 1, p. 4 [S01]. Échelle de 0 à 100 %.</text>
+<text id="tx23" x="44" y="721" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Plus de 15 ans selon le tableau 1. Points privatifs réservés aux clients du réseau concerné à fin 2025.</text>
+</svg>

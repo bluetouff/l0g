@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="752" viewBox="0 0 1120 752" role="img" aria-labelledby="titre detail" xml:lang="fr"><title id="titre">Vingt euros au comptoir, deux chemins possibles</title><desc id="detail">Pour un client Nickel au tarif standard, un des trois premiers retraits mensuels de 20 € au Point Nickel coûte 0 € de frais. Un achat de 6 € avec 20 € de retrait à l’achat débite 26 € hors frais.</desc>
+<defs>
+<linearGradient id="lg0"><stop stop-color="#5eead4" stop-opacity=".07"/><stop offset="1" stop-color="#5eead4" stop-opacity=".6"/></linearGradient><pattern id="diag0" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#5eead4" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg1"><stop stop-color="#ffb849" stop-opacity=".07"/><stop offset="1" stop-color="#ffb849" stop-opacity=".6"/></linearGradient><pattern id="diag1" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ffb849" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg2"><stop stop-color="#93b9ff" stop-opacity=".07"/><stop offset="1" stop-color="#93b9ff" stop-opacity=".6"/></linearGradient><pattern id="diag2" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#93b9ff" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg3"><stop stop-color="#ff5587" stop-opacity=".07"/><stop offset="1" stop-color="#ff5587" stop-opacity=".6"/></linearGradient><pattern id="diag3" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#ff5587" stroke-width="1.25" opacity=".6"/></pattern>
+<linearGradient id="lg4"><stop stop-color="#adb6c5" stop-opacity=".07"/><stop offset="1" stop-color="#adb6c5" stop-opacity=".6"/></linearGradient><pattern id="diag4" patternUnits="userSpaceOnUse" width="7" height="7"><path d="M-1 1L1 -1M0 7L7 0M6 8L8 6" stroke="#adb6c5" stroke-width="1.25" opacity=".6"/></pattern>
+</defs>
+<rect x="0" y="0" width="1120" height="752" rx="0" fill="#0c0d10" stroke="none" stroke-width="1" opacity="1"/>
+<rect x="15" y="15" width="1090" height="722" rx="14" fill="none" stroke="#30343e" stroke-width="1.3" opacity="1"/>
+<text id="tx1" x="44" y="51" fill="#5eead4" font-size="23" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.85">l0g.fr</text>
+<text id="tx2" x="131" y="50" fill="#adb6c5" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="start" letter-spacing="0">/   ESPÈCES    /    RETRAIT</text>
+<text id="tx3" x="1076" y="50" fill="#5eead4" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">08   /   08     •     2026.12</text>
+<text id="tx4" x="44" y="94" fill="#f5f6f8" font-size="34" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="start" letter-spacing="-0.8">Vingt euros au comptoir, deux chemins possibles</text>
+<text id="tx5" x="44" y="129" fill="#adb6c5" font-size="19" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">France  ·  Décembre 2026  ·  Deux exemples pour une même somme en espèces</text>
+<path d="M44 149L1076 149" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<rect x="44" y="177" width="496" height="294" rx="10" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<rect x="45" y="177" width="494" height="4" rx="2" fill="#5eead4" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx6" x="64" y="215" fill="#5eead4" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="start" letter-spacing="0">POINT NICKEL</text>
+<text id="tx7" x="64" y="249" fill="#adb6c5" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Client du réseau · tarif standard</text>
+<text id="tx8" x="64" y="293" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Achat requis</text>
+<text id="tx9" x="516" y="293" fill="#f5f6f8" font-size="18" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">Aucun</text>
+<text id="tx10" x="64" y="327" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Retrait en espèces</text>
+<text id="tx11" x="516" y="327" fill="#f5f6f8" font-size="18" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">20 €</text>
+<text id="tx12" x="64" y="361" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Frais, retraits 1 à 3 du mois</text>
+<text id="tx13" x="516" y="361" fill="#f5f6f8" font-size="18" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">0 €</text>
+<path d="M64 388L519 388" fill="none" stroke="#828da0" stroke-width="1" opacity="1" stroke-dasharray="4 4"/>
+<text id="tx14" x="64" y="435" fill="#adb6c5" font-size="20" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Débit du compte</text>
+<text id="tx15" x="514" y="438" fill="#5eead4" font-size="33" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">20 €</text>
+<path d="M292 471V506 Q292 526 314 526 H560" fill="none" stroke="#5eead4" stroke-width="2.4" opacity="1" />
+<rect x="580" y="177" width="496" height="294" rx="10" fill="#13161c" stroke="#30343e" stroke-width="1" opacity="1"/>
+<rect x="581" y="177" width="494" height="4" rx="2" fill="#ffb849" stroke="none" stroke-width="1" opacity="1"/>
+<text id="tx16" x="600" y="215" fill="#ffb849" font-size="16" font-family="DejaVu Sans Mono,monospace" font-weight="500" text-anchor="start" letter-spacing="0">RETRAIT À L’ACHAT</text>
+<text id="tx17" x="600" y="249" fill="#adb6c5" font-size="17" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Commerçant volontaire · service gratuit</text>
+<text id="tx18" x="600" y="293" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Achat par carte</text>
+<text id="tx19" x="1052" y="293" fill="#f5f6f8" font-size="18" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">6 €</text>
+<text id="tx20" x="600" y="327" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Espèces demandées</text>
+<text id="tx21" x="1052" y="327" fill="#f5f6f8" font-size="18" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">20 €</text>
+<text id="tx22" x="600" y="361" fill="#f5f6f8" font-size="18" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Frais de l’exemple</text>
+<text id="tx23" x="1052" y="361" fill="#f5f6f8" font-size="18" font-family="DejaVu Sans Mono,monospace" font-weight="400" text-anchor="end" letter-spacing="0">0 €</text>
+<path d="M600 388L1055 388" fill="none" stroke="#828da0" stroke-width="1" opacity="1" stroke-dasharray="4 4"/>
+<text id="tx24" x="600" y="435" fill="#adb6c5" font-size="20" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="start" letter-spacing="0">Débit du compte</text>
+<text id="tx25" x="1050" y="438" fill="#ffb849" font-size="33" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="end" letter-spacing="-0.7">26 €</text>
+<path d="M828 471V506 Q828 526 806 526 H560" fill="none" stroke="#ffb849" stroke-width="2.4" opacity="1" />
+<rect x="404" y="500" width="312" height="87" rx="7" fill="#122721" stroke="#5eead4" stroke-width="1" opacity="1"/>
+<circle cx="443" cy="544" r="9" fill="none" stroke="#5eead4" stroke-width="0.8" opacity="0.55"/>
+<circle cx="443" cy="544" r="13" fill="none" stroke="#5eead4" stroke-width="0.8" opacity="0.55"/>
+<circle cx="443" cy="544" r="17" fill="none" stroke="#5eead4" stroke-width="0.8" opacity="0.55"/>
+<circle cx="443" cy="544" r="21" fill="none" stroke="#5eead4" stroke-width="0.8" opacity="0.55"/>
+<circle cx="676" cy="544" r="9" fill="none" stroke="#5eead4" stroke-width="0.8" opacity="0.55"/>
+<circle cx="676" cy="544" r="13" fill="none" stroke="#5eead4" stroke-width="0.8" opacity="0.55"/>
+<circle cx="676" cy="544" r="17" fill="none" stroke="#5eead4" stroke-width="0.8" opacity="0.55"/>
+<circle cx="676" cy="544" r="21" fill="none" stroke="#5eead4" stroke-width="0.8" opacity="0.55"/>
+<text id="tx26" x="560" y="554" fill="#5eead4" font-size="36" font-family="Inter,DejaVu Sans,sans-serif" font-weight="600" text-anchor="middle" letter-spacing="-0.7">20 €</text>
+<text id="tx27" x="560" y="629" fill="#f5f6f8" font-size="20" font-family="Inter,DejaVu Sans,sans-serif" font-weight="500" text-anchor="middle" letter-spacing="0">Le billet est identique. Les conditions dépendent du service proposé.</text>
+<path d="M44 669L1076 669" fill="none" stroke="#30343e" stroke-width="1" opacity="1" />
+<text id="tx28" x="44" y="697" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Sources  ·  Nickel [S22, S23], ministère de l’Économie [S20], Code monétaire et financier, art. D112-6 [S21].</text>
+<text id="tx29" x="44" y="721" fill="#adb6c5" font-size="15.5" font-family="Inter,DejaVu Sans,sans-serif" font-weight="400" text-anchor="start" letter-spacing="0">Exemples illustratifs. Retrait à l’achat en France, achat personnel de 1 € minimum et retrait de 60 € maximum.</text>
+</svg>
