@@ -2,6 +2,7 @@ export const PUBLICATIONS_PER_PAGE = 6;
 
 // Both catalogues follow the same editorial order.
 export const publicationCatalog = /** @type {const} */ ([
+  { id: 'ai-heirs', english: true },
   { id: 'trump-war-chest', english: true },
   { id: 'shadow-fleet', english: true },
   { id: 'ai-creditors', english: true },

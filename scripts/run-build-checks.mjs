@@ -30,6 +30,7 @@ export const publicationSuites = [
   'scripts/nvidia-publication.test.mjs',
   'scripts/ai-creditors-publication.test.mjs',
   'scripts/shadow-fleet-publication.test.mjs',
+  'scripts/ai-heirs-publication.test.mjs',
   'scripts/trump-war-chest-publication.test.mjs',
 ];
 

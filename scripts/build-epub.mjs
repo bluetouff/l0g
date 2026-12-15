@@ -12,6 +12,7 @@ import { nvidiaEditions } from '../src/config/nvidia-publication.mjs';
 import { englishCollectedEditions } from '../src/config/english-collected-editions.mjs';
 import { nvidiaVolumeTwoEditions } from '../src/config/nvidia-volume-two-publication.mjs';
 import { shadowFleetEditions } from '../src/config/shadow-fleet-publication.mjs';
+import { aiHeirsEditions } from '../src/config/ai-heirs-publication.mjs';
 import { trumpWarChestEditions } from '../src/config/trump-war-chest-publication.mjs';
 import { aiCreditorsEditions } from '../src/config/ai-creditors-publication.mjs';
 import { encryptionBackdoorEditions } from '../src/config/encryption-backdoor-publication.mjs';
@@ -19,7 +20,7 @@ import { encryptionBackdoorEditions } from '../src/config/encryption-backdoor-pu
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
 const FIXED_TIME = new Date('2026-08-09T17:32:00Z');
 const BOOKS = [
-  ...Object.values(trumpWarChestEditions).map(book => ({
+  ...[...Object.values(aiHeirsEditions), ...Object.values(trumpWarChestEditions)].map(book => ({
     source: join(ROOT, 'src/epub', book.directory),
     output: join(ROOT, 'public', book.epub),
     fixedTime: new Date(book.modified),

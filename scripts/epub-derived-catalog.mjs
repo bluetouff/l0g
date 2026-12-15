@@ -20,6 +20,7 @@ import { nvidiaEditions } from '../src/config/nvidia-publication.mjs';
 import { englishCollectedEditions } from '../src/config/english-collected-editions.mjs';
 import { nvidiaVolumeTwoEditions } from '../src/config/nvidia-volume-two-publication.mjs';
 import { shadowFleetEditions } from '../src/config/shadow-fleet-publication.mjs';
+import { aiHeirsEditions } from '../src/config/ai-heirs-publication.mjs';
 import { trumpWarChestEditions } from '../src/config/trump-war-chest-publication.mjs';
 import { aiCreditorsEditions } from '../src/config/ai-creditors-publication.mjs';
 import { encryptionBackdoorEditions } from '../src/config/encryption-backdoor-publication.mjs';
@@ -195,6 +196,13 @@ export function epubDerivedTasks(root) {
   });
   modern('encryption-backdoor','scripts/generate-encryption-backdoor-epub.mjs',encryptionBackdoorEditions,{coverInput:true});
   modern('shadow-fleet','scripts/generate-shadow-fleet-epub.mjs',shadowFleetEditions,{coverInput:true});
+  // A dated book edition keeps its own text, figures, references and cover.
+  const heirs = Object.values(aiHeirsEditions);
+  add({
+    name: 'ai-heirs',
+    books: heirs.map(book => ({ directory: book.directory, file: book.epub.split('/').at(-1) })),
+    extraInputs: heirs.map(book => source(book.directory)),
+  });
   modern('trump-war-chest','scripts/generate-trump-war-chest-epub.mjs',trumpWarChestEditions,{coverInput:true});
   const owners = new Set();
   for (const group of groups) for (const output of group.outputs) {

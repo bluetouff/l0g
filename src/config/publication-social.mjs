@@ -1,5 +1,7 @@
 // Dedicated landscape cards. Portrait covers remain the book and catalogue artwork.
 const entries = [
+  ['ai-heirs', 'fr', 'les-heritiers-de-l-ia', ['Les héritiers', 'de l’IA'], ['Qui profiterait de la chute d’OpenAI ou d’Anthropic ?'], 'Deux silhouettes se passent une clé dans un centre de données'],
+  ['ai-heirs', 'en', 'the-heirs-to-ai', ['The Heirs', 'to AI'], ['Who would profit if OpenAI or Anthropic went under?'], 'Two people exchange a key in a data center'],
   ['trump-war-chest', 'fr', 'le-tresor-de-guerre-du-clan-trump', ['Le trésor de guerre', 'du clan Trump'], ['L’argent public et le pouvoir de décider'], 'Illustration conceptuelle des documents budgétaires et du pouvoir fédéral américain'],
   ['trump-war-chest', 'en', 'trump-clans-war-chest', ['The Trump Clan’s', 'War Chest'], ['Public money and the power to spend'], 'Conceptual artwork of budget records and US federal power'],
   ['shadow-fleet', 'fr', 'flotte-fantome-russe', ['La flotte', 'fantôme russe'], ['Propriétaires,', 'paiements et risques'], 'Illustration d’un pétrolier traversant une mer sombre'],

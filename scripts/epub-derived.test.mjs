@@ -138,7 +138,14 @@ test('the production catalogue accounts for every raw generator and every source
  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
  const raw=[...pkg.scripts['build:epub:generate'].matchAll(/node (scripts\/[^ &]+\.mjs)/gu)].map(match=>match[1]).filter(file=>file!=='scripts/build-epub.mjs');
  assert.deepEqual(groups.flatMap(group=>group.generators).sort(),raw.sort());
- assert.equal(groups.length,26);
+ assert.equal(groups.length,27);
+ const heirs=groups.find(group=>group.name==='epub-ai-heirs');
+ assert.deepEqual(heirs.books,['les-heritiers-de-l-ia','the-heirs-to-ai']);
+ for(const directory of heirs.books){
+  assert.ok(heirs.inputs.includes('src/epub/'+directory));
+  assert.ok(!heirs.outputs.includes('src/epub/'+directory));
+  assert.ok(heirs.outputs.includes('public/publications/'+directory+'-l0g.epub'));
+ }
  const english=groups.find(group=>group.name==='epub-collected-editions-en');
  assert.deepEqual(english.books,['the-trade-in-personal-data','your-identity-in-your-phone','auditing-the-unseen']);
  for (const book of english.books) {
