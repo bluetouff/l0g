@@ -53,6 +53,12 @@ Où est passé le reste ? Pour l’essentiel, chez des investisseurs qui vendaie
 <figcaption style="font-size:.875rem;line-height:1.55">L’épaisseur de chaque flux correspond à sa part du produit net. La réserve a financé séparément les dividendes. <a href="#source-S01">S01</a></figcaption>
 </figure>
 
+<aside aria-labelledby="strategy-update-2026-12-14" style="border:1px solid var(--color-line-strong);border-inline-start:3px solid var(--color-signal);border-radius:8px;padding:1rem 1.15rem;margin:1.75rem 0">
+<h2 id="strategy-update-2026-12-14" style="margin-top:0">14 décembre 2026 : Strategy relève le plafond de ses rachats</h2>
+<p>Du 7 au 13 décembre, les ventes d’actions ordinaires MSTR ont rapporté <strong>364,9 millions de dollars nets</strong>. Strategy en a consacré 307,2 millions au rachat de 3,34 millions de STRC. C’est davantage que les 292,7 millions de la semaine précédente, mais une part plus faible de la levée : <strong>84,2 %, contre 91,6 %</strong>. Sur le reste, 23,8 millions ont financé l’achat de 500 bitcoins, comme la semaine précédente, et 33,9 millions ont rejoint la trésorerie.</p>
+<p>Le conseil a relevé de 4 à 5 milliards de dollars le plafond cumulé du programme de rachat de titres préférentiels. Les rachats passés entrent dans ce total : au 13 décembre, la société pouvait encore y consacrer 1,29 milliard de dollars. <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm">Formulaire 8-K de Strategy, 14 décembre 2026</a>.</p>
+</aside>
+
 ## Le prix d’une place en tête de file
 
 Pour comprendre pourquoi Strategy tient tant à récupérer ces titres, il suffit de regarder dans quel ordre elle doit servir ses actionnaires. Celui qui détient une [action préférentielle](/glossaire/action-preferentielle/) STRC passe avant le propriétaire d’une MSTR pour toucher ses dividendes. Il a aussi priorité sur lui si la société est liquidée. Et cette préférence peut durer très longtemps. Le titre n’a aucune date de remboursement obligatoire. [S11](#source-S11) [S17](#source-S17)
