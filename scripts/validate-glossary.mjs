@@ -1606,6 +1606,14 @@ const cdsEn = glossaryAtlasEnBySlug.get('cds');
 assert.equal(cdsEn?.guide, '/en/analysis/fed-ai-credit-coreweave-oracle/');
 assert.equal(englishGlossaryRobots(cdsEn), 'noindex,follow');
 for (const [entry, article] of [
+  [glossaryEntries.find(item => item.slug === 'cds'), '/posts/openai-anthropic-faillite/'],
+  [cdsEn, '/en/analysis/openai-anthropic-bankruptcy/'],
+]) {
+  assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
+  assert(entry.atlas.articles.some(link => link.href === entry.guide));
+  assert(entry.atlas.sources.some(source => new URL(source.href).hostname === 'www.bis.org'));
+}
+for (const [entry, article] of [
   [glossaryEntries.find(item => item.slug === 'chief-compliance-officer'), '/posts/nvidia-retour-jensen-huang-controle-conseil/'],
   [glossaryAtlasEnBySlug.get('chief-compliance-officer'), '/en/analysis/nvidia-jensen-huang-return-board-oversight/'],
 ]) {
@@ -1862,7 +1870,7 @@ for (const slug of ['defi', 'facteur-de-sante', 'timelock']) {
 const sigles = glossaryEntries.map((entry) => entry.sigle.trim().toLocaleLowerCase('fr'));
 assert.equal(new Set(sigles).size, sigles.length, 'Le glossaire contient encore un sigle dupliqué');
 assert.equal(glossaryEntries.length, 865, 'Taille du corpus français');
-assert.equal(glossaryAtlasEntries.length, 478, 'Les nouvelles notions disposent de définitions courtes sourcées');
+assert.equal(glossaryAtlasEntries.length, 479, 'Les nouvelles notions disposent de définitions courtes sourcées');
 for (const [slug, sources, related] of [
   ['risque-de-base', ['https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm', 'https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202211_01~173476301a.en.html'], ['brent', 'future', 'couverture-de-change', 'distillats']],
   ['couverture-de-change', ['https://www.bis.org/publications/qr-201709/fx-swaps-and-forwards-missing-global-debt'], ['risque-de-base', 'future', 'compte-courant']],
@@ -2289,7 +2297,7 @@ assert.equal(decrement?.atlas?.sources?.[0]?.href, 'https://acpr.banque-france.f
 const decrementEn = glossaryAtlasEnBySlug.get('indice-a-decrement');
 assert.equal(decrementEn?.guide, '/en/analysis/structured-products-decrement-indices-savings-risk/');
 assert.deepEqual(decrementEn?.atlas?.sources?.map(source => source.href), decrement?.atlas?.sources?.map(source => source.href));
-assert.equal(glossaryAtlasEdgeCount, 1159, 'Les nouvelles notions conservent leurs relations explicatives');
+assert.equal(glossaryAtlasEdgeCount, 1161, 'Les nouvelles notions conservent leurs relations explicatives');
 for (const [entry, href] of [
   [glossaryEntries.find(item => item.slug === 'spr'), '/posts/petrole-reserves-strategiques-prets-temps/'],
   [glossaryAtlasEnBySlug.get('spr'), '/en/analysis/strategic-oil-reserves-borrowing-time/'],

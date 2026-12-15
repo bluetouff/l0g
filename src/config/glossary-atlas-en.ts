@@ -883,10 +883,10 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/analysis/fed-ai-credit-coreweave-oracle/',
     sectionTitle: 'Markets & clearing', accent: 'var(--color-topic-blue)', robots: 'noindex,follow',
     atlas: {
-      intuition: 'Protection against an issuer’s default has its own market price.',
-      articles: [{ label: 'The Fed raised rates. Who still lends to AI?', href: '/en/analysis/fed-ai-credit-coreweave-oracle/', kind: 'article' }],
-      sources: [{ label: 'BIS Data Portal, credit default swaps', href: 'https://data.bis.org/help/glossary?item=Credit+default+swaps', kind: 'source' }],
-      related: ['sofr'],
+      intuition: 'A lender can keep its vote while passing default risk to someone else. Its incentives depend on the terms of both contracts.',
+      articles: [{ label: 'Who would profit if OpenAI or Anthropic failed?', href: '/en/analysis/openai-anthropic-bankruptcy/', kind: 'article' }, { label: 'The Fed raised rates. Who still lends to AI?', href: '/en/analysis/fed-ai-credit-coreweave-oracle/', kind: 'article' }],
+      sources: [{ label: 'BIS, credit risk in AI firms', href: 'https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets', detail: 'Box B on five-year CDS spreads.', kind: 'source' }, { label: 'BIS Data Portal, credit default swaps', href: 'https://data.bis.org/help/glossary?item=Credit+default+swaps', kind: 'source' }],
+      related: ['pret-senior-garanti', 'credit-prive', 'sofr'],
     },
   },
   {

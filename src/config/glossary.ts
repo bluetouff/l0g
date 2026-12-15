@@ -4629,6 +4629,12 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     sources: [{ label: 'SEC, Investor.gov', href: 'https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins/updated-8', detail: 'Échelles, périmètre et limites des notes de crédit.', kind: 'source' }],
     related: ['vrg', "agence-de-notation", "perspective-de-notation"],
   },
+  cds: {
+    articles: [{ label: 'Qui gagnerait à la faillite d’OpenAI ou d’Anthropic ?', href: '/posts/openai-anthropic-faillite/', kind: 'article' }, { label: 'Qui prête encore à l’IA après la hausse des taux ?', href: '/posts/fed-credit-ia-coreweave-oracle/', kind: 'article' }],
+    intuition: 'Un prêteur peut conserver son droit de vote tout en faisant supporter le risque de défaut à un tiers. Pour connaître son intérêt, il faut comparer les deux contrats.',
+    sources: [{ label: 'Banque des règlements internationaux, risque de crédit des entreprises de l’IA', href: 'https://www.bis.org/publications/qr-202612/rising-financing-costs-bite-markets', detail: 'Encadré B sur les primes de CDS à cinq ans.', kind: 'source' }],
+    related: ['pret-senior-garanti', 'credit-prive'],
+  },
   vrg: {
     articles: [{ label: 'OpenAI et Nvidia, les baux de Piketon', href: '/posts/openai-nvidia-baux-ohio/', kind: 'article' }, {"label": "Broadcom, Anthropic et Blackstone : le risque des 63milliards", "href": "/posts/broadcom-anthropic-blackstone-risque-63-milliards/", "kind": "article"}, { label: 'Quand le crédit commence à trier l’IA', href: '/posts/quand-le-credit-commence-a-trier-l-ia/', kind: 'article' }],
     intuition: 'Un plafond de garantie indique une limite contractuelle. Le paiement éventuel dépend du déclencheur, des recours et de la valeur récupérée.',
