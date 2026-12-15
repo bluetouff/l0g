@@ -4630,7 +4630,7 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     related: ['vrg', "agence-de-notation", "perspective-de-notation"],
   },
   vrg: {
-    articles: [{"label": "Broadcom, Anthropic et Blackstone : le risque des 63milliards", "href": "/posts/broadcom-anthropic-blackstone-risque-63-milliards/", "kind": "article"}, { label: 'Quand le crédit commence à trier l’IA', href: '/posts/quand-le-credit-commence-a-trier-l-ia/', kind: 'article' }],
+    articles: [{ label: 'OpenAI et Nvidia, les baux de Piketon', href: '/posts/openai-nvidia-baux-ohio/', kind: 'article' }, {"label": "Broadcom, Anthropic et Blackstone : le risque des 63milliards", "href": "/posts/broadcom-anthropic-blackstone-risque-63-milliards/", "kind": "article"}, { label: 'Quand le crédit commence à trier l’IA', href: '/posts/quand-le-credit-commence-a-trier-l-ia/', kind: 'article' }],
     intuition: 'Un plafond de garantie indique une limite contractuelle. Le paiement éventuel dépend du déclencheur, des recours et de la valeur récupérée.',
     sources: [{ label: 'Nvidia, SEC, annexe 10.1', href: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda2027q2ex101.htm', detail: 'Exemple de garantie fournie par un tiers : définitions, recours et extinction, sections 1, 12 et 13.', kind: 'source' }],
     related: ['investment-grade'],
