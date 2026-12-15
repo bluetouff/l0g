@@ -6646,6 +6646,17 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     },
   },
   {
+    slug: 'soutien-public-implicite', sigle: 'Implicit government support', nom: 'Expected public intervention',
+    def: 'The assumption that public authorities would step in to shield creditors from losses if a bank ran into trouble. Rating agencies may factor this into a rating even without a contractual guarantee.',
+    guide: '/en/analysis/ecb-banks-implicit-government-support/', ...privateCreditSection, robots: 'noindex,follow',
+    atlas: {
+      intuition: 'Removing the prospect of a rescue can change a bank’s rating while leaving a lender’s capital requirement unchanged if both ratings fall in the same risk band.',
+      articles: [{ label: 'The ECB and the value of a possible bank rescue', href: '/en/analysis/ecb-banks-implicit-government-support/', kind: 'article' }],
+      sources: [{ label: 'ECB, ratings and implicit government support', href: 'https://www.bankingsupervision.europa.eu/press/pr/date/2026/html/ssm.pr261214~429efa766a.en.html', detail: 'Transitional rules on the use of ratings to calculate bank capital requirements.', kind: 'source' }],
+      related: ['apr', 'cet1'],
+    },
+  },
+  {
     slug: 'cet1',
     sigle: 'CET1',
     nom: 'Common Equity Tier 1 capital',
