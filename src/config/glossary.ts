@@ -2586,7 +2586,7 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   },
   bfr: {
     intuition: 'Une reprise de production peut absorber de la trésorerie avant les recettes des ventes correspondantes.',
-    articles: [{"label": "Stellantis : la facture du redressement", "href": "/posts/stellantis-facture-redressement-tresorerie-2027/", "detail": "Cash industriel, calendrier des fournisseurs et financement hybride.", "kind": "article"},
+    articles: [{ label: 'Nvidia en Chine et le coût de l’avance sur les cartes RTX', href: '/posts/nvidia-chine-livraisons-rtx-5500/', kind: 'article' }, {"label": "Stellantis : la facture du redressement", "href": "/posts/stellantis-facture-redressement-tresorerie-2027/", "detail": "Cash industriel, calendrier des fournisseurs et financement hybride.", "kind": "article"},
       {"label": "Minerai de fer : le prix de l’attente", "href": "/posts/minerai-fer-prix-attente-fortescue-cmrg/", "detail": "Financement du minerai porté en stock entre extraction, vente et encaissement.", "kind": "article"},
       { label: 'JPMorgan et le prix de la puissance industrielle', href: '/posts/jpmorgan-capital-strategique/', detail: 'Financer les dépenses de production avant les encaissements et absorber un retard de livraison.', kind: 'article' },
       { label: 'JLR : le jour où l’usine s’arrête', href: '/posts/apres-cyberattaque-1-jlr-usines-tresorerie/', detail: 'Stocks, dettes fournisseurs et besoins de financement pendant la reprise.', kind: 'article' },

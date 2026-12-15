@@ -1873,7 +1873,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     robots: 'noindex,follow',
     atlas: {
       intuition: 'Restarting production can absorb cash before the corresponding sales bring receipts.',
-      articles: [{"label": "Stellantis: the price of the turnaround", "href": "/en/analysis/stellantis-price-of-turnaround-cash-flow-2027/", "detail": "Industrial cash, supplier timing and hybrid financing.", "kind": "article"},
+      articles: [{ label: 'Nvidia in China and the cost of paying for RTX cards in advance', href: '/en/analysis/nvidia-china-rtx-5500-shipments/', kind: 'article' }, {"label": "Stellantis: the price of the turnaround", "href": "/en/analysis/stellantis-price-of-turnaround-cash-flow-2027/", "detail": "Industrial cash, supplier timing and hybrid financing.", "kind": "article"},
         {"label": "Iron ore: the price of waiting", "href": "/en/analysis/iron-ore-price-of-waiting-fortescue-cmrg/", "detail": "Funding ore held in inventory between extraction, sale and customer receipts.", "kind": "article"},
         { label: 'JPMorgan and the cost of industrial power', href: '/en/analysis/jpmorgan-industrial-power-investment/', detail: 'Funding production before receipts and carrying delayed deliveries.', kind: 'article' },
         { label: 'JLR: when the factory stops', href: '/en/analysis/after-cyberattack-1-jlr-factories-cash-flow/', detail: 'Inventory, trade payables and funding needs during the recovery.', kind: 'article' },
