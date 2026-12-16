@@ -117,9 +117,8 @@ def iso_z(value) -> str | None:
         return None
     if parsed.tzinfo is None:
         return None
-    return parsed.astimezone(datetime.timezone.utc).isoformat(timespec="seconds").replace(
-        "+00:00", "Z"
-    )
+    # Conserver les fractions publiées lors des rapprochements avec le producteur.
+    return parsed.astimezone(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
 
 
 def parse_iso(value) -> datetime.datetime | None:

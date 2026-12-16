@@ -296,6 +296,16 @@ class AggregatorContractTest(unittest.TestCase):
         self.assertEqual(current["ageSeconds"], 1598)
         self.assertEqual(current["timelinessStatus"], "fresh")
 
+    def test_producer_timestamp_keeps_subsecond_precision_across_utc_conversion(self):
+        for field in ("generated", "generated_at", "generatedAt"):
+            with self.subTest(field=field):
+                value = RISK.source_date({field: "2026-12-16T22:41:11.697+01:00"})
+                self.assertEqual(value, "2026-12-16T21:41:11.697000Z")
+                self.assertEqual(RISK.parse_iso(value).microsecond, 697000)
+        self.assertEqual(RISK.iso_z("2026-12-16T21:41:11.123456Z"), "2026-12-16T21:41:11.123456Z")
+        self.assertEqual(RISK.iso_z("2026-12-16T21:41:11.000Z"), "2026-12-16T21:41:11Z")
+        self.assertIsNone(RISK.iso_z("2026-12-16T21:41:11.697"))
+
     def test_naive_timestamp_is_rejected(self):
         self.assertIsNone(RISK.iso_z("2026-07-21 07:53"))
 
