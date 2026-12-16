@@ -362,41 +362,62 @@ export function auditRiskFlow(input, now = new Date().toISOString()) {
   };
 }
 
-function markdown(value) {
-  return String(value ?? 'n/d')
-    .replaceAll('&', '&amp;')
-    .replaceAll('<', '&lt;')
-    .replaceAll('>', '&gt;')
-    .replaceAll('|', '\\|')
-    .replaceAll('\r', ' ')
-    .replaceAll('\n', ' ');
+// Le résumé est un fichier Markdown. Seuls des libellés locaux, des nombres
+// et des dates normalisées y figurent. Les annotations conservent les détails.
+function summaryDate(value) {
+  return typeof value === 'string' && value.length <= 40 ? iso(value) ?? 'n/d' : 'n/d';
+}
+
+function summaryCount(value) {
+  return Number.isSafeInteger(value) && value >= 0 ? value.toFixed(0) : 'n/d';
+}
+
+const SUMMARY_SCOPES = [
+  'agrégateur', ...SIGNALS, 'confluence', 'historique fusionné',
+  'journal brut', 'signaux courants', 'collecte impossible',
+];
+
+function summaryFindings(messages) {
+  const counts = new Map();
+  for (const message of messages) {
+    const scope = SUMMARY_SCOPES.find((name) => message.startsWith(`${name}:`)) ?? 'autre contrôle';
+    const contract = `${scope}: contrat v2 absent`;
+    const label = message === contract ? contract : scope;
+    counts.set(label, (counts.get(label) ?? 0) + 1);
+  }
+  return Array.from(counts, ([label, count]) => `- ${label} (${count})`);
 }
 
 export function renderRiskAuditMarkdown(report) {
   const summary = report.summary || {};
+  const aggregate = summary.aggregateStatus === 'ok' ? 'ok' : summary.aggregateStatus === 'degraded' ? 'degraded' : 'n/d';
+  const confluence = summary.confluenceStatus === 'ok' ? 'ok' : summary.confluenceStatus === 'fallback' ? 'fallback' : 'n/d';
   const rows = [
     ['Résultat', report.ok ? 'OK' : 'ÉCHEC'],
-    ['Contrôlé à', report.checkedAt || 'n/d'],
-    ['Statut agrégé', summary.aggregateStatus || 'n/d'],
-    ['Génération agrégée', summary.aggregateGenerated || 'n/d'],
-    ['Dernière ligne brute', summary.rawHistoryLast || 'n/d'],
-    ['Observations fusionnées', summary.canonicalObservations ?? 0],
-    ['Signaux courants générés', summary.currentSignalsGenerated || 'n/d'],
-    ['Confluence', `${summary.confluenceItems ?? 0} lignes · ${summary.confluenceStatus || 'n/d'}`],
-    ['Dernière récupération Confluence', summary.confluenceRetrievedAt || 'n/d'],
+    ['Contrôlé à', summaryDate(report.checkedAt)],
+    ['Statut agrégé', aggregate],
+    ['Génération agrégée', summaryDate(summary.aggregateGenerated)],
+    ['Dernière ligne brute', summaryDate(summary.rawHistoryLast)],
+    ['Observations fusionnées', summaryCount(summary.canonicalObservations)],
+    ['Signaux courants générés', summaryDate(summary.currentSignalsGenerated)],
+    ['Confluence', `${summaryCount(summary.confluenceItems)} lignes · ${confluence}`],
+    ['Dernière récupération Confluence', summaryDate(summary.confluenceRetrievedAt)],
   ];
   const lines = [
     '## Contrôle des producteurs de risque',
     '',
     '| Champ | Valeur |',
     '| --- | --- |',
-    ...rows.map(([label, value]) => `| ${markdown(label)} | ${markdown(value)} |`),
+    ...rows.map(([label, value]) => `| ${label} | ${value} |`),
   ];
   if (report.errors?.length) {
-    lines.push('', '### Erreurs', '', ...report.errors.map((error) => `- ${markdown(error)}`));
+    lines.push('', '### Erreurs', '', ...summaryFindings(report.errors));
   }
   if (report.warnings?.length) {
-    lines.push('', '### Avertissements', '', ...report.warnings.map((warning) => `- ${markdown(warning)}`));
+    lines.push('', '### Avertissements', '', ...summaryFindings(report.warnings));
+  }
+  if (report.errors?.length || report.warnings?.length) {
+    lines.push('', 'Les annotations du contrôle détaillent chaque incident.');
   }
   lines.push('');
   return lines.join('\n');

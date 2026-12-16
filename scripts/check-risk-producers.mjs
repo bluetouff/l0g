@@ -1,5 +1,6 @@
-import { appendFile } from 'node:fs/promises';
-import { relative, resolve } from 'node:path';
+import { constants } from 'node:fs';
+import { lstat, open, realpath } from 'node:fs/promises';
+import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { auditRiskFlow, githubAnnotation, renderRiskAuditMarkdown } from './risk-producer-audit.mjs';
 
 const URLS = {
@@ -14,53 +15,90 @@ const URLS = {
   currentSignals: process.env.L0G_CURRENT_SIGNALS_URL || 'https://l0g.fr/api/v1/signals/current.json',
 };
 
-async function get(url, type = 'json') {
-  const response = await fetch(url, {
-    signal: AbortSignal.timeout(20_000),
-    headers: { accept: type === 'json' ? 'application/json' : 'application/x-ndjson', 'user-agent': 'l0g-risk-flow-monitor/1.0' },
-  });
-  if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-  return type === 'json' ? response.json() : response.text();
-}
+class CollectionError extends Error {}
 
-async function publish(report) {
-  console.log(JSON.stringify(report, null, 2));
-  for (const error of report.errors || []) console.error(githubAnnotation('error', error));
-  for (const warning of report.warnings || []) console.error(githubAnnotation('warning', warning));
-  if (process.env.GITHUB_STEP_SUMMARY) {
-    const summaryPath = resolve(process.env.GITHUB_STEP_SUMMARY);
-    const runnerTemp = process.env.RUNNER_TEMP ? resolve(process.env.RUNNER_TEMP) : '';
-    const fromRunnerTemp = runnerTemp ? relative(runnerTemp, summaryPath) : '..';
-    if (process.env.GITHUB_ACTIONS !== 'true' || fromRunnerTemp === '..' || fromRunnerTemp.startsWith('../')) {
-      throw new Error('GITHUB_STEP_SUMMARY hors du répertoire temporaire du runner');
-    }
-    const summary = renderRiskAuditMarkdown(report);
-    if (Buffer.byteLength(summary, 'utf8') > 100_000) throw new Error('résumé GitHub trop volumineux');
-    // Flux intentionnel : contenu Markdown échappé, taille bornée et destination
-    // imposée par GitHub sous RUNNER_TEMP.
-    await appendFile(summaryPath, summary, { encoding: 'utf8', flag: 'a' });
+async function get(source, type = 'json') {
+  const url = source === 'yenStatus' ? new URL('status.json', URLS.yen) : URLS[source];
+  let response;
+  try {
+    response = await fetch(url, {
+      signal: AbortSignal.timeout(20_000),
+      redirect: 'error',
+      headers: { accept: type === 'json' ? 'application/json' : 'application/x-ndjson', 'user-agent': 'l0g-risk-flow-monitor/1.0' },
+    });
+  } catch {
+    throw new CollectionError(`${source} indisponible`);
+  }
+  if (!response.ok) throw new CollectionError(`${source} HTTP ${response.status}`);
+  try {
+    if (type === 'json') return await response.json();
+    const lines = (await response.text()).split('\n').filter(Boolean);
+    return lines.length ? JSON.parse(lines.at(-1)) : null;
+  } catch {
+    throw new CollectionError(`${source}, réponse invalide`);
   }
 }
 
-try {
-  const [aggregate, eu, yen, yenStatus, energy, debt, confluence, rawText, canonicalHistory, currentSignals] = await Promise.all([
-    get(URLS.aggregate), get(URLS.eu), get(URLS.yen), get(new URL('status.json', URLS.yen)), get(URLS.energy), get(URLS.debt),
-    get(URLS.confluence),
-    get(URLS.rawHistory, 'ndjson'), get(URLS.canonicalHistory), get(URLS.currentSignals),
+async function appendSummary(summary) {
+  const { GITHUB_ACTIONS, GITHUB_STEP_SUMMARY: file, RUNNER_TEMP: root } = process.env;
+  if (GITHUB_ACTIONS !== 'true' || !root || !isAbsolute(root) || !isAbsolute(file)) {
+    throw new Error('Contexte GitHub Actions invalide');
+  }
+  if (Buffer.byteLength(summary, 'utf8') > 100_000) throw new Error('Résumé GitHub trop volumineux');
+
+  const local = relative(root, file);
+  if (!local || isAbsolute(local) || local === '..' || local.startsWith(`..${sep}`)) {
+    throw new Error('Résumé hors du répertoire temporaire GitHub');
+  }
+  const path = resolve(await realpath(root), local);
+  const before = await lstat(path);
+  if (!before.isFile() || before.nlink !== 1 || await realpath(path) !== path) {
+    throw new Error('Destination du résumé GitHub invalide');
+  }
+  // Le runner a déjà créé ce fichier. Ne rien créer ni suivre de lien.
+  const handle = await open(path, constants.O_WRONLY | constants.O_APPEND | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    const stat = await handle.stat();
+    if (!stat.isFile() || stat.nlink !== 1 || stat.dev !== before.dev || stat.ino !== before.ino) {
+      throw new Error('Fichier de résumé GitHub modifié');
+    }
+    await handle.writeFile(summary, 'utf8');
+  } finally {
+    await handle.close();
+  }
+}
+
+async function collect() {
+  const [aggregate, eu, yen, yenStatus, energy, debt, confluence, rawLast, canonicalHistory, currentSignals] = await Promise.all([
+    get('aggregate'), get('eu'), get('yen'), get('yenStatus'), get('energy'), get('debt'),
+    get('confluence'), get('rawHistory', 'ndjson'), get('canonicalHistory'), get('currentSignals'),
   ]);
-  const lines = rawText.split('\n').filter(Boolean);
-  const rawLast = lines.length ? JSON.parse(lines.at(-1)) : null;
-  const report = auditRiskFlow({ aggregate, eu, yen, yenStatus, energy, debt, confluence, rawLast, canonicalHistory, currentSignals });
-  await publish(report);
-  if (!report.ok) process.exitCode = 1;
+  return auditRiskFlow({ aggregate, eu, yen, yenStatus, energy, debt, confluence, rawLast, canonicalHistory, currentSignals });
+}
+
+let report;
+try {
+  report = await collect();
 } catch (error) {
-  const message = String(error?.message || error);
-  await publish({
+  const reason = error instanceof CollectionError ? error.message : 'données invalides';
+  report = {
     checkedAt: new Date().toISOString(),
     ok: false,
-    errors: [`collecte impossible: ${message}`],
+    errors: [`collecte impossible: ${reason}`],
     warnings: [],
     summary: {},
-  });
-  process.exitCode = 1;
+  };
+}
+
+console.log(JSON.stringify(report, null, 2));
+for (const error of report.errors) console.error(githubAnnotation('error', error));
+for (const warning of report.warnings) console.error(githubAnnotation('warning', warning));
+if (!report.ok) process.exitCode = 1;
+if (process.env.GITHUB_STEP_SUMMARY) {
+  try {
+    await appendSummary(renderRiskAuditMarkdown(report));
+  } catch {
+    console.error(githubAnnotation('error', 'Écriture du résumé GitHub impossible'));
+    process.exitCode = 1;
+  }
 }

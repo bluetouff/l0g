@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import { link, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import test from 'node:test';
 import { auditRiskFlow, githubAnnotation, renderRiskAuditMarkdown } from './risk-producer-audit.mjs';
 
@@ -412,8 +416,92 @@ test('un échec explique sa cause dans le résumé GitHub et dans une annotation
   assert.match(markdown, /agrégateur: contrat v2 absent/);
   assert.equal(githubAnnotation('error', 'ligne 1\n100%'), '::error::ligne 1%0A100%25');
   const hostile = renderRiskAuditMarkdown({ ok: false, errors: ['<script>|x'], summary: {} });
-  assert.equal(hostile.includes('<script>'), false);
-  assert.match(hostile, /&lt;script&gt;\\\|x/);
+  assert.doesNotMatch(hostile, /script|\|x/);
+  assert.match(hostile, /autre contrôle \(1\)/);
+});
+
+test('le résumé du runner reconstruit les dates et compte les incidents sans recopier les réponses', () => {
+  const input = fixture();
+  const marker = '[texte distant](https://example.invalid/)\r\n## suite | ![image](test)';
+  input.aggregate.indices[1].qualityStatus = 'degraded';
+  input.aggregate.indices[1].warnings = [marker];
+  input.confluence.sourceStatus = marker;
+  input.aggregate.status = marker;
+  input.aggregate.generated = marker;
+  input.rawLast.snapshot = marker;
+  input.currentSignals.generated = marker;
+  input.canonicalHistory.coverage.observations = marker;
+  const report = auditRiskFlow(input, now);
+  const markdown = renderRiskAuditMarkdown(report);
+  assert.ok(report.warnings.some((message) => message.includes(marker)));
+  assert.match(markdown, /- eu \(1\)/);
+  assert.match(markdown, /- agrégateur \(1\)/);
+  assert.match(markdown, /\| Statut agrégé \| n\/d \|/);
+  assert.match(markdown, /\| Observations fusionnées \| n\/d \|/);
+  assert.doesNotMatch(markdown, /distant|example|suite|image/);
+  const normal = renderRiskAuditMarkdown(auditRiskFlow(fixture(), now));
+  assert.match(normal, /\| Résultat \| OK \|/);
+  assert.match(normal, /\| Statut agrégé \| degraded \|/);
+  assert.match(normal, /\| Observations fusionnées \| 200 \|/);
+  assert.match(normal, /\| Dernière ligne brute \| 2026-07-18T09:52:00.000Z \|/);
+});
+
+test('la sonde écrit une seule fois dans le fichier du runner et refuse les autres destinations', async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), 'risk-summary-'));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const runner = join(dir, 'runner');
+  const commands = join(runner, '_runner_file_commands');
+  await mkdir(commands, { recursive: true });
+  const file = join(commands, 'step_summary_test');
+  const outside = join(dir, 'control');
+  const linked = join(dir, 'linked');
+  await writeFile(file, 'début\n');
+  await writeFile(outside, 'intact');
+  await writeFile(linked, 'intact');
+  await symlink(outside, join(commands, 'link'));
+  await symlink(dir, join(runner, 'alias'));
+  await link(linked, join(commands, 'hardlink'));
+
+  function run(path, body, actions = 'true') {
+    const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
+      import { readFileSync } from 'node:fs';
+      const body = readFileSync(0, 'utf8');
+      globalThis.fetch = async () => new Response(body);
+      await import('./check-risk-producers.mjs');
+    `], {
+      cwd: new URL('.', import.meta.url), input: body, encoding: 'utf8', timeout: 5000,
+      env: { GITHUB_ACTIONS: actions, RUNNER_TEMP: runner, GITHUB_STEP_SUMMARY: path },
+    });
+    assert.equal(result.status, 1, result.stderr);
+    assert.equal(JSON.parse(result.stdout).ok, false);
+    return result.stderr;
+  }
+
+  const body = JSON.stringify({ status: 'degraded', sourceStatus: '[distant](https://example.invalid/)' });
+  assert.match(run(file, body), /::error::agrégateur: contrat v2 absent/);
+  const markdown = await readFile(file, 'utf8');
+  assert.match(markdown, /^début\n## Contrôle/);
+  assert.equal(markdown.match(/^## Contrôle/gm)?.length, 1);
+  assert.match(markdown, /\| Statut agrégé \| degraded \|/);
+  assert.doesNotMatch(markdown, /distant|example/);
+  const malformed = run(file, 'réponse-distante-invalide');
+  assert.match(malformed, /::error::collecte impossible:/);
+  assert.doesNotMatch(malformed, /réponse-distante-invalide/);
+  const appended = await readFile(file, 'utf8');
+  assert.equal(appended.match(/^## Contrôle/gm)?.length, 2);
+  assert.match(appended, /- collecte impossible \(1\)/);
+  assert.doesNotMatch(appended, /réponse-distante-invalide/);
+  const denied = /::error::Écriture du résumé GitHub impossible/;
+  assert.doesNotMatch(run('', body), denied);
+  assert.match(run(file, body, 'false'), denied);
+  for (const path of [outside, join(commands, 'link'), join(commands, 'hardlink'),
+    join(runner, 'alias', 'control'), join(commands, 'absent')]) {
+    assert.match(run(path, body), denied);
+  }
+  assert.equal(await readFile(file, 'utf8'), appended);
+  assert.equal(await readFile(outside, 'utf8'), 'intact');
+  assert.equal(await readFile(linked, 'utf8'), 'intact');
+  await assert.rejects(readFile(join(commands, 'absent')), { code: 'ENOENT' });
 });
 
 test('un snapshot publié après la tentative est une course visible et non une rupture', () => {
