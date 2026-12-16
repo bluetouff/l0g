@@ -224,3 +224,114 @@ test('OpenAPI invalid or unknown paths stay recoverable argument errors', async 
   assert.equal(invalidMode.isError, true);
   assert.equal(classifyMcpFailure({ statusCode: 200, payload: { result: invalidMode } }), 'invalid_arguments');
 });
+
+const energyFixture = {
+  sourceStatus: 'ok', qualityStatus: 'nominal', coverageStatus: 'complete',
+  timelinessStatus: 'fresh', missing: [], backtestUsable: true, fallbackUsed: false,
+  value: 47, rawValue: 47, observedAt: '2026-12-16T19:30:00.000Z',
+  sourcePublishedAt: '2026-12-16T19:46:06.000Z', retrievedAt: '2026-12-16T20:02:55.000Z',
+  componentDates: { brent: '2026-12-08', wti: '2026-12-08', elec_fr: '2026-12-16T19:30:00.000Z' },
+};
+
+async function readEnergy(t, overrides, surface = 'compact') {
+  const energie = { ...energyFixture, ...overrides };
+  const { client, dataDir } = await withClient(t, surface, { risk: { indices: { energie } } });
+  const result = await client.callTool(surface === 'compact'
+    ? { name: 'get_risk_state', arguments: { mode: 'current' } }
+    : { name: 'get_risk_indices', arguments: {} });
+  assert.notEqual(result.isError, true);
+  assert.equal(JSON.stringify(result).includes(dataDir), false);
+  return { client, signal: result.structuredContent.indices.energie, summary: result.content[0].text };
+}
+
+function assertWithheld(signal) {
+  assert.equal(signal.availabilityStatus, 'unavailable');
+  assert.equal(signal.value, null);
+  assert.equal(signal.rawValue, null);
+  assert.equal(signal.backtestUsable, false);
+  assert.ok(signal.availabilityReasons.length);
+}
+
+test('dated official delays preserve the last publication across both MCP tools and the instrument resource', async t => {
+  for (const surface of ['compact', 'full']) {
+    const { client, signal, summary } = await readEnergy(t, {
+      qualityStatus: 'official-delayed',
+      // Old snapshots set the producer fallback flag for a publication delay.
+      fallbackUsed: surface === 'full',
+      fallbackLayer: surface === 'full' ? 'producer' : null,
+      fallbackReason: surface === 'full' ? 'Brent et WTI utilisent le spot quotidien EIA officiel différé.' : null,
+    }, surface);
+    assertWithheld(signal);
+    assert.deepEqual(signal.availabilityReasons, ['official-delayed']);
+    assert.equal(signal.qualityStatus, 'official-delayed');
+    assert.equal(signal.fallbackUsed, false);
+    if (surface === 'full') {
+      assert.equal(signal.fallbackReason, null);
+      assert.match(signal.warnings[0], /EIA/);
+    }
+    assert.deepEqual(signal.missing, []);
+    assert.equal(signal.lastKnownValue, energyFixture.value);
+    assert.equal(signal.lastKnownObservedAt, energyFixture.observedAt);
+    assert.equal(signal.lastKnownPublishedAt, energyFixture.sourcePublishedAt);
+    assert.deepEqual(signal.componentDates, energyFixture.componentDates);
+    assert.match(summary, /différé officiel.*47\/100/);
+    assert.ok(summary.includes(energyFixture.observedAt));
+    assert.match(summary, /Brent du 2026-12-08, WTI du 2026-12-08/);
+    assert.ok(summary.includes(energyFixture.sourcePublishedAt));
+    if (surface === 'full') {
+      const resource = await client.readResource({ uri: 'l0g://signals/energie/current' });
+      assert.deepEqual(JSON.parse(resource.contents[0].text).current, signal);
+    }
+  }
+});
+
+test('technical and coverage failures stay ineligible with accurate missing fields', async t => {
+  for (const [overrides, reason] of [
+    [{ sourceStatus: 'failed' }, 'source-unavailable'],
+    [{ qualityStatus: 'degraded', fallbackUsed: true }, 'fallback'],
+    [{ cacheUsed: true, qualityStatus: 'official-delayed' }, 'fallback'],
+    [{ fallbackUsed: true, fallbackLayer: 'producer', qualityStatus: 'official-delayed' }, 'fallback'],
+    [{ timelinessStatus: 'stale' }, 'stale'],
+    [{ timelinessStatus: null }, 'unknown-timeliness'],
+    [{ missing: ['brent'] }, 'incomplete-coverage'],
+    [{ missing: undefined }, 'incomplete-coverage'],
+    [{ backtestUsable: false }, 'backtest-ineligible'],
+    [{ value: null }, 'missing-value'],
+  ]) {
+    const { signal, summary } = await readEnergy(t, overrides);
+    assertWithheld(signal);
+    assert.ok(signal.availabilityReasons.includes(reason));
+    if (overrides.fallbackUsed) assert.equal(signal.fallbackUsed, true);
+    assert.deepEqual(signal.missing, overrides.missing ?? []);
+    assert.doesNotMatch(summary, /différé officiel/);
+    if (overrides.value === null) {
+      assert.equal(signal.lastKnownValue, null);
+      assert.equal(signal.lastKnownObservedAt, null);
+      assert.equal(signal.lastKnownPublishedAt, null);
+    }
+  }
+});
+
+test('observation and publication dates never default to retrieval time', async t => {
+  const conflict = await readEnergy(t, { missing: ['observedAt'] });
+  assertWithheld(conflict.signal);
+  assert.deepEqual(conflict.signal.missing, []);
+  assert.ok(conflict.signal.availabilityReasons.includes('incomplete-coverage'));
+  for (const observedAt of [null, '2026-02-31T12:00:00Z', 'invalid']) {
+    const { signal } = await readEnergy(t, { observedAt, sourcePublishedAt: null, missing: ['brent'] });
+    assertWithheld(signal);
+    assert.equal(signal.observedAt, null);
+    assert.equal(signal.lastKnownObservedAt, null);
+    assert.equal(signal.lastKnownPublishedAt, null);
+    assert.deepEqual(signal.missing, ['brent', 'observedAt']);
+    assert.ok(signal.availabilityReasons.includes('undated-observation'));
+  }
+});
+
+test('a nominal zero is a valid current score', async t => {
+  const { signal } = await readEnergy(t, { value: 0, rawValue: 0 });
+  assert.equal(signal.availabilityStatus, 'available');
+  assert.deepEqual(signal.availabilityReasons, []);
+  assert.equal(signal.value, 0);
+  assert.equal(signal.backtestUsable, true);
+});

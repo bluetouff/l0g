@@ -112,14 +112,25 @@
       card('energy', copy('absent', 'missing'), copy('Le signal Énergie manque dans la réponse publique.', 'The public API response is missing the energy indicator.'), 'fail');
     } else {
       var dates = energy.componentDates || {};
-      var oilDates = [dates.brent, dates.wti].filter(Boolean);
-      var oldestOilAge = oilDates.length === 2 ? Math.max.apply(null, oilDates.map(ageMs)) : null;
-      var oilTone = oilDates.length !== 2 || oldestOilAge > 10 * 86_400_000
-        ? 'fail' : oldestOilAge > 5 * 86_400_000 || energy.qualityStatus === 'official-delayed' ? 'warn' : 'ok';
+      var today = Math.floor(Date.now() / 86_400_000);
+      var oilDates = [dates.brent, dates.wti].filter(function (value) {
+        if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
+        var day = Date.parse(value);
+        return Number.isFinite(day) && day / 86_400_000 <= today && new Date(day).toISOString().slice(0, 10) === value;
+      });
+      var oldestOilAge = oilDates.length === 2 ? today - Math.min.apply(null, oilDates.map(Date.parse)) / 86_400_000 : null;
+      var components = Object.values(energy.componentSources?.energy || {});
+      var excluded = components.some(function (row) { return ['stale', 'invalidated', 'unavailable'].includes(row?.status); });
+      var retained = energy.sourceStatus === 'fallback' || energy.fallbackLayer === 'aggregator' ||
+        (energy.fallbackUsed === true && energy.qualityStatus !== 'official-delayed');
+      var oilTone = oldestOilAge == null || oldestOilAge > 10 || excluded || retained || energy.value == null ||
+          energy.timelinessStatus === 'stale' || stale(energy.sourceUpdatedAt || energy.sourcePublishedAt, energy.staleAfter)
+        ? 'fail' : oldestOilAge > 5 || energy.qualityStatus !== 'nominal' ? 'warn' : 'ok';
       card(
-        'energy', oilDates.length === 2 ? 'Brent/WTI ' + ageLabel(oldestOilAge) : copy('dates incomplètes', 'incomplete dates'),
+        'energy', oldestOilAge != null ? copy('Brent/WTI J+', 'Brent/WTI D+') + oldestOilAge : copy('dates incomplètes', 'incomplete dates'),
         'Brent ' + (dates.brent || copy('absent', 'missing')) + ' · WTI ' + (dates.wti || copy('absent', 'missing')) +
-          copy(' · alerte 5 j · échec 10 j · ', ' · warning after 5 days · failure after 10 days · ') + (energy.qualityStatus || copy('qualité inconnue', 'unknown quality')),
+          copy(' · alerte 5 j · échec 10 j · ', ' · warning after 5 days · failure after 10 days · ') + (energy.qualityStatus || copy('qualité inconnue', 'unknown quality')) +
+          (retained ? copy(' · repli', ' · fallback') : '') + (excluded ? copy(' · série exclue', ' · series excluded') : ''),
         oilTone
       );
     }

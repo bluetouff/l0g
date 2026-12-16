@@ -179,6 +179,86 @@ function assertCoherentFallback({ result, risk, snapshot }) {
   assert.deepEqual(snapshot.provenance, risk.provenance.debt);
 }
 
+function energyAggregate(overrides) {
+  const snapshot = structuredClone(aggregate);
+  const observation = '2026-09-09T00:00:00.000Z';
+  for (const signal of snapshot.indices) {
+    Object.assign(signal, {
+      sourceStatus: 'ok', qualityStatus: 'nominal', fallbackUsed: false,
+      fallbackLayer: null, fallbackReason: null, warnings: [],
+      observedAt: observation, observedAtMethod: 'latest-component-observation',
+      observationWindow: { oldest: observation, latest: observation },
+    });
+  }
+  Object.assign(snapshot.indices.find(item => item.key === 'energie'), {
+    qualityStatus: 'official-delayed',
+    warnings: ['Brent/WTI : source EIA quotidienne officielle, publication différée.'],
+    componentSources: { oil: ['eia'] },
+    componentDates: { brent: '2026-09-09', wti: '2026-09-09' },
+    ...overrides,
+  });
+  return snapshot;
+}
+
+test('official energy publication delays remain explicit without a technical fallback', async (t) => {
+  for (const overrides of [
+    { componentSources: { oil: ['eia'], energy: { brent: { status: 'official-delayed', date: '2026-09-09' } } } },
+    // Legacy live aggregator while the new static site is rolling out.
+    { fallbackUsed: true, fallbackLayer: 'producer',
+      fallbackReason: 'Brent et WTI utilisent le spot quotidien EIA officiel différé.' },
+  ]) {
+    const { result, risk } = await runSnapshot(t, { aggregateValue: energyAggregate(overrides), debt: institutionalDebt() });
+    assert.equal(result.status, 0, result.stderr);
+    const signal = risk.indices.find(item => item.key === 'energie');
+    assert.equal(signal.qualityStatus, 'official-delayed');
+    assert.equal(signal.fallbackUsed, false);
+    assert.equal(signal.fallbackLayer, null);
+    assert.equal(signal.fallbackReason, null);
+    assert.equal(signal.componentDates.brent, '2026-09-09');
+    assert.match(signal.warnings[0], /EIA/);
+    if (overrides.componentSources) assert.deepEqual(signal.componentSources, overrides.componentSources);
+    assert.equal(risk.summary.delayed, 1);
+    assert.equal(risk.summary.fallback, 0);
+    assert.equal(risk.status, 'degraded');
+  }
+});
+
+test('energy provenance keeps dated checks without upstream diagnostic fields', async (t) => {
+  const brent = {
+    status: 'official-delayed', date: '2026-09-09', fallbackUsed: false,
+    checkStatus: 'confirmed', historyDate: '2026-09-09', recentDate: '2026-09-09',
+  };
+  const aggregateValue = energyAggregate({ componentSources: {
+    oil: ['eia', 'internal diagnostic'], debug: 'internal diagnostic',
+    energy: {
+      brent: { ...brent, error: 'internal diagnostic' },
+      other: { status: 'nominal', notes: 'internal diagnostic' },
+      wti: { status: 'nominal', date: 'internal diagnostic', checkStatus: 'internal diagnostic' },
+    },
+  } });
+  const { result, risk } = await runSnapshot(t, { aggregateValue, debt: institutionalDebt() });
+  assert.equal(result.status, 0, result.stderr);
+  const signal = risk.indices.find(item => item.key === 'energie');
+  assert.deepEqual(signal.componentSources, { oil: ['eia'], energy: { brent, wti: { status: 'nominal' } } });
+  assert.doesNotMatch(JSON.stringify(risk), /internal diagnostic/);
+});
+
+test('energy failures are not relabelled as ordinary publication delays', async (t) => {
+  for (const [layer, sourceStatus] of [['producer', 'ok'], ['aggregator', 'fallback']]) {
+    const aggregateValue = energyAggregate({
+      sourceStatus, qualityStatus: 'degraded', fallbackUsed: true,
+      fallbackLayer: layer, fallbackReason: 'Observation réutilisée.',
+    });
+    const { result, risk } = await runSnapshot(t, { aggregateValue, debt: institutionalDebt() });
+    assert.equal(result.status, 0, result.stderr);
+    const signal = risk.indices.find(item => item.key === 'energie');
+    assert.equal(signal.fallbackLayer, layer);
+    assert.equal(signal.fallbackReason, 'Observation réutilisée.');
+    assert.equal(risk.summary.delayed, 0);
+    assert.equal(risk.summary.fallback, 1);
+  }
+});
+
 test('an unavailable debt score preserves the previous observation and its provenance together', async (t) => {
   assertCoherentFallback(await runSnapshot(t));
 });

@@ -19,6 +19,114 @@ function roundHalfEven(value) {
   return lower % 2 === 0 ? lower : lower + 1;
 }
 
+const EIA_SERIES = ['brent', 'wti', 'henry_hub', 'crude_stocks_us'];
+
+function legacyOilDelay(item) {
+  return item?.sourceStatus === 'ok' && item.qualityStatus === 'official-delayed'
+    && item.fallbackUsed === true && item.fallbackLayer === 'producer' && item.cacheUsed !== true
+    && !item.componentSources?.energy
+    && item.fallbackReason === 'Brent et WTI utilisent le spot quotidien EIA officiel différé.';
+}
+
+function auditEnergy(energy, item, newer, now, errors, warnings) {
+  const series = energy?.series || {};
+  const rows = Object.values(series);
+  const extended = EIA_SERIES.some((key) => series[key]?.source_check_status != null || series[key]?.fallback_used != null);
+  const critical = extended ? EIA_SERIES : ['brent', 'wti'];
+  const details = item?.componentSources?.energy;
+  const reused = (row) => row?.fallback_used === true || row?.quality_status === 'cached-current';
+  const excluded = (row) => row?.stale === true || ['stale', 'unavailable', 'invalidated'].includes(row?.quality_status);
+  const fallback = rows.some(reused);
+  const delayed = rows.some((row) => row?.quality_status === 'official-delayed');
+  const degraded = fallback || rows.some(excluded);
+
+  for (const key of [...critical, 'brent_wti_spread']) {
+    const row = series[key];
+    if (!row) {
+      errors.push(`energie: ${key} absent`);
+      continue;
+    }
+    const status = row.quality_status;
+    if (key !== 'brent_wti_spread') {
+      if (row.tip_source !== 'eia') errors.push(`energie: source EIA absente pour ${key}`);
+      if (row.source_data_policy !== 'official-unfiltered-v1') {
+        errors.push(`energie: ${key} sans preuve de collecte EIA non filtrée`);
+      }
+      if (extended) {
+        const check = row.source_check_status;
+        if (check === 'divergent') errors.push(`energie: ${key}, divergence entre les deux fenêtres EIA`);
+        else if (check === 'regressed') errors.push(`energie: ${key}, régression de la date EIA`);
+        else if (!['confirmed', 'not-required', 'unavailable'].includes(check)) {
+          errors.push(`energie: ${key}, contrôle EIA absent ou invalide`);
+        } else if (check === 'unavailable' && (reused(row) || excluded(row))) {
+          warnings.push(`energie: ${key}, collecte EIA indisponible`);
+        } else {
+          if (row.source_history_date !== row.date
+            || (check === 'confirmed' ? row.source_recent_date !== row.date : row.source_recent_date != null)) {
+            errors.push(`energie: ${key}, dates du contrôle EIA incohérentes`);
+          }
+          if (check === 'unavailable') warnings.push(`energie: ${key}, contrôle secondaire EIA indisponible`);
+        }
+      }
+    }
+    if (extended && !['nominal', 'official-delayed', 'cached-current', 'unavailable', 'stale', 'invalidated'].includes(status)) {
+      errors.push(`energie: ${key}, qualité absente ou invalide`);
+    }
+    if (extended && (typeof row.fallback_used !== 'boolean'
+      || (!excluded(row) && row.fallback_used !== (status === 'cached-current')))) {
+      errors.push(`energie: ${key}, état de repli producteur incohérent`);
+    }
+    if (excluded(row)) {
+      const problem = ['unavailable', 'invalidated'].includes(status) ? 'indisponible' : 'périmé';
+      errors.push(`energie: ${key} déclaré ${problem} par le producteur`);
+    }
+    const day = typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date)
+      ? iso(`${row.date}T00:00:00Z`) : null;
+    if (!day || day.slice(0, 10) !== row.date) {
+      errors.push(`energie: date absente/invalide pour ${key}`);
+      continue;
+    }
+    const age = ageHours(day, `${now.slice(0, 10)}T00:00:00Z`) / 24;
+    const limit = key === 'henry_hub' ? 7 : 10;
+    if (age < 0) errors.push(`energie: ${key} daté dans le futur (${row.date})`);
+    else if (age > limit) errors.push(`energie: ${key} âgé de plus de ${limit} jours (${row.date})`);
+    else if (age > 5 && key !== 'crude_stocks_us') warnings.push(`energie: ${key} âgé de plus de 5 jours (${row.date})`);
+    if (extended && ['brent', 'wti', 'brent_wti_spread'].includes(key)
+      && ['nominal', 'official-delayed'].includes(status)) {
+      const published = iso(energy.generated)?.slice(0, 10);
+      if (published && (ageHours(day, `${published}T00:00:00Z`) > 72) !== (status === 'official-delayed')) {
+        errors.push(`energie: ${key}, différé incohérent à la date de publication`);
+      }
+    }
+    if (newer || !details) continue;
+    const component = details[key];
+    if (!component || component.date !== row.date || component.fallbackUsed !== reused(row)
+      || (status && component.status !== status)
+      || (extended && key !== 'brent_wti_spread' && (component.checkStatus !== row.source_check_status
+        || component.historyDate !== row.source_history_date || component.recentDate !== row.source_recent_date))) {
+      errors.push(`energie: ${key}, provenance agrégée différente du producteur`);
+    }
+    if (excluded(row) && item.componentDates?.[key] != null) {
+      errors.push(`energie: ${key} exclu figure encore dans les dates du score`);
+    }
+  }
+
+  // Les erreurs du producteur restent visibles pendant le décalage entre deux collectes.
+  if (newer || !item || item.sourceStatus === 'fallback') return;
+  if (degraded && item.qualityStatus !== 'degraded') errors.push('energie: qualité agrégée masquant un composant dégradé');
+  if (fallback && (item.fallbackUsed !== true || item.fallbackLayer !== 'producer' || !item.fallbackReason)) {
+    errors.push('energie: repli technique du producteur masqué');
+  }
+  if (!degraded && delayed && !['official-delayed', 'degraded'].includes(item.qualityStatus)) errors.push('energie: différé officiel masqué');
+  if (item.qualityStatus === 'official-delayed' && extended && !delayed) errors.push('energie: différé officiel sans observation différée');
+  if (legacyOilDelay(item)) {
+    warnings.push('energie: ancien marquage du différé officiel EIA');
+  } else if (!fallback && (details || item.qualityStatus === 'official-delayed')
+    && (item.fallbackUsed !== false || item.fallbackLayer != null || item.fallbackReason != null)) {
+    errors.push('energie: repli annoncé sans réutilisation');
+  }
+}
+
 export function auditRiskFlow(input, now = new Date().toISOString()) {
   const errors = [];
   const warnings = [];
@@ -52,7 +160,9 @@ export function auditRiskFlow(input, now = new Date().toISOString()) {
       const detail = item.warnings?.[0] || item.fallbackReason || 'cause détaillée dans le snapshot producteur';
       warnings.push(`${key}: qualité producteur dégradée (${detail})`);
     }
-    if (item.fallbackUsed && item.fallbackLayer === 'producer') warnings.push(`${key}: repli interne producteur visible`);
+    if (item.fallbackUsed && item.fallbackLayer === 'producer' && !(key === 'energie' && legacyOilDelay(item))) {
+      warnings.push(`${key}: repli interne producteur visible`);
+    }
   }
 
   const producerDates = {
@@ -136,35 +246,7 @@ export function auditRiskFlow(input, now = new Date().toISOString()) {
     }
   }
 
-  for (const key of ['brent', 'wti', 'brent_wti_spread']) {
-    const row = input.energy?.series?.[key];
-    if (!row) {
-      errors.push(`energie: ${key} absent`);
-      continue;
-    }
-    if (key !== 'brent_wti_spread') {
-      if (row.tip_source !== 'eia') errors.push(`energie: source EIA absente pour ${key}`);
-      if (row.source_data_policy !== 'official-unfiltered-v1') {
-        errors.push(`energie: ${key} sans preuve de collecte EIA non filtrée`);
-      }
-    }
-    const day = typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date)
-      ? iso(`${row.date}T00:00:00Z`) : null;
-    if (!day || day.slice(0, 10) !== row.date) {
-      errors.push(`energie: date absente/invalide pour ${key}`);
-      continue;
-    }
-    const age = ageHours(day, `${now.slice(0, 10)}T00:00:00Z`) / 24;
-    if (age < 0) errors.push(`energie: ${key} daté dans le futur (${row.date})`);
-    else if (age > 10) errors.push(`energie: ${key} âgé de plus de 10 jours (${row.date})`);
-    else if (age > 5) warnings.push(`energie: ${key} âgé de plus de 5 jours (${row.date})`);
-    if (row.stale === true || row.quality_status === 'stale') errors.push(`energie: ${key} déclaré périmé par le producteur`);
-  }
-  const degradedEnergy = Object.values(input.energy?.series || {}).some((row) =>
-    row?.stale === true || ['stale', 'cached-current', 'unavailable', 'invalidated'].includes(row?.quality_status));
-  if (degradedEnergy && byKey.get('energie')?.qualityStatus !== 'degraded' && !producerPublishedAfterAttempt.has('energie')) {
-    errors.push('energie: qualité agrégée masquant un composant dégradé');
-  }
+  auditEnergy(input.energy, byKey.get('energie'), producerPublishedAfterAttempt.has('energie'), now, errors, warnings);
 
   const confluence = input.confluence || {};
   const confluenceItems = Array.isArray(confluence.items) ? confluence.items : [];

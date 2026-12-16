@@ -938,6 +938,88 @@ const ChangesOutput = ToolOutput.extend({
   feedPolicy: AnyRecord.optional(),
   entries: z.array(ChangeEntrySchema).optional(),
 }).strict();
+
+const signalTime = z.string().datetime({ offset: true });
+const componentDay = z.string().date();
+
+function signalTimestamp(value) {
+  return signalTime.safeParse(value).success && Number.isFinite(Date.parse(value)) ? value : null;
+}
+
+// The previous aggregator flagged this specific EIA delay as a producer
+// fallback. Other fallback markers take priority over a reporting delay.
+function isLegacyOilDelay(key, signal) {
+  return key === 'energie' && signal.sourceStatus === 'ok'
+    && signal.qualityStatus === 'official-delayed' && signal.fallbackUsed === true
+    && signal.fallbackLayer === 'producer' && signal.cacheUsed !== true
+    && !signal.componentSources?.energy
+    && signal.fallbackReason === 'Brent et WTI utilisent le spot quotidien EIA officiel différé.';
+}
+
+function publishSignal(key, signal) {
+  const observedAt = signalTimestamp(signal?.observedAt);
+  const knownValue = Number.isFinite(signal?.value) ? signal.value : null;
+  const missing = new Set(Array.isArray(signal?.missing) ? signal.missing : []);
+  if (observedAt) missing.delete('observedAt');
+  else missing.add('observedAt');
+  const legacyDelay = signal && observedAt && knownValue !== null && isLegacyOilDelay(key, signal);
+  const reasons = [];
+  if (!signal) reasons.push('missing-signal');
+  else {
+    if (signal.sourceStatus !== 'ok' || signal.fallbackLayer === 'aggregator') reasons.push('source-unavailable');
+    if (signal.timelinessStatus !== 'fresh') reasons.push(signal.timelinessStatus === 'stale' ? 'stale' : 'unknown-timeliness');
+    if (!observedAt) reasons.push('undated-observation');
+    if (knownValue === null) reasons.push('missing-value');
+    if (signal.coverageStatus !== 'complete' || !Array.isArray(signal.missing) || signal.missing.length > 0) {
+      reasons.push('incomplete-coverage');
+    }
+    if (signal.cacheUsed === true || (signal.fallbackUsed === true && !legacyDelay)) {
+      reasons.push('fallback');
+    }
+    if (signal.qualityStatus === 'official-delayed') reasons.push('official-delayed');
+    else if (!['ok', 'nominal'].includes(signal.qualityStatus)) reasons.push('non-nominal-quality');
+    if (signal.backtestUsable !== true) reasons.push('backtest-ineligible');
+  }
+  if (!reasons.length) return { ...signal, key, availabilityStatus: 'available', availabilityReasons: [] };
+
+  const publishedAt = signalTimestamp(signal?.sourcePublishedAt);
+  const delayed = reasons[0] === 'official-delayed';
+  return {
+    ...(signal || {}),
+    ...(legacyDelay ? {
+      fallbackUsed: false,
+      fallbackLayer: null,
+      fallbackReason: null,
+      warnings: [...new Set([signal.fallbackReason, ...(Array.isArray(signal.warnings) ? signal.warnings : [])])].slice(0, 10),
+    } : {}),
+    key,
+    lastKnownValue: knownValue,
+    lastKnownObservedAt: knownValue === null ? null : observedAt,
+    lastKnownPublishedAt: knownValue === null ? null : publishedAt,
+    value: null,
+    rawValue: null,
+    level: 'INDISPONIBLE',
+    tone: 'unavailable',
+    sourceStatus: signal?.sourceStatus || 'unavailable',
+    qualityStatus: signal?.qualityStatus || 'failed',
+    timelinessStatus: signal?.timelinessStatus || 'unknown',
+    observedAt,
+    coverageStatus: signal?.coverageStatus || 'partial',
+    missing: [...missing],
+    backtestUsable: false,
+    availabilityStatus: 'unavailable',
+    availabilityReasons: reasons,
+    limitations: [
+      ...new Set([
+        ...(Array.isArray(signal?.limitations) ? signal.limitations : []),
+        delayed
+          ? 'Publication officielle différée. Le dernier score est consultable avec les dates de ses composantes. Il reste exclu des usages exigeant une valeur courante et des backtests stricts.'
+          : 'Valeur courante masquée tant que le signal ne satisfait pas le contrat de fraîcheur et de provenance.',
+      ]),
+    ],
+  };
+}
+
 function summarizePayload(payload) {
   if (payload?.error) return `Erreur : ${payload.error}.`;
   if (payload?.claim && payload?.evidence) return `Preuve de claim : ${payload.claim.id} (${payload.evidence.proofDepth}).`;
@@ -946,7 +1028,21 @@ function summarizePayload(payload) {
   if (payload?.verified !== undefined && payload?.path) return `Artefact ${payload.path} : ${payload.verified === null ? 'empreinte publiée' : payload.verified ? 'empreinte vérifiée' : 'empreinte différente'}.`;
   if (payload?.indices) {
     const parts = Object.entries(payload.indices)
-      .map(([key, item]) => `${key}: ${item?.value ?? 'n/a'} (${item?.level ?? item?.tone ?? 'n/a'})`);
+      .map(([key, item]) => {
+        if (item?.availabilityReasons?.[0] === 'official-delayed' && item.lastKnownValue !== null) {
+          const publication = item.lastKnownPublishedAt ? ` publié le ${item.lastKnownPublishedAt}` : '';
+          const oil = key === 'energie' ? ['brent', 'wti']
+            .filter(name => componentDay.safeParse(item.componentDates?.[name]).success)
+            .map(name => `${name === 'brent' ? 'Brent' : 'WTI'} du ${item.componentDates[name]}`) : [];
+          return [
+            `${key === 'energie' ? 'Énergie' : key} en différé officiel, dernier score ${item.lastKnownValue}/100${publication}`,
+            `composante la plus récente du ${item.lastKnownObservedAt}`,
+            ...oil,
+            'hors usage strict',
+          ].join(', ');
+        }
+        return `${key}: ${item?.value ?? 'n/a'} (${item?.level ?? item?.tone ?? 'n/a'})`;
+      });
     return `Signaux l0g : ${parts.join(', ')}.`;
   }
   if (payload?.selectedWindow) return `Risk Diff ${payload.selectedWindow.window} : confiance ${payload.selectedWindow.confidence?.label ?? 'n/a'}.`;
@@ -1204,43 +1300,6 @@ export function buildServer(data, options = {}) {
   const historyCurrent = signalHistory?.current && typeof signalHistory.current === 'object'
     ? signalHistory.current
     : {};
-  const isUsableSignal = (signal) => signal
-    && typeof signal.value === 'number'
-    && typeof signal.observedAt === 'string'
-    && signal.observedAt.length > 0
-    && signal.sourceStatus === 'ok'
-    && ['ok', 'nominal'].includes(signal.qualityStatus)
-    && !['stale', 'unknown'].includes(signal.timelinessStatus)
-    && signal.coverageStatus === 'complete'
-    && Array.isArray(signal.missing)
-    && signal.missing.length === 0
-    && signal.backtestUsable === true;
-  const publishSignal = (key, signal) => {
-    if (isUsableSignal(signal)) return { ...signal, key, availabilityStatus: 'available' };
-    return {
-      ...(signal || {}),
-      key,
-      lastKnownValue: typeof signal?.value === 'number' ? signal.value : null,
-      value: null,
-      rawValue: null,
-      level: 'INDISPONIBLE',
-      tone: 'unavailable',
-      sourceStatus: signal?.sourceStatus || 'unavailable',
-      qualityStatus: signal?.qualityStatus || 'failed',
-      timelinessStatus: signal?.timelinessStatus || 'unknown',
-      observedAt: signal?.observedAt || null,
-      coverageStatus: signal?.coverageStatus || 'partial',
-      missing: Array.isArray(signal?.missing) && signal.missing.length ? signal.missing : ['observedAt'],
-      backtestUsable: false,
-      availabilityStatus: 'unavailable',
-      limitations: [
-        ...new Set([
-          ...(Array.isArray(signal?.limitations) ? signal.limitations : []),
-          'Valeur courante masquée tant que le signal ne satisfait pas le contrat de fraîcheur et de provenance.',
-        ]),
-      ],
-    };
-  };
   const signalCandidates = { ...historyCurrent, ...(risk?.indices || {}) };
   if (debtRisk?.signal?.key === 'debt') {
     signalCandidates.debt = {

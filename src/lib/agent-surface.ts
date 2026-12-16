@@ -3312,6 +3312,7 @@ export function buildOpenApiContract() {
                 fallback: { type: 'integer' },
                 stale: { type: 'integer' },
                 degraded: { type: 'integer' },
+                delayed: { type: 'integer' },
                 missing: { type: 'array', items: { type: 'object' } },
               },
             },

@@ -9,6 +9,9 @@ interface RiskSignal {
   scale?: number | null;
   level?: string | null;
   sourceStatus?: string | null;
+  fallbackUsed?: boolean;
+  componentDates?: Record<string, string | null>;
+  componentSources?: { energy?: Record<string, { status?: string; date?: string | null }> };
   fallbackLayer?: string | null;
   fallbackReason?: string | null;
   qualityStatus?: string | null;
@@ -50,9 +53,22 @@ function formatDate(value?: string | null) {
   });
 }
 
+const energySources = signal.key === 'energie' ? signal.componentSources?.energy : undefined;
+const energyDates = signal.key === 'energie'
+  ? Object.entries({ brent: 'Brent', wti: 'WTI', henry_hub: 'Henry Hub', crude_stocks_us: t('Stocks US', 'US crude stocks') }).map(([key, name]) => {
+      const row = energySources?.[key];
+      const day = row?.date ?? signal.componentDates?.[key];
+      const status = row?.status;
+      const label = status === 'stale' || status === 'invalidated' || status === 'unavailable'
+        ? t('hors calcul', 'excluded')
+        : status === 'cached-current' ? t('repli', 'fallback')
+          : status === 'official-delayed' ? t('différé', 'delayed') : null;
+      return [name, day || t('date absente', 'date unavailable'), label].filter(Boolean).join(' · ');
+    })
+  : [];
 const quality =
-  signal.sourceStatus === 'fallback'
-    ? t('repli best effort', 'fallback reading')
+  signal.sourceStatus === 'fallback' || (signal.key === 'energie' && signal.fallbackUsed && signal.qualityStatus !== 'official-delayed')
+    ? t('repli sur la dernière donnée valide', 'last valid data retained')
     : signal.timelinessStatus === 'stale'
       ? t('source ancienne', 'stale source')
       : signal.qualityStatus === 'nominal'
@@ -107,7 +123,13 @@ const citation = english ? [
         <dt>{t('Qualité', 'Quality')}</dt>
         <dd>{quality}</dd>
       </div>
-      {unavailable && signal.fallbackReason && (
+      {energyDates.length > 0 && (
+        <div>
+          <dt>{t('Observations EIA', 'EIA observations')}</dt>
+          <dd>{energyDates.map(line => <span class="energy-date">{line}</span>)}</dd>
+        </div>
+      )}
+      {unavailable && signal.key !== 'energie' && signal.fallbackReason && (
         <div>
           <dt>Cause</dt>
           <dd>{english ? englishFallback(signal.fallbackReason) : signal.fallbackReason}</dd>
@@ -132,7 +154,10 @@ const citation = english ? [
       </p>
     )}
 
-    {signal.warnings?.length ? (
+    {signal.key === 'energie' && signal.qualityStatus === 'degraded' && (
+      <p class="proof-method">{t('Le tableau énergie détaille les séries conservées et les exclusions du calcul.', 'The energy dashboard lists the series included in the score and any exclusions.')}</p>
+    )}
+    {signal.key !== 'energie' && signal.warnings?.length ? (
       <ul class="proof-warnings">
         {signal.warnings.map((warning) => <li>{english ? englishWarning(warning) : warning}</li>)}
       </ul>
@@ -254,7 +279,8 @@ const citation = english ? [
     text-transform: uppercase;
   }
   .proof-panel dl { display: grid; gap: 0.45rem; }
-  .proof-panel dl div {
+  .energy-date { display: block; }
+  .proof-panel dl > div {
     display: grid;
     grid-template-columns: 7rem minmax(0, 1fr);
     gap: 0.65rem;
@@ -325,6 +351,6 @@ const citation = english ? [
     padding: 0.72rem;
   }
   @media (max-width: 480px) {
-    .proof-panel dl div { grid-template-columns: 1fr; gap: 0.15rem; }
+    .proof-panel dl > div { grid-template-columns: 1fr; gap: 0.15rem; }
   }
 </style>

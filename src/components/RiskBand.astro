@@ -35,6 +35,7 @@ type RiskSignal = {
   lastSuccessAt?: string | null;
   retrievedAt?: string | null;
   warnings?: string[];
+  componentSources?: { energy?: Record<string, { status?: string }> } | null;
   componentDates?: { brent?: string; wti?: string } | null;
 };
 
@@ -97,7 +98,11 @@ function statusText(signal: RiskSignal) {
   const sourceDate = formatDate(signal.sourceUpdatedAt || signal.sourcePublishedAt, true);
   const brentDate = signal.componentDates?.brent;
   const wtiDate = signal.componentDates?.wti;
-  const componentDate = brentDate === wtiDate ? formatDate(brentDate) : null;
+  const componentDate = brentDate === wtiDate ? formatDate(brentDate)
+    : ['Brent ' + (formatDate(brentDate) || '?'), 'WTI ' + (formatDate(wtiDate) || '?')].join(' · ');
+  const energy = signal.key === 'energie' && signal.componentSources?.energy;
+  const excluded = energy && Object.values(energy).some(row => row?.status === 'stale');
+  const retained = signal.key === 'energie' && signal.fallbackUsed && signal.qualityStatus !== 'official-delayed';
   if (english) {
     const date = sourceDate || 'date unknown';
     if (signal.sourceStatus === 'fallback' || signal.fallbackLayer === 'aggregator') {
@@ -106,6 +111,8 @@ function statusText(signal: RiskSignal) {
     if (isRiskSignalExpired(signal)) return 'Expired · calculated ' + date;
     if (signal.cacheUsed === true) return 'Validated cache · calculated ' + date;
     if (signal.timelinessStatus === 'stale') return 'Stale data · ' + date;
+    if (excluded) return 'Stale series excluded · ' + date;
+    if (retained) return 'Last valid data retained · ' + date;
     if (signal.qualityStatus === 'official-delayed') {
       return signal.key === 'us' || signal.key === 'debt'
         ? 'Delayed quarterly release · ' + date
@@ -127,9 +134,11 @@ function statusText(signal: RiskSignal) {
   if (signal.timelinessStatus === 'stale') {
     return `source ancienne · donnée ${sourceDate || 'non datée'}`;
   }
+  if (excluded) return 'série périmée exclue · ' + (sourceDate || 'calcul non daté');
+  if (retained) return 'repli sur données vérifiées · ' + (sourceDate || 'calcul non daté');
   if (signal.qualityStatus === 'official-delayed') {
     if (signal.key === 'us' || signal.key === 'debt') return `publication trimestrielle différée · source ${sourceDate || 'non datée'}`;
-    return `officiel différé (EIA) · pétrole au ${componentDate || 'jour publié'}`;
+    return `pétrole EIA différé · ${componentDate || 'jour publié'}`;
   }
   if (signal.qualityStatus === 'degraded') {
     return `couverture dégradée · donnée ${sourceDate || 'non datée'}`;

@@ -95,3 +95,56 @@ test('English readings stay localised after refresh and never assign a score to 
   assert.match(values.energie.status.textContent, /Delayed EIA/);
   assert.match(time.textContent, /Assembled/);
 });
+
+test('energy tile distinguishes a delay, a technical fallback, exclusion and recovery', async () => {
+  for (const lang of ['fr', 'en']) {
+    const fields = Object.fromEntries(['value', 'level', 'status', 'fill'].map(name => [name, { style: {} }]));
+    const tile = { dataset: {}, querySelector: key => fields[key.slice(6, -1)] };
+    const document = { readyState: 'complete', documentElement: { lang }, addEventListener() {},
+      getElementById: () => null, querySelector: () => tile };
+    const energy = { key: 'energie', value: 47, level: 'Normal', qualityStatus: 'official-delayed',
+      componentDates: { brent: '2026-12-10', wti: '2026-12-09' } };
+    let refresh;
+    vm.runInNewContext(code, { document, fetch: async () => ({ ok: true, json: async () => ({ indices: [energy] }) }),
+      window: { setTimeout: fn => fn(), setInterval(fn, ms) { if (ms === 900_000) refresh = fn; } } });
+    const check = async (label, degraded) => {
+      await new Promise(resolve => setImmediate(resolve));
+      assert.match(fields.status.textContent, label);
+      assert.equal(tile.dataset.degraded, String(degraded));
+    };
+    await check(/Brent 10\/12 · WTI 09\/12/, false);
+    Object.assign(energy, { qualityStatus: 'degraded', fallbackUsed: true });
+    refresh();
+    await check(lang === 'fr' ? /repli/ : /retained/, true);
+    energy.componentSources = { energy: { henry_hub: { status: 'stale' } } };
+    refresh();
+    await check(lang === 'fr' ? /exclue/ : /excluded/, true);
+    Object.assign(energy, { qualityStatus: 'nominal', fallbackUsed: false, componentSources: {} });
+    refresh();
+    await check(/source/i, false);
+  }
+});
+
+test('public energy health uses calendar days, rejects bad dates and prioritises incidents', async () => {
+  const script = await readFile(new URL('../public/status-live.js', import.meta.url), 'utf8');
+  class Clock extends Date { static now() { return Date.parse('2026-12-16T23:59:59Z'); } }
+  async function tone(day, overrides = {}) {
+    let result;
+    const element = { classList: { remove() {}, add(value) { result = value; } }, querySelector: () => null };
+    const document = { documentElement: { lang: 'fr' }, getElementById: () => ({}),
+      querySelector: key => key.includes('"energy"') ? element : null };
+    const row = { key: 'energie', value: 47, qualityStatus: 'nominal',
+      componentDates: { brent: day, wti: '2026-12-15' }, ...overrides };
+    vm.runInNewContext(script, { Date: Clock, document,
+      fetch: async () => ({ ok: true, json: async () => ({ indices: [row] }) }) });
+    await new Promise(resolve => setImmediate(resolve));
+    return result;
+  }
+  assert.equal(await tone('2026-12-11'), 'ok');
+  assert.equal(await tone('2026-12-06', { qualityStatus: 'official-delayed' }), 'warn');
+  for (const day of ['2026-12-05', '2026-12-17', '2026-02-31', 'unknown', null]) {
+    assert.equal(await tone(day), 'fail');
+  }
+  assert.equal(await tone('2026-12-15', { fallbackUsed: true }), 'fail');
+  assert.equal(await tone('2026-12-15', { componentSources: { energy: { henry_hub: { status: 'stale' } } } }), 'fail');
+});

@@ -220,11 +220,40 @@ function observationContract(sources) {
   };
 }
 
+// The new energy detail is public provenance, never a copy of upstream diagnostics.
+function publicEnergySources(sources) {
+  const oil = Array.isArray(sources.oil) && sources.oil.includes('eia') ? ['eia'] : [];
+  const energy = {};
+  for (const key of [
+    'brent', 'wti', 'brent_wti_spread', 'crude_stocks_us', 'henry_hub', 'gas_storage_eu',
+    'elec_fr', 'elec_de', 'fossil_share_fr', 'co2_fr', 'cftc_wti_net', 'cftc_natgas_net',
+  ]) {
+    const row = sources.energy[key];
+    if (!['nominal', 'official-delayed', 'cached-current', 'stale', 'unavailable', 'invalidated'].includes(row?.status)) continue;
+    const entry = { status: row.status };
+    if (typeof row.fallbackUsed === 'boolean') entry.fallbackUsed = row.fallbackUsed;
+    if (['not-required', 'confirmed', 'divergent', 'regressed', 'unavailable'].includes(row.checkStatus)) {
+      entry.checkStatus = row.checkStatus;
+    }
+    for (const field of ['date', 'historyDate', 'recentDate']) {
+      const value = row[field];
+      if (value === null || (typeof value === 'string'
+          && /^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z)?$/.test(value)
+          && isoOrNull(value)?.startsWith(value.slice(0, 10)))) entry[field] = value;
+    }
+    energy[key] = entry;
+  }
+  return { oil, energy };
+}
+
 function freshnessDefaults(item, key) {
   const durations = { us: 'PT36H', eu: 'PT36H', yen: 'PT12H', energie: 'PT6H', debt: 'PT6H' };
   const observationComplete = hasObservationContract(item);
   return {
     ...item,
+    ...(key === 'energie' && item.componentSources?.energy && {
+      componentSources: publicEnergySources(item.componentSources),
+    }),
     sourceStatus: item.sourceStatus || 'ok',
     qualityStatus: item.qualityStatus || 'unknown',
     fallbackUsed: item.fallbackUsed === true,
@@ -276,6 +305,18 @@ function mergeAggregate(previous, aggregate) {
   }
   const indices = aggregate.indices.map((item) => {
     const normalized = freshnessDefaults(item, item.key);
+    // A build can consume the previous live aggregator during a rolling release.
+    // Correct only its exact EIA delay marker, never a technical fallback.
+    if (item.key === 'energie' && item.sourceStatus === 'ok'
+        && item.qualityStatus === 'official-delayed' && item.fallbackUsed === true
+        && item.fallbackLayer === 'producer' && item.cacheUsed !== true
+        && !item.componentSources?.energy
+        && item.fallbackReason === 'Brent et WTI utilisent le spot quotidien EIA officiel différé.') {
+      normalized.fallbackUsed = false;
+      normalized.fallbackLayer = null;
+      normalized.fallbackReason = null;
+      normalized.warnings = [...new Set([item.fallbackReason, ...normalized.warnings])].slice(0, 10);
+    }
     if (normalized.observationStatus === 'known') return normalized;
     return markFallback(
       normalized,
@@ -502,6 +543,7 @@ function updateSummary(risk) {
     present: items.length,
     ok: items.filter((item) => item.sourceStatus === 'ok').length,
     fallback: items.filter((item) => item.fallbackUsed === true).length,
+    delayed: items.filter((item) => item.qualityStatus === 'official-delayed').length,
     stale: items.filter((item) => item.timelinessStatus === 'stale').length,
     degraded: items.filter((item) => !['nominal'].includes(item.qualityStatus)).length,
     missing,
@@ -589,5 +631,5 @@ if (debt && debtProvenance) {
 
 console.log(
   `Risk snapshot -> ${updated.status}; ${updated.summary.present}/${updated.summary.expected} signaux; ` +
-  `${updated.summary.fallback} repli(s), ${updated.summary.stale} ancien(s).`,
+  `${updated.summary.fallback} repli(s), ${updated.summary.delayed} différé(s), ${updated.summary.stale} ancien(s).`,
 );

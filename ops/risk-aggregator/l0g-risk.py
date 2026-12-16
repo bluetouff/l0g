@@ -336,6 +336,41 @@ def quality_fields(
     return item
 
 
+ENERGY_COMPONENTS = (
+    "brent", "wti", "brent_wti_spread", "crude_stocks_us", "henry_hub",
+    "gas_storage_eu", "elec_fr", "elec_de", "fossil_share_fr", "co2_fr",
+    "cftc_wti_net", "cftc_natgas_net",
+)
+ENERGY_EXCLUDED = ("stale", "unavailable", "invalidated")
+ENERGY_CHECKS = ("not-required", "confirmed", "divergent", "regressed", "unavailable")
+
+
+def energy_component(row):
+    """Expose uniquement les états et dates, jamais un message du collecteur."""
+    observation = _observation_value(row.get("date"))
+    day = None
+    if observation:
+        day = observation[0][:10] if observation[2] == "date" else observation[0]
+    status = row.get("quality_status", "nominal")
+    fallback = row.get("fallback_used") is True or status == "cached-current"
+    if row.get("stale") is True and status not in ("unavailable", "invalidated"):
+        status = "stale"
+    elif status not in ENERGY_EXCLUDED:
+        if not day:
+            status = "unavailable"
+        elif fallback:
+            status = "cached-current"
+        elif status not in ("nominal", "official-delayed"):
+            status = "invalidated"
+    component = {"status": status, "date": day, "fallbackUsed": fallback}
+    if row.get("source_check_status") in ENERGY_CHECKS:
+        component["checkStatus"] = row["source_check_status"]
+        for field, key in (("source_history_date", "historyDate"), ("source_recent_date", "recentDate")):
+            check = _observation_value(row.get(field))
+            component[key] = check[0][:10] if check and check[2] == "date" else None
+    return component
+
+
 def idx_energie(src, attempt_at):
     data = fetch_json(src["url"])
     composite = data.get("composite") or {}
@@ -353,54 +388,69 @@ def idx_energie(src, attempt_at):
     )
 
     series = data.get("series") or {}
-    oil = [series.get("brent") or {}, series.get("wti") or {}]
-    oil_sources = sorted({str(row.get("tip_source")) for row in oil if row.get("tip_source")})
-    component_dates = {
-        name: row.get("date")
-        for name, row in series.items()
-        if isinstance(row, dict) and row.get("date")
-    }
-    notes = [str(note)[:240] for note in (data.get("notes") or []) if note]
-    degraded = [
-        f"{name}: {str(row.get('source_warning') or 'composant périmé ou en repli')[:240]}"
-        for name, row in series.items()
-        if isinstance(row, dict) and (
-            row.get("stale") is True
-            or row.get("quality_status") in ("stale", "cached-current", "unavailable", "invalidated")
-        )
-    ]
-    for name in ("brent", "wti"):
-        if not series.get(name):
-            degraded.append(f"{name}: composant absent")
-    delayed_notes = {
-        row.get("source_warning")
-        for row in series.values()
-        if isinstance(row, dict) and row.get("quality_status") == "official-delayed"
-    }
-    # Un retard officiel n'absorbe jamais une erreur sur un autre composant.
-    degraded.extend(note for note in notes if note not in delayed_notes)
-    if oil_sources == ["eia"] and any(
-        row.get("quality_status") == "official-delayed" for row in oil
-    ):
-        item.update(
-            {
-                "qualityStatus": "official-delayed",
-                "fallbackUsed": True,
-                "fallbackLayer": "producer",
-                "fallbackReason": "Brent et WTI utilisent le spot quotidien EIA officiel différé.",
-            }
-        )
-        notes.insert(0, "Brent/WTI : source EIA quotidienne officielle, publication différée.")
-    if degraded:
+    components = {}
+    warnings = []
+    delays = []
+    fallback = []
+    # Les notes servent à détecter une erreur hors des séries connues. Leur
+    # texte libre ne doit pas figurer dans le contrat public.
+    notes = {note for note in (data.get("notes") or []) if isinstance(note, str) and note}
+    for name in ENERGY_COMPONENTS:
+        row = series.get(name)
+        if name not in ("brent", "wti") and name not in series:
+            if not any(note.startswith(f"{name}:") for note in notes):
+                continue
+        row = row if isinstance(row, dict) else {}
+        component = energy_component(row)
+        components[name] = component
+        status = component["status"]
+        if component["fallbackUsed"]:
+            fallback.append(name)
+        if status != "nominal":
+            if isinstance(row.get("source_warning"), str):
+                notes.discard(row["source_warning"])
+            if status == "official-delayed":
+                delays.append(f"{name}: publication officielle différée, dernier point {component['date']}.")
+            elif status == "cached-current":
+                warnings.append(f"{name}: dernière observation réutilisée après incident.")
+            elif status == "stale":
+                warnings.append(f"{name}: observation périmée exclue du calcul.")
+            else:
+                warnings.append(f"{name}: observation indisponible.")
+    if notes:
+        warnings.append("Une source du moniteur énergie signale un incident.")
+    if warnings or fallback:
+        item["qualityStatus"] = "degraded"
+    elif delays:
+        item["qualityStatus"] = "official-delayed"
+    if fallback:
         item.update({
-            "qualityStatus": "degraded",
             "fallbackUsed": True,
             "fallbackLayer": "producer",
-            "fallbackReason": degraded[0],
+            "fallbackReason": "Repli technique du producteur pour " + ", ".join(fallback) + ".",
         })
-        notes = degraded + notes
-    item["warnings"] = list(dict.fromkeys(notes))[:10]
-    item["componentSources"] = {"oil": oil_sources}
+    item["warnings"] = (warnings + delays)[:10]
+    oil = [series.get(name) for name in ("brent", "wti")]
+    item["componentSources"] = {
+        "oil": ["eia"] if any(isinstance(row, dict) and row.get("tip_source") == "eia" for row in oil) else [],
+        "energy": components,
+    }
+    # Le producteur énumère désormais les contributions à chaque sous-indice.
+    # Les anciennes publications restent lisibles sans ces listes.
+    groups = data.get("subindices") or {}
+    included = [group["included"] for group in groups.values()
+                if isinstance(group, dict) and isinstance(group.get("included"), list)]
+    scored = any(isinstance(row, dict) and "score" in row for row in series.values())
+    component_dates = {}
+    for name, details in components.items():
+        if details["status"] in ENERGY_EXCLUDED or name in ("co2_fr", "fossil_share_fr"):
+            continue
+        if included and not any(name in members for members in included):
+            continue
+        score = series[name].get("score")
+        if scored and (type(score) not in (int, float) or not math.isfinite(score)):
+            continue
+        component_dates[name] = details["date"]
     return observation_fields(item, component_dates, attempt_at)
 
 
@@ -758,6 +808,7 @@ def collect_indices(previous, sources=SOURCES, builders=BUILDERS, attempt_at=Non
             "present": len(indices),
             "ok": ok,
             "fallback": fallback,
+            "delayed": sum(1 for item in indices if item.get("qualityStatus") == "official-delayed"),
             "stale": stale,
             "degraded": degraded,
             "missing": missing,

@@ -15,7 +15,7 @@
     },
     "energie": {
       "repository": "https://github.com/bluetouff/energie-stress-monitor",
-      "revision": "f8990ea7f74eae30c237499eb0b9266f2a6d8618"
+      "revision": "51be796d8771949050aa58a8761efd0653a6717a"
     },
     "debt": {
       "repository": "https://github.com/bluetouff/debt-risk-radar",

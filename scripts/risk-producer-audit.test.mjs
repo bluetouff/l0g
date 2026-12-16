@@ -11,6 +11,7 @@ const indices = ['us', 'eu', 'yen', 'energie', 'debt'].map((key) => ({
   qualityStatus: key === 'energie' ? 'official-delayed' : 'nominal',
   fallbackUsed: key === 'energie',
   fallbackLayer: key === 'energie' ? 'producer' : null,
+  fallbackReason: key === 'energie' ? 'Brent et WTI utilisent le spot quotidien EIA officiel différé.' : null,
   sourceUpdatedAt: generated[key] || '2026-07-18T08:00:00Z',
   observedAt: '2026-07-17T00:00:00Z',
   lastAttemptAt: '2026-07-18T10:00:00Z',
@@ -66,10 +67,138 @@ function fixture() {
   };
 }
 
-test('le repli EIA officiel est visible mais accepté', () => {
-  const report = auditRiskFlow(fixture(), now);
+function energyContract(input, delayed = true) {
+  const item = input.aggregate.indices.find((signal) => signal.key === 'energie');
+  const components = {};
+  Object.assign(item, {
+    qualityStatus: delayed ? 'official-delayed' : 'nominal',
+    fallbackUsed: false, fallbackLayer: null, fallbackReason: null, componentSources: { energy: components },
+  });
+  const series = input.energy.series;
+  for (const key of ['brent', 'wti', 'brent_wti_spread', 'henry_hub', 'crude_stocks_us']) {
+    const late = delayed && ['brent', 'wti', 'brent_wti_spread'].includes(key);
+    const date = late ? '2026-07-14' : '2026-07-15';
+    const status = late ? 'official-delayed' : 'nominal';
+    series[key] = { date, quality_status: status, fallback_used: false, stale: false };
+    components[key] = { date, status, fallbackUsed: false };
+    if (key === 'brent_wti_spread') continue;
+    const check = late ? 'confirmed' : 'not-required';
+    Object.assign(series[key], {
+      tip_source: 'eia', source_data_policy: 'official-unfiltered-v1',
+      source_check_status: check, source_history_date: date, source_recent_date: late ? date : null,
+    });
+    Object.assign(components[key], { checkStatus: check, historyDate: date, recentDate: late ? date : null });
+  }
+  return item;
+}
+
+test('le différé officiel de l’ancien agrégateur est reconnu sans annoncer un incident', () => {
+  const input = fixture();
+  const report = auditRiskFlow(input, now);
+  assert.equal(report.ok, true);
+  assert.ok(report.warnings.some((warning) => warning.includes('ancien marquage')));
+  assert.ok(!report.warnings.some((warning) => warning.includes('repli interne')));
+  input.aggregate.indices.find((signal) => signal.key === 'energie').fallbackReason = 'Incident';
+  assert.ok(auditRiskFlow(input, now).errors.some((error) => error.includes('sans réutilisation')));
+});
+
+test('à J+4 le différé confirmé reste visible et le retour à J+3 le lève', () => {
+  const input = fixture();
+  const item = energyContract(input);
+  let report = auditRiskFlow(input, now);
   assert.equal(report.ok, true);
   assert.ok(report.warnings.some((warning) => warning.includes('officielle différée')));
+  assert.ok(!report.warnings.some((warning) => warning.includes('repli interne')));
+  item.qualityStatus = 'nominal';
+  assert.ok(auditRiskFlow(input, now).errors.some((error) => error.includes('différé officiel masqué')));
+  energyContract(input, false);
+  report = auditRiskFlow(input, now);
+  assert.equal(report.ok, true);
+  assert.ok(!report.warnings.some((warning) => warning.startsWith('energie:')));
+  item.qualityStatus = 'official-delayed';
+  assert.equal(auditRiskFlow(input, now).ok, false);
+});
+
+test('une sonde secondaire indisponible laisse passer un historique valide et signale tout désaccord de dates', () => {
+  const input = fixture();
+  const item = energyContract(input);
+  const row = input.energy.series.brent;
+  Object.assign(row, { source_check_status: 'unavailable', source_recent_date: null });
+  Object.assign(item.componentSources.energy.brent, { checkStatus: 'unavailable', recentDate: null });
+  const report = auditRiskFlow(input, now);
+  assert.equal(report.ok, true);
+  assert.ok(report.warnings.some((warning) => warning.includes('contrôle secondaire')));
+  row.source_history_date = '2026-07-12';
+  assert.ok(auditRiskFlow(input, now).errors.some((error) => error.includes('dates du contrôle EIA incohérentes')));
+});
+
+test('les divergences et régressions EIA restent bloquantes malgré un repli explicite ou un décalage de collecte', () => {
+  for (const [status, reason] of [['divergent', 'divergence'], ['regressed', 'régression']]) {
+    const input = fixture();
+    const item = energyContract(input);
+    Object.assign(input.energy.series.wti, { source_check_status: status, quality_status: 'cached-current', fallback_used: true });
+    Object.assign(item.componentSources.energy.wti, { checkStatus: status, status: 'cached-current', fallbackUsed: true });
+    Object.assign(item, { qualityStatus: 'degraded', fallbackUsed: true, fallbackLayer: 'producer', fallbackReason: 'WTI' });
+    for (const stamp of [generated.energie, '2026-07-18T10:00:03Z']) {
+      input.energy.generated = stamp;
+      const report = auditRiskFlow(input, now);
+      assert.equal(report.ok, false);
+      assert.ok(report.errors.some((error) => error.includes(reason)));
+    }
+  }
+});
+
+test('le cache valide est signalé, une reprise dissimulée ou expirée est bloquée', () => {
+  const input = fixture();
+  const item = energyContract(input);
+  const row = input.energy.series.henry_hub;
+  Object.assign(row, { source_check_status: 'unavailable', source_history_date: null, quality_status: 'cached-current', fallback_used: true });
+  Object.assign(item.componentSources.energy.henry_hub, { checkStatus: 'unavailable', historyDate: null, status: 'cached-current', fallbackUsed: true });
+  assert.ok(auditRiskFlow(input, now).errors.some((error) => error.includes('repli technique du producteur masqué')));
+  Object.assign(item, { qualityStatus: 'degraded', fallbackUsed: true, fallbackLayer: 'producer', fallbackReason: 'Henry Hub' });
+  let report = auditRiskFlow(input, now);
+  assert.equal(report.ok, true);
+  assert.ok(report.warnings.some((warning) => warning.includes('repli interne producteur visible')));
+  Object.assign(row, { date: '2026-07-10', stale: true, quality_status: 'stale' });
+  Object.assign(item.componentSources.energy.henry_hub, { date: row.date, status: 'stale' });
+  item.componentDates = { henry_hub: row.date };
+  report = auditRiskFlow(input, now);
+  assert.ok(report.errors.some((error) => error.includes('plus de 7 jours')));
+  assert.ok(report.errors.some((error) => error.includes('dates du score')));
+  energyContract(input, false);
+  delete item.componentDates;
+  assert.equal(auditRiskFlow(input, now).ok, true);
+});
+
+test('une absence sans réemploi ne justifie aucun repli sur le nouveau contrat', () => {
+  const input = fixture();
+  const item = energyContract(input);
+  const row = input.energy.series.henry_hub;
+  Object.assign(row, {
+    date: null, stale: true, quality_status: 'unavailable', source_check_status: 'unavailable', source_history_date: null,
+  });
+  Object.assign(item.componentSources.energy.henry_hub, {
+    date: null, status: 'unavailable', checkStatus: 'unavailable', historyDate: null,
+  });
+  item.qualityStatus = 'degraded';
+  let report = auditRiskFlow(input, now);
+  assert.ok(report.errors.some((error) => error.includes('henry_hub déclaré indisponible')));
+  assert.ok(!report.errors.some((error) => error.includes('repli')));
+  Object.assign(item, { fallbackUsed: true, fallbackLayer: 'producer', fallbackReason: 'Henry Hub' });
+  report = auditRiskFlow(input, now);
+  assert.ok(report.errors.some((error) => error.includes('repli annoncé sans réutilisation')));
+});
+
+test('une composante ou un contrôle EIA absent reste identifiable sur le nouveau contrat', () => {
+  const input = fixture();
+  const item = energyContract(input);
+  delete input.energy.series.crude_stocks_us;
+  delete input.energy.series.henry_hub.source_check_status;
+  delete item.componentSources.energy.brent;
+  const report = auditRiskFlow(input, now);
+  assert.ok(report.errors.some((error) => error.includes('crude_stocks_us absent')));
+  assert.ok(report.errors.some((error) => error.includes('henry_hub, contrôle EIA absent')));
+  assert.ok(report.errors.some((error) => error.includes('brent, provenance agrégée différente')));
 });
 
 test('le cache dette doit rester visible et ne permet jamais un export expiré', () => {

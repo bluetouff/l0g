@@ -42,6 +42,42 @@ COLUMNS = (
 )
 
 
+def _energy_components(signal):
+    """États datés du nouveau contrat uniquement, sans texte de diagnostic."""
+    sources = signal.get("componentSources")
+    components = sources.get("energy") if isinstance(sources, dict) else None
+    if not isinstance(components, dict):
+        return {}
+    result = {}
+    for key in ("brent", "wti", "brent_wti_spread", "crude_stocks_us", "henry_hub",
+                "gas_storage_eu", "elec_fr", "elec_de", "fossil_share_fr", "co2_fr",
+                "cftc_wti_net", "cftc_natgas_net"):
+        row = components.get(key)
+        if not isinstance(row, dict) or row.get("status") not in (
+                "nominal", "official-delayed", "cached-current", "stale", "unavailable", "invalidated"):
+            continue
+        entry = {"status": row["status"]}
+        if row.get("fallbackUsed") is True:
+            entry["fallbackUsed"] = True
+        if row.get("checkStatus") in ("confirmed", "divergent", "regressed", "unavailable"):
+            entry["checkStatus"] = row["checkStatus"]
+        for field in ("date", "recentDate", "historyDate"):
+            value = row.get(field)
+            if not isinstance(value, str):
+                continue
+            try:
+                if len(value) == 10:
+                    entry[field] = datetime.date.fromisoformat(value).isoformat()
+                else:
+                    parsed = datetime.datetime.fromisoformat(value.replace("Z", "+00:00"))
+                    if parsed.tzinfo is not None:
+                        entry[field] = parsed.astimezone(datetime.timezone.utc).isoformat().replace("+00:00", "Z")
+            except (ValueError, OverflowError):
+                continue
+        result[key] = entry
+    return result
+
+
 def _flatten(risk):
     indices = risk.get("indices", {}) or {}
     if isinstance(indices, list):
@@ -68,6 +104,10 @@ def _flatten(risk):
         record[f"{key}_producer_revision"] = item.get("producerRevision")
         record[f"{key}_producer_revision_status"] = item.get("producerRevisionStatus")
         record[f"{key}_source_revision"] = item.get("sourceRevision")
+    # Ajout NDJSON facultatif, sans altérer les colonnes CSV ni les anciennes lignes.
+    components = _energy_components(indices.get("energie") or {})
+    if components:
+        record["energie_components"] = components
     debt = indices.get("debt", {}) or {}
     record["debt_methodology_id"] = debt.get("methodologyId")
     record["debt_methodology_version"] = debt.get("methodologyVersion")

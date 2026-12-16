@@ -1,52 +1,46 @@
-# Serveur MCP public l0g.fr
+# Serveur MCP l0g.fr 1.24.12
 
-Cette release publie le daemon distant en lecture seule dont la porte d’entrée est
-`https://l0g.fr/api/mcp/compact`, avec `get_risk_state` comme produit principal,
-et référencé dans le Registry officiel sous le nom
-`io.github.bluetouff/l0g`.
+## Indicateurs en différé officiel
 
-## Rechargement du corpus 1.24.11
+Quand la publication d’une composante prend du retard, le serveur distingue
+le dernier score publié de la valeur utilisable comme donnée courante.
+Pour l’indicateur énergie, le résumé donne les dates du Brent et du WTI
+lorsqu’elles sont disponibles. La date de la composante la plus récente
+peut correspondre à un autre marché.
 
-Cette version libère les références de cache vers un corpus retiré avant de
-charger son remplaçant. L’index de recherche suit désormais la durée de vie de
-son catalogue via une WeakMap, et le nettoyage d’une réponse HTTP retire son
-écouteur après exécution. Les requêtes déjà en cours conservent leurs propres
-références ; un échec de chargement reste une erreur explicite.
+Dans `get_risk_state` en mode `current` et dans `get_risk_indices`,
+`availabilityReasons` précise les motifs d’indisponibilité. La mention
+`official-delayed` signale un différé de publication. Les incidents de
+collecte, les données périmées et les lacunes de couverture sont signalés
+séparément. Le champ `missing` ne signale plus une date d’observation
+manquante au seul motif que la valeur courante est indisponible.
 
-La régression mémoire est reproduite sous les limites de production, puis le
-correctif passe les six outils compacts lors des bascules A → B → A du corpus
-réel, avec un heap de 384 Mio et une limite de processus de 768 Mio. Les tests
-couvrent aussi concurrence, rollback, échec de lecture et isolation des index.
+Le dernier score reste consultable dans `lastKnownValue`. Les champs
+`lastKnownObservedAt` et `lastKnownPublishedAt` donnent les dates d’observation
+et de publication lorsqu’elles sont connues. Le détail des composantes
+figure dans `componentDates`. En différé officiel, `value` reste à `null`
+et `backtestUsable` à `false`.
 
-Le runtime conserve node-html-parser 9.0.7, le SDK MCP 1.32.2 et
-l’adaptateur @hono/node-server 2.1.3. L’unité versionnée porte le budget mémoire
-préparé pour le corpus actuel.
+## Accès
 
-La publication vérifie les contrats du serveur complet et compact, Agent Bench,
-les dépendances et l’archive Linux extraite avant attestation. L’activation en
-production et l’inscription au Registry sont vérifiées séparément.
+Le serveur en lecture seule utilise le transport Streamable HTTP.
+Le point d’accès recommandé est `https://l0g.fr/api/mcp/compact`.
+Le nom du serveur dans le registre MCP est `io.github.bluetouff/l0g`.
 
-## Périmètre
-
-- transport Streamable HTTP stateless ;
-- resources, resource templates, prompts et tools de recherche vérifiable ;
-- aucune écriture ni action sur un compte utilisateur ;
-- archive de production Linux/Node pour l'infrastructure l0g.fr, pas un paquet
-  npm générique.
+[Documentation du serveur MCP](https://l0g.fr/mcp/)
 
 ## Licence
 
-- code du serveur, tests et déploiement : MIT ;
-- textes, données et artefacts éditoriaux renvoyés : CC BY 4.0 avec attribution ;
-- éléments tiers : droits de leurs titulaires.
+- Le code du serveur, les tests et les scripts de déploiement sont sous licence MIT.
+- Les textes, données et publications de l0g.fr sont sous licence CC BY 4.0 avec attribution.
+- Les titulaires des droits sur les éléments tiers conservent leurs droits.
 
-L'archive contient la licence MIT, les notices, la politique de sécurité, le
-README, le lockfile, les dépendances runtime et un SBOM CycloneDX.
+## Vérification de l’archive
 
-## Vérification
+L’archive Linux/Node pour l0g.fr contient la licence MIT, les notices, la
+politique de sécurité, le README, le fichier de verrouillage des dépendances,
+les dépendances d’exécution et un inventaire CycloneDX.
 
-Télécharger l'archive, son fichier `.sha256` et son bundle
-`.sigstore.jsonl`, puis vérifier la somme et la provenance GitHub/Sigstore avec
-`sha256sum -c` et `gh attestation verify` avant exécution.
-
-Documentation : <https://l0g.fr/mcp/>
+Télécharger l’archive, son fichier `.sha256` et son attestation
+`.sigstore.jsonl`, puis vérifier la somme et la provenance GitHub/Sigstore
+avec `sha256sum -c` et `gh attestation verify` avant exécution.

@@ -401,7 +401,29 @@ class AggregatorContractTest(unittest.TestCase):
             self.assertIn("us_observed_at", manifest["columns"])
             self.assertIn("us_producer_revision", manifest["columns"])
 
-    def test_energy_eia_daily_fallback_is_visible(self):
+            original = (pathlib.Path(directory) / "history.ndjson").read_bytes()
+            self.assertNotIn("energie_components", row)
+            payload["generated"] = "2026-07-18T10:30:00Z"
+            payload["indices"][3]["componentSources"] = {"energy": {
+                "brent": {"status": "cached-current", "date": "2026-07-13", "fallbackUsed": True,
+                          "checkStatus": "divergent", "recentDate": "2026-07-17",
+                          "historyDate": "2026-07-13", "error": "internal diagnostic"},
+                "wti": {"status": "official-delayed", "date": "2026-07-13"},
+                "henry_hub": {"status": "stale", "date": "internal diagnostic"},
+                "other": {"status": "nominal", "error": "internal diagnostic"},
+            }}
+            self.assertTrue(history.append_snapshot(directory, payload))
+            updated = (pathlib.Path(directory) / "history.ndjson").read_bytes()
+            self.assertTrue(updated.startswith(original))
+            self.assertNotIn(b"internal diagnostic", updated)
+            components = json.loads(updated.splitlines()[-1])["energie_components"]
+            self.assertEqual(components["brent"]["checkStatus"], "divergent")
+            self.assertEqual(components["brent"]["recentDate"], "2026-07-17")
+            self.assertTrue(components["brent"]["fallbackUsed"])
+            self.assertEqual(components["wti"]["status"], "official-delayed")
+            self.assertNotIn("other", components)
+
+    def test_energy_eia_daily_delay_is_distinct_from_a_fallback(self):
         original_fetch = RISK.fetch_json
         RISK.fetch_json = lambda _url: {
             "generated": "2026-07-18T10:00:00Z",
@@ -420,11 +442,12 @@ class AggregatorContractTest(unittest.TestCase):
         finally:
             RISK.fetch_json = original_fetch
         self.assertEqual(current["qualityStatus"], "official-delayed")
-        self.assertTrue(current["fallbackUsed"])
-        self.assertEqual(current["fallbackLayer"], "producer")
+        self.assertFalse(current["fallbackUsed"])
+        self.assertIsNone(current["fallbackLayer"])
+        self.assertIsNone(current["fallbackReason"])
         self.assertEqual(current["componentDates"]["brent"], "2026-07-13")
         self.assertEqual(current["observedAt"], "2026-07-13T00:00:00Z")
-        self.assertIn("Brent EIA différé", current["warnings"])
+        self.assertIn("publication officielle différée", current["warnings"][0])
 
     def test_energy_official_delay_never_masks_component_failures(self):
         for broken in (
@@ -451,9 +474,11 @@ class AggregatorContractTest(unittest.TestCase):
                     current = RISK.idx_energie({"url": "https://energie.example/snapshot.json"}, "2026-07-18T10:05:00Z")
                 self.assertEqual(current["sourceStatus"], "ok")
                 self.assertEqual(current["qualityStatus"], "degraded")
-                self.assertEqual(current["fallbackLayer"], "producer")
-                self.assertTrue(current["fallbackUsed"])
+                cached = "henry_hub" in broken
+                self.assertEqual(current["fallbackLayer"], "producer" if cached else None)
+                self.assertEqual(current["fallbackUsed"], cached)
                 self.assertIn(next(iter(broken)), current["warnings"][0])
+                self.assertTrue(any("différée" in warning for warning in current["warnings"]))
 
     def test_energy_nominal_oil_is_not_reported_as_delayed(self):
         payload = {
@@ -469,7 +494,114 @@ class AggregatorContractTest(unittest.TestCase):
         with patch.object(RISK, "fetch_json", return_value=payload):
             current = RISK.idx_energie({"url": "https://energie.example/snapshot.json"}, "2026-07-18T10:05:00Z")
         self.assertEqual(current["qualityStatus"], "degraded")
-        self.assertIn("CFTC indisponible", current["warnings"])
+        self.assertFalse(current["fallbackUsed"])
+        self.assertTrue(current["warnings"])
+
+    def test_energy_delayed_summary_and_return_to_nominal(self):
+        source = {"key": "energie", "type": "energie", "url": "https://energie.example/snapshot.json"}
+        data = {
+            "generated": "2026-07-18T10:00:00Z",
+            "composite": {"score": 42.1},
+            "series": {
+                "brent": {"date": "2026-07-13", "tip_source": "eia",
+                          "quality_status": "official-delayed", "source_refresh_mode": "cache",
+                          "source_check_status": "confirmed", "source_history_date": "2026-07-13",
+                          "source_recent_date": "2026-07-13"},
+                "wti": {"date": "2026-07-17", "tip_source": "eia", "source_check_status": "unavailable"},
+            },
+        }
+        with patch.object(RISK, "fetch_json", return_value=data):
+            delayed = RISK.collect_indices({}, [source], attempt_at="2026-07-18T10:05:00Z")
+            item = delayed["indices"][0]
+            self.assertEqual(delayed["summary"]["delayed"], 1)
+            self.assertEqual(delayed["summary"]["fallback"], 0)
+            self.assertEqual(delayed["status"], "degraded")
+            self.assertEqual(item["componentSources"]["energy"]["brent"]["recentDate"], "2026-07-13")
+            self.assertEqual(item["componentSources"]["energy"]["wti"]["checkStatus"], "unavailable")
+            data["series"]["brent"] = dict(data["series"]["wti"])
+            current = RISK.collect_indices({"energie": item}, [source], attempt_at="2026-07-18T10:25:00Z")
+        self.assertEqual(current["status"], "ok")
+        self.assertEqual(current["summary"]["delayed"], 0)
+        self.assertEqual(current["summary"]["fallback"], 0)
+
+    def test_energy_expired_cache_preserves_fallback_but_cannot_date_the_score(self):
+        data = {
+            "generated": "2026-07-18T10:00:00Z", "composite": {"score": 42.1},
+            "series": {
+                "brent": {"date": "2026-07-18", "quality_status": "stale", "fallback_used": True,
+                          "source_check_status": "regressed", "source_history_date": "2026-07-11",
+                          "source_warning": "internal diagnostic"},
+                "wti": {"date": "2026-07-17", "quality_status": "cached-current", "score": 0.0},
+                "fossil_share_fr": {"date": "2026-07-18T09:30:00Z", "score": None},
+                "co2_fr": {"date": "2026-07-18T09:30:00Z", "score": None},
+                "unknown": {"date": "2026-07-18", "source_warning": "internal diagnostic"},
+            }, "notes": ["internal diagnostic"],
+        }
+        with patch.object(RISK, "fetch_json", return_value=data):
+            current = RISK.idx_energie({"url": "https://energie.example/snapshot.json"}, "2026-07-18T10:05:00Z")
+        self.assertTrue(current["fallbackUsed"])
+        self.assertEqual(current["fallbackLayer"], "producer")
+        self.assertIn("brent", current["fallbackReason"])
+        self.assertNotIn("internal diagnostic", json.dumps(current))
+        self.assertEqual(current["observedAt"], "2026-07-17T00:00:00Z")
+        self.assertEqual(current["componentDates"], {"wti": "2026-07-17"})
+        self.assertEqual(current["componentSources"]["energy"]["brent"]["status"], "stale")
+
+    def test_energy_unavailable_eia_is_not_stale_cache_and_cannot_date_the_score(self):
+        data = {
+            "generated": "2026-07-18T10:00:00Z", "composite": {"score": 42.1},
+            "series": {
+                key: {"date": None, "score": None, "stale": True, "quality_status": "unavailable",
+                      "fallback_used": False, "source_check_status": "unavailable"}
+                for key in ("brent", "wti", "crude_stocks_us", "henry_hub")
+            },
+        }
+        data["series"].update({
+            "gas_storage_eu": {"date": "2026-07-16", "score": 42.1},
+            "elec_fr": {"date": "2026-07-17"},
+            "fossil_share_fr": {"date": "2026-07-18T09:00:00Z", "score": None},
+        })
+        with patch.object(RISK, "fetch_json", return_value=data):
+            current = RISK.idx_energie({"url": "https://energie.example/snapshot.json"}, "2026-07-18T10:05:00Z")
+        self.assertEqual(current["componentDates"], {"gas_storage_eu": "2026-07-16"})
+        self.assertEqual(current["observedAt"], "2026-07-16T00:00:00Z")
+        self.assertEqual(current["qualityStatus"], "degraded")
+        self.assertFalse(current["fallbackUsed"])
+        for key in ("brent", "wti", "crude_stocks_us", "henry_hub"):
+            self.assertEqual(current["componentSources"]["energy"][key]["status"], "unavailable")
+
+    def test_energy_observation_follows_only_published_contributions(self):
+        data = {
+            "generated": "2026-07-18T10:00:00Z", "composite": {"score": 42.1},
+            "series": {
+                "brent": {"date": "2026-07-16", "score": 42.1},
+                "wti": {"date": "2026-07-17", "score": 18.5},
+            },
+            "subindices": {"petrole": {"included": ["brent"]}, "gaz": {"included": []}},
+        }
+        with patch.object(RISK, "fetch_json", return_value=data):
+            source = {"url": "https://energie.example/snapshot.json"}
+            current = RISK.idx_energie(source, "2026-07-18T10:05:00Z")
+            self.assertEqual(current["componentDates"], {"brent": "2026-07-16"})
+            data["subindices"]["petrole"]["included"] = []
+            with self.assertRaises(ValueError):
+                RISK.idx_energie(source, "2026-07-18T10:05:00Z")
+
+    def test_energy_all_excluded_falls_back_to_the_previous_aggregate(self):
+        data = {
+            "generated": "2026-07-18T10:00:00Z", "composite": {"score": 42.1},
+            "series": {key: {"date": "2026-07-07", "stale": True} for key in ("brent", "wti")},
+        }
+        source = {"key": "energie", "type": "energie", "url": "https://energie.example/snapshot.json"}
+        previous = item("energie", 40)
+        previous["observedAt"] = "2026-07-06T00:00:00Z"
+        with patch.object(RISK, "fetch_json", return_value=data):
+            result = RISK.collect_indices({"energie": previous}, [source], attempt_at="2026-07-18T10:05:00Z")
+        current = result["indices"][0]
+        self.assertEqual(current["sourceStatus"], "fallback")
+        self.assertEqual(current["fallbackLayer"], "aggregator")
+        self.assertEqual(current["observedAt"], previous["observedAt"])
+        self.assertEqual(current["value"], previous["value"])
 
     def test_confluence_contract_distinguishes_retrieval_from_edgar_freshness(self):
         upstream = {

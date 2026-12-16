@@ -39,7 +39,11 @@
     var sourceDate = formatDate(item.sourceUpdatedAt || item.sourcePublishedAt, true);
     var brentDate = item.componentDates && item.componentDates.brent;
     var wtiDate = item.componentDates && item.componentDates.wti;
-    var componentDate = brentDate === wtiDate ? formatDate(brentDate, false) : null;
+    var componentDate = brentDate === wtiDate ? formatDate(brentDate)
+      : ['Brent ' + (formatDate(brentDate) || '?'), 'WTI ' + (formatDate(wtiDate) || '?')].join(' · ');
+    const energy = item.key === 'energie' && item.componentSources?.energy;
+    const excluded = energy && Object.values(energy).some(row => row?.status === 'stale');
+    const retained = item.key === 'energie' && item.fallbackUsed && item.qualityStatus !== 'official-delayed';
     if (english) {
       const date = sourceDate || 'date unknown';
       if (item.sourceStatus === 'fallback' || item.fallbackLayer === 'aggregator') {
@@ -48,6 +52,8 @@
       if (signalExpired(item)) return 'Expired · calculated ' + date;
       if (item.cacheUsed === true) return 'Validated cache · calculated ' + date;
       if (item.timelinessStatus === 'stale') return 'Stale data · ' + date;
+      if (excluded) return 'Stale series excluded · ' + date;
+      if (retained) return 'Last valid data retained · ' + date;
       if (item.qualityStatus === 'official-delayed') {
         return item.key === 'us' || item.key === 'debt'
           ? 'Delayed quarterly release · ' + date
@@ -69,9 +75,11 @@
     if (item.timelinessStatus === 'stale') {
       return 'source ancienne · donnée ' + (sourceDate || 'non datée');
     }
+    if (excluded) return 'série périmée exclue · ' + (sourceDate || 'calcul non daté');
+    if (retained) return 'repli sur données vérifiées · ' + (sourceDate || 'calcul non daté');
     if (item.qualityStatus === 'official-delayed') {
       if (item.key === 'us' || item.key === 'debt') return 'publication trimestrielle différée · source ' + (sourceDate || 'non datée');
-      return 'officiel différé (EIA) · pétrole au ' + (componentDate || 'jour publié');
+      return 'pétrole EIA différé · ' + (componentDate || 'jour publié');
     }
     if (item.qualityStatus === 'degraded') {
       return 'couverture dégradée · donnée ' + (sourceDate || 'non datée');
