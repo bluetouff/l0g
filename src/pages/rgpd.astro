@@ -2,7 +2,7 @@
 import '../styles/privacy-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const updated = '24 novembre 2026';
+const updated = '16 décembre 2026';
 ---
 
 <BaseLayout
@@ -85,6 +85,7 @@ const updated = '24 novembre 2026';
           <li><strong class="text-bright">Durée :</strong> journal courant et 14 archives en rotation quotidienne ; suppression automatique des archives les plus anciennes ;</li>
           <li><strong class="text-bright">Mesure :</strong> adresses IP masquées avant la production des statistiques ; aucun profil individuel.</li>
           <li><strong class="text-bright">KPI humain :</strong> agrégation par date, page et domaine référent seulement, recalculée à partir des journaux encore disponibles. Le plafond de sélection de 91 jours ne garantit pas 91 jours d’historique : la rotation des journaux limite la couverture effective et les anciens agrégats ne sont pas cumulés. Aucune IP, chemin de référent, session ou chaîne user-agent n’est recopié dans ce rapport ; les jours, pages et domaines sous cinq GET HTML ne sont pas publiés.</li>
+          <li><strong class="text-bright">Circulation entre les rubriques.</strong> Lorsque votre navigateur indique la page précédente, l0g peut compter les passages d’une rubrique à une autre. Nous comptons aussi les consultations de chacun des cinq indicateurs, de sa série et de sa méthode. Le rapport privé regroupe ces chiffres sans conserver les adresses des pages, les recherches, les adresses IP ou un identifiant de visite. Il masque les volumes de 1 à 4 requêtes. Il couvre les 28 derniers jours pour les totaux quotidiens et environ un an pour les bilans hebdomadaires. La semaine de référence est conservée séparément pour les comparaisons dans le temps.</li>
         </ul>
       </article>
 
