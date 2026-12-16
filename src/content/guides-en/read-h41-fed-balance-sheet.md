@@ -277,6 +277,13 @@ For every observation, retain the dated URL, table, exact line label, unit and c
 
 Quantities alone do not diagnose a funding shortage: their distribution across institutions and the rates actually traded matter as well. Our [repo-market and SOFR guide](/en/guides/read-repo-market-sofr/) adds that perspective. The [offshore dollar system](/en/analysis/eurodollars-the-offshore-dollar/) widens the perimeter beyond the United States. The [ECB balance-sheet guide](/en/guides/read-ecb-balance-sheet-target2/) shows how a different institutional structure uses the same accounting identity.
 
+<aside class="guide-signal" aria-label="l0g indicator">
+  <span>l0g indicator</span>
+  <strong>From bank reserves to the US economy</strong>
+  <p>The Fed’s balance sheet records changes in reserves. For a broader picture, the l0g index also tracks jobs, credit and economic activity.</p>
+  <a href="/en/series/barometre-stress-macro-us/">Explore US macro stress <span aria-hidden="true">↗</span></a>
+</aside>
+
 ## Sources and revisions
 
 The **December 10, 2026** revision adds the official current-release link and explains the December 2 movements using the December 3 release. It also updates the portfolio instructions to the December 9 FOMC directive.

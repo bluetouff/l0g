@@ -1,0 +1,32 @@
+#guide-content .guide-signal {
+  margin-block: 1.75rem;
+  padding: .25rem 0 .25rem clamp(.85rem, 3vw, 1.25rem);
+  border-inline-start: 2px solid var(--color-signal);
+  font: 1rem/1.55 var(--font-read);
+}
+
+.guide-signal > span {
+  display: block;
+  color: var(--color-signal);
+  font: 500 .72rem/1.5 var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.prose .guide-signal strong {
+  display: block;
+  margin-block: .4rem;
+  font: 600 1.125rem/1.4 var(--font-read);
+}
+
+.prose .guide-signal a {
+  display: inline-block;
+  margin-top: .5rem;
+  padding-block: .6rem;
+  font-weight: 550;
+}
+
+.guide-signal a span {
+  margin-inline-start: .25em;
+  white-space: nowrap;
+}

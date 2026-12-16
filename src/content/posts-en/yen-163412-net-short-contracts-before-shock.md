@@ -114,7 +114,7 @@ The chart does not prove that the carry has already unwound. It establishes a mo
 
 The next question is falsifiable. If the 4 August COT shows a sharp reduction in the net short position, the result will be consistent with a futures unwind around the shock without proving its cause on its own. If the position remains near its current level, the yen move will have mostly reflected other channels or an adjustment still invisible in this report.
 
-The [Yen Carry Monitor](https://yct.l0g.fr/en/) tracks this series alongside the exchange rate and the policy-rate differential. It should be read according to its [methodology](/en/methodology/): as a risk-monitoring tool, not a comprehensive measure of global carry. For transmission into other assets, see our analysis of [dollar-yen and unwind risk](/en/analysis/dollar-yen-intervention-carry-unwind/) and the [Japanese bond channel](/en/analysis/the-yen-carry-trade/).
+The [Yen Carry Monitor](https://yct.l0g.fr/en/) tracks this series alongside the exchange rate and the policy-rate differential. It should be read according to its [methodology](/en/methodology/yen-carry/): as a risk-monitoring tool, not a comprehensive measure of global carry. For transmission into other assets, see our analysis of [dollar-yen and unwind risk](/en/analysis/dollar-yen-intervention-carry-unwind/) and the [Japanese bond channel](/en/analysis/the-yen-carry-trade/).
 
 ## Sources
 

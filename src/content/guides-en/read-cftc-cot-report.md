@@ -55,6 +55,13 @@ The most common analytical use is to watch extremes. The idea is that hedgers, o
 
 This framework has real contextual value, but it is not a timing signal. An extreme can stay extreme and become even more extreme before it unwinds. Serious reading looks not at the raw level alone but at the weekly change and at the position within a long historical range, through percentiles or z-scores. COT locates pressure. It does not give the hour of reversal. It is a positioning compass, not a stopwatch.
 
+<aside class="guide-signal" aria-label="l0g indicator">
+  <span>l0g indicator</span>
+  <strong>When do crowded yen shorts become fragile?</strong>
+  <p>The l0g index combines net short positions in yen futures, the yen’s appreciation over four weeks and the narrowing of the US–Japan interest rate gap.</p>
+  <a href="/en/series/thermometre-fragilite-carry-yen/">Explore the yen carry index <span aria-hidden="true">↗</span></a>
+</aside>
+
 ## Blind spots
 
 Several limits frame the tool. The **three-day** lag prevents reactive use. Weekly frequency provides no finer granularity. Classification by predominant activity can misplace hybrid participants. Scope is also limited: COT covers listed futures and options, and ignores OTC markets, swaps and the underlying physical market. The **20-trader** threshold excludes some thin markets.
@@ -73,4 +80,4 @@ This guide describes the public functioning of the Commitments of Traders progra
 
 ---
 
-**Main sources:** Commodity Futures Trading Commission, Commitments of Traders page and explanatory notes; CFTC release schedule, Friday at 3:30 p.m. Eastern time using Tuesday data; CFTC FAQ and histories, with Legacy since 1986 and Disaggregated, TFF and CIT series from 2006; Federal Register, “Review of the Commitments of Traders Reporting Program,” May 5, 2026; Office of Financial Research and CME Group for financial-category definitions. Dates, thresholds and categories checked against CFTC documents.
+**Main sources:** Commodity Futures Trading Commission, [Commitments of Traders page](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) and explanatory notes; CFTC release schedule, Friday at 3:30 p.m. Eastern time using Tuesday data; CFTC FAQ and histories, with Legacy since 1986 and Disaggregated, TFF and CIT series from 2006; Federal Register, “Review of the Commitments of Traders Reporting Program,” May 5, 2026; Office of Financial Research and CME Group for financial-category definitions. Dates, thresholds and categories checked against CFTC documents.

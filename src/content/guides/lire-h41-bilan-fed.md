@@ -272,6 +272,13 @@ Pour chaque relevé, conserver l'URL datée, le tableau, l'intitulé de la ligne
 
 Les quantités ne suffisent pas à diagnostiquer une pénurie de financement : leur répartition entre établissements et les taux effectivement négociés comptent aussi. Le [guide du marché repo et du SOFR](/guides/lire-le-marche-du-repo-sofr/) complète cette lecture. Les [eurodollars](/posts/eurodollars-dollar-offshore-dette-cachee/) élargissent le périmètre au financement hors des États-Unis. Enfin, la [lecture du bilan de la BCE](/guides/lire-le-bilan-bce-target2/) montre comment une architecture différente utilise la même identité comptable.
 
+<aside class="guide-signal" aria-label="Indicateur l0g">
+  <span>Indicateur l0g</span>
+  <strong>Des réserves bancaires à l’économie américaine</strong>
+  <p>Le bilan de la Fed retrace les variations des réserves bancaires. Pour situer ces mouvements dans la conjoncture américaine, le baromètre l0g suit aussi l’emploi, le crédit et l’activité.</p>
+  <a href="/series/barometre-stress-macro-us/">Consulter le baromètre macro américain <span aria-hidden="true">↗</span></a>
+</aside>
+
 ## Sources et révision
 
 La révision du **11 novembre 2026** vérifie les montants sur le relevé du **5 novembre**, remplace l'ancien exemple d'octobre, complète la réconciliation du passif et rapproche la lecture du portefeuille de la directive du **28 octobre**. Les observations du mercredi, les moyennes hebdomadaires et leurs variations restent séparées.

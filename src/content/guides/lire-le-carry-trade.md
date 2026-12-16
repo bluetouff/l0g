@@ -1,131 +1,129 @@
 ---
 title: "Lire le carry trade : emprunter bas, placer haut, et gérer le débouclage"
-description: "Guide de référence sur le carry trade, ou portage : comment on emprunte dans une devise peu rémunérée pour placer dans un actif au rendement supérieur et empocher l'écart, pourquoi cette stratégie revient à vendre de la volatilité, le rôle du levier, la mécanique du débouclage qui a fait plonger le Nikkei de 12 % en une séance en août 2024, et les cadrans à surveiller pour jauger le risque. Avec le yen comme fil conducteur."
-summary: "Le carry trade, ou portage, consiste à emprunter dans une devise de financement à bas taux, le yen ou le franc suisse par exemple, pour placer dans un actif mieux rémunéré et capter l'écart de rendement. Il rapporte un revenu régulier tant que le change reste stable et la volatilité contenue, mais se dénoue brutalement quand la devise de financement remonte, forçant des ventes en chaîne. Le lire suppose de comprendre l'écart de taux qui le nourrit, l'effet de levier qui l'amplifie, et les signaux, volatilité FX, positionnement, seuils de change, qui annoncent un débouclage."
+description: "Comment une hausse du yen peut effacer un an de portage. Un exemple chiffré, le choc d’août 2024 et les trois composantes du Yen Carry Monitor de l0g."
+summary: "Le carry trade, ou portage, consiste à emprunter dans une devise à bas taux, comme le yen, pour placer les fonds dans un actif mieux rémunéré. Une hausse du yen peut effacer le revenu tiré de l’écart de taux. Avec un fort effet de levier, les pertes peuvent obliger les investisseurs à vendre leurs actifs pour rembourser leurs emprunts."
 pubDate: 2026-07-10T09:00:00+02:00
-updatedDate: 2026-07-10T09:00:00+02:00
+updatedDate: 2026-12-16T16:31:33+01:00
 tags: ["carry trade", "change", "taux", "macro", "marchés"]
 category: marches
 draft: false
 ---
 
-*Certaines stratégies rapportent un peu, souvent, puis beaucoup d'un coup, mais dans le mauvais sens. Le carry trade est de celles-là. On l'appelle en français le portage : emprunter là où l'argent est bon marché pour le placer là où il rapporte, et vivre de l'écart. C'est l'un des moteurs les plus discrets et les plus puissants des marchés mondiaux, capable de mettre un couvercle sur une devise pendant des années puis de provoquer un krach en quelques heures. Ce guide en démonte la mécanique, du principe au débouclage. Le yen, devise de financement par excellence, sert de fil conducteur.*
+*En août 2024, des investisseurs qui avaient emprunté en yens ont racheté la devise en pleine hausse. Pourquoi accepter de payer plus cher pour sortir du marché ? La réponse tient au temps dont ils disposaient pour couvrir leurs pertes, parfois bien plus court que celui nécessaire pour gagner les intérêts du placement.*
 
 ## Le principe : capter un écart de rendement
 
-Le [portage](/glossaire/carry-trade/) repose sur une asymétrie de taux d'intérêt entre deux monnaies. Un investisseur emprunte dans une devise à faible rendement, la [devise de financement](/glossaire/devise-de-financement/), et convertit le produit pour le placer dans un actif mieux rémunéré, souvent libellé dans une autre devise. Tant que le taux de change ne bouge pas, il empoche la différence entre les deux rendements, ce que les marchés appellent le carry, ou le pickup.
+Le [portage](/glossaire/carry-trade/) consiste à emprunter dans une monnaie où le crédit coûte peu, la [devise de financement](/glossaire/devise-de-financement/), puis à changer les fonds pour les placer à un rendement supérieur. La dette reste libellée dans la première monnaie. Au remboursement, le taux de change compte donc autant que les intérêts.
 
-Prenons un exemple volontairement simple. Emprunter en yen coûte environ 1 % par an ; placer le produit en obligations américaines rapporte près de 4 %. L'écart, environ 3 points, est le revenu brut du portage, encaissé sans avoir engagé beaucoup de capital propre. Répété sur des milliers de milliards de dollars et amplifié par l'effet de levier, ce mécanisme irrigue une part considérable des flux de capitaux mondiaux. Il explique pourquoi une devise à bas taux peut rester durablement faible : tant que le portage fonctionne, tout le monde la vend.
+Prenons un **exemple fictif sur un an**. Un investisseur emprunte l’équivalent de 100 dollars en yens au taux fixe de 1 %. Il convertit les yens en dollars et place la somme à 4 %, sans couvrir le risque de change. Le placement rembourse le capital et verse les intérêts prévus. Le calcul exclut les frais et les impôts.
 
 ## Les devises de financement et de destination
 
-Toutes les monnaies ne se valent pas pour ce jeu. Une bonne devise de financement combine deux qualités : un taux d'intérêt bas et une réputation de stabilité. Le yen japonais coche les deux cases depuis vingt ans, la Banque du Japon ayant maintenu ses taux au plancher bien après les autres. Le franc suisse joue un rôle comparable, et le dollar lui-même a servi de devise de financement pendant les années de taux zéro qui ont suivi 2008. À l'autre bout, les devises de destination offrent un rendement supérieur : le dollar quand la Fed tient des taux élevés, mais surtout les monnaies émergentes à haut rendement, peso mexicain, réal brésilien, rand sud-africain, roupie indienne, dont les taux directeurs dépassent souvent 8 à 14 %.
+Au bout d’un an, l’investisseur dispose de **104 dollars**. À change constant, il lui en faut 101 pour racheter les yens dus, intérêts compris. Il lui reste 3 dollars.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 320" role="img" aria-label="Écart de taux entre devises de financement et de destination du carry trade" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="320" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">L'écart de taux, moteur du portage</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12" textLength="682" lengthAdjust="spacingAndGlyphs">Taux directeurs à titre indicatif, mi-2026. Le portage capte l'écart entre financement et destination.</text>
-  <text x="40" y="88" fill="#d6d9df" font-size="12">Japon (devise de financement)</text>
-  <rect x="40" y="98" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="98" width="43" height="20" fill="#8b909b" opacity="0.75"></rect>
-  <text x="91" y="113" fill="#8b909b" font-size="11" font-weight="700">1,00 %</text>
-  <text x="40" y="136" fill="#d6d9df" font-size="12">Zone euro</text>
-  <rect x="40" y="146" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="146" width="96" height="20" fill="#7aa2f7" opacity="0.9"></rect>
-  <text x="144" y="161" fill="#7aa2f7" font-size="11" font-weight="700">2,25 %</text>
-  <text x="40" y="184" fill="#d6d9df" font-size="12">États-Unis (destination)</text>
-  <rect x="40" y="194" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="194" width="161" height="20" fill="#5eead4" opacity="0.9"></rect>
-  <text x="209" y="209" fill="#5eead4" font-size="11" font-weight="700">3,75 %</text>
-  <text x="40" y="232" fill="#d6d9df" font-size="12">Émergents (Mexique, Brésil...)</text>
-  <rect x="40" y="242" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="242" width="471" height="20" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="519" y="257" fill="#f5b13d" font-size="11" font-weight="700">8 à 14 %</text>
-  <text x="32" y="300" fill="#8b909b" font-size="11">Sources : BoJ, BCE, Fed (mi-2026). Taux émergents à titre indicatif. Le carry = l'écart capté.</text>
+Si, entre-temps, chaque yen vaut 5 % de plus en dollars, le remboursement lui coûte 101 × 1,05, soit 106,05 dollars. Il perd **2,05 dollars** malgré le rendement du placement.
+
+<figure class="infographic" style="max-width:26rem;margin-inline:auto;padding-bottom:0.75rem">
+<svg viewBox="0 0 360 232" role="img" aria-label="Résultat à un an pour 100 dollars empruntés en yens. Trois dollars gagnés à change constant, équilibre à 2,97 % de hausse du yen, perte de 2,05 dollars à 5 %." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:var(--font-read,system-ui)">
+  <rect width="360" height="232" rx="10" fill="var(--color-surface,#121419)"></rect>
+  <text x="18" y="26" fill="var(--color-bright,#f5f6f8)" font-size="15" font-weight="600">Résultat sur un an, en dollars</text>
+  <path d="M46 55H316 M46 79H316 M46 103H316 M46 151H316 M46 175H316" stroke="var(--color-line,#2a2c33)" fill="none"></path>
+  <path d="M46 127H316" stroke="var(--color-muted,#8b909b)"></path>
+  <g fill="var(--color-paper,#e7e9ee)" font-size="13.5" text-anchor="end">
+    <text x="36" y="60">+3</text>
+    <text x="36" y="84">+2</text>
+    <text x="36" y="108">+1</text>
+    <text x="36" y="132">0</text>
+    <text x="36" y="156">−1</text>
+    <text x="36" y="180">−2</text>
+  </g>
+  <path d="M46 55L206.4 127" stroke="var(--color-signal,#5eead4)" stroke-width="2.5"></path>
+  <path d="M206.4 127L316 176.2" stroke="var(--color-down,#ff4d87)" stroke-width="2.5"></path>
+  <path d="M206.4 89V182" stroke="var(--color-muted,#8b909b)" stroke-dasharray="3 3"></path>
+  <circle cx="46" cy="55" r="3.5" fill="var(--color-signal,#5eead4)"></circle>
+  <circle cx="206.4" cy="127" r="4" fill="var(--color-bright,#f5f6f8)"></circle>
+  <circle cx="316" cy="176.2" r="3.5" fill="var(--color-down,#ff4d87)"></circle>
+  <g fill="var(--color-bright,#f5f6f8)" font-size="13.5" text-anchor="middle">
+    <text x="206.4" y="71">Équilibre à +2,97 %</text>
+    <text x="46" y="198">0</text>
+    <text x="100" y="198">1</text>
+    <text x="154" y="198">2</text>
+    <text x="208" y="198">3</text>
+    <text x="262" y="198">4</text>
+    <text x="316" y="198">5</text>
+    <text x="180" y="218">Hausse du yen en dollars (%)</text>
+  </g>
 </svg>
-<figcaption>Le portage capte l'écart entre une devise empruntée à bas taux, le <strong>yen à 1 %</strong>, et un actif mieux rémunéré, du dollar à <strong>3,75 %</strong> jusqu'aux émergents à deux chiffres. Plus l'écart est large, plus le trade est attractif, et plus il attire de capitaux. Sources : BoJ, BCE, Fed.</figcaption>
+<figcaption>Calcul l0g sur les hypothèses de l’exemple. Pour chaque point de hausse du yen, le remboursement coûte 1,01 dollar de plus. Le gain initial de 3 dollars s’annule à 3 ÷ 101, soit environ 2,97 %.</figcaption>
 </figure>
 
-Le choix du couple dépend de l'appétit pour le risque. Le portage entre devises développées, yen contre dollar par exemple, offre un écart plus modeste mais une volatilité contenue. Le portage vers les émergents promet un pickup bien plus gros, au prix d'un risque de change et de défaut nettement supérieur. Dans les deux cas, le pari implicite est le même : que la devise de financement ne se renforcera pas brutalement.
+Le choix des devises engage donc l’emprunteur sur deux marchés. Il faut comparer le coût auquel il peut se financer et le rendement du placement pour la même durée. Les taux directeurs des banques centrales servent de repères. Une banque peut facturer à son client une marge au-dessus de son propre coût de financement.
 
 ## Un pari sur le calme : le portage comme vente de volatilité
 
-C'est le point le plus important, et le plus mal compris. Le carry trade n'est pas seulement un pari sur un écart de taux, c'est un pari sur la stabilité. Sa structure de gains ressemble à celle d'un vendeur d'assurance : il encaisse une prime régulière tant qu'il ne se passe rien, et subit une perte lourde et soudaine quand survient l'accident. En langage de marché, le portage revient à vendre de la volatilité.
+La comparaison avec un vendeur de volatilité tient au profil des pertes. Un mouvement brusque du change peut effacer en quelques heures les intérêts accumulés pendant des mois. Le sens du mouvement reste décisif. Dans notre exemple, une baisse du yen réduit la facture et profite à l’investisseur.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Profil de gain asymétrique du carry trade" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Le profil du portage : l'escalier, puis la trappe</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Des gains réguliers et modestes, un risque rare mais brutal.</text>
-  <line x1="60" y1="250" x2="680" y2="250" stroke="#2a2c33" stroke-width="1"></line>
-  <polyline points="70,235 140,235 140,220 220,220 220,204 300,204 300,186 380,186 380,166 460,166 460,144 520,144" fill="none" stroke="#5eead4" stroke-width="3"></polyline>
-  <polyline points="520,144 545,144 545,262 660,262" fill="none" stroke="#ff4d87" stroke-width="3"></polyline>
-  <circle cx="520" cy="144" r="4" fill="#f5b13d"></circle>
-  <text x="150" y="120" fill="#5eead4" font-size="12" font-weight="700">revenu régulier du portage</text>
-  <text x="150" y="138" fill="#8b909b" font-size="11">l'écart de taux encaissé mois après mois</text>
-  <text x="556" y="200" fill="#ff4d87" font-size="12" font-weight="700">débouclage</text>
-  <text x="404" y="284" fill="#8b909b" font-size="11" textLength="310" lengthAdjust="spacingAndGlyphs">Des mois de gains réguliers effacés en quelques séances : le portage vend implicitement de la volatilité.</text>
-</svg>
-<figcaption>La courbe de gains monte lentement, marche après marche, puis chute d'un coup. C'est le profil d'un vendeur d'assurance : une prime régulière, puis un sinistre brutal. <strong>Le portage prospère dans le calme et meurt dans la panique.</strong></figcaption>
-</figure>
-
-Cette nature explique deux comportements caractéristiques. D'abord, le portage adore la tranquillité : plus la volatilité est basse, plus il paraît sûr et plus les capitaux affluent, ce qui comprime encore la volatilité, dans une boucle auto-entretenue. Ensuite, il déteste les surprises : un choc de volatilité, même sans lien direct avec le change, peut suffire à faire fuir les capitaux et à inverser le mouvement. Le [VIX](/glossaire/vix/) et les indices de volatilité des changes sont, à ce titre, des baromètres avancés de la santé du portage.
+Pour suivre le risque de change, on peut regarder la volatilité implicite des options de change dollar-yen. Elle renseigne sur l’ampleur des mouvements intégrée dans les prix des options. Le [VIX](/glossaire/vix/), lui, se calcule à partir des options sur l’indice américain S&amp;P 500.
 
 ## Le levier, accélérateur dans les deux sens
 
-Un écart de 3 points n'enrichit personne s'il porte sur peu de capital. Le carry trade ne devient significatif qu'avec l'effet de levier, obtenu de plusieurs façons : sur le marché des changes à terme, où l'on prend une position bien supérieure à sa mise ; via le [repo](/glossaire/repo/), en gageant les titres achetés pour emprunter de nouveau ; ou par des dérivés qui répliquent l'exposition sans immobiliser le nominal. Un levier de dix multiplie par dix le rendement du carry, mais aussi la perte en cas de retournement.
+Supposons que l’investisseur ait affecté 10 dollars de fonds propres à l’opération de 100 dollars. Avec cette exposition égale à dix fois sa mise, la perte de 2,05 dollars absorbe **20,5 % de ses fonds propres**. Le levier amplifie aussi le gain quand le change lui est favorable.
 
-Le levier introduit un second danger, plus insidieux que la simple perte : l'appel de marge. Quand la position se retourne, le prêteur exige davantage de garanties. Pour les fournir, l'investisseur doit vendre des actifs, souvent les plus liquides de son portefeuille, y compris ceux qui n'ont rien à voir avec le portage. C'est le canal par lequel un accident cantonné au yen contamine les actions, le crédit ou la crypto à l'autre bout du monde.
+Un fonds peut par exemple emprunter en apportant des titres en garantie sur le marché du [repo](/glossaire/repo/). Si la valeur de ces titres baisse, son prêteur peut réclamer un complément de garantie. Cet appel de marge doit être réglé à la date prévue au contrat. Pour trouver du cash, le fonds peut alors vendre les titres les plus faciles à céder, même si leur cours a peu varié.
 
 ## Le débouclage : quand tout se dénoue d'un coup
 
-Le scénario redouté porte un nom, le débouclage, ou unwind. Il s'enclenche quand la devise de financement se renforce brutalement, ce qui arrive typiquement lorsque la banque centrale qui l'émet relève ses taux, ou quand un choc de marché déclenche une ruée vers la sécurité. Les premières pertes provoquent des appels de marge, qui forcent des ventes, qui renforcent encore la devise de financement rachetée en catastrophe, qui aggravent les pertes des autres porteurs : la spirale est enclenchée.
+Pour solder l’opération avant son terme, l’investisseur vend son placement en dollars et rachète des yens. Si de nombreux emprunteurs font de même, leurs achats peuvent accentuer la hausse du yen. Les positions encore ouvertes deviennent alors plus coûteuses à rembourser.
 
-L'épisode de référence est celui du 5 août 2024. Un relèvement de taux de la Banque du Japon, conjugué à de mauvais chiffres américains, a provoqué une remontée éclair du yen. Le débouclage qui a suivi a fait plonger le Nikkei de 12,4 % en une seule séance, sa pire depuis le krach de 1987, propulsé l'indice de volatilité VIX au-delà de 65, et entraîné dans sa chute des actifs aussi éloignés que le bitcoin. La Banque des règlements internationaux a consacré un bulletin à cette secousse, dont la leçon tient en une phrase : un débouclage de portage ne reste jamais confiné à son marché d'origine. Nous avons prolongé cette analyse dans notre article sur [le carry trade rattrapé par les taux longs japonais](/posts/carry-trade-yen-la-meche-dans-les-obligations-japonaises/) et celui sur [le risque de débouclage du dollar-yen](/posts/dollar-yen-intervention-risque-carry-2026/).
+Le 5 août 2024, le [Nikkei 225 a perdu 12,4 % en une séance](https://indexes.nikkei.co.jp/en/nkave/archives/summary?dt=08052024&idx=nk225). Selon le [bulletin de la Banque des règlements internationaux](https://www.bis.org/publ/bisbull90.pdf), les investisseurs qui réduisaient leurs positions à effet de levier sur les actions et les devises ont amplifié la réaction initiale à de mauvais chiffres américains. Aux États-Unis, [l’envolée du VIX](https://www.bis.org/publ/bisbull95.pdf) tenait aussi à l’écart grandissant entre les prix proposés à l’achat et à la vente sur les options.
 
 ## Les cadrans à surveiller
 
-Le portage ne prévient pas, mais il laisse des traces. Quatre cadrans permettent d'en jauger la tension.
+Quand le yen remonte, les investisseurs qui l’ont emprunté doivent dépenser davantage de dollars pour le racheter. Si l’écart entre les taux de la Réserve fédérale et de la Banque du Japon se resserre, le revenu du portage couvre une part plus faible de cette perte de change.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Les quatre signaux à surveiller pour jauger le risque de débouclage du carry trade" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Les quatre cadrans du portage</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Les signaux que suit le Yen Carry Monitor de l0g pour jauger le risque de débouclage.</text>
-  <line x1="40" y1="78" x2="680" y2="78" stroke="#2a2c33" stroke-width="1"></line>
-  <circle cx="48" cy="103" r="5" fill="#5eead4"></circle>
-  <text x="64" y="100" fill="#5eead4" font-size="12.5" font-weight="700">Écart de taux</text>
-  <text x="64" y="117" fill="#8b909b" font-size="11.5">Large, le portage rémunère ; il se comprime quand les banques centrales convergent.</text>
-  <line x1="40" y1="132" x2="680" y2="132" stroke="#2a2c33" stroke-width="1"></line>
-  <circle cx="48" cy="157" r="5" fill="#f5b13d"></circle>
-  <text x="64" y="154" fill="#f5b13d" font-size="12.5" font-weight="700">Volatilité FX implicite</text>
-  <text x="64" y="171" fill="#8b909b" font-size="11.5">Basse, le trade paraît sûr ; un pic soudain force les débouclages.</text>
-  <line x1="40" y1="186" x2="680" y2="186" stroke="#2a2c33" stroke-width="1"></line>
-  <circle cx="48" cy="211" r="5" fill="#7aa2f7"></circle>
-  <text x="64" y="208" fill="#7aa2f7" font-size="12.5" font-weight="700">Positionnement CFTC</text>
-  <text x="64" y="225" fill="#8b909b" font-size="11.5">Un consensus vendeur de yen extrême signale un trade encombré, donc fragile.</text>
-  <line x1="40" y1="240" x2="680" y2="240" stroke="#2a2c33" stroke-width="1"></line>
-  <circle cx="48" cy="265" r="5" fill="#ff4d87"></circle>
-  <text x="64" y="262" fill="#ff4d87" font-size="12.5" font-weight="700">Change contre seuils</text>
-  <text x="64" y="279" fill="#8b909b" font-size="11.5">La proximité d'une ligne d'intervention peut déclencher un retournement.</text>
+Le **Yen Carry Monitor** de l0g accorde le plus de poids au positionnement sur le marché à terme. Chaque semaine, la [CFTC](/glossaire/cftc/) publie les positions des opérateurs non commerciaux dans la version *Legacy* de son [rapport COT](/glossaire/cot/). Pour le contrat à terme standard sur le yen, l’indicateur compare leur position nette vendeuse à son niveau maximal sur environ trois ans.
+
+<figure class="infographic" style="max-width:26rem;margin-inline:auto;padding-bottom:0.75rem">
+<svg viewBox="0 0 360 184" role="img" aria-label="Pondérations du Yen Carry Monitor. Position nette vendeuse sur le yen, 45 %. Hausse du yen sur quatre semaines, 35 %. Resserrement de l’écart de taux Fed-BoJ, 20 %." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:var(--font-read,system-ui)">
+  <rect width="360" height="184" rx="10" fill="var(--color-surface,#121419)"></rect>
+  <text x="20" y="27" fill="var(--color-bright,#f5f6f8)" font-size="15" font-weight="600">Pondérations du Yen Carry Monitor</text>
+  <g fill="var(--color-paper,#e7e9ee)" font-size="13.5">
+    <text x="20" y="58">Position nette vendeuse sur le yen</text>
+    <text x="20" y="102">Hausse du yen sur quatre semaines</text>
+    <text x="20" y="146">Resserrement de l’écart de taux Fed-BoJ</text>
+  </g>
+  <g fill="var(--color-signal,#5eead4)" font-size="14" font-weight="600" text-anchor="end">
+    <text x="340" y="58">45 %</text>
+    <text x="340" y="102">35 %</text>
+    <text x="340" y="146">20 %</text>
+  </g>
+  <g fill="var(--color-line,#2a2c33)">
+    <rect x="20" y="67" width="320" height="7" rx="2"></rect>
+    <rect x="20" y="111" width="320" height="7" rx="2"></rect>
+    <rect x="20" y="155" width="320" height="7" rx="2"></rect>
+  </g>
+  <g fill="var(--color-signal,#5eead4)">
+    <rect x="20" y="67" width="144" height="7" rx="2"></rect>
+    <rect x="20" y="111" width="112" height="7" rx="2"></rect>
+    <rect x="20" y="155" width="64" height="7" rx="2"></rect>
+  </g>
 </svg>
-<figcaption>Écart de taux, volatilité des changes, positionnement spéculatif et proximité des seuils d'intervention : lus ensemble, ces quatre cadrans disent si le portage dort tranquille ou s'il approche du point de rupture. Ils alimentent le <strong>Yen Carry Monitor</strong> de l0g.</figcaption>
+<figcaption>La <a href="/methodologie/yen-carry/">méthode de calcul de l0g</a> ramène chaque composante sur une échelle de 0 à 100 avant d’appliquer ces pondérations. Le score mesure la fragilité du portage.</figcaption>
 </figure>
 
-Le premier est l'écart de taux : c'est lui qui rémunère le trade, et sa compression, quand la banque centrale de financement resserre ou que les autres assouplissent, en réduit l'attrait. Le deuxième est la volatilité implicite des changes : basse, elle endort ; un pic la réveille et déclenche les ventes. Le troisième est le positionnement spéculatif, que publie chaque semaine la [CFTC](/glossaire/cftc/) dans son rapport COT : une position courte extrême sur le yen trahit un trade surpeuplé, donc vulnérable au moindre retournement. Le quatrième est le niveau de change lui-même rapporté aux seuils où une [intervention de change](/glossaire/intervention-de-change/) devient probable, car cette intervention peut être l'étincelle du débouclage. Le [Yen Carry Monitor](/methodologie/yen-carry/) de l0g agrège précisément ces signaux.
+Notre [analyse des contrats à terme sur le yen](/posts/yen-163412-contrats-vendeurs-avant-choc/) montre pourquoi la date du relevé compte autant que celle de sa publication. Le rapport paru après une secousse peut encore décrire les positions prises avant celle-ci.
+
+La volatilité implicite des options de change et l’éventualité d’une [intervention de change](/glossaire/intervention-de-change/) éclairent le contexte de marché. Ni cette volatilité ni un seuil supposé d’intervention n’entrent dans le score.
 
 ## Lire le portage en pratique
 
-Le carry trade n'est pas une curiosité de salle de marché, c'est une force structurante. Bien lu, il éclaire trois choses. Il explique pourquoi une devise peut rester faible longtemps sans raison apparente : parce qu'elle sert de financement à la planète. Il rappelle qu'un marché calme n'est pas un marché sûr, et que la volatilité la plus basse précède souvent la secousse la plus violente, car elle attire le levier qui la rendra brutale. Et il relie des marchés que l'on croit séparés : le jour où le yen se retourne, les actions japonaises, les émergents et la crypto peuvent tomber ensemble, non par contagion fondamentale mais par nécessité de liquidité.
+Revenons à notre emprunteur. À la fin de l’année, il peut comparer la hausse du yen à son seuil d’équilibre de 2,97 %. En cours d’année, il doit surtout savoir combien de liquidités il peut réunir avant le prochain appel de marge.
 
-Le suivre suppose donc de regarder au-delà du seul écart de taux qui le nourrit, vers les conditions qui le rendent soutenable ou explosif : la volatilité, le levier, le positionnement. Le portage prospère dans l'ennui et meurt dans la panique. Toute la difficulté, pour qui l'observe, est de reconnaître le moment où l'ennui devient complaisance.
+Le même mouvement de change aura des effets différents chez deux fonds selon leurs garanties et leur trésorerie disponible. Pour interpréter une hausse du thermomètre, regardez la composante qui a bougé, puis la date de son observation. Un nouveau relevé du positionnement et une variation du change peuvent décrire deux moments différents du marché.
 
 ## Sources et pour aller plus loin
 
-- [Banque des règlements internationaux, Bulletin no 90, « The market turbulence and carry trade unwind of August 2024 »](https://www.bis.org/publ/bisbull90.pdf) : anatomie du débouclage du 5 août 2024.
-- [Bank of Japan, décisions de politique monétaire](https://www.boj.or.jp/en/mopo/mpmdeci/index.htm/) : trajectoire des taux japonais, socle du portage yen.
+- [Bank of Japan, décisions de politique monétaire](https://www.boj.or.jp/en/mopo/mpmdeci/index.htm) : trajectoire des taux japonais, socle du portage yen.
 - [CFTC, Commitments of Traders](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) : positionnement spéculatif sur le yen et les devises.
 - l0g, [Carry trade yen : la mèche est dans les obligations japonaises](/posts/carry-trade-yen-la-meche-dans-les-obligations-japonaises/) et [Dollar-yen : le risque du débouclage](/posts/dollar-yen-intervention-risque-carry-2026/).
 - Guides liés : [Lire la volatilité VIX et MOVE](/guides/lire-la-volatilite-vix-move/), [Lire le COT de la CFTC](/guides/lire-cot-cftc/) et [Lire le dollar : DXY et cross-currency basis](/guides/lire-le-dollar-dxy-cross-currency-basis/).
-</content>

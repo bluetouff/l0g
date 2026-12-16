@@ -53,6 +53,13 @@ L'usage analytique le plus répandu consiste à guetter les extrêmes. L'idée e
 
 Cette grille a une vraie valeur de contexte, mais elle n'est pas un signal de timing. Un extrême peut le rester longtemps, et se renforcer encore avant de se dénouer. La lecture sérieuse ne se fait pas sur le niveau brut, mais sur sa variation hebdomadaire et sur sa position dans une fourchette longue, via des percentiles ou des écarts-types. Le COT situe la pression, il ne donne pas l'heure du retournement. C'est une boussole de positionnement, pas un chronomètre.
 
+<aside class="guide-signal" aria-label="Indicateur l0g">
+  <span>Indicateur l0g</span>
+  <strong>Les trois composantes du risque de débouclage</strong>
+  <p>Le thermomètre l0g combine la position nette vendeuse sur le yen, la hausse du yen sur quatre semaines et le resserrement de l’écart de taux entre les États-Unis et le Japon.</p>
+  <a href="/series/thermometre-fragilite-carry-yen/">Voir l’historique du carry yen <span aria-hidden="true">↗</span></a>
+</aside>
+
 ## Les angles morts
 
 Plusieurs limites encadrent l'outil. Le décalage de **3** jours d'abord, qui interdit tout usage réactif. La fréquence hebdomadaire ensuite, sans granularité plus fine. La classification par activité prédominante, qui range parfois mal des intervenants hybrides. Le périmètre enfin : le COT ne couvre que les contrats à terme et options listés, et ignore les marchés de gré à gré, les swaps hors cote et le marché physique sous-jacent. Le seuil des **20** traders exclut par ailleurs certains marchés peu profonds.
@@ -71,4 +78,4 @@ Ce guide décrit le fonctionnement public du Commitments of Traders à partir de
 
 ---
 
-**Sources principales :** Commodity Futures Trading Commission, page Commitments of Traders et notes explicatives (quatre familles de rapports : Legacy, désagrégé, Traders in Financial Futures, supplémentaire CIT ; catégories de traders ; seuil de 20 traders) ; CFTC, Release Schedule (publication le vendredi à 15 h 30, heure de l'Est, sur données du mardi) ; CFTC, FAQ et historiques (Legacy depuis 1986, désagrégé et TFF depuis 2006, CIT depuis 2006) ; Federal Register, « Review of the Commitments of Traders Reporting Program » (5 mai 2026), sur la classification via le Form 40 et la consultation en cours ; Office of Financial Research et CME Group pour les définitions des catégories financières. Dates, seuils et catégories vérifiés sur les documents de la CFTC.
+**Sources principales :** Commodity Futures Trading Commission, [page Commitments of Traders](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) et notes explicatives (quatre familles de rapports : Legacy, désagrégé, Traders in Financial Futures, supplémentaire CIT ; catégories de traders ; seuil de 20 traders) ; CFTC, Release Schedule (publication le vendredi à 15 h 30, heure de l'Est, sur données du mardi) ; CFTC, FAQ et historiques (Legacy depuis 1986, désagrégé et TFF depuis 2006, CIT depuis 2006) ; Federal Register, « Review of the Commitments of Traders Reporting Program » (5 mai 2026), sur la classification via le Form 40 et la consultation en cours ; Office of Financial Research et CME Group pour les définitions des catégories financières. Dates, seuils et catégories vérifiés sur les documents de la CFTC.

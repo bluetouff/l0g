@@ -108,6 +108,13 @@ Ces réserves racontent la géopolitique du baril. La [réserve stratégique chi
 
 Au niveau hebdomadaire, ce sont les variations de stocks commerciaux qui font bouger les prix. Une hausse inattendue signale une offre qui dépasse la demande, un facteur baissier ; un tirage marqué, l'inverse. Le point de Cushing, où se dénoue le WTI, est suivi de près : quand ses cuves se remplissent, le WTI se déprécie face au Brent.
 
+<aside class="guide-signal" aria-label="Indicateur l0g">
+  <span>Indicateur l0g</span>
+  <strong>Comment situer un choc pétrolier ?</strong>
+  <p>L’indice l0g suit aussi le gaz et l’électricité. Son historique permet de situer la tension actuelle par rapport aux épisodes précédents.</p>
+  <a href="/series/indice-tension-energie/">Voir l’indice de tension énergétique <span aria-hidden="true">↗</span></a>
+</aside>
+
 ## Les données à suivre, et quand
 
 Le marché pétrolier a l'avantage d'être richement documenté, et gratuitement pour l'essentiel. Quatre rendez-vous structurent la semaine et le mois.

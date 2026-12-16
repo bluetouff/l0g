@@ -110,6 +110,13 @@ Strategic stocks are geopolitical. China's strategic reserve, estimated around *
 
 Weekly commercial inventories move prices. A surprise build is bearish; a surprise draw is bullish. Cushing matters especially for WTI: when Cushing fills, WTI weakens versus Brent.
 
+<aside class="guide-signal" aria-label="l0g indicator">
+  <span>l0g indicator</span>
+  <strong>How broad is an oil shock?</strong>
+  <p>The l0g index also tracks gas and electricity. Compare the latest reading with earlier periods of stress across energy markets.</p>
+  <a href="/en/series/indice-tension-energie/">Explore the energy stress index <span aria-hidden="true">↗</span></a>
+</aside>
+
 ## The data calendar
 
 Oil has a rich, mostly free data calendar.
