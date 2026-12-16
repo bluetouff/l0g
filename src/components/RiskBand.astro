@@ -102,6 +102,7 @@ function statusText(signal: RiskSignal) {
     : ['Brent ' + (formatDate(brentDate) || '?'), 'WTI ' + (formatDate(wtiDate) || '?')].join(' · ');
   const energy = signal.key === 'energie' && signal.componentSources?.energy;
   const excluded = energy && Object.values(energy).some(row => row?.status === 'stale');
+  const oilFallback = energy && (energy.brent?.status === 'cached-current' || energy.wti?.status === 'cached-current');
   const retained = signal.key === 'energie' && signal.fallbackUsed && signal.qualityStatus !== 'official-delayed';
   if (english) {
     const date = sourceDate || 'date unknown';
@@ -112,6 +113,9 @@ function statusText(signal: RiskSignal) {
     if (signal.cacheUsed === true) return 'Validated cache · calculated ' + date;
     if (signal.timelinessStatus === 'stale') return 'Stale data · ' + date;
     if (excluded) return 'Stale series excluded · ' + date;
+    if (retained && oilFallback && componentDate) {
+      return 'Fallback · ' + (brentDate === wtiDate ? 'Brent & WTI ' : '') + componentDate;
+    }
     if (retained) return 'Last valid data retained · ' + date;
     if (signal.qualityStatus === 'official-delayed') {
       return signal.key === 'us' || signal.key === 'debt'
@@ -135,6 +139,9 @@ function statusText(signal: RiskSignal) {
     return `source ancienne · donnée ${sourceDate || 'non datée'}`;
   }
   if (excluded) return 'série périmée exclue · ' + (sourceDate || 'calcul non daté');
+  if (retained && oilFallback && componentDate) {
+    return 'repli · ' + (brentDate === wtiDate ? 'Brent et WTI au ' : '') + componentDate;
+  }
   if (retained) return 'repli sur données vérifiées · ' + (sourceDate || 'calcul non daté');
   if (signal.qualityStatus === 'official-delayed') {
     if (signal.key === 'us' || signal.key === 'debt') return `publication trimestrielle différée · source ${sourceDate || 'non datée'}`;

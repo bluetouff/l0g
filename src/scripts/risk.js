@@ -43,6 +43,7 @@
       : ['Brent ' + (formatDate(brentDate) || '?'), 'WTI ' + (formatDate(wtiDate) || '?')].join(' · ');
     const energy = item.key === 'energie' && item.componentSources?.energy;
     const excluded = energy && Object.values(energy).some(row => row?.status === 'stale');
+    const oilFallback = energy && (energy.brent?.status === 'cached-current' || energy.wti?.status === 'cached-current');
     const retained = item.key === 'energie' && item.fallbackUsed && item.qualityStatus !== 'official-delayed';
     if (english) {
       const date = sourceDate || 'date unknown';
@@ -53,6 +54,9 @@
       if (item.cacheUsed === true) return 'Validated cache · calculated ' + date;
       if (item.timelinessStatus === 'stale') return 'Stale data · ' + date;
       if (excluded) return 'Stale series excluded · ' + date;
+      if (retained && oilFallback && componentDate) {
+        return 'Fallback · ' + (brentDate === wtiDate ? 'Brent & WTI ' : '') + componentDate;
+      }
       if (retained) return 'Last valid data retained · ' + date;
       if (item.qualityStatus === 'official-delayed') {
         return item.key === 'us' || item.key === 'debt'
@@ -76,6 +80,9 @@
       return 'source ancienne · donnée ' + (sourceDate || 'non datée');
     }
     if (excluded) return 'série périmée exclue · ' + (sourceDate || 'calcul non daté');
+    if (retained && oilFallback && componentDate) {
+      return 'repli · ' + (brentDate === wtiDate ? 'Brent et WTI au ' : '') + componentDate;
+    }
     if (retained) return 'repli sur données vérifiées · ' + (sourceDate || 'calcul non daté');
     if (item.qualityStatus === 'official-delayed') {
       if (item.key === 'us' || item.key === 'debt') return 'publication trimestrielle différée · source ' + (sourceDate || 'non datée');

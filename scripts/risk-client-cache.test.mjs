@@ -116,6 +116,12 @@ test('energy tile distinguishes a delay, a technical fallback, exclusion and rec
     Object.assign(energy, { qualityStatus: 'degraded', fallbackUsed: true });
     refresh();
     await check(lang === 'fr' ? /repli/ : /retained/, true);
+    energy.componentSources = { energy: { brent: { status: 'cached-current' }, wti: { status: 'nominal' } } };
+    refresh();
+    await check(/(?:repli|Fallback) · Brent 10\/12 · WTI 09\/12/, true);
+    energy.componentDates.wti = energy.componentDates.brent;
+    refresh();
+    await check(/(?:repli · Brent et WTI au|Fallback · Brent & WTI) 10\/12/, true);
     energy.componentSources = { energy: { henry_hub: { status: 'stale' } } };
     refresh();
     await check(lang === 'fr' ? /exclue/ : /excluded/, true);
