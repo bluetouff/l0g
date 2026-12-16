@@ -392,6 +392,17 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
   {"slug": "trust", "sigle": "Trust", "nom": "Assets held and administered for designated beneficiaries", "def": "A legal arrangement in which a trustee holds and administers assets for designated beneficiaries. Trustee powers and beneficiary rights depend on the trust instrument and applicable law. Benefiting from the arrangement, managing it and owning its underlying assets directly are distinct roles.", "guide": "/en/analysis/lutnick-tether-family-trust-cantor-sale/", "sectionTitle": "Banking & balance-sheet management", "accent": "var(--color-topic-blue)", "robots": "noindex,follow", "atlas": {"articles": [{"label": "Lutnick, Tether and the reported family loan", "href": "/en/analysis/lutnick-tether-family-trust-cantor-sale/", "kind": "article"}], "sources": [{"label": "IRS, Instructions for Form 1041", "href": "https://www.irs.gov/instructions/i1041", "detail": "Definitions, Trust: title, management and protection of assets for beneficiaries.", "kind": "source"}], "related": ["dette-convertible", "stablecoin"]}},
   {"slug": "dette-convertible", "sigle": "Convertible debt", "nom": "Debt that can convert into equity", "def": "Debt that can be converted into equity under the instrument’s terms. Conversion may be controlled by the holder, the issuer or specified contractual provisions. Before conversion, contractual rights and credit risk differ from the rights of an equity holder. The actual instrument determines the conditions that apply.", "guide": "/en/analysis/lutnick-tether-family-trust-cantor-sale/", "sectionTitle": "Banking & balance-sheet management", "accent": "var(--color-topic-blue)", "robots": "noindex,follow", "atlas": {"articles": [{"label": "Lutnick, Tether and the reported family loan", "href": "/en/analysis/lutnick-tether-family-trust-cantor-sale/", "kind": "article"}], "sources": [{"label": "SEC Investor.gov, Convertible Securities", "href": "https://www.investor.gov/introduction-investing/investing-basics/glossary/convertible-securities", "detail": "Definition and general conversion arrangements; the instrument determines its terms.", "kind": "source"}], "related": ["trust", "stablecoin"]}},
   {
+    slug: 'subpoena', sigle: 'Subpoena', nom: 'Order to testify or produce evidence',
+    def: 'In the United States, a subpoena requires a person or organization to give testimony or produce documents or other evidence. A company can receive one because it holds records relevant to an investigation into someone else.',
+    guide: '/en/analysis/nvidia-jensen-huang-2023-white-house/',
+    ...usRegulationSection, robots: 'noindex,follow',
+    atlas: {
+      articles: [{ label: 'Investigators seek records from Nvidia', href: '/en/analysis/nvidia-jensen-huang-2023-white-house/', kind: 'article' }],
+      sources: [{ label: 'Cornell Law School, Wex, subpoena', href: 'https://www.law.cornell.edu/wex/subpoena', kind: 'source' }],
+      related: ['conflit-d-interets'],
+    },
+  },
+  {
     slug: 'pac', sigle: 'PAC', nom: 'Political action committee',
     def: 'A US political committee that raises and spends money to support candidates or causes. A corporate PAC can contribute to campaigns within federal limits. Eligible individuals contribute voluntarily to its separate fund. The company may pay the costs of running it.',
     guide: '/en/analysis/nvidia-huang-anthropic-senate-campaigns/',

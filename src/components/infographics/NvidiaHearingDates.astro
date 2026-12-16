@@ -1,0 +1,146 @@
+---
+interface Props { lang: 'fr' | 'en'; mode: 'dates' | 'calls' }
+const { lang, mode } = Astro.props;
+const fr = lang === 'fr';
+const dates = mode === 'dates';
+const key = `nv35-${mode}-${lang}`;
+const title = dates
+  ? (fr ? 'Une année de différence' : 'A one-year gap')
+  : (fr ? 'Les appels avant le vote' : 'Two calls in November');
+const description = dates
+  ? (fr ? 'Le Congrès part du 1er janvier 2023. Les mots de John Rizzo excluent 2023 si on les lit au sens strict.' : 'The House starts on January 1, 2023. Read literally, John Rizzo’s wording excludes 2023.')
+  : (fr ? 'Huang dit avoir relayé une offre de Vance au conseil. Selon le New York Times, Clayton a mis Sims en relation avec Gibbs, avocat du conseil. Nvidia confirme avoir reçu des assurances par ses avocats.' : 'Huang says he took Vance’s offer to the board. The New York Times reports that Clayton connected Sims and Gibbs, a board lawyer. Nvidia confirms assurances reached directors through counsel.');
+const caption = dates
+  ? (fr ? 'Les deux formulations appliquées au témoignage du 1er décembre 2026. Les barres indiquent les périodes couvertes par les mots employés. Les dates des liaisons restent inconnues.' : 'Both statements refer to the December 1, 2026 interview. Bars show the time covered by the wording. The dates of the affairs remain unknown.')
+  : (fr ? 'En haut, le récit de Huang. En bas, la mise en relation rapportée par le New York Times. Le conseil confirme le rôle de ses avocats. L’ordre précis des appels reste inconnu.' : 'Top, Huang’s account. Below, the introduction reported by the New York Times. The board confirms the role of outside counsel. The precise order of the calls is unknown.');
+const refs = dates ? ['S01', 'S02'] : ['S01', 'S05', 'S09', 'S10'];
+const receiver = 'M-10-10q-3 3 2 11t13 11q4 1 7-3l-5-6-4 2Q-2 2-4-3l2-4-5-5Z';
+const mic = 'M-4-9a4 4 0 0 1 8 0v9a4 4 0 0 1-8 0Z M-8-2v2a8 8 0 0 0 16 0v-2M0 8v4M-5 12H5M-4-7h4M-4-4h3';
+const speech = 'M-11-9H11V5H0l-6 6V5h-5ZM-6-4H6M-6 0H2';
+const lawyer = 'M-11-6H11V9H-11ZM-4-6v-4h8v4M-11-1L-2 2M2 2l9-3M-2 0H2V4H-2Z';
+const board = 'M-14-1Q-14-6 0-6T14-1V3Q14 8 0 8T-14 3ZM-14-1Q-14 4 0 4T14-1M-10-8v-3h5v2M5-9v-2h5v3M-3 11h6';
+const building = 'M-13-5L0-12 13-5ZM-12-2H12M-9-2V7M-3-2V7M3-2V7M9-2V7M-11 7H11M-14 10H14';
+---
+<figure class="nv-hearing" id={key}>
+  {(['wide', 'narrow'] as const).map(layout => {
+    const n = layout === 'narrow';
+    const w = n ? 320 : 560;
+    const h = dates ? 236 : (n ? 296 : 292);
+    const id = key + '-' + layout;
+    const unit = (w - 48) / 47;
+    const x = (month: number) => 24 + unit * month;
+    const a = n ? 53 : 79;
+    const b = n ? 157 : 262;
+    const c = n ? 265 : 476;
+    const lower = n ? 221 : 216;
+    return (
+      <div class:list={['scene', layout]}>
+        <svg xmlns="http://www.w3.org/2000/svg" width="100%" style="height:auto" role="img" viewBox={`0 0 ${w} ${h}`} aria-labelledby={`${id}-title ${id}-desc`} xml:lang={lang} data-layout={layout}>
+          <title id={id + '-title'}>{title}</title>
+          <desc id={id + '-desc'}>{description}</desc>
+          <rect x=".75" y=".75" width={w-1.5} height={h-1.5} rx="7" class="frame" />
+          <text x="16" y="27" class="heading">{title}</text>
+          <path d={`M16 40H${w-16}`} class="line" />
+          {dates ? (
+            <g>
+              {[0, 12, 24, 36].map(m => <text class="year" x={x(m+5.5)} y="64" text-anchor="middle">{2023 + m/12}</text>)}
+              <rect class="rose tint" x="24" y="73" width={12*unit} height="123" rx="3" />
+              {Array.from({ length: 48 }, (_, m) => (
+                <path d={`M${x(m)} 73v${m % 12 === 0 || m === 47 ? 14 : m % 3 === 0 ? 9 : 4}`} class="line" />
+              ))}
+              <g class="teal">
+                <path class="ink" d={mic} transform="translate(36 104) scale(.8)" />
+                <text x="54" y="109">{fr ? 'Question du 1er décembre' : 'December 1 question'}</text>
+                <path class="rail" d={`M24 128H${x(47)}`} />
+                <circle cx="24" cy="128" r="4.3" class="joint" />
+                <circle cx={x(47)} cy="128" r="4.3" class="joint" />
+              </g>
+              <g class="amber">
+                <path class="ink" d={speech} transform={`translate(${x(12)+11} 159) scale(.81)`} />
+                <text x={x(12)+29} y="163">{fr ? 'Réponse de Nvidia' : 'Nvidia’s statement'}</text>
+                <path class="rail" d={`M${x(12)} 182H${x(47)}`} />
+                <circle cx={x(12)} cy="182" r="4.3" class="joint" />
+                <circle cx={x(47)} cy="182" r="4.3" class="joint" />
+              </g>
+              <g class="rose">
+                <path d={`M24 151V184M${x(12)-9} 182H24M30 176l-6 6 6 6`} class="ink" stroke-dasharray="3 3" />
+                <path d={`M24 200v5H${x(12)}v-5`} class="ink" />
+              </g>
+              <text class="detail" x={x(6)} y="222" text-anchor="middle">{fr ? '12 mois' : '12 months'}</text>
+              <text class="detail" x={x(47)} y="222" text-anchor="end">{fr ? '1er déc. 2026' : 'Dec. 1, 2026'}</text>
+            </g>
+          ) : (
+            <g text-anchor="middle">
+              <g class="teal">
+                <path class="ink" d={`M${a+23} 74H${b-24}m-6-4 6 4-6 4M${b+23} 74H${c-24}m-6-4 6 4-6 4`} />
+                <path d={receiver} class="ink" transform={`translate(${(a+b)/2} 62) scale(.53)`} />
+              </g>
+              <g class="amber">
+                <path class="ink" d={`M${a+23} ${lower}H${b-24}m-6-4 6 4-6 4`} />
+                <path d={receiver} class="ink" transform={`translate(${(a+b)/2} ${lower-12}) scale(.53)`} />
+                <path class="ink" d={`M${b+23} ${lower}H${c-10}Q${c} ${lower} ${c} ${lower-10}V135m-4 6 4-6 4 6`} />
+                <path class="ink" stroke-dasharray="3 4" d={`M${a} ${lower-24}V${lower-35}Q${a} ${lower-45} ${a+10} ${lower-45}H${b-10}Q${b} ${lower-45} ${b} ${lower-35}V${lower-24}`} />
+              </g>
+              <text x={(a+b)/2} y={lower-64}>{fr ? 'Jay Clayton les présente' : 'Jay Clayton connects them'}</text>
+              <text class="detail" x={c} y={lower+39}>{fr ? 'Avis transmis' : 'Assurances'}</text>
+              <text class="detail" x={c} y={lower+55}>{fr ? 'au conseil' : 'to directors'}</text>
+              {[
+                {x:a,y:74,path:building,person:'JD Vance',role:fr?'Vice-président':'Vice president'},
+                {x:b,y:74,path:mic,person:'Jensen Huang',role:fr?'Transmet l’offre':'Relays offer'},
+                {x:c,y:74,path:board,person:fr?'Conseil':'Board',role:'Nvidia'},
+                {x:a,y:lower,path:speech,person:'Cliff Sims',role:fr?'Équipe Vance':'Vance staff'},
+                {x:b,y:lower,path:lawyer,person:'Patrick Gibbs',role:fr?'Avocat, Cooley':'Cooley lawyer'},
+              ].map(node => (
+                <g transform={`translate(${node.x} ${node.y})`} class={node.y===74?'teal':'amber'}>
+                  <circle r="19" class="tint" />
+                  <circle r="19" class="ink rim" />
+                  <path d={node.path} class="ink" />
+                  <text y="38">{node.person}</text>
+                  <text y="54" class="detail">{node.role}</text>
+                </g>
+              ))}
+            </g>
+          )}
+        </svg>
+      </div>
+    );
+  })}
+  <figcaption>{caption}{' '}{refs.map(ref => <a href={`#source-${ref}`} aria-label={`Source ${ref}`}>[{ref}]</a>)}</figcaption>
+</figure>
+
+<style>
+  @font-face {
+    font-family: 'NV35 Sans';
+    src: url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype');
+    font-weight: 400;
+    font-display: swap;
+  }
+  .nv-hearing { width: 100%; max-width: 560px; margin: 1.65rem auto; padding-bottom: .85rem; container-type: inline-size; }
+  .scene { width: 100%; line-height: 0; }
+  .narrow { display: none; }
+  svg { display: block; width: 100%; height: auto; font: 400 14px 'NV35 Sans', Arial, sans-serif; letter-spacing: normal; }
+  text { fill: var(--color-paper); }
+  .frame { fill: var(--color-surface); stroke: var(--color-line-strong); }
+  .heading { font-size: 17px; }
+  .detail { fill: var(--color-muted); font-size: 13px; }
+  .line { fill: none; stroke: var(--color-line-strong); }
+  .teal { color: var(--color-signal); }
+  .amber { color: var(--color-amber); }
+  .rose { color: var(--color-accent); }
+  .tint { fill: currentColor; fill-opacity: .095; }
+  .ink, .rail, .joint { stroke: currentColor; fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.3; }
+  .rail { stroke-width: 3; }
+  .joint { fill: var(--color-surface); stroke-width: 2; }
+  .rim { stroke-opacity: .5; stroke-width: .8; }
+  figcaption { margin-top: .6rem; color: var(--color-muted); font: 400 .75rem/1.5 var(--font-read); }
+  figcaption a { display: inline-block; margin-inline-end: .25rem; text-underline-offset: .18em; }
+  @container (max-width: 504px) {
+    .wide { display: none; }
+    .narrow { display: block; max-width: 320px; margin-inline: auto; }
+  }
+  @media print {
+    .wide { display: block; }
+    .narrow { display: none; }
+    .nv-hearing { break-inside: avoid; }
+  }
+</style>
