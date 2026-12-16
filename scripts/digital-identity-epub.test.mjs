@@ -77,6 +77,16 @@ test('digital identity edition contains eight investigations, introduction, conc
   }
 });
 
+test('recovery shortcuts and return links work offline in the fifth investigation', () => {
+  const second = readFileSync(join(SOURCE, 'EPUB/text/ch003.xhtml'), 'utf8');
+  assert.ok(second.includes('href="ch006.xhtml#c5-six-incidents-six-parcours-de-sortie"'));
+  const chapter = readFileSync(join(SOURCE, 'EPUB/text/ch006.xhtml'), 'utf8');
+  assert.ok(chapter.includes('href="#c5-réinitialiser-un-code-france-identité-bloqué"'));
+  assert.ok(chapter.includes('href="#c5-six-incidents-six-parcours-de-sortie"'));
+  assert.equal((chapter.match(/href="#recovery-steps"/gu) ?? []).length, 2);
+  assert.doesNotMatch(chapter, /article-lead-image|france-identite-recovery-clocks/u);
+});
+
 test('every internal digital identity EPUB file and fragment link resolves', () => {
   for (const path of textualFiles().filter((file) => /\.(?:ncx|opf|xhtml|xml)$/u.test(file))) {
     const markup = readFileSync(path, 'utf8');

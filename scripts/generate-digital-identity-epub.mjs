@@ -27,7 +27,7 @@ const TEXT_ROOT = join(EPUB_ROOT, 'text');
 const PUBLICATION_ROOT = join(ROOT, 'public/publications');
 const COVER_ART = join(ROOT, 'src/epub-assets/votre-identite-dans-un-telephone-cover-art.png');
 const SITE = 'https://l0g.fr';
-const MODIFIED = '2026-08-29T08:53:27Z';
+const MODIFIED = '2026-12-16T09:15:31Z';
 const BOOK_ID = 'urn:uuid:9f6ea653-c7b4-5f72-9a0f-6e47afc9a66d';
 const TITLE = 'Votre identité dans un téléphone';
 const SUBTITLE = 'France Identité, portefeuille européen et preuves de souveraineté';
@@ -163,6 +163,28 @@ function markdownBody(source) {
       /<EudiRequestAudit\s+lang="fr"\s+mode="embed"\s*\/>/gu,
       '> **Outil interactif.** [Qui demande quoi ?](/outils/qui-demande-quoi/) compare localement les catégories déclarées avec celles demandées et contrôle les champs minimaux du reçu. L’EPUB en conserve le contexte et les limites, sans embarquer de script.',
     );
+}
+
+function adaptArticleNavigation(article) {
+  function visit(node, inShortcuts = false) {
+    if (node.type !== 'element') return;
+    const shortcuts = inShortcuts || (node.tagName === 'nav' && node.properties.className?.includes('article-jumps'));
+    if (node.tagName === 'a' && node.properties.href?.includes('#')) {
+      const [path, fragment] = node.properties.href.split('#');
+      // sectionHeadings prefixes heading IDs with the destination article number.
+      // Return links to the navigation itself keep their original ID.
+      const target = path ? articles.find((item) => item.route === path) : shortcuts && article;
+      if (target && fragment) node.properties.href = `${path}#c${target.number}-${fragment}`;
+    }
+    for (const child of node.children) visit(child, shortcuts);
+  }
+
+  return (tree) => {
+    // The website's lead illustration is not part of the EPUB media manifest.
+    tree.children = tree.children.filter((node) =>
+      !(node.tagName === 'figure' && node.properties.className?.includes('article-lead-image')));
+    for (const child of tree.children) visit(child);
+  };
 }
 
 function protectInfographicFigures(markdown) {
@@ -309,7 +331,14 @@ async function generate() {
     const description = frontmatter(source, 'description');
     if (!canonicalTitle || !description) throw new Error(`${basename(sourcePath)}: title or description missing`);
     const protectedArticle = protectInfographicFigures(markdownBody(source));
-    const renderedHtml = String(await unified().use(remarkParse).use(remarkGfm).use(remarkRehype, { allowDangerousHtml: true }).use(rehypeRaw).use(rehypeStringify, { allowDangerousHtml: true }).process(protectedArticle.markdown));
+    const renderedHtml = String(await unified()
+      .use(remarkParse)
+      .use(remarkGfm)
+      .use(remarkRehype, { allowDangerousHtml: true })
+      .use(rehypeRaw)
+      .use(adaptArticleNavigation, article)
+      .use(rehypeStringify, { allowDangerousHtml: true })
+      .process(protectedArticle.markdown));
     const restoredHtml = protectedArticle.restore(renderedHtml);
     const figures = extractInfographics(restoredHtml, article.number, offset, MEDIA_ROOT);
     const disclosures = staticDisclosureHtml(figures.html);
