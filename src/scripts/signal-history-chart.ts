@@ -26,9 +26,8 @@ function svgElement<K extends keyof SVGElementTagNameMap>(name: K, attributes: R
 
 function formatDate(value: string | number) {
   return new Intl.DateTimeFormat(english ? 'en-GB' : 'fr-FR', {
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
+    dateStyle: 'medium',
+    timeStyle: 'short',
     timeZone: 'UTC',
   }).format(new Date(value));
 }
@@ -83,7 +82,8 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
   const allDates = series.flatMap((item) => item.points.map((point) => Date.parse(point.date))).filter(Number.isFinite);
   if (!allDates.length) return;
   const absoluteStart = Math.min(...allDates);
-  const absoluteEnd = Math.max(...allDates);
+  const until = Number(root.dataset.until);
+  const absoluteEnd = Number.isFinite(until) ? until : Math.max(...allDates);
   const keys = series.map(item => item.key);
   let { start, end, isolatedKey, activeWindow } = chartSelection(
     new URLSearchParams(location.search), keys, absoluteStart, absoluteEnd,
@@ -126,7 +126,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
   }
 
   function showTooltip(point: SignalChartPoint, item: SignalChartSeries, x: number, y: number) {
-    if (tooltipDate) tooltipDate.textContent = formatDate(point.date);
+    if (tooltipDate) tooltipDate.textContent = formatDate(point.date) + ' UTC';
     if (tooltipName) tooltipName.textContent = item.name;
     if (tooltipValue) tooltipValue.textContent = `${point.value}/100`;
     if (tooltipEvidence) tooltipEvidence.textContent = EVIDENCE_LABELS[point.evidence];
@@ -149,7 +149,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
       return;
     }
     chartSummary.textContent = frenchChartSummary(snapshot);
-    chartSubtitle.textContent = `Fenêtre du ${formatDate(start)} au ${formatDate(end)}. La comparaison prend le dernier point publié au plus tard au début de la période.`;
+    chartSubtitle.textContent = `Fenêtre du ${formatDate(start)} au ${formatDate(end)} UTC. La comparaison prend le dernier point publié au plus tard au début de la période.`;
   }
 
   function renderLegendState(moves: ReturnType<typeof buildSignalChartSnapshot>['moves']) {
@@ -180,7 +180,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
       if (!points.length) continue;
       const coordinates = points.map((point) => ({ point, x: xFor(point.date), y: yFor(point.value) }));
       const pathData = coordinates.map(({ point, x, y }, index) => {
-        const continuous = index > 0 && point.methodologyVersion === coordinates[index - 1].point.methodologyVersion;
+        const continuous = index > 0 && !point.breakBefore;
         return `${continuous ? 'L' : 'M'} ${x.toFixed(2)} ${y.toFixed(2)}`;
       }).join(' ');
 
@@ -200,7 +200,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
         const group = svgElement('g', { transform: `translate(${x} ${y})` });
         group.classList.add('chart-point');
         const title = svgElement('title');
-        title.textContent = `${item.name} · ${formatDate(point.date)} · ${point.value}/100 · ${EVIDENCE_LABELS[point.evidence]} · ${methodLabel(point.methodologyVersion)}`;
+        title.textContent = `${item.name} · ${formatDate(point.date)} UTC · ${point.value}/100 · ${EVIDENCE_LABELS[point.evidence]} · ${methodLabel(point.methodologyVersion)}`;
         group.append(title);
         if (point.evidence === 'current-snapshot') {
           group.append(svgElement('rect', {
@@ -231,7 +231,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
           stroke: 'transparent',
           tabindex: 0,
           role: 'button',
-          'aria-label': `${item.name}, ${formatDate(point.date)}, ${point.value} ${english ? 'out of' : 'sur'} 100, ${EVIDENCE_LABELS[point.evidence]}, ${methodLabel(point.methodologyVersion)}`,
+          'aria-label': `${item.name}, ${formatDate(point.date)} UTC, ${point.value} ${english ? 'out of' : 'sur'} 100, ${EVIDENCE_LABELS[point.evidence]}, ${methodLabel(point.methodologyVersion)}`,
         });
         hit.addEventListener('pointerenter', () => showTooltip(point, item, x, y));
         hit.addEventListener('pointerdown', (event) => {

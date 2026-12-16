@@ -1,7 +1,7 @@
 import test from 'node:test';
 import { nowComparison } from '../src/lib/now-comparison.ts';
 import assert from 'node:assert/strict';
-import { buildSignalChartSnapshot, directionForDelta, chartSelection, frenchChartSummary } from '../src/lib/signal-chart.ts';
+import { buildSignalChartSnapshot, compactChartPoints, directionForDelta, chartSelection, frenchChartSummary } from '../src/lib/signal-chart.ts';
 
 const point = (date, value) => ({
   date,
@@ -126,4 +126,41 @@ test('Maintenant choisit une comparaison disponible, datée et sans rupture de m
     assert.deepEqual(result.moves, []);
   }
   assert.equal(nowComparison([day, week], []).count, 0);
+});
+
+test('rolling windows select intraday baselines before drawing daily readings', () => {
+  const end = Date.parse('2026-12-16T13:19:50.556Z');
+  for (const days of [1, 7, 30]) {
+    const start = end - days * 86_400_000;
+    const at = (ms, value) => point(new Date(ms).toISOString(), value);
+    const points = [
+      at(start - 86_400_000, 54), at(start - 60_000, 50), at(start + 60_000, 48),
+      at(start + 100_000, 46), at(end, 47),
+    ];
+    const compact = compactChartPoints(points, end);
+    const snapshot = buildSignalChartSnapshot([{ key: 'energie', name: 'Énergie', color: '#fff', points: compact }], start, end);
+    assert.equal(snapshot.moves[0].baseline.date, points[1].date);
+    assert.equal(snapshot.moves[0].delta, -3);
+    assert.deepEqual(snapshot.series[0].visiblePoints.map(p => p.value), [50, 46, 47]);
+    assert.ok(!compact.includes(points[2]));
+    const shifted = compactChartPoints([...points, at(start, 49)], end);
+    assert.equal(buildSignalChartSnapshot([{ points: shifted }], start, end).moves[0].delta, -2);
+  }
+});
+
+test('a same-day methodology change cannot disappear between daily closing points', () => {
+  const start = Date.parse('2026-12-09T12:00:00Z');
+  const end = Date.parse('2026-12-16T12:00:00Z');
+  const points = compactChartPoints([
+    point('2026-12-09T11:00:00Z', 50),
+    { ...point('2026-12-10T09:00:00Z', 48), methodologyVersion: null },
+    point('2026-12-10T12:00:00Z', 49), point('2026-12-10T15:00:00Z', 51),
+    point('2026-12-16T12:00:00Z', 47),
+  ], end);
+  const snapshot = buildSignalChartSnapshot([{ points }], start, end);
+  assert.equal(snapshot.moves[0].delta, null);
+  const drawn = snapshot.series[0].visiblePoints;
+  assert.deepEqual(drawn.map(p => p.value), [50, 51, 47]);
+  assert.equal(drawn[1].breakBefore, true);
+  assert.ok(!drawn[2].breakBefore);
 });

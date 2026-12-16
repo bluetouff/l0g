@@ -6,7 +6,7 @@ import { englishSeries } from '../lib/signal-series-en.ts';
 import TrustBar from '../components/TrustBar.astro';
 import SignalHistoryChart from '../components/SignalHistoryChart.astro';
 import { buildSignalHistorySurface } from '../lib/signal-history.ts';
-import type { SignalChartSeries } from '../lib/signal-chart.ts';
+import { compactChartPoints, type SignalChartSeries } from '../lib/signal-chart.ts';
 
 interface Props { english?: boolean; }
 const { english = false } = Astro.props;
@@ -29,27 +29,20 @@ const dashPatterns: Record<string, string | undefined> = {
   energie: '12 4 2 4',
   debt: '6 3',
 };
-const dailySeries = instruments.map((series) => {
-  const byDay = new Map<string, (typeof history.observations)[number]>();
-  for (const observation of history.observations
-    .filter((item) => item.instrument === series.key && typeof item.value === 'number')
-    .sort((left, right) => left.seriesDate.localeCompare(right.seriesDate))) {
-    byDay.set(observation.seriesDate.slice(0, 10), observation);
-  }
-  return { series, observations: [...byDay.values()] };
-});
-const chartSeries: SignalChartSeries[] = dailySeries.map(({ series, observations }) => ({
-    key: series.key,
-    name: series.shortName,
-    color: colors[series.key],
-    dashPattern: dashPatterns[series.key],
-    points: observations.map((item) => ({
+const end = Date.parse(history.coverage.lastSeriesDate ?? '');
+const chartSeries: SignalChartSeries[] = instruments.map((series) => ({
+  key: series.key,
+  name: series.shortName,
+  color: colors[series.key],
+  dashPattern: dashPatterns[series.key],
+  points: compactChartPoints(history.observations.flatMap((item) =>
+    item.instrument === series.key && item.value != null ? [{
       date: item.seriesDate,
-      value: item.value as number,
+      value: item.value,
       evidence: item.evidenceTier,
       methodologyVersion: item.methodologyVersion,
-    })),
-  }));
+    }] : []), end),
+}));
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const trustItems = english ? [
   { label: 'append-only archive', href: '/en/black-box/' },
@@ -104,11 +97,11 @@ const jsonLd = {
 
     <section aria-labelledby="history-chart-title">
       <h2 id="history-chart-title" class="sr-only">{t('Variations comparées', 'Changes over the selected period')}</h2>
-      <SignalHistoryChart series={chartSeries} english={english} instruments={instruments} />
+      <SignalHistoryChart until={end} series={chartSeries} english={english} instruments={instruments} />
       <p class="chart-caption">
         {english
-          ? 'Scores run from 0 to 100. The chart uses the last available reading for each UTC day. Lines connect published readings. Gaps in the data can hide changes between observations.'
-          : 'Échelle de 0 à 100. Le graphique retient la dernière valeur publiée de chaque jour UTC. Les traits relient les points disponibles. Des dates manquantes peuvent masquer des variations.'}
+          ? 'Scores run from 0 to 100. The starting point is the last reading at or before the exact start time. The line then shows the last reading of each UTC day. Lines connect published readings. Gaps in the data can hide changes between observations.'
+          : 'Échelle de 0 à 100. La courbe part du dernier relevé disponible à l’heure de début de la période. Elle retient ensuite le dernier relevé de chaque jour UTC. Les traits relient les points disponibles. Des dates manquantes peuvent masquer des variations.'}
       </p>
     </section>
 

@@ -5,6 +5,7 @@ export type SignalChartPoint = {
   value: number;
   evidence: 'attested-archive' | 'operational-archive' | 'current-snapshot';
   methodologyVersion: string | null;
+  breakBefore?: boolean;
 };
 
 export type SignalChartSeries = {
@@ -38,6 +39,22 @@ function sortedNumericPoints(points: SignalChartPoint[]) {
     .filter((point) => Number.isFinite(point.value) && Number.isFinite(Date.parse(point.date)))
     .sort((left, right) => Date.parse(left.date) - Date.parse(right.date));
 }
+
+/** Keep exact rolling baselines and changes of method before sampling the chart by UTC day. */
+export function compactChartPoints(points: SignalChartPoint[], end: number) {
+  const sorted = sortedNumericPoints(points);
+  const cutoffs = [1, 7, 30].map(days => end - days * SIGNAL_CHART_DAY_MS);
+  return sorted.filter((point, index) => {
+    const next = sorted[index + 1];
+    if (!index || !next || point.date.slice(0, 10) !== next.date.slice(0, 10)) return true;
+    if (point.methodologyVersion !== sorted[index - 1].methodologyVersion || point.date === next.date) return true;
+    const time = Date.parse(point.date);
+    // Custom date ranges start at midnight UTC.
+    return time % SIGNAL_CHART_DAY_MS === 0 ||
+      cutoffs.some(cutoff => time <= cutoff && Date.parse(next.date) > cutoff);
+  });
+}
+
 export function directionForDelta(delta: number | null): SignalChartMove['direction'] {
   if (delta == null || !Number.isFinite(delta)) return 'missing';
   if (delta > 0.5) return 'up';
@@ -56,15 +73,29 @@ export function buildSignalChartSnapshot(
 
   const visibleSeries = series.map((item) => {
     const points = sortedNumericPoints(item.points).filter((point) => Date.parse(point.date) <= safeEnd);
-    const baseline = points.filter((point) => Date.parse(point.date) <= safeStart).at(-1) ?? null;
+    // Risk Diff uses the first archive record when timestamps tie.
+    const lastDate = points.filter(point => Date.parse(point.date) <= safeStart).at(-1)?.date;
+    const baseline = points.find(point => point.date === lastDate) ?? null;
     const inWindow = points.filter((point) => {
       const time = Date.parse(point.date);
       return time > safeStart && time <= safeEnd;
     });
-    const latest = inWindow.at(-1) ?? null;
-    const visiblePoints = baseline ? [baseline, ...inWindow] : inWindow;
-    const sameMethod = baseline && latest && visiblePoints.every(
-      (point) => point.methodologyVersion === baseline.methodologyVersion,
+    const latestDate = inWindow.at(-1)?.date;
+    const latest = inWindow.find(point => point.date === latestDate) ?? null;
+    // Sampling affects drawing only. A change and reversal on the same day still invalidates the delta.
+    const daily = new Map<string, SignalChartPoint>();
+    let previous = baseline;
+    for (const point of inWindow) {
+      const day = point.date.slice(0, 10);
+      const earlier = daily.get(day);
+      const reading = earlier?.date === point.date ? earlier : point;
+      const changed = previous && point.methodologyVersion !== previous.methodologyVersion;
+      daily.set(day, changed || earlier?.breakBefore ? { ...reading, breakBefore: true } : reading);
+      previous = point;
+    }
+    const visiblePoints = baseline ? [baseline, ...daily.values()] : [...daily.values()];
+    const sameMethod = baseline && latest && points.every(
+      (point) => Date.parse(point.date) < Date.parse(baseline.date) || point.methodologyVersion === baseline.methodologyVersion,
     );
     const delta = baseline && latest && sameMethod ? latest.value - baseline.value : null;
     moves.push({
@@ -123,7 +154,7 @@ export function englishChartSummary(snapshot: SignalChartSnapshot) {
 }
 
 export function englishChartPeriod(start: number, end: number) {
-  const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
+  const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' });
   return `${date.format(start)} to ${date.format(end)} (UTC). We compare the latest reading with the last one published at or before the start of the period.`;
 }
 
