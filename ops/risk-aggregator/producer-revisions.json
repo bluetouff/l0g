@@ -11,7 +11,7 @@
     },
     "yen": {
       "repository": "https://github.com/bluetouff/carry-yen-monitor",
-      "revision": "262f84446c1b6b486813e30334b6af7d7e403f27"
+      "revision": "3996867708828df777a264aed9bbd1ef21544150"
     },
     "energie": {
       "repository": "https://github.com/bluetouff/energie-stress-monitor",

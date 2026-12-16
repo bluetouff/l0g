@@ -77,14 +77,14 @@ const methods: Record<string, EnglishMethod> = {
       'The score measures the risk of investors unwinding their positions. The future exchange rate remains an open question.',
     ],
     sources: [
-      ['CFTC · Commitments of Traders', 'Net speculative positions in yen futures.', 'Weekly', 'A few days'],
+      ['CFTC · Commitments of Traders', 'Net non-commercial positions in CME yen futures (Legacy). TFF positions are shown separately.', 'Wednesday and Friday at 3:30 pm New York time since December 16, 2026', 'Monday and Wednesday positions respectively, subject to calendar exceptions'],
       ['ECB reference exchange rates', 'Daily USD/JPY cross rate derived from official reference rates.', 'Daily', 'On business days'],
       ['FRED · Federal Reserve policy rate', 'The US rate used to calculate the interest rate gap.', 'After Fed decisions', 'Short delay'],
       ['Bank of Japan policy rate setting', 'We update the Japanese rate in the configuration after each Bank of Japan decision.', 'After Bank of Japan decisions', 'Manual update'],
     ],
     calculation: [
       'The system creates a snapshot from public data and retains the last known reading if a source goes offline.',
-      'When the CFTC lists both standard and micro yen contracts, only the standard contract enters the calculation. This avoids counting positions twice.',
+      'The calculation uses every report over the last 170 calendar weeks for the standard CME yen contract 097741. It excludes the micro contract.',
       'The score combines the concentration of short positions, recent yen appreciation and the narrowing of the gap between Fed and Bank of Japan policy rates.',
       'The browser reads a snapshot from the same site. The server handles requests to data providers.',
     ],

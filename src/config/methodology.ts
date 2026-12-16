@@ -150,7 +150,8 @@ export const methodologyPages: MethodologyPage[] = [
       "Les fonds sont-ils encore massivement vendeurs de yen, et le risque de débouclage violent augmente-t-il ?",
     dashboardUrl: 'https://yct.l0g.fr',
     repoUrl: 'https://github.com/bluetouff/carry-yen-monitor',
-    updated: methodologyUpdated,
+    updated: '16 décembre 2026',
+    updatedIso: '2026-12-16',
     quickRead: [
       "Le carry trade gagne quand le différentiel de taux reste large et que le yen ne se renforce pas.",
       "Le risque monte quand les positions vendeuses sont encombrées, que le yen remonte et que le différentiel de taux se compresse.",
@@ -159,10 +160,10 @@ export const methodologyPages: MethodologyPage[] = [
     sources: [
       {
         name: 'CFTC · Commitments of Traders',
-        role: 'Positionnement spéculatif net sur les futures yen.',
-        cadence: 'Hebdomadaire',
-        delay: 'Publication avec quelques jours de décalage',
-        url: 'https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm',
+        role: 'Positions nettes non commerciales sur le contrat yen du CME (Legacy). Le rapport TFF est présenté séparément.',
+        cadence: 'Mercredi et vendredi à 15 h 30 à New York depuis le 16 décembre 2026',
+        delay: 'Positions du lundi et du mercredi respectivement, sauf exceptions au calendrier',
+        url: 'https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm',
       },
       {
         name: 'BCE · taux de change de référence',
@@ -188,7 +189,7 @@ export const methodologyPages: MethodologyPage[] = [
     ],
     calculation: [
       "Le builder régénère un snapshot statique depuis les sources publiques et conserve la dernière valeur connue si une source tombe.",
-      "Le contrat yen standard est conservé lorsque les données CFTC renvoient aussi un micro-contrat, afin d'éviter un double comptage.",
+      "Le calcul retient tous les relevés des 170 dernières semaines sur le contrat yen standard 097741 du CME. Il exclut le micro-contrat.",
       "Le score combine trois composantes : encombrement des shorts, appréciation récente du yen et compression du différentiel Fed-BoJ.",
       "Le navigateur ne contacte pas les fournisseurs : il lit le fichier de snapshot servi en same-origin.",
     ],

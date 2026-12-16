@@ -34,8 +34,8 @@ const copy: Record<string, CardCopy> = {
   'yen-carry': {
     sub: 'Yen carry trade',
     question: 'How vulnerable are speculative positions in the yen to a sudden reversal?',
-    sources: ['CFTC Commitments of Traders (weekly)', 'ECB', 'FRED'],
-    cadence: 'Static snapshot with weekly position data',
+    sources: ['CFTC Commitments of Traders', 'ECB', 'FRED'],
+    cadence: 'CFTC positions on Wednesdays and Fridays, subject to schedule changes',
     stack: 'Static snapshots · MIT licence',
   },
   energie: {

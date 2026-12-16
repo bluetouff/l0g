@@ -127,6 +127,37 @@ function auditEnergy(energy, item, newer, now, errors, warnings) {
   }
 }
 
+function auditYen(data, status, now, errors, warnings) {
+  const age = ageHours(status?.checked_at, now);
+  if (status?.status !== 'ok' || age == null || age < -5 / 60 || age > 8) {
+    errors.push('yen: contrôle YCT dégradé, absent ou périmé');
+  }
+  if (!iso(data?.generated) || iso(data.generated) !== iso(status?.last_successful_publication_at)) {
+    errors.push('yen: publication et contrôle YCT désynchronisés');
+  }
+  const day = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+    && iso(value + 'T00:00:00Z')?.slice(0, 10) === value;
+  for (const key of ['cot', 'tff']) {
+    const meta = status?.sources?.[key];
+    const latest = Array.isArray(data?.[key]) ? data[key].at(-1)?.d : null;
+    if (meta?.status !== 'fresh' || !day(latest) || latest !== data?.data_as_of?.[key]
+      || latest !== meta.data_as_of || latest !== data?.data_as_of?.cot
+      || !day(meta.expected_as_of) || !day(meta.released_as_of)
+      || ![meta.expected_as_of, meta.released_as_of].includes(latest)
+      || meta.expected_as_of > meta.released_as_of || meta.released_as_of > now.slice(0, 10)) {
+      errors.push(`yen: relevé CFTC ${key} absent, hors calendrier ou non concordant`);
+    }
+  }
+  const end = status?.sources?.cot?.calendar_valid_through;
+  if (!day(end) || end !== status?.sources?.tff?.calendar_valid_through) {
+    errors.push('yen: couverture du calendrier CFTC absente ou incohérente');
+  } else {
+    const days = (Date.parse(end) - Date.parse(now)) / 86_400_000;
+    if (days < 14) errors.push('yen: renouveler le calendrier CFTC sous 14 jours ou échéance dépassée');
+    else if (days < 45) warnings.push('yen: renouveler le calendrier CFTC sous 45 jours');
+  }
+}
+
 export function auditRiskFlow(input, now = new Date().toISOString()) {
   const errors = [];
   const warnings = [];
@@ -246,6 +277,7 @@ export function auditRiskFlow(input, now = new Date().toISOString()) {
     }
   }
 
+  auditYen(input.yen, input.yenStatus, now, errors, warnings);
   auditEnergy(input.energy, byKey.get('energie'), producerPublishedAfterAttempt.has('energie'), now, errors, warnings);
 
   const confluence = input.confluence || {};

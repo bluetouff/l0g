@@ -23,6 +23,10 @@ const indices = ['us', 'eu', 'yen', 'energie', 'debt'].map((key) => ({
 }));
 
 function fixture() {
+  const cftc = {
+    status: 'fresh', data_as_of: '2026-07-14', expected_as_of: '2026-07-14',
+    released_as_of: '2026-07-14', calendar_valid_through: '2026-12-31',
+  };
   const current = Object.fromEntries(indices.map((item) => [item.key, {
     instrument: item.key,
     value: item.value,
@@ -38,7 +42,14 @@ function fixture() {
   return {
     aggregate: { version: '2', status: 'degraded', generated: now, software: { revision: 'abc123', revisionStatus: 'reported', sourceSha256: 'a'.repeat(64) }, indices: indices.map((item) => ({ ...item })) },
     eu: { generated_at: generated.eu, global_score: 41.2 },
-    yen: { generated: generated.yen },
+    yen: {
+      generated: generated.yen, cot: [{ d: cftc.data_as_of }], tff: [{ d: cftc.data_as_of }],
+      data_as_of: { cot: cftc.data_as_of, tff: cftc.data_as_of },
+    },
+    yenStatus: {
+      status: 'ok', checked_at: now, last_successful_publication_at: generated.yen,
+      sources: { cot: { ...cftc }, tff: { ...cftc } },
+    },
     energy: { generated: generated.energie, composite: { score: 42.1 }, series: {
       brent: { label: 'Brent', date: '2026-07-13', tip_source: 'eia', source_data_policy: 'official-unfiltered-v1' },
       wti: { label: 'WTI', date: '2026-07-13', tip_source: 'eia', source_data_policy: 'official-unfiltered-v1' },
@@ -353,10 +364,37 @@ test('une republication antidatée fait échouer le moniteur même si backtestUs
   assert.equal(auditRiskFlow(input, now).ok, false);
 });
 
+test('YCT : le dernier bon fichier ne masque ni panne, ni décalage entre les deux séries CFTC', () => {
+  for (const change of [
+    input => { input.yenStatus.status = 'degraded'; },
+    input => { input.yenStatus.checked_at = '2026-07-17T01:00:00Z'; },
+    input => { input.yenStatus.last_successful_publication_at = now; },
+    input => { input.yenStatus.sources.cot.status = 'failed'; },
+    input => { input.yenStatus.sources.tff.expected_as_of = '2026-07-15'; },
+    input => { input.yen.tff[0].d = '2026-07-07'; },
+    input => { input.yen.data_as_of.cot = '2026-07-07'; },
+    input => { delete input.yenStatus; },
+  ]) {
+    const input = fixture();
+    change(input);
+    assert.ok(auditRiskFlow(input, now).errors.some(error => error.startsWith('yen:')));
+  }
+});
+
+test('YCT : avertir avant expiration du calendrier et déclencher une alerte à deux semaines', () => {
+  const input = fixture();
+  for (const meta of Object.values(input.yenStatus.sources)) meta.calendar_valid_through = '2026-08-20';
+  const early = auditRiskFlow(input, now);
+  assert.ok(early.ok && early.warnings.some(warning => warning.includes('45 jours')));
+  for (const meta of Object.values(input.yenStatus.sources)) meta.calendar_valid_through = '2026-07-30';
+  assert.ok(auditRiskFlow(input, now).errors.some(error => error.includes('14 jours')));
+});
+
 test('une publication inchangée reste saine après un contrôle producteur récent', () => {
   const input = fixture();
   const yen = input.aggregate.indices.find((item) => item.key === 'yen');
   input.yen.generated = '2026-07-17T04:17:33Z';
+  input.yenStatus.last_successful_publication_at = input.yen.generated;
   yen.sourceUpdatedAt = input.yen.generated;
   yen.sourceCheckedAt = '2026-07-18T09:55:00Z';
   yen.timelinessStatus = 'fresh';
@@ -381,6 +419,7 @@ test('un échec explique sa cause dans le résumé GitHub et dans une annotation
 test('un snapshot publié après la tentative est une course visible et non une rupture', () => {
   const input = fixture();
   input.yen.generated = '2026-07-18T10:00:03Z';
+  input.yenStatus.last_successful_publication_at = input.yen.generated;
   const report = auditRiskFlow(input, now);
   assert.equal(report.ok, true);
   assert.ok(report.warnings.some((warning) => warning.includes('publié après la tentative')));

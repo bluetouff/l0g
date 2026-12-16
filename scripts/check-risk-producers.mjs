@@ -43,14 +43,14 @@ async function publish(report) {
 }
 
 try {
-  const [aggregate, eu, yen, energy, debt, confluence, rawText, canonicalHistory, currentSignals] = await Promise.all([
-    get(URLS.aggregate), get(URLS.eu), get(URLS.yen), get(URLS.energy), get(URLS.debt),
+  const [aggregate, eu, yen, yenStatus, energy, debt, confluence, rawText, canonicalHistory, currentSignals] = await Promise.all([
+    get(URLS.aggregate), get(URLS.eu), get(URLS.yen), get(new URL('status.json', URLS.yen)), get(URLS.energy), get(URLS.debt),
     get(URLS.confluence),
     get(URLS.rawHistory, 'ndjson'), get(URLS.canonicalHistory), get(URLS.currentSignals),
   ]);
   const lines = rawText.split('\n').filter(Boolean);
   const rawLast = lines.length ? JSON.parse(lines.at(-1)) : null;
-  const report = auditRiskFlow({ aggregate, eu, yen, energy, debt, confluence, rawLast, canonicalHistory, currentSignals });
+  const report = auditRiskFlow({ aggregate, eu, yen, yenStatus, energy, debt, confluence, rawLast, canonicalHistory, currentSignals });
   await publish(report);
   if (!report.ok) process.exitCode = 1;
 } catch (error) {
