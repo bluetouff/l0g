@@ -1,5 +1,5 @@
 import {
-  buildSignalChartSnapshot, englishChartSummary, englishChartPeriod,
+  buildSignalChartSnapshot, chartSelection, frenchChartSummary, englishChartSummary, englishChartPeriod,
   SIGNAL_CHART_DAY_MS,
   type SignalChartPoint,
   type SignalChartSeries,
@@ -46,10 +46,6 @@ function methodLabel(version: string | null) {
   return version ? `méthode v${version}` : 'méthode non versionnée';
 }
 
-function plural(count: number, singular: string, pluralForm: string) {
-  return `${count} ${count === 1 ? singular : pluralForm}`;
-}
-
 document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((root) => {
   if (root.dataset.ready === 'true') return;
   const dataNode = root.querySelector<HTMLElement>('[data-chart-data]');
@@ -88,14 +84,30 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
   if (!allDates.length) return;
   const absoluteStart = Math.min(...allDates);
   const absoluteEnd = Math.max(...allDates);
-  let start = absoluteEnd - 7 * SIGNAL_CHART_DAY_MS;
-  let end = absoluteEnd;
-  let isolatedKey: string | null = null;
-  let activeWindow = '7';
+  const keys = series.map(item => item.key);
+  let { start, end, isolatedKey, activeWindow } = chartSelection(
+    new URLSearchParams(location.search), keys, absoluteStart, absoluteEnd,
+  );
+
+  function saveSelection() {
+    const url = new URL(location.href);
+    url.searchParams.set('window', activeWindow);
+    if (isolatedKey) url.searchParams.set('signal', isolatedKey);
+    else url.searchParams.delete('signal');
+    if (activeWindow === 'free') {
+      url.searchParams.set('from', new Date(start).toISOString().slice(0, 10));
+      url.searchParams.set('to', new Date(end).toISOString().slice(0, 10));
+    } else {
+      url.searchParams.delete('from');
+      url.searchParams.delete('to');
+    }
+    // Keep the chart usable if browser policy disables URL updates.
+    try { history.replaceState(history.state, '', url); } catch { /* selection remains local */ }
+  }
 
   startInput.min = new Date(absoluteStart).toISOString().slice(0, 10);
   startInput.max = new Date(absoluteEnd).toISOString().slice(0, 10);
-  startInput.value = new Date(start).toISOString().slice(0, 10);
+  startInput.value = new Date(Math.max(start, absoluteStart)).toISOString().slice(0, 10);
   endInput.min = startInput.min;
   endInput.max = startInput.max;
   endInput.value = new Date(end).toISOString().slice(0, 10);
@@ -136,16 +148,7 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
       chartSubtitle.textContent = englishChartPeriod(start, end);
       return;
     }
-    const strongest = snapshot.strongest;
-    const missing = snapshot.counts.missing
-      ? ` ${plural(snapshot.counts.missing, 'comparaison manque', 'comparaisons manquent')} faute de point de référence.`
-      : '';
-    const strongestText = strongest?.delta != null
-      ? ` Plus fort mouvement : ${strongest.name}, ${strongest.delta > 0 ? '+' : ''}${strongest.delta.toFixed(1).replace('.0', '')} points.`
-      : '';
-    const windowLabel = activeWindow === '1' ? 'Depuis 24 heures' : activeWindow === '7'
-      ? 'Depuis sept jours' : activeWindow === '30' ? 'Depuis trente jours' : `Du ${formatDate(start)} au ${formatDate(end)}`;
-    chartSummary.textContent = `${windowLabel} : ${plural(snapshot.counts.up, 'score monte', 'scores montent')}, ${plural(snapshot.counts.down, 'baisse', 'baissent')}, ${plural(snapshot.counts.flat, 'reste stable', 'restent stables')}.${strongestText}${missing}`;
+    chartSummary.textContent = frenchChartSummary(snapshot);
     chartSubtitle.textContent = `Fenêtre du ${formatDate(start)} au ${formatDate(end)}. La comparaison prend le dernier point publié au plus tard au début de la période.`;
   }
 
@@ -154,10 +157,11 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
       const selected = isolatedKey === button.dataset.seriesToggle;
       button.setAttribute('aria-pressed', String(selected));
       button.classList.toggle('is-selected', selected);
+      if (!button.querySelector('[data-series-score]')) return;
       const move = moves.find(item => item.key === button.dataset.seriesToggle);
       const unavailable = english ? 'n/a' : 'n/d';
       const delta = move?.delta;
-      button.querySelector('[data-series-score]')!.textContent = String(move?.latest?.value ?? unavailable);
+      button.querySelector('[data-series-score]')!.textContent = (move?.baseline?.value ?? unavailable) + ' → ' + (move?.latest?.value ?? unavailable);
       button.querySelector('[data-series-delta]')!.textContent = delta == null
         ? unavailable : (delta > 0 ? '+' : '') + String(delta);
     });
@@ -242,9 +246,16 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
     }
     renderSummary(snapshot);
     renderLegendState(snapshot.moves);
+    root.querySelectorAll<HTMLElement>('[data-series-links]').forEach(links => {
+      links.hidden = links.dataset.seriesLinks !== isolatedKey;
+    });
   }
 
   root.querySelectorAll<HTMLButtonElement>('[data-window]').forEach((button) => {
+    const current = button.dataset.window === activeWindow;
+    button.classList.toggle('is-active', current);
+    button.setAttribute('aria-pressed', String(current));
+    freeRange.hidden = activeWindow !== 'free';
     button.addEventListener('click', () => {
       const days = button.dataset.window;
       activeWindow = days || '7';
@@ -257,9 +268,10 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
       freeRange.hidden = !isFree;
       if (!isFree) {
         end = absoluteEnd;
-        start = Math.max(absoluteStart, end - Number(days) * SIGNAL_CHART_DAY_MS);
-        startInput.value = new Date(start).toISOString().slice(0, 10);
+        start = end - Number(days) * SIGNAL_CHART_DAY_MS;
+        startInput.value = new Date(Math.max(start, absoluteStart)).toISOString().slice(0, 10);
         endInput.value = new Date(end).toISOString().slice(0, 10);
+        saveSelection();
         renderChart();
       }
     });
@@ -268,20 +280,23 @@ document.querySelectorAll<HTMLElement>('[data-signal-history-chart]').forEach((r
   root.querySelector<HTMLButtonElement>('[data-range-apply]')?.addEventListener('click', () => {
     const parsedStart = Date.parse(`${startInput.value}T00:00:00Z`);
     const parsedEnd = Date.parse(`${endInput.value}T23:59:59.999Z`);
+    startInput.setCustomValidity('');
+    if (!startInput.reportValidity() || !endInput.reportValidity()) return;
     if (!Number.isFinite(parsedStart) || !Number.isFinite(parsedEnd) || parsedStart > parsedEnd) {
       startInput.setCustomValidity(english ? 'Choose a start date no later than the end date.' : 'La date de début doit précéder la date de fin.');
       startInput.reportValidity();
       return;
     }
-    startInput.setCustomValidity('');
     start = Math.max(absoluteStart, parsedStart);
     end = Math.min(absoluteEnd, parsedEnd);
+    saveSelection();
     renderChart();
   });
 
   root.querySelectorAll<HTMLButtonElement>('[data-series-toggle]').forEach((button) => {
     button.addEventListener('click', () => {
       isolatedKey = isolatedKey === button.dataset.seriesToggle ? null : button.dataset.seriesToggle || null;
+      saveSelection();
       renderChart();
     });
   });

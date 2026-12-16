@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import LibraryHeading from '../components/LibraryHeading.astro';
+import GlossaryFocus from '../components/GlossaryFocus.astro';
 import GlossaryIndexEntry from '../components/GlossaryIndexEntry.astro';
 
 import {
@@ -60,6 +61,7 @@ const glossaryJsonLd = JSON.stringify(glossaryLd).replace(/</g, '\\u003c');
 ---
 
 <BaseLayout
+  sidebar={false}
   title="Glossaire"
   description="Atlas de l'opacité financière : glossaire l0g, concepts voisins, articles, guides, sources primaires, datasets et signaux de risque reliés."
   alternateLinks={[
@@ -69,20 +71,9 @@ const glossaryJsonLd = JSON.stringify(glossaryLd).replace(/</g, '\\u003c');
   ]}
 >
   <script type="application/ld+json" is:inline set:html={glossaryJsonLd} />
-  <PageHero
-    index="03"
-    kicker="atlas du glossaire"
-    title="Glossaire économique"
-    highlight="et financier."
-    description="Des définitions courtes pour s’orienter, des fiches documentées pour approfondir les mécanismes."
-    glyph="retrieve"
-    accent="var(--color-topic-blue)"
-    stats={[
-      { value: total, label: 'entrées' },
-      { value: glossaryReferenceEntries.length, label: 'fiches de référence' },
-    ]}
-  />
-
+  <LibraryHeading title="Glossaire" kicker={`Bibliothèque · ${total} définitions`}>
+    <a class="gloss-jump" href="#definitions">Toutes les définitions ↓</a>
+  </LibraryHeading>
 
   <div class="gloss-tools" data-pagefind-ignore>
     <div class="gloss-search">
@@ -93,7 +84,7 @@ const glossaryJsonLd = JSON.stringify(glossaryLd).replace(/</g, '\\u003c');
         inputmode="search"
         autocomplete="off"
         spellcheck="false"
-        placeholder="filtrer : sigle, terme, définition…"
+        placeholder="Filtrer par sigle, terme ou notion liée…"
         aria-label="Filtrer le glossaire"
       />
       <kbd class="gloss-kbd" aria-hidden="true">/</kbd>
@@ -109,8 +100,9 @@ const glossaryJsonLd = JSON.stringify(glossaryLd).replace(/</g, '\\u003c');
     </nav>
   </div>
 
+  <GlossaryFocus lang="fr" />
   <details class="gloss-explore" id="gloss-explore">
-    <summary>Fiches documentées et concepts reliés <span aria-hidden="true">↗</span></summary>
+    <summary>{glossaryReferenceEntries.length} fiches de référence et concepts reliés <span aria-hidden="true">↗</span></summary>
     <p class="explore-note">Les fiches de référence ont fait l’objet d’une validation éditoriale. Les notions candidates et leurs relations restent consultables dans le graphe.</p>
   {glossaryReferenceEntries.length > 0 && (
     <nav class="atlas-panel reference-panel mt-8" aria-labelledby="reference-list-title">
@@ -189,12 +181,13 @@ const glossaryJsonLd = JSON.stringify(glossaryLd).replace(/</g, '\\u003c');
   <p id="gloss-empty" class="gloss-empty" hidden>Aucune entrée pour ce filtre.</p>
 
   <style>
+    .gloss-jump:focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
     .gloss-tools {
       position: sticky;
       top: 0;
       z-index: 20;
       padding: 0.7rem 0 0.75rem;
-      margin-top: 1.75rem;
+      margin-top: 0;
       background: color-mix(in srgb, var(--color-ink) 90%, transparent);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--color-line);
@@ -237,16 +230,17 @@ const glossaryJsonLd = JSON.stringify(glossaryLd).replace(/</g, '\\u003c');
       border-color: color-mix(in srgb, var(--c) 60%, transparent);
       background: color-mix(in srgb, var(--c) 10%, transparent);
     }
-    .gloss-chip.is-empty { opacity: 0.3; pointer-events: none; }
+    .gloss-chip.is-empty { display:none; }
     .gloss-chip-n { font-size: 0.66rem; color: color-mix(in srgb, var(--c) 75%, var(--color-muted)); }
 
-    .gloss-sec { scroll-margin-top: 6rem; }
+    .gloss-jump { display:inline-flex; align-items:center; min-height:44px; color:var(--color-signal); font:500 .84rem var(--font-mono); }
+    .gloss-sec, #definitions, .glossary-index :global(.gentry) { scroll-margin-top: 9rem; }
     .gloss-sec-n { font-size: 0.7rem; color: var(--color-muted); margin-left: 0.45rem; letter-spacing: normal; }
 
     .glossary-index {
       display: grid;
       gap: 0.4rem;
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
       list-style: none;
       margin: 0;
       padding: 0;
@@ -436,8 +430,9 @@ const glossaryJsonLd = JSON.stringify(glossaryLd).replace(/</g, '\\u003c');
       }
     }
 
-    .gloss-heading { display:flex; align-items:baseline; justify-content:space-between; gap:1rem; margin:1.5rem 0 .5rem; }
+    .gloss-heading { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:1rem; margin:1.5rem 0 .5rem; }
     .gloss-heading h2 { color:var(--color-paper); font:450 1rem/1.5 var(--font-display); }
+    @media(max-height:500px) { .gloss-tools { position:static; } }
     .gloss-heading p { color:var(--color-muted); font:400 .75rem var(--font-read); }
     .gloss-explore { margin-top:1rem; border-block:1px solid var(--color-line); font-family:var(--font-read); }
     .gloss-explore > summary { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:.85rem 0; min-height:44px; color:var(--color-muted); cursor:pointer; font-size:.82rem; }
@@ -445,8 +440,8 @@ const glossaryJsonLd = JSON.stringify(glossaryLd).replace(/</g, '\\u003c');
     .explore-note { max-width:65ch; color:var(--color-muted); font:400 .8rem/1.7 var(--font-read); margin:.5rem 0 1rem; }
     .atlas-node p,.atlas-node-title small { font-family:var(--font-read); }
     .gloss-chips { flex-wrap:nowrap; overflow-x:auto; padding-bottom:.35rem; scrollbar-width:thin; }
-    .gloss-chip { flex:none; min-height:36px; font:400 .75rem var(--font-read); letter-spacing:0; text-transform:none; }
-    .glossary-index :global(.gentry) { border-width:0 0 1px; border-radius:0; }
+    .gloss-chip { flex:none; min-height:40px; font:400 .75rem var(--font-read); letter-spacing:0; text-transform:none; }
+    .glossary-index :global(.gentry) { border-width:0 0 1px; border-radius:0; overflow-wrap:anywhere; }
     .glossary-index :global(.gentry-link) { min-height:44px; padding:.75rem .3rem; }
     .glossary-index :global(.gentry .sigle) { border:0; padding:0; font-weight:450; }
     .glossary-index :global(.gentry .nom) { font-family:var(--font-read); font-size:.84rem; line-height:1.55; }
@@ -487,7 +482,11 @@ const glossaryJsonLd = JSON.stringify(glossaryLd).replace(/</g, '\\u003c');
           });
           sec.hidden = shown === 0;
           const chip = chipBySec.get(sec.dataset.section);
-          if (chip) chip.classList.toggle('is-empty', shown === 0);
+          if (chip) {
+            chip.classList.toggle('is-empty', shown === 0);
+            chip.querySelector('.gloss-chip-n').textContent = String(shown);
+          }
+          sec.querySelector('.gloss-sec-n').textContent = String(shown);
           total += shown;
         });
         if (empty) empty.hidden = total !== 0;

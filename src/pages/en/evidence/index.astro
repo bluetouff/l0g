@@ -4,6 +4,7 @@ import '../../../styles/evidence-page.css';
 import { serializeInlineScriptData } from '../../../lib/security.ts';
 import { evidenceSnapshot, fileMeta } from '../../../lib/site-evidence.ts';
 import FreshnessBadge from '../../../components/FreshnessBadge.astro';
+import EvidenceExample from '../../../components/EvidenceExample.astro';
 import TrustBar from '../../../components/TrustBar.astro';
 
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
@@ -125,9 +126,12 @@ const jsonLd = {
   <article class="proof-page rise" data-pagefind-body>
     <section class="proof-hero">
       <p class="mono-label glow">// evidence</p>
-      <h1 class="proof-title font-display glow">Check the files behind l0g</h1>
+      <h1 class="proof-title font-display">Trace a figure to its source</h1>
+      <EvidenceExample lang="en" />
+      <h2 class="proof-records">Releases and public files</h2>
       <p class="proof-lede">
-        Browse recent changes on GitHub, inspect public files and security settings, and check how old each data snapshot is. Commit messages appear in their original language. Times are shown in Paris time.
+        Check the latest changes on GitHub, inspect public files and see when the data was last updated.
+        Commit messages appear in their original language. Times are shown in Paris time.
       </p>
       <TrustBar items={trustItems} ariaLabel="Related records" />
       <p class="proof-build mono-label">

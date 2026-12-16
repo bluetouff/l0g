@@ -1,4 +1,5 @@
 ---
+import ObserverHeading from './ObserverHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnglishGuidesLayout from '../layouts/EnglishGuidesLayout.astro';
 import { englishSeries } from '../lib/signal-series-en.ts';
@@ -95,22 +96,19 @@ const jsonLd = {
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
 
   <article class="series-page rise" data-pagefind-body>
-    <section class="series-hero">
-      <p class="mono-label glow">{t('// séries l0g', '// l0g data')}</p>
-      <h1 class="series-title font-display glow">{t('Les cinq signaux de risque', 'Five indicators of financial and economic stress')}</h1>
-      <p class="series-lede">{t(
-        'Chaque indicateur suit sa propre méthode. Sélectionnez une série pour isoler sa courbe ou ouvrez sa fiche pour retrouver ses sources.',
-        'Each indicator has its own methodology. Select a series to isolate its curve or open its record to check the sources.',
-      )}</p>
-    </section>
+    <ObserverHeading
+      section={t('Archives l0g · Risque', 'l0g archive · Risk')}
+      title={t('Historique des indicateurs', 'Indicator history')}
+      intro={t('Comparez deux publications datées du même instrument. Chaque score suit sa propre méthode.', 'Compare two releases of the same indicator. Each score uses its own methodology.')}
+    />
 
-    <section class="series-section" aria-labelledby="history-chart-title">
+    <section aria-labelledby="history-chart-title">
       <h2 id="history-chart-title" class="sr-only">{t('Variations comparées', 'Changes over the selected period')}</h2>
-      <SignalHistoryChart series={chartSeries} english={english} />
+      <SignalHistoryChart series={chartSeries} english={english} instruments={instruments} />
       <p class="chart-caption">
         {english
-          ? 'Each indicator has its own 0–100 scale. Two scores of 60 can represent very different economic risks. The chart uses the last available reading for each UTC day, leaving missing dates blank.'
-          : 'Chaque score est normalisé sur 0-100 selon sa propre méthode : les niveaux sont comparables visuellement, pas économiquement. Un point par jour UTC est retenu, toujours le dernier snapshot réellement publié ; aucune interpolation entre deux dates.'}
+          ? 'Scores run from 0 to 100. The chart uses the last available reading for each UTC day. Lines connect published readings. Gaps in the data can hide changes between observations.'
+          : 'Échelle de 0 à 100. Le graphique retient la dernière valeur publiée de chaque jour UTC. Les traits relient les points disponibles. Des dates manquantes peuvent masquer des variations.'}
       </p>
     </section>
 
@@ -140,6 +138,7 @@ const jsonLd = {
                 <span>{series.seriesId}</span>
                 <strong>{current?.value ?? 'n/a'}{current ? `/${current.scale}` : ''}</strong>
               </div>
+              {current && <small>{t('Publication', 'Release')} · <time datetime={current.seriesDate}>{current.seriesDate.slice(0, 10)} UTC</time></small>}
               <h2><a href={`${base}${series.slug}/`}>{series.name}</a></h2>
               <p>{series.description}</p>
               <dl>
@@ -189,9 +188,6 @@ const jsonLd = {
 
   <style>
     .series-page { max-width: 68rem; }
-    .series-hero { padding-bottom: 1.35rem; border-bottom: 1px solid var(--color-line); }
-    .series-title { margin-top: 1rem; max-width: 54rem; font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.06; color: var(--color-bright); }
-    .series-lede { margin-top: 1.1rem; max-width: 52rem; border-left: 2px solid var(--color-signal); padding-left: 1rem; color: var(--color-paper); font-family: var(--font-read); font-size: 1.12rem; line-height: 1.7; }
     .series-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 2rem; }
     @media (min-width: 820px) { .series-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .series-metrics > div, .series-card, .series-note { border: 1px solid var(--color-line); border-radius: 8px; background: color-mix(in srgb, var(--color-surface) 45%, transparent); }
@@ -200,11 +196,13 @@ const jsonLd = {
     .series-metrics strong { display: block; margin-top: .45rem; color: var(--color-signal); font-size: 1.6rem; }
     .series-metrics .date { font-size: .85rem; }
     .series-section { margin-top: 3rem; }
-    .series-hero + .series-section { margin-top: 1.25rem; }
     .chart-caption { margin-top: .75rem; padding-bottom: .35rem; max-width: 58rem; color: var(--color-muted); font-size: .85rem; line-height: 1.6; }
     .series-grid { display: grid; gap: 1rem; margin-top: 1rem; }
     @media (min-width: 820px) { .series-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .series-card { padding: 1.1rem; }
+    .series-card { padding: 1.1rem; min-width: 0; overflow-wrap: anywhere; }
+    .series-card small { color: var(--color-muted); font: .78rem var(--font-mono); }
+    .series-card-head { flex-wrap: wrap; }
+    .series-note { overflow-wrap: anywhere; }
     .series-card-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
     .series-card-head strong { color: var(--color-amber); font-family: var(--font-mono); }
     .series-card h2 { margin-top: .75rem; color: var(--color-bright); font-family: var(--font-display); font-size: 1.15rem; }

@@ -10,10 +10,16 @@
   .proof-title {
     margin-top: 1rem;
     max-width: 48rem;
-    font-size: clamp(2rem, 4.5vw, 3rem);
+    font-size: clamp(1.7rem, 3.8vw, 2.85rem);
     line-height: 1.14;
-    letter-spacing: 0.02em;
+    letter-spacing: -.04em;
     color: var(--color-bright);
+  }
+  .proof-records {
+    border-top: 1px solid var(--color-line);
+    padding-top: 1.5rem;
+    color: var(--color-bright);
+    font: 580 1.4rem/1.3 var(--font-display);
   }
   .proof-lede {
     margin-top: 1.15rem;

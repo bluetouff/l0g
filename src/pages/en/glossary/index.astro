@@ -1,8 +1,9 @@
 ---
-import PageHero from '../../../components/PageHero.astro';
+import LibraryHeading from '../../../components/LibraryHeading.astro';
+import GlossaryFocus from '../../../components/GlossaryFocus.astro';
 import CollectionFilter from '../../../components/CollectionFilter.astro';
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
-import { glossaryEntriesEn, glossaryAtlasEn } from '../../../config/glossary-atlas-en.ts';
+import { glossaryEntriesEn } from '../../../config/glossary-atlas-en.ts';
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const readingLinks = [
   ['DNS', 'The Domain Name System, a distributed system that associates domain names with data such as the IP addresses needed to reach servers. A resolver looks up the data or returns a cached answer before the device connects to the service.', '/en/analysis/quad9-france-bein-dns-blocking/'],
@@ -86,9 +87,12 @@ const legacyFragments = new Map([
   ]}
 >
   <article class="gloss-page rise" data-pagefind-body data-filter-collection>
-    <PageHero index="04" kicker="glossary" title="Economic terms," highlight="clear definitions." description="Find a definition, open a documented reference or return to the related investigation." glyph="understand" stats={[{value:terms.length,label:'definitions'},{value:glossaryAtlasEn.length,label:'with related material'}]} />
+    <LibraryHeading title="Glossary" kicker={extra.length ? `${terms.length} definitions · ${extra.length} reading links` : `${terms.length} definitions`}>
+      <a class="gloss-jump" href="#definitions">All definitions ↓</a>
+    </LibraryHeading>
     <CollectionFilter lang="en" label="Find a definition" placeholder="Inflation, repo, Treasury…" />
-    <section data-filter-group><h2 class="gloss-section mono-label">// A to Z</h2>
+    <GlossaryFocus lang="en" />
+    <section data-filter-group id="definitions"><h2 class="gloss-section mono-label">// A to Z</h2>
     <div class="term-grid">
       {terms.map((entry) => (
         <article class="term-card" data-filter-card id={entry.slug}>
@@ -99,7 +103,7 @@ const legacyFragments = new Map([
       ))}
     </div></section>
 
-    {extra.length > 0 && <section data-filter-group><h2 class="gloss-section mono-label">// Further reading</h2>
+    {extra.length > 0 && <section data-filter-group><h2 class="gloss-section mono-label">// Further reading · {extra.length}</h2>
     <div class="term-grid">
       {extra.map(([sigle, def, href]) => (
         <article class="term-card" data-filter-card id={String(sigle).toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
@@ -114,14 +118,14 @@ const legacyFragments = new Map([
 <style>
   .term-name {display:block; color:var(--color-paper); font-size:.94rem; line-height:1.45; margin-top:.3rem;}
   .term-card { min-width:0; overflow-wrap:anywhere; }
-  .gloss-title { margin-top: .8rem; max-width: 54rem; font-size: clamp(2.05rem, 5vw, 3.9rem); line-height: 1.02; }
-  .gloss-lede { margin-top: 1.15rem; max-width: 48rem; color: var(--color-paper); font-size: 1.05rem; line-height: 1.7; }
+  .gloss-jump { display:inline-flex; min-height:44px; align-items:center; color:var(--color-signal); font:500 .84rem var(--font-mono); }
+  .gloss-jump:focus-visible, .term-card a:focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
+  #definitions, .term-card { scroll-margin-top:2rem; }
   .gloss-section { margin-top: 2.4rem; color: var(--color-signal); }
-  .term-grid { display: grid; gap: .8rem; margin-top: 1rem; }
-  .term-card { border: 1px solid var(--color-line); border-radius: 10px; padding: .9rem; background: color-mix(in srgb, var(--color-surface) 64%, transparent); }
+  .term-grid { display: grid; gap: .8rem 2.4rem; margin-top: 1rem; }
+  .term-card { border-top:1px solid var(--color-line); padding:.95rem 0; }
   .term-card a[id] { scroll-margin-block-start: 7rem; }
   .term-card a { color: var(--color-signal); font-family: var(--font-mono); font-weight: 450; text-decoration: none; }
-  .term-card p { margin-top: .4rem; color: var(--color-muted); line-height: 1.55; }
+  .term-card p { margin-top:.4rem; color:var(--color-prose); font:400 .93rem/1.65 var(--font-read); }
   @media (min-width: 760px) { .term-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .term-card p { font:400 .9rem/1.75 var(--font-read); }.term-card a { font-weight:450; }.term-card { border-radius:10px; }
 </style>

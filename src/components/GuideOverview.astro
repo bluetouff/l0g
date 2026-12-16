@@ -1,0 +1,90 @@
+---
+import { glossaryEntryBySlug } from '../config/glossary.ts';
+import { glossaryEntriesEn } from '../config/glossary-atlas-en.ts';
+
+interface Props {
+  lang: 'fr' | 'en';
+  guideId: string;
+  headings: { depth: number; slug: string; text: string }[];
+}
+const { lang, guideId, headings } = Astro.props;
+const en = lang === 'en';
+const sections = headings.filter(heading => heading.depth === 2 && heading.slug);
+const fed = guideId === 'lire-h41-bilan-fed';
+const term = en
+  ? glossaryEntriesEn.find(entry => entry.slug === 'reserves-bancaires')
+  : glossaryEntryBySlug.get('reserves-bancaires');
+const steps = en ? [
+  ['Find total assets', 'In Table 5, find “Total assets” and note the Wednesday date. Use the same date for liabilities.'],
+  ['Locate bank reserves', 'On the liabilities side, distinguish bank deposits from the Treasury General Account.'],
+  ['Compare two dates', 'Table 1 also reports weekly averages. Match two Wednesdays or two weekly averages.'],
+] : [
+  ['Trouver le total du bilan', 'Dans le tableau 5, repérez « Total assets » et la date du mercredi. Gardez cette date pour le passif.'],
+  ['Identifier les réserves bancaires', 'Au passif, distinguez les dépôts des banques du compte du Trésor américain.'],
+  ['Comparer deux dates', 'Le tableau 1 présente aussi des moyennes hebdomadaires. Comparez deux mercredis ou deux moyennes.'],
+];
+---
+
+{fed && (
+  <section class="guide-practice" data-pagefind-ignore>
+    <div class="guide-example">
+      <p class="mono-label">// {en ? 'First step' : 'Premier repère'}</p>
+      <h2>{en ? 'Which table do I need?' : 'Quel tableau ouvrir ?'}</h2>
+      <p>{en
+        ? 'Table 5 shows the consolidated balance sheet of the Federal Reserve Banks each Wednesday. Table 1 helps explain changes in bank reserves.'
+        : 'Le tableau 5 présente le bilan consolidé des banques de réserve fédérale au mercredi. Le tableau 1 aide à expliquer les variations des réserves.'}</p>
+      {term && <details>
+        <summary>{term.sigle}</summary>
+        <p>{term.def}</p>
+        <a href={en ? '/en/glossary/reserves-bancaires/' : '/glossaire/reserves-bancaires/'}>{en ? 'Full entry' : 'Fiche complète'} →</a>
+      </details>}
+      <a class="source" href="https://www.federalreserve.gov/releases/h41/Current/" rel="noopener noreferrer" target="_blank">
+        {en ? 'Latest Fed release' : 'Dernier relevé de la Fed'} ↗
+      </a>
+    </div>
+    <div>
+      <p class="mono-label">// {en ? 'Three steps' : 'Lecture en trois étapes'}</p>
+      {steps.map(([title, detail], i) => <details open={i === 0}>
+        <summary>0{i + 1} · {title}</summary>
+        <p>{detail}</p>
+      </details>)}
+      <a href="#guide-content">{en ? 'Read the full guide' : 'Lire le guide complet'} ↓</a>
+    </div>
+  </section>
+)}
+{sections.length > 0 && (
+  <details class="contents" data-pagefind-ignore>
+    <summary>{en ? 'In this guide' : 'Sommaire du guide'} · {sections.length} sections</summary>
+    <nav aria-label={en ? 'Guide sections' : 'Sections du guide'}>
+      {sections.map((section, index) => <a href={'#' + section.slug}>
+        <span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+        {section.text}
+      </a>)}
+    </nav>
+  </details>
+)}
+
+<style>
+  .guide-practice { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.55rem; margin-block:1.5rem; }
+  .guide-example { background:var(--color-surface); border:1px solid var(--color-line-strong); border-radius:.6rem; padding:1.1rem; }
+  h2 { margin:.6rem 0; font:550 1.18rem/1.35 var(--font-mono); color:var(--color-bright); letter-spacing:-.03em; }
+  p:not(.mono-label) { font:400 .95rem/1.6 var(--font-read); color:var(--color-prose); }
+  .mono-label { color:var(--color-signal); margin-bottom:.45rem; }
+  details { border-bottom:1px solid var(--color-line); }
+  summary { display:flex; justify-content:space-between; align-items:center; gap:.75rem; min-height:44px; cursor:pointer; padding:.7rem 0; color:var(--color-bright); font:500 .9rem/1.5 var(--font-mono); }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; color:var(--color-signal); font-size:1.1rem; }
+  details[open] > summary::after { content:'−'; }
+  details p { padding-bottom:.9rem; }
+  a { display:inline-flex; align-items:center; min-height:44px; font:500 .88rem/1.4 var(--font-read); color:var(--color-signal); }
+  .guide-practice > div > a { margin-top:.8rem; }
+  .source { color:var(--color-ink); background:var(--color-signal); padding:.55rem .85rem; border-radius:.45rem; }
+  a:hover { text-decoration:underline; text-underline-offset:.2rem; }
+  summary:hover, details[open] > summary { color:var(--color-signal); }
+  :is(a,summary):focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
+  .contents { margin-top:1rem; border-top:1px solid var(--color-line); }
+  nav a { display:flex; gap:1rem; border-top:1px solid var(--color-line); padding:.5rem 0; color:var(--color-paper); font-size:.95rem; }
+  nav span { color:var(--color-signal); font:400 .78rem var(--font-mono); }
+  @media(max-width:680px) { .guide-practice { grid-template-columns:minmax(0,1fr); gap:1.25rem; margin:1.1rem 0; } }
+  @media print { .guide-practice, .contents { display:none; } }
+</style>

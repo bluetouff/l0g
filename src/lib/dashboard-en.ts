@@ -4,15 +4,15 @@ export function englishDashboard(url: string) {
   return url.replace(/^https:\/\/(us|energie|debt)\.l0g\.fr\/?$/, 'https://$1.l0g.fr/?lang=en');
 }
 
-const labels = new Map([
+export const dashboardLevels = new Map([
   ['Très faible', 'Very low'], ['Faible', 'Low'], ['Modéré', 'Moderate'], ['Modérée', 'Moderate'],
   ['Élevé', 'High'], ['Élevée', 'High'], ['Très élevé', 'Very high'], ['Critique', 'Critical'],
   ['Extrême', 'Extreme'], ['Neutre', 'Neutral'], ['Tendu', 'Tight'], ['Vigilance', 'Watch'],
-  ['Détendu', 'Calm'], ['Non suivi', 'Untracked'],
+  ['Détendu', 'Calm'], ['Non suivi', 'Untracked'], ['INDISPONIBLE', 'UNAVAILABLE'],
 ]);
 
 export function englishLevel(value: string | null) {
-  return value && (labels.get(value) ?? value);
+  return value && (dashboardLevels.get(value) ?? value);
 }
 
 export function englishFallback(text: string | null) {

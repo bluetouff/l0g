@@ -1,4 +1,5 @@
 ---
+import RiskComparison from '../components/RiskComparison.astro';
 import { getCollection } from 'astro:content';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -86,20 +87,14 @@ const jsonLd = {
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
 
   <article class="risk-diff rise" data-pagefind-body>
-    <section class="rd-hero" data-pagefind-ignore>
-      <p class="mono-label glow">// risk diff</p>
-      <h1 class="rd-title font-display glow">Le mouvement de la connaissance du risque.</h1>
-      <p class="rd-lede">
-        Une lecture compacte des évolutions observées depuis hier, 7 jours et 30 jours :
-        signaux, sources, claims, modèles, articles reliés et confiance. La page ne
-        fabrique pas de diff quand l’historique public manque ; elle le signale.
-      </p>
+    <RiskComparison windows={diff.windows} />
+    <section class="rd-hero">
+      <h2 class="mono-label">// Couverture et confiance par période</h2>
+      <p class="rd-lede">Le score de confiance dépend des données disponibles pour chaque comparaison. Le détail des mouvements et des publications ci-dessous porte sur sept jours.</p>
       <TrustBar items={trustItems} />
       <div class="rd-links">
-        <a href="/api/v1/risk-diff.json">JSON</a>
-        <a href="/api/v1/signals/history.json">signaux</a>
-        <a href="/api/v1/claims.json">claims</a>
-        <a href="/api/v1/changes.json">changefeed</a>
+        <a href="/black-box/">Black Box</a>
+        <a href="/methodologie/">Méthodes</a>
       </div>
     </section>
 
@@ -257,17 +252,7 @@ const jsonLd = {
     max-width: 1120px;
   }
 
-  .rd-hero {
-    padding: 2rem 0 1rem;
-  }
-
-  .rd-title {
-    margin-top: .8rem;
-    max-width: 900px;
-    font-size: clamp(2.1rem, 5vw, 4rem);
-    line-height: .96;
-    letter-spacing: 0;
-  }
+  .rd-hero { padding: 1.5rem 0 1rem; border-top: 1px solid var(--color-line); }
 
   .rd-lede {
     margin-top: 1.2rem;

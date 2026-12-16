@@ -1,4 +1,8 @@
 ---
+import { getCollection } from 'astro:content';
+import { latestWeeklyEdition } from '../config/weekly-editions.ts';
+import { englishWeeklyEditions } from '../config/weekly-editions-en.ts';
+import { weeklyIllustrations, weeklyReadings } from '../lib/weekly-presentation.ts';
 import CryptoSupport from './CryptoSupport.astro';
 import {
   configuredSupportPaymentLinkCount,
@@ -8,6 +12,10 @@ import {
 interface Props { lang?: 'fr' | 'en' }
 const { lang = 'fr' } = Astro.props;
 const en = lang === 'en';
+const englishPosts = en ? await getCollection('postsEn') : undefined;
+const edition = latestWeeklyEdition(englishPosts ? englishWeeklyEditions(englishPosts) : undefined);
+const illustrations = weeklyIllustrations(englishPosts ?? await getCollection('posts'), lang);
+const example = weeklyReadings(edition).find((item) => illustrations.has(item.href));
 const paymentLinksReady = configuredSupportPaymentLinkCount === 4;
 const monthlyOptions = [
   { amount: en ? '€5' : '5 €', href: supportPaymentLinks.monthly5 },
@@ -40,21 +48,26 @@ const trust = en ? [
   <section class="support-stage" aria-labelledby="support-title">
     <div class="support-intro">
       <p class="support-eyebrow"><span aria-hidden="true">♡</span> {en ? 'reader supported' : 'porté par ses lecteurs'}</p>
-      <h1 id="support-title">{en ? 'Keep independent' : 'Faites durer'} <span>{en ? 'analysis going.' : 'les enquêtes.'}</span></h1>
+      <h1 id="support-title">{en ? 'Support independent reporting' : 'Faire durer les enquêtes'}</h1>
       <p class="support-lede">{en
         ? 'Behind every investigation are sources to read and claims to check. Your contribution helps make room for that work and keeps it open to everyone.'
         : 'Chaque enquête demande du temps pour lire les sources et vérifier les faits. Votre soutien aide à poursuivre ce travail en accès libre.'}</p>
-      <div class="support-circuit" aria-hidden="true">
-        <span>{en ? 'you' : 'vous'}</span><i></i><b>l<span class="brand-0">0</span>g<span class="brand-cursor">_</span></b><i></i><span>{en ? 'open access' : 'accès libre'}</span>
-      </div>
-      <p class="support-open">{en ? 'The analysis stays independent. Access stays public.' : 'L’analyse reste indépendante. L’accès reste public.'}</p>
+      {example && (
+        <a class="support-reading" href={example.href}>
+          <img src={illustrations.get(example.href)} width="1200" height="630" alt="" loading="lazy" decoding="async" />
+          <span>
+            <small>{en ? 'An open-access story' : 'Une enquête en accès libre'}</small>
+            <strong>{example.title} <span aria-hidden="true">→</span></strong>
+          </span>
+        </a>
+      )}
     </div>
 
     <section class="support-ticket" aria-labelledby="support-choice">
       <header class="ticket-header">
         <div>
           <p class="support-eyebrow">{en ? 'support l0g' : 'soutenir l0g'}</p>
-          <h2 id="support-choice">{en ? 'Your support. Your pace.' : 'À votre rythme.'}</h2>
+          <h2 id="support-choice">{en ? 'Choose how to contribute' : 'À votre rythme'}</h2>
         </div>
         <span class="ticket-heart" aria-hidden="true">♡</span>
       </header>
@@ -134,36 +147,20 @@ const trust = en ? [
 <style>
   .support-experience { --page-title-size: clamp(2rem, 3.4vw, 2.75rem); width: min(100%, 66rem); margin-inline: auto; }
   .support-stage {
-    position: relative; isolation: isolate; overflow: hidden; display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, .98fr); align-items: center;
-    gap: clamp(1.5rem, 4vw, 3.5rem); padding: clamp(1.1rem, 3vw, 2.25rem);
-    border: 1px solid transparent; border-radius: 24px 6px 24px 24px;
-    background: linear-gradient(125deg, color-mix(in srgb, var(--color-signal) 5%, var(--surface-elevated)), var(--surface-elevated) 65%) padding-box,
-      linear-gradient(135deg, color-mix(in srgb, var(--color-signal) 42%, var(--color-line)), var(--color-line) 55%, color-mix(in srgb, var(--color-amber) 38%, var(--color-line))) border-box;
-    box-shadow: inset 0 1px 0 var(--edge-highlight), var(--shadow-elevated);
+    display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); align-items:center;
+    gap:clamp(1.5rem,4vw,3.5rem);
   }
-  .support-stage::before {
-    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: radial-gradient(ellipse at 0 0, color-mix(in srgb, var(--color-signal) 8%, transparent), transparent 65%),
-      repeating-linear-gradient(0deg, color-mix(in srgb, var(--color-line) 24%, transparent) 0 1px, transparent 1px 6px),
-      repeating-linear-gradient(90deg, color-mix(in srgb, var(--color-line) 18%, transparent) 0 1px, transparent 1px 6px);
-  }
-  .support-intro { min-width: 0; }
-  .support-eyebrow { display: flex; align-items: center; gap: .55rem; color: var(--color-signal); font: 650 .63rem/1.4 var(--font-mono); letter-spacing: .1em; text-transform: uppercase; }
-  .support-eyebrow > span { color: var(--color-amber); font-size: 1.1rem; }
-  .support-intro h1 { margin-top: .9rem; color: var(--color-bright); font: 650 var(--page-title-size)/1.1 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
-  .support-intro h1 > span { display: block; color: var(--color-signal); }
-  .support-lede { max-width: 35ch; margin-top: 1.1rem; color: var(--color-paper); font: 400 .95rem/1.75 var(--font-read); }
-  .support-circuit { display: flex; align-items: center; gap: .7rem; max-width: 23rem; margin-top: 1.8rem; color: var(--color-muted); font: 500 .6rem/1 var(--font-mono); text-transform: uppercase; letter-spacing: .08em; }
-  .support-circuit > span { white-space: nowrap; }
-  .support-circuit b { display: inline-flex; align-items: baseline; justify-content: center; flex: none; padding: .65rem .7rem; border: 1px solid color-mix(in srgb, var(--color-signal) 28%, var(--color-line)); border-radius: 9px 3px 9px 9px; background: color-mix(in srgb, var(--color-signal) 4%, var(--surface-elevated)); color: var(--color-paper); font-size: 1.15rem; letter-spacing: -.04em; text-transform: none; box-shadow: inset 0 1px 0 var(--edge-highlight); }
-  .support-circuit .brand-0 { color: var(--color-signal); }
-  .support-circuit .brand-cursor { color: var(--color-accent); }
-  .support-circuit i { position: relative; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, var(--color-signal) 20%, transparent), var(--color-signal)); }
-  .support-circuit i::after { content: ''; position: absolute; width: 4px; height: 4px; top: -1.5px; right: 0; border-radius: 50%; background: var(--color-signal); }
-  .support-circuit i:last-of-type { background: linear-gradient(90deg, var(--color-signal), var(--color-amber)); }
-  .support-circuit i:last-of-type::after { background: var(--color-amber); }
-  .support-open { margin-top: .85rem; max-width: 36ch; color: var(--color-muted); font: 400 .75rem/1.65 var(--font-read); }
+  .support-intro { min-width:0; }
+  .support-eyebrow { display:flex; align-items:center; gap:.55rem; color:var(--color-signal); font:550 .75rem/1.45 var(--font-mono); letter-spacing:.075em; text-transform:uppercase; }
+  .support-eyebrow > span { color:var(--color-accent); font-size:1.15rem; }
+  .support-intro h1 { margin-top:.7rem; color:var(--color-bright); font:580 var(--page-title-size)/1.14 var(--font-display); letter-spacing:-.04em; text-wrap:balance; }
+  .support-lede { margin:1rem 0 1.35rem; color:var(--color-paper); font:400 1rem/1.6 var(--font-read); }
+  .support-reading { display:grid; gap:1rem; text-decoration:none; }
+  .support-reading img { width:100%; height:auto; aspect-ratio:2.1; object-fit:cover; border-radius:var(--radius-panel); }
+  .support-reading small { color:var(--color-signal); font:500 .75rem/1.4 var(--font-mono); text-transform:uppercase; letter-spacing:.06em; }
+  .support-reading strong { display:block; margin-top:.4rem; color:var(--color-bright); font:550 clamp(1.08rem,1.7vw,1.35rem)/1.3 var(--font-display); letter-spacing:-.03em; text-wrap:balance; }
+  .support-reading:hover strong,.support-reading strong span { color:var(--color-signal); }
+  .support-reading:focus-visible { outline:2px solid var(--color-signal); outline-offset:4px; }
   .support-ticket {
     position: relative; isolation: isolate; min-width: 0; overflow: hidden; padding: clamp(1rem, 2vw, 1.4rem);
     border: 1px solid transparent; border-radius: 6px 18px 18px 18px;
@@ -221,10 +218,13 @@ const trust = en ? [
   .boundary-links a { display: inline-flex; align-items: center; min-height: 44px; }
   @media (max-width: 760px) {
     .support-experience { --page-title-size: clamp(1.65rem, 6.8vw, 2rem); }
-    .support-stage { grid-template-columns: minmax(0, 1fr); gap: 1.15rem; padding: 1rem; border-radius: 18px 4px 18px 18px; }
+    .support-stage { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
     .support-intro h1 { margin-top: .65rem; }
     .support-lede { max-width: 50ch; margin-top: .7rem; font-size: .88rem; line-height: 1.55; }
-    .support-circuit, .support-open { display: none; }
+    .support-reading { grid-template-columns:minmax(0,28%) minmax(0,1fr); gap:.8rem; align-items:center; }
+    .support-reading img { aspect-ratio:1.15; }
+    .support-reading strong { font-size:1rem; overflow-wrap:anywhere; }
+    .support-reading small { font-size:.7rem; letter-spacing:0; }
     .support-ticket { padding: 1rem; }
     .ticket-header { margin-bottom: .8rem; }
     .payment-once { padding: .8rem; }
@@ -240,8 +240,8 @@ const trust = en ? [
     .stripe-boundary { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
   }
   @media (max-width: 380px) {
-    .support-stage, .support-ticket { padding: .85rem; }
-    .support-eyebrow { font-size: .56rem; }
+    .support-ticket { padding: .85rem; }
+    .support-eyebrow { font-size: .7rem; }
     .payment-monthly strong { font-size: 1.1rem; }
     .payment-action { font-size: .65rem; }
     .payment-note, .monthly-heading > span { font-size: .6rem; }

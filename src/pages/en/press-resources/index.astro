@@ -6,14 +6,13 @@ import { getCollection } from 'astro:content';
 import { pressInvestigations } from '../../../config/press-investigations.ts';
 import { latestWeeklyEdition, weeklyPackageRoot } from '../../../config/weekly-editions.ts';
 import { englishWeeklyEditions } from '../../../config/weekly-editions-en.ts';
-import { buildWeeklyCitationText, weeklyChartDimensions } from '../../../lib/weekly-package.ts';
+import WeeklyReuse from '../../../components/WeeklyReuse.astro';
 import PressInvestigationPackages from '../../../components/PressInvestigationPackages.astro';
 const citationDate = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'Europe/Paris' });
 
 const analyses = await getCollection('postsEn', ({ data }) => !data.draft);
 const weekly = latestWeeklyEdition(englishWeeklyEditions(analyses));
 const weeklyRoot = weeklyPackageRoot(weekly);
-const weeklyChart = weeklyChartDimensions(weekly);
 const investigations = pressInvestigations.map((resource) => {
   const { id } = resource;
   const entry = analyses.find((post) => post.id === id);
@@ -62,8 +61,19 @@ const jsonLd = {
 
   <article class="press-page rise" data-pagefind-body>
     <header class="press-hero">
-      <p class="mono-label glow">// reusable public data</p>
-      <h1 class="press-title font-display glow">Charts and data ready for direct citation.</h1>
+      <p class="mono-label glow">// Press resources</p>
+      <h1 class="press-title font-display">Charts for reuse</h1>
+    </header>
+
+    <WeeklyReuse edition={weekly} press>
+      <nav aria-label="This week’s links and downloads">
+        <a href={`${weeklyRoot}/chart.svg`} download>SVG ↓</a>
+        <a href={`${weeklyRoot}/data.csv`} download>CSV ↓</a>
+        <a href={`${weeklyRoot}/`}>Full issue →</a>
+      </nav>
+    </WeeklyReuse>
+
+    <div class="press-guide">
       <p class="press-lede">
         Investigation figures and recurring l0g series, with downloadable data, methods and
         attribution guidance. Each package retains the dates, scope and limits needed for reuse.
@@ -74,7 +84,7 @@ const jsonLd = {
         <span>versioned methods</span>
         <span>no tracker</span>
       </div>
-    </header>
+    </div>
 
     <section class="press-section">
       <p class="mono-label glow">// reuse contract</p>
@@ -83,28 +93,6 @@ const jsonLd = {
         <div><strong>Credit</strong><p>Name the series, link to its permanent l0g page and include the access date.</p></div>
         <div><strong>Date</strong><p>Keep the published observation date. Current values are not retroactive historical data.</p></div>
         <div><strong>Context</strong><p>Each 0-100 score has its own method. Equal readings are not economically equivalent.</p></div>
-      </div>
-    </section>
-
-    <section class="press-section split" aria-labelledby="weekly-title">
-      <div class="info-card">
-        <p class="mono-label glow">// <a href="/en/weekly/">l0g Weekly</a> · Issue {weekly.issue}</p>
-        <h2 id="weekly-title"><a href={`${weeklyRoot}/`}>{weekly.title}</a></h2>
-        <p>{weekly.description}</p>
-        <p class="citation">{buildWeeklyCitationText(weekly)}</p>
-      </div>
-      <div class="info-card">
-        <img src={`${weeklyRoot}/chart.svg`} alt={`${weekly.chart.title}. ${weekly.chart.subtitle}`} width={weeklyChart.width} height={weeklyChart.height} loading="lazy" decoding="async" />
-        <p>{weekly.chart.note}</p>
-        <nav class="format-links" aria-label="This week’s links and downloads">
-          <a href={weekly.analysis.href}>Cover story</a>
-          <a href={`${weeklyRoot}/chart.svg`} download>SVG</a>
-          <a href={`${weeklyRoot}/data.csv`} download>CSV</a>
-          <a href={`${weeklyRoot}/citation.txt`}>Citation</a>
-          <a href={`${weeklyRoot}/linkedin.txt`}>LinkedIn</a>
-          <a href={`${weeklyRoot}/thread-x.txt`}>X thread</a>
-          <a href={`${weeklyRoot}/`}>Full issue</a>
-        </nav>
       </div>
     </section>
 
@@ -147,7 +135,7 @@ const jsonLd = {
           return (
             <section class="resource-card">
               <img
-                src={series.downloads.svg}
+                src={new URL(series.downloads.svg).pathname}
                 alt={`${series.name} chart`}
                 width="1200"
                 height="630"
@@ -219,8 +207,8 @@ const jsonLd = {
 
   <style>
     .press-page { max-width: 72rem; }
-    .press-hero { border-bottom: 1px solid var(--color-line); padding-bottom: 2rem; }
-    .press-title { color: var(--color-bright); font-size: clamp(2.1rem, 5vw, 3.7rem); line-height: 1.05; margin-top: 1rem; max-width: 62rem; }
+    .press-guide { border-top: 1px solid var(--color-line); padding-top: .75rem; }
+    .press-title { color: var(--color-bright); font-size: clamp(1.7rem, 4vw, 2.7rem); line-height: 1.05; margin-top: 1rem; max-width: 62rem; }
     .press-lede { border-left: 2px solid var(--color-signal); color: var(--color-paper); font-family: var(--font-read); font-size: 1.12rem; line-height: 1.7; margin-top: 1.15rem; max-width: 54rem; padding-left: 1rem; }
     .trust-row, .format-links { display: flex; flex-wrap: wrap; gap: .55rem; margin-top: 1rem; }
     .trust-row span, .format-links a { border: 1px solid var(--color-line); border-radius: 999px; color: var(--color-signal); font-family: var(--font-mono); font-size: .7rem; padding: .38rem .65rem; text-transform: uppercase; }

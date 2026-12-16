@@ -1,16 +1,18 @@
 ---
+import type { SignalSeriesMetadata } from '../lib/signal-history.ts';
 import {
-  buildSignalChartSnapshot, englishChartSummary, englishChartPeriod,
+  buildSignalChartSnapshot, frenchChartSummary, englishChartSummary, englishChartPeriod,
   SIGNAL_CHART_DAY_MS,
   type SignalChartSeries,
 } from '../lib/signal-chart.ts';
 
 interface Props {
   series: SignalChartSeries[];
+  instruments: SignalSeriesMetadata[];
   english?: boolean;
 }
 
-const { series, english = false } = Astro.props;
+const { series, instruments, english = false } = Astro.props;
 const t = (fr: string, en: string) => english ? en : fr;
 const width = 920;
 const height = 360;
@@ -18,26 +20,18 @@ const padX = 50;
 const padTop = 32;
 const padBottom = 48;
 const allTimes = series.flatMap((item) => item.points.map((point) => Date.parse(point.date))).filter(Number.isFinite);
-const absoluteStart = allTimes.length ? Math.min(...allTimes) : 0;
 const absoluteEnd = allTimes.length ? Math.max(...allTimes) : 1;
-const start = Math.max(absoluteStart, absoluteEnd - 7 * SIGNAL_CHART_DAY_MS);
+const start = absoluteEnd - 7 * SIGNAL_CHART_DAY_MS;
 const snapshot = buildSignalChartSnapshot(series, start, absoluteEnd);
 const xFor = (date: string) => padX + Math.max(0, Math.min(1, (Date.parse(date) - start) / Math.max(1, absoluteEnd - start))) * (width - padX * 2);
 const yFor = (value: number) => height - padBottom - (value / 100) * (height - padTop - padBottom);
 const payload = JSON.stringify(series);
 const formatDate = (value: number) => new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(value));
-const plural = (count: number, singular: string, pluralForm: string) => `${count} ${count === 1 ? singular : pluralForm}`;
-const strongest = snapshot.strongest;
-const strongestText = strongest?.delta != null
-  ? ` Plus fort mouvement : ${strongest.name}, ${strongest.delta > 0 ? '+' : ''}${strongest.delta.toFixed(1).replace('.0', '')} points.`
-  : '';
-const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours : ${plural(snapshot.counts.up, 'score monte', 'scores montent')}, ${plural(snapshot.counts.down, 'baisse', 'baissent')}, ${plural(snapshot.counts.flat, 'reste stable', 'restent stables')}.${strongestText}`;
+const summaryText = english ? englishChartSummary(snapshot) : frenchChartSummary(snapshot);
 ---
 
 <div class="signal-chart" data-signal-history-chart>
   <span data-chart-data hidden>{payload}</span>
-
-  <p class="chart-answer" data-chart-summary aria-live="polite">{english && !allTimes.length ? 'No data available.' : summaryText}</p>
 
   <div class="chart-toolbar">
     <div class="window-buttons" aria-label={t('Période du graphique', 'Chart period')}>
@@ -46,7 +40,7 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
       <button type="button" data-window="30" aria-pressed="false">{t('30 j', '30 days')}</button>
       <button type="button" data-window="free" aria-pressed="false">{t('libre', 'Custom')}</button>
     </div>
-    <p class="chart-hint">{t('Cliquez une série pour l’isoler', 'Select a series to view it on its own')}</p>
+    <p class="chart-hint">{t('Sélectionnez une série pour isoler sa courbe', 'Select a series to view it on its own')}</p>
   </div>
 
   <div class="free-range" data-free-range hidden>
@@ -55,8 +49,14 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
     <button type="button" data-range-apply>{t('Afficher', 'Apply')}</button>
   </div>
 
+  <div class="series-buttons">
+    {series.map(item => (
+      <button type="button" data-series-toggle={item.key} aria-pressed="false">{item.name}</button>
+    ))}
+  </div>
+
   <p class="chart-subtitle" data-chart-subtitle>
-    {english ? (allTimes.length ? englishChartPeriod(start, absoluteEnd) : '') : <>Fenêtre du {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(start))} au {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(absoluteEnd))}. La comparaison prend le dernier point publié au plus tard au début de la période.</>}
+    {allTimes.length > 0 && (english ? englishChartPeriod(start, absoluteEnd) : <>Fenêtre du {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(start))} au {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(absoluteEnd))}. La comparaison prend le dernier point publié au plus tard au début de la période.</>)}
   </p>
 
   <div class="chart-comparison">
@@ -99,8 +99,8 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
             );
           })}
         </g>
-        <text data-axis-start x={padX} y={height - 13} class="axis-label">{formatDate(start)}</text>
-        <text data-axis-end x={width - padX} y={height - 13} text-anchor="end" class="axis-label">{formatDate(absoluteEnd)}</text>
+        <text data-axis-start x={padX} y={height - 13} class="axis-label">{allTimes.length ? formatDate(start) : ''}</text>
+        <text data-axis-end x={width - padX} y={height - 13} text-anchor="end" class="axis-label">{allTimes.length ? formatDate(absoluteEnd) : ''}</text>
       </svg>
 
       <div class="chart-tooltip" data-chart-tooltip hidden aria-live="polite">
@@ -113,19 +113,27 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
     </div>
 
     <div class="chart-legend" aria-label={t('Séries affichées', 'Visible series')}>
-      <div class="legend-heading"><span>{t('Série', 'Series')}</span><span>Score</span><span>{t('Écart', 'Change')}</span></div>
-      {snapshot.moves.map(({ key, name, latest, delta }, index) => (
+      <div class="legend-heading"><span>{t('Série', 'Series')}</span><span>{t('Début → Fin', 'Start → End')}</span><span>{t('Écart', 'Change')}</span></div>
+      {snapshot.moves.map(({ key, name, baseline, latest, delta }, index) => (
         <button type="button" data-series-toggle={key} aria-pressed="false" style={`--series-color: ${series[index].color}`}>
           <svg viewBox="0 0 30 8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke={series[index].color} stroke-width="2.8" stroke-dasharray={series[index].dashPattern} /></svg>
           <span>{name}</span>
-          <strong data-series-score>{latest?.value ?? t('n/d', 'n/a')}</strong>
+          <strong data-series-score>{baseline?.value ?? t('n/d', 'n/a')} → {latest?.value ?? t('n/d', 'n/a')}</strong>
           <span data-series-delta>{delta == null ? t('n/d', 'n/a') : (delta > 0 ? '+' : '') + delta}</span>
         </button>
       ))}
-      <p>{t('Écart en points. Une comparaison indisponible est signalée par « n/d ».', 'Change in points. Unavailable comparisons are marked “n/a”.')}</p>
+      <p>{t('Écart en points. Comparaison indisponible (n/d) en cas de donnée manquante ou de changement de méthode.', 'Change in points. A missing reading or a method change prevents comparison (n/a).')}</p>
     </div>
   </div>
 
+  {instruments.map(item => (
+    <div class="series-actions" data-series-links={item.key} hidden>
+      <a href={item.page}>{item.shortName} →</a>
+      <a href={item.methodology}>{t('Méthode', 'Method')} →</a>
+      <a href={item.downloads.csv}>CSV ↓</a>
+    </div>
+  ))}
+  <p class="chart-answer" data-chart-summary aria-live="polite">{allTimes.length ? summaryText : t('Données indisponibles.', 'No data available.')}</p>
   <div class="evidence-legend" aria-label={t('Niveaux de preuve', 'Data sources')}>
     <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="var(--color-surface)" stroke="currentColor" stroke-width="1.5" /></svg>{t('historique opérationnel', 'operational log')}</span>
     <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="currentColor" /></svg>{t('archive attestée', 'attested archive')}</span>
@@ -165,9 +173,27 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
   .chart-tooltip time { margin-top: .25rem; color: var(--color-muted); }
   .chart-tooltip .tooltip-score { margin: .35rem 0; color: var(--color-signal); font-size: 1.25rem; font-weight: 700; }
   .chart-legend { display: grid; min-width: 0; }
+  .series-buttons, .series-actions:not([hidden]) { display: flex; flex-wrap: wrap; margin-top: .8rem; gap: .45rem; }
+  .series-buttons button, .series-actions a {
+    padding: .6rem .72rem;
+    color: var(--color-nav-idle);
+    border: 1px solid var(--color-line);
+    border-radius: .4rem;
+    font: 500 .8rem/1.45 var(--font-mono);
+    min-height: 44px;
+    cursor: pointer;
+  }
+  .series-buttons button:is(:hover, .is-selected), .series-actions a { color: var(--color-signal); border-color: var(--color-signal); }
+  .signal-chart :is(button, a):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  .signal-chart:not([data-ready]) :is(.series-buttons, .chart-toolbar) { display: none; }
+  .legend-heading { border-radius: .55rem .55rem 0 0; background: var(--color-surface); }
+  .chart-legend span { overflow-wrap: anywhere; }
+  .chart-legend button { width: 100%; }
+  .free-range input { max-width: 100%; }
+  .free-range label { min-width: 0; }
   .chart-legend button, .legend-heading {
     display: grid;
-    grid-template-columns: 1.35rem minmax(0, 1fr) 3.2rem 3.35rem;
+    grid-template-columns: 1.35rem minmax(0, 1fr) 6.4rem 3.8rem;
     align-items: center;
     gap: .6rem;
     min-height: 3.55rem;
@@ -186,7 +212,7 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
   }
   .chart-legend :is(strong, span:last-child, .legend-heading span) { text-align: right; font-family: var(--font-mono); }
   .chart-legend .legend-heading span:first-child { text-align: left; }
-  .chart-legend strong { color: var(--series-color); font-size: 1.13rem; font-weight: 550; }
+  .chart-legend strong { color: var(--series-color); font-size: .96rem; font-weight: 550; }
   .chart-legend svg { width: 100%; height: auto; }
   .chart-legend p { color: var(--color-nav-idle); font: .8rem/1.5 var(--font-read); margin-top: .75rem; }
   .evidence-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .65rem; color: var(--color-muted); font-family: var(--font-mono); font-size: .68rem; }
@@ -194,7 +220,7 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
   .evidence-legend svg { width: .8rem; height: .8rem; color: var(--color-paper); }
   .signal-chart { container-type: inline-size; }
   @container (min-width: 54rem) {
-    .chart-comparison { grid-template-columns: minmax(0, 1.9fr) minmax(20rem, 1fr); gap: 1.75rem; }
+    .chart-comparison { grid-template-columns: minmax(0, 1.3fr) minmax(24rem, 1fr); gap: 1.75rem; }
   }
   .signal-chart .chart-answer { font: 450 1rem/1.5 var(--font-read); }
   .signal-chart .window-buttons button, .free-range input { min-height: 2.75rem; font-size: .84rem; }
@@ -204,6 +230,13 @@ const summaryText = english ? englishChartSummary(snapshot) : `Depuis sept jours
   @media (max-width: 560px) {
     .chart-toolbar { align-items: flex-start; flex-direction: column; }
     .chart-hint { order: -1; }
+    .series-buttons button { padding: .45rem .6rem; font-size: .75rem; }
+    .chart-legend button, .legend-heading { grid-template-columns: minmax(0, 1fr) 5.85rem 3.15rem; padding-inline: .35rem; gap: .35rem; }
+    .legend-heading span:first-child { grid-column: span 1; }
+    .chart-legend svg { display: none; }
+    .chart-legend strong { font-size: .79rem; }
+    .chart-legend button { font-size: .78rem; }
+    .legend-heading { font-size: .67rem; }
     .window-buttons { width: 100%; }
     .window-buttons button { flex: 1; padding-inline: .35rem; }
     .chart-shell { padding: .25rem; }

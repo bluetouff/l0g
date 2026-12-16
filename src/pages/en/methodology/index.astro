@@ -1,6 +1,6 @@
 ---
 import { methodologyPagesEn } from '../../../config/methodology-en.ts';
-import PageHero from '../../../components/PageHero.astro';
+import MethodDirectory from '../../../components/MethodDirectory.astro';
 import SignalPath from '../../../components/SignalPath.astro';
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import { editorialProtocolRelease } from '../../../config/editorial.ts';
@@ -21,7 +21,7 @@ const blocks = [
   alternateLinks={[{ hreflang: 'en', href: `${site}/en/methodology/` }, { hreflang: 'fr', href: `${site}/methodologie/` }, { hreflang: 'x-default', href: `${site}/methodologie/` }]}
 >
   <article class="method-page rise" data-pagefind-body>
-    <PageHero index="05" kicker="methodology" title="Risk indicators," highlight="documented methods." glyph="verify" description="Sources, formulas, dates and limits remain available for inspection and reproduction." />
+    <MethodDirectory english />
     <SignalPath lang="en" />
     <section class="method-grid" id="principles">
       {blocks.map(([title, text]) => (
@@ -76,7 +76,7 @@ const blocks = [
 </EnglishGuidesLayout>
 
 <style>
-  .method-page { max-width:58rem;font-family:var(--font-read); }.method-page h2 { font-family:var(--font-display);font-size:1rem; }
+  .method-page { max-width:68rem;font-family:var(--font-read); }.method-page h2 { font-family:var(--font-display);font-size:1rem; }
   .lede { margin-top: 1.25rem; color: var(--color-paper); font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.75; border-left: 2px solid var(--color-signal); padding-left: 1rem; }
   .method-grid { display: grid; gap: 1rem; margin-top: 2.4rem; }
   @media (min-width: 760px) { .method-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

@@ -3,7 +3,7 @@ import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import '../../../styles/data-page.css';
 import { serializeInlineScriptData } from '../../../lib/security.ts';
 import { publicDataIndex } from '../../../lib/public-data-index.ts';
-import PageHero from '../../../components/PageHero.astro';
+import SeriesDownloads from '../../../components/SeriesDownloads.astro';
 import CollectionFilter from '../../../components/CollectionFilter.astro';
 import TrustBar from '../../../components/TrustBar.astro';
 import { glossaryEntries } from '../../../config/glossary.ts';
@@ -80,11 +80,8 @@ const jsonLd = {
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
 
   <article class="data-page rise" data-pagefind-body>
-    <PageHero index="08" kicker="open data" title="Public data" highlight="to explore and cite"
-      description="Download historical readings, publications and sources. Check the format and origin of each file, along with limits on reuse. All times are in Paris time."
-      glyph="source" stats={[{value:datasets.length,label:'files documented'},{value:'JSON · CSV · NDJSON',label:'open formats'}]}>
-      <TrustBar items={trustItems} ariaLabel="Access and licensing" />
-    </PageHero>
+    <SeriesDownloads lang="en" />
+    <TrustBar items={trustItems} ariaLabel="Access and licensing" />
 
     <section class="data-section" id="jeux-de-donnees" data-filter-collection>
       <CollectionFilter lang="en" label="Find a dataset" placeholder="History, debt, sources, CSV…" />

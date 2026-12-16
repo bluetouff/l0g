@@ -1,4 +1,5 @@
 ---
+import ReadingStart from '../components/ReadingStart.astro';
 import FrenchDossierLinks from '../components/FrenchDossierLinks.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { serializeInlineScriptData } from '../lib/security.ts';
@@ -401,65 +402,19 @@ const jsonLd = {
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
 
   <article class="tour-page rise" data-pagefind-body>
-    <section class="tour-hero" data-pagefind-ignore>
-      <div class="tour-hero-copy">
-        <p class="mono-label glow">// démarrer</p>
-        <h1 class="tour-title font-display glow">
-          Le mode d’emploi humain de <span>l0g</span>.
-        </h1>
-        <p class="tour-lede">
-          Une rampe douce pour les lecteurs qui ne vivent pas dans les filings, les spreads
-          et les tableaux de bord. On part d’une question simple, puis on apprend où cliquer,
-          quoi regarder et quelle erreur éviter.
-        </p>
-        <div class="tour-actions" aria-label="Accès rapides">
-          <a href="#besoin" class="tour-btn tour-btn-primary">choisir mon besoin</a>
-          <a href="#fonctionnalites" class="tour-btn">voir toutes les features</a>
-        </div>
-      </div>
-
-      <div class="tour-console" aria-label="Résumé du parcours de démarrage">
-        <div class="console-top">
-          <span></span><span></span><span></span>
-          <strong>onboarding.soft</strong>
-        </div>
-        <ol class="route-list">
-          <li><span>01</span> comprendre</li>
-          <li><span>02</span> lire</li>
-          <li><span>03</span> surveiller</li>
-          <li><span>04</span> vérifier</li>
-          <li><span>05</span> réutiliser</li>
-        </ol>
-      </div>
-    </section>
+    <ReadingStart />
 
     <section class="tour-section" aria-labelledby="start-dossiers-title">
       <div class="section-head"><h2 id="start-dossiers-title">Dossiers de financement</h2></div>
       <FrenchDossierLinks />
     </section>
 
-    <section class="tour-strip" aria-label="Principe de lecture">
-      <div>
-        <strong>pas un oracle</strong>
-        <span>des instruments datés</span>
-      </div>
-      <div>
-        <strong>pas un conseil</strong>
-        <span>des signaux à vérifier</span>
-      </div>
-      <div>
-        <strong>pas une boîte noire</strong>
-        <span>sources, méthode, limites</span>
-      </div>
-    </section>
-
     <section id="besoin" class="tour-section">
       <div class="section-head">
-        <p class="mono-label glow">// choisis ton besoin</p>
-        <h2>Commencer par les mécanismes essentiels.</h2>
+        <p class="mono-label glow">// Autres parcours</p>
+        <h2>Approfondir une question</h2>
         <p>
-          La bonne entrée dépend de la question du moment. Chaque carte t’envoie vers la
-          fonctionnalité la plus utile, avec une promesse simple.
+          Retrouvez les outils de lecture et de vérification par usage.
         </p>
       </div>
 
@@ -640,182 +595,6 @@ const jsonLd = {
   <style>
     .tour-page {
       max-width: 68rem;
-    }
-
-    .tour-hero {
-      position: relative;
-      display: grid;
-      gap: 1.5rem;
-      align-items: stretch;
-      overflow: hidden;
-      border: 1px solid var(--color-line);
-      border-radius: 18px;
-      padding: clamp(1.2rem, 3vw, 2rem);
-      background:
-        radial-gradient(circle at 12% 8%, color-mix(in srgb, var(--color-signal) 18%, transparent), transparent 34%),
-        radial-gradient(circle at 88% 16%, color-mix(in srgb, var(--color-accent) 15%, transparent), transparent 32%),
-        linear-gradient(135deg, color-mix(in srgb, var(--color-surface) 78%, transparent), color-mix(in srgb, var(--color-ink) 92%, transparent));
-    }
-    .tour-hero::before {
-      content: '';
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      opacity: 0.24;
-      background-image:
-        linear-gradient(color-mix(in srgb, var(--color-line) 60%, transparent) 1px, transparent 1px),
-        linear-gradient(90deg, color-mix(in srgb, var(--color-line) 60%, transparent) 1px, transparent 1px);
-      background-size: 42px 42px;
-      mask-image: radial-gradient(circle at 50% 18%, black, transparent 76%);
-    }
-    @media (min-width: 860px) {
-      .tour-hero { grid-template-columns: minmax(0, 1.08fr) minmax(19rem, 0.72fr); }
-    }
-    .tour-hero-copy,
-    .tour-console {
-      position: relative;
-      z-index: 1;
-    }
-    .tour-title {
-      max-width: 48rem;
-      margin-top: 0.8rem;
-      font-size: clamp(2.1rem, 5vw, 4.05rem);
-      line-height: 0.98;
-      letter-spacing: -0.06em;
-      color: var(--color-bright);
-    }
-    .tour-title span { color: var(--color-signal); }
-    .tour-lede {
-      max-width: 45rem;
-      margin-top: 1.2rem;
-      border-left: 2px solid var(--color-signal);
-      padding-left: 1rem;
-      font-family: var(--font-read);
-      font-size: clamp(1.05rem, 2.1vw, 1.22rem);
-      line-height: 1.72;
-      color: var(--color-paper);
-    }
-    .tour-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.7rem;
-      margin-top: 1.4rem;
-    }
-    .tour-btn {
-      border: 1px solid color-mix(in srgb, var(--color-line-strong) 75%, transparent);
-      border-radius: 999px;
-      padding: 0.62rem 0.9rem;
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--color-paper);
-      background: color-mix(in srgb, var(--color-surface) 50%, transparent);
-      transition: transform 0.16s, border-color 0.16s, background 0.16s;
-    }
-    .tour-btn:hover {
-      transform: translateY(-1px);
-      border-color: color-mix(in srgb, var(--color-signal) 55%, transparent);
-      background: color-mix(in srgb, var(--color-signal) 8%, transparent);
-    }
-    .tour-btn-primary {
-      color: var(--color-ink);
-      border-color: transparent;
-      background: var(--color-signal);
-    }
-    :root[data-theme="light"] .tour-btn-primary { color: #fff; }
-
-    .tour-console {
-      align-self: center;
-      border: 1px solid color-mix(in srgb, var(--color-signal) 22%, var(--color-line));
-      border-radius: 14px;
-      background: color-mix(in srgb, var(--color-ink) 72%, transparent);
-      box-shadow: 0 24px 80px color-mix(in srgb, var(--color-signal) 8%, transparent);
-      overflow: hidden;
-    }
-    :root[data-theme="light"] .tour-console {
-      background: color-mix(in srgb, var(--color-surface) 88%, transparent);
-    }
-    .console-top {
-      display: flex;
-      align-items: center;
-      gap: 0.4rem;
-      border-bottom: 1px solid var(--color-line);
-      padding: 0.72rem 0.8rem;
-      color: var(--color-muted);
-      font-family: var(--font-mono);
-      font-size: 0.68rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-    .console-top span {
-      width: 0.58rem;
-      height: 0.58rem;
-      border-radius: 999px;
-      background: var(--color-line-strong);
-    }
-    .console-top span:nth-child(1) { background: var(--color-accent); }
-    .console-top span:nth-child(2) { background: var(--color-amber); }
-    .console-top span:nth-child(3) { background: var(--color-signal); }
-    .console-top strong {
-      margin-left: auto;
-      font-weight: 500;
-      color: var(--color-muted);
-    }
-    .route-list {
-      display: grid;
-      margin: 0;
-      list-style: none;
-      gap: 0.15rem;
-      padding: 0.9rem;
-    }
-    .route-list li {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 0.7rem 0.8rem;
-      color: var(--color-paper);
-      background: color-mix(in srgb, var(--color-surface) 42%, transparent);
-    }
-    .route-list li span {
-      color: var(--color-signal);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-    }
-    .route-list li:nth-child(3) {
-      border-color: color-mix(in srgb, var(--color-signal) 38%, transparent);
-      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-signal) 10%, transparent);
-    }
-
-    .tour-strip {
-      display: grid;
-      gap: 0.75rem;
-      margin-top: 1rem;
-    }
-    @media (min-width: 760px) {
-      .tour-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    }
-    .tour-strip div {
-      border: 1px solid var(--color-line);
-      border-radius: 12px;
-      padding: 0.9rem 1rem;
-      background: color-mix(in srgb, var(--color-surface) 28%, transparent);
-    }
-    .tour-strip strong {
-      display: block;
-      color: var(--color-bright);
-      font-family: var(--font-display);
-      font-size: 0.95rem;
-    }
-    .tour-strip span {
-      display: block;
-      margin-top: 0.28rem;
-      color: var(--color-muted);
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
     }
 
     .tour-section { margin-top: 3.4rem; }
@@ -1328,12 +1107,10 @@ const jsonLd = {
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .tour-btn,
       .intent-card,
       .cta-row a {
         transition: border-color 0.16s, background 0.16s;
       }
-      .tour-btn:hover,
       .intent-card:hover,
       .cta-row a:hover {
         transform: none;

@@ -2,7 +2,7 @@
 import { publicDataIndex } from '../lib/public-data-index.ts';
 import '../styles/data-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import SeriesDownloads from '../components/SeriesDownloads.astro';
 import CollectionFilter from '../components/CollectionFilter.astro';
 import TrustBar from '../components/TrustBar.astro';
 import { glossaryEntries } from '../config/glossary.ts';
@@ -83,11 +83,8 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   <script type="application/ld+json" is:inline set:html={safeJsonLd} />
 
   <article class="data-page rise" data-pagefind-body>
-    <PageHero index="08" kicker="données ouvertes" title="Des données publiques," highlight="à explorer et à citer."
-      description="Signaux, historique, publications et références. Chaque fichier conserve son format, sa provenance et ses limites d’utilisation."
-      glyph="source" stats={[{value:datasets.length,label:'fichiers documentés'},{value:'JSON · CSV · NDJSON',label:'formats ouverts'}]}>
-      <TrustBar items={trustItems} />
-    </PageHero>
+    <SeriesDownloads lang="fr" />
+    <TrustBar items={trustItems} />
 
     <section class="data-section" id="jeux-de-donnees" data-filter-collection>
       <CollectionFilter label="Trouver un jeu de données" placeholder="Historique, dette, sources, CSV…" />

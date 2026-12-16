@@ -1,0 +1,34 @@
+---
+import L0gGlyph, { type GlyphName } from './L0gGlyph.astro';
+interface Props { lang: 'fr' | 'en'; from: 'search' | 'guides' }
+const { lang, from } = Astro.props;
+const en = lang === 'en';
+const links: { href: string; label: string; detail: string; icon: GlyphName }[] = [
+  { href: en ? '/en/glossary/' : '/glossaire/', label: en ? 'Glossary' : 'Glossaire', detail: en ? 'Look up a term' : 'Retrouver une définition', icon: 'read' },
+  { href: en ? '/en/tools/' : '/outils/', label: en ? 'Analysis tools' : 'Outils', detail: en ? 'Test an assumption' : 'Tester une hypothèse', icon: 'observe' },
+];
+if (from === 'search') links.push(
+  { href: en ? '/en/guides/' : '/guides/', label: 'Guides', detail: en ? 'Learn to read a document' : 'Apprendre à lire un document', icon: 'understand' },
+  { href: en ? '/en/subjects/' : '/sujets/', label: en ? 'Subjects' : 'Sujets suivis', detail: en ? 'Find an investigation' : 'Choisir une enquête', icon: 'retrieve' },
+);
+---
+
+<nav class="library-links" aria-label={en ? 'Quick links' : 'Accès directs'} data-pagefind-ignore>
+  <h2 class="mono-label">// {en ? 'Quick links' : 'Accès directs'}</h2>
+  {links.map(({ href, label, detail, icon }) => (
+    <a href={href}>
+      <L0gGlyph name={icon} size="sm" />
+      <span>{label}<small>{detail}</small></span>
+      <span aria-hidden="true">→</span>
+    </a>
+  ))}
+</nav>
+
+<style>
+  h2 { color:var(--color-signal); padding-bottom:.9rem; }
+  a { display:grid; grid-template-columns:auto minmax(0,1fr) auto; gap:.9rem; align-items:center; border-block-start:1px solid var(--color-line); padding:.95rem 0; color:var(--color-bright); font:550 1rem/1.3 var(--font-mono); }
+  a:last-child { border-block-end:1px solid var(--color-line); }
+  small { display:block; margin-top:.3rem; color:var(--color-muted); font:400 .9rem/1.45 var(--font-read); }
+  a:hover, a > span:last-child { color:var(--color-signal); }
+  a:focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
+</style>

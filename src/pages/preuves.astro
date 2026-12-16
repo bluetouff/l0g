@@ -3,6 +3,7 @@ import { evidenceSnapshot, fileMeta } from '../lib/site-evidence.ts';
 import '../styles/evidence-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import FreshnessBadge from '../components/FreshnessBadge.astro';
+import EvidenceExample from '../components/EvidenceExample.astro';
 import TrustBar from '../components/TrustBar.astro';
 
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
@@ -127,11 +128,12 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   <article class="proof-page rise" data-pagefind-body>
     <section class="proof-hero">
       <p class="mono-label glow">// preuves</p>
-      <h1 class="proof-title font-display glow">Changements, artefacts, vérifications.</h1>
+      <h1 class="proof-title font-display">Remonter au document</h1>
+      <EvidenceExample lang="fr" />
+      <h2 class="proof-records">Versions et fichiers publics</h2>
       <p class="proof-lede">
-        Cette page rassemble les preuves opérationnelles du site : derniers commits,
-        fichiers publiés, surfaces sécurité, fraîcheur des snapshots et liens de contrôle.
-        Elle ne remplace pas le dépôt GitHub ; elle rend sa lecture plus directe.
+        Retrouvez les dernières modifications sur GitHub, les fichiers publiés et les dates de mise à jour des données.
+        Les heures sont indiquées en heure de Paris.
       </p>
       <TrustBar items={trustItems} />
       <p class="proof-build mono-label">

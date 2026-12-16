@@ -1,9 +1,7 @@
 ---
 import { SITE_URL } from '../../config/entities.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Sidebar from '../../components/Sidebar.astro';
 import SupportCard from '../../components/SupportCard.astro';
-import PageHero from '../../components/PageHero.astro';
 import PublicationLibrary from '../../components/PublicationLibrary.astro';
 import PublicationSpotlight from '../../components/PublicationSpotlight.astro';
 import AnalysisPagination from '../../components/AnalysisPagination.astro';
@@ -15,6 +13,7 @@ const isFirst = page.currentPage === 1;
 ---
 
 <BaseLayout
+  sidebar={false}
   title={isFirst ? 'Publications numériques' : `Publications numériques, page ${page.currentPage}`}
   description={isFirst
     ? 'Les essais et enquêtes l0g réunis en éditions numériques gratuites, structurées et vérifiables.'
@@ -27,66 +26,23 @@ const isFirst = page.currentPage === 1;
   ogImage="/og/catalogue/publications-fr-v1.jpg"
   ogImageAlt="Les enquêtes l0g en livres. Le catalogue des éditions EPUB, illustré par une bibliothèque de verre sombre et des liens de sources cyan et rose."
 >
-  <div slot="sidebar" class="publication-sidebar">
-    <SupportCard />
-    <Sidebar path={Astro.url.pathname} />
-  </div>
-
-  <div class="publication-intro">
-    <PageHero
-      index="06"
-      kicker="éditions l0g"
-      title="Les enquêtes l0g"
-      description="Les publications numériques réunissent essais et séries d’articles dans un ordre de lecture continu, avec leurs sources, leurs limites et leurs documents associés."
-      glyph="read"
-      accent="var(--color-amber)"
-      stats={[
-        { value: page.total, label: 'éditions disponibles' },
-        { value: 179, label: 'chapitres et enquêtes' },
-        { value: page.total, label: 'EPUB gratuits' },
-      ]}
-    >
-      <Fragment slot="title">
-        Les enquêtes <span class="publication-wordmark brand-mark"><span class="text-paper">l</span><span class="brand-0 text-signal">0</span><span class="text-paper">g</span><span class="brand-cursor text-accent" aria-hidden="true">_</span></span>
-      </Fragment>
-    </PageHero>
-  </div>
-
-  <section class="publication-list" aria-labelledby="publication-list-title">
-    <p class="mono-label">// catalogue</p>
-    <h2 id="publication-list-title">Éditions disponibles</h2>
-    <p class="publication-range">Publications {page.start} à {page.end} sur {page.total} · Page {page.currentPage} sur {page.totalPages}</p>
+  <section class="book-list" aria-labelledby="publication-list-title" data-pagefind-body>
+    <p class="mono-label">// Publications</p>
+    <h1 id="publication-list-title">Les enquêtes l0g</h1>
     <PublicationLibrary currentPage={page.currentPage} lang="fr">
-    <div class="publication-grid">
       {page.items.map((item) => <PublicationSpotlight publication={item.id} />)}
-    </div>
     </PublicationLibrary>
     <div data-publication-pagination>
-    <AnalysisPagination
-      currentPage={page.currentPage}
-      totalPages={page.totalPages}
-      pageHref={(number) => publicationPageHref('fr', number)}
-      ariaLabel="Pagination des publications"
-      previousLabel="Précédent"
-      nextLabel="Suivant"
-    />
+      <AnalysisPagination
+        currentPage={page.currentPage}
+        totalPages={page.totalPages}
+        pageHref={(number) => publicationPageHref('fr', number)}
+        ariaLabel="Pagination des publications"
+        previousLabel="Précédent"
+        nextLabel="Suivant"
+      />
     </div>
+    <p class="book-note">Chaque livre réunit les articles d’une enquête dans l’ordre de lecture, avec leurs sources, leurs limites et les documents associés.</p>
+    <SupportCard compact />
   </section>
 </BaseLayout>
-
-<style>
-  .publication-sidebar { display: grid; gap: 1.1rem; }
-  .publication-intro { --page-title-size: clamp(1.25rem, 6.5vw, 2.6rem); }
-  .publication-wordmark { font-size: 1em; vertical-align: baseline; }
-  .publication-list { margin-top: 2.8rem; }
-  .publication-list > .mono-label { color: var(--color-amber); }
-  .publication-list > h2 {
-    margin: 0.35rem 0 1rem;
-    color: var(--color-bright);
-    font-family: var(--font-display);
-    font-size: var(--section-title-size);
-    line-height: 1.25;
-  }
-  .publication-grid { display: grid; gap: 1.25rem; }
-  .publication-range { margin: -0.25rem 0 1.5rem; color: var(--color-muted); font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.7; }
-</style>

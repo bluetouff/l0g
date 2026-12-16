@@ -1,0 +1,68 @@
+---
+interface Props { english?: boolean; inArticle?: boolean }
+const { english = false, inArticle = false } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
+const article = t('/posts/gaz-europe-capacite-soutirage/', '/en/analysis/europe-gas-storage-withdrawal-capacity/');
+const source = inArticle ? '#source-S06' : article + '#source-S06';
+// ACER, AEGIS 1320, figure 8. National maximum withdrawal capacity in GWh/day.
+const readings = [
+  { fill: 80, be: 169.66, dk: 156 },
+  { fill: 60, be: 169.66, dk: 156 },
+  { fill: 30, be: 33.93, dk: 156 },
+];
+const max = Math.max(...readings.flatMap(({ be, dk }) => [be, dk]));
+const format = new Intl.NumberFormat(t('fr-FR', 'en-GB'));
+---
+
+<fieldset class="withdrawal" data-pagefind-ignore>
+  <legend class="sr-only">{t('Remplissage des stockages de gaz', 'Gas storage fill level')}</legend>
+  <p class="mono-label">// {t('Stockage de gaz · Europe', 'Gas storage · Europe')}</p>
+  <p class="question">{t('À quel rythme le gaz peut-il sortir ?', 'How quickly can gas leave storage?')}</p>
+  <p>{t('Débit maximal en GWh par jour, selon le remplissage.', 'Maximum daily withdrawal in GWh at each fill level.')}</p>
+  <div class="levels">
+    {readings.map(({ fill, be, dk }) => (
+      <>
+        <label><input type="radio" name="gas-storage-fill" value={fill} checked={fill === 30} /><span>{fill} %</span></label>
+        <div class="rates">
+          {[{ place: t('Belgique', 'Belgium'), value: be }, { place: t('Danemark', 'Denmark'), value: dk }].map(({ place, value }) => (
+            <div class="rate">
+              <span>{place}</span>
+              <span class="scale" aria-hidden="true"><span style={{ width: `${value / max * 100}%` }} /></span>
+              <strong>{format.format(value)}</strong>
+            </div>
+          ))}
+        </div>
+      </>
+    ))}
+  </div>
+  <p class="source">{t('Capacités théoriques · ACER, 19 oct. 2026, fig. 8.', 'Theoretical capacity · ACER, 19 Oct 2026, fig. 8.')} <a href={source}>[S06] ↗</a></p>
+</fieldset>
+
+<style>
+  .withdrawal {
+    min-width: 0; margin: 0; padding: clamp(1rem, 3vw, 1.65rem);
+    background: var(--color-surface); border: 1px solid var(--color-line-strong);
+    border-radius: var(--radius-panel); color: var(--color-paper);
+    font: .95rem/1.5 var(--font-read);
+  }
+  .mono-label, a { color: var(--color-signal); }
+  .question { color: var(--color-bright); font: 550 clamp(1.15rem, 2vw, 1.55rem)/1.25 var(--font-display); letter-spacing: -.03em; margin: .55rem 0; text-wrap: balance; }
+  .levels { display: flex; flex-wrap: wrap; gap: .55rem; margin: .95rem 0 .75rem; }
+  label { position: relative; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  label span { display: grid; place-items: center; padding: .5rem .85rem; min-height: 44px; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); font: 500 .88rem/1.35 var(--font-mono); }
+  input:focus-visible + span { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  input:checked + span { color: var(--color-signal); border-color: currentColor; background: color-mix(in srgb, currentColor 8%, transparent); }
+  .rates { flex: 1 0 100%; display: grid; gap: .65rem; margin-top: .5rem; }
+  @supports selector(:has(*)) {
+    .rates { order: 1; }
+    label:not(:has(:checked)) + .rates { display: none; }
+  }
+  .rate { display: grid; grid-template-columns: 5.2em minmax(0, 1fr) 4.5em; gap: .5em; align-items: center; font-size: .88rem; }
+  .scale { height: .75rem; background: var(--color-line); }
+  .scale span { display: block; height: 100%; background: var(--color-signal); }
+  .rate + .rate .scale span { background: var(--color-topic-blue); }
+  strong { text-align: right; font: 500 .87rem var(--font-mono); }
+  .source { color: var(--color-muted); font-size: .82rem; }
+  @media print { .rates, label:not(:has(:checked)) + .rates { display: grid; order: 0; } }
+</style>

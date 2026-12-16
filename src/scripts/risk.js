@@ -2,6 +2,8 @@
    Servi comme actif versionné depuis l'origine du site -> compatible CSP stricte.
    Aucun appel tiers : le navigateur ne lit qu'un fichier local de l0g.fr. */
 (function () {
+  var english = document.documentElement?.lang === 'en';
+  var levels = new Map(english ? JSON.parse(document.getElementById('risk-updated')?.dataset.levels || '[]') : []);
   var TONE = {
     calm: 'var(--color-signal)',       // teal — détendu
     moderate: 'var(--color-amber)',    // ambre — modéré
@@ -22,7 +24,7 @@
     try {
       var date = new Date(value);
       if (isNaN(date.getTime())) return null;
-      return date.toLocaleString('fr-FR', {
+      return date.toLocaleString(english ? 'en-GB' : 'fr-FR', {
         day: '2-digit',
         month: '2-digit',
         timeZone: 'Europe/Paris',
@@ -38,6 +40,23 @@
     var brentDate = item.componentDates && item.componentDates.brent;
     var wtiDate = item.componentDates && item.componentDates.wti;
     var componentDate = brentDate === wtiDate ? formatDate(brentDate, false) : null;
+    if (english) {
+      const date = sourceDate || 'date unknown';
+      if (item.sourceStatus === 'fallback' || item.fallbackLayer === 'aggregator') {
+        return 'Fallback · last successful update ' + (formatDate(item.lastSuccessAt, true) || 'unknown');
+      }
+      if (signalExpired(item)) return 'Expired · calculated ' + date;
+      if (item.cacheUsed === true) return 'Validated cache · calculated ' + date;
+      if (item.timelinessStatus === 'stale') return 'Stale data · ' + date;
+      if (item.qualityStatus === 'official-delayed') {
+        return item.key === 'us' || item.key === 'debt'
+          ? 'Delayed quarterly release · ' + date
+          : 'Delayed EIA oil data · ' + (componentDate || 'date unknown');
+      }
+      if (item.qualityStatus === 'degraded') return 'Reduced coverage · ' + date;
+      if (item.qualityStatus === 'unknown') return 'Partial provenance · date unknown';
+      return 'Source · ' + date;
+    }
     if (item.sourceStatus === 'fallback' || item.fallbackLayer === 'aggregator') {
       return 'repli best effort · dernier succès ' + (formatDate(item.lastSuccessAt, true) || 'inconnu');
     }
@@ -95,6 +114,7 @@
     if (!data || !Array.isArray(data.indices)) return;
     lastRendered = data;
     data.indices.forEach(function (it) {
+      if (!it || !['us', 'eu', 'yen', 'energie', 'debt'].includes(it.key)) return;
       var tile = document.querySelector('[data-risk="' + it.key + '"]');
       if (!tile) return;
       var color = TONE[it.tone] || 'var(--color-muted)';
@@ -103,14 +123,16 @@
       var fillEl = tile.querySelector('[data-fill]');
       var statusEl = tile.querySelector('[data-status]');
       var degraded = isDegraded(it);
-      var unavailable = isUnavailable(it);
+      var unavailable = it.value == null || isUnavailable(it);
       tile.dataset.degraded = degraded ? 'true' : 'false';
       if (valEl) {
         valEl.textContent = !unavailable && it.value != null ? it.value : '—';
         valEl.style.color = unavailable ? 'var(--color-muted)' : color;
       }
       if (lvlEl) {
-        lvlEl.textContent = unavailable ? 'INDISPONIBLE' : it.level || '';
+        lvlEl.textContent = english
+          ? (unavailable ? 'UNAVAILABLE' : levels.get(it.level) || it.level || '')
+          : unavailable ? 'INDISPONIBLE' : it.level || '';
         lvlEl.style.color = unavailable ? 'var(--color-muted)' : color;
       }
       if (fillEl) {
@@ -132,13 +154,13 @@
         var statusDetail = '';
         if (data.status === 'degraded') {
           statusDetail = count
-            ? ' · état dégradé visible (' + count + ')'
+            ? (english ? ' · reduced coverage (' : ' · état dégradé visible (') + count + ')'
             : officialDelayedCount
-              ? ' · source officielle différée (' + officialDelayedCount + ')'
-              : ' · état dégradé déclaré';
+              ? (english ? ' · delayed official release (' : ' · source officielle différée (') + officialDelayedCount + ')'
+              : english ? ' · flagged as degraded' : ' · état dégradé déclaré';
         }
         upd.textContent = d
-          ? ' Assemblage ' + d + statusDetail + '.'
+          ? (english ? ' Assembled ' : ' Assemblage ') + d + statusDetail + '.'
           : '';
       } catch (e) {}
     }

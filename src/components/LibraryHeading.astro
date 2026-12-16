@@ -1,0 +1,22 @@
+---
+interface Props { kicker: string; title: string; }
+const { kicker, title } = Astro.props;
+---
+
+<header class="library-heading">
+  <div>
+    <p class="mono-label">// {kicker}</p>
+    <h1>{title}</h1>
+  </div>
+  <slot />
+</header>
+
+<style>
+  .library-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.3rem 1rem; margin:.25rem 0 1.65rem; }
+  .library-heading p { color:var(--color-signal); font:500 .75rem/1.5 var(--font-mono); letter-spacing:.075em; }
+  .library-heading h1 { margin:.45rem 0 0; font-family:var(--font-mono); color:var(--color-bright); }
+  @media(max-width:640px) {
+    .library-heading { margin:.1rem 0 1rem; }
+    .library-heading p { font-size:.69rem; }
+  }
+</style>

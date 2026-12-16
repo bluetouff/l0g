@@ -1,7 +1,5 @@
-import { loadReadingStyles } from '../lib/reading-styles.ts';
-import styles from '../styles/publication-library.css?url&no-inline';
 const root=document.querySelector<HTMLElement>('[data-publication-library]');
-if(root)void loadReadingStyles(styles).then(()=>initialize(root)).catch(()=>{/* The original six-edition page and pagination remain usable. */});
+if (root) initialize(root);
 function initialize(root: HTMLElement) {
   const en=root.dataset.lang==='en';const tr=(fr:string,english:string)=>en?english:fr;
   const templates=Array.from(root.querySelectorAll<HTMLTemplateElement>('[data-publication-template]'));
@@ -10,6 +8,8 @@ function initialize(root: HTMLElement) {
   const results=root.querySelector<HTMLElement>('[data-publication-results]')!,fallback=root.querySelector<HTMLElement>('[data-publication-fallback]')!;
   const topic=root.querySelector<HTMLSelectElement>('[data-publication-topic]')!,more=root.querySelector<HTMLButtonElement>('[data-publication-more]')!;
   const pagination=root.closest('section')?.querySelector<HTMLElement>('[data-publication-pagination]');
+  const feature = root.querySelector<HTMLElement>('[data-publication-feature]')!;
+  const featureBook = feature.querySelector<HTMLElement>('[data-feature-book]')!;
   let view='covers',visible=size;
   try{if(localStorage.getItem('l0g-publication-view-v1')==='details')view='details';}catch{/* Session-only preference. */}
   function render() {
@@ -17,6 +17,9 @@ function initialize(root: HTMLElement) {
     const shown=topic.value?selected.slice(0,visible):selected.slice((page-1)*size,page*size);
     root.dataset.view=view;
     results.replaceChildren(...shown.map(item=>item.content.cloneNode(true)));results.hidden=false;fallback.hidden=true;
+    feature.hidden = view !== 'covers' || !shown.length;
+    featureBook.replaceChildren();
+    if (!feature.hidden) featureBook.append(shown[0].content.cloneNode(true));
     more.hidden=!topic.value||shown.length>=selected.length;if(pagination)pagination.hidden=!!topic.value;
     root.querySelector('[data-publication-status]')!.textContent=topic.value
       ?tr(`${selected.length} publication${selected.length>1?'s':''} · ${shown.length} affichée${shown.length>1?'s':''} · tout le catalogue`,`${selected.length} editions · ${shown.length} shown · full catalogue`)

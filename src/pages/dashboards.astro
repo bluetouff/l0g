@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
+import RiskBand from '../components/RiskBand.astro';
+import '../styles/dashboard-index.css';
 import TrustBar from '../components/TrustBar.astro';
 import { dashboards } from '../config/sidebar.ts';
 import { methodologyBySlug, methodologyUrl, riskBandScaleCaveat } from '../config/methodology.ts';
@@ -38,114 +39,42 @@ const trustItems = [
   ]}
   sidebar={false}
 >
-  <PageHero
-    index="04"
-    kicker="tableaux de bord"
-    title="Observer un mécanisme."
-    highlight="Lire chaque score dans son contexte."
-    description="Chaque instrument suit une question précise sur données publiques. Le serveur écrit un instantané ; votre navigateur ne contacte aucun tiers."
-    secondary="Un niveau élevé appelle une vérification dans la fiche méthodologique. Il ne constitue ni une probabilité universelle, ni un signal d’achat ou de vente."
-    glyph="observe"
-    accent="var(--color-amber)"
-    stats={[
-      { value: dashboardCards.length, label: 'instruments publics' },
-      { value: '0 tiers', label: 'appel navigateur' },
-      { value: 'ouvert', label: 'code et méthode' },
-    ]}
-  >
-    <TrustBar items={trustItems} />
-    <div class="dash-note">
-      <span class="mono-label">// lecture des scores</span>
-      <p>
-        {riskBandScaleCaveat.summary} Un score proche sur deux outils différents ne signifie
-        pas une équivalence statistique : il faut lire la fiche de chaque instrument.
-      </p>
-    </div>
-  </PageHero>
-
-  <div class="mt-9 grid gap-5 sm:grid-cols-2">
-    {
-      dashboardCards.map((d) => (
-        <article
-          id={d.slug}
-          class="fiche card flex flex-col overflow-hidden"
-          style={`--a:${accentVar[d.accent]}`}
-        >
-          <div class="fiche-preview">
-            {d.preview ? (
-              <img
-                src={d.preview.src}
-                alt={`Aperçu — ${d.label}`}
-                width={d.preview.width}
-                height={d.preview.height}
-                loading="lazy"
-                decoding="async"
-              />
-            ) : (
-              <span class="fiche-glyph" aria-hidden="true">{d.glyph}</span>
-            )}
-          </div>
-
-          <div class="flex flex-1 flex-col p-5">
-            <header class="flex items-center gap-3">
-              <span class="fiche-tile flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-lg text-lg">
-                {d.glyph}
-              </span>
-              <span class="min-w-0">
-                <span class="block text-[0.98rem] font-semibold text-bright">
-                  {d.label}
-                  {d.beta && <span class="beta-badge">beta</span>}
-                </span>
-                <span class="block text-xs text-muted">{d.sub}</span>
-              </span>
-            </header>
-
-            <p class="fiche-q mt-4">{d.question}</p>
-
-            <dl class="fiche-meta mt-4">
-              <div>
-                <dt>Sources</dt>
-                <dd>{d.sources.join(' · ')}</dd>
-              </div>
-              <div>
-                <dt>Mise à jour</dt>
-                <dd>{d.cadence}</dd>
-              </div>
-              <div>
-                <dt>Stack</dt>
-                <dd>{d.stack}</dd>
-              </div>
+  <div class="dashboard-index">
+    <p class="mono-label">// Observer</p>
+    <h1>Tableaux de bord</h1>
+    <RiskBand />
+    <h2>Choisir un instrument</h2>
+    {dashboardCards.map((d) => (
+      <article id={d.slug} style={`--instrument:${accentVar[d.accent]}`}>
+        <div class="dashboard-id">
+          <h3>{d.label}{d.beta && <small> beta</small>}</h3>
+          <p>{d.sub}</p>
+        </div>
+        <p>{d.question}</p>
+        <div class="dashboard-links">
+          <a class="open-tool" href={d.l0gEntry?.href ?? d.href}
+            target={d.l0gEntry ? undefined : '_blank'} rel={d.l0gEntry ? undefined : 'noopener noreferrer'}>
+            {d.l0gEntry?.label ?? "Ouvrir l’outil"} <span aria-hidden="true">{d.l0gEntry ? '→' : '↗'}</span>
+          </a>
+          {d.l0gEntry && <a href={d.href} target="_blank" rel="noopener noreferrer">ouvrir 13FLOW</a>}
+          {d.methodologyHref && <a href={d.methodologyHref}>Méthode →</a>}
+        </div>
+        <details>
+          <summary>Sources et mises à jour</summary>
+          <div class="dashboard-details">
+            {d.preview && <img src={d.preview.src} alt={`Aperçu · ${d.label}`} width={d.preview.width} height={d.preview.height} loading="lazy" decoding="async" />}
+            <dl>
+              <dt>Sources</dt><dd>{d.sources.join(' · ')}</dd>
+              <dt>Mise à jour</dt><dd>{d.cadence}</dd>
+              <dt>Technologie</dt><dd>{d.stack}</dd>
+              {d.repo && <><dt>Code</dt><dd><a href={d.repo} target="_blank" rel="noopener noreferrer">Code source ↗</a></dd></>}
             </dl>
-
-            <footer class="mt-auto flex items-center gap-5 pt-5">
-              <a
-                href={d.l0gEntry?.href ?? d.href}
-                target={d.l0gEntry ? undefined : '_blank'}
-                rel={d.l0gEntry ? undefined : 'noopener'}
-                class="fiche-cta"
-              >
-                {d.l0gEntry?.label ?? "Ouvrir l'outil"} <span aria-hidden="true">›</span>
-              </a>
-              {d.l0gEntry && (
-                <a href={d.href} target="_blank" rel="noopener" class="link-term text-xs">
-                  ouvrir 13FLOW
-                </a>
-              )}
-              {d.methodologyHref && (
-                <a href={d.methodologyHref} class="link-term text-xs">
-                  méthode
-                </a>
-              )}
-              {d.repo && (
-                <a href={d.repo} target="_blank" rel="noopener" class="link-term text-xs">
-                  code
-                </a>
-              )}
-            </footer>
           </div>
-        </article>
-      ))
-    }
+        </details>
+      </article>
+    ))}
+    <p class="dashboard-note">{riskBandScaleCaveat.summary} Comparez chaque valeur à <a href="/series/">son propre historique</a>.</p>
+    <TrustBar items={trustItems} />
   </div>
 
   <p class="mt-8 max-w-2xl text-xs leading-relaxed text-muted" data-pagefind-ignore>
@@ -158,101 +87,5 @@ const trustItems = [
     Ceci n'est pas un conseil en investissement.
   </p>
 
-  <style>
-    .fiche {
-      --a: var(--color-signal);
-      border-top: 2px solid color-mix(in srgb, var(--a) 60%, transparent);
-    }
-    .beta-badge {
-      display: inline-block;
-      margin-left: 0.5rem;
-      vertical-align: middle;
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--color-amber);
-      border: 1px solid color-mix(in srgb, var(--color-amber) 55%, transparent);
-      background: color-mix(in srgb, var(--color-amber) 12%, transparent);
-      border-radius: 6px;
-      padding: 0.1rem 0.4rem;
-    }
-    .dash-note {
-      margin-top: 1rem;
-      max-width: 46rem;
-      border-left: 2px solid color-mix(in srgb, var(--color-amber) 65%, transparent);
-      padding: 0.8rem 0 0.8rem 1rem;
-      background: color-mix(in srgb, var(--color-amber) 4%, transparent);
-    }
-    .dash-note span {
-      color: var(--color-amber);
-    }
-    .dash-note p {
-      margin-top: 0.35rem;
-      color: var(--color-muted);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
 
-    .fiche:hover { border-top-color: var(--a); }
-
-    .fiche-preview {
-      position: relative;
-      height: 132px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      border-bottom: 1px solid var(--color-line);
-      background: radial-gradient(120% 150% at 50% 0%, color-mix(in srgb, var(--a) 13%, transparent), transparent 68%);
-    }
-    .fiche-preview img { width: 100%; height: 100%; object-fit: cover; }
-    .fiche-glyph {
-      font-size: 3.2rem; line-height: 1; opacity: 0.55;
-      filter: drop-shadow(0 0 20px color-mix(in srgb, var(--a) 45%, transparent));
-    }
-
-    .fiche-tile {
-      border: 1px solid color-mix(in srgb, var(--a) 35%, transparent);
-      background: color-mix(in srgb, var(--a) 10%, transparent);
-    }
-
-    .fiche-q {
-      font-family: var(--font-read);
-      font-size: 1.02rem;
-      line-height: 1.45;
-      color: var(--color-bright);
-    }
-
-    .fiche-meta { display: grid; gap: 0.55rem; }
-    .fiche-meta > div { display: flex; gap: 0.7rem; }
-    .fiche-meta dt {
-      flex: 0 0 5.2rem;
-      font-family: var(--font-mono);
-      font-size: 0.6rem;
-      letter-spacing: 0.11em;
-      text-transform: uppercase;
-      color: var(--color-muted);
-      padding-top: 0.18rem;
-    }
-    .fiche-meta dd { margin: 0; font-size: 0.82rem; color: var(--color-paper); }
-
-    .fiche-cta {
-      font-family: var(--font-mono);
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--a);
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-    }
-    .fiche-cta span { transition: transform 0.2s; }
-    .fiche:hover .fiche-cta span { transform: translateX(3px); }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fiche-cta span { transition: none; }
-    }
-  </style>
 </BaseLayout>

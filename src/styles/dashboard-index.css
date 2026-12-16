@@ -1,0 +1,39 @@
+.dashboard-index {
+  overflow-wrap: anywhere;
+  color: var(--color-paper);
+  font: 1rem/1.55 var(--font-read);
+}
+.dashboard-index > .mono-label, .dashboard-index > article a, .dashboard-note a { color: var(--color-signal); }
+.dashboard-index > :is(h1, h2), .dashboard-id h3 { color: var(--color-bright); font-family: var(--font-display); }
+.dashboard-index h1 { margin: .35rem 0 1.65rem; font-size: clamp(1.7rem, 3.2vw, 2.8rem); line-height: 1.16; letter-spacing: -.035em; }
+.dashboard-index > h2 { margin: 2rem 0 .75rem; font-size: 1.35rem; }
+.dashboard-index > article {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr) minmax(0, .8fr);
+  align-items: start;
+  gap: .35rem 2rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--color-line);
+}
+.dashboard-id { border-left: 2px solid var(--instrument); padding-left: 1rem; }
+.dashboard-id h3 { font-size: 1.05rem; line-height: 1.35; }
+.dashboard-id p, .dashboard-note { margin: .4rem 0 0; font-size: .9rem; color: var(--color-muted); }
+.dashboard-links { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .85rem; }
+.dashboard-links a { font: 500 .85rem/1.45 var(--font-mono); display: inline-flex; gap: .35rem; align-items: center; min-height: 2.5rem; }
+.dashboard-links .open-tool { border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); color: var(--color-bright); padding: .5rem .85rem; }
+.dashboard-index > article a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.dashboard-index details { grid-column: 2 / -1; }
+.dashboard-index summary { cursor: pointer; color: var(--color-muted); font: 500 .85rem/1.5 var(--font-mono); padding-block: .5rem; }
+.dashboard-index summary:hover, .dashboard-index details[open] summary { color: var(--color-signal); }
+.dashboard-details { display: flex; flex-wrap: wrap; gap: 1rem; margin-block: .5rem; align-items: start; font-size: .9rem; }
+.dashboard-details img, .dashboard-details dl { flex: 1 1 16rem; min-width: 0; }
+.dashboard-details img { border-radius: var(--radius-panel); width: 100%; height: auto; }
+.dashboard-details dt { color: var(--color-muted); }
+.dashboard-details dd { margin: 0 0 .65rem; }
+.dashboard-note { border-top: 1px solid var(--color-line); padding-top: 1rem; margin-bottom: 1rem; }
+@media (max-width: 760px) {
+  .dashboard-index > article { grid-template-columns: 1fr; gap: .75rem; }
+  .dashboard-index details { grid-column: auto; }
+  .dashboard-links a { min-height: 44px; }
+  .dashboard-index summary { padding-block: .8rem; }
+}

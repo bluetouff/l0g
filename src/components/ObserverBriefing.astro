@@ -1,0 +1,98 @@
+---
+import ObserverHeading from './ObserverHeading.astro';
+import { signalNamesEn } from '../lib/signal-series-en.ts';
+import type { SignalSurface } from '../lib/signal-history.ts';
+
+interface Props {
+  english?: boolean;
+  archive?: SignalSurface;
+}
+const { english = false, archive } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
+const base = t('/series/', '/en/series/');
+const steps = archive ? [
+  [t('Dater la publication', 'Date the release'), t('Relevez la date du score et celle des observations utilisées pour le calculer.', 'Check when the score was published and when its inputs were observed.')],
+  [t('Retrouver la méthode', 'Check the method'), t('Identifiez la version du calcul en vigueur à cette date. Une version manquante limite la comparaison.', 'Find the calculation used on that date. A missing version limits comparison.')],
+  [t('Définir le test', 'Define the test'), t('Choisissez un horizon et une mesure de référence avant de regarder la suite de la série.', 'Choose a horizon and benchmark before looking at later readings.')],
+] : [
+  [t('Formulaire 13F', 'Form 13F'), t('Comparez les positions déclarées par un gérant à la fin de deux trimestres successifs.', 'Compare the holdings a manager reports at the end of two consecutive quarters.')],
+  [t('Formulaire 4', 'Form 4'), t('Retrouvez la date et la nature de l’opération déclarée par un initié.', 'Find the date and type of transaction reported by a company insider.')],
+  [t('Comparer les dates', 'Compare dates'), t('Les dates de dépôt peuvent être proches alors que les décisions sont espacées de plusieurs mois.', 'Two filings made days apart can reflect decisions taken months apart.')],
+];
+---
+<ObserverHeading
+  section={archive ? 'Backtests' : t('Confluence · 13F × Form 4', 'Overlap · 13F × Form 4')}
+  title={archive
+    ? t('Revenir à la date du signal', 'Return to the signal date')
+    : t('Deux déclarations à rapprocher', 'Reading two filings together')}
+/>
+<div class="briefing">
+  {!archive && (
+    <div class="guide-links">
+      <img src="/illustrations/news/ai-credit-map-v2.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async" />
+      <a href={t('/guides/analyser-13f-sec/', '/en/guides/how-to-analyze-sec-13f-filings/')}>
+        {t('Lire une déclaration 13F', 'Reading Form 13F')} <span>→</span>
+      </a>
+      <a href={t('/guides/analyser-form-4-sec/', '/en/guides/how-to-read-sec-form-4/')}>
+        {t('Décrypter une transaction sur le Form 4', 'Understanding a trade on Form 4')} <span>→</span>
+      </a>
+    </div>
+  )}
+  <div>
+    <ol role="list">
+      {steps.map(([title, detail], index) => (
+        <li>
+          <span aria-hidden="true">0{index + 1}</span>
+          <div><h2>{title}</h2><p>{detail}</p></div>
+        </li>
+      ))}
+    </ol>
+    <a class="jump" href={archive ? '#exports' : '#confluence-ranking'}>
+      {archive ? t('Télécharger les données', 'Download data') : t('Ouvrir le classement', 'See the rankings')} ↓
+    </a>
+  </div>
+  {archive && (
+    <div class="records">
+      <h2>{t('Périodes archivées', 'Archive coverage')} · UTC</h2>
+      <p>{t('Première et dernière publications par série. Des dates intermédiaires peuvent manquer.', 'First and last releases for each series. There may be gaps between dates.')}</p>
+      {archive.instruments.map(({ key, coverage, shortName }) => (
+        <a href={base + '?signal=' + key}>
+          <span>{english ? signalNamesEn[key].shortName : shortName}</span>
+          <span>{coverage.firstSeriesDate?.slice(0, 10) ?? 'n/a'} → {coverage.lastSeriesDate?.slice(0, 10) ?? 'n/a'}</span>
+        </a>
+      ))}
+    </div>
+  )}
+</div>
+<style>
+  .briefing {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    align-items: start;
+    gap: clamp(1.5rem,4vw,3rem);
+    font: 400 .96rem/1.55 var(--font-read);
+    color: var(--color-prose);
+    margin-bottom: 1.65rem;
+    overflow-wrap: anywhere;
+  }
+  .briefing img { width: 100%; aspect-ratio: 2.45; height: auto; object-fit: cover; border-radius: .55rem; margin-bottom: .6rem; }
+  .briefing ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-line); }
+  .briefing li, .briefing a { display: flex; gap: 1rem; border-bottom: 1px solid var(--color-line); padding: .9rem 0; }
+  .briefing h2 { font: 540 1.04rem/1.4 var(--font-display); color: var(--color-bright); }
+  .briefing p { margin: .35rem 0 0; }
+  .briefing li > span { flex: none; white-space: nowrap; }
+  .briefing li > span, .briefing a span:last-child { color: var(--color-signal); font: 500 .83rem/1.65 var(--font-mono); }
+  .briefing a { justify-content: space-between; align-items: center; flex-wrap: wrap; font-weight: 500; gap: .25rem .7rem; }
+  .briefing a:hover { color: var(--color-signal); }
+  .briefing a:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  .briefing .jump { color: var(--color-signal); width: fit-content; margin-top: 1rem; border: 1px solid currentColor; border-radius: .35rem; padding: .7rem 1rem; }
+  .briefing .jump:hover { background: color-mix(in srgb,var(--color-signal) 8%,transparent); }
+  .records { border-radius: .6rem; background: var(--color-surface); border: 1px solid var(--color-line-strong); padding: 1.25rem; }
+  .records p { font-size: .88rem; color: var(--color-muted); margin-bottom: .65rem; }
+  .records a { font-size: .88rem; }
+  .records a:last-child { border: 0; padding-bottom: .25rem; }
+  @media (max-width: 760px) {
+    .briefing { grid-template-columns: minmax(0,1fr); }
+    .guide-links { order: 2; }
+  }
+</style>

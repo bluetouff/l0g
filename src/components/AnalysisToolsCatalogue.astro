@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import LibraryHeading from './LibraryHeading.astro';
 import CollectionFilter from './CollectionFilter.astro';
 import AnalysisToolCard from './AnalysisToolCard.astro';
 import { analysisTools } from '../config/analysis-tools.ts';
@@ -18,14 +19,12 @@ const groups = [
 ].map(group => ({ ...group, tools: analysisTools.filter(tool => tool.category === group.id) }));
 ---
 
-<section class="tools-intro" data-pagefind-ignore>
-  <div>
-    <p class="mono-label">{fr ? '// le laboratoire l0g' : '// the l0g laboratory'}</p>
-    <h1>{fr ? 'Les outils d’analyse' : 'Analysis tools'}</h1>
-    <p class="tools-intro-copy">{fr ? 'Choisissez une question pour explorer les paramètres de l’outil et retrouver l’enquête associée.' : 'Pick a question to explore the inputs and the investigation behind each tool.'}</p>
-  </div>
-  <p class="tools-count"><span>{analysisTools.length}</span>{fr ? 'outils à explorer' : 'tools to explore'}<small>{fr ? 'Calculs dans votre navigateur' : 'Calculations in your browser'}</small></p>
-</section>
+<LibraryHeading
+  title={fr ? 'Outils d’analyse' : 'Analysis tools'}
+  kicker={fr ? 'Laboratoire · ' + analysisTools.length + ' outils' : 'Lab · ' + analysisTools.length + ' tools'}
+>
+  <a class="tools-radar" href={fr ? '/radar/' : '/en/radar/'}>{fr ? 'Explorer le Radar' : 'Explore the Radar'} →</a>
+</LibraryHeading>
 
 <div data-filter-collection>
   <div class="catalogue-search">
@@ -54,7 +53,7 @@ const groups = [
 </div>
 <aside class="tools-contract" data-pagefind-ignore>
   <h2>{fr ? 'Lire un résultat avec ses hypothèses' : 'Making sense of the results'}</h2>
-  <p>{fr ? 'Les données observées restent distinctes des paramètres illustratifs. Un scénario décrit un résultat conditionnel ; sa portée dépend des unités, des formules et du périmètre exposés dans l’outil. Retrouvez l’enquête associée pour replacer le calcul dans son contexte.' : 'Check which figures come from published data and which are examples. Before comparing two scenarios, make sure the units and time periods match. The formulas show how your assumptions affect the result.'}</p>
+  <p>{fr ? 'Les calculs s’effectuent dans votre navigateur. Les données observées restent distinctes des paramètres illustratifs. La portée de chaque scénario dépend des unités, des formules et du périmètre exposés dans l’outil. Retrouvez l’enquête associée pour replacer le calcul dans son contexte.' : 'Calculations run in your browser. Check which figures come from published data and which are examples. Before comparing two scenarios, make sure the units and time periods match. The formulas show how your assumptions affect the result.'}</p>
 </aside>
 
 <script>
@@ -83,12 +82,12 @@ const groups = [
         panel.hidden = !selected;
       }
     }
+    const desktop = matchMedia('(min-width: 861px)');
     function syncSelection() {
       const visible = controls.filter(({ card }) => !card.hidden);
       list.style.setProperty('--rows', String(visible.length || 1));
-      if (!visible.some(({ panel }) => !panel.hidden)) select(visible[0]?.card);
+      if (!visible.some(({ panel }) => !panel.hidden)) select(desktop.matches ? visible[0]?.card : undefined);
     }
-    const desktop = matchMedia('(min-width: 861px)');
     for (const { card, button, panel } of controls) {
       button.disabled = false;
       button.addEventListener('click', () => {
@@ -98,27 +97,21 @@ const groups = [
       });
     }
     list.dataset.enhanced = '';
-    select(cards.find(card => !card.hidden));
+    select();
     syncSelection();
-    desktop.addEventListener('change', () => { if (desktop.matches) syncSelection(); });
+    desktop.addEventListener('change', syncSelection);
     list.closest('[data-filter-collection]')?.addEventListener('collection-filtered', syncSelection);
   }
 </script>
 
 <style>
-  .tools-intro { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; gap:2rem; padding:.45rem 0 0; }
-  .tools-intro .mono-label { color:var(--color-signal); }
-  .tools-intro h1 { margin:.8rem 0; color:var(--color-bright); font:550 clamp(1.55rem,3.1vw,2.2rem)/1.22 var(--font-mono); letter-spacing:-.035em; }
-  .tools-intro-copy { max-width:80ch; margin:0; color:var(--color-prose); font:400 1rem/1.8 var(--font-read); }
-  .tools-count { margin:0; padding:0 0 .2rem 2rem; border-left:1px solid var(--color-line); color:var(--color-paper); font:400 .82rem/1.6 var(--font-read); }
-  .tools-count>span { display:block; margin-bottom:.3rem; font:400 2.5rem/1.1 var(--font-read); font-variant-numeric:tabular-nums; color:var(--color-signal); }
-  .tools-count small { display:block; color:var(--color-muted); font-size:.7rem; }
+  .tools-radar { display:inline-flex; align-items:center; min-height:44px; color:var(--color-signal); font:500 .84rem var(--font-mono); }
   .category-switch { display: none; }
   .tools-categories { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; padding:.25rem 0; border-bottom:1px solid var(--color-line); }
   .tools-categories a { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; color:var(--color-paper); font:450 .9rem/1.5 var(--font-read); text-decoration:none; }
   .tools-categories a:is(:hover, :focus-visible) { color:var(--color-signal); box-shadow:inset 0 -2px var(--color-signal); }
   .tools-categories span { color:var(--color-muted); font:400 .7rem/1 var(--font-mono); }
-  .tools-section { margin-top:2rem; scroll-margin-top:1.5rem; }
+  .tools-section { margin-top:1.55rem; scroll-margin-top:1.5rem; }
   .tools-section-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.4rem 1.5rem; margin-bottom:1rem; }
   .tools-section-head h2 { margin:0; color:var(--color-bright); font:450 1.2rem/1.4 var(--font-mono); letter-spacing:-.02em; }
   .tools-section-head p { margin:0; color:var(--color-muted); font:400 .8rem/1.6 var(--font-read); }
@@ -133,18 +126,15 @@ const groups = [
     gap: 0 clamp(1.5rem, 3.5vw, 2.75rem);
     border-top: 1px solid var(--color-line);
   }
-  [data-filter-collection] :global(.collection-filter) { margin: 1.3rem 0 .45rem; }
+  [data-filter-collection] :global(.collection-filter) { margin: 0 0 .45rem; }
   [data-filter-collection] :global(.collection-filter input) { font-size: 1rem; }
   @media(max-width:860px) {
     .tools-grid, .tools-grid[data-enhanced] { display: block; }
-    .tools-intro-copy, .tools-section-head p { display: none; }
-    .tools-intro h1 { margin-bottom: 0; }
+    .tools-section-head p { display: none; }
     .tools-section { margin-top: 1.4rem; }
     .tools-categories { gap: .15rem 1rem; }
   }
   @media(max-width:680px) {
-    .tools-intro { display: block; }
-    .tools-intro .tools-count { display: none; }
     .catalogue-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .6rem; align-items: center; margin-top: 1.1rem; }
     .tools-categories { grid-column: 1 / -1; }
     .catalogue-search :global(.collection-filter:not([hidden])) { display: contents; }

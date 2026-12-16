@@ -57,11 +57,11 @@ export function buildSignalChartSnapshot(
   const visibleSeries = series.map((item) => {
     const points = sortedNumericPoints(item.points).filter((point) => Date.parse(point.date) <= safeEnd);
     const baseline = points.filter((point) => Date.parse(point.date) <= safeStart).at(-1) ?? null;
-    const latest = points.at(-1) ?? null;
     const inWindow = points.filter((point) => {
       const time = Date.parse(point.date);
       return time > safeStart && time <= safeEnd;
     });
+    const latest = inWindow.at(-1) ?? null;
     const visiblePoints = baseline ? [baseline, ...inWindow] : inWindow;
     const sameMethod = baseline && latest && visiblePoints.every(
       (point) => point.methodologyVersion === baseline.methodologyVersion,
@@ -92,6 +92,21 @@ export function buildSignalChartSnapshot(
 }
 
 /** One version for the first render and subsequent browser date selections. */
+export function frenchChartSummary({ counts, strongest }: SignalChartSnapshot) {
+  if (!counts.up && !counts.down && !counts.flat) return 'Aucune série ne dispose de deux publications comparables sur cette période.';
+  const movements = [
+    counts.up && (counts.up === 1 ? 'un score monte' : counts.up + ' scores montent'),
+    counts.down && (counts.down === 1 ? 'un score baisse' : counts.down + ' scores baissent'),
+    counts.flat && (counts.flat === 1 ? 'un score reste stable' : counts.flat + ' scores restent stables'),
+  ].filter(Boolean).join(', ');
+  const largest = strongest?.delta
+    ? ' Le plus grand écart concerne ' + strongest.name + ' (' + (strongest.delta > 0 ? '+' : '') +
+      strongest.delta.toFixed(1).replace(/\.0$/, '').replace('.', ',') + (Math.abs(strongest.delta) === 1 ? ' point).' : ' points).')
+    : '';
+  const gaps = counts.missing ? ' Comparaison indisponible pour ' + counts.missing + (counts.missing === 1 ? ' série.' : ' séries.') : '';
+  return movements[0].toUpperCase() + movements.slice(1) + '.' + largest + gaps;
+}
+
 export function englishChartSummary(snapshot: SignalChartSnapshot) {
   const { counts, strongest } = snapshot;
   const comparable = counts.up + counts.down + counts.flat;
@@ -110,4 +125,26 @@ export function englishChartSummary(snapshot: SignalChartSnapshot) {
 export function englishChartPeriod(start: number, end: number) {
   const date = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
   return `${date.format(start)} to ${date.format(end)} (UTC). We compare the latest reading with the last one published at or before the start of the period.`;
+}
+
+/** Restore only chart controls. A custom period includes both UTC calendar days. */
+export function chartSelection(
+  query: URLSearchParams, keys: string[], first: number, last: number,
+) {
+  const requested = query.get('window');
+  const signal = query.get('signal');
+  const isolatedKey = signal && keys.includes(signal) ? signal : null;
+  if (requested === 'free') {
+    const day = (field: string) => {
+      const raw = query.get(field) ?? '';
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return NaN;
+      const parsed = Date.parse(raw + 'T00:00:00Z');
+      return Number.isFinite(parsed) && new Date(parsed).toISOString().slice(0, 10) === raw ? parsed : NaN;
+    };
+    const start = Math.max(first, day('from'));
+    const end = Math.min(last, day('to') + SIGNAL_CHART_DAY_MS - 1);
+    if (start <= end) return { isolatedKey, activeWindow: 'free', start, end };
+  }
+  const activeWindow = requested === '1' || requested === '30' ? requested : '7';
+  return { isolatedKey, activeWindow, start: last - Number(activeWindow) * SIGNAL_CHART_DAY_MS, end: last };
 }

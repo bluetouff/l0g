@@ -7,24 +7,6 @@
     padding-bottom: 2.25rem;
     border-bottom: 1px solid var(--color-line);
   }
-  .bt-title {
-    margin-top: 1rem;
-    max-width: 54rem;
-    font-size: clamp(2.15rem, 5vw, 3.5rem);
-    line-height: 1.06;
-    letter-spacing: 0.02em;
-    color: var(--color-bright);
-  }
-  .bt-lede {
-    margin-top: 1.15rem;
-    max-width: 50rem;
-    border-left: 2px solid var(--color-signal);
-    padding-left: 1rem;
-    font-family: var(--font-read);
-    font-size: clamp(1.05rem, 2vw, 1.22rem);
-    line-height: 1.7;
-    color: var(--color-paper);
-  }
   .bt-section { margin-top: 3rem; }
   .bt-split {
     display: grid;

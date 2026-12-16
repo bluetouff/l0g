@@ -1,4 +1,5 @@
 ---
+import WeeklyReuse from './WeeklyReuse.astro';
 import { weeklyPackageRoot, type WeeklyEdition } from '../config/weekly-editions.ts';
 import { buildWeeklyCitationText, buildWeeklyLinkedInText, buildWeeklyThreadText, weeklyChartDimensions } from '../lib/weekly-package.ts';
 import { readingTime } from '../lib/reading-time.ts';
@@ -92,6 +93,8 @@ const chartSource = coverageId ? `#${coverageId}` : edition.chart.sourceUrl;
 
   {editorial && <aside class="issue-takeaway"><p class="mono-label">// {t('une grille de lecture', 'key takeaway')}</p><p>{editorial.takeaway}</p></aside>}
 
+  {headingLevel === 'h2' && <WeeklyReuse edition={edition} />}
+
   <details class="issue-documentation">
     <summary><span>{t('Le périmètre de cette édition', 'About this issue')}</span><small>{edition.includedAnalyses ? t(`${edition.includedAnalyses.length} analyses dans la semaine`, `${edition.includedAnalyses.length} ${edition.includedAnalyses.length === 1 ? 'article' : 'articles'} this week`) : t('Sources et méthode', 'Sources and method')} <span aria-hidden="true">＋</span></small></summary>
     <div class="documentation-body">
@@ -112,25 +115,9 @@ const chartSource = coverageId ? `#${coverageId}` : edition.chart.sourceUrl;
     <summary><span>{t('Citer et réutiliser l’édition', 'Cite or share this issue')}</span><small>{t('Référence · LinkedIn · X', 'Citation · LinkedIn · X')} <span aria-hidden="true">＋</span></small></summary>
     <div class="formats-body">
       <p>{t('Textes à adapter librement, avec attribution à l0g.', 'Feel free to adapt these texts and credit l0g.')} <a href={t('/ressources-journalistes/', '/en/press-resources/')}>{t('Ressources presse', 'Press resources')} ↗</a></p>
-      {[{ label: t('Référence bibliographique', 'Citation'), text: citation, file: 'citation.txt' }, { label: t('Texte LinkedIn', 'LinkedIn post'), text: linkedin, file: 'linkedin.txt' }, { label: t('Thread X', 'X thread'), text: thread, file: 'thread-x.txt' }].map((format) => <details class="format-item"><summary>{format.label}</summary><pre>{format.text}</pre><div><button type="button" data-copy-value={format.text}><span data-copy-label aria-live="polite">{t('Copier', 'Copy')}</span></button><a href={`${root}/${format.file}`}>{t('Télécharger le texte', 'Download text')}</a></div></details>)}
+      {[{ label: t('Référence bibliographique', 'Citation'), text: citation, file: 'citation.txt' }, { label: t('Texte LinkedIn', 'LinkedIn post'), text: linkedin, file: 'linkedin.txt' }, { label: t('Thread X', 'X thread'), text: thread, file: 'thread-x.txt' }].map((format) => <details class="format-item"><summary>{format.label}</summary><pre>{format.text}</pre><div><button type="button" data-copy-value={format.text} hidden><span data-copy-label aria-live="polite">{t('Copier', 'Copy')}</span></button><a href={`${root}/${format.file}`}>{t('Télécharger le texte', 'Download text')}</a></div></details>)}
     </div>
   </details>
 </article>
 
-<script>
-  document.querySelectorAll<HTMLButtonElement>('[data-copy-value]').forEach((button) => {
-    button.addEventListener('click', async () => {
-      const english = document.documentElement.lang === 'en';
-      const label = button.querySelector<HTMLElement>('[data-copy-label]');
-      const value = button.dataset.copyValue;
-      if (!label || !value || !window.isSecureContext || !navigator.clipboard) {
-        if (label) label.textContent = english ? 'Unavailable' : 'Indisponible';
-        return;
-      }
-      const original = label.textContent;
-      try { await navigator.clipboard.writeText(value); label.textContent = english ? 'Copied' : 'Copié'; }
-      catch { label.textContent = english ? 'Unavailable' : 'Indisponible'; }
-      window.setTimeout(() => { label.textContent = original; }, 1600);
-    });
-  });
-</script>
+<script>import '../scripts/weekly-copy.ts';</script>

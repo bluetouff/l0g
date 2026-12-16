@@ -20,6 +20,10 @@ const t = (fr: string, en: string) => english ? en : fr;
   </div>
   <nav class="magazine-toolbar" aria-label={t('Suivre l’Hebdo', 'Follow l0g Weekly')}>
     <p>{t('Par l0g', 'By l0g')} <span aria-hidden="true">/</span> {t(`Chaque ${WEEKLY_SCHEDULE.weekday}, ${WEEKLY_SCHEDULE.time.replace(':', ' h ')} · Paris`, `Sundays at ${WEEKLY_SCHEDULE.time} Paris time`)}</p>
-    <div><a href={t('/hebdo/#archives', '/en/weekly/#archives')}>{t('La collection', 'Archives')} <span aria-hidden="true">↓</span></a><a href={t('/hebdo/rss.xml', '/en/weekly/rss.xml')} type="application/rss+xml">{t('S’abonner au flux', 'Subscribe via RSS')} <span aria-hidden="true">↗</span></a></div>
+    <div>
+      {home && <a href="#weekly-chart">{t('Graphique et crédit', 'Chart and credit')} <span aria-hidden="true">↓</span></a>}
+      <a href={t('/hebdo/#archives', '/en/weekly/#archives')}>{t('La collection', 'Archives')} <span aria-hidden="true">↓</span></a>
+      <a href={t('/hebdo/rss.xml', '/en/weekly/rss.xml')} type="application/rss+xml">{t('S’abonner au flux', 'Subscribe via RSS')} <span aria-hidden="true">↗</span></a>
+    </div>
   </nav>
 </header>

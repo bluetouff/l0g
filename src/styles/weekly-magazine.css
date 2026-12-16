@@ -28,7 +28,7 @@
 .weekly-magazine .magazine-toolbar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .65rem 1rem; border-top: 1px solid var(--color-line-strong); border-bottom: 1px solid var(--color-line-strong); padding: .7rem 0; color: var(--color-muted); font-size: .63rem; }
 .weekly-magazine .magazine-toolbar p > span { margin: 0 .45rem; color: var(--color-signal); }
 .weekly-magazine .magazine-toolbar > div { display: flex; flex-wrap: wrap; gap: 1.5rem; }
-.weekly-magazine .magazine-toolbar a { color: var(--color-paper); }
+.weekly-magazine .magazine-toolbar a { color: var(--color-paper); font-size:.78rem; }
 .weekly-magazine .magazine-toolbar a span { margin-left: .45rem; color: var(--color-signal); }
 .weekly-magazine .weekly-issue { margin-top: 1.75rem; color: var(--color-prose); }
 .weekly-magazine .issue-coordinate { display: flex; flex-wrap: wrap; align-items: baseline; gap: .5rem 1.2rem; margin-bottom: .9rem; color: var(--color-muted); font-size: .65rem; }
@@ -169,7 +169,7 @@
   .weekly-magazine .magazine-brand-row > p { font-size: .65rem; }
   .weekly-magazine .magazine-kicker { font-size: .53rem; letter-spacing: .07em; }
   .weekly-magazine .magazine-toolbar { font-size: .6rem; }
-  .weekly-magazine .magazine-toolbar > div { justify-content: space-between; width: 100%; gap: 1rem; }
+  .weekly-magazine .magazine-toolbar > div { justify-content: space-between; width: 100%; gap: .5rem 1rem; }
   .weekly-magazine .issue-coordinate { font-size: .6rem; gap: .4rem .8rem; }
   .weekly-magazine .review-date { margin-left: 0; }
   .weekly-magazine .issue-cover { grid-template-columns: 1fr; }
@@ -207,3 +207,5 @@
   .weekly-magazine a, .weekly-magazine img { transition: none; }
   .weekly-magazine :is(.reading-image, .archive-card):hover img { transform: none; }
 }
+
+.weekly-magazine .format-item button[hidden] { display:none; }

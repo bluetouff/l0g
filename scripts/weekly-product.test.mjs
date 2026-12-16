@@ -267,9 +267,17 @@ test('les CTA, les archives et les formats journalistes couvrent toutes les surf
   assert.match(home, /<HomeSidebar slot="sidebar"/);
   assert.doesNotMatch(home, /WeeklyCta/);
   assert.match(homeSidebar, /<WeeklyCta variant="home"/);
-  for (const extension of ['graphique.svg', 'donnees.csv', 'citation.txt', 'linkedin.txt', 'thread-x.txt']) {
-    assert.match(press, new RegExp(extension.replace('.', '\\.')));
-  }
+  const reuse = await source('src/components/WeeklyReuse.astro');
+  const weeklyIssue = await source('src/components/WeeklyIssue.astro');
+  const pressEn = await source('src/pages/en/press-resources/index.astro');
+  for (const page of [press, pressEn]) assert.match(page, /<WeeklyReuse edition=\{weekly\} press>/);
+  assert.match(weeklyIssue, /<WeeklyReuse edition=\{edition\}/);
+  for (const extension of ['graphique.svg', 'donnees.csv']) assert.ok(press.includes(extension));
+  for (const extension of ['chart.svg', 'data.csv']) assert.ok(pressEn.includes(extension));
+  for (const extension of ['citation.txt', 'linkedin.txt', 'thread-x.txt']) assert.ok(reuse.includes(extension));
+  assert.match(reuse, /buildWeeklyCitationText\(edition\)/);
+  assert.match(reuse, /data-copy-value=\{citation\}/);
+  assert.match(reuse, /chart\.points\.map/);
   assert.match(press, /édition web/);
   assert.match(archive, /<WeeklyMasthead home/);
   const masthead = await source('src/components/WeeklyMasthead.astro');
@@ -306,6 +314,7 @@ test('les pages publiques ne reprennent pas le vocabulaire de fabrication', asyn
     'src/pages/hebdo/[slug].astro',
     'src/components/WeeklyCta.astro',
     'src/components/WeeklyIssue.astro',
+    'src/components/WeeklyReuse.astro',
     'src/pages/ressources-journalistes.astro',
   ];
   const forbidden = [/paquet signature/i, /chaîne éditoriale/i, /seuil opératoire/i, /l’hebdo devient un produit/i, /édition e-mail/i];
@@ -319,6 +328,7 @@ test('les composants et éditions de l’Hebdo respectent l’interdiction du ti
   const paths = [
     'src/components/WeeklyCta.astro',
     'src/components/WeeklyIssue.astro',
+    'src/components/WeeklyReuse.astro',
     'src/config/weekly-editions.ts',
     'src/config/weekly-editorial.ts',
     'src/config/weekly-editions.generated.json',

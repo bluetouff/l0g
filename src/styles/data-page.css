@@ -3,28 +3,6 @@
 }
 :where(.service-data) {
   .data-page { max-width: 64rem; }
-  .data-hero {
-    padding-bottom: 2.2rem;
-    border-bottom: 1px solid var(--color-line);
-  }
-  .data-title {
-    margin-top: 1rem;
-    max-width: 48rem;
-    font-size: clamp(2rem, 4.5vw, 3rem);
-    line-height: 1.14;
-    letter-spacing: 0.02em;
-    color: var(--color-bright);
-  }
-  .data-lede {
-    margin-top: 1.15rem;
-    max-width: 46rem;
-    border-left: 2px solid var(--color-signal);
-    padding-left: 1rem;
-    font-family: var(--font-read);
-    font-size: clamp(1.05rem, 2vw, 1.2rem);
-    line-height: 1.66;
-    color: var(--color-paper);
-  }
   .data-section { margin-top: 3rem; }
   .dataset-grid,
   .access-grid {

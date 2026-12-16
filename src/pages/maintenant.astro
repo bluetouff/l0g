@@ -3,11 +3,12 @@ import { getCollection } from 'astro:content';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import L0gGlyph from '../components/L0gGlyph.astro';
+import RiskBand from '../components/RiskBand.astro';
 import RiskProvenance from '../components/RiskProvenance.astro';
 import SectionSignature from '../components/SectionSignature.astro';
 import WeeklyCta from '../components/WeeklyCta.astro';
 import { sortGuides, sortPosts } from '../lib/agent-surface.ts';
+import { nowComparison } from '../lib/now-comparison.ts';
 import { buildRiskDiffSurface } from '../lib/risk-diff.ts';
 import { isRiskSignalUnavailable, riskSignalMeta } from '../config/risk-signals.ts';
 import { serializeInlineScriptData } from '../lib/security.ts';
@@ -76,7 +77,7 @@ function formatDate(value?: string | Date | null, withTime = false) {
 
 function signed(value: number | null) {
   if (value == null) return t('baseline absente', 'baseline unavailable');
-  return `${value > 0 ? '+' : ''}${value.toFixed(1)} point${(english ? Math.abs(value) !== 1 : Math.abs(value) >= 2) ? 's' : ''}`;
+  return `${value > 0 ? '+' : ''}${value.toLocaleString(t('fr-FR', 'en-GB'))} point${(english ? Math.abs(value) !== 1 : Math.abs(value) >= 2) ? 's' : ''}`;
 }
 
 const meaning: Record<string, { importance: string; next: string }> = {
@@ -117,20 +118,8 @@ const riskForDiff = risk ? {
     })),
 } : null;
 const diff = buildRiskDiffSurface(posts, guides, riskForDiff);
-const day = diff.windows.find((window) => window.window === '1d');
-const week = diff.windows.find((window) => window.window === '7d') ?? diff.windows[0];
-const dayHasEvidence = Boolean(day && (
-  day.signalMoves.rising.length
-  + day.signalMoves.falling.length
-  + day.articles.length
-  + day.sources.newData.length
-));
-const selected = dayHasEvidence && day ? day : week;
-const moves = [
-  ...selected.signalMoves.rising,
-  ...selected.signalMoves.falling,
-].sort((a, b) => Math.abs(b.delta ?? 0) - Math.abs(a.delta ?? 0));
 const signals = (risk?.indices ?? []).filter((signal) => riskSignalMeta[signal.key]);
+const { selected, moves, example, count } = nowComparison(diff.windows, signals);
 const englishPosts = english ? await getCollection('postsEn', ({ data }) => !data.draft) : [];
 const latest = (english ? sortPosts(englishPosts) : posts).slice(0, 6);
 const weekly = english ? latestWeeklyEdition(englishWeeklyEditions(englishPosts)) : null;
@@ -144,7 +133,13 @@ const caveats = english ? [
   'Source dates beyond the snapshot date count as forecast horizons and are excluded from new observations.',
   'New claims are identified using publication, observation or revision dates in claims.json.',
 ] : diff.limitations;
-const referenceLabel = dayHasEvidence ? t('depuis 24 heures', 'past 24 hours') : t('sur la dernière fenêtre exploitable de 7 jours', 'last available seven-day period');
+const daily = selected.window === '1d';
+const referenceLabel = daily ? t('sur 24 heures', '24-hour period') : t('sur sept jours', 'seven-day period');
+const exampleSignal = signals.find((signal) => signal.key === example?.instrument);
+const seriesBase = t('/series/', '/en/series/');
+const seriesHref = example
+  ? `${seriesBase}?window=${daily ? 1 : 7}&signal=${example.instrument}`
+  : seriesBase;
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 
 const jsonLd = {
@@ -172,24 +167,39 @@ const jsonLd = {
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
 
   <article class="now-page" data-pagefind-body>
-    <header class="now-hero instrument-plate rise">
-      <div class="now-hero-head">
-        <div>
-          <p class="mono-label">// {t('maintenant · ', 'now · ')}{referenceLabel}</p>
-          <h1>{t('L’essentiel, maintenant.', 'Today on l0g')}</h1>
-        </div>
-        <L0gGlyph name="observe" size="lg" />
-      </div>
-      <p class="now-lede">
-        {t('Une entrée quotidienne dans l0g. Chaque changement est relié à son mécanisme, à son degré d’incertitude et à la prochaine donnée susceptible de confirmer ou de contredire la lecture.', 'See which indicators moved and why they matter. The next data releases can help you judge whether a change is likely to last. Times are shown in Paris time.')}
-      </p>
-      <dl class="now-stats">
-        <div><dt>{t('fenêtre retenue', 'period')}</dt><dd>{selected.window}</dd></div>
-        <div><dt>{t('signaux comparables', 'comparable indicators')}</dt><dd>{selected.signalMoves.coverage.withBaseline}/{selected.signalMoves.coverage.instruments}</dd></div>
-        <div><dt>{t('confiance documentaire', 'confidence in the evidence')}</dt><dd>{confidence}</dd></div>
-        <div><dt>{t('ancre des données', 'data as of')}</dt><dd>{formatDate(selected.until)}</dd></div>
-      </dl>
-    </header>
+    <div class="now-opening">
+      <header class="now-hero">
+        <p class="mono-label">// {t('Maintenant', 'Now')} · {formatDate(selected.until, true)} · {t('heure de Paris', 'Paris time')}</p>
+        <h1>{daily ? t('Depuis 24 heures', 'The past 24 hours') : t('Depuis sept jours', 'The past seven days')}</h1>
+        {example ? (
+          <div class="now-lead">
+            <div>
+              <h2>{english ? names[example.instrument]?.shortName : riskSignalMeta[example.instrument]?.identity.shortName ?? example.label} · {signed(example.delta)}</h2>
+              <p>{meaning[example.instrument]?.importance}</p>
+              {exampleSignal?.qualityStatus === 'official-delayed' && (
+                <p class="now-delay">{t('Cette série inclut des données officielles publiées en différé.', 'This series includes official data released with a delay.')}</p>
+              )}
+              <nav><a href={seriesHref}>{t('Vérifier la série', 'Check the series')} →</a>
+                <a href="#changes-title">{t('Tous les mouvements', 'All changes')} ↓</a></nav>
+            </div>
+            <figure class="now-compare">
+              <figcaption class="mono-label">{t('Publications l0g · Points sur 100', 'l0g releases · Points out of 100')}</figcaption>
+              {[example.baseline, example.current].map((point) => point?.value != null && (
+                <div>
+                  <time datetime={point.seriesDate}>{formatDate(point.seriesDate, true)}</time>
+                  <span class="meter" aria-hidden="true"><span style={{ width: `${point.value}%` }} /></span>
+                  <b>{point.value}</b>
+                </div>
+              ))}
+              <small>{t('Dernier relevé disponible au début de la période et dernier relevé archivé.', 'Last release at or before the start of the period and latest archived release.')}</small>
+            </figure>
+          </div>
+        ) : (
+          <p class="now-unavailable">{t('Aucune comparaison disponible pour cette période.', 'No comparable readings are available for this period.')} <a href={seriesHref}>{t('Consulter les séries', 'Check the series')} →</a></p>
+        )}
+      </header>
+      <RiskBand english={english} />
+    </div>
 
     <section class="visit-panel rise" id="since-last-visit" aria-labelledby="visit-title">
       <span class="visit-orbit" aria-hidden="true"><i></i></span>
@@ -221,8 +231,15 @@ const jsonLd = {
         eyebrow={t('mouvements', 'changes')}
         title={t('Mouvements documentés', 'Changes in the indicators')}
         id="changes-title"
-        description={t(`Comparaison ${referenceLabel}. Une variation n’est affichée que si une baseline publique est disponible.`, `Comparison for the ${referenceLabel}. A change requires a published starting value.`)}
+        description={t(`Comparaison ${referenceLabel}. Chaque écart repose sur deux publications archivées et une méthode comparable.`, `Comparison for the ${referenceLabel}. A change requires a published starting value.`)}
       />
+
+      <dl class="now-stats">
+        <div><dt>{t('fenêtre retenue', 'period')}</dt><dd>{selected.window}</dd></div>
+        <div><dt>{t('signaux comparables', 'comparable indicators')}</dt><dd>{count}/{selected.signalMoves.coverage.instruments}</dd></div>
+        <div><dt>{t('confiance documentaire', 'confidence in the evidence')}</dt><dd>{confidence}</dd></div>
+        <div><dt>{t('ancre des données', 'data as of')}</dt><dd>{formatDate(selected.until)}</dd></div>
+      </dl>
 
       {moves.length ? (
         <div class="change-grid">
@@ -267,7 +284,7 @@ const jsonLd = {
         <div class="now-empty instrument-plate">
           <strong>{t('Pas de mouvement comparable à publier sur cette fenêtre.', 'No comparable changes in this period')}</strong>
           <p>
-            {t('Ce silence est une information : l’historique public ne permet pas de fabriquer une variation robuste. Les niveaux courants restent inspectables plus bas.', 'The public record shows no change that can be compared reliably for this period. See the latest readings below.')}
+            {t('Les archives distinguent les valeurs inchangées des séries sans point de départ comparable.', 'The archive distinguishes unchanged readings from series with no comparable starting point.')}
           </p>
         </div>
       )}
@@ -276,16 +293,16 @@ const jsonLd = {
     <section class="now-section" aria-labelledby="signals-title">
       <SectionSignature
         index="02"
-        eyebrow={t('état courant', 'latest readings')}
+        eyebrow={t('instantané daté', 'dated snapshot')}
         title={t('Les cinq instruments, séparément', 'Five indicators, five different measures')}
         id="signals-title"
-        description={t('Chaque score mesure un objet différent. Ouvrez « Vérifier ce chiffre » pour voir sa date, sa source, sa qualité et sa méthode.', 'Expand a reading to check its date, source, quality and calculation.')}
+        description={t('Ces fiches décrivent le relevé publié avec la page. Les indicateurs en haut de page peuvent avoir été actualisés depuis.', 'These notes cover the release included with this page. The indicators at the top may have been updated since.')}
         href={t('/radar/', '/en/radar/')}
         linkLabel={t('Voir leurs transmissions', 'Explore the connections')}
       />
       <div class="signal-grid">
         {signals.map((signal) => {
-          const unavailable = isRiskSignalUnavailable(signal);
+          const unavailable = signal.value == null || isRiskSignalUnavailable(signal);
           return (
           <article class="signal-card instrument-plate" id={`signal-${signal.key}`}>
             <div class="signal-reading">
@@ -406,44 +423,35 @@ const jsonLd = {
 
 <style>
   .now-page { max-width: 1120px; margin: 0 auto; }
-  .now-hero {
-    --plate-accent: var(--color-signal);
-    padding: clamp(1.3rem, 4vw, 2.5rem);
-    background:
-      radial-gradient(80% 120% at 0 0, color-mix(in srgb, var(--color-signal) 11%, transparent), transparent 68%),
-      radial-gradient(60% 100% at 100% 100%, color-mix(in srgb, var(--color-accent) 7%, transparent), transparent 72%),
-      var(--surface-elevated);
-  }
-  .now-hero-head { display: flex; justify-content: space-between; gap: 1rem; }
-  .now-hero-head :global(.l0g-glyph) { --glyph-color: var(--color-signal); }
-  .now-hero .mono-label,
-  .visit-panel .mono-label { color: var(--color-signal); }
-  .now-hero h1 {
-    max-width: 12ch;
-    margin-top: 0.7rem;
-    color: var(--color-bright);
-    font-family: var(--font-display);
-    font-size: clamp(2.15rem, 5vw, 4.1rem);
-    line-height: 1.02;
-    letter-spacing: -0.045em;
-    text-wrap: balance;
-  }
-  .now-lede {
-    max-width: 48rem;
-    margin-top: 1.2rem;
-    border-left: 2px solid var(--color-signal);
-    padding-left: 1rem;
-    color: var(--color-paper);
-    font-family: var(--font-read);
-    font-size: clamp(1rem, 2vw, 1.14rem);
-    line-height: 1.7;
+  .now-opening { display: grid; gap: 1.65rem; margin-bottom: 2rem; }
+  .now-hero .mono-label, .visit-panel .mono-label, .now-hero a { color: var(--color-signal); }
+  .now-hero h1 { margin: .4rem 0 1.5rem; color: var(--color-bright); font: 600 clamp(1.7rem,3.2vw,2.8rem)/1.16 var(--font-display); letter-spacing: -.035em; }
+  .now-lead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: center; }
+  .now-lead h2 { color: var(--color-bright); font: 550 clamp(1.2rem,2.2vw,1.7rem)/1.25 var(--font-display); margin-bottom: .65rem; text-wrap: balance; }
+  .now-lead p, .now-unavailable { color: var(--color-paper); font: 1rem/1.6 var(--font-read); }
+  .now-lead .now-delay { color: var(--color-amber); font-size: .9rem; margin-top: .55rem; }
+  .now-lead nav { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; margin-top: 1rem; }
+  .now-hero a { font: 500 .9rem/1.45 var(--font-mono); display: inline-flex; align-items: center; min-height: 44px; }
+  .now-hero a:hover { text-decoration: underline; }
+  .now-compare { padding: 1.15rem; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-panel); }
+  .now-compare > div { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) 3em; align-items: center; gap: .6rem; margin: .9rem 0; font: .82rem/1.5 var(--font-mono); }
+  .now-compare b { text-align: right; font-size: 1.15rem; color: var(--color-bright); }
+  .now-compare small { color: var(--color-muted); font: .83rem/1.5 var(--font-read); }
+  .meter { height: .6rem; background: var(--color-line); }
+  .meter span { display: block; height: 100%; background: var(--color-signal); }
+  .now-compare > div:first-of-type .meter span { background: var(--color-topic-blue); }
+  @media (max-width: 780px) {
+    .now-hero { order: 1; }
+    .now-lead { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+    .now-compare > div { grid-template-columns: minmax(0, 1fr) 3em; row-gap: 0; }
+    .now-compare time { grid-column: 1 / -1; }
   }
   .now-stats {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 1px;
     overflow: hidden;
-    margin-top: 1.7rem;
+    margin: 1.7rem 0 1.5rem;
     border: 1px solid var(--color-line);
     border-radius: 11px 3px 11px 11px;
     background: var(--color-line);
@@ -547,7 +555,6 @@ const jsonLd = {
     .latest-grid { grid-template-columns: 1fr 1fr; }
   }
   @media (max-width: 640px) {
-    .now-hero-head :global(.l0g-glyph) { transform: scale(0.82); transform-origin: top right; }
     .now-stats { grid-template-columns: 1fr; }
     .visit-panel { grid-template-columns: auto minmax(0, 1fr); }
     .visit-panel button { grid-column: 1 / -1; width: 100%; }

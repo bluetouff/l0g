@@ -68,9 +68,8 @@
     opacity: 1 !important;
     font-size: 10.5pt;
   }
-  article[data-pagefind-body] > :not(.post-head):not([data-reading-body]):not(.citation-box):not(.citation-en):not(.post-disclaimer) { display: none !important; }
+  .analysis-story > :not([data-reading-body], .citation-box, .post-disclaimer) { display: none !important; }
   .post-head { margin-bottom: 1.2rem !important; }
-  .post-head > :not(h1):not(.post-lede):not(.post-meta):not(.stale-note) { display: none !important; }
   .post-title { font-size: 23pt !important; line-height: 1.15 !important; text-shadow: none !important; }
   .post-meta { font-size: 8pt !important; }
   [data-reading-body] { max-width: none !important; font-size: 10.5pt; }
@@ -82,7 +81,7 @@
   [data-reading-body] a { color: inherit; text-decoration: underline; }
   [data-reading-body] a[href^="https://"]::after { content: " (" attr(href) ")"; font-size: 8pt; overflow-wrap: anywhere; }
   [data-reading-body] svg a::after { content: none; }
-  .citation-box, .citation-en, .post-disclaimer { margin-top: 1rem; font-size: 8pt; break-inside: avoid; }
+  .citation-box, .post-disclaimer { margin-top: 1rem; font-size: 8pt; break-inside: avoid; }
   .citation-format:not(:first-child), .citation-format-head, .citation-box button { display: none !important; }
   .citation-format code { white-space: normal; overflow-wrap: anywhere; }
 }

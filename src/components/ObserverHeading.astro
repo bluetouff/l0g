@@ -1,0 +1,33 @@
+---
+interface Props {
+  section: string;
+  title: string;
+  intro?: string;
+}
+const { section, title, intro } = Astro.props;
+---
+<header class="observer-heading">
+  <p class="mono-label">// {section}</p>
+  <h1>{title}</h1>
+  {intro && <p class="observer-intro">{intro}</p>}
+</header>
+<style>
+  .observer-heading { margin-block: .3rem 1.65rem; }
+  .observer-heading .mono-label { margin: 0; color: var(--color-signal); font-size: .75rem; }
+  .observer-heading h1 {
+    margin: .55rem 0 0;
+    max-width: 32ch;
+    color: var(--color-bright);
+    font: 580 clamp(1.7rem, 3.8vw, 2.85rem)/1.14 var(--font-display);
+    letter-spacing: -.04em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+  .observer-heading .observer-intro {
+    margin: .8rem 0 0;
+    max-width: 72ch;
+    font: 400 clamp(.97rem, 1.35vw, 1.1rem)/1.55 var(--font-read);
+    color: var(--color-prose);
+  }
+  @media (max-width: 560px) { .observer-heading { margin-bottom: 1.15rem; } }
+</style>

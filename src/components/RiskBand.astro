@@ -4,6 +4,12 @@ import { join } from 'node:path';
 import riskScriptUrl from '../scripts/risk.js?url';
 import { isRiskSignalExpired, isRiskSignalUnavailable } from '../config/risk-signals.ts';
 
+import { dashboardLevels, englishDashboard, englishLevel } from '../lib/dashboard-en.ts';
+
+interface Props { english?: boolean }
+const { english = false } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
+
 /**
  * Tableau de bord consolidé de signaux : valeurs reprises des dashboards.
  * Le snapshot courant est injecté dans le HTML au build. Le script versionné
@@ -79,7 +85,7 @@ function formatDate(value?: string | null, withTime = false) {
   if (!value) return null;
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleString('fr-FR', {
+  return date.toLocaleString(t('fr-FR', 'en-GB'), {
     day: '2-digit',
     month: '2-digit',
     timeZone: 'Europe/Paris',
@@ -92,6 +98,23 @@ function statusText(signal: RiskSignal) {
   const brentDate = signal.componentDates?.brent;
   const wtiDate = signal.componentDates?.wti;
   const componentDate = brentDate === wtiDate ? formatDate(brentDate) : null;
+  if (english) {
+    const date = sourceDate || 'date unknown';
+    if (signal.sourceStatus === 'fallback' || signal.fallbackLayer === 'aggregator') {
+      return 'Fallback · last successful update ' + (formatDate(signal.lastSuccessAt, true) || 'unknown');
+    }
+    if (isRiskSignalExpired(signal)) return 'Expired · calculated ' + date;
+    if (signal.cacheUsed === true) return 'Validated cache · calculated ' + date;
+    if (signal.timelinessStatus === 'stale') return 'Stale data · ' + date;
+    if (signal.qualityStatus === 'official-delayed') {
+      return signal.key === 'us' || signal.key === 'debt'
+        ? 'Delayed quarterly release · ' + date
+        : 'Delayed EIA oil data · ' + (componentDate || 'date unknown');
+    }
+    if (signal.qualityStatus === 'degraded') return 'Reduced coverage · ' + date;
+    if (signal.qualityStatus === 'unknown') return 'Partial provenance · date unknown';
+    return 'Source · ' + date;
+  }
   if (signal.sourceStatus === 'fallback' || signal.fallbackLayer === 'aggregator') {
     return `repli best effort · dernier succès ${formatDate(signal.lastSuccessAt, true) || 'inconnu'}`;
   }
@@ -132,13 +155,14 @@ const items = [
   { key: 'us', label: 'US Macro', href: 'https://us.l0g.fr' },
   { key: 'eu', label: 'EU Macro', href: 'https://euro.l0g.fr' },
   { key: 'yen', label: 'Yen Carry', href: 'https://yct.l0g.fr' },
-  { key: 'energie', label: 'Énergie', href: 'https://energie.l0g.fr' },
-  { key: 'debt', label: 'Dette US', href: 'https://debt.l0g.fr' },
+  { key: 'energie', label: t('Énergie', 'Energy'), href: 'https://energie.l0g.fr' },
+  { key: 'debt', label: t('Dette US', 'US debt'), href: 'https://debt.l0g.fr' },
 ].map((item) => {
   const signal = signals.get(item.key);
-  const unavailable = isRiskSignalUnavailable(signal);
+  const unavailable = signal?.value == null || isRiskSignalUnavailable(signal);
   return {
     ...item,
+    href: english ? englishDashboard(item.href) : item.href,
     signal,
     unavailable,
     color: unavailable ? 'var(--color-muted)' : TONE[signal?.tone ?? ''] || 'var(--color-muted)',
@@ -158,22 +182,22 @@ const officialDelayedCount = items.filter((item) => (
   item.signal?.qualityStatus === 'official-delayed' && !isDegraded(item.signal)
 )).length;
 const aggregateStatus = aggregateDate
-  ? ` Assemblage ${aggregateDate}${snapshot.status === 'degraded'
+  ? ` ${t('Assemblage', 'Assembled')} ${aggregateDate}${snapshot.status === 'degraded'
       ? degradedCount
-        ? ` · état dégradé visible (${degradedCount})`
+        ? ` · ${t('état dégradé visible', 'reduced coverage')} (${degradedCount})`
         : officialDelayedCount
-          ? ` · source officielle différée (${officialDelayedCount})`
-          : ' · état dégradé déclaré'
+          ? ` · ${t('source officielle différée', 'delayed official release')} (${officialDelayedCount})`
+          : t(' · état dégradé déclaré', ' · flagged as degraded')
       : ''}.`
   : '';
 ---
 
 <section data-pagefind-ignore>
   <div class="risk-band-head">
-    <h2 class="mono-label glow">// Indicateurs l0g</h2>
-    <nav aria-label="Accès aux signaux de risque">
-      <a class="mono-label risk-history-link" href="/maintenant/">Analyse</a>
-      <a class="mono-label risk-history-link" href="/series/">Historique<span> et sources</span></a>
+    <h2 class="mono-label glow">// {t('Indicateurs l0g', 'l0g indicators')}</h2>
+    <nav aria-label={t('Accès aux signaux de risque', 'Risk indicators')}>
+      <a class="mono-label risk-history-link" href={t('/maintenant/', '/en/now/')}>{t('Analyse', 'Now')}</a>
+      <a class="mono-label risk-history-link" href={t('/series/', '/en/series/')}>{t('Historique', 'History')}<span>{t(' et sources', ' and sources')}</span></a>
     </nav>
   </div>
 
@@ -190,7 +214,7 @@ const aggregateStatus = aggregateDate
             class="risk-tile-main risk-dashboard-link"
             target="_blank"
             rel="noopener"
-            aria-label={`Ouvrir l’app ${it.label}`}
+            aria-label={t(`Ouvrir l’app ${it.label}`, `Open ${it.label} dashboard`)}
           >
             <div class="flex items-center justify-between">
               <span class="mono-label">{it.label}</span>
@@ -209,7 +233,7 @@ const aggregateStatus = aggregateDate
                 data-level
                 style={`color:${it.color}`}
               >
-                {it.unavailable ? 'INDISPONIBLE' : it.signal?.level ?? ''}
+                {english ? (it.unavailable ? 'UNAVAILABLE' : englishLevel(it.signal?.level ?? null)) : it.unavailable ? 'INDISPONIBLE' : it.signal?.level ?? ''}
               </span>
             </div>
             <div class="risk-track mt-3">
@@ -220,19 +244,19 @@ const aggregateStatus = aggregateDate
               ></div>
             </div>
             <div class="risk-status" data-status>
-              {it.signal ? statusText(it.signal) : 'source indisponible au build'}
+              {it.signal ? statusText(it.signal) : t('source indisponible', 'source unavailable')}
             </div>
           </a>
-          <a class="risk-proof-link" href={`/maintenant/#signal-${it.key}`} aria-label={`Vérifier le signal ${it.label}`}>
-            <span aria-hidden="true">i</span><span class="risk-proof-label">Vérifier</span><span class="sr-only"> le chiffre {it.label}</span>
+          <a class="risk-proof-link" href={`${t('/maintenant/', '/en/now/')}#signal-${it.key}`} aria-label={t(`Vérifier le signal ${it.label}`, `Check the ${it.label} reading`)}>
+            <span aria-hidden="true">i</span><span class="risk-proof-label">{t('Vérifier', 'Check')}</span><span class="sr-only"> {it.label}</span>
           </a>
         </article>
       ))
     }
   </div>
   <p class="risk-caveat">
-    Scores sur 100 · Méthode et horizon propres à chaque indicateur · Heure de Paris.
-    <span id="risk-updated">{aggregateStatus}</span>
+    {t('Scores sur 100 · Méthode et horizon propres à chaque indicateur · Heure de Paris.', 'Scores out of 100 · Each indicator has its own method and time horizon · Paris time.')}
+    <span id="risk-updated" data-levels={english ? JSON.stringify([...dashboardLevels]) : undefined}>{aggregateStatus}</span>
   </p>
 </section>
 

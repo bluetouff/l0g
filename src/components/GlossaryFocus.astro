@@ -1,0 +1,67 @@
+---
+import { getEntry } from 'astro:content';
+import { glossaryEntryBySlug } from '../config/glossary.ts';
+import { glossaryEntriesEn } from '../config/glossary-atlas-en.ts';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const en = lang === 'en';
+const terms = ['repo', 'haircut-repo', 'appel-de-marge'].map(slug => en
+  ? glossaryEntriesEn.find(entry => entry.slug === slug)
+  : glossaryEntryBySlug.get(slug));
+const story = en ? await getEntry('postsEn', 'dette-etats-05-appels-marge') : await getEntry('posts', 'dette-etats-05-appels-marge');
+const guide = en ? await getEntry('guidesEn', 'understand-margin-calls-and-collateral') : await getEntry('guides', 'comprendre-les-appels-de-marge-et-le-collateral');
+---
+
+<section class="glossary-focus" data-pagefind-ignore aria-label={en ? 'Collateral and margin calls' : 'Garanties et appels de marge'}>
+  <div>
+    <h2 class="mono-label">// {en ? 'Three related terms' : 'Trois notions liées'}</h2>
+    {terms.map((term, index) => term && (
+      <details open={index === 0}>
+        <summary>{term.sigle}</summary>
+        <p>{term.def}</p>
+        <a href={(en ? '/en/glossary/' : '/glossaire/') + term.slug + '/'}>{en ? 'Full entry' : 'Fiche complète'} →</a>
+      </details>
+    ))}
+  </div>
+  <div class="context">
+    {story && !story.data.draft && story.data.ogImage &&
+      <img src={story.data.ogImage} alt="" width="1200" height="630" decoding="async" loading="lazy" />}
+    <h2>{en ? 'Why might a lender ask for more collateral?' : 'Pourquoi faut-il parfois fournir plus de garanties ?'}</h2>
+    {guide && !guide.data.draft && (
+      <a href={(en ? '/en/guides/' : '/guides/') + guide.id + '/'}><span>Guide</span>{guide.data.title}</a>
+    )}
+    {story && !story.data.draft && (
+      <a href={(en ? '/en/analysis/' : '/posts/') + story.id + '/'}><span>{en ? 'Analysis' : 'Enquête'}</span>{story.data.title}</a>
+    )}
+  </div>
+</section>
+
+<style>
+  .glossary-focus { display:grid; grid-template-columns:minmax(0,1.34fr) minmax(0,1fr); gap:clamp(1.3rem,4vw,3.2rem); margin-block:1.55rem 2rem; }
+  .mono-label { color:var(--color-signal); padding-bottom:.4rem; }
+  details { border-bottom:1px solid var(--color-line); }
+  summary { display:flex; align-items:center; justify-content:space-between; min-height:44px; padding-block:.8rem; color:var(--color-bright); font:550 1.05rem/1.35 var(--font-mono); cursor:pointer; }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; color:var(--color-signal); }
+  details[open] summary::after { content:'−'; }
+  details[open] summary, summary:hover, details a, a:hover { color:var(--color-signal); }
+  p { color:var(--color-prose); font:400 1rem/1.65 var(--font-read); }
+  a { display:flex; align-items:center; gap:1rem; min-height:44px; font:500 .93rem/1.4 var(--font-read); }
+  details a { margin-block:.3rem; }
+  :is(a,summary):focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
+  img { width:100%; height:auto; aspect-ratio:2.35; object-fit:cover; border-radius:.6rem; }
+  .context h2 { color:var(--color-bright); font:550 1.22rem/1.38 var(--font-mono); letter-spacing:-.03em; margin:1rem 0; text-wrap:balance; }
+  .context a { border-top:1px solid var(--color-line); padding:.75rem 0; }
+  .context a span { color:var(--color-signal); font:450 .75rem/1.5 var(--font-mono); min-width:4rem; }
+  :global(.gloss-tools:has(input:not(:placeholder-shown))) ~ .glossary-focus,
+  :global(.gloss-page .collection-filter:has(input:not(:placeholder-shown))) ~ .glossary-focus { display:none; }
+  @media(max-width:740px) {
+    .glossary-focus { grid-template-columns:minmax(0,1fr); margin:1.2rem 0; }
+    summary { font-size:.98rem; }
+    p { font-size:.95rem; }
+    .context img { float:left; width:27%; margin:0 .9rem .9rem 0; aspect-ratio:1.2; }
+    .context h2 { margin:0 0 .85rem; font-size:1.05rem; }
+    .context a { clear:both; gap:.6rem; font-size:.88rem; }
+  }
+</style>

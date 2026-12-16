@@ -1,7 +1,5 @@
 ---
-import { primaryInstitutionsEn, primarySourceUrlEn } from '../../../config/primary-sources-en.ts';
-import PageHero from '../../../components/PageHero.astro';
-import CollectionFilter from '../../../components/CollectionFilter.astro';
+import SourceDirectory from '../../../components/SourceDirectory.astro';
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const groups = [
@@ -18,19 +16,8 @@ const groups = [
   alternateLinks={[{ hreflang: 'en', href: `${site}/en/sources/` }, { hreflang: 'fr', href: `${site}/sources/` }, { hreflang: 'x-default', href: `${site}/sources/` }]}
 >
   <article class="source-page rise" data-pagefind-body>
-    <PageHero index="04" kicker="sources" title="Where to find" highlight="the original documents" glyph="source" description="Official datasets, filings, central banks and regulators: the starting points for sourced analysis." />
-    <section data-filter-collection>
-      <CollectionFilter label="Find a source" placeholder="SEC, inflation, energy…" lang="en" />
-    <h2>Guides to the original records</h2>
-    <div class="source-grid">
-      {primaryInstitutionsEn.map(source => (
-        <div data-filter-card>
-          <h3><a class="link-term" href={primarySourceUrlEn(source.slug)}>{source.name}</a></h3>
-          <p>{source.description}</p>
-        </div>
-      ))}
-    </div>
-    <section class="source-grid">
+    <SourceDirectory english>
+      <section class="source-grid" data-filter-group>
       {groups.map(([title, items]) => (
         <div data-filter-card>
           <h2>{title}</h2>
@@ -40,7 +27,7 @@ const groups = [
         </div>
       ))}
     </section>
-    </section>
+    </SourceDirectory>
 
     <section>
       <h2>How l0g uses secondary sources</h2>
@@ -60,9 +47,9 @@ const groups = [
 </EnglishGuidesLayout>
 
 <style>
-  .source-page { max-width:62rem;font-family:var(--font-read); }.source-grid div{border-radius:12px;}.source-page h2{font-family:var(--font-display);font-size:1rem;}.source-page ul{padding-left:1rem;list-style:disc;}
+  .source-page { max-width:68rem;font-family:var(--font-read); }.source-grid div{border-radius:12px;}.source-page h2{font-family:var(--font-display);font-size:1rem;}.source-page ul{padding-left:1rem;list-style:disc;}
   .lede { margin-top: 1.25rem; color: var(--color-paper); font-size: clamp(1.05rem, 2vw, 1.22rem); line-height: 1.75; border-left: 2px solid var(--color-signal); padding-left: 1rem; }
-  .source-grid { display: grid; gap: 1rem; margin-top: 2.4rem; }
+  .source-grid { grid-column:1/-1; display: grid; gap: 1rem; margin-top: 2.4rem; }
   @media (min-width: 820px) { .source-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .source-grid div { border: 1px solid var(--color-line); border-radius: 10px; padding: 1rem; background: color-mix(in srgb, var(--color-surface) 62%, transparent); }
   .source-page h2 { color: var(--color-bright); font-size: 1.18rem; font-weight: 450; }

@@ -1,4 +1,5 @@
 ---
+import ObserverBriefing from '../../../components/ObserverBriefing.astro';
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import '../../../styles/backtests-page.css';
 import { serializeInlineScriptData } from '../../../lib/security.ts';
@@ -78,11 +79,7 @@ const jsonLd = {
 
   <article class="bt-page rise" data-pagefind-body>
     <section class="bt-hero">
-      <p class="mono-label glow">// backtests</p>
-      <h1 class="bt-title font-display glow">Try the indicators on historical data</h1>
-      <p class="bt-lede">
-        Did an indicator flag trouble before the market moved? Download the readings l0g recorded at the time and test the idea yourself. Each series has a name and a date so other readers can check and reproduce your results.
-      </p>
+      <ObserverBriefing archive={history} english />
       <TrustBar items={trustItems} ariaLabel="Data and methods" />
     </section>
 

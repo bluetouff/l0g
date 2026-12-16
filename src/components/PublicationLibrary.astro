@@ -1,12 +1,77 @@
 ---
+import '../styles/publication-library.css';
 import PublicationSpotlight from './PublicationSpotlight.astro';
 import { publicationEntries, PUBLICATIONS_PER_PAGE } from '../config/publication-catalog.mjs';
 import { publicationTopics, publicationTopicKeys } from '../config/publication-topics.ts';
+import { aiHeirsEditions } from '../config/ai-heirs-publication.mjs';
+import { trumpWarChestEditions } from '../config/trump-war-chest-publication.mjs';
+import { shadowFleetEditions } from '../config/shadow-fleet-publication.mjs';
+import { aiCreditorsEditions } from '../config/ai-creditors-publication.mjs';
+import { nvidiaEditions } from '../config/nvidia-publication.mjs';
+import { nvidiaVolumeTwoEditions } from '../config/nvidia-volume-two-publication.mjs';
+import { encryptionBackdoorEditions } from '../config/encryption-backdoor-publication.mjs';
+import { ordinaryMachinesEditions } from '../config/ordinary-machines-publication.mjs';
+import { cumcumEditions } from '../config/cumcum-publication.mjs';
+import { insurancePromiseEditions } from '../config/insurance-promise-publication.mjs';
+import { cyberRecoveryEditions } from '../config/cyber-recovery-publication.mjs';
+import { debtEditions } from '../config/debt-publication.mjs';
+import { microsoftEditions } from '../config/microsoft-publication.mjs';
+import { reservesEditions } from '../config/reserves-publication.mjs';
+import { slowdownEditions } from '../config/ai-slowdown-publication.mjs';
+import { recouvrementChapters } from '../config/ia-recouvrement-publication.mjs';
+import { recouvrementChaptersEn } from '../config/ia-recouvrement-publication-en.mjs';
+import { commerceTracesChapters } from '../config/commerce-traces-publication.mjs';
+import { scpiEditions } from '../config/scpi-publication.mjs';
+import { oilChapters } from '../config/oil-publication.mjs';
+import { oilChaptersEn } from '../config/oil-publication-en.mjs';
+import { englishCollectedEditions } from '../config/english-collected-editions.mjs';
+
 interface Props { lang?:'fr'|'en'; currentPage:number; }
 const {lang='fr',currentPage}=Astro.props;const en=lang==='en';const entries=publicationEntries(lang);
 for(const entry of entries)if(!publicationTopicKeys[entry.id])throw new Error(`Missing publication subject: ${entry.id}`);
+
+// The catalogue includes the original chapter written for the SCPI book.
+// Older volumes without separate chapter manifests use their published contents.
+const chapters = {
+  'ai-heirs': aiHeirsEditions[lang].chapters.length,
+  'trump-war-chest': trumpWarChestEditions[lang].chapters.length,
+  'shadow-fleet': shadowFleetEditions[lang].chapters.length,
+  'ai-creditors': aiCreditorsEditions[lang].chapters.length,
+  nvidia: nvidiaEditions[lang].chapters.length,
+  'nvidia-volume-two': nvidiaVolumeTwoEditions[lang].chapters.length,
+  'encryption-backdoor': encryptionBackdoorEditions[lang].chapters.length,
+  'ordinary-machines': ordinaryMachinesEditions[lang].chapters.length,
+  cumcum: cumcumEditions[lang].chapters.length,
+  'insurance-promise': insurancePromiseEditions[lang].chapters.length,
+  'cyber-recovery': cyberRecoveryEditions[lang].chapters.length,
+  'debt-chain': debtEditions[lang].chapters.length,
+  microsoft: microsoftEditions[lang].chapters.length,
+  reserves: reservesEditions[lang].chapters.length,
+  'ai-slowdown': slowdownEditions[lang].chapters.length,
+  'ia-recouvrement': (en ? recouvrementChaptersEn : recouvrementChapters).length,
+  'commerce-traces': commerceTracesChapters.length,
+  scpi: scpiEditions[lang].chapters.length + Number(Boolean(scpiEditions[lang].bonusTitle)),
+  'oil-trading': (en ? oilChaptersEn : oilChapters).length,
+  'digital-identity': 8,
+  'e-invoicing': 5,
+  'water-electricity': 6,
+  'digital-euro': 6,
+  epstein: 7,
+  'auditer-opacite': 13,
+} satisfies Record<(typeof entries)[number]['id'], number>;
+const totalChapters = entries.reduce((sum, { id }) => {
+  const collected = en && englishCollectedEditions.find((book) => book.key === id);
+  const count = collected ? collected.chapters.length : chapters[id];
+  if (!Number.isSafeInteger(count) || count < 1) throw new Error(`Invalid chapter count: ${id}`);
+  return sum + count;
+}, 0);
 ---
-<div class="publication-library" data-publication-library data-lang={lang} data-current-page={currentPage} data-page-size={PUBLICATIONS_PER_PAGE}>
+<div class="publication-library" data-publication-library data-view="covers" data-lang={lang} data-current-page={currentPage} data-page-size={PUBLICATIONS_PER_PAGE}>
+  <dl class="page-hero-stats">
+    <div><dt>{en ? 'editions' : 'éditions'}</dt><dd>{entries.length}</dd></div>
+    <div><dt>{en ? 'chapters' : 'chapitres'}</dt><dd>{totalChapters}</dd></div>
+    <div><dt>{en ? 'free EPUBs' : 'EPUB gratuits'}</dt><dd>{entries.length}</dd></div>
+  </dl>
   <div class="publication-view-controls" data-publication-controls hidden>
     <div role="group" aria-label={en?'Catalogue view':'Vue du catalogue'}>
       <button type="button" data-publication-view="covers" aria-pressed="false">{en?'Covers':'Couvertures'}</button>
@@ -15,10 +80,14 @@ for(const entry of entries)if(!publicationTopicKeys[entry.id])throw new Error(`M
     <label>{en?'Subject':'Thème'}<select data-publication-topic><option value="">{en?'All subjects':'Tous les thèmes'}</option>{Object.entries(publicationTopics).map(([key,value])=><option value={key}>{value[lang]}</option>)}</select></label>
     <button type="button" data-publication-reset>{en?'Reset':'Réinitialiser'}</button>
   </div>
-  <p class="publication-view-status" data-publication-status role="status" aria-live="polite"></p>
-  <div data-publication-fallback><slot /></div>
+  <div class="publication-view-results" data-publication-fallback><slot /></div>
   <div class="publication-view-results" data-publication-results hidden></div>
-  {entries.map(entry=><template data-publication-template data-publication-id={entry.id} data-topics={publicationTopicKeys[entry.id].join(' ')}><div class="publication-view-entry"><PublicationSpotlight publication={entry.id} lang={lang} headingLevel="h3" /></div></template>)}
+  <p class="publication-view-status" data-publication-status role="status" aria-live="polite"></p>
+  {entries.map(entry=><template data-publication-template data-publication-id={entry.id} data-topics={publicationTopicKeys[entry.id].join(' ')}><div class="publication-view-entry"><PublicationSpotlight publication={entry.id} lang={lang} /></div></template>)}
   <button class="publication-view-more" type="button" data-publication-more hidden>{en?'Show more editions':'Afficher les éditions suivantes'}</button>
+  <div data-publication-feature hidden>
+    <p class="mono-label">// {en ? 'In focus' : 'À découvrir'}</p>
+    <div data-feature-book></div>
+  </div>
 </div>
 <script>import '../scripts/publication-library.ts';</script>

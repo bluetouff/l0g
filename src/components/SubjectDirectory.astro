@@ -1,0 +1,116 @@
+---
+import LibraryHeading from './LibraryHeading.astro';
+import { keepFrenchPunctuation } from '../lib/typography.ts';
+
+interface Story { id: string; data: { title: string; pubDate: Date; ogImage?: string } }
+interface Card {
+  slug: string;
+  href: string;
+  label: string;
+  blurb: string;
+  n: number;
+  latest?: Story;
+  readingLinks: { kind: string; label: string; href: string }[];
+}
+interface Props { lang: 'fr' | 'en'; cards: Card[]; total: number }
+const { cards, lang, total } = Astro.props;
+const en = lang === 'en';
+const route = (post: Story) => (en ? '/en/analysis/' : '/posts/') + post.id + '/';
+const headline = (post: Story) => en ? post.data.title : keepFrenchPunctuation(post.data.title);
+const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', { timeZone:'Europe/Paris', year:'numeric', month:'short', day:'numeric' });
+
+// The same investigation can be the latest in several subjects.
+const leads: { topic: Card; post: Story }[] = [];
+const priorities = ['financement-ia', 'credit-prive', 'geopolitique-energie'];
+for (const slug of [...priorities, ...cards.map(card => card.slug)]) {
+  const topic = cards.find(card => card.slug === slug);
+  if (!topic?.latest?.data.ogImage || leads.some(lead => lead.post.id === topic.latest?.id)) continue;
+  leads.push({ topic, post: topic.latest });
+  if (leads.length === 3) break;
+}
+---
+
+<LibraryHeading title={en ? 'Subjects' : 'Sujets suivis'} kicker={en ? `Journal · ${total} articles` : `Le journal · ${total} analyses`}>
+  <a class="jump" href="#dossiers">{cards.length} {en ? 'subjects' : 'dossiers'} ↓</a>
+</LibraryHeading>
+
+{leads.length > 0 && (
+  <section class="subject-leads" aria-label={en ? 'From the journal' : 'Sélection du journal'} data-pagefind-ignore>
+    {leads.map(({ topic, post }) => (
+      <a href={route(post)} class="lead">
+        <img src={post.data.ogImage} alt="" width="1200" height="630" loading="lazy" decoding="async" />
+        <span class="mono-label">{topic.label}</span>
+        <h2>{headline(post)}</h2>
+        <span class="read">{en ? 'Read the story' : 'Lire l’analyse'} →</span>
+      </a>
+    ))}
+  </section>
+)}
+
+<section id="dossiers" aria-labelledby="topics-title" data-pagefind-ignore>
+  <h2 id="topics-title" class="mono-label">// {en ? 'Explore a subject' : 'Suivre un sujet'}</h2>
+  <div class="subject-list">
+    {cards.map(topic => (
+      <article>
+        <h3><a href={topic.href}>{topic.label}<small>{topic.n} {en ? (topic.n === 1 ? 'article' : 'articles') : (topic.n > 1 ? 'analyses' : 'analyse')}</small><span aria-hidden="true">→</span></a></h3>
+        {topic.latest && (
+          <a class="recent" href={route(topic.latest)}>
+            {topic.latest.data.ogImage && <img src={topic.latest.data.ogImage} alt="" width="1200" height="630" loading="lazy" decoding="async" />}
+            <span>
+              <time datetime={topic.latest.data.pubDate.toISOString()}>{date.format(topic.latest.data.pubDate)}</time>
+              {headline(topic.latest)}
+            </span>
+          </a>
+        )}
+        <details>
+          <summary>{en ? 'Background and reading' : 'Repères et lectures'}</summary>
+          <p>{topic.blurb}</p>
+          {topic.readingLinks.map(entry => (
+            <a class="link" href={entry.href}><small>{entry.kind}</small>{entry.label}</a>
+          ))}
+          <a class="link" href={topic.href}>{en ? 'Explore this subject' : 'Tout le dossier'} →</a>
+        </details>
+      </article>
+    ))}
+  </div>
+</section>
+
+<style>
+  .jump, .read { display:flex; align-items:center; min-height:44px; color:var(--color-signal); font:500 .84rem var(--font-mono); }
+  .subject-leads, .subject-list { display:grid; gap:0 clamp(1.4rem,3vw,2.4rem); grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .lead { display:flex; flex-direction:column; gap:.65rem; }
+  img { width:100%; height:auto; aspect-ratio:1.75; object-fit:cover; border-radius:.6rem; }
+  .lead img { margin-bottom:.45rem; }
+  .mono-label { color:var(--color-signal); text-wrap:balance; }
+  .lead h2 { color:var(--color-bright); font:550 clamp(1.1rem,1.8vw,1.35rem)/1.35 var(--font-mono); letter-spacing:-.03em; text-wrap:balance; overflow-wrap:anywhere; }
+  .read { margin-top:auto; }
+  #dossiers { scroll-margin-top:1.6rem; margin-top:1.7rem; }
+  #topics-title { display:flex; align-items:center; gap:1rem; margin-bottom:.4rem; }
+  #topics-title::after { content:''; flex:1; height:1px; background:var(--color-line); }
+  .subject-list { grid-template-columns:repeat(2,minmax(0,1fr)); align-items:start; }
+  article { padding:1.3rem 0 .45rem; border-bottom:1px solid var(--color-line); overflow-wrap:anywhere; }
+  h3 a { display:flex; align-items:center; gap:.75rem; min-height:44px; color:var(--color-bright); font:550 1.04rem/1.35 var(--font-mono); letter-spacing:-.025em; }
+  h3 span, .lead:hover h2, a:hover, summary:hover { color:var(--color-signal); }
+  small, time { display:block; font:400 .75rem/1.5 var(--font-mono); color:var(--color-muted); letter-spacing:0; }
+  h3 small { flex:none; margin-left:auto; }
+  .recent { display:flex; align-items:center; gap:1rem; color:var(--color-prose); font:500 .99rem/1.45 var(--font-read); margin:.6rem 0; }
+  .recent img { width:24%; aspect-ratio:1.45; }
+  time { margin-bottom:.2rem; }
+  summary { display:flex; justify-content:space-between; align-items:center; min-height:44px; color:var(--color-muted); cursor:pointer; font:450 .87rem/1.45 var(--font-read); }
+  summary::-webkit-details-marker { display:none; }
+  summary::after { content:'+'; color:var(--color-signal); font:1rem var(--font-mono); }
+  details[open] summary::after { content:'−'; }
+  details p { margin-bottom:1rem; color:var(--color-prose); font:400 .94rem/1.6 var(--font-read); }
+  .link { display:flex; gap:.65rem; align-items:baseline; min-height:44px; border-top:1px solid var(--color-line); padding:.75rem 0; font:450 .9rem/1.45 var(--font-read); }
+  .link small { color:var(--color-signal); }
+  a:focus-visible, summary:focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
+  @media(max-width:740px) {
+    .subject-leads, .subject-list { grid-template-columns:minmax(0,1fr); }
+    .lead + .lead { display:grid; grid-template-columns:27% minmax(0,1fr); gap:.3rem .85rem; border-top:1px solid var(--color-line); padding-block:1rem; }
+    .lead + .lead img { grid-row:1/3; align-self:center; aspect-ratio:1.18; margin:0; }
+    .lead + .lead h2 { font-size:1rem; }
+    .lead + .lead .read { display:none; }
+    #dossiers { margin-top:1rem; }
+    h3 a { font-size:.97rem; }
+  }
+</style>

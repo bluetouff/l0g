@@ -107,7 +107,7 @@ test('la configuration versionnée sert les fichiers vivants et neutralise les a
   assert.ok(riskClient.includes('window.requestIdleCallback(refresh, { timeout: 3000 })'));
   assert.ok(riskClient.indexOf('function refresh()') < riskClient.indexOf("fetch('/risk.json'"));
   assert.match(riskBand, /href=\{it\.href\}[\s\S]*?class="risk-tile-main risk-dashboard-link"[\s\S]*?target="_blank"/);
-  assert.match(riskBand, /class="risk-proof-link" href=\{`\/maintenant\/#signal-\$\{it\.key\}`\}/);
+  assert.match(riskBand, /class="risk-proof-link" href=\{`\$\{t\('\/maintenant\/', '\/en\/now\/'\)\}#signal-\$\{it\.key\}`\}/);
   assert.match(riskBand, /signal\.fallbackUsed && signal\.qualityStatus !== 'official-delayed'/);
   assert.match(riskClient, /item\.fallbackUsed && item\.qualityStatus !== 'official-delayed'/);
   assert.match(riskBand, /it\.unavailable \? 'INDISPONIBLE'/);

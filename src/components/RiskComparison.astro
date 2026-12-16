@@ -1,0 +1,123 @@
+---
+import '../styles/observer-switch.css';
+import { riskSignalMeta, SIGNAL_KEYS } from '../config/risk-signals.ts';
+import { signalNamesEn } from '../lib/signal-series-en.ts';
+import type { buildRiskDiffSurface } from '../lib/risk-diff.ts';
+import ObserverHeading from './ObserverHeading.astro';
+
+interface Props {
+  windows: ReturnType<typeof buildRiskDiffSurface>['windows'];
+  english?: boolean;
+}
+const { windows, english = false } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
+const seriesUrl = t('/series/', '/en/series/');
+const period = { '1d': '24 h', '7d': t('7 jours', '7 days'), '30d': t('30 jours', '30 days') };
+const formatter = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {
+  day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC',
+});
+const timestamp = (date: string) => formatter.format(new Date(date));
+const score = (value?: number | null) => value == null ? t('n/d', 'n/a') : String(value).replace('.', t(',', '.'));
+const choices = windows.map(({ window, since, until, signalMoves }) => {
+  const available = [...signalMoves.rising, ...signalMoves.falling, ...signalMoves.flat, ...signalMoves.missingBaseline];
+  return {
+    window, since, until,
+    rows: SIGNAL_KEYS.map(key => {
+      const row = available.find(move => move.instrument === key);
+      const identity = riskSignalMeta[key].identity;
+      const last = row?.current && row.current.seriesDate > since ? row.current : null;
+      const delta = last ? row?.delta : null;
+      return {
+        label: english ? signalNamesEn[key].shortName : identity.shortName,
+        url: seriesUrl + '?window=' + window.slice(0, -1) + '&signal=' + key,
+        csv: '/api/v1/signals/' + identity.slug + '/history.csv',
+        first: row?.baseline,
+        last,
+        change: delta == null ? null : (delta > 0 ? '+' : '') + score(delta),
+        gap: !last ? t('Aucune publication', 'No release')
+          : row?.baseline ? t('Méthode différente', 'Method change') : t('Référence absente', 'No baseline'),
+      };
+    }),
+  };
+});
+---
+<ObserverHeading
+  section={t('Mouvements · Archives l0g', 'Changes · l0g archive')}
+  title={t('Évolution des indicateurs', 'Changes in risk indicators')}
+  intro={t('Comparez deux publications du même instrument. Les scores sur 100 suivent des méthodes distinctes.', 'Compare two releases of the same indicator. Each score uses its own 0–100 scale.')}
+/>
+<fieldset class="observer-switch">
+  <legend class="sr-only">{t('Période de comparaison', 'Comparison period')}</legend>
+  {choices.map(({ window, since, until, rows }) => (
+    <>
+      <input type="radio" name="window" id={'diff-' + window} value={window} checked={window === '7d'} />
+      <label for={'diff-' + window}>{period[window]}</label>
+      <div class="observer-panel">
+        <div>
+          <div class="movements">
+            <div class="movement">
+              <span>{t('Série', 'Series')}</span>
+              <span>{t('Début → Fin', 'Start → End')}</span>
+              <span>{t('Écart', 'Change')}</span>
+            </div>
+            {rows.map(row => (
+              <a class="movement" href={row.url}>
+                <span>{row.label}{!row.change && <small>{row.gap}</small>}</span>
+                <span>{score(row.first?.value)} → {score(row.last?.value)}</span>
+                <strong>{row.change ?? t('n/d', 'n/a')}</strong>
+                <span aria-hidden="true">→</span>
+              </a>
+            ))}
+          </div>
+          <p>
+            <time datetime={since}>{timestamp(since)}</time> → <time datetime={until}>{timestamp(until)}</time> UTC.
+            {t(' Le calcul retient le dernier point disponible au début de la période. Ouvrez une ligne pour consulter le graphique quotidien.', ' The baseline is the last reading available at the start of the period. Select a row to see the daily chart.')}
+          </p>
+        </div>
+        <div class="releases">
+          <h2 class="mono-label">// {t('Publications · UTC', 'Releases · UTC')}</h2>
+          {rows.map(row => (
+            <div class="release">
+              <strong>{row.label}</strong>
+              <div>
+                {row.first && <time datetime={row.first.seriesDate}>{timestamp(row.first.seriesDate)}</time>}
+                {row.last && <time datetime={row.last.seriesDate}>{timestamp(row.last.seriesDate)}</time>}
+                {(!row.first || !row.last) && <span>{row.gap}</span>}
+              </div>
+              <a href={row.csv} aria-label={'CSV · ' + row.label}>CSV ↓</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
+  ))}
+</fieldset>
+<style>
+  .movements { border-radius: .6rem; border: 1px solid var(--color-line-strong); }
+  .movement, .release {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(5.5rem, auto) 4.25rem 1rem;
+    align-items: center;
+    gap: .55rem;
+    padding: .95rem .9rem;
+    font: 480 .86rem/1.45 var(--font-mono);
+    color: var(--color-bright);
+    border-top: 1px solid var(--color-line);
+  }
+  .movement:first-child { border: none; font-size: .77rem; background: var(--color-surface); color: var(--color-muted); border-radius: .6rem .6rem 0 0; }
+  .movement strong, .movement span[aria-hidden], .release a, .releases h2 { color: var(--color-signal); }
+  .movement small { display: block; color: var(--color-amber); font: 400 .8rem/1.4 var(--font-read); }
+  .movement:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--color-signal) 7%, transparent); }
+  .observer-panel p { margin: .85rem 0 0; color: var(--color-muted); font: 400 .86rem/1.6 var(--font-read); }
+  .releases h2 { padding: .5rem 0 .9rem; font-size: .75rem; }
+  .release { grid-template-columns: 1fr minmax(10.3rem, auto) auto; padding: .55rem 0; font-size: .8rem; }
+  .release strong { font: 500 .9rem/1.35 var(--font-read); }
+  .release time, .release span { display: block; color: var(--color-muted); }
+  .release a { display: flex; align-items: center; min-height: 44px; }
+  @media (max-width: 580px) {
+    .movement { grid-template-columns: minmax(0, 1fr) 5.3rem 3.2rem; padding: .85rem .55rem; font-size: .76rem; gap: .35rem; }
+    .movement span[aria-hidden] { display: none; }
+    .release { grid-template-columns: 1fr auto; column-gap: .3rem; }
+    .release strong { grid-column: 1 / -1; }
+  }
+</style>

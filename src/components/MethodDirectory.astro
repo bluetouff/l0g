@@ -1,0 +1,80 @@
+---
+import '../styles/observer-switch.css';
+import { SIGNAL_KEYS, riskSignalMeta } from '../config/risk-signals.ts';
+import { methodologyPages } from '../config/methodology.ts';
+import { methodologyPagesEn } from '../config/methodology-en.ts';
+import { englishDashboard } from '../lib/dashboard-en.ts';
+import ObserverHeading from './ObserverHeading.astro';
+
+interface Props { english?: boolean }
+const { english = false } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
+const methods = english ? methodologyPagesEn : methodologyPages;
+const instruments = SIGNAL_KEYS.map(key => {
+  const { identity, methodology, source } = riskSignalMeta[key];
+  const method = methods.find(entry => methodology.endsWith('/' + entry.slug + '/'));
+  if (!method) throw new Error('Missing methodology for ' + key);
+  return {
+    key,
+    method,
+    series: t('/series/', '/en/series/') + identity.slug + '/',
+    dashboard: english ? englishDashboard(source) : source,
+  };
+});
+---
+<ObserverHeading
+  section={t('Méthodologie', 'Methodology')}
+  title={t('Vérifier un indicateur', 'Check an indicator')}
+  intro={t('Chaque score de 0 à 100 mesure une intensité, avec une méthode et un horizon propres à la série.', 'Scores run from 0 to 100. Each indicator measures a different kind of stress over its own time horizon.')}
+/>
+<fieldset class="observer-switch">
+  <legend class="sr-only">{t('Choisir un indicateur', 'Choose an indicator')}</legend>
+  {instruments.map(({ key, method, series, dashboard }, index) => (
+    <>
+      <input type="radio" name="instrument" id={'method-' + key} value={key} checked={index === 0} />
+      <label for={'method-' + key}>{method.shortLabel}</label>
+      <div class="observer-panel">
+        <div class="method-card">
+          <p class="mono-label">{method.shortLabel}</p>
+          <h2>{method.question}</h2>
+          <p>{method.description}</p>
+          <div class="method-actions">
+            <a href={t('/methodologie/', '/en/methodology/') + method.slug + '/'}>{t('Méthode complète', 'Full method')} →</a>
+            <a href={dashboard}>{t('Ouvrir l’outil', 'Launch tool')} ↗</a>
+          </div>
+        </div>
+        <div class="reference-list">
+          <h3 class="mono-label">// {t('Sources et historique', 'Sources and history')}</h3>
+          {method.sources.slice(0, 2).map(source => (
+            <a href={source.url}>
+              <strong>{source.name} ↗</strong>
+              <span>{source.role}</span>
+            </a>
+          ))}
+          <a href={series}>{t('Historique et fichiers de la série', 'Series history and downloads')} →</a>
+          <a href={t('/backtests/', '/en/backtests/')}>{t('Conditions de comparaison', 'Backtesting requirements')} →</a>
+        </div>
+      </div>
+    </>
+  ))}
+</fieldset>
+<style>
+  .method-card {
+    display: grid;
+    gap: 1rem;
+    padding: clamp(1.15rem, 3vw, 2rem);
+    border: 1px solid var(--color-line-strong);
+    border-radius: .6rem;
+    background: var(--color-surface);
+  }
+  .method-card h2 { font: 550 clamp(1.14rem,2vw,1.5rem)/1.35 var(--font-display); color: var(--color-bright); text-wrap: balance; }
+  .method-card p { color: var(--color-prose); font: 400 .98rem/1.65 var(--font-read); }
+  .method-card .mono-label, .reference-list h3 { font: 500 .75rem/1.5 var(--font-mono); color: var(--color-signal); }
+  .method-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.15rem; }
+  .method-actions a, .reference-list a { display: grid; align-content: center; min-height: 44px; color: var(--color-signal); font: 500 .9rem/1.5 var(--font-read); }
+  .method-actions a:first-child { border: 1px solid var(--color-signal); border-radius: .4rem; padding: .6rem .9rem; }
+  .reference-list a { border-bottom: 1px solid var(--color-line); padding: .8rem 0; gap: .25rem; }
+  .reference-list strong { font: 500 .97rem/1.45 var(--font-display); color: var(--color-bright); }
+  .reference-list span { color: var(--color-muted); font-weight: 400; }
+  .reference-list a:hover strong, .method-actions a:hover { color: var(--color-signal); text-decoration: underline; text-underline-offset: .25em; }
+</style>

@@ -66,3 +66,32 @@ test('static rendering rejects absent or expired debt deadlines without affectin
     key: 'us', qualityStatus: 'official-delayed', validUntil: new Date(Date.now() + 60_000).toISOString(),
   }), false);
 });
+
+test('English readings stay localised after refresh and never assign a score to a missing value', async () => {
+  const values = {};
+  const tiles = {};
+  for (const key of ['eu', 'energie']) {
+    values[key] = Object.fromEntries(['value', 'level', 'status', 'fill'].map(name => [name, { style: {} }]));
+    tiles[key] = { dataset: {}, querySelector: selector => values[key][selector.slice(6, -1)] };
+  }
+  const time = { dataset: { levels: JSON.stringify([['Neutre', 'Neutral']]) } };
+  const document = {
+    readyState: 'complete', documentElement: { lang: 'en' }, addEventListener() {},
+    getElementById: () => time,
+    querySelector: selector => tiles[selector.slice(12, -2)],
+  };
+  const snapshot = { aggregateGeneratedAt: '2026-10-10T18:00:00Z', indices: [
+    { key: 'eu', value: 0, level: 'Neutre' },
+    { key: 'energie', value: null, level: 'Neutre', qualityStatus: 'official-delayed' },
+    { key: 'debt', value: 50 },
+  ] };
+  vm.runInNewContext(code, { document, fetch: async () => ({ ok: true, json: async () => snapshot }),
+    window: { setTimeout: fn => fn(), setInterval() {} } });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(values.eu.level.textContent, 'Neutral');
+  assert.equal(values.eu.value.textContent, 0);
+  assert.equal(values.energie.level.textContent, 'UNAVAILABLE');
+  assert.equal(values.energie.fill.style.width, '0%');
+  assert.match(values.energie.status.textContent, /Delayed EIA/);
+  assert.match(time.textContent, /Assembled/);
+});

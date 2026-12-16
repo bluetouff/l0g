@@ -1,0 +1,87 @@
+---
+import { getCollection } from 'astro:content';
+import { selectHomeFeaturedPost } from '../lib/content-order.mjs';
+import L0gGlyph from './L0gGlyph.astro';
+
+interface Props { english?: boolean }
+const { english = false } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
+const story = english
+  ? selectHomeFeaturedPost(await getCollection('postsEn', ({ data }) => !data.draft))
+  : selectHomeFeaturedPost(await getCollection('posts', ({ data }) => !data.draft));
+const choices = [
+  ['read', t('/glossaire/', '/en/glossary/'), t('Comprendre un terme', 'Look up a term'), t('Du repo au crédit privé', 'From repo to private credit')],
+  ['observe', t('/maintenant/', '/en/now/'), t('Suivre les cinq indicateurs', 'Track the five indicators'), t('Variations, dates et sources', 'Changes, dates and sources')],
+  ['understand', t('/sujets/', '/en/subjects/'), t('Choisir une enquête', 'Find an investigation'), t('Parcourir les dossiers par sujet', 'Browse stories by subject')],
+  ['verify', t('/methodologie/', '/en/methodology/'), t('Vérifier un chiffre', 'Check a figure'), t('Origine, calcul et limites', 'Sources, calculations and limits')],
+] as const;
+const tools = [
+  [t('/guides/', '/en/guides/'), 'Guides'],
+  [t('/outils/', '/en/tools/'), t('Outils', 'Tools')],
+  [t('/atlas/', '/en/atlas/'), t('Atlas', 'Atlases')],
+  [t('/publications/', '/en/publications/'), t('Publications', 'Books')],
+];
+---
+
+<section class="reading-start" aria-labelledby="start-heading">
+  <p class="mono-label">// {t('Comprendre', 'Learn')}</p>
+  <h1 id="start-heading">{t('Par où commencer ?', 'Where should I start?')}</h1>
+  <div class="start-columns">
+    <nav aria-label={t('Choisir un parcours', 'Choose a reading path')}>
+      {choices.map(([name, href, label, detail]) => (
+        <a href={href} class="choice">
+          <L0gGlyph name={name} size="sm" />
+          <span><strong>{label}</strong><small>{detail}</small></span>
+          <span aria-hidden="true">→</span>
+        </a>
+      ))}
+    </nav>
+    {story && (
+      <a class="start-story" href={`${t('/posts/', '/en/analysis/')}${story.id}/`}>
+        {story.data.ogImage && <img src={story.data.ogImage} width="1200" height="630" alt="" loading="lazy" decoding="async" />}
+        <p class="mono-label">// {t('Une enquête pour débuter', 'Start with a story')} · <time datetime={story.data.pubDate.toISOString()}>{story.data.pubDate.toLocaleDateString(t('fr-FR', 'en-GB'), { timeZone: 'Europe/Paris', year: 'numeric', month: 'short', day: 'numeric' })}</time></p>
+        <h2>{story.data.title}</h2>
+        <p>{story.data.description}</p>
+        <span>{t('Lire l’analyse', 'Read the story')} →</span>
+      </a>
+    )}
+  </div>
+  <nav class="shortcuts" aria-label={t('Accès directs', 'Shortcuts')}>
+    {tools.map(([href, label]) => <a href={href}>{label} <span aria-hidden="true">↗</span></a>)}
+  </nav>
+</section>
+<style>
+  .reading-start { margin-bottom: 2rem; overflow-wrap: anywhere; }
+  .mono-label, a > span:last-child { color: var(--color-signal); }
+  h1, h2, strong { color: var(--color-bright); font-family: var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+  h1 { font-size: clamp(1.7rem, 3.2vw, 2.8rem); margin: .4rem 0 1.6rem; line-height: 1.16; }
+  h2 { font-size: clamp(1.3rem, 2vw, 1.75rem); margin: .5rem 0 .75rem; line-height: 1.22; }
+  a { display: block; text-decoration: none; color: var(--color-paper); }
+  a:hover, a:hover :is(h2, strong) { color: var(--color-signal); }
+  a:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  .start-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: clamp(1.5rem, 4vw, 3rem); }
+  .choice { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.15rem; min-height: 6rem; padding: 1rem .25rem; border-top: 1px solid var(--color-line); --glyph-color: var(--color-signal); }
+  .choice:nth-child(2) { --glyph-color: var(--color-amber); }
+  .choice:nth-child(3) { --glyph-color: var(--color-topic-blue); }
+  .choice:nth-child(4) { --glyph-color: var(--color-accent); }
+  .choice:last-child { border-bottom: 1px solid var(--color-line); }
+  strong { font-size: 1.15rem; }
+  small { display: block; color: var(--color-muted); font: .9rem/1.5 var(--font-read); margin-top: .2rem; }
+  img { width: 100%; aspect-ratio: 2 / 1; height: auto; object-fit: cover; border-radius: var(--radius-panel); margin-bottom: 1rem; }
+  .start-story p:not(.mono-label) { color: var(--color-paper); font: 1rem/1.55 var(--font-read); }
+  .start-story > span { display: block; margin-top: 1rem; font: 600 .9rem/1.5 var(--font-mono); }
+  .shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2rem; border-block: 1px solid var(--color-line); }
+  .shortcuts a { display: flex; justify-content: space-between; align-items: center; gap: .35rem; padding: 1rem; font: 500 .9rem/1.45 var(--font-mono); }
+  .shortcuts a + a { border-left: 1px solid var(--color-line); }
+  @media (max-width: 780px) {
+    .start-columns { grid-template-columns: 1fr; }
+    h1 { margin-bottom: 1rem; }
+    .choice { min-height: 4.65rem; padding: .8rem 0; gap: .65rem; }
+    strong { font-size: 1rem; }
+    small { font-size: .82rem; }
+    .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .shortcuts a { padding: .8rem .5rem; font-size: .83rem; }
+    .shortcuts a:nth-child(odd) { border-left: 0; }
+    .shortcuts a:nth-child(n+3) { border-top: 1px solid var(--color-line); }
+  }
+</style>

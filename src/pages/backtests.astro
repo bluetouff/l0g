@@ -1,4 +1,5 @@
 ---
+import ObserverBriefing from '../components/ObserverBriefing.astro';
 import '../styles/backtests-page.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import TrustBar from '../components/TrustBar.astro';
@@ -77,13 +78,7 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 
   <article class="bt-page rise" data-pagefind-body>
     <section class="bt-hero">
-      <p class="mono-label glow">// backtests</p>
-      <h1 class="bt-title font-display glow">Les signaux doivent pouvoir être rejoués.</h1>
-      <p class="bt-lede">
-        Un indicateur qui ne garde pas son historique demande qu'on lui fasse confiance.
-        l0g publie des séries nommées, datées et point-in-time pour que chacun puisse
-        les citer, les télécharger, les rejouer, les casser ou améliorer les lectures de marché.
-      </p>
+      <ObserverBriefing archive={history} />
       <TrustBar items={trustItems} />
     </section>
 

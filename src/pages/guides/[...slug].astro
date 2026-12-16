@@ -1,4 +1,5 @@
 ---
+import GuideOverview from '../../components/GuideOverview.astro';
 import { getCollection, render } from 'astro:content';
 import '../../styles/central-bank-figures.css';
 import { guideSocialCard } from '../../lib/guide-social.mjs';
@@ -28,7 +29,7 @@ export async function getStaticPaths() {
 const { guide } = Astro.props;
 const ogImage = guide.data.ogImage ?? `/og/${guide.id}.png`;
 const socialCard = guideSocialCard(guide, 'fr');
-const { Content } = await render(guide);
+const { Content, headings } = await render(guide);
 
 const fmt = (d: Date) =>
   d.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' });
@@ -128,16 +129,16 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
   <div class="read-progress" aria-hidden="true"><span></span></div>
 
   <article class="rise max-w-2xl" data-pagefind-body>
-    <header class="post-head mb-10">
-      <p class="mono-label glow post-kicker">// guide de référence</p>
+    <header class="post-head mb-6">
+      <p class="mono-label post-kicker">// <a href="/guides/" class="link-term">Guides</a></p>
 
-      <h1 class="post-title mt-3 font-display text-[clamp(1.9rem,4.5vw,3rem)] leading-tight tracking-wider glow">
+      <h1 class="post-title mt-3">
         {guide.data.title}
       </h1>
 
-      <p class="post-lede mt-5">{guide.data.description}</p>
+      <p class="post-lede mt-3">{guide.data.description}</p>
 
-      <div class="post-meta mono-label mt-6">
+      <div class="post-meta mono-label mt-3">
         <a href="/about/" rel="author" class="link-term">Par l0g</a>
         <span class="sep" aria-hidden="true">·</span>
         <time datetime={isoUpd} data-pagefind-meta="date">dernière révision le {updatedLabel}</time>
@@ -145,32 +146,27 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
         <span>{rt} min de lecture</span>
         <span class="sep" aria-hidden="true">·</span>
         <FreshnessBadge date={updated} />
-        {guide.data.tags.length > 0 && <span class="sep" aria-hidden="true">·</span>}
-        <span class="post-tags">
-          {guide.data.tags.map((tag) => {
-            const slug = topicForTag(tag);
-            return slug
-              ? <a href={topicHref(slug)} class="link-term text-signal">#{tag}</a>
-              : <span class="text-signal">#{tag}</span>;
-          })}
-        </span>
+        {englishGuide && <a href={`/en/guides/${englishGuide.id}/`} class="link-term" lang="en" hreflang="en">English ↗</a>}
       </div>
 
-      <TrustBar items={trustItems} variant="compact" />
-      {englishGuide && (
-        <p class="translation-link mono-label" data-pagefind-ignore>
-          <a href={`/en/guides/${englishGuide.id}/`} class="link-term">English version available →</a>
-        </p>
-      )}
-      <div class="post-rule" aria-hidden="true"></div>
+      <GuideOverview lang="fr" guideId={guide.id} headings={headings} />
     </header>
 
-    <div class="prose">
+    <div class="prose" id="guide-content">
       <Content />
     </div>
 
     <FrenchRelatedReading id={guide.id} collection="guides" />
 
+    <TrustBar items={trustItems} variant="compact" />
+    <span class="post-tags">
+      {guide.data.tags.map((tag) => {
+        const slug = topicForTag(tag);
+        return slug
+          ? <a href={topicHref(slug)} class="link-term text-signal">#{tag}</a>
+          : <span class="text-signal">#{tag}</span>;
+      })}
+    </span>
     <div class="share mt-14" data-pagefind-ignore>
       <span class="mono-label share-label">// partager</span>
       <div class="share-row">
@@ -212,7 +208,7 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
     <AiEditorialDisclosure lang="fr" />
 
     <hr class="hairline mt-12" />
-    <a href="/glossaire/" class="mono-label link-term mt-6 inline-block">$ cd ../glossaire</a>
+    <a href="/glossaire/" class="mono-label link-term mt-6 inline-block">Glossaire →</a>
   </article>
 
   <script>
@@ -273,11 +269,11 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       border-left: 2px solid color-mix(in srgb, var(--color-signal) 45%, transparent);
       padding-left: 0.9rem;
     }
+    .post-title { font-family:var(--font-mono); color:var(--color-bright); }
     .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; color: var(--color-muted); }
     .post-meta .sep { opacity: 0.45; }
-    .post-tags { display: inline-flex; flex-wrap: wrap; gap: 0.7rem; }
-    .post-rule { margin-top: 1.5rem; height: 2px; width: 72px; border-radius: 2px; background: linear-gradient(90deg, var(--color-signal), transparent); }
-    .share { border-top: 1px solid var(--color-line); padding-top: 1.2rem; }
+    .post-tags { display:flex; flex-wrap:wrap; gap:.4rem 1rem; padding:.75rem 0; overflow-wrap:anywhere; font:.82rem/1.5 var(--font-read); }
+      .share { border-top: 1px solid var(--color-line); padding-top: 1.2rem; }
     .share-label { color: var(--color-signal); display: block; margin-bottom: 0.7rem; }
     .post-disclaimer { margin-top: 1.6rem; color: var(--color-accent); font-size: 0.92rem; line-height: 1.5; }
     .share-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
@@ -293,6 +289,5 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       color: var(--color-signal); border-color: var(--color-signal);
       background: color-mix(in srgb, var(--color-signal) 8%, transparent);
     }
-    .translation-link { margin-top: 0.9rem; }
   </style>
 </BaseLayout>

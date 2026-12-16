@@ -1,0 +1,106 @@
+---
+import { weeklyPackageRoot, type WeeklyEdition } from '../config/weekly-editions.ts';
+import { buildWeeklyCitationText, weeklyChartDimensions } from '../lib/weekly-package.ts';
+
+interface Props { edition: WeeklyEdition; press?: boolean }
+const { edition, press = false } = Astro.props;
+const en = edition.lang === 'en';
+const t = (fr: string, english: string) => en ? english : fr;
+const root = weeklyPackageRoot(edition);
+const chart = edition.chart;
+const chartSize = weeklyChartDimensions(edition);
+const chartUrl = `${root}/${t('graphique', 'chart')}.svg`;
+const citation = buildWeeklyCitationText(edition);
+const heading = press ? t('weekly-package-title', 'weekly-title') : 'weekly-chart-title';
+const Heading = press ? 'h2' : 'h3';
+const byDay = chart.csvValueColumn === 'published_analyses' && chart.points.length > 0;
+const peak = Math.max(0, ...chart.points.map(({ value }) => value));
+const labels = chart.points.map(({ label, valueLabel }) => `${label} · ${valueLabel}`).join(', ');
+---
+
+<section class="weekly-reuse" id="weekly-chart" aria-labelledby={heading}>
+  <div class="visual">
+    <p class="mono-label">{t('L’Hebdo n°', 'Weekly no.')} {edition.issue} · {edition.publishedAt.slice(0, 10)}</p>
+    <Heading id={heading}>{chart.title}</Heading>
+    {byDay ? (
+      <div class="bars" role="img" aria-label={labels}>
+        {chart.points.map((point) => (
+          <div class="bar" title={point.label}>
+            <strong>{point.valueLabel}</strong>
+            <span class:list={['column', { peak: peak > 0 && point.value === peak }]}
+              style={{ height: `${peak ? (point.value / peak) * 7 : 0}rem` }}></span>
+            <time datetime={point.scope}>{point.scope.slice(-2)}</time>
+          </div>
+        ))}
+      </div>
+    ) : (
+      <img src={chartUrl} alt={chart.title} width={chartSize.width} height={chartSize.height} decoding="async" />
+    )}
+    <p class="caption">{chart.subtitle} {chart.note} <a href={`${root}/`}>{chart.sourceLabel} ↗</a></p>
+    {press ? <slot /> : (
+      <nav class="reuse-actions" aria-label={t('Fichiers du graphique', 'Chart files')}>
+        <a href={chartUrl} download>SVG ↓</a>
+        <a href={`${root}/${t('donnees', 'data')}.csv`} download>CSV ↓</a>
+        <a href={t('/ressources-journalistes/', '/en/press-resources/')}>{t('Espace presse', 'Press resources')} →</a>
+      </nav>
+    )}
+  </div>
+  <div class="credit">
+    <p class="mono-label">{t('Attribution de l’édition', 'Issue credit')}</p>
+    <p class="credit-text">{citation}</p>
+    <div class="reuse-actions">
+      <button type="button" data-copy-value={citation} hidden>
+        <span data-copy-label aria-live="polite">{t('Copier le crédit', 'Copy credit')}</span>
+      </button>
+      <a href={`${root}/citation.txt`}>{t('Crédit TXT', 'Credit TXT')} ↗</a>
+      <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a>
+    </div>
+    {press && (
+      <details>
+        <summary>{t('Lire ou partager l’édition', 'Read or share this issue')}</summary>
+        <p>{edition.description}</p>
+        <p>{t('« ', '“')}{edition.quote}{t(' »', '”')}</p>
+        <div class="reuse-actions">
+          <a href={edition.analysis.href}>{t('Analyse', 'Cover story')} ↗</a>
+          <a href={`${root}/linkedin.txt`}>LinkedIn</a>
+          <a href={`${root}/thread-x.txt`}>{t('Fil X', 'X thread')}</a>
+        </div>
+      </details>
+    )}
+  </div>
+</section>
+<script>import '../scripts/weekly-copy.ts';</script>
+
+<style>
+  .weekly-reuse { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(1.25rem,3vw,3rem); align-items:start; margin:1.75rem 0; scroll-margin-top:5rem; }
+  .visual,.credit { padding:clamp(1rem,2.4vw,1.9rem); border:1px solid var(--color-line-strong); border-radius:var(--radius-panel); }
+  .visual { background:var(--color-surface); }
+  .credit { border-left:2px solid var(--color-signal); }
+  .mono-label { color:var(--color-signal); font:550 .77rem/1.5 var(--font-mono); letter-spacing:.06em; text-transform:uppercase; }
+  h2,h3 { margin:.6rem 0 1.2rem; color:var(--color-bright); font:600 clamp(1.25rem,2vw,1.5rem)/1.3 var(--font-display); letter-spacing:-.03em; text-wrap:balance; }
+  .bars { display:flex; justify-content:space-between; align-items:end; gap:.3rem; padding:.45rem 0 1rem; }
+  .bar { flex:1; min-width:0; display:grid; justify-items:center; gap:.45rem; color:var(--color-muted); font:450 .8rem/1.25 var(--font-mono); }
+  .bar strong { color:var(--color-bright); }
+  .column { background:var(--color-signal); width:min(80%,2.3rem); border-radius:2px 2px 0 0; }
+  .peak { background:var(--color-amber); }
+  img { width:100%; height:auto; }
+  .caption, details p { font:400 .9rem/1.55 var(--font-read); color:var(--color-muted); }
+  .caption::first-letter { text-transform:uppercase; }
+  .caption a { color:var(--color-paper); text-decoration:underline; text-underline-offset:.18em; }
+  .credit-text { margin-top:.85rem; color:var(--color-paper); font:440 clamp(1rem,1.4vw,1.1rem)/1.65 var(--font-read); overflow-wrap:anywhere; }
+  .reuse-actions,.visual :global(nav) { display:flex; flex-wrap:wrap; gap:.5rem 1rem; margin-top:1rem; }
+  .reuse-actions a,.visual :global(nav a),button,summary { min-height:44px; color:var(--color-signal); cursor:pointer; font:550 .86rem/1.45 var(--font-read); }
+  .reuse-actions a,.visual :global(nav a),button { display:inline-flex; align-items:center; }
+  .visual :global(nav a[download]) { padding:.5rem 1rem; border:1px solid var(--color-line-strong); border-radius:var(--radius-control); color:var(--color-bright); }
+  .reuse-actions a:hover,.visual :global(nav a:hover),summary:hover { text-decoration:underline; text-underline-offset:.2em; }
+  button { padding:.6rem .95rem; color:var(--color-ink); background:var(--color-signal); border-radius:var(--radius-control); }
+  button[hidden] { display:none; }
+  details { margin-top:1.2rem; border-top:1px solid var(--color-line); }
+  summary { padding-top:.9rem; }
+  details p { margin-top:.6rem; }
+  :global(.weekly-reuse :is(a,button,summary):focus-visible) { outline:2px solid var(--color-signal); outline-offset:3px; }
+  @media(max-width:780px) {
+    .weekly-reuse { grid-template-columns:minmax(0,1fr); gap:1rem; }
+    .visual :global(nav a[download]) { padding-inline:.65rem; }
+  }
+</style>

@@ -1,4 +1,6 @@
 ---
+import '../../../styles/analysis-opening.css';
+import GasWithdrawal from '../../../components/GasWithdrawal.astro';
 import CitationBox from '../../../components/CitationBox.astro';
 import FreshnessBadge from '../../../components/FreshnessBadge.astro';
 import ArticleReadingDock from '../../../components/ArticleReadingDock.astro';
@@ -181,38 +183,39 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
 >
   <script type="application/ld+json" is:inline set:html={safeLd} />
 
-  <div class="en-article-shell">
-  <article class="rise max-w-2xl analysis-page" data-pagefind-body>
-    <header class="post-head mb-10">
-      <p class="mono-label glow post-kicker">// analysis</p>
+  <article class="rise analysis-page" data-pagefind-body>
+    <header class="post-head">
+      <div class="post-intro">
+        <p class="mono-label glow post-kicker">// analysis</p>
 
-      <h1 class="post-title mt-3 font-display text-[clamp(1.9rem,4.5vw,3rem)] leading-tight tracking-wider glow">
-        {post.data.title}
-      </h1>
+        <h1 class="post-title mt-3 font-display text-[clamp(1.9rem,4.5vw,3rem)] leading-tight tracking-wider glow">
+          {post.data.title}
+        </h1>
+        <p class="post-deck">{post.data.description}</p>
 
-      <div class="post-meta mono-label mt-6" data-pagefind-ignore>
-        <a href="/en/about/" rel="author" class="link-term post-author">By Olivier Laurelli / bluetouff</a>
-        <a class="article-language" href={frUrl} hreflang="fr" data-pagefind-ignore><span>FR</span> French original <span aria-hidden="true">↗</span></a>
-        <span class="sep" aria-hidden="true">·</span>
-        <time datetime={isoPub} data-pagefind-meta="date">published {publishedLabel}</time>
-        {post.data.updatedDate && (
-          <>
-            <span class="sep" aria-hidden="true">·</span>
-            <time datetime={isoUpd}>updated {updatedLabel}</time>
-          </>
+        <div class="post-meta mono-label mt-6" data-pagefind-ignore>
+          <a href="/en/about/" rel="author" class="link-term post-author">By Olivier Laurelli / bluetouff</a>
+          <a class="article-language" href={frUrl} hreflang="fr" data-pagefind-ignore><span>FR</span> French original <span aria-hidden="true">↗</span></a>
+          <span class="sep" aria-hidden="true">·</span>
+          <time datetime={isoPub} data-pagefind-meta="date">published {publishedLabel}</time>
+          {post.data.updatedDate && (
+            <>
+              <span class="sep" aria-hidden="true">·</span>
+              <time datetime={isoUpd}>updated {updatedLabel}</time>
+            </>
+          )}
+          <span class="sep" aria-hidden="true">·</span>
+          <span>{rt} min read</span>
+        </div>
+        <ArticleRevisionNote note={post.data.revisionNote} date={post.data.updatedDate} lang="en" />
+        {translationIsStale && (
+          <p class="stale-note" data-pagefind-ignore>
+            Translation freshness warning: the French source was revised after this English version.
+          </p>
         )}
-        <span class="sep" aria-hidden="true">·</span>
-        <span>{rt} min read</span>
+        {discoveryTool(`/en/analysis/${post.id}/`, 'en') && <a class="article-tool-shortcut" href={discoveryTool(`/en/analysis/${post.id}/`, 'en')}>{'Test the assumptions'} <span aria-hidden="true">↗</span></a>}
+        <ReadingResume body={post.body} lang="en" />
       </div>
-      <ArticleRevisionNote note={post.data.revisionNote} date={post.data.updatedDate} lang="en" />
-      {translationIsStale && (
-        <p class="stale-note" data-pagefind-ignore>
-          Translation freshness warning: the French source was revised after this English version.
-        </p>
-      )}
-      {discoveryTool(`/en/analysis/${post.id}/`, 'en') && <a class="article-tool-shortcut" href={discoveryTool(`/en/analysis/${post.id}/`, 'en')}>{'Test the assumptions'} <span aria-hidden="true">↗</span></a>}
-      <ReadingResume body={post.body} lang="en" />
-
       {!post.body?.includes('<figure class="article-lead-image"') && (
         <ArticleHeroImage
           src={ogImage}
@@ -221,6 +224,8 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       )}
     </header>
 
+    <div data-reading-layout class="analysis-columns en-article-shell">
+    <div class="analysis-controls">
     <AnalysisBar lang="en" summary={Boolean(post.data.quickTake)}>
       <ArticleQuickTake
         slot="brief"
@@ -259,6 +264,16 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       <ReaderActions path={Astro.url.pathname} title={post.data.title} date={updated} lang="en" />
       <ArticleTools lang="en" title={post.data.title} terms={linkedTerms} />
     </div>
+    </div>
+    <div class="reading-column">
+      {post.id === 'europe-gas-storage-withdrawal-capacity' && <GasWithdrawal english inArticle />}
+      <aside data-site-aside class="en-article-sidebar" aria-label="Reading navigation and services" data-pagefind-ignore>
+        <ArticleNavigator headings={headings} terms={terms} topics={relatedTopics} lang="en" />
+        <ArticleServices lang="en" />
+        <SupportCard lang="en" compact />
+      </aside>
+    </div>
+    <div class="analysis-story">
     <div class="prose" data-reading-body>
       <Content />
     </div>
@@ -313,15 +328,12 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
 
     <hr class="hairline mt-12" />
     <a href="/en/analysis/" class="mono-label link-term mt-6 inline-block">$ cd ../analysis</a>
+    </div>
+    </div>
   </article>
   <ArticleReadingDock headings={headings} lang="en" />
 
-  <aside data-site-aside class="en-article-sidebar" aria-label="Reading navigation and services" data-pagefind-ignore>
-    <SupportCard lang="en" />
-    <ArticleNavigator headings={headings} terms={terms} topics={relatedTopics} lang="en" />
-    <ArticleServices lang="en" />
-  </aside>
-  </div>
+
 
   <script>
     // @ts-nocheck -- script navigateur autonome, validé sur le DOM construit.
@@ -355,22 +367,9 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
   .revision-box { margin-block: 2rem; padding-block: 1rem; border-block: 1px solid var(--color-border); }
   .revision-box p { margin-top: .5rem; font: .9rem/1.6 var(--font-read); }
   .revision-box a { color: var(--color-signal); text-decoration: underline; }
-  .en-article-shell {
-    display: grid;
-    width: 100%;
-    min-width: 0;
-    gap: 2rem;
-    align-items: start;
-  }
-  .en-article-shell > article { width: 100%; min-width: 0; }
-  .post-head { margin-bottom: .75rem; }
+
   .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .65rem; margin-top: .9rem; font-size: .66rem; line-height: 1.5; letter-spacing: .04em; }
   .post-meta > .sep { display: none; }
-  .en-article-sidebar {
-    display: grid;
-    min-width: 0;
-    gap: 1.1rem;
-  }
   .article-secondary { margin-top: .25rem; }
   .article-language { display: inline-flex; align-items: center; gap: .35rem; min-height: 24px; padding-left: .65rem; border-left: 1px solid var(--color-line); color: var(--color-signal); font: 500 .72rem/1.4 var(--font-read); letter-spacing: normal; text-transform: none; white-space: nowrap; }
   .article-language > :first-child { font: 600 .63rem/1 var(--font-mono); letter-spacing: .06em; }
@@ -483,14 +482,6 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
     color: var(--color-accent);
     font-size: 0.92rem;
     line-height: 1.5;
-  }
-  @media (min-width: 1024px) {
-    .en-article-shell {
-      grid-template-columns: minmax(0, 42rem) 290px;
-      justify-content: space-between;
-      gap: 3rem;
-    }
-    .en-article-sidebar { position: sticky; top: 2rem; max-height: calc(100dvh - 4rem); overflow-y: auto; scrollbar-width: thin; padding: .25rem .45rem .25rem .25rem; }
   }
 </style>
 

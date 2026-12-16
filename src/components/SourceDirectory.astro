@@ -1,0 +1,94 @@
+---
+import ObserverHeading from './ObserverHeading.astro';
+import GasWithdrawal from './GasWithdrawal.astro';
+import CollectionFilter from './CollectionFilter.astro';
+import { primaryInstitutions, primarySourceUrl, primarySourcesUpdatedIso } from '../config/primary-sources.ts';
+import { primaryInstitutionsEn, primarySourceUrlEn } from '../config/primary-sources-en.ts';
+
+interface Props { english?: boolean }
+const { english = false } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
+const institutions = english ? primaryInstitutionsEn : primaryInstitutions;
+const sourceUrl = english ? primarySourceUrlEn : primarySourceUrl;
+const updated = new Date(primarySourcesUpdatedIso).toLocaleDateString(t('fr-FR', 'en-GB'), {
+  dateStyle: 'medium', timeZone: 'UTC',
+});
+---
+<ObserverHeading
+  section={t('Vérifier · Répertoire', 'Verify · Directory')}
+  title={t('Sources primaires', 'Primary sources')}
+  intro={t('Retrouvez les documents, leur fréquence de publication et les précautions de lecture.', 'Find original documents, release schedules and guidance on interpreting the data.')}
+/>
+<section id="institutions" class="directory" data-filter-collection>
+  <div class="source-list">
+    <CollectionFilter label={t('Chercher une institution ou un document', 'Find an institution or document')} placeholder={t('SEC, inflation, pétrole, sanctions…', 'SEC, inflation, oil, sanctions…')} lang={english ? 'en' : 'fr'} />
+    <h2 class="sr-only">{t('Institutions de référence', 'Guides to the original records')}</h2>
+    {institutions.map(source => (
+      <article
+        data-filter-card
+        data-filter-text={[source.shortName, source.name, source.category, source.description, ...source.readFor, ...source.datasets.map(item => item.name)].join(' ')}
+      >
+        <h3>
+          <a href={sourceUrl(source.slug)}>
+            <span class="source-label">{source.shortName}</span>
+            <span>{source.name}</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </h3>
+        <details>
+          <summary>{source.category} · {source.datasets.length} {t('doc.', 'docs')}</summary>
+          <p>{source.description}</p>
+          {source.datasets[0] && <p><strong>{source.datasets[0].name}</strong> · {source.datasets[0].cadence}</p>}
+          <p>{source.readFor[0]}</p>
+          <ul>{source.limits.map(limit => <li>{limit}</li>)}</ul>
+          <a href={sourceUrl(source.slug)} class="link-term">{t('Documents et méthode de lecture', 'Documents and reading guide')} →</a>
+        </details>
+      </article>
+    ))}
+    <p class="source-date">
+      {t('Révision du répertoire', 'Directory updated')} · <time datetime={primarySourcesUpdatedIso}>{updated}</time>
+      {!english && <> · <a href="/en/sources/" class="link-term" lang="en">English version →</a></>}
+    </p>
+  </div>
+  <aside class="source-example">
+    <h2 class="mono-label">// {t('Dans une enquête', 'In context')}</h2>
+    <GasWithdrawal english={english} />
+    <a class="example-link" href={t('/posts/gaz-europe-capacite-soutirage/', '/en/analysis/europe-gas-storage-withdrawal-capacity/')}>
+      {t('Lire l’enquête sur les réserves de gaz', 'Read the gas storage investigation')} →
+    </a>
+  </aside>
+  <slot />
+</section>
+<style>
+  .directory { font: 400 .93rem/1.6 var(--font-read); color: var(--color-prose); }
+  .source-list :global(.collection-filter) { margin-top: 0; }
+  .source-list article { border-top: 1px solid var(--color-line); padding: .5rem 0; overflow-wrap: anywhere; }
+  .source-list h3 a {
+    display: grid;
+    grid-template-columns: minmax(6rem, 24%) 1fr auto;
+    gap: .75rem;
+    align-items: center;
+    min-height: 44px;
+    font: 520 1rem/1.45 var(--font-read);
+    color: var(--color-bright);
+  }
+  .source-list .source-label { font: 500 .85rem/1.5 var(--font-mono); color: var(--color-signal); }
+  .source-list h3 a:is(:hover, :focus-visible), .source-list summary:hover, .source-example h2 { color: var(--color-signal); }
+  .source-list summary { min-height: 44px; cursor: pointer; color: var(--color-muted); font: 400 .82rem/1.5 var(--font-read); padding-block: .7rem; }
+  .source-list :is(summary, a):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  .source-list :is(ul,p) { margin: .6rem 0; }
+  .source-list ul { padding-left: 1.2rem; list-style: disc; }
+  .source-date { color: var(--color-muted); font-size: .83rem; }
+  .source-example { margin-block: 1.5rem; }
+  .source-example h2 { margin: 0 0 1rem; font-size: .72rem; }
+  .example-link { display: block; color: var(--color-signal); padding-block: 1rem; font: 500 .88rem/1.5 var(--font-mono); }
+  @media (min-width: 860px) {
+    .directory { display: grid; grid-template-columns: 1.12fr 1fr; gap: 2rem clamp(1.7rem,4vw,3rem); align-items: start; }
+    .directory > * { min-width: 0; }
+    .source-example { margin: 0; position: sticky; top: 1.5rem; }
+  }
+  @media (max-width: 560px) {
+    .source-list h3 a { grid-template-columns: 1fr auto; gap: .15rem 1rem; }
+    .source-list .source-label { grid-column: 1 / -1; }
+  }
+</style>

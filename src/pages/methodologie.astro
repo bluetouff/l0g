@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import SignalPath from '../components/SignalPath.astro';
-import PageHero from '../components/PageHero.astro';
+import MethodDirectory from '../components/MethodDirectory.astro';
 import TrustBar from '../components/TrustBar.astro';
 import { editorialProtocol, editorialProtocolRelease } from '../config/editorial.ts';
 import { methodologyPages, methodologyUrl, methodologyUpdated, riskBandScaleCaveat } from '../config/methodology.ts';
@@ -26,29 +26,17 @@ const trustItems = [
 ---
 
 <BaseLayout
+  sidebar={false}
   title="Méthodologie"
   description="Comment l0g calcule ses signaux de risque : tableau de bord consolidé de signaux, historique point-in-time pour backtests, normalisation 0-100, score de confluence 13F x Form 4, formules, seuils et limites assumées."
 
   alternateLinks={[{ hreflang: 'fr', href: new URL('/methodologie/', Astro.site).toString() }, { hreflang: 'en', href: new URL('/en/methodology/', Astro.site).toString() }, { hreflang: 'x-default', href: new URL('/methodologie/', Astro.site).toString() }]}>
-  <p class="language-switch mono-label" data-pagefind-ignore style="color: var(--color-signal)">
-    <a href="/en/methodology/" class="link-term">English version available →</a>
-  </p>
-
-  <PageHero
-    index="05"
-    kicker="méthodologie"
-    title="Calcul des indicateurs"
-    description="Les sources, formules et limites des instruments sont publiées pour permettre leur examen et leur reproduction."
-    glyph="verify"
-    accent="var(--color-accent)"
-    stats={[
-      { value: methodologyPages.length, label: 'fiches d’instrument' },
-      { value: updated, label: 'dernière révision' },
-    ]}
-  >
-    <details class="methodo-trust"><summary>Protocole et repères de vérification</summary><TrustBar items={trustItems} /></details>
-  </PageHero>
-
+  <MethodDirectory />
+  <details class="methodo-trust">
+    <summary>Protocole et repères de vérification</summary>
+    <p>{methodologyPages.length} fiches d’instrument · Révision du {updated} · <a href="/en/methodology/" class="link-term" lang="en">English version →</a></p>
+    <TrustBar items={trustItems} />
+  </details>
   <SignalPath />
 
   <section class="mt-10 protocol-note" data-pagefind-ignore>

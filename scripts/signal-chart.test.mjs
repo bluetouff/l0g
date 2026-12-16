@@ -1,6 +1,7 @@
 import test from 'node:test';
+import { nowComparison } from '../src/lib/now-comparison.ts';
 import assert from 'node:assert/strict';
-import { buildSignalChartSnapshot, directionForDelta } from '../src/lib/signal-chart.ts';
+import { buildSignalChartSnapshot, directionForDelta, chartSelection, frenchChartSummary } from '../src/lib/signal-chart.ts';
 
 const point = (date, value) => ({
   date,
@@ -65,4 +66,64 @@ test('ne calcule aucun mouvement a travers une rupture de methode, y compris un 
     assert.equal(snapshot.strongest, null);
     assert.equal(snapshot.series[0].visiblePoints.length, versions.length);
   }
+});
+
+test('restaure la série et la période sans accepter une clé ni une date arbitraires', () => {
+  const first = Date.parse('2026-02-01T13:00:00Z');
+  const last = Date.parse('2026-02-19T15:00:00Z');
+  const read = query => chartSelection(new URLSearchParams(query), ['eu', 'us'], first, last);
+  assert.deepEqual(read('window=1&signal=eu'), {
+    isolatedKey: 'eu', activeWindow: '1', start: Date.parse('2026-02-18T15:00:00Z'), end: last,
+  });
+  assert.equal(read('window=30').start, Date.parse('2026-01-20T15:00:00Z'));
+  assert.deepEqual(read('window=free&from=2026-02-03&to=2026-02-03&signal=us'), {
+    isolatedKey: 'us', activeWindow: 'free',
+    start: Date.parse('2026-02-03T00:00:00Z'), end: Date.parse('2026-02-03T23:59:59.999Z'),
+  });
+  for (const invalid of ['window=0&signal=length', 'window=free', 'window=free&from=2026-02-30&to=2026-03-01',
+    'window=free&from=2026-02-12&to=2026-02-08', 'window=free&from=2025-01-01&to=2025-01-10']) {
+    assert.deepEqual(read(invalid), read(''));
+  }
+});
+
+test('un relevé unique ne donne pas une fausse stabilité, même en début ou fin de période', () => {
+  const end = Date.parse('2026-02-19T15:00:00Z');
+  const { start } = chartSelection(new URLSearchParams(), ['us'], end, end);
+  assert.equal(start, Date.parse('2026-02-12T15:00:00Z'));
+  for (const date of [start, end]) {
+    const snapshot = buildSignalChartSnapshot([{
+      key: 'us', name: 'Macro', color: '#fff', points: [point(new Date(date).toISOString(), 40)],
+    }], start, end);
+    assert.equal(snapshot.moves[0].delta, null);
+    assert.equal(snapshot.counts.flat, 0);
+    assert.equal(snapshot.counts.missing, 1);
+    assert.match(frenchChartSummary(snapshot), /Aucune série/);
+  }
+});
+
+test('Maintenant choisit une comparaison disponible, datée et sans rupture de méthode', () => {
+  const change = {
+    instrument: 'eu', current: { value: 0, seriesDate: '2026-08-21' },
+    baseline: { value: 2, seriesDate: '2026-08-19' }, delta: -2, limitations: [],
+  };
+  const day = { window: '1d', since: '2026-08-20', signalMoves: { rising: [], falling: [change], flat: [] } };
+  const week = { window: '7d', since: '2026-08-14', signalMoves: {
+    rising: [], falling: [], flat: [{ ...change, delta: null, limitations: ['Rupture de méthode'] }],
+  } };
+  const valid = [{ key: 'eu', value: 0 }];
+  const daily = nowComparison([day, week], valid);
+  assert.equal(daily.selected.window, '1d');
+  assert.equal(daily.count, 1);
+  assert.equal(daily.example.current.value, 0);
+  const old = { ...change, current: { value: 2, seriesDate: day.since }, delta: 0 };
+  const unchanged = { ...week, signalMoves: { ...week.signalMoves, flat: [old] } };
+  assert.equal(nowComparison([day, unchanged], valid).selected.window, '7d');
+  assert.equal(nowComparison([{ ...day, signalMoves: unchanged.signalMoves }], valid).count, 0);
+  for (const health of [{ value: null }, { sourceStatus: 'fallback' }, { timelinessStatus: 'stale' }, { fallbackLayer: 'aggregator' }]) {
+    const result = nowComparison([day, week], [{ key: 'eu', value: 2, ...health }]);
+    assert.equal(result.count, 0);
+    assert.equal(result.example, undefined);
+    assert.deepEqual(result.moves, []);
+  }
+  assert.equal(nowComparison([day, week], []).count, 0);
 });

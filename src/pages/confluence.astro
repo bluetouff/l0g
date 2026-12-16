@@ -1,4 +1,5 @@
 ---
+import ObserverBriefing from '../components/ObserverBriefing.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnglishGuidesLayout from '../layouts/EnglishGuidesLayout.astro';
 
@@ -19,16 +20,14 @@ const method = t('/methodologie/13flow/', '/en/methodology/13flow/');
   description={t("Les titres où fonds et dirigeants achètent dans la même fenêtre, repris de 13FLOW avec dates de récupération, état du cache et limites de fraîcheur EDGAR.", "See which stocks attract both institutional investors and corporate insiders. Compare 13FLOW rankings, filing revisions and SEC source dates.")}
   sidebar={false}
 >
-  <section>
-    <p class="mono-label glow" style="color: var(--color-signal)">// confluence</p>
-    <h1 class="mt-3 font-display text-4xl leading-none tracking-wider glow sm:text-5xl">
-      13F <span style="color: var(--color-accent)">&times;</span> Form 4
-    </h1>
-    <p class="mt-4 max-w-2xl text-paper">
-      {t("Les titres où deux populations indépendantes misent dans le même sens : des fonds qui accumulent (déclarations 13F) et des dirigeants qui achètent leurs propres actions (Form 4). Classement repris de", "Which stocks are attracting both funds and company insiders? We compare increases in the holdings that funds report on Form 13F with purchases that insiders disclose on Form 4. We regularly update these rankings from")}{' '}
-      <a href="https://13flow.eu" target="_blank" rel="noopener" class="link-term" style="color: var(--color-signal)">13FLOW</a>,{' '}
-      {t("code", "which publishes its")}{' '}<a href="https://github.com/bluetouff/13flow" target="_blank" rel="noopener" class="link-term" style="color: var(--color-signal)">{t("public", "source code")}</a>{t(", interrogé périodiquement par l0g. L'heure affichée date la dernière récupération réussie, pas nécessairement une nouvelle publication SEC EDGAR. Détail du calcul sur la", ". The timestamp below records when l0g last retrieved the data. A successful update can include previously published EDGAR filings. For details, see the")}{' '}
-      <a href={method} class="link-term" style="color: var(--color-signal)">{t("fiche méthodologique 13FLOW", "13FLOW methodology")}</a>.
+  <ObserverBriefing english={english} />
+  <section id="confluence-ranking" tabindex="-1">
+    <h2 class="font-display text-xl text-bright">{t('Classement 13F × Form 4', '13F × Form 4 rankings')}</h2>
+    <p class="mt-3 max-w-3xl text-paper">
+      <a href="https://13flow.eu" target="_blank" rel="noopener" class="link-term">13FLOW</a>
+      {t(" rapproche les renforcements de positions des fonds et les achats d’initiés. L’heure affichée date la dernière récupération réussie par l0g, pas nécessairement une nouvelle publication SEC EDGAR.", " matches increases in fund holdings with insider purchases. The timestamp shows when l0g last retrieved the data. SEC filings may be older.")}{' '}
+      <a href={method} class="link-term">{t('Méthode', 'Method')}</a> ·
+      <a href="https://github.com/bluetouff/13flow" target="_blank" rel="noopener" class="link-term">{t('Code source', 'Source code')}</a>
     </p>
     <p class="mono-label mt-3 text-muted conf-provenance" data-conf-updated>
       {t("Fraîcheur et provenance en cours de contrôle…", "Checking the source and date of the latest figures…")}

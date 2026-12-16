@@ -1,6 +1,7 @@
 ---
 import CitationBox from '../../../components/CitationBox.astro';
 import FreshnessBadge from '../../../components/FreshnessBadge.astro';
+import GuideOverview from '../../../components/GuideOverview.astro';
 import { getCollection, render } from 'astro:content';
 import '../../../styles/central-bank-figures.css';
 import { guideSocialCard } from '../../../lib/guide-social.mjs';
@@ -25,7 +26,7 @@ export async function getStaticPaths() {
 
 const { guide } = Astro.props;
 const sourceGuide = (await getCollection('guides')).find((entry) => entry.id === guide.data.sourceGuide);
-const { Content } = await render(guide);
+const { Content, headings } = await render(guide);
 
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { day: '2-digit', month: 'long', year: 'numeric' });
 const updated = guide.data.updatedDate ?? guide.data.pubDate;
@@ -112,32 +113,23 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
 
   <div class="en-guide-shell">
   <article class="rise max-w-2xl" data-pagefind-body>
-    <header class="post-head mb-10">
-      <p class="mono-label glow post-kicker">// reference guide</p>
+    <header class="post-head mb-6">
+      <p class="mono-label post-kicker">// <a href="/en/guides/" class="link-term">Guides</a></p>
 
-      <h1 class="post-title mt-3 font-display text-[clamp(1.9rem,4.5vw,3rem)] leading-tight tracking-wider glow">
+      <h1 class="post-title mt-3">
         {guide.data.title}
       </h1>
 
-      <p class="post-lede mt-5">{guide.data.description}</p>
+      <p class="post-lede mt-3">{guide.data.description}</p>
 
-      <div class="post-meta mono-label mt-6">
+      <div class="post-meta mono-label mt-3">
         <a href="/en/about/" rel="author" class="link-term">By l0g</a>
         <span class="sep" aria-hidden="true">·</span>
         <time datetime={isoUpd} data-pagefind-meta="date">last updated {updatedLabel}</time>
         <span class="sep" aria-hidden="true">·</span>
         <span>{rt} min read</span>
-        {guide.data.tags.length > 0 && <span class="sep" aria-hidden="true">·</span>}
-        <span class="post-tags">
-          {guide.data.tags.map((tag) => <span class="text-signal">#{tag}</span>)}
-        </span>
-      </div>
-
-      <div class="en-trust" data-pagefind-ignore>
         <FreshnessBadge date={updated} compact locale="en" />
-        <a href={frUrl}>French original</a>
-        <a href="/en/reference-sites/">primary sources</a>
-        <a href="/en/privacy/">privacy</a>
+        <a href={frUrl} class="link-term" lang="fr" hreflang="fr">Français ↗</a>
       </div>
 
       {translationIsStale && (
@@ -146,15 +138,23 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
         </p>
       )}
 
-      <div class="post-rule" aria-hidden="true"></div>
+      <GuideOverview lang="en" guideId={guide.data.sourceGuide} headings={headings} />
     </header>
 
-    <div class="prose">
+    <div class="prose" id="guide-content">
       <Content />
     </div>
 
     <EnglishRelatedReading id={guide.id} collection="guidesEn" />
 
+    <div class="en-trust" data-pagefind-ignore>
+      <a href="/en/reference-sites/">primary sources</a>
+      <a href="/en/privacy/">privacy</a>
+    </div>
+
+    <span class="post-tags">
+      {guide.data.tags.map((tag) => <span class="text-signal">#{tag}</span>)}
+    </span>
     <div class="share mt-14" data-pagefind-ignore>
       <span class="mono-label share-label">// share</span>
       <div class="share-row">
@@ -248,9 +248,10 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
   }
   .en-guide-shell > article { width: 100%; min-width: 0; }
   .en-guide-sidebar { min-width: 0; }
+  .post-title { font-family:var(--font-mono); color:var(--color-bright); }
   .post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; color: var(--color-muted); }
   .post-meta .sep { opacity: 0.45; }
-  .post-tags { display: inline-flex; flex-wrap: wrap; min-width: 0; gap: 0.7rem; }
+  .post-tags { display:flex; flex-wrap:wrap; gap:.4rem 1rem; padding:.75rem 0; overflow-wrap:anywhere; font:.82rem/1.5 var(--font-read); }
   .read-progress { position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; pointer-events: none; background: transparent; }
   .read-progress > span {
     display: block; height: 100%; width: 100%;
@@ -258,6 +259,8 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
     background: linear-gradient(90deg, var(--color-signal), var(--color-accent), var(--color-amber));
     box-shadow: 0 0 18px color-mix(in srgb, var(--color-signal) 65%, transparent);
   }
+  .post-kicker { color:var(--color-signal); }
+  .post-lede { font:400 1.1rem/1.6 var(--font-read); color:var(--color-paper); }
   .en-trust {
     margin-top: 1.1rem;
     display: flex;
