@@ -71,3 +71,10 @@ test('home decorations follow the rendered markup without pruning mixed or inter
   assert.match(result, /\.discovery-actions/);
   assert.equal(homeCriticalCss(css), css);
 });
+
+test('home CSS preserves shared rules and only omits absent English header and hero variants', () => {
+  const css = '.english-header .en-utilities{gap:0}.hero-mark{margin:0}.english-header,.mobile-nav{display:flex}';
+  assert.equal(homeCriticalCss(css, '<nav class="mobile-nav"></nav>'), '.english-header,.mobile-nav{display:flex}');
+  assert.equal(homeCriticalCss(css, '<header class="english-header"><span class="hero-mark"></span></header>'), css);
+  assert.equal(homeCriticalCss(css), css);
+});

@@ -117,7 +117,8 @@ test('la page active est visible dans la navigation, la recherche et les colonne
   assert.match(englishGuidePage, /grid-template-columns: minmax\(0, 42rem\) 290px/);
   const englishNavigation = await readFile(new URL('../src/components/EnglishNavigation.astro', import.meta.url), 'utf8');
   assert.match(englishLayout, /<EnglishNavigation path=\{Astro.url.pathname\} compact=\{compactNavigation\}/);
-  assert.match(englishNavigation, /href="\/en\/support\/"[^>]*>Support l0g\s+<NavigationIcon name="support" compact/u);
+  // The text is hidden on small screens. The icon link still needs an accessible name.
+  assert.match(englishNavigation, /href="\/en\/support\/"[^>]*aria-label="Support l0g"[^>]*>\s*<span>Support l0g<\/span>\s*<NavigationIcon name="support" compact/u);
   const englishFooter = await readFile(new URL('../src/components/EnglishFooter.astro', import.meta.url), 'utf8');
   assert.match(englishLayout, /<EnglishFooter\b/);
   assert.match(englishFooter, /\{ href: '\/en\/support\/', label: 'Support l0g'/);

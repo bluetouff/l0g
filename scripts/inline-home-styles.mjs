@@ -8,10 +8,10 @@ const stylesheetPattern = /<link rel="stylesheet" href="(\/_astro\/[^"?#]+\.css)
 export function homeCriticalCss(css, html) {
   const root = postcss.parse(css);
   root.walkRules(rule => {
-    // These decorations are static. Only ship the variants used on this home.
+    // These elements are rendered statically. Keep mixed selectors and any variant in use.
     if (html && rule.selectors?.every(selector => {
-      const decoration = selector.match(/^\.(glyph-[a-z]+|instrument-plate|link-term)\b/)?.[1];
-      return decoration && !html.includes(decoration);
+      const marker = selector.match(/^\.(glyph-[a-z]+|instrument-plate|link-term|english-header|hero-mark)\b/)?.[1];
+      return marker && !html.includes(marker);
     })) {
       rule.remove();
       return;
