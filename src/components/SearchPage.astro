@@ -8,7 +8,7 @@ const suggestions = en ? ['private credit', 'inflation', 'stablecoins', 'carry t
 <section class="search-page" data-pagefind-ignore>
   <header class="search-intro">
     <p class="mono-label">// {en ? 'explore the publication' : 'explorer le journal'}</p>
-    <h1>{en ? 'Find your next reading' : 'Retrouver une analyse'}</h1>
+    <h1>{en ? 'Search' : 'Recherche'}</h1>
     <p>{en ? 'Search investigations, guides, definitions and tools. Refine by subject or publication year.' : 'Cherchez parmi les enquêtes, les guides, les définitions et les outils. Affinez par sujet ou par année.'}</p>
     <nav class="search-editions" aria-label={en ? 'Search language' : 'Langue de recherche'}>
       <a href="/recherche/" lang="fr" hreflang="fr" aria-current={!en ? 'page' : undefined}>Français</a>
@@ -51,5 +51,31 @@ const suggestions = en ? ['private credit', 'inflation', 'stablecoins', 'carry t
   .search-suggestions button { min-height: 2.4rem; border: 0; border-bottom: 1px solid var(--color-line); padding: .4rem .2rem; background: transparent; color: var(--color-paper); font: inherit; cursor: pointer; }
   .search-suggestions button:hover { border-color: var(--color-signal); }
   .search-privacy { margin-top: 1rem; color: var(--color-muted); font: 400 .75rem/1.5 var(--font-read); }
-  @media (max-width: 640px) { .search-page .search-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .search-options { margin-top: .5rem; border-bottom: 1px solid var(--color-line); }
+  .search-options summary { display: flex; align-items: center; gap: .55rem; min-height: 44px; cursor: pointer; color: var(--color-signal); font: 520 .9rem var(--font-read); }
+  .search-options summary::-webkit-details-marker { display: none; }
+  .search-options summary::after { content: '+'; }
+  .search-options[open] summary::after { content: '−'; }
+  .search-options summary:focus-visible { outline: 2px solid var(--color-signal); }
+  .search-page .search-options .search-filters { margin: .25rem 0 1rem; }
+  .search-options button { min-height: 44px; }
+  .search-done { margin: 0 0 .75rem; background: var(--color-signal); color: var(--color-ink); padding: .5rem .85rem; border-radius: .4rem; cursor: pointer; font: 550 .875rem var(--font-read); }
+  .search-options .search-reset { margin-right: 1rem; }
+  .search-page .pagefind-ui__result-sublist { margin-top: .75rem; }
+  .search-page .pf-page .pagefind-ui__result-nested { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--color-line); }
+  .search-page .pagefind-ui__result-nested a { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: .6rem; color: var(--color-signal); font: 500 .9rem/1.45 var(--font-read); }
+  .search-page .pagefind-ui__result-nested a::after { content: '→'; }
+  .search-page .pagefind-ui__result-tags { margin: 0 0 .5rem; }
+  .search-page .pagefind-ui__message { overflow-wrap: anywhere; }
+  @media (max-width: 640px) {
+    .search-intro { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: .4rem; margin-bottom: .9rem; }
+    .search-intro h1 { font-size: 1.4rem; margin: 0; }
+    .search-intro > p { display: none; }
+    .search-editions { margin: 0; gap: .75rem; }
+    .search-editions a { display: inline-flex; align-items: center; min-height: 44px; }
+    .search-page .search-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .search-page .pf-page .pagefind-ui__result { padding-block: 1rem !important; }
+    .search-page .pagefind-ui__result-title > a { font: 590 1.12rem/1.35 var(--font-display); letter-spacing: -.025em; }
+    .search-page .pagefind-ui__result-nested .pagefind-ui__result-link { font: 500 .9rem/1.45 var(--font-read); }
+  }
 </style>

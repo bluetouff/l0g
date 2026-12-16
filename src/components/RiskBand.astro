@@ -168,12 +168,12 @@ const aggregateStatus = aggregateDate
   : '';
 ---
 
-<section class="rise my-8" data-pagefind-ignore>
+<section data-pagefind-ignore>
   <div class="risk-band-head">
-    <h2 class="mono-label glow"><span>02</span>// signaux de risque</h2>
+    <h2 class="mono-label glow">// Indicateurs l0g</h2>
     <nav aria-label="Accès aux signaux de risque">
-      <a class="mono-label risk-history-link" href="/maintenant/">lecture complète</a>
-      <a class="mono-label risk-history-link" href="/series/">historique & provenance</a>
+      <a class="mono-label risk-history-link" href="/maintenant/">Analyse</a>
+      <a class="mono-label risk-history-link" href="/series/">Historique<span> et sources</span></a>
     </nav>
   </div>
 
@@ -222,20 +222,16 @@ const aggregateStatus = aggregateDate
             <div class="risk-status" data-status>
               {it.signal ? statusText(it.signal) : 'source indisponible au build'}
             </div>
-            <span class="risk-app-cta">
-              Ouvrir l’app <span aria-hidden="true">↗</span>
-            </span>
           </a>
-          <a class="risk-proof-link" href={`/maintenant/#signal-${it.key}`}>
-            <span aria-hidden="true">i</span> Vérifier<span class="sr-only"> le chiffre {it.label}</span>
+          <a class="risk-proof-link" href={`/maintenant/#signal-${it.key}`} aria-label={`Vérifier le signal ${it.label}`}>
+            <span aria-hidden="true">i</span><span class="risk-proof-label">Vérifier</span><span class="sr-only"> le chiffre {it.label}</span>
           </a>
         </article>
       ))
     }
   </div>
   <p class="risk-caveat">
-    Scores 0-100 normalisés par instrument. Chaque indicateur suit sa propre méthode et son propre horizon.
-    Les cartes précisent la date de la source et tout recours à une valeur de repli.
+    Scores sur 100 · Méthode et horizon propres à chaque indicateur · Heure de Paris.
     <span id="risk-updated">{aggregateStatus}</span>
   </p>
 </section>
@@ -243,131 +239,84 @@ const aggregateStatus = aggregateDate
 <script src={riskScriptUrl} defer is:inline></script>
 
 <style>
-  .risk-band-head {
+  .risk-band-head, .risk-band-head nav, .risk-caveat {
     display: flex;
     flex-wrap: wrap;
-    align-items: baseline;
     justify-content: space-between;
-    gap: 0.55rem 1rem;
-    margin-bottom: 0.8rem;
-  }
-  .risk-band-head h2 {
-    display: inline-flex;
     align-items: center;
-    gap: 0.6rem;
-    color: var(--color-bright);
+    gap: .3rem 1rem;
   }
-  .risk-band-head h2 span {
-    color: var(--color-signal);
-    font-family: var(--font-display);
-    font-size: 0.8rem;
-  }
-  .risk-band-head nav {
+  .risk-band-head { margin-bottom: .6rem; }
+  .risk-band-head h2, .risk-history-link, .risk-proof-link { color: var(--color-signal); }
+  .risk-history-link { font-size: .73rem; }
+  .risk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .risk-tile.card {
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.4rem 0.9rem;
+    flex-direction: column;
+    padding: .6rem .8rem 0;
+    min-width: 0;
+    border-radius: 0;
+    box-shadow: none;
   }
-  .risk-track {
-    height: 6px;
-    border-radius: 999px;
-    background: var(--color-line-strong);
-    overflow: hidden;
-  }
-  .risk-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .75rem; }
-  .risk-tile.card { display: flex; flex-direction: column; min-width: 0; padding: .875rem .75rem .4rem; }
+  .risk-tile:first-child { border-radius: .55rem 0 0 .55rem; }
+  .risk-tile:last-child { border-radius: 0 .55rem .55rem 0; }
+  .risk-tile + .risk-tile { border-left: none; }
   .risk-tile-main { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+  .risk-tile-main > :first-child .mono-label { color: var(--color-bright); }
+  .risk-tile-main > :first-child { justify-content: flex-start; gap: .4rem; }
+  .risk-tile-main .mono-label { letter-spacing: .015em; font-size: .78rem; }
+  .risk-dashboard-link:hover, .risk-proof-link:hover, .risk-history-link:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
+  .risk-reading { margin: .25rem 0 0; flex-wrap: wrap; row-gap: 0; }
+  .risk-value { font-size: 1.65rem; }
+  .risk-reading .risk-level { font: 520 .85rem/1.3 var(--font-read); letter-spacing: 0; text-transform: none; overflow-wrap: anywhere; }
+  .risk-track { height: 3px; margin-top: .5rem; border-radius: 3px; background: var(--color-line-strong); overflow: hidden; }
+  .risk-fill { height: 100%; }
+  .risk-status, .risk-caveat { color: var(--color-muted); font: .75rem/1.4 var(--font-read); overflow-wrap: anywhere; }
+  .risk-status { margin-top: .35rem; }
   .risk-tile[data-degraded="true"] .risk-status { color: var(--color-amber); }
-  #risk-updated { display: block; margin-top: .3rem; font: .72rem/1.6 var(--font-mono); }
-  .risk-app-cta, .risk-proof-link {
-    display: inline-flex;
-    align-items: center;
-    gap: .35rem;
-    margin-top: .6rem;
-    font: 650 .66rem var(--font-mono);
-    letter-spacing: .055em;
-    text-transform: uppercase;
-  }
-  .risk-app-cta { color: var(--color-paper); }
-  .risk-proof-link {
-    min-height: 2.25rem;
-    border-top: 1px solid var(--color-line);
-    color: var(--color-muted);
-  }
+  .risk-caveat { margin-top: .5rem; }
+  .risk-proof-link { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.2rem; font: 500 .78rem var(--font-read); }
   .risk-proof-link span[aria-hidden] {
     display: inline-grid;
-    width: 0.95rem;
-    height: 0.95rem;
     place-items: center;
+    width: 1.1rem;
+    height: 1.1rem;
     border: 1px solid currentColor;
     border-radius: 50%;
-    font-size: 0.54rem;
+    font: .7rem var(--font-mono);
   }
-  .risk-tile-main:hover .risk-app-cta, .risk-proof-link:hover { color: var(--color-signal); }
-  .risk-dashboard-link {
-    border-radius: 8px;
-    outline-offset: 4px;
-  }
-  .risk-dashboard-link:focus-visible { outline: 2px solid var(--color-signal); }
-  .risk-fill {
-    height: 100%;
-    width: 0;
-    border-radius: 999px;
-    background: var(--color-muted);
-    transition: width 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .risk-reading {
-    flex-wrap: wrap;
-    row-gap: .15rem;
-    min-height: 2.3rem;
-  }
-  .risk-value {
-    color: var(--color-muted);
-    font-size: 2rem;
-  }
-  .risk-level {
-    letter-spacing: .035em;
-    font-size: .68rem;
-    line-height: 1.35;
-  }
-  .risk-caveat {
-    margin-top: 0.75rem;
-    font-family: var(--font-read);
-    color: var(--color-muted);
-    font-size: 0.78rem;
-    line-height: 1.55;
-  }
-  .risk-status {
-    flex: 1;
-    overflow-wrap: anywhere;
-    min-height: 1.9rem;
-    margin-top: 0.55rem;
-    color: var(--color-muted);
-    font-family: var(--font-mono);
-    font-size: .7rem;
-    line-height: 1.45;
-  }
-  .risk-history-link {
-    color: var(--color-signal);
-    text-decoration: none;
-  }
-  .risk-tile[data-degraded='true'] {
-    border-color: color-mix(in srgb, var(--color-amber) 50%, var(--color-line));
-  }
-  @media (max-width: 760px) {
-    .risk-tile.card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .65rem; align-items: center; padding: .875rem; }
+  @media (max-width: 859px) {
     .risk-grid { grid-template-columns: 1fr; }
-    .risk-tile-main { display: grid; grid-template-columns: minmax(3.75rem, auto) 1fr; gap: .45rem .8rem; }
-    .risk-tile-main > :first-child, .risk-track, .risk-status { grid-column: 2; }
-    .risk-tile-main .risk-reading { grid-column: 1; grid-row: 1 / 4; flex-direction: column; align-items: center; align-self: center; margin: 0; }
-    .risk-track, .risk-tile .risk-status { margin-top: 0; min-height: 0; }
-    .risk-tile .risk-proof-link { border-top: 0; border-left: 1px solid var(--color-line); padding-left: .65rem; margin: 0; min-height: 2.75rem; flex-direction: column; justify-content: center; }
-    .risk-app-cta { display: none; }
-    .risk-level { font-size: .61rem; letter-spacing: normal; text-align: center; max-width: 12ch; }
-    .risk-history-link { padding: .4rem 0; }
+    .risk-tile.card {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 44px;
+      padding: .35rem 0;
+      border: none;
+      border-top: 1px solid var(--color-line);
+      border-radius: 0;
+      background: none;
+    }
+    .risk-tile-main { display: grid; grid-template-columns: minmax(0, 33%) minmax(0, 1fr); align-items: center; column-gap: .6rem; }
+    .risk-tile-main > :first-child { flex-wrap: wrap; gap: .15rem; }
+    .risk-tile-main .mono-label { font-size: .76rem; }
+    .risk-value { font-size: 1.3rem; }
+    .risk-reading { margin: 0; align-items: center; }
+    .risk-reading .risk-level { font-size: .8rem; }
+    .risk-track { width: 90%; margin: 0; }
+    .risk-status { margin: 0; }
+    .risk-proof-link { justify-content: center; min-height: 44px; }
+    .risk-proof-label { display: none; }
+    .risk-proof-link span[aria-hidden] { width: 1.25rem; height: 1.25rem; font-size: .8rem; }
+    .risk-band-head { margin: 0 0 .25rem; gap: .25rem; }
+    .risk-band-head nav { gap: .75rem; }
+    .risk-band-head h2, .risk-band-head a { font-size: .73rem; letter-spacing: .02em; }
+    .risk-band-head nav a span { display: none; }
+    .risk-history-link { padding-block: .4rem; }
   }
-  @media (max-width: 360px) {
-    .risk-tile.card { padding: .7rem .5rem; gap: .3rem; }
-    .risk-tile-main { column-gap: .45rem; }
-    .risk-tile .risk-proof-link { padding-left: .4rem; }
+  @media (max-width: 359px) {
+    .risk-tile-main { grid-template-columns: minmax(0, 37%) minmax(0, 1fr); column-gap: .35rem; }
+    .risk-tile-main .mono-label, .risk-reading .risk-level { font-size: .72rem; }
+    .risk-band-head h2, .risk-band-head a { font-size: .68rem; }
   }
 </style>

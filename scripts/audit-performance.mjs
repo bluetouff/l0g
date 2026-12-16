@@ -132,10 +132,11 @@ for (const file of htmlFiles) {
     continue;
   }
   assert(/<title>[^<]+<\/title>/.test(html), `${name}: title absent`);
-  assert(/<meta name="description" content="[^"]+">/.test(html), `${name}: meta description absente`);
+  const elements = scanHtmlElements(html);
+  const descriptions = elements.filter(el => el.name === 'meta' && el.attributes.get('name') === 'description');
+  assert(descriptions.length === 1 && descriptions[0].attributes.get('content')?.trim(), `${name}: meta description absente, vide ou dupliquée`);
   assert(/<link rel="canonical" href="https:\/\/l0g\.fr\/[^"]*">/.test(html), `${name}: canonical absente ou invalide`);
   assert((html.match(/<h1(?:\s|>)/g) || []).length === 1, `${name}: exactement un h1 attendu`);
-  const elements = scanHtmlElements(html);
   if (elements.some((element) => element.name === 'script' && /^\/_astro\/pagefind-init\..+\.js$/.test(element.attributes.get('src') ?? ''))) {
     assert(['recherche/index.html', 'en/search/index.html'].includes(name), `${name}: Pagefind chargé hors des pages de recherche`);
   }
@@ -359,9 +360,9 @@ assert(!homeText.includes('source en attente'), 'la home contient encore un plac
 const featuredPosition = homeText.indexOf('id="featured-title"');
 const riskPosition = homeText.indexOf('class="home-risk"');
 const needsPosition = homeText.indexOf('id="home-needs-title"');
-assert(featuredPosition > 0 && featuredPosition < riskPosition, 'home: analyse vedette absente ou placée après les signaux');
+assert(riskPosition > 0 && riskPosition < featuredPosition, 'home: signaux absents ou placés après l’analyse vedette');
 const feedPosition = homeText.indexOf('id="dernieres-analyses"');
-assert(featuredPosition < needsPosition && needsPosition < riskPosition && riskPosition < feedPosition, 'home: ordre analyse, dossiers, signaux, journal incorrect');
+assert(featuredPosition < needsPosition && needsPosition < feedPosition, 'home: ordre signaux, analyse, dossiers, journal incorrect');
 for (const key of ['us', 'eu', 'yen', 'energie', 'debt']) {
   const tile = homeText.match(new RegExp(`<article[^>]*data-risk="${key}"[^>]*>([\\s\\S]*?)</article>`))?.[1] ?? '';
   assert(Boolean(tile), `home: carte risque ${key} absente`);

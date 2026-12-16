@@ -1,6 +1,25 @@
 type ReadingPurpose = 'mechanism' | 'case' | 'context';
 
 export const editorialReadingDocuments = {
+  firstLoss: { fr: 'transition-energetique-premiere-perte-finance-mixte', en: 'energy-transition-first-loss-blended-finance' },
+  curtailment: { fr: 'ecretement-renouvelables', en: 'renewable-curtailment' },
+  hydrogen: { fr: 'hydrogene-europe-subventions-acheteurs', en: 'europe-hydrogen-subsidies-buyers' },
+  grid: { fr: 'data-centers-france-prix-place-reseau-electrique', en: 'france-data-centres-grid-capacity-cost' },
+  pjm: { fr: 'pjm-prevision-electrique-7-milliards', en: 'pjm-electricity-forecast-7-billion' },
+  lutnick: { fr: 'nvidia-lutnick-cantor-exportations-bitdeer', en: 'nvidia-lutnick-cantor-bitdeer-export-controls' },
+  lobbying: { fr: 'anthropic-lobbying-washington-controles-exportation', en: 'anthropic-washington-lobbying-export-controls' },
+  gold: { fr: 'or-banques-centrales-dedollarisation-tonnes', en: 'central-banks-gold-de-dollarisation' },
+  argentina: { fr: 'or-argentin-londres-couverture-bcra', en: 'argentina-gold-london-hedge-bcra' },
+  softbankLoan: { fr: 'softbank-openai-risque-liquidite', en: 'softbank-openai-liquidity-risk' },
+  softbankDebt: { fr: 'softbank-openai-echeances-liberte-attendre', en: 'softbank-openai-financing-freedom-to-wait' },
+  ipo: { fr: 'spacex-anthropic-ipo-etf-prix-entree', en: 'spacex-anthropic-ipo-index-fund-purchase-price' },
+  indonesia: { fr: 'msci-indonesie-flottant-risque-indices', en: 'msci-indonesia-free-float-index-risk' },
+  gpuDebt: { fr: 'gpu-credit-prix-quatrieme-annee', en: 'gpu-backed-debt-fourth-year' },
+  resale: { fr: 'gpu-valeur-revente-amortissement-whitefiber-coreweave', en: 'gpu-resale-value-depreciation-whitefiber-coreweave' },
+  residual: { fr: 'valeur-residuelle-garantie-credit-infrastructure-ia', en: 'residual-value-guarantee-ai-infrastructure-credit' },
+  insurance: { fr: 'assurance-prets-ia-banques-reassureurs', en: 'ai-loan-insurance-banks-reinsurers' },
+  gpuCollateral: { fr: 'gpu-collateral-ce-que-le-preteur-recupere', en: 'collateral-that-cannot-leave-the-building' },
+  shanghai: { fr: 'nvidia-blackwell-rack-garantie-shanghai', en: 'nvidia-blackwell-rack-shanghai-collateral' },
   repo: { fr: 'repo-collateral-fabrique-liquidite', en: 'repo-the-liquidity-factory' },
   basis: { fr: 'basis-trade-treasuries-levier', en: 'the-treasury-basis-trade' },
   collateral: { fr: 'collateral-rehypothecation-cle-de-voute', en: 'collateral-and-rehypothecation' },
@@ -23,6 +42,50 @@ interface EditorialReadingLink {
 
 // Each link is an editorial choice, rather than a ranking based on matching tags.
 export const editorialReadingLinks: readonly EditorialReadingLink[] = [
+  { from: 'firstLoss', to: 'curtailment', purpose: 'mechanism', note: {
+    fr: 'Quand une éolienne doit s’arrêter à la demande du réseau, le contrat détermine qui supporte le manque à gagner.',
+    en: 'When the grid operator tells a wind farm to cut output, the contract determines who bears the lost revenue.',
+  } },
+  { from: 'curtailment', to: 'hydrogen', purpose: 'case', note: {
+    fr: 'Un électrolyseur peut profiter des heures où l’électricité est bon marché. Combien d’heures doit-il tourner pour couvrir son coût ?',
+    en: 'An electrolyser can use cheap power when renewables are plentiful. How often must it run to cover its costs?',
+  } },
+  { from: 'grid', to: 'pjm', purpose: 'case', note: {
+    fr: 'Aux États-Unis, les prévisions de consommation des centres de données entrent dans le calcul des capacités électriques à réserver aux enchères.',
+    en: 'In the US, PJM uses projections of data centre demand to decide how much capacity to procure at auction.',
+  } },
+  { from: 'lutnick', to: 'lobbying', purpose: 'context', note: {
+    fr: 'Les déclarations d’Anthropic à Washington permettent de suivre les intermédiaires qui défendent ses intérêts dans le débat sur les exportations de puces.',
+    en: 'Anthropic’s US lobbying filings identify the intermediaries representing it in the debate over chip exports.',
+  } },
+  { from: 'gold', to: 'argentina', purpose: 'case', note: {
+    fr: 'À Londres, la banque centrale argentine a couvert son or par des options. Un audit permet de suivre le coût de cette opération en dollars.',
+    en: 'An audit of Argentina’s gold shipments to London traces the dollars its central bank paid to settle the options hedging its gold.',
+  } },
+  { from: 'softbankLoan', to: 'softbankDebt', purpose: 'context', note: {
+    fr: 'Après le remboursement du prêt relais, les échéances obligataires et les garanties de SoftBank déterminent sa marge de manœuvre.',
+    en: 'After SoftBank repaid the bridge loan, how much time did its bonds and collateral obligations leave it to raise cash?',
+  } },
+  { from: 'ipo', to: 'indonesia', purpose: 'case', note: {
+    fr: 'En Indonésie, la difficulté à identifier les actions réellement disponibles à l’achat complique le travail des fonds qui répliquent les indices MSCI.',
+    en: 'In Indonesia, uncertainty over how many shares are available to trade poses a practical problem for funds tracking MSCI indices.',
+  } },
+  { from: 'gpuDebt', to: 'resale', purpose: 'case', note: {
+    fr: 'Une vente de serveurs H200 par WhiteFiber permet de comparer le prix de revente à la valeur qui reste au bilan.',
+    en: 'WhiteFiber’s sale of H200 servers offers a rare comparison between a resale price and the value left on the books.',
+  } },
+  { from: 'resale', to: 'residual', purpose: 'mechanism', note: {
+    fr: 'Sur le projet Hyperion, la garantie de Meta détermine qui paiera si les infrastructures valent moins que prévu à la sortie.',
+    en: 'Meta’s guarantee on the Hyperion project allocates the loss if the infrastructure is worth less than expected at exit.',
+  } },
+  { from: 'residual', to: 'insurance', purpose: 'context', note: {
+    fr: 'Les banques cherchent aussi à assurer leurs prêts aux centres de données. Le risque peut alors passer de l’assureur au réassureur.',
+    en: 'Banks are also seeking insurance on data centre loans. Follow the exposure from lender to insurer and on to reinsurers.',
+  } },
+  { from: 'gpuCollateral', to: 'shanghai', purpose: 'case', note: {
+    fr: 'À Shanghai, un numéro de série relie un rack Blackwell au prêt qu’il garantit.',
+    en: 'In Shanghai, a serial number connects a Blackwell rack to the loan it secures.',
+  } },
   { from: 'repo', to: 'basis', purpose: 'case', note: {
     fr: 'Suivre une utilisation du repo : financer un achat de Treasuries couvert par une vente de contrats à terme.',
     en: 'Follow one use of repo: funding a Treasury purchase hedged by a short futures position.',

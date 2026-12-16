@@ -355,7 +355,7 @@ const quickUncertainty = post.data.quickTake?.uncertainty;
         {keepFrenchPunctuation(post.data.title)}
       </h1>
 
-      <div class="post-byline">
+      <div class="post-byline" data-pagefind-ignore>
         <dl class:list={['post-meta', 'mt-6', post.data.updatedDate && 'has-update']}>
           <div>
             <dt>Auteur</dt>
@@ -399,10 +399,12 @@ const quickUncertainty = post.data.quickTake?.uncertainty;
       {discoveryTool(`/posts/${post.id}/`, 'fr') && <a class="article-tool-shortcut" href={discoveryTool(`/posts/${post.id}/`, 'fr')}>{'Tester les hypothèses'} <span aria-hidden="true">↗</span></a>}
       <ReadingResume body={post.body} />
 
-      <ArticleHeroImage
-        src={ogImage}
-        alt={`Illustration de l’analyse : ${post.data.title}`}
-      />
+      {!post.body?.includes('<figure class="article-lead-image"') && (
+        <ArticleHeroImage
+          src={ogImage}
+          alt={`Illustration de l’analyse : ${post.data.title}`}
+        />
+      )}
     </header>
 
     <AnalysisBar lang="fr" summary={Boolean(post.data.quickTake)}>
@@ -475,7 +477,7 @@ const quickUncertainty = post.data.quickTake?.uncertainty;
     </div>
     <div id="reading-actions" class="article-reading-actions" data-pagefind-ignore>
       <ReadingLibrary lang="fr" articleTitle={post.data.title} />
-      <ReaderActions path={Astro.url.pathname} title={post.data.title} />
+      <ReaderActions path={Astro.url.pathname} title={post.data.title} date={refDate} />
       <ArticleTools lang="fr" title={post.data.title} terms={articleGlossaryTerms(post.body ?? '')} />
     </div>
     <h2 id="analyse-complete" class="analysis-start sr-only">Analyse complète</h2>

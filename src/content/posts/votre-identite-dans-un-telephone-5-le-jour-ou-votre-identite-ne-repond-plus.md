@@ -1,8 +1,8 @@
 ---
 title: "Votre identité dans un téléphone, 5/8 : le jour où votre identité ne répond plus"
-seoTitle: "France Identité bloquée : délais et risque financier | l0g"
+seoTitle: "Code France Identité bloqué après trois erreurs, que faire ? | l0g"
 ogTitle: "Le jour où votre identité ne répond plus"
-description: "Téléphone perdu, code bloqué, CNI volée : délais, alternatives et responsabilités quand France Identité devient inaccessible."
+description: "Code bloqué, téléphone perdu, carte volée. Les démarches pour retrouver l’accès à France Identité et les délais à prévoir dans six situations."
 ogImage: "/illustrations/news/france-identite-recovery-clocks-v1.jpg"
 pubDate: 2026-08-28T19:00:58+02:00
 updatedDate: 2026-08-28T19:00:58+02:00
@@ -14,11 +14,22 @@ quickTake:
   uncertainty: "Les délais publics de révocation d’un appareil, de restauration de l’identité et de retour de la certification FranceConnect+ ne sont pas publiés de façon consolidée."
 ---
 
-*Prenons un cas fictif destiné à tester la continuité du service. Il est 23 h 40 et l’échéance déclarée d’une formalité de cessation d’entreprise est fixée à minuit. Le téléphone a été perdu dans le train. L’identité numérique est certifiée, mais elle n’est plus accessible. L’argent n’a pas disparu. La société non plus. Pourtant, la clé logicielle qui simplifiait la signature n’est plus dans la main de son titulaire.*
+Après [trois saisies erronées](https://france-identite.gouv.fr/conditions-generales-utilisation/cgu-sgin/), **France Identité bloque le code personnel**. Si votre identité numérique était certifiée, [France Diplomatie précise que la certification est automatiquement révoquée](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet). Il faut choisir un nouveau code puis refaire certifier son identité.
 
-*Ce scénario ne démontre pas qu’une panne de France Identité provoque automatiquement une perte financière. L’INPI maintient une autre voie, fondée sur une signature électronique avancée reposant sur un certificat qualifié. Mon Compte Formation et France Rénov’ proposent également des parcours alternatifs. Mais ces solutions ont leurs propres délais, outils et coûts.*
+<nav class="article-jumps" id="recovery-steps" aria-label="Démarches">
+  <a href="#réinitialiser-un-code-france-identité-bloqué">Réinitialiser le code<span aria-hidden="true">↓</span></a>
+  <a href="#six-incidents-six-parcours-de-sortie">Comparer les six incidents<span aria-hidden="true">↓</span></a>
+</nav>
 
-*Le risque se trouve dans l’écart entre deux chronomètres : le temps nécessaire pour révoquer puis reconstruire l’identité, et le temps restant avant que l’opération économique ne soit perdue.*
+<figure class="article-lead-image" data-pagefind-ignore>
+  <img data-article-image src="/illustrations/news/france-identite-recovery-clocks-v1.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Un téléphone, quatre horloges et une porte entrouverte" />
+</figure>
+
+*Imaginons un entrepreneur qui doit déclarer sa cessation d’activité avant minuit. À 23 h 40, il s’aperçoit qu’il a oublié son téléphone dans le train. C’est sur cet appareil qu’il comptait utiliser son identité numérique certifiée pour signer la formalité.*
+
+*L’INPI accepte aussi une signature électronique avancée reposant sur un certificat qualifié. L’entrepreneur peut-il encore se le procurer à temps ?*
+
+Mon Compte Formation et France Rénov’ proposent aussi des solutions de repli. Leur utilité dépend du délai qui reste avant la clôture du dossier.
 
 *Cinquième volet de l’enquête **Votre identité dans un téléphone**. Le premier suivait [les données et les traces de France Identité](/posts/votre-identite-dans-un-telephone-1-la-carte-d-identite-qui-devient-un-service/). Le deuxième mesurait [le prix pratique des alternatives](/posts/votre-identite-dans-un-telephone-2-facultative-mais-a-quel-prix/). Le troisième examinait [l’identité souveraine sous contrat](/posts/votre-identite-dans-un-telephone-3-l-identite-souveraine-sous-contrat/). Le quatrième suivait [la transformation de l’âge en autorisation](/posts/votre-identite-dans-un-telephone-4-votre-age-devient-une-autorisation/).*
 
@@ -39,7 +50,7 @@ quickTake:
 - Les CGU excluent notamment les pertes financières qualifiées de préjudices indirects et les conséquences de certaines interruptions. Leur portée juridique ne peut pas être déduite du seul texte contractuel.
 - Le futur portefeuille EUDI ne se restaure pas comme une simple sauvegarde de téléphone. La spécification européenne décrit un objet de migration chiffré, la réémission des identifiants et attestations liés à l’appareil, la copie des attestations non liées à l’appareil et la restauration du journal.
 
-## Ce que protège la CNI physique après le vol du téléphone
+## La protection apportée par la carte d’identité après le vol du téléphone
 
 Le premier devoir de cette enquête est d’écarter le scénario le plus spectaculaire lorsqu’il n’est pas démontré.
 
@@ -54,6 +65,8 @@ Le titulaire légitime doit empêcher l’usage de l’ancien appareil, rétabli
 FranceConnect+ est utilisé pour des démarches traitant des données personnelles ou financières. La [page officielle de FranceConnect+](https://www.franceconnect.gouv.fr/franceconnect-plus/) cite Mon Compte Formation, les modifications ou cessations d’entreprise et MaPrimeRénov’. Elle évoque aussi des usages comme un changement de RIB, une indemnisation ou l’ouverture d’un compte bancaire. Tous ces exemples ne signifient pas que France Identité est déjà la seule voie disponible pour chacun d’eux. Ils montrent l’endroit où le temps de récupération peut devenir économiquement significatif.
 
 ## Six incidents, six parcours de sortie
+
+[↑ Revenir aux démarches](#recovery-steps)
 
 La formule « j’ai perdu France Identité » recouvre plusieurs événements.
 
@@ -70,17 +83,19 @@ La [page de sécurité de France Identité](https://france-identite.gouv.fr/secu
 
 Ces mesures protègent l’identité. Elles ne disent pas encore comment le titulaire revient à son état antérieur.
 
-## Trois erreurs et la clé se bloque
+## Réinitialiser un code France Identité bloqué
 
-Le code personnel de France Identité comporte six chiffres. Les CGU indiquent qu’il se bloque après **trois tentatives erronées** et que son déblocage suit un processus analogue au choix initial du code. ([CGU France Identité](https://france-identite.gouv.fr/conditions-generales-utilisation/cgu-sgin/))
+[↑ Revenir aux démarches](#recovery-steps)
 
-La conséquence sur le niveau certifié est désormais documentée par une autre source officielle. La [FAQ de France Diplomatie consacrée à l’identité numérique certifiée](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet/17-comment-faire-certifier-mon-identite-numerique) précise qu’après trois saisies incorrectes, **la certification est automatiquement révoquée**. L’utilisateur peut créer un nouveau code, puis doit recommencer la procédure de certification.
+Après **trois essais infructueux**, il faut réinitialiser le code. L’[article 9.1 des conditions d’utilisation de France Identité](https://france-identite.gouv.fr/conditions-generales-utilisation/cgu-sgin/) renvoie à une procédure analogue au choix du code initial. Pour la voie postale décrite à l’article 6, le titulaire lit la puce de sa carte avec son téléphone, valide son adresse électronique et indique son adresse postale. Il reçoit par lettre recommandée un code d’activation qui lui permet de choisir un nouveau code personnel à six chiffres dans l’application.
+
+Pour les titulaires d’une identité certifiée, le troisième échec entraîne aussi la révocation de la certification. [France Diplomatie](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet) précise qu’une fois le nouveau code choisi, il faut recommencer la procédure de certification.
 
 La [FAQ officielle sur la modification du code](https://aide.france-identite.gouv.fr/kb/guide/fr/modifier-mon-code-personnel-oHXXUU25zX/Steps/1887276) décrit le parcours normal lorsque le code actuel est encore connu : scan ou saisie du CAN, ancien code, nouveau code et lecture NFC de la CNI. Le nouveau code prend effet immédiatement. Si le code a été oublié ou bloqué, il faut utiliser le parcours de réinitialisation.
 
 L’historique officiel de l’application mentionne en juin 2026 l’ajout d’une réinitialisation du code dans les ambassades et consulats. La procédure de certification exige ensuite un contrôle en face-à-face et annonce un résultat sous quarante-huit heures après le passage. Ce délai n’inclut ni la disponibilité d’un rendez-vous, ni la propagation du statut restauré vers le service final. ([App Store France Identité](https://apps.apple.com/fr/app/france-identit%C3%A9/id1590142959))
 
-Le point manquant n’est donc plus de savoir si les trois erreurs touchent la certification. Elles la révoquent. Il porte sur le **temps total de retour** : combien faut-il pour obtenir un nouveau code, trouver un rendez-vous, recertifier l’identité puis être de nouveau reconnu par FranceConnect+ ?
+Pour une personne qui doit déposer un dossier, le délai utile court de la demande de réinitialisation jusqu’au moment où FranceConnect+ reconnaît de nouveau son identité certifiée.
 
 Trois erreurs peuvent survenir quelques minutes avant une échéance. La sécurité justifie le blocage et la révocation du niveau élevé. Le risque financier dépend de la qualité et de la vitesse du chemin de récupération.
 
@@ -88,7 +103,7 @@ Trois erreurs peuvent survenir quelques minutes avant une échéance. La sécuri
 
 Quatre mots sont souvent employés comme s’ils désignaient une seule opération.
 
-<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Un incident déclenche quatre horloges distinctes">
+<figure id="fig-recovery" data-reuse-source="France Identité · France Diplomatie" class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Un incident déclenche quatre horloges distinctes">
 <svg viewBox="0 0 360 880" width="100%" role="img" aria-labelledby="clocks-fr-title clocks-fr-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
 <title id="clocks-fr-title">UN INCIDENT, QUATRE HORLOGES</title>
 <desc id="clocks-fr-desc">Révocation, effacement, récupération de l’identité et retour de la certification suivent des délais différents</desc>
@@ -159,11 +174,11 @@ Le renouvellement après perte ou vol exige un [timbre fiscal de 25 euros](https
 
 La documentation publique ne publie pas un délai national unique de renouvellement. Celui-ci dépend notamment de la disponibilité des rendez-vous, de l’instruction et de la production du titre. L’article ne doit donc pas inventer un nombre de jours.
 
-## Le risque naît de deux chronomètres
+## Quand le délai de récupération dépasse la date limite
 
 L’identité et le service final ne suivent pas la même horloge.
 
-<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Le risque financier dépend de deux chronomètres">
+<figure id="fig-deadline" data-reuse-source="Mon Compte Formation · France Rénov’ · INPI" class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Le risque financier dépend de deux chronomètres">
 <svg viewBox="0 0 360 810" width="100%" role="img" aria-labelledby="double-fr-title double-fr-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
 <title id="double-fr-title">DEUX CHRONOMÈTRES, UN RISQUE</title>
 <desc id="double-fr-desc">Le temps de récupération technique doit être comparé au temps restant avant l’échéance économique</desc>
@@ -283,7 +298,7 @@ Le processus décrit ensuite :
 
 Cette architecture concerne le futur EUDI Wallet. Elle ne décrit pas automatiquement France Identité en 2026.
 
-<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Le futur portefeuille EUDI se reconstruit par migration et réémission">
+<figure id="fig-eudi" data-reuse-source="Portefeuille EUDI · Cadre d’architecture 2.9.0" class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Le futur portefeuille EUDI se reconstruit par migration et réémission">
 <svg viewBox="0 0 360 920" width="100%" role="img" aria-labelledby="eudi-fr-title eudi-fr-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
 <title id="eudi-fr-title">LE FUTUR EUDI SE RECONSTRUIT</title>
 <desc id="eudi-fr-desc">L’objet de migration transporte une liste, des attestations non liées à l’appareil et le journal, puis les titres liés à l’appareil sont réémis</desc>
@@ -473,7 +488,7 @@ Elle est plus précise :
 - [Sécurité et suppression à distance](https://france-identite.gouv.fr/securite-application/)
 - [Authentification FranceConnect et FranceConnect+](https://france-identite.gouv.fr/usages/s-authentifier-en-ligne/)
 - [Identité numérique certifiée](https://france-identite.gouv.fr/identite-numerique-certifiee/)
-- [France Diplomatie, effet de trois codes erronés sur la certification](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet/17-comment-faire-certifier-mon-identite-numerique)
+- [France Diplomatie, effet de trois codes erronés sur la certification](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet)
 - [FranceConnect+ et parcours alternatifs](https://www.franceconnect.gouv.fr/franceconnect-plus/)
 - [Mon Compte Formation, délais de vérification](https://of.moncompteformation.gouv.fr/espace-public/pourquoi-privilegier-la-verification-didentite-numerique-sur-mon-compte-formation)
 - [France Rénov’, création par e-mail](https://authentification.france-renov.gouv.fr/)

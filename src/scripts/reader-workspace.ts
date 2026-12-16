@@ -29,7 +29,10 @@ function refreshButtons() {
   }
   for(const button of document.querySelectorAll<HTMLButtonElement>('[data-figure-toggle]')) {
     const done=state.figures.some(item=>item.path===button.dataset.readerPath&&item.anchor===button.dataset.figureAnchor);
-    button.setAttribute('aria-pressed',String(done));const text=done?tr('Graphique enregistré','Figure saved'):tr('Garder ce graphique','Save this figure');if(button.textContent!==text)button.textContent=text;
+    button.setAttribute('aria-pressed', String(done));
+    const text = done ? tr('Enregistré', 'Saved') : tr('Garder', 'Save');
+    button.setAttribute('aria-label', text + ' · ' + button.dataset.readerTitle);
+    if (button.textContent !== text) button.textContent = text;
   }
 }
 function renderLibrary() {
@@ -141,7 +144,16 @@ if(actions||progress)void loadReadingStyles(styles).then(()=>{
       const original=row.querySelector('[aria-label]');
       const title=label(original?.getAttribute('aria-label')?.replace(/^[^:]*:\s*/,''))??tr('Graphique','Figure')+' '+row.id.slice(11);
       const button=document.createElement('button');button.type='button';button.className='figure-save';button.dataset.figureToggle='';button.dataset.readerPath=actions!.dataset.readerPath;button.dataset.readerTitle=title;button.dataset.figureAnchor=row.id;
-      row.append(button);
+      const cite = document.createElement('button');
+      cite.type = 'button';
+      cite.className = 'at-action';
+      cite.textContent = tr('Citer', 'Cite');
+      cite.setAttribute('aria-label', cite.textContent + ' · ' + title);
+      cite.setAttribute('aria-haspopup', 'dialog');
+      cite.onclick = () => import('./figure-citation.ts')
+        .then(module => module.openCitation(row, actions!, en))
+        .catch(() => { cite.textContent = tr('Réessayer', 'Retry'); });
+      row.append(cite, button);
     }
     refreshButtons();
     if(!restored)try{const id=decodeURIComponent(location.hash.slice(1));const target=validFigureAnchor(id)?document.getElementById(id):null;if(target){restored=true;requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));}}catch{/* Invalid URL fragment. */}

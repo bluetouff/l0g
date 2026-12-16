@@ -12,13 +12,14 @@ interface Props {
   readingTime?: number;
   accent?: string;
   imageSrc?: string;
+  lead?: boolean;
   lang?: 'fr' | 'en';
   headingLevel?: 'h2' | 'h3';
 }
 const {
   url, title, description, pubDate, updatedDate, imageSrc,
   readingTime, accent = 'var(--color-signal)',
-  lang = 'fr', headingLevel = 'h2',
+  lead = false, lang = 'fr', headingLevel = 'h2',
 } = Astro.props;
 const refDate = updatedDate ?? pubDate;
 const en = lang === 'en';
@@ -27,13 +28,13 @@ const headline = en ? title : keepFrenchPunctuation(title);
 const summary = en ? description : keepFrenchPunctuation(description);
 ---
 
-<a href={url} class="post-hero" style={`--a:${accent}`}>
+<a href={url} class:list={["post-hero", { lead }]} style={`--a:${accent}`}>
   <article class="post-hero-inner">
     {en && <span class="hero-mark">Featured investigation</span>}
     <Heading class="hero-title">{headline}</Heading>
 
     <div class:list={['hero-summary', { 'has-image': Boolean(imageSrc) }]}>
-      {imageSrc && <img class="hero-image" src={imageSrc} alt="" width="1200" height="630" loading="lazy" decoding="async" />}
+      {imageSrc && <img class="hero-image" src={imageSrc} alt="" width="1200" height="630" loading="lazy" fetchpriority={lead ? 'high' : undefined} decoding="async" />}
       <p class="hero-desc">{summary}</p>
     </div>
 
@@ -101,5 +102,19 @@ const summary = en ? description : keepFrenchPunctuation(description);
     .hero-mark ~ .hero-summary .hero-image { grid-row-end: 5; }
     .hero-title { font-size: 1.3125rem; line-height: 1.26; }
     .hero-meta { align-self: end; margin-top: .25rem; gap: .5rem .75rem; }
+  }
+  .lead .post-hero-inner { padding: 0; border: 0; background: transparent; box-shadow: none; }
+  .lead .hero-title { font-size: clamp(1.38rem, 3.3cqi, 2.45rem); line-height: 1.17; letter-spacing: -.045em; text-wrap: pretty; }
+  .lead .hero-cta { min-height: 44px; padding: 0 .85rem; background: var(--color-signal); color: var(--color-ink); border-radius: 7px; font: 600 .9rem var(--font-read); }
+  .lead .hero-meta { padding: 0; border: 0; }
+  @container (max-width: 38.99rem) {
+    .lead .hero-summary.has-image { grid-template-columns: 1fr; }
+    .lead .hero-image { max-height: 11rem; object-fit: cover; }
+    .lead .hero-cta { margin-left: 0; }
+  }
+  @container (min-width: 39rem) {
+    .lead .post-hero-inner:has(.hero-image) { grid-template-columns: minmax(0,48%) minmax(0,1fr); align-items: center; gap: .85rem 2rem; }
+    .lead .hero-desc { font-size: clamp(1rem, 1.58cqi, 1.125rem); }
+    .lead .hero-meta { align-self: center; }
   }
 </style>

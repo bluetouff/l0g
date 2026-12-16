@@ -93,3 +93,28 @@ const en = lang === 'en';
   }
   @media print { .analysis-bar { display: none; } }
 </style>
+
+<style is:global>
+  .analysis-page .prose .article-lead-image {
+    margin: 1.25rem auto 1.6rem;
+    max-width: 34rem;
+    border-radius: .75rem;
+    overflow: hidden;
+  }
+  .analysis-page .prose .article-lead-image img { display: block; width: 100%; height: auto; margin: 0; }
+  .analysis-page .article-jumps { border-top: 1px solid var(--color-line); }
+  .analysis-page .prose .article-jumps a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .75rem;
+    min-height: 48px;
+    padding-block: .45rem;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-signal);
+    font: 550 .96rem/1.45 var(--font-read);
+    text-decoration: none;
+  }
+  .analysis-page .article-jumps a:hover { text-decoration: underline; }
+  .analysis-page .prose a[href="#recovery-steps"] { font: 500 .9rem var(--font-read); display: inline-flex; min-height: 44px; align-items: center; }
+</style>

@@ -8,3 +8,10 @@
 :root[data-reading-focus] main article{margin-inline:auto}
 
 :root[data-reading-focus] [data-reading-body] :is(h2,h3,h4,.at-figure-header){scroll-margin-top:4.5rem}
+.at-figure-header { gap: .4rem; }
+.at-figure-header > span { margin-right: auto; }
+.at-figure-header .figure-save { margin-left: .35rem; }
+@media (max-width: 430px) {
+  .at-figure-header .at-action { padding-inline: .5rem; }
+  .at-figure-header .figure-save { margin-left: 0; }
+}

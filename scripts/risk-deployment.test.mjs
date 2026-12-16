@@ -121,8 +121,8 @@ test('la configuration versionnée sert les fichiers vivants et neutralise les a
   assert.ok(performanceAudit.includes('hasNumericValue || failsClosed'));
   assert.ok(performanceAudit.includes('INDISPONIBLE explicite'));
   assert.ok(
-    home.indexOf('<section class="home-featured"') < home.indexOf('<section class="home-risk"'),
-    'l’analyse vedette doit précéder les signaux',
+    home.includes('<section class="home-risk"') && home.indexOf('<section class="home-risk"') < home.indexOf('<section class="home-featured"'),
+    'les cinq signaux doivent précéder l’analyse vedette',
   );
 });
 

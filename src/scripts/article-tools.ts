@@ -117,7 +117,8 @@ if (root && body) {
     event.preventDefault();
     restoreFigure();
     const text = document.createElement('p');
-    text.textContent = term ? term.textContent : (reference!.innerText || reference!.textContent || '').replace(/\s+/g, ' ').trim();
+    text.textContent = term ? term.textContent : (reference!.textContent || '').replace(/\s+/g, ' ').trim();
+    if (!term) text.className = 'at-reference';
     preview.append(text);
     const links = document.createElement('ul');
     links.className = 'at-dialog-links';

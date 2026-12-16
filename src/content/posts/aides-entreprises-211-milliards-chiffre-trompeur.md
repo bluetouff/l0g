@@ -1,9 +1,9 @@
 ---
 title: 'Aides aux entreprises : le chiffre trompeur des 211 milliards'
-seoTitle: 'Aides aux entreprises : les limites des 211 Md€ | l0g'
+seoTitle: '211 milliards d’aides aux entreprises, le détail du calcul du Sénat | l0g'
 ogTitle: '211 milliards d’aides : prêts, fiscalité et subventions'
 ogImage: /illustrations/news/aides-entreprises-211-milliards-v1.jpg
-description: 'Prêts, garanties, impôts non prélevés : les 211 milliards ne mesurent pas un coût public homogène. Enquête sur un chiffre qui fausse le débat budgétaire.'
+description: "Le détail des 211 milliards d’euros d’aides aux entreprises en 2023. Pourquoi le Sénat aboutit aussi à 108 milliards et comment il compte les prêts."
 pubDate: '2026-09-10T15:25:44+02:00'
 updatedDate: '2026-09-10T15:25:44+02:00'
 tags: ["Finances publiques", "Fiscalité", "Aides aux entreprises", "France", "Décryptage"]
@@ -31,23 +31,27 @@ quickTake:
 
 </style>
 
+Pour 2023, le Sénat évalue les aides aux entreprises à **211 milliards d’euros**. Il additionne 88 milliards de dépenses fiscales au sens large, 75 milliards d’allègements de cotisations sociales, 41 milliards d’interventions de Bpifrance et 7 milliards de subventions retenues hors Bpifrance et hors compensations de service public. <sup class="aid26-ref"><a href="#aid26-fr-s2" aria-label="Source 2">[2]</a></sup>
+
+La même commission arrive à [108 milliards d’euros en resserrant le périmètre](#comment-le-sénat-arrive-aux-108-milliards). La différence compte dès qu’un candidat promet de financer une mesure en réduisant les aides. Un prêt remboursé fait revenir de l’argent dans les caisses publiques. Une subvention reste en principe acquise à l’entreprise. <sup class="aid26-ref"><a href="#aid26-fr-s2" aria-label="Source 2">[2]</a></sup>
+
+<figure class="article-lead-image" data-pagefind-ignore>
+  <img data-article-image src="/illustrations/news/aides-entreprises-211-milliards-v1.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="Des dossiers, une usine et des piles de pièces" />
+</figure>
+
 Le 10 septembre 2026, le chapô d’un article de *L’Humanité* annonce que « chaque année, l’État verse 211 milliards d’euros aux entreprises, sans contrepartie ». Le texte présente un livre de Fabien Gay, rapporteur de la commission d’enquête sénatoriale sur les aides publiques et directeur du journal. Cette formulation présente comme des versements sans contrepartie des opérations dont certaines sont remboursables ou réduisent un prélèvement. <sup class="aid26-ref"><a href="#aid26-fr-s1" aria-label="Source 1">[1]</a></sup>
-
-Les 211 milliards ont une origine documentaire : une estimation sénatoriale pour **2023**. Mais ils réunissent des financements remboursables, des garanties, des avantages fiscaux, des allègements sociaux et des subventions. Le rapport propose aussi un périmètre de **108 milliards**, avec d’autres exclusions. Aucun de ces totaux ne mesure une somme intégralement donnée par l’État aux entreprises. <sup class="aid26-ref"><a href="#aid26-fr-s2" aria-label="Source 2">[2]</a></sup>
-
-**Les 211 milliards décrivent un inventaire de soutiens publics aux modes de calcul différents. Ils ne chiffrent ni un coût net homogène ni les économies d’une suppression des dispositifs.** Préciser ce qu’ils mesurent change donc le débat budgétaire.
 
 À l’approche de la présidentielle de 2027, ce raccourci risque de faire passer un inventaire pour une réserve de financement. Une campagne peut défendre la suppression d’une niche ou la réduction d’un allègement. Elle doit dire laquelle, pour quel rendement net et avec quelles conséquences. Le chiffre de 211 milliards, présenté seul, dispense précisément de ce travail. <sup class="aid26-ref"><a href="#aid26-fr-s13" aria-label="Source 13">[13]</a></sup>
 
 ## Quatre postes sous une même étiquette
 
-La décomposition du Sénat est reproductible : **41 milliards d’interventions Bpifrance, 88 milliards de dépenses fiscales au sens large, 75 milliards d’allègements de cotisations sociales et 7 milliards de subventions retenues hors Bpifrance et hors compensations de service public**. Les montants sont arrondis au milliard. <sup class="aid26-ref"><a href="#aid26-fr-s2" aria-label="Source 2">[2]</a></sup>
+Le Sénat arrondit les montants au milliard. Il compte les subventions versées par Bpifrance dans les interventions de la banque publique, avec ses prêts et ses garanties. <sup class="aid26-ref"><a href="#aid26-fr-s2" aria-label="Source 2">[2]</a></sup>
 
 L’addition tombe juste. Ses termes ne sont pourtant pas de même nature. Un euro de prêt ouvre normalement un droit à remboursement. Un euro de subvention non remboursable finance une dépense définitive, sous réserve des conditions de reprise. Un euro de réduction d’impôt mesure un écart à une règle fiscale de référence. Une garantie porte sur un risque conditionnel.
 
 Le schéma ci-dessous conserve les quatre blocs séparés. Ils sont tous exprimés en euros ; cela ne leur donne pas la même signification économique.
 
-<figure class="aid26-figure">
+<figure id="fig-aid" data-reuse-source="Sénat · Rapport 808, p. 186 · 2023" class="aid26-figure">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 620" width="480" height="620" role="img" aria-labelledby="aid26-fr-fig1-title aid26-fr-fig1-desc" style="width:100%;height:auto;background:#0b0d10" data-figure="1">
 <title id="aid26-fr-fig1-title">Les quatre blocs du Sénat</title>
 <desc id="aid26-fr-fig1-desc">Bpifrance 41, fiscalité 88, allègements sociaux 75, subventions retenues 7. Total 211. Cartes de taille égale, sans proportionnalité aux montants. Ces catégories ne mesurent pas un coût net homogène.</desc>
@@ -77,7 +81,7 @@ Ces chiffres illustrent la nature des données utilisées ; ils ne constituent p
 
 L’erreur de mesure peut être très grande. Prenons un prêt **entièrement fictif** de 100 millions d’euros sur un an, remboursé en une fois à l’échéance. Le taux public est fixé à 3 %, contre un taux de comparaison de 5 % pour un financement supposé comparable. L’emprunteur paie 3 millions d’intérêts au lieu de 5. Son avantage vaut donc 2 millions à l’échéance, soit environ **1,90 million au départ**, en actualisant à 5 %. Le calcul ne produit pas une aide de 100 millions.
 
-<figure class="aid26-figure">
+<figure id="fig-loan" data-reuse-source="l0g.fr · Exemple fictif" class="aid26-figure">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 620" width="480" height="620" role="img" aria-labelledby="aid26-fr-fig2-title aid26-fr-fig2-desc" style="width:100%;height:auto;background:#0b0d10" data-figure="2">
 <title id="aid26-fr-fig2-title">L’avantage d’un prêt bonifié</title>
 <desc id="aid26-fr-fig2-desc">Prêt fictif de 100 millions d’euros sur un an, remboursé à terme. Intérêts à 5 % : 5 millions ; à 3 % : 3 millions. Avantage de 2 millions à terme, soit 1,90 million actualisé à 5 %. Remboursement supposé, frais et impôts exclus.</desc>
@@ -112,7 +116,7 @@ Le périmètre restreint du Sénat conserve les 75 milliards d’allègements so
 
 La soustraction explique la méthode. Elle ne calcule pas une économie. Les 62 milliards constituent ici l’écart entre deux périmètres fiscaux ; ce ne sont ni des doubles comptes démontrés ni des sommes inventées. L’exclusion de tout le bloc Bpifrance retire également les subventions qu’il contient. <sup class="aid26-ref"><a href="#aid26-fr-s2" aria-label="Source 2">[2]</a></sup>
 
-<figure class="aid26-figure">
+<figure id="fig-scope" data-reuse-source="Sénat · p. 187, graphique pour 2019, texte pour 2023" class="aid26-figure">
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 620" width="480" height="620" role="img" aria-labelledby="aid26-fr-fig3-title aid26-fr-fig3-desc" style="width:100%;height:auto;background:#0b0d10" data-figure="3">
 <title id="aid26-fr-fig3-title">De 211 à 108 milliards</title>
 <desc id="aid26-fr-fig3-desc">211 moins 41 moins 62 égale 108. Les 62 milliards correspondent au passage du bloc fiscal de 88 à 26. Aucun rendement budgétaire calculé. Le millésime 2019 du graphique source contredit le texte : voir légende.</desc>
@@ -176,7 +180,7 @@ Sa note de méthode est capitale : les chiffrages n’ont pas été actualisés 
 
 La multiplication de ces montants n’autorise pas à choisir le plus élevé pour dénoncer, ou le plus faible pour rassurer. Elle oblige à exposer les conventions avant de comparer.
 
-## Ce que le débat budgétaire doit rendre visible
+## Les arbitrages derrière une réduction des aides
 
 À l’approche de la présidentielle de 2027, présenter les 211 milliards comme une somme annuelle versée sans contrepartie est **une présentation trompeuse de la nature des opérations**. Les prêts et les participations comportent des contreparties financières ; l’ensemble n’est pas un flux de subventions et certaines politiques ont été évaluées. Ces différences justifient de corriger la formulation, sans présumer l’intention de son auteur. <sup class="aid26-ref"><a href="#aid26-fr-s2" aria-label="Source 2">[2]</a><a href="#aid26-fr-s4" aria-label="Source 4">[4]</a><a href="#aid26-fr-s9" aria-label="Source 9">[9]</a><a href="#aid26-fr-s10" aria-label="Source 10">[10]</a><a href="#aid26-fr-s13" aria-label="Source 13">[13]</a></sup>
 

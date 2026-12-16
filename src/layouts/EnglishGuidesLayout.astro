@@ -101,7 +101,7 @@ const siteJsonLd = {
     </script>
 
     <title>{fullTitle}</title>
-    <meta name="description" content={metaDescription} />
+    <meta name="description" content={metaDescription} data-pagefind-meta="description[content]" />
     <meta name="robots" content={buildRobotsMetadata(robots)} />
     <link rel="canonical" href={canonical} />
     <SearchMetadata path={Astro.url.pathname} date={searchDate} tags={searchTags} />
@@ -134,10 +134,10 @@ const siteJsonLd = {
   <body class="en-shell">
     <div class="topbar" aria-hidden="true"></div>
     <div class="en-backdrop" aria-hidden="true"></div>
-    <div class="mx-auto max-w-6xl px-5 py-7 sm:py-9">
+    <div class="mx-auto max-w-6xl px-5 pt-1 pb-7 sm:py-9">
       <EnglishNavigation path={Astro.url.pathname} compact={compactNavigation} frenchPath={editionPath(alternateLinks, 'fr', Astro.site)} />
 
-      <main id="main-content" tabindex="-1" class="min-w-0 py-8">
+      <main id="main-content" tabindex="-1" class="min-w-0 pt-4 pb-8 sm:pt-8">
         {/^\/en\/publications\/[a-z0-9-]+\/$/.test(Astro.url.pathname) && <PublicationProgress lang="en" />}
         <slot />
       </main>

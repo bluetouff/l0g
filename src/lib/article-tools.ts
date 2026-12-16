@@ -13,7 +13,7 @@ export function articleReferenceId(value: string, base: string): string | null {
   if (!url || !page || url.origin !== page.origin || url.pathname !== page.pathname || url.search !== page.search) return null;
   try {
     const id = decodeURIComponent(url.hash.slice(1));
-    return /^(?:source[-_]|ref[-_]|(?:user-content-)?fn-|s\d{1,3}$)/i.test(id) ? id : null;
+    return /^(?:source[-_]|ref[-_]|(?:user-content-)?fn-|(?:[a-z0-9]+-(?:fr|en)-)?s\d{1,3}$)/i.test(id) ? id : null;
   } catch { return null; }
 }
 

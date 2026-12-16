@@ -56,12 +56,18 @@
     link.href = href;
     title.appendChild(link);
     item.appendChild(title);
-    var excerpt = String(data.plain_excerpt || '').replace(/\s+/g, ' ').trim();
+    var excerpt = nested ? '' : String(data.plain_excerpt || '').replace(/\s+/g, ' ').trim();
+    var description = String(meta.description || '').trim();
+    if (!nested && description && (!excerpt || excerpt.includes(link.textContent.replace(/\s+/g, ' ')))) {
+      excerpt = description;
+    }
     if (excerpt) item.appendChild(createElement('p', 'pagefind-ui__result-excerpt', excerpt));
     if (!nested && Array.isArray(data.sub_results) && data.sub_results.length) {
       var subResults = createElement('ol', 'pagefind-ui__result-sublist');
-      data.sub_results.filter(function (subResult) { return safeLocalHref(subResult.url) !== href; })
-        .slice(0, 3).forEach(function (subResult) { appendResultLink(subResults, subResult, true, lang); });
+      data.sub_results.filter(function (subResult) {
+        var url = safeLocalHref(subResult.url);
+        return url && url !== href && !url.endsWith('#analyse-complete');
+      }).slice(0, 2).forEach(function (subResult) { appendResultLink(subResults, subResult, true, lang); });
       if (subResults.childElementCount) item.appendChild(subResults);
     }
     parent.appendChild(item);
@@ -124,7 +130,22 @@
     reset.type = 'button';
     reset.hidden = true;
     form.append(label, input, clear);
-    root.append(form, filters, dateNote, reset, message, results, more);
+    var filterPanel = createElement('details', 'search-options');
+    var filterToggle = createElement('summary');
+    var filterLabel = en ? 'Filters and sort' : 'Filtres et tri';
+    var done = createElement('button', 'search-done', en ? 'View results' : 'Voir les résultats');
+    done.type = 'button';
+    done.addEventListener('click', function () {
+      filterPanel.open = false;
+      filterToggle.focus();
+    });
+    function updateFilterLabel() {
+      var active = [typeSelect, topicSelect, yearSelect, sortSelect].filter(function (select) { return select.value; });
+      filterToggle.textContent = filterLabel + (active.length ? ' (' + active.length + ')' : '');
+    }
+    updateFilterLabel();
+    filterPanel.append(filterToggle, filters, dateNote, reset, done);
+    root.append(form, filterPanel, message, results, more);
     container.appendChild(root);
 
     var debounceTimer = null;
@@ -191,6 +212,7 @@
       var token = ++searchToken;
       clear.hidden = !query;
       var hasFilters = Boolean(typeSelect.value || topicSelect.value || yearSelect.value || sortSelect.value);
+      updateFilterLabel();
       reset.hidden = !hasFilters;
       dateNote.hidden = !yearSelect.value && !sortSelect.value;
       if (!query && !hasFilters) { resetResults(); syncUrl(); return; }
@@ -229,6 +251,7 @@
     clear.addEventListener('click', function () { window.clearTimeout(debounceTimer); input.value = ''; runSearch(); input.focus(); });
     reset.addEventListener('click', function () {
       [typeSelect, topicSelect, yearSelect, sortSelect].forEach(function (select) { select.value = ''; });
+      filterToggle.focus();
       runSearch();
     });
     more.addEventListener('click', function () { renderNext(searchToken); });
@@ -236,6 +259,7 @@
       button.addEventListener('click', function () { input.value = button.dataset.searchQuery || ''; input.focus(); runSearch(); });
     });
     filterReady.then(function () {
+      updateFilterLabel();
       if (input.value || typeSelect.value || topicSelect.value || yearSelect.value || sortSelect.value) runSearch();
       if (params.get('focus') === '1') input.focus();
     }).catch(function () { /* The filterReady handler sets the visible error. */ });

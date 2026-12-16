@@ -1,8 +1,35 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { articleToolUrl, articleReferenceId, articleExcerpt } from '../src/lib/article-tools.ts';
+import { figureReference, exportableNode } from '../src/lib/figure-citation.ts';
 
 const page = 'https://l0g.fr/posts/example/';
+
+test('figure links preserve language, stable anchors and credit only reviewed originals for reuse', () => {
+  const args = ['Title', 'Article', '2026-09-10'];
+  const plain = figureReference('/posts/example/', 'l0g-figure-03', ...args);
+  assert.equal(plain.url, page + '#l0g-figure-03');
+  assert.equal(plain.reusable, false);
+  assert.doesNotMatch(plain.text, /CC BY/);
+  const original = figureReference('/en/analysis/example/', 'fig-scope', ...args, 'Senate · 2019 / 2023');
+  assert.equal(original.url, 'https://l0g.fr/en/analysis/example/#fig-scope');
+  assert.ok(original.reusable);
+  for (const value of [...args, original.url, 'Olivier Laurelli', 'Senate · 2019 / 2023', 'CC BY 4.0']) assert.ok(original.text.includes(value));
+  for (const path of ['//example.org/', '/posts/a/?utm=test', '/posts/../', '/posts/a/#unsafe', 'javascript:alert(1)']) {
+    assert.throws(() => figureReference(path, 'l0g-figure-01', ...args));
+  }
+  for (const fragment of ['fig-scope', 'l0g-figure-1', 'l0g-figure-01#other', '']) {
+    assert.throws(() => figureReference('/posts/a/', fragment, ...args));
+  }
+});
+
+test('figure export rejects embedded content, event handlers, remote resources and CSS', () => {
+  assert.ok(exportableNode('rect', [{ name: 'fill', value: '#0c0d10' }]));
+  for (const tag of ['a','script','animate','foreignObject','style','image','use']) assert.equal(exportableNode(tag, []), false);
+  for (const name of ['onload','style','href','xlink:href','fill','stroke']) {
+    assert.equal(exportableNode('text', [{ name, value: 'url(https://example.org/a)' }]), false);
+  }
+});
 test('reading previews reject active schemes, credentials, malformed URLs and control characters', () => {
   for (const value of ['javascript:alert(1)', 'data:text/html,<script>', 'file:///tmp/source', 'https://name:secret@example.org/', 'https://[', '\nhttps://example.org/', 'java\tscript:alert(1)']) {
     assert.equal(articleToolUrl(value, page), null, value);
@@ -12,10 +39,10 @@ test('reading previews reject active schemes, credentials, malformed URLs and co
 });
 
 test('only same-document source and footnote anchors become source previews', () => {
-  for (const id of ['source-s01', 'source-12', 'source-m1', 'ref-2', 'user-content-fn-1', 'fn-note', 'S03']) {
+  for (const id of ['source-s01', 'source-12', 'source-m1', 'ref-2', 'user-content-fn-1', 'fn-note', 'S03', 'aid26-fr-s2', 'bdb7-en-s102']) {
     assert.equal(articleReferenceId(`#${id}`, page), id);
   }
-  for (const href of ['https://other.org/posts/example/#source-1', '/posts/elsewhere/#source-1', '?page=2#source-1', '#section-1', '#user-content-fnref-1', '#%E0%A4%A']) {
+  for (const href of ['https://other.org/posts/example/#source-1', '/posts/elsewhere/#source-1', '?page=2#source-1', '#section-1', '#aid26-it-s1', '#aid26-fr-s1-more', '#aid26-fr-s1234', '#en-s2', '#user-content-fnref-1', '#%E0%A4%A']) {
     assert.equal(articleReferenceId(href, page), null, href);
   }
 });

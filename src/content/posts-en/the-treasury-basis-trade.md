@@ -55,7 +55,7 @@ No one knows the exact figure, because the trade is not reported as such. It is 
 
 ## The breaking point: the margin spiral
 
-The fragility is known and documented. When volatility rises, two things happen at once: clearing houses raise futures margins, and repo lenders raise their haircuts. The fund must then post cash on an emergency basis. If it cannot, it unwinds, so it sells its cash bonds, which weighs on prices and further feeds volatility. It is the margin spiral described by the BIS as early as 2020. In March 2020, the unwinding of the basis trade represented nearly half of hedge funds' Treasury sales per the OFR's work, and the Fed had to intervene massively to stabilise the market.
+The fragility is known and documented. When [interest rate volatility](/en/guides/read-vix-move-volatility/) rises, two things happen at once: clearing houses raise futures margins, and repo lenders raise their haircuts. The fund must then post cash on an emergency basis. If it cannot, it unwinds, so it sells its cash bonds, which weighs on prices and further feeds volatility. It is the margin spiral described by the BIS as early as 2020. In March 2020, the unwinding of the basis trade represented nearly half of hedge funds' Treasury sales per the OFR's work, and the Fed had to intervene massively to stabilise the market.
 
 <figure class="infographic">
 <svg viewBox="0 0 720 340" role="img" aria-label="The margin spiral: how a volatility shock forces the unwind of the basis trade" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">

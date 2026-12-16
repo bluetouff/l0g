@@ -37,7 +37,7 @@ quickTake: {"fact": "EU law makes wallet use voluntary and protects non-users fr
 
 The alternative exists. It begins with a wait.
 
-To buy a course through the French personal training account, a user can authenticate through FranceConnect+ with either La Poste’s digital identity or a certified France Identité identity. Mon Compte Formation also provides a route for people who do not meet the eligibility conditions for either solution.
+To buy a course through the French personal training account, a user can authenticate through FranceConnect+ with either La Poste’s digital identity or a certified France Identité identity. Mon Compte Formation also provides a route for people who do not meet the eligibility conditions for either solution. For people who already have a certified identity, [a blocked France Identité PIN or a lost phone](/en/analysis/your-identity-in-your-phone-5-when-your-identity-stops-responding/#six-incidents-six-exit-paths) raises a different question. Can they regain access before enrolment closes?
 
 The official page is explicit: the manual identity check requires [about four weeks of processing time](https://www.moncompteformation.gouv.fr/espace-public/je-ne-remplis-pas-les-conditions-pour-utiliser-franceconnect). The user must first create and activate an account, then start an online verification. The postal address must be accurate because a registered letter may be used to establish identity.
 

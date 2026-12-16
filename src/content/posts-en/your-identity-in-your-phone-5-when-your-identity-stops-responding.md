@@ -1,8 +1,8 @@
 ---
 title: "Your identity in your phone, 5/8: when your identity stops responding"
-seoTitle: "France Identité recovery: lockout and financial risk | l0g"
+seoTitle: "France Identité PIN blocked or phone lost? Recovery steps | l0g"
 ogTitle: "When your identity stops responding"
-description: "Lost phone, blocked PIN, stolen ID card: delays, fallbacks and liability when France Identité becomes inaccessible."
+description: "Three incorrect PIN entries revoke France Identité certification. Compare six incidents and the options for meeting a filing or training deadline."
 ogImage: "/illustrations/news/france-identite-recovery-clocks-v1.jpg"
 pubDate: 2026-08-28T19:00:58+02:00
 updatedDate: 2026-08-28T19:00:58+02:00
@@ -13,11 +13,22 @@ sourceUpdatedDate: 2026-08-28T19:00:58+02:00
 quickTake: {"fact": "Three wrong entries block the France Identité code and, according to France Diplomatie, automatically revoke certification. FranceConnect+ still requires the ID card.", "importance": "Financial losses can arise when recovery takes longer than the deadline for training, benefits or business filings.", "uncertainty": "No consolidated figures cover the time to revoke a device, restore identity and regain FranceConnect+ certification."}
 ---
 
-*Consider a fictional case designed to test service continuity. It is 11:40 p.m., and the stated deadline for a company-closure filing is midnight. The phone was lost on a train. The digital identity is certified, but it is no longer accessible. The money has not vanished. Neither has the company. Yet the software key that simplified the signature is no longer in its owner’s hand.*
+After [three incorrect PIN entries](https://france-identite.gouv.fr/conditions-generales-utilisation/cgu-sgin/), France Identité blocks the PIN. If your digital identity was certified, [France Diplomatie says you must obtain certification again](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet). A new PIN alone won’t restore certified access.
 
-*This scenario does not prove that a France Identité outage automatically creates a financial loss. INPI retains another route based on an advanced electronic signature supported by a qualified certificate. Mon Compte Formation and France Rénov’ also provide alternative paths. But those paths have their own delays, tools and costs.*
+<nav class="article-jumps" id="recovery-steps" aria-label="Recovery steps">
+  <a href="#resetting-a-blocked-france-identité-pin">Reset a blocked PIN<span aria-hidden="true">↓</span></a>
+  <a href="#six-incidents-six-exit-paths">Compare six recovery scenarios<span aria-hidden="true">↓</span></a>
+</nav>
 
-*The risk lies in the gap between two clocks: the time needed to revoke and reconstruct the identity, and the time left before the economic operation is lost.*
+<figure class="article-lead-image" data-pagefind-ignore>
+  <img data-article-image src="/illustrations/news/france-identite-recovery-clocks-v1.jpg" width="1200" height="630" loading="lazy" decoding="async" alt="A mobile phone, four clocks and a partially open door" />
+</figure>
+
+*Imagine a business owner who has until midnight to file a closure notice. At 11:40 pm, the owner realises the phone is still on the train. The digital identity used to sign the filing is on that phone.*
+
+*The French business registry, INPI, also accepts an advanced electronic signature backed by a qualified certificate. Can the owner obtain one in time?*
+
+Mon Compte Formation and France Rénov’ also offer alternative routes. Their value depends on how much time applicants have before the deadline.
 
 *This is part five of the **Your identity in your phone** investigation. Part one followed [France Identité’s data and traces](/en/analysis/your-identity-in-your-phone-1-when-an-id-card-becomes-a-service/). Part two measured [the practical price of alternatives](/en/analysis/your-identity-in-your-phone-2-optional-but-at-what-cost/). Part three examined [sovereignty under contract](/en/analysis/your-identity-in-your-phone-3-sovereignty-under-contract/). Part four followed [the transformation of age into an access credential](/en/analysis/your-identity-in-your-phone-4-age-becomes-an-access-credential/).*
 
@@ -54,6 +65,8 @@ FranceConnect+ is used for procedures involving personal or financial data. Its 
 
 ## Six incidents, six exit paths
 
+[↑ Back to recovery options](#recovery-steps)
+
 The phrase “I lost France Identité” covers several events.
 
 | Incident | Documented official action | Possible consequence | Complete public timing |
@@ -69,17 +82,19 @@ France Identité’s [security page](https://france-identite.gouv.fr/securite-ap
 
 Those measures protect the identity. They do not yet explain how its owner returns to the previous state.
 
-## Three mistakes and the key locks
+## Resetting a blocked France Identité PIN
 
-The France Identité personal code has six digits. The terms state that it is blocked after **three incorrect attempts** and that unblocking follows a process analogous to the initial code selection. ([France Identité terms](https://france-identite.gouv.fr/conditions-generales-utilisation/cgu-sgin/))
+[↑ Back to recovery options](#recovery-steps)
 
-The consequence for high assurance is documented by another official source. The [France Diplomatie FAQ on certified digital identity](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet/17-comment-faire-certifier-mon-identite-numerique) states that after three incorrect PIN entries, **certification is automatically revoked**. The user may create a new PIN and must then repeat the certification process.
+After **three incorrect attempts**, the PIN must be reset. [Section 9.1 of the France Identité terms](https://france-identite.gouv.fr/conditions-generales-utilisation/cgu-sgin/) says the process is similar to setting the original PIN. Section 6 describes the postal option. The user scans the ID card with the phone, confirms an email address and provides a postal address. A registered letter delivers the activation code used to set a new six-digit PIN in the app.
+
+If the identity was certified, [France Diplomatie](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet) says the third incorrect attempt also revokes certification. Once the new PIN is set, the user must apply for certification again.
 
 The [official code-change guide](https://aide.france-identite.gouv.fr/kb/guide/fr/modifier-mon-code-personnel-oHXXUU25zX/Steps/1887276) describes the normal route while the current code is still known: scan or manual entry of the ID card CAN, old code, new code and NFC reading of the card. The new code takes effect immediately. A forgotten or blocked code requires the reset route.
 
 The official application history notes that PIN reset at embassies and consulates was added in June 2026. Certification then requires an in-person check, with a result announced within forty-eight hours after the visit. That period excludes the time needed to obtain an appointment and the time required for the restored status to reach the final service. ([France Identité on the App Store](https://apps.apple.com/fr/app/france-identit%C3%A9/id1590142959))
 
-The missing point is therefore no longer whether three errors affect certification. They revoke it. The unknown is the **total recovery time**: how long to obtain a new PIN, secure an appointment, recertify the identity and become recognised by FranceConnect+ again?
+For someone facing a deadline, the relevant interval runs from the first request for a new PIN to the moment FranceConnect+ recognises the restored identity.
 
 Three mistakes can happen minutes before a deadline. Security justifies both the lock and the loss of high assurance. Financial risk depends on the quality and speed of the recovery path.
 
@@ -87,7 +102,7 @@ Three mistakes can happen minutes before a deadline. Security justifies both the
 
 Four words are often used as though they described one operation.
 
-<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="One incident starts four different clocks">
+<figure id="fig-recovery" data-reuse-source="France Identité · France Diplomatie" class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="One incident starts four different clocks">
 <svg viewBox="0 0 360 880" width="100%" role="img" aria-labelledby="clocks-en-title clocks-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
 <title id="clocks-en-title">ONE INCIDENT, FOUR CLOCKS</title>
 <desc id="clocks-en-desc">Revocation, erasure, identity recovery and return of certification follow different timelines</desc>
@@ -158,11 +173,11 @@ Renewal after loss or theft requires a [25-euro tax stamp](https://france-identi
 
 Public documents do not publish one national renewal duration. It depends on appointment availability, processing and card production. This article therefore does not invent a number of days.
 
-## Risk is created by two clocks
+## When recovery takes longer than the time left to file
 
 Identity recovery and the final service do not run on the same clock.
 
-<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Financial risk depends on two clocks">
+<figure id="fig-deadline" data-reuse-source="Mon Compte Formation · France Rénov’ · INPI" class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="Financial risk depends on two clocks">
 <svg viewBox="0 0 360 810" width="100%" role="img" aria-labelledby="double-en-title double-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
 <title id="double-en-title">TWO CLOCKS, ONE RISK</title>
 <desc id="double-en-desc">Technical recovery time must be compared with the time left before the economic deadline</desc>
@@ -282,7 +297,7 @@ The process then describes:
 
 This architecture concerns the future EUDI Wallet. It does not automatically describe France Identité in 2026.
 
-<figure class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="The future EUDI Wallet is reconstructed through migration and re-issuance">
+<figure id="fig-eudi" data-reuse-source="EUDI Wallet · Architecture and Reference Framework 2.9.0" class="infographic" style="padding-bottom:1.5rem" tabindex="0" aria-label="The future EUDI Wallet is reconstructed through migration and re-issuance">
 <svg viewBox="0 0 360 920" width="100%" role="img" aria-labelledby="eudi-en-title eudi-en-desc" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto;overflow:hidden;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#0c0d10">
 <title id="eudi-en-title">THE FUTURE EUDI WALLET IS REBUILT</title>
 <desc id="eudi-en-desc">The migration object carries a list, non-device-bound attestations and the log, then device-bound credentials are re-issued</desc>
@@ -472,7 +487,7 @@ It is more precise:
 - [Security and remote deletion](https://france-identite.gouv.fr/securite-application/)
 - [FranceConnect and FranceConnect+ authentication](https://france-identite.gouv.fr/usages/s-authentifier-en-ligne/)
 - [Certified digital identity](https://france-identite.gouv.fr/identite-numerique-certifiee/)
-- [France Diplomatie, effect of three incorrect PIN entries on certification](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet/17-comment-faire-certifier-mon-identite-numerique)
+- [France Diplomatie, effect of three incorrect PIN entries on certification](https://www.diplomatie.gouv.fr/fr/services/faq/vote-par-internet)
 - [FranceConnect+ and alternative paths](https://www.franceconnect.gouv.fr/franceconnect-plus/)
 - [Mon Compte Formation verification periods](https://of.moncompteformation.gouv.fr/espace-public/pourquoi-privilegier-la-verification-didentite-numerique-sur-mon-compte-formation)
 - [France Rénov’ email-account path](https://authentification.france-renov.gouv.fr/)

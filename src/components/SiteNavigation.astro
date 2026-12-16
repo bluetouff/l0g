@@ -181,11 +181,11 @@ function isGroupItemActive(item: NavItem, items: NavItem[]): boolean {
         <circle cx="11" cy="11" r="6"></circle>
         <path d="m16 16 4 4"></path>
       </svg>
-      Rechercher
+      <span>Rechercher</span>
     </a>
-    <a href={supportItem.href} class="mobile-support" aria-current={isActive(supportItem) ? 'page' : undefined}>
+    <a href={supportItem.href} class="mobile-support" aria-label={supportItem.label} aria-current={isActive(supportItem) ? 'page' : undefined}>
       <NavigationIcon name={supportItem.glyph} compact />
-      {supportItem.label}
+      <span>{supportItem.label}</span>
     </a>
     <details class="mobile-menu">
       <summary>
@@ -284,7 +284,7 @@ function isGroupItemActive(item: NavItem, items: NavItem[]): boolean {
     grid-template-columns: repeat(5, minmax(0, 1fr)) auto auto;
     align-items: stretch;
     gap: clamp(0.8rem, 1.6vw, 1.4rem);
-    margin-top: 1.45rem;
+    margin-top: .8rem;
     border-bottom: 1px solid var(--color-line);
   }
   .nav-tab,
@@ -309,10 +309,10 @@ function isGroupItemActive(item: NavItem, items: NavItem[]): boolean {
     border-bottom-color: var(--color-signal);
   }
   .nav-primary {
-    min-height: 4.25rem;
+    min-height: 3.45rem;
     justify-content: center;
     gap: 0.6rem;
-    padding-block: 0.7rem;
+    padding-block: .4rem;
     letter-spacing: 0.065em;
     white-space: nowrap;
     text-shadow: none;
@@ -601,9 +601,31 @@ function isGroupItemActive(item: NavItem, items: NavItem[]): boolean {
     gap: 0.45rem;
   }
 
-  @media (max-width: 360px) {
-    .mobile-search svg { display: none; }
-    .mobile-support { padding-inline: 0; }
+  @media (max-width: 679px) {
+    .site-navigation { position: static; }
+    .mobile-nav { margin: 0; border: 0; align-items: center; gap: 0; }
+    .mobile-search, .mobile-support { width: 44px; min-height: 44px; justify-content: center; }
+    .mobile-search svg { width: 22px; height: 22px; }
+    .mobile-search > span, .mobile-support > span, .mobile-menu > summary b { display: none; }
+    .mobile-menu > summary { min-height: 44px; padding: 0 .25rem; margin: 0; background: none; border: 0; letter-spacing: 0; }
+    .mobile-menu[open] > summary { color: var(--color-signal); }
+    .mobile-panel { z-index: 40; max-height: calc(100dvh - 5rem); overscroll-behavior: contain; }
+    .mobile-panel section > div { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); gap: 0 .8rem; }
+    .mobile-panel section:not(.mobile-developer,.mobile-utility) a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: .5rem .1rem;
+      border-bottom: 1px solid var(--color-line);
+      border-radius: 0;
+      overflow-wrap: anywhere;
+    }
+    .mobile-panel a > :global(strong + span) { display: none; }
+    .mobile-panel .mobile-utility a, .mobile-panel .mobile-developer a { display: inline-flex; min-height: 44px; align-items: center; }
+  }
+  @media (max-width: 345px) {
+    .mobile-menu > summary .menu-grid { display: none; }
+    .mobile-menu > summary { min-width: 44px; justify-content: center; }
   }
   @media (min-width: 980px) and (max-width: 1099px) {
     .desktop-nav { gap: 0.75rem; }

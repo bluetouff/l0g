@@ -78,9 +78,12 @@ const mobileExploreActive = exploreActive || primary.some((item) => !item.mobile
       <span class="en-brand-caption"><span>Independent analysis</span><span>English edition</span></span>
     </a>
     <div class="en-utilities">
-      <a class="en-search" href="/en/search/" aria-current={isActive('/en/search/') ? 'page' : undefined}>Search</a>
+      <a class="en-search" href="/en/search/" aria-current={isActive('/en/search/') ? 'page' : undefined} aria-label="Search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="21" height="21" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg>
+        <span>Search</span>
+      </a>
       {!compact && <a class="en-start" href="/en/start/">Start here <span aria-hidden="true">↗</span></a>}
-      <a href="/en/support/" class="en-support" aria-current={isActive('/en/support/') ? 'page' : undefined}>Support l0g <NavigationIcon name="support" compact /></a>
+      <a href="/en/support/" class="en-support" aria-label="Support l0g" aria-current={isActive('/en/support/') ? 'page' : undefined}><span>Support l0g</span> <NavigationIcon name="support" compact /></a>
       <div class="en-language" aria-label="Edition"><span lang="en">EN</span><a href={frenchPath} lang="fr" hreflang="fr" aria-label="Lire l0g en français">FR</a></div>
       <button type="button" class="en-theme" aria-label="Light theme" aria-pressed="false" hidden>
         <svg class="en-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5" /></svg>
@@ -149,3 +152,30 @@ const mobileExploreActive = exploreActive || primary.some((item) => !item.mobile
     });
   }
 </script>
+
+<style>
+  .en-search svg { display: none; }
+  @media (max-width: 639px) {
+    .english-header { display: flex; flex-wrap: wrap; align-items: center; min-height: 3.75rem; border-bottom: 1px solid var(--color-line); }
+    .english-header .en-masthead { padding: 0; flex: 1; gap: .25rem; }
+    .english-header .en-brand-caption, .english-header .en-primary, .en-search span, .en-support > span, .english-header .en-language > span { display: none; }
+    .english-header .en-wordmark { font-size: 1.55rem; }
+    .english-header .en-utilities { gap: 0; }
+    .english-header .en-language { border: 0; padding: 0; }
+    .english-header .en-utilities :is(.en-support,.en-search,.en-theme), .english-header .en-language a {
+      width: 44px; min-height: 44px; justify-content: center; margin: 0; padding: 0; border: 0; background: none;
+    }
+    .english-header .en-language a { display: inline-flex; align-items: center; }
+    .en-search svg { display: block; }
+    .english-header .en-navigation { position: static; border: 0; }
+    .english-header .en-explore summary { padding: 0 .2rem; min-width: 44px; justify-content: center; }
+    .english-header .en-menu-panel { max-height: calc(100dvh - 5rem); }
+    .english-header .en-menu-description { display: none; }
+    .english-header .en-menu-groups a { min-height: 44px; display: grid; align-items: center; }
+  }
+  @media (max-width: 355px) {
+    .english-header .en-menu-symbol { display: none; }
+    .english-header .en-wordmark { font-size: 1.35rem; }
+    .english-header .en-utilities :is(.en-support,.en-search,.en-theme), .english-header .en-language a { width: 41px; }
+  }
+</style>

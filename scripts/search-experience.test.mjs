@@ -77,6 +77,20 @@ test('section results retain useful anchors without repeating the parent documen
   assert.deepEqual(links.map(node => node.href), ['/posts/inflation/', '/posts/inflation/#method', '/posts/inflation/#sources']);
 });
 
+test('article results replace a repeated header with the description and two useful links', async () => {
+  const page = documentResult('/posts/identite/', 'Identité', {
+    meta: { title: 'Identité', description: 'Un code bloqué <b>et la suite</b>' },
+    plain_excerpt: 'Analyse Identité Auteur Publication',
+    sub_results: ['analyse-complete', 'first', 'second', 'third'].map(id => documentResult('/posts/identite/#' + id, id)),
+  });
+  const app = await harness({ search: async () => response(page, documentResult('/posts/pin/', 'PIN')) });
+  await app.submit('identité');
+  const nodes = walk(app.results);
+  assert.deepEqual(nodes.filter(n => n.tagName === 'A').map(n => n.textContent), ['Identité', 'first', 'second', 'PIN']);
+  assert.deepEqual(nodes.filter(n => n.className === 'pagefind-ui__result-excerpt').map(n => n.textContent),
+    ['Un code bloqué <b>et la suite</b>', 'A sourced analysis.']);
+});
+
 async function harness({ url = 'https://l0g.fr/recherche/', lang = 'fr', search, filters, moduleError } = {}) {
   const container = new Element('div');
   container.className = 'pf-search';

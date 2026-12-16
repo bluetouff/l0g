@@ -38,7 +38,7 @@ quickTake:
 
 L’alternative existe. Elle commence par une attente.
 
-Pour acheter une formation avec son compte personnel de formation, l’utilisateur peut s’authentifier avec FranceConnect+ au moyen de l’Identité Numérique La Poste ou d’une identité numérique certifiée France Identité. Mon Compte Formation prévoit également un parcours pour les personnes qui ne remplissent pas les conditions d’accès à ces deux solutions.
+Pour acheter une formation avec son compte personnel de formation, l’utilisateur peut s’authentifier avec FranceConnect+ au moyen de l’Identité Numérique La Poste ou d’une identité numérique certifiée France Identité. Mon Compte Formation prévoit également un parcours pour les personnes qui ne remplissent pas les conditions d’accès à ces deux solutions. Pour les titulaires d’une identité déjà certifiée, [un code France Identité bloqué ou un téléphone perdu](/posts/votre-identite-dans-un-telephone-5-le-jour-ou-votre-identite-ne-repond-plus/#six-incidents-six-parcours-de-sortie) peut retarder l’inscription à l’approche de la date limite.
 
 La page officielle est explicite : le contrôle manuel d’identité nécessite [un temps de traitement d’environ quatre semaines](https://www.moncompteformation.gouv.fr/espace-public/je-ne-remplis-pas-les-conditions-pour-utiliser-franceconnect). L’utilisateur doit d’abord créer et activer son compte, puis lancer une vérification en ligne. Il doit disposer d’une adresse postale exacte, car une lettre recommandée peut être utilisée pour vérifier son identité.
 
@@ -291,7 +291,6 @@ Ils ne doivent pas davantage être présentés comme la mesure certaine des appl
 <text x="30" y="502" fill="#f5f6f8" font-size="9.5">• Ce n’est pas un audit daté d’août 2026.</text>
 <text x="30" y="523" fill="#f5f6f8" font-size="9.5">• La préproduction pouvait différer du public.</text>
 <text x="30" y="544" fill="#aeb4bf" font-size="9">La page consultée n’affiche pas de nouveau score mobile.</text>
-
 <text x="18" y="584" fill="#6f7580" font-size="8.5">Source : déclaration d’accessibilité France Identité.</text>
 <text x="18" y="600" fill="#6f7580" font-size="8.5">Consultation : 28 août 2026.</text>
 </svg>

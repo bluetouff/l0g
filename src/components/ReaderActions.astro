@@ -1,10 +1,11 @@
 ---
 import ReaderActionIcon from './ReaderActionIcon.astro';
-interface Props { path: string; title: string; lang?: 'fr'|'en'; }
-const { path,title,lang='fr' }=Astro.props;
+interface Props { path: string; title: string; date: Date; lang?: 'fr'|'en'; }
+const { path,title,date,lang='fr' }=Astro.props;
+const revision = date.toLocaleDateString('sv-SE', { timeZone: 'Europe/Paris' });
 const en=lang==='en';
 ---
-<div class="reader-actions" data-reader-actions data-reader-path={path} data-reader-title={title} data-lang={lang} data-pagefind-ignore hidden>
+<div class="reader-actions" data-reader-actions data-reader-path={path} data-reader-title={title} data-reader-date={revision} data-lang={lang} data-pagefind-ignore hidden>
   <button type="button" class="at-action reader-action" data-focus-toggle aria-pressed="false"><ReaderActionIcon name="focus" /><span data-focus-label>{en?'Focus reading':'Lecture immersive'}</span></button>
   <button type="button" class="at-action reader-action" data-reader-toggle aria-pressed="false"><ReaderActionIcon name="read" /><span data-reader-label>{en?'Mark as read':'Marquer comme lu'}</span></button>
   <span role="status" data-reader-status></span>
