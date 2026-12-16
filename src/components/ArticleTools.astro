@@ -22,7 +22,11 @@ const en = lang === 'en';
   </button>
   <button type="button" class="at-action reader-action" data-article-print><ReaderActionIcon name="print" /><span>{en ? 'Print / PDF' : 'Imprimer / PDF'}</span></button>
   <button type="button" class="at-action reader-action" data-article-index aria-haspopup="dialog" hidden><ReaderActionIcon name="figures" /><span>{en ? 'Figures' : 'Graphiques'}</span></button>
-  <p class="at-status" id="article-copy-status" role="status" aria-live="polite" data-article-status></p>
+  <p class="at-status" id="article-copy-status" role="status" aria-live="polite" data-article-status
+    data-empty={en ? 'Select a passage in the analysis, then copy it with its title and section link.' : 'Sélectionnez un passage dans l’analyse, puis copiez-le avec son titre et le lien vers sa section.'}
+    data-copied={en ? 'Excerpt, title and section link copied.' : 'Extrait, titre et lien vers la section copiés.'}
+    data-manual={en ? 'Automatic copying is unavailable. Copy the selected text below.' : 'La copie automatique est indisponible. Copiez le texte sélectionné ci-dessous.'}
+  ></p>
   <textarea class="at-copy-fallback" data-article-fallback readonly hidden aria-label={en ? 'Excerpt with its source link' : 'Extrait et lien vers son analyse'}></textarea>
   <button type="button" class="at-action at-selection" data-article-copy data-article-selection hidden>
     {en ? 'Copy selected excerpt' : 'Copier l’extrait sélectionné'}

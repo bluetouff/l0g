@@ -1,6 +1,9 @@
 /** Short orientation labels for existing controls and outputs. No scenario values. */
 export interface ToolPreview { fr: [string, string, string]; en: [string, string, string]; }
 export const toolPreviews: Record<string, ToolPreview> = {
+  'angle-mort-gaz': {fr:['Remplissage des stocks','Besoin du jour','Marge ou déficit en GWh/j'],en:['Storage fill level','Daily requirement','Spare capacity or shortfall']},
+  'angle-mort-yen': {fr:['Cours du yen en dollars','Effet de levier','Rendement des fonds propres'],en:['Dollar value of the yen','Leverage','Return on equity']},
+  'angle-mort-ia': {fr:['Délai de paiement','Jour observé','Montant restant à encaisser'],en:['Payment terms','Day selected','Amount outstanding']},
   'aluminium-scrap': {fr:['Déchets triés','Capacité et commandes','Métal récupéré'],en:['Sorted scrap','Capacity and orders','Metal recovered']},
   'cocoa-financing': {fr:['Coût du lot','Crédit et délai de paiement','Marge et financement manquant'],en:['Cost of the cocoa','Credit and payment terms','Profit and funding gap']},
   'car-depreciation': {fr:['Prix d’achat','Revente et durée','Décote mensuelle'],en:['Purchase price','Resale value and lease term','Monthly depreciation']},

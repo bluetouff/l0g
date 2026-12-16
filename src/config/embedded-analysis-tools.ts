@@ -1,8 +1,87 @@
 import type { AnalysisTool } from './analysis-tools.ts';
 
-// These tools live inside their investigations. The catalogue points to existing
-// component anchors and keeps their scenario assumptions in the source article.
+// The catalogue links to each tool inside its analysis or guide, where readers
+// can find the full assumptions and sources.
 export const embeddedAnalysisTools: AnalysisTool[] = [
+  {
+    "id": "angle-mort-gaz",
+    "status": "active",
+    "category": "economics",
+    "updatedAt": "2026-12-16",
+    "placement": "article",
+    "embeddedComponent": "GasExperiment",
+    "fr": {
+      "title": "L’angle mort 01 · Le gaz en stock",
+      "eyebrow": "énergie · soutirage",
+      "question": "Peut-on sortir assez de gaz des réserves en une journée ?",
+      "description": "Imaginez une même commande de gaz en Belgique et au Danemark. Les débits maximaux publiés par l’ACER permettent de tester trois niveaux de remplissage des stocks.",
+      "href": "/posts/gaz-europe-capacite-soutirage/#angle-mort-gaz",
+      "articleHref": "/posts/gaz-europe-capacite-soutirage/",
+      "articleLabel": "Lire l’analyse sur les stocks de gaz"
+    },
+    "en": {
+      "title": "Blind spot 01 · Gas in storage",
+      "eyebrow": "energy · gas withdrawals",
+      "question": "Can storage sites release enough gas to meet a day’s demand?",
+      "description": "Set a hypothetical target for one day. Use ACER’s figures to see how much gas Belgium and Denmark can draw from storage at three different fill levels.",
+      "href": "/en/analysis/europe-gas-storage-withdrawal-capacity/#angle-mort-gaz",
+      "articleHref": "/en/analysis/europe-gas-storage-withdrawal-capacity/",
+      "articleLabel": "Read the analysis of gas storage"
+    }
+  },
+  {
+    "id": "angle-mort-yen",
+    "status": "active",
+    "category": "markets",
+    "updatedAt": "2026-12-16",
+    "placement": "guide",
+    "embeddedComponent": "YenExperiment",
+    "artwork": "/illustrations/news/bessent-yen-treasuries-v1.jpg",
+    "fr": {
+      "title": "L’angle mort 02 · Le carry trade en yens",
+      "eyebrow": "taux et change",
+      "question": "Quelle hausse du yen efface un an de portage ?",
+      "description": "Dans cet exemple fictif, un investisseur emprunte en yens et place la somme en dollars. Faites varier le cours du yen et le levier pour mesurer le gain ou la perte sur ses fonds propres.",
+      "href": "/guides/lire-le-carry-trade/#angle-mort-yen",
+      "articleHref": "/guides/lire-le-carry-trade/",
+      "articleLabel": "Lire le guide du carry trade"
+    },
+    "en": {
+      "title": "Blind spot 02 · The yen carry trade",
+      "eyebrow": "interest rates and currencies",
+      "question": "How far would the yen have to rise to wipe out a year’s carry?",
+      "description": "A hypothetical investor borrows yen and invests the proceeds in dollars for a year. Vary the exchange rate and leverage to see how much the investor gains or loses on their own capital.",
+      "href": "/en/guides/read-the-carry-trade/#angle-mort-yen",
+      "articleHref": "/en/guides/read-the-carry-trade/",
+      "articleLabel": "Read the carry trade guide"
+    }
+  },
+  {
+    "id": "angle-mort-ia",
+    "status": "active",
+    "category": "markets",
+    "updatedAt": "2026-12-16",
+    "placement": "article",
+    "embeddedComponent": "CreditExperiment",
+    "fr": {
+      "title": "L’angle mort 03 · Des puces vendues à crédit",
+      "eyebrow": "financement de l’IA",
+      "question": "Combien le client doit-il encore au fournisseur après la dernière livraison ?",
+      "description": "Un fabricant fictif expédie douze lots de puces à trente jours d’intervalle. Il facture un million de dollars par lot. Choisissez un délai de paiement et suivez les encaissements au fil des jours.",
+      "href": "/posts/nvidia-credit-oracle-amazon/#angle-mort-ia",
+      "articleHref": "/posts/nvidia-credit-oracle-amazon/",
+      "articleLabel": "Lire l’analyse sur le crédit fournisseur"
+    },
+    "en": {
+      "title": "Blind spot 03 · Selling chips on credit",
+      "eyebrow": "AI financing",
+      "question": "How much does the buyer still owe after the last shipment?",
+      "description": "A fictional chipmaker sends 12 shipments 30 days apart and bills $1 million for each. Set the payment terms and track how much cash comes in day by day.",
+      "href": "/en/analysis/nvidia-oracle-amazon-payment-terms/#angle-mort-ia",
+      "articleHref": "/en/analysis/nvidia-oracle-amazon-payment-terms/",
+      "articleLabel": "Read the analysis of supplier credit"
+    }
+  },
   {
     "id": "airfare-bots-article",
     "status": "active",

@@ -43,7 +43,7 @@ const groups = [
         <header class="tools-section-head"><h2 id={`tools-title-${group.id}`}>{group.title}</h2><p>{group.description}</p></header>
         <div class="tools-grid" data-tool-list>
           {group.tools.map((tool, index) => (
-            <AnalysisToolCard tool={tool} lang={language} index={index} image={artwork.get(tool[language].articleHref)} />
+            <AnalysisToolCard tool={tool} lang={language} index={index} image={tool.artwork ?? artwork.get(tool[language].articleHref)} />
           ))}
         </div>
       </section>
@@ -53,7 +53,7 @@ const groups = [
 </div>
 <aside class="tools-contract" data-pagefind-ignore>
   <h2>{fr ? 'Lire un résultat avec ses hypothèses' : 'Making sense of the results'}</h2>
-  <p>{fr ? 'Les calculs s’effectuent dans votre navigateur. Les données observées restent distinctes des paramètres illustratifs. La portée de chaque scénario dépend des unités, des formules et du périmètre exposés dans l’outil. Retrouvez l’enquête associée pour replacer le calcul dans son contexte.' : 'Calculations run in your browser. Check which figures come from published data and which are examples. Before comparing two scenarios, make sure the units and time periods match. The formulas show how your assumptions affect the result.'}</p>
+  <p>{fr ? 'Les calculs s’effectuent dans votre navigateur. Les données observées restent distinctes des paramètres illustratifs. La portée de chaque scénario dépend des unités, des formules et du périmètre exposés dans l’outil. L’analyse ou le guide associé replace le calcul dans son contexte.' : 'Calculations run in your browser. Check which figures come from published data and which are examples. Before comparing two scenarios, make sure the units and time periods match. The formulas show how your assumptions affect the result.'}</p>
 </aside>
 
 <script>

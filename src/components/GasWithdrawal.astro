@@ -1,15 +1,11 @@
 ---
-interface Props { english?: boolean; inArticle?: boolean }
-const { english = false, inArticle = false } = Astro.props;
+import { GAS } from '../lib/angle-mort.mjs';
+interface Props { english?: boolean }
+const { english = false } = Astro.props;
 const t = (fr: string, en: string) => english ? en : fr;
 const article = t('/posts/gaz-europe-capacite-soutirage/', '/en/analysis/europe-gas-storage-withdrawal-capacity/');
-const source = inArticle ? '#source-S06' : article + '#source-S06';
-// ACER, AEGIS 1320, figure 8. National maximum withdrawal capacity in GWh/day.
-const readings = [
-  { fill: 80, be: 169.66, dk: 156 },
-  { fill: 60, be: 169.66, dk: 156 },
-  { fill: 30, be: 33.93, dk: 156 },
-];
+const source = article + '#source-S06';
+const readings = ([80, 60, 30] as const).map(fill => ({ fill, be: GAS.BE[fill], dk: GAS.DK[fill] }));
 const max = Math.max(...readings.flatMap(({ be, dk }) => [be, dk]));
 const format = new Intl.NumberFormat(t('fr-FR', 'en-GB'));
 ---

@@ -6,6 +6,11 @@ const { tool, lang = 'fr', index, image } = Astro.props;
 const copy = tool[lang];
 const isFr = lang === 'fr';
 const preview = toolPreviews[tool.id]?.[lang];
+const placement = {
+  article: isFr ? 'Dans l’analyse' : 'Inside the analysis',
+  guide: isFr ? 'Dans le guide' : 'Inside the guide',
+  standalone: isFr ? 'Outil autonome' : 'Standalone tool',
+}[tool.placement ?? 'standalone'];
 ---
 
 <article class="analysis-tool-card" data-tool={tool.id} data-filter-card>
@@ -25,7 +30,7 @@ const preview = toolPreviews[tool.id]?.[lang];
     <div class="tool-sheet">
       {image && <img src={image} alt="" width="1200" height="630" loading="lazy" decoding="async" />}
       <div class="tool-copy">
-        <p class="analysis-tool-kind">{copy.eyebrow}<span>{tool.placement === 'article' ? (isFr ? 'Dans l’analyse' : 'Inside the analysis') : (isFr ? 'Outil autonome' : 'Standalone tool')}</span></p>
+        <p class="analysis-tool-kind">{copy.eyebrow}<span>{placement}</span></p>
         <p class="tool-panel-title">{copy.title}</p>
         <p class="analysis-tool-description">{copy.description}</p>
         {preview && <div class="tool-preview" aria-label={isFr ? 'Aperçu du parcours dans l’outil' : 'Preview of the tool workflow'}>
@@ -35,7 +40,7 @@ const preview = toolPreviews[tool.id]?.[lang];
         </div>}
         <footer>
           <a class="analysis-tool-open" href={copy.href}>{isFr ? 'Explorer l’outil' : 'Explore the tool'}<span aria-hidden="true">↗</span></a>
-          <a class="analysis-tool-article" href={copy.articleHref}>{isFr ? 'L’enquête et ses sources' : 'The investigation and sources'}<span aria-hidden="true">→</span></a>
+          <a class="analysis-tool-article" href={copy.articleHref}>{tool.placement === 'guide' ? copy.articleLabel : (isFr ? 'L’enquête et ses sources' : 'The investigation and sources')}<span aria-hidden="true">→</span></a>
         </footer>
       </div>
     </div>

@@ -71,6 +71,7 @@ async function runChecks(group) {
       nodeCheck('publication suites', ['--test', `--test-concurrency=${testWorkers}`, ...publicationSuites]),
       ...verificationScripts.map(npmCheck),
       nodeCheck('signal reading links', ['--experimental-strip-types', '--test', 'scripts/signal-reading.test.mjs']),
+      nodeCheck('angle mort', ['--test', 'scripts/angle-mort.test.mjs', 'scripts/angle-mort-rendered.test.mjs']),
       nodeCheck('article OG', ['scripts/audit-article-social.mjs']),
       nodeCheck('guide OG', ['scripts/audit-guide-social.mjs']),
       nodeCheck('English social metadata', ['scripts/audit-english-social.mjs']),

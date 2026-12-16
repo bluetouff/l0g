@@ -1,0 +1,65 @@
+---
+import AngleMort from './AngleMort.astro';
+import { GAS } from '../lib/angle-mort.mjs';
+import { experimentView } from '../lib/angle-mort-view.mjs';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const levels = [80, 60, 30] as const;
+const countries = [['BE', fr ? 'Belgique' : 'Belgium'], ['DK', fr ? 'Danemark' : 'Denmark']] as const;
+const values: [number, number] = [30, 100];
+const { text, styles, tone } = experimentView('gaz', lang, ...values);
+const fmt = new Intl.NumberFormat(fr ? 'fr-FR' : 'en-GB', { minimumFractionDigits: 2 });
+---
+<AngleMort lang={lang} id="angle-mort-gaz" number="01" {values} {text} {styles}
+  question={fr ? 'Combien de gaz peut sortir en 24 heures ?' : 'How much gas can leave storage in 24 hours?'}
+  first={fr ? 'Remplissage des stockages' : 'Storage fill level'}
+  choices={levels}
+  second={fr ? 'Retrait fictif en 24 h' : 'Requested in 24 hours'}
+  sliders={[null, { min: 10, max: 180, step: 1 }]}
+  method={fr ? 'Les six débits de l’ACER' : 'All six ACER figures'}>
+  <svg slot="symbol" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" viewBox="0 0 162 78" role="img" aria-label={fr ? 'Vanne et manomètre sur une conduite de gaz' : 'Valve and pressure gauge on a gas pipeline'} fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round">
+   <path d="M3 53H158M3 67H158" stroke-width="1.3"/>
+   <path d="M7 56H155M7 64H155" opacity=".38"/>
+   <path d="M24 50H30V70H24ZM41 50H47V70H41ZM120 50H126V70H120ZM135 50H141V70H135Z" fill="var(--color-surface)"/>
+   <path d="M29 52H41M29 68H41M126 52H135M126 68H135M34 54V66M37 54V66M130 54V66"/>
+   <path d="M54 49L72 60L54 71ZM90 49L72 60L90 71Z" stroke="var(--color-signal)" fill="var(--color-surface)" stroke-width="1.6"/>
+   <path d="M72 59V42M70 42V32H74V42M62 43H82L78 48H66ZM66 39H78V42H66Z" fill="var(--color-surface)"/>
+   <circle cx="72" cy="19" r="15" fill="var(--color-surface)"/><circle cx="72" cy="19" r="12" opacity=".6"/>
+   <path d="M63 19H65M66 12L67 14M72 10V12M78 12L77 14M79 19H81"/>
+   <path d="M72 19L80 15" stroke="var(--color-accent)" stroke-width="1.7"/><circle cx="72" cy="19" r="1.7" fill="var(--color-accent)" stroke="none"/>
+   <path d="M100 60H111L107 57M111 60L107 63M8 60H19L15 57M19 60L15 63M145 60H156L152 57M156 60L152 63" stroke="var(--color-signal)" stroke-width="1.4"/>
+  </svg>
+  <Fragment slot="intro">{fr
+    ? 'Un fournisseur veut retirer la même quantité de gaz dans chaque pays. Les installations peuvent-elles suivre ?'
+    : 'A supplier wants to withdraw the same volume in each country. Can the facilities deliver it in a day?'}</Fragment>
+  <div class="am-key">
+    <span>{fr ? 'Débit maximal · GWh/j' : 'Maximum rate · GWh/day'}</span>
+    <span class="am-marker">{fr ? 'Demande' : 'Request'}</span>
+  </div>
+  {countries.map(([iso, name]) => (
+    <div class="am-country" data-am-tone={iso} data-tone={tone[iso]}>
+      <div class="am-row">
+        <span>{name}</span>
+        <span class="am-value" data-am-text={iso}>{text[iso]}</span>
+        <span class="am-balance" data-am-text={iso + 'Gap'}>{text[iso + 'Gap']}</span>
+      </div>
+      <div class="am-track" aria-hidden="true"><span></span></div>
+    </div>
+  ))}
+  <div class="am-axis" aria-hidden="true"><span>0</span><span>60</span><span>120</span><span>180</span></div>
+  <Fragment slot="method">
+    <table>
+      <caption>{fr ? 'Débit maximal théorique par pays, en GWh/j' : 'Theoretical national maximum in GWh/day'}</caption>
+      <thead><tr><th scope="col">{fr ? 'Pays' : 'Country'}</th>{levels.map(level => <th scope="col">{level}{fr ? ' %' : '%'}</th>)}</tr></thead>
+      <tbody>{countries.map(([iso, name]) => (
+        <tr><th scope="row">{name}</th>{levels.map(level => <td>{fmt.format(GAS[iso][level])}</td>)}</tr>
+      ))}</tbody>
+    </table>
+    <p>{fr
+      ? 'Sur une journée, on compare le retrait demandé à la capacité nationale de soutirage. Un fournisseur peut avoir réservé un débit inférieur. Les importations et la consommation du pays restent hors du calcul.'
+      : 'The request is compared with national withdrawal capacity over one day. The supplier may have booked less capacity. The calculation excludes imports and national demand.'}</p>
+    <p>{fr ? 'ACER, figure 8 du 19 octobre 2026. Courbes ENTSOG de l’hiver 2025-2026 et données AGSI.' : 'ACER, Figure 8, 19 October 2026. ENTSOG winter 2025–26 curves and AGSI data.'} <a href="#source-S06">[S06]</a></p>
+  </Fragment>
+</AngleMort>

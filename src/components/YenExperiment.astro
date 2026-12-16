@@ -1,0 +1,50 @@
+---
+import AngleMort from './AngleMort.astro';
+import { experimentView } from '../lib/angle-mort-view.mjs';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const values: [number, number] = [5, 10];
+const { text, styles, tone } = experimentView('yen', lang, ...values);
+---
+<AngleMort lang={lang} id="angle-mort-yen" number="02" {values} {text} {styles}
+  question={fr ? 'Quelle hausse du yen efface le gain de taux ?' : 'How far can the yen rise before the carry disappears?'}
+  first={fr ? 'Variation du yen en dollars' : 'Change in the yen’s dollar value'}
+  second={fr ? 'Levier' : 'Leverage'}
+  sliders={[{ min: -10, max: 10, step: 0.1 }, { min: 1, max: 20, step: 1 }]}
+  method={fr ? 'Calcul et hypothèses' : 'How the trade works'}>
+  <svg slot="symbol" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" viewBox="0 0 162 78" role="img" aria-label={fr ? 'Conversion des yens en dollars, puis rachat des yens' : 'Selling yen for dollars and buying the yen back'} fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="32" cy="39" r="26"/><circle cx="32" cy="39" r="22" opacity=".45"/>
+    <circle cx="130" cy="39" r="26"/><circle cx="130" cy="39" r="22" opacity=".45"/>
+    <path d="M22 26L32 40L42 26M32 40V52M24 39H40M24 45H40" stroke="var(--color-accent)" stroke-width="2"/>
+    <path d="M138 31C136 26 122 26 122 33C122 41 138 37 138 45C138 52 124 52 122 47M130 24V54" stroke="var(--color-signal)" stroke-width="2"/>
+    <path d="M48 13Q81 -4 114 13L106 14M114 13L111 6M114 65Q81 82 48 65L56 64M48 65L51 72"/>
+    <path d="M65 34H97L92 30M97 34L92 38M97 44H65L70 40M65 44L70 48" stroke="var(--color-signal)" stroke-width="1.5"/>
+  </svg>
+  <Fragment slot="intro">{fr
+    ? 'Dans cet exemple, vous empruntez en yens l’équivalent de 100 dollars à 1 % et placez les dollars à 4 % pendant un an. À l’échéance, vous avez 104 dollars pour racheter les yens.'
+    : 'You borrow the yen equivalent of $100 at 1% and invest the dollars at 4% for a year. At maturity you have $104 to buy back the yen.'}</Fragment>
+  <div class="am-totals" data-am-tone="position" data-tone={tone.position}>
+    <div>{fr ? 'À rembourser' : 'Loan repayment'}<span data-am-text="repayment">{text.repayment}</span></div>
+    <div>{fr ? 'Résultat' : 'Profit or loss'}<span class="am-balance" data-am-text="profit">{text.profit}</span></div>
+    <div>{fr ? 'Fonds propres' : 'Capital allocated'}<span data-am-text="equity">{text.equity}</span></div>
+  </div>
+  <div class="am-position" data-am-tone="position" data-tone={tone.position}>
+    <div class="am-row">
+      <span>{fr ? 'Rendement sur fonds propres' : 'Return on capital'}</span>
+      <span class="am-value am-balance" data-am-text="returnPct">{text.returnPct}</span>
+    </div>
+    <div class="am-track" aria-hidden="true"><span></span></div>
+    <div class="am-axis" aria-hidden="true"><span>{fr ? '−150 %' : '−150%'}</span><span>0</span><span>{fr ? '+150 %' : '+150%'}</span><span>{fr ? '+300 %' : '+300%'}</span></div>
+  </div>
+  <div class="am-footnote">{fr ? 'À environ ' : 'At about '}<span data-am-text="breakEven">{text.breakEven}</span>{fr ? ', la hausse du yen absorbe les trois dollars de portage.' : ', the rise in the yen wipes out the $3 carry.'}</div>
+  <Fragment slot="method">
+    <p>{fr
+      ? 'À change constant, la dette atteint 101 dollars. Multipliez 101 par la nouvelle valeur en dollars d’un yen divisée par sa valeur initiale. La différence entre 104 dollars et ce remboursement donne le résultat. Le seuil exact de hausse est de 3/101.'
+      : 'At an unchanged exchange rate, the debt comes to $101. Multiply $101 by the new dollar value of one yen divided by its starting value. Subtract the repayment from $104 to get the profit or loss. The break-even increase is exactly 3/101.'}</p>
+    <p>{fr
+      ? 'Le prêt reste fixe. Les fonds propres affectés à l’opération valent 100 dollars divisés par le levier. Le rendement rapporte le résultat à cette mise avant arrondi. La perte peut la dépasser. Cet exemple fictif écarte les frais, la fiscalité, la couverture de change et les appels de marge.'
+      : 'The loan stays fixed. Capital allocated equals $100 divided by leverage. The return is profit or loss divided by that capital, before rounding. Losses can exceed the initial capital. This hypothetical trade excludes fees, taxes, hedging and margin calls.'}</p>
+  </Fragment>
+</AngleMort>

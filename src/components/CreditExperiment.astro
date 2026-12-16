@@ -1,0 +1,55 @@
+---
+import AngleMort from './AngleMort.astro';
+import { CREDIT_TERMS } from '../lib/angle-mort.mjs';
+import { experimentView } from '../lib/angle-mort-view.mjs';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const values: [number, number] = [364, 365];
+const { text, styles, tone } = experimentView('ia', lang, ...values);
+---
+<AngleMort lang={lang} id="angle-mort-ia" number="03" {values} {text} {styles}
+  question={fr ? 'Douze livraisons de puces. Combien de factures réglées ?' : 'Twelve chip deliveries. How many invoices have been paid?'}
+  first={fr ? 'Délai de paiement en jours' : 'Payment terms in days'}
+  choices={CREDIT_TERMS}
+  second={fr ? 'Jour observé' : 'As of'}
+  sliders={[null, { min: 0, max: 694, step: 1 }]}
+  method={fr ? 'Échéancier et sources' : 'Schedule and sources'}>
+  <svg slot="symbol" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto" viewBox="0 0 162 78" role="img" aria-label={fr ? 'Puce et horloge symbolisant le délai de paiement' : 'A chip and a clock representing the payment delay'} fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M25 14H73V62H25ZM30 19H68V57H30ZM35 24H63V52H35Z"/>
+    <path d="M35 14V5M42 14V5M49 14V5M56 14V5M63 14V5M35 62V71M42 62V71M49 62V71M56 62V71M63 62V71M25 24H16M25 31H16M25 38H16M25 45H16M25 52H16"/>
+    <path d="M40 29H49V47H40ZM53 29H58V36H53ZM53 40H58V47H53ZM73 24H85L96 13H108M73 31H89L100 20H108M73 38H101M73 45H89L100 56H108M73 52H85L96 63H108" stroke="var(--color-signal)" stroke-width="1.5"/>
+    <circle cx="128" cy="38" r="22"/><circle cx="128" cy="38" r="18" opacity=".45"/>
+    <path d="M128 22V25M128 51V54M112 38H115M141 38H144"/>
+    <path d="M128 28V38L137 44" stroke="var(--color-accent)" stroke-width="2"/>
+  </svg>
+  <Fragment slot="intro">{fr
+    ? 'Un fournisseur fictif de puces pour l’IA livre et facture un million de dollars américains tous les 30 jours, de J0 à J330. Le client paie chaque facture à l’échéance.'
+    : 'A hypothetical AI chip supplier delivers and invoices $1 million every 30 days from day 0 to day 330. The buyer pays each invoice in full on its due date.'}</Fragment>
+  <div class="am-totals">
+    <div>{fr ? 'Facturé' : 'Billed'}<span data-am-text="billed">{text.billed}</span></div>
+    <div data-tone="gain">{fr ? 'Encaissé' : 'Collected'}<span class="am-balance" data-am-text="received">{text.received}</span></div>
+    <div data-tone="loss">{fr ? 'À recevoir' : 'Outstanding'}<span class="am-balance" data-am-text="outstanding">{text.outstanding}</span></div>
+  </div>
+  <div class="am-lots" aria-hidden="true">
+    {Array.from({ length: 12 }, (_, i) => <span data-am-tone={'lot' + i} data-tone={tone['lot' + i]}>{i + 1}</span>)}
+  </div>
+  <div class="am-legend" aria-hidden="true">
+    <span data-tone="paid">{fr ? 'Réglée' : 'Paid'}</span>
+    <span data-tone="pending">{fr ? 'À régler' : 'Unpaid'}</span>
+    <span data-tone="future">{fr ? 'À émettre' : 'Not yet issued'}</span>
+  </div>
+  <div class="am-footnote" data-am-text="next">{text.next}</div>
+  <Fragment slot="method">
+    <p>{fr
+      ? 'Les cases suivent l’ordre des livraisons. À 0 jour, le client paie comptant. À 364 jours, il règle la première facture à J364 et la douzième à J694. Le solde à recevoir correspond au montant facturé moins les encaissements, sans intérêts ni impayés.'
+      : 'The boxes follow the delivery order. A zero-day term means payment on delivery. With 364-day terms, the first payment falls on day 364 and the last on day 694. Outstanding invoices equal billings less cash collected. The model assumes no interest or defaults.'}</p>
+    <p>{fr
+      ? 'Nvidia décrit ses délais de paiement et ses règles de comptabilisation des ventes dans ses rapports financiers.'
+      : 'Nvidia describes payment terms and revenue recognition in its filings.'} <a href="#source-S11">[S11]</a> <a href="#source-S12">[S12]</a></p>
+    <p>{fr
+      ? 'Le scénario de 364 jours reprend un délai évoqué par le Financial Times au sujet d’Amazon. Reuters n’a pas pu le confirmer. Les montants et le rythme des livraisons sont fictifs.'
+      : 'The 364-day option uses a term the Financial Times reported for Amazon. Reuters could not independently confirm the report. The amounts and delivery schedule are fictional.'} <a href="#source-S01">[S01]</a></p>
+  </Fragment>
+</AngleMort>

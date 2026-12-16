@@ -1,4 +1,5 @@
 ---
+import { analysisTools } from '../config/analysis-tools.ts';
 import { glossaryEntryBySlug } from '../config/glossary.ts';
 import { glossaryEntriesEn } from '../config/glossary-atlas-en.ts';
 
@@ -9,6 +10,8 @@ interface Props {
 }
 const { lang, guideId, headings } = Astro.props;
 const en = lang === 'en';
+// Both locales pass the French source guide ID.
+const tool = analysisTools.find(item => item.placement === 'guide' && item.fr.articleHref === `/guides/${guideId}/`)?.[lang].href;
 const sections = headings.filter(heading => heading.depth === 2 && heading.slug);
 const fed = guideId === 'lire-h41-bilan-fed';
 const term = en
@@ -52,6 +55,7 @@ const steps = en ? [
     </div>
   </section>
 )}
+{tool && <a class="guide-tool" href={tool} data-pagefind-ignore>{en ? 'Test the assumptions' : 'Tester les hypothèses'} ↗</a>}
 {sections.length > 0 && (
   <details class="contents" data-pagefind-ignore>
     <summary>{en ? 'In this guide' : 'Sommaire du guide'} · {sections.length} sections</summary>
@@ -65,6 +69,8 @@ const steps = en ? [
 )}
 
 <style>
+  .guide-tool { display: inline-flex; align-items: center; min-height: 44px; margin-block: .75rem; padding: .6rem 1rem; border: 1px solid var(--color-line-strong); border-radius: var(--radius-control); color: var(--color-signal); font: .85rem var(--font-read); }
+  .guide-tool:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 4px; }
   .guide-practice { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.55rem; margin-block:1.5rem; }
   .guide-example { background:var(--color-surface); border:1px solid var(--color-line-strong); border-radius:.6rem; padding:1.1rem; }
   h2 { margin:.6rem 0; font:550 1.18rem/1.35 var(--font-mono); color:var(--color-bright); letter-spacing:-.03em; }

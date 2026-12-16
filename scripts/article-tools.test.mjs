@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { articleToolUrl, articleReferenceId, articleExcerpt } from '../src/lib/article-tools.ts';
+import { articleToolUrl, articleReferenceId, articleReferenceText, articleExcerpt } from '../src/lib/article-tools.ts';
 import { figureReference, exportableNode } from '../src/lib/figure-citation.ts';
 
 const page = 'https://l0g.fr/posts/example/';
@@ -57,4 +57,24 @@ test('empty or oversized selections fail without silent truncation', () => {
   assert.equal(articleExcerpt('   ', 'Title', page, ''), null);
   assert.equal(articleExcerpt('x'.repeat(12001), 'Title', page, ''), null);
   assert.equal(articleExcerpt('text', 'Title', 'javascript:alert(1)', ''), null);
+});
+
+test('citation previews keep MDX fields and closed disclosure paragraphs separate', () => {
+  const card = {
+    querySelector: selector => selector === ':scope > .source-meta',
+    childNodes: [
+      { textContent: 'S06 · ACER · 2026-12-12' },
+      { textContent: '  Maximum daily withdrawals  ' },
+      { textContent: '  ' },
+      { nodeName: 'DETAILS', childNodes: [
+        { textContent: 'Passages and scope' },
+        { textContent: 'Figure 8.\n  Belgium and Denmark.' },
+        { textContent: 'Capacities in GWh/day.' },
+      ] },
+    ],
+  };
+  assert.equal(articleReferenceText(card),
+    'S06 · ACER · 2026-12-12\n\nMaximum daily withdrawals\n\nPassages and scope\nFigure 8. Belgium and Denmark.\nCapacities in GWh/day.');
+  const legacy = { querySelector: () => null, textContent: '  Older  source\nwith inline markup. ' };
+  assert.equal(articleReferenceText(legacy), 'Older source with inline markup.');
 });

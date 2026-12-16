@@ -1,0 +1,99 @@
+---
+import '../styles/angle-mort.css';
+
+type Range = { min: number; max: number; step: number };
+interface Props {
+  lang: 'fr' | 'en';
+  id: 'angle-mort-gaz' | 'angle-mort-yen' | 'angle-mort-ia';
+  number: string;
+  question: string;
+  first: string;
+  second: string;
+  values: [number, number];
+  choices?: readonly number[];
+  sliders: [Range | null, Range];
+  method: string;
+  text: Record<string, string>;
+  styles: Record<string, string>;
+}
+const { lang, id, number, question, first, second, values, choices, sliders, method, text, styles } = Astro.props;
+const fr = lang === 'fr';
+const kind = id.slice('angle-mort-'.length);
+const style = Object.entries(styles).map(([key, value]) => `--am-${key}:${value}`).join(';');
+---
+<section class="angle-mort" id={id} data-experiment={kind} lang={lang} aria-labelledby={id + '-question'} data-pagefind-ignore style={style}>
+  <div class="am-head">
+    <div>
+      <div class="am-label"><span class="am-logo">l<b>0</b>g</span> {fr ? 'L’angle mort' : 'Blind spot'} <span>/ {number}</span></div>
+      <h3 id={id + '-question'}>{question}</h3>
+    </div>
+    <div class="am-symbol"><slot name="symbol" /></div>
+  </div>
+  <div class="am-intro"><slot name="intro" /></div>
+  <div class="am-controls">
+    {[first, second].map((label, index) => {
+      const key = index ? 'second' : 'first';
+      const control = id + '-' + key;
+      const range = sliders[index];
+      return range ? (
+        <div class="am-field">
+          <label for={control}>{label} <span data-am-text={key}>{text[key]}</span></label>
+          <input hidden type="range" id={control} name={key} {...range} value={values[index]} aria-valuetext={text[key]} />
+        </div>
+      ) : (
+        <div class="am-field">
+          <div class="am-name" id={control}>{label} <span data-am-text={key}>{text[key]}</span></div>
+          <div class="am-options" role="radiogroup" aria-labelledby={control} hidden>
+            {choices?.map(choice => (
+              <label>
+                <input type="radio" name={control} value={choice} checked={choice === values[index]} />
+                <span>{kind === 'gaz' ? choice + (fr ? ' %' : '%') : choice}</span>
+              </label>
+            ))}
+          </div>
+        </div>
+      );
+    })}
+  </div>
+  <div class="am-result" aria-live="polite" aria-atomic="true"><slot /></div>
+  <div class="am-footer">
+    <details>
+      <summary>{method}</summary>
+      <div class="am-notes"><slot name="method" /></div>
+    </details>
+    <button hidden type="button" class="am-reset">{fr ? 'Réinitialiser' : 'Reset'}</button>
+  </div>
+</section>
+<script>
+  import { experimentView } from '../lib/angle-mort-view.mjs';
+
+  for (const root of document.querySelectorAll<HTMLElement>('.angle-mort[data-experiment]')) {
+    const inputs = Array.from(root.querySelectorAll('input'));
+    const reset = root.querySelector<HTMLButtonElement>('.am-reset')!;
+    const render = () => {
+      const [a, b] = inputs.filter(input => input.type === 'range' || input.checked);
+      const view = experimentView(root.dataset.experiment, root.lang, Number(a.value), b.valueAsNumber);
+      root.querySelectorAll<HTMLElement>('[data-am-text]').forEach(node => {
+        node.textContent = view.text[node.dataset.amText!];
+      });
+      root.querySelectorAll<HTMLElement>('[data-am-tone]').forEach(node => {
+        node.dataset.tone = view.tone[node.dataset.amTone!];
+      });
+      for (const [key, value] of Object.entries(view.styles)) root.style.setProperty('--am-' + key, value);
+      for (const slider of [a, b]) {
+        if (slider.type === 'range') slider.setAttribute('aria-valuetext', view.text[slider.name]);
+      }
+    };
+    reset.addEventListener('click', () => {
+      for (const input of inputs) {
+        if (input.type === 'radio') input.checked = input.defaultChecked;
+        else input.value = input.defaultValue;
+      }
+      render();
+    });
+    root.addEventListener('input', render);
+    render();
+    root.querySelectorAll('.am-field label [data-am-text]').forEach(node => node.setAttribute('aria-hidden', 'true'));
+    root.querySelectorAll<HTMLElement>('.am-options[hidden], input[hidden], .am-reset[hidden]').forEach(node => { node.hidden = false; });
+  }
+</script>

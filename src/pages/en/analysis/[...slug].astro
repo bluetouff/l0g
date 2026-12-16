@@ -1,6 +1,5 @@
 ---
 import '../../../styles/analysis-opening.css';
-import GasWithdrawal from '../../../components/GasWithdrawal.astro';
 import CitationBox from '../../../components/CitationBox.astro';
 import FreshnessBadge from '../../../components/FreshnessBadge.astro';
 import ArticleReadingDock from '../../../components/ArticleReadingDock.astro';
@@ -266,7 +265,6 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
     </div>
     </div>
     <div class="reading-column">
-      {post.id === 'europe-gas-storage-withdrawal-capacity' && <GasWithdrawal english inArticle />}
       <aside data-site-aside class="en-article-sidebar" aria-label="Reading navigation and services" data-pagefind-ignore>
         <ArticleNavigator headings={headings} terms={terms} topics={relatedTopics} lang="en" />
         <ArticleServices lang="en" />

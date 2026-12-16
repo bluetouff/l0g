@@ -1,6 +1,5 @@
 ---
 import '../../styles/analysis-opening.css';
-import GasWithdrawal from '../../components/GasWithdrawal.astro';
 import ArticleReadingDock from '../../components/ArticleReadingDock.astro';
 import AnalysisBar from '../../components/AnalysisBar.astro';
 import ArticleSourceFiles from '../../components/ArticleSourceFiles.astro';
@@ -473,7 +472,6 @@ const quickUncertainty = post.data.quickTake?.uncertainty;
     </div>
     </div>
     <div class="reading-column">
-      {post.id === 'gaz-europe-capacite-soutirage' && <GasWithdrawal inArticle />}
       <aside data-site-aside class="article-sidebar" aria-label="Navigation et services" data-pagefind-ignore>
         <ArticleNavigator
           headings={articleHeadings}

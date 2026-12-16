@@ -17,6 +17,17 @@ export function articleReferenceId(value: string, base: string): string | null {
   } catch { return null; }
 }
 
+// MDX may omit whitespace between the metadata, title and disclosure.
+// Keep these boundaries in the plain-text preview, including closed details.
+export function articleReferenceText(reference: HTMLElement): string {
+  const clean = (node: Node) => (node.textContent ?? '').replace(/\s+/gu, ' ').trim();
+  if (!reference.querySelector(':scope > .source-meta')) return clean(reference);
+  return Array.from(reference.childNodes, node => node.nodeName === 'DETAILS'
+    ? Array.from(node.childNodes, clean).filter(Boolean).join('\n')
+    : clean(node)
+  ).filter(Boolean).join('\n\n');
+}
+
 export function articleExcerpt(text: string, title: string, pageUrl: string, section: string, en = false): string | null {
   const selected = text.trim();
   const url = articleToolUrl(pageUrl, pageUrl);

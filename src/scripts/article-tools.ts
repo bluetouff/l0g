@@ -1,4 +1,4 @@
-import { articleExcerpt, articleReferenceId, articleToolUrl } from '../lib/article-tools';
+import { articleExcerpt, articleReferenceId, articleReferenceText, articleToolUrl } from '../lib/article-tools';
 
 const root = document.querySelector<HTMLElement>('[data-article-tools]');
 const body = document.querySelector<HTMLElement>('[data-reading-body]');
@@ -117,7 +117,7 @@ if (root && body) {
     event.preventDefault();
     restoreFigure();
     const text = document.createElement('p');
-    text.textContent = term ? term.textContent : (reference!.textContent || '').replace(/\s+/g, ' ').trim();
+    text.textContent = term ? term.textContent : articleReferenceText(reference!);
     if (!term) text.className = 'at-reference';
     preview.append(text);
     const links = document.createElement('ul');
@@ -222,19 +222,19 @@ if (root && body) {
   for (const button of root.querySelectorAll<HTMLButtonElement>('[data-article-copy]')) {
     button.addEventListener('click', async () => {
       if (!excerpt) {
-        status.textContent = en ? 'Select a passage in the analysis, then copy it with its title and section link.' : 'Sélectionnez un passage dans l’analyse, puis copiez-le avec son titre et le lien vers sa section.';
+        status.textContent = status.dataset.empty!;
         return;
       }
       const text = excerpt;
       try {
         await navigator.clipboard.writeText(text);
         fallback.hidden = true;
-        status.textContent = en ? 'Excerpt, title and section link copied.' : 'Extrait, titre et lien vers la section copiés.';
+        status.textContent = status.dataset.copied!;
         selectionButton.hidden = true;
       } catch {
         fallback.value = text;
         fallback.hidden = false;
-        status.textContent = en ? 'Automatic copying is unavailable. Copy the selected text below.' : 'La copie automatique est indisponible. Copiez le texte sélectionné ci-dessous.';
+        status.textContent = status.dataset.manual!;
         fallback.focus();
         fallback.select();
       }

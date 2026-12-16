@@ -17,7 +17,8 @@ export interface AnalysisTool {
   category: 'economics' | 'markets' | 'macro' | 'crypto';
   updatedAt: string;
   modelHref?: string;
-  placement?: 'article';
+  placement?: 'article' | 'guide';
+  artwork?: string;
   embeddedComponent?: string;
   fr: AnalysisToolLocale;
   en: AnalysisToolLocale;
