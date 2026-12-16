@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { link, mkdir, mkdtemp, readFile, rm, symlink, writeFile } from 'node:fs/promises';
+import { link, mkdir, mkdtemp, readFile, realpath, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
@@ -447,7 +447,7 @@ test('le résumé du runner reconstruit les dates et compte les incidents sans r
 });
 
 test('la sonde écrit une seule fois dans le fichier du runner et refuse les autres destinations', async (t) => {
-  const dir = await mkdtemp(join(tmpdir(), 'risk-summary-'));
+  const dir = await mkdtemp(join(await realpath(tmpdir()), 'risk-summary-'));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const runner = join(dir, 'runner');
   const commands = join(runner, '_runner_file_commands');
@@ -462,13 +462,27 @@ test('la sonde écrit une seule fois dans le fichier du runner et refuse les aut
   await symlink(dir, join(runner, 'alias'));
   await link(linked, join(commands, 'hardlink'));
 
-  function run(path, body, actions = 'true') {
+  function run(path, body, { actions = 'true', replaceAfterOpen = false } = {}) {
     const result = spawnSync(process.execPath, ['--input-type=module', '-e', `
       import { readFileSync } from 'node:fs';
+      import fs from 'node:fs/promises';
+      import { syncBuiltinESMExports } from 'node:module';
+      if (process.argv[1] === 'replace') {
+        const open = fs.open;
+        fs.open = async (path, flags) => {
+          const handle = await open(path, flags);
+          if (path === process.env.GITHUB_STEP_SUMMARY) {
+            await fs.rename(path, path + '.moved');
+            await fs.writeFile(path, 'nouveau');
+          }
+          return handle;
+        };
+        syncBuiltinESMExports();
+      }
       const body = readFileSync(0, 'utf8');
       globalThis.fetch = async () => new Response(body);
       await import('./check-risk-producers.mjs');
-    `], {
+    `, replaceAfterOpen ? 'replace' : 'normal'], {
       cwd: new URL('.', import.meta.url), input: body, encoding: 'utf8', timeout: 5000,
       env: { GITHUB_ACTIONS: actions, RUNNER_TEMP: runner, GITHUB_STEP_SUMMARY: path },
     });
@@ -493,7 +507,7 @@ test('la sonde écrit une seule fois dans le fichier du runner et refuse les aut
   assert.doesNotMatch(appended, /réponse-distante-invalide/);
   const denied = /::error::Écriture du résumé GitHub impossible/;
   assert.doesNotMatch(run('', body), denied);
-  assert.match(run(file, body, 'false'), denied);
+  assert.match(run(file, body, { actions: 'false' }), denied);
   for (const path of [outside, join(commands, 'link'), join(commands, 'hardlink'),
     join(runner, 'alias', 'control'), join(commands, 'absent')]) {
     assert.match(run(path, body), denied);
@@ -502,6 +516,9 @@ test('la sonde écrit une seule fois dans le fichier du runner et refuse les aut
   assert.equal(await readFile(outside, 'utf8'), 'intact');
   assert.equal(await readFile(linked, 'utf8'), 'intact');
   await assert.rejects(readFile(join(commands, 'absent')), { code: 'ENOENT' });
+  assert.match(run(file, body, { replaceAfterOpen: true }), denied);
+  assert.equal(await readFile(file + '.moved', 'utf8'), appended);
+  assert.equal(await readFile(file, 'utf8'), 'nouveau');
 });
 
 test('un snapshot publié après la tentative est une course visible et non une rupture', () => {

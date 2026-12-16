@@ -1,5 +1,5 @@
 import { constants } from 'node:fs';
-import { lstat, open, realpath } from 'node:fs/promises';
+import { lstat, open, readlink, realpath } from 'node:fs/promises';
 import { isAbsolute, relative, resolve, sep } from 'node:path';
 import { auditRiskFlow, githubAnnotation, renderRiskAuditMarkdown } from './risk-producer-audit.mjs';
 
@@ -51,15 +51,21 @@ async function appendSummary(summary) {
     throw new Error('Résumé hors du répertoire temporaire GitHub');
   }
   const path = resolve(await realpath(root), local);
-  const before = await lstat(path);
-  if (!before.isFile() || before.nlink !== 1 || await realpath(path) !== path) {
-    throw new Error('Destination du résumé GitHub invalide');
-  }
-  // Le runner a déjà créé ce fichier. Ne rien créer ni suivre de lien.
+  // Le runner a déjà créé le fichier. Ouvrir sans le créer ni le tronquer,
+  // puis contrôler et écrire sur le même descripteur.
   const handle = await open(path, constants.O_WRONLY | constants.O_APPEND | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
     const stat = await handle.stat();
-    if (!stat.isFile() || stat.nlink !== 1 || stat.dev !== before.dev || stat.ino !== before.ino) {
+    // Sur le runner Linux, vérifier le chemin du fichier effectivement ouvert,
+    // y compris si un répertoire parent a été remplacé.
+    const openedPath = process.platform === 'linux'
+      ? await readlink(`/proc/self/fd/${handle.fd}`)
+      : await realpath(path);
+    if (!stat.isFile() || stat.nlink !== 1 || openedPath !== path) {
+      throw new Error('Destination du résumé GitHub invalide');
+    }
+    const current = await lstat(path);
+    if (!current.isFile() || current.nlink !== 1 || stat.dev !== current.dev || stat.ino !== current.ino) {
       throw new Error('Fichier de résumé GitHub modifié');
     }
     await handle.writeFile(summary, 'utf8');
