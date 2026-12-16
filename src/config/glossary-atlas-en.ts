@@ -5271,6 +5271,21 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     },
   },
   {
+    slug: 'credit-fournisseur',
+    sigle: 'Vendor financing',
+    nom: 'Credit extended by a seller',
+    def: 'A supplier can give a buyer extra time to pay an invoice after delivery. It can also lend the buyer money to purchase equipment. With a loan, the agreement sets out when principal and interest fall due.',
+    guide: '/en/analysis/nvidia-oracle-amazon-payment-terms/',
+    ...privateCreditSection,
+    robots: 'noindex,follow',
+    atlas: {
+      intuition: 'A cloud provider may start collecting fees from customers before it pays for the servers.',
+      articles: [{ label: 'Nvidia extends credit to its biggest customers', href: '/en/analysis/nvidia-oracle-amazon-payment-terms/', kind: 'article' }],
+      sources: [{ label: 'Amazon, September 30, 2026 quarterly report, notes 4 and 5', href: 'https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm', kind: 'source' }, { label: 'Oracle, November 30, 2026 quarterly report, note 4', href: 'https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm', kind: 'source' }],
+      related: ['bfr', 'affacturage'],
+    },
+  },
+  {
     slug: 'affacturage',
     sigle: 'Factoring',
     nom: 'Receivables finance and collection',

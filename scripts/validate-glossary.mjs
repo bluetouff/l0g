@@ -1602,7 +1602,7 @@ for (const [entry, article] of [
   assert.deepEqual(entry.atlas.sources.map(link => link.href), ['https://www.bankingsupervision.europa.eu/press/pr/date/2026/html/ssm.pr261214~429efa766a.en.html']);
   assert.deepEqual(entry.atlas.related, ['apr', 'cet1']);
 }
-assert.equal(glossaryAtlasEn.length, 490, 'Taille de l’atlas bilingue');
+assert.equal(glossaryAtlasEn.length, 491, 'Taille de l’atlas bilingue');
 assert.equal(glossaryEntriesEn.length, glossaryEntries.length, 'Nombre de définitions FR/EN');
 assert.equal(glossaryAtlasEnBySlug.size, glossaryEntriesEn.length, 'Identifiants anglais uniques');
 for (const fr of glossaryEntries) {
@@ -1878,8 +1878,8 @@ for (const slug of ['defi', 'facteur-de-sante', 'timelock']) {
 
 const sigles = glossaryEntries.map((entry) => entry.sigle.trim().toLocaleLowerCase('fr'));
 assert.equal(new Set(sigles).size, sigles.length, 'Le glossaire contient encore un sigle dupliqué');
-assert.equal(glossaryEntries.length, 866, 'Taille du corpus français');
-assert.equal(glossaryAtlasEntries.length, 480, 'Les nouvelles notions disposent de définitions courtes sourcées');
+assert.equal(glossaryEntries.length, 867, 'Taille du corpus français');
+assert.equal(glossaryAtlasEntries.length, 481, 'Les nouvelles notions disposent de définitions courtes sourcées');
 for (const [slug, sources, related] of [
   ['risque-de-base', ['https://www.cftc.gov/LearnAndProtect/AdvisoriesAndArticles/CFTCGlossary/index.htm', 'https://www.ecb.europa.eu/press/financial-stability-publications/fsr/special/html/ecb.fsrart202211_01~173476301a.en.html'], ['brent', 'future', 'couverture-de-change', 'distillats']],
   ['couverture-de-change', ['https://www.bis.org/publications/qr-201709/fx-swaps-and-forwards-missing-global-debt'], ['risque-de-base', 'future', 'compte-courant']],
@@ -2306,7 +2306,7 @@ assert.equal(decrement?.atlas?.sources?.[0]?.href, 'https://acpr.banque-france.f
 const decrementEn = glossaryAtlasEnBySlug.get('indice-a-decrement');
 assert.equal(decrementEn?.guide, '/en/analysis/structured-products-decrement-indices-savings-risk/');
 assert.deepEqual(decrementEn?.atlas?.sources?.map(source => source.href), decrement?.atlas?.sources?.map(source => source.href));
-assert.equal(glossaryAtlasEdgeCount, 1162, 'Les nouvelles notions conservent leurs relations explicatives');
+assert.equal(glossaryAtlasEdgeCount, 1164, 'Les nouvelles notions conservent leurs relations explicatives');
 for (const [entry, href] of [
   [glossaryEntries.find(item => item.slug === 'spr'), '/posts/petrole-reserves-strategiques-prets-temps/'],
   [glossaryAtlasEnBySlug.get('spr'), '/en/analysis/strategic-oil-reserves-borrowing-time/'],
@@ -2483,6 +2483,18 @@ for (const slug of ['investment-grade', 'vrg']) {
   const entry = glossaryEntries.find((candidate) => candidate.slug === slug);
   assert(entry?.atlas?.sources?.length, slug + ' doit conserver sa source primaire');
   assert.equal(entry.guide, '/posts/openai-note-credit-garantie-nvidia-ipo/');
+}
+for (const [entry, article] of [
+  [glossaryEntries.find(item => item.slug === 'credit-fournisseur'), '/posts/nvidia-credit-oracle-amazon/'],
+  [glossaryAtlasEnBySlug.get('credit-fournisseur'), '/en/analysis/nvidia-oracle-amazon-payment-terms/'],
+]) {
+  assert.equal(entry?.guide, article);
+  assert.deepEqual(entry.atlas.articles.map(link => link.href), [article]);
+  assert.deepEqual(entry.atlas.sources.map(link => link.href), [
+    'https://www.sec.gov/Archives/edgar/data/1018724/000101872426000040/amzn-20260930.htm',
+    'https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm',
+  ]);
+  assert.deepEqual(entry.atlas.related, ['bfr', 'affacturage']);
 }
 for (const slug of ['arrieres-de-paiement', 'affacturage']) {
   const entry = glossaryEntries.find((candidate) => candidate.slug === slug);
