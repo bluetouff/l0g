@@ -1,0 +1,121 @@
+---
+interface Props { lang: 'fr' | 'en'; mode: 'calendar' | 'license' }
+const { lang, mode } = Astro.props;
+const fr = lang === 'fr';
+const l = (a: string,b: string) => fr ? a : b;
+const key = 'lt37-' + mode + '-' + lang;
+const [title,desc,caption,refs] = {
+  calendar: [
+    l('Megaspeed, 75 jours d’intervalle','Megaspeed, 75 days apart'),
+    l('Du 9 septembre au 23 novembre 2026. Lutnick situe le premier report du 28 septembre au 13 octobre. La date du vote reste inconnue.','September 9 to November 23, 2026. Lutnick puts the first postponement at September 28 to October 13. The actual vote date is unknown.'),
+    l('Échelle en jours. Lutnick précise les dates prévues pour le vote. Le délai légal court à partir de la diffusion à tous les membres.','Days to scale. Lutnick gave the proposed voting dates. The legal period starts with circulation to all members.'),
+    [2,6,7]],
+  license: [
+    l('Qui a relu la licence H200 ?','Who reviewed the H200 license?'),
+    l('Le Commerce transmet un projet au juriste de Nvidia, qui consulte les utilisateurs chinois et renvoie leurs remarques au ministère.','Commerce sends draft terms to Nvidia’s lawyer, who consults Chinese end users and passes comments back to the department.'),
+    l('Récits de Teter et Lutnick, décembre 2026. Les acheteurs ont proposé des changements. Les versions successives permettraient d’identifier ceux retenus.','December 2026 testimony by Teter and Lutnick. Comparing drafts would show which changes proposed by buyers made it into the license.'),
+    [2,13]]
+}[mode] as [string,string,string,number[]];
+const symbols = [
+  'M-15 12h30m-28-3h26M-15-6L0-14 15-6Z M-12-3h24M-10-3V6m7-9V6m6-9V6m7-9V6',
+  'M-9-14H4l6 6V2M4-14v6h6M-9-14v27H1M-5-5h10M-5 0h8M-5 5h4M3 9l9-10 3 3-9 10-4 1Z',
+  'M-13-12h26v10h-26zM-13 2h26v10h-26zM-9-7h4m-4 14h4M5-7h.5M9-7h.5M5 7h.5M9 7h.5'
+];
+---
+<figure class="lt37" id={key}>
+  {(['wide','narrow'] as const).map(layout=>{
+    const n=layout==='narrow', w=n?320:560;
+    const h=mode==='calendar'?261:276;
+    const pad=n?22:34;
+    const x=(day:number)=>pad+(w-2*pad)*day/75;
+    const a=n?55:82;
+    const anchors=[a,w/2,w-a];
+    const id=key+'-'+layout;
+    return (
+      <div class={layout}>
+        <svg width="100%" viewBox={'0 0 '+w+' '+h} style="width:100%;height:auto" role="img" aria-labelledby={id+'-t '+id+'-d'}>
+          <title id={id+'-t'}>{title}</title><desc id={id+'-d'}>{desc}</desc>
+          <rect x="1" y="1" width={w-2} height={h-2} rx="13" class="frame"/>
+          <text x="16" y="28" class="head">{title}</text>
+          {mode==='calendar' && (
+            <g>
+              <text class="detail" x="16" y="49">{l('Restrictions américaines, automne 2026','US export restrictions, fall 2026')}</text>
+              <path class="grid" d={'M'+x(0)+' 132H'+x(75)} />
+              <rect class="rust wash" x={x(19)} y="111" width={x(34)-x(19)} height="42" rx="4" />
+              {Array.from({length:76},(_,d)=><path class="grid" d={'M'+x(d)+' 132v'+(d%5?4:9)} />)}
+              <g class="mint">
+                <path class="pen" d={'M'+x(0)+' 106V132M'+x(75)+' 132V106'} />
+                {[0,75].map(d=><circle cx={x(d)} cy="132" r="4" fill="currentColor"/>)}
+                <text x={x(0)} y="83">{l('9 septembre','September 9')}</text>
+                <text x={x(75)} y="83" text-anchor="end">{l('23 novembre','November 23')}</text>
+              </g>
+              <text x={x(0)} y="100">{l('Demande d’ajout','State Dept. request')}</text>
+              <text x={x(75)} y="100" text-anchor="end">{l('Entrée en vigueur','Restrictions begin')}</text>
+              <g class="rust">
+                <path d={'M'+x(19)+' 166V132H'+x(34)+'V196'} class="pen"/>
+                {[19,34].map(d=><circle class="point" cx={x(d)} cy="132" r="4" />)}
+                <path class="pen" d={'M'+(x(34)-11)+' 128l5 4-5 4'} />
+                <text x={x(26.5)} y="124" text-anchor="middle">{l('+15 j','+15d')}</text>
+                <text x={x(19)} y="181" text-anchor="middle">{l('28 sept.','Sep 28')}</text>
+                <text x={x(34)} y="211" text-anchor="middle">{l('13 oct.','Oct 13')}</text>
+              </g>
+              <path class="grid" stroke-dasharray="2 3" d={'M'+(x(19)+27)+' 177H'+(x(34)-6)+'M'+(x(34)+6)+' 177h20'} />
+              <text x={x(34)+34} y="181">{l('Vote envisagé','Planned vote')}</text>
+              <text x={x(34)+34} y="211">{l('Nouvelle date','Revised date')}</text>
+              <path class="grid" d={'M16 225H'+(w-16)} />
+              <text x="16" y="245" class="detail">{l('Date du vote effectif inconnue','Actual vote date unknown')}</text>
+              <g class="rust" transform={'translate('+(w-32)+' 239)'}><path class="pen" d="M-9-6h18v14h-18ZM-9-2H9M-5-9v5M5-9v5M-4 3h8"/></g>
+            </g>
+          )}
+          {mode==='license' && (
+            <g>
+              <text class="detail" x="16" y="49">{l('Projet transmis aux utilisateurs chinois','Draft sent to Chinese end users')}</text>
+              <g class="mint">
+                <path class="pen" d={'M'+a+' 106V79H'+(w-a)+'V105m-4-5 4 5 4-5M'+(w/2)+' 79v26m-4-5 4 5 4-5'}/>
+                {[0,1].map(j=><path class="pen" d={'M'+((anchors[j]+anchors[j+1])/2-3)+' 75l5 4-5 4'}/>)}
+                <circle cx={a} cy="79" r="3" fill="currentColor"/>
+              </g>
+              {anchors.map((v,j)=>(
+                <g transform={'translate('+v+' 132)'}>
+                  <circle class="mint wash" r="22"/>
+                  <path class="pen" d={symbols[j]}/>
+                  <text y="44" text-anchor="middle">{['Commerce','Nvidia','Alibaba'][j]}</text>
+                  <text y="61" class="detail" text-anchor="middle">{['Jeffrey Kessler','Tim Teter','ByteDance'][j]}</text>
+                </g>
+              ))}
+              <g class="rust">
+                <path class="pen" d={'M'+(w-a)+' 205v16H'+a+'v-16m-4 5 4-5 4 5M'+(w/2)+' 205v16'} />
+                {[0,1].map(j=><path class="pen" d={'M'+((anchors[j]+anchors[j+1])/2+3)+' 217l-5 4 5 4'}/>)}
+                <circle cx={w/2} cy="221" r="3" fill="currentColor"/>
+                <text x={w/2} y="251" text-anchor="middle">{l('Remarques réunies par le juriste de Nvidia','Comments collected by Nvidia’s lawyer')}</text>
+              </g>
+            </g>
+          )}
+        </svg>
+      </div>
+    );
+  })}
+  <figcaption>{caption} {refs.map(v=><a href={'#source-S'+String(v).padStart(2,'0')}>{'S'+String(v).padStart(2,'0')}</a>)}</figcaption>
+</figure>
+<style>
+  @font-face { font-family: 'LT37 Sans'; src: url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+  .lt37 { width:100%;max-width:560px;container-type:inline-size;margin:1.75rem auto;padding-bottom:.75rem; }
+  .narrow {display:none}
+  svg { display:block;width:100%;height:auto;font:400 13px 'LT37 Sans',Arial,sans-serif;letter-spacing:normal;color:var(--color-paper) }
+  .head {font-size:17px}
+  .detail {color:var(--color-muted)}
+  text {fill:currentColor}
+  .frame,.point {fill:var(--color-surface);stroke:var(--color-line-strong)}
+  .mint {color:var(--color-signal)}
+  .rust {color:var(--color-amber)}
+  .dot {fill:var(--color-signal)}
+  .bar {fill:var(--color-amber);fill-opacity:.75}
+  .grid,.hollow {stroke:var(--color-line-strong);fill:none}
+  .wash {fill:currentColor;fill-opacity:.09}
+  .pen {stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .point,.trace {stroke:currentColor;stroke-width:2}
+  figcaption {margin-top:.6rem;color:var(--color-muted);font:400 .75rem/1.5 var(--font-read)}
+  figcaption a {display:inline-block;margin-inline-end:.28em;text-underline-offset:.18em}
+  @container (max-width:504px) { .wide {display:none} .narrow {display:block;max-width:320px;margin-inline:auto} }
+  @media print { .wide {display:block} .narrow {display:none} .lt37 {break-inside:avoid} }
+</style>
