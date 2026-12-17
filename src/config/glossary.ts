@@ -1520,7 +1520,7 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     related: ['controle-export'],
   },
   lda: {
-    articles: [{ label: 'Anthropic et ses relais à Washington', href: '/posts/anthropic-lobbying-washington-controles-exportation/', kind: 'article' }],
+    articles: [{ label: 'Anthropic et ses relais à Washington', href: '/posts/anthropic-lobbying-washington-controles-exportation/', kind: 'article' }, { label: 'Bitdeer et les contrôles à l’exportation', href: '/posts/bitdeer-cantor-maison-blanche-century-huatong/', kind: 'article' }],
     sources: [{ label: 'Chambre et Sénat américains, guide LDA du 28 février 2025', href: 'https://lobbyingdisclosure.house.gov/ldaguidance.pdf', detail: 'Pages 3 et 16 : enregistrement LD-1, rapports LD-2, estimations et revenus acquis. Consulté le 17 novembre 2026. Heures de publication et de consultation non précisées.', kind: 'source' }],
     related: ['controle-export'],
   },

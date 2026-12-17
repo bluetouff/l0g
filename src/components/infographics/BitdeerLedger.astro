@@ -1,0 +1,131 @@
+---
+interface Props { lang: 'fr' | 'en'; mode: 'value' | 'ownership' | 'lobby' }
+const { lang, mode } = Astro.props;
+const fr = lang === 'fr';
+const l = (a: string,b: string) => fr ? a : b;
+const key = 'btd-' + mode + '-' + lang;
+const [title,desc,caption,refs] = {
+  value: [l('Bitdeer dans les livres de Huatong','Huatong’s stake in Bitdeer'), l('De 67,55 millions de yuans fin 2023 à 104,55 millions en juin 2026, pour un coût initial de 227,30 millions.','The carrying value rose from 67.55 million yuan in December 2023 to 104.55 million in June 2026. Historical cost was 227.30 million.'),l('Valeurs aux dates indiquées. En juin 2026, l’écart au coût initial correspond à la perte cumulée inscrite en annexe.','Balances at each reporting date. The shortfall against cost in June 2026 matches the cumulative loss in the notes.'),[6,7,8,5]],
+  ownership: [l('La vente de la filiale de Singapour','The sale of the Singapore business'),l('Century Huatong détient une participation dans 7Road Holdings. Huang Le a racheté 7Road International, devenue Megaspeed en 2023.', 'Century Huatong has an interest in 7Road Holdings. Huang Le acquired 7Road International, renamed Megaspeed in 2023.'),l('Les pourcentages relient chaque propriétaire à sa participation à la date indiquée. La cession et le changement de nom sont rapportés par CBS.','Percentages apply on the dates shown. CBS reported the transfer and the name change.'),[11,14,13]],
+  lobby: [l('Les interlocuteurs de Bitdeer','Who Bitdeer lobbied'),l('Pour les exportations, la Maison-Blanche figure dans six déclarations, le Commerce dans quatre et le Conseil de sécurité nationale dans deux.','On exports, the White House appears in six filings, Commerce in four and the National Security Council in two.'),l('Un point plein indique une mention sur le dossier des exportations. Les barres donnent les dépenses totales de lobbying, tous sujets confondus. NSC désigne le Conseil de sécurité nationale.','Filled dots indicate offices listed on export controls. Bars show spending on all lobbying issues. NSC stands for National Security Council.'),[17,18,19,20,21,22]]
+}[mode] as [string,string,string,number[]];
+const numbers = [67.55,150.67,76.21,104.55];
+const q = [250,190,340,440,380,370];
+const icons = [
+ 'M-12 8h24m-22-2h20m-18-1v-8m5 8v-8m6 8v-8m5 8v-8m-19-2L0-10l11 5ZM0-10v-4h5v2H0',
+ 'M-11 9h22m-19 0V-9H4v18M4-4h5V9M-5-5h2m2 0h2m-6 4h2m2 0h2m-6 4h2m2 0h2',
+ 'M0-10Q5-7 9-7Q10 5 0 11Q-10 5-9-7Q-5-7 0-10ZM0-6v12M-4-1h8'
+];
+const num = (v:number) => l(v.toFixed(2).replace('.',','),v.toFixed(2));
+---
+<figure class="btd" id={key}>
+  {(['wide','narrow'] as const).map(layout=>{
+    const n=layout==='narrow', w=n?320:560;
+    const h=mode==='lobby'?298:mode==='value'?270:304;
+    const x0=n?34:48, x1=w-(n?43:53);
+    const pts=numbers.map((v,i)=>[x0+(x1-x0)*[0,.4,.8,1][i],230-v*.62]);
+    const cx=(i:number)=>w-(n?24:42)-(5-i)*(n?30:59);
+    const a=n?76:137,b=w-a;
+    const id=key+'-'+layout;
+    return (
+      <div class={layout}>
+        <svg width="100%" viewBox={'0 0 '+w+' '+h} style="width:100%;height:auto" role="img" aria-labelledby={id+'-t '+id+'-d'}>
+          <title id={id+'-t'}>{title}</title><desc id={id+'-d'}>{desc}</desc>
+          <rect x="1" y="1" width={w-2} height={h-2} rx="13" class="frame"/>
+          <text x="16" y="28" class="head">{title}</text>
+          {mode==='value' && (
+            <g>
+              <text class="detail" x="16" y="49">{l('Valeur comptable en millions de yuans','Carrying amount in millions of yuan')}</text>
+              <path class="grid" d={'M16 230H'+(w-16)+'M16 168H'+(w-16)+'M16 106H'+(w-16)} />
+              <text class="rust" x="16" y="79">{l('Coût initial  227,30','Original cost  227.30')}</text>
+              <path class="pen rust" stroke-dasharray="4 5" d={'M16 89.07H'+(w-16)} />
+              <path class="pen rust" d={'M'+x1+' 90v54m-4-4 4 4 4-4'}/>
+              <text class="rust" x={x1-9} y="117" text-anchor="end">{l('−122,75','−122.75')}</text>
+              <path class="wash mint" d={'M'+pts.join('L')+'V230H'+x0+'Z'} />
+              <path class="pen mint trace" d={'M'+pts.join('L')} />
+              {pts.map(([x,y],i)=>(
+                <g text-anchor="middle">
+                  <circle class="point mint" cx={x} cy={y} r="4" />
+                  <text x={x} y={i>1?y+22:y-12}>{num(numbers[i])}</text>
+                  <text x={x} y="251" class="detail">{[l('Déc. 23','Dec 23'),l('Déc. 24','Dec 24'),l('Déc. 25','Dec 25'),l('Juin 26','Jun 26')][i]}</text>
+                </g>
+              ))}
+            </g>
+          )}
+          {mode==='ownership' && (
+            <g text-anchor="middle">
+              <path class="grid" d={'M'+(w/2)+' 42V219M14 229H'+(w-14)} />
+              {[a,b].map((x,i)=>(
+                <g transform={'translate('+x+' 0)'}>
+                  <text y="55" class="detail">{i?l('Mars 2023','Mar 2023'):l('Décembre 2020','Dec 2020')}</text>
+                  <g class={i?'rust':'mint'}>
+                    <path transform="translate(0 79)" class="pen" d={i?icons[1]:'M-16 2q2-12 8-10h16q6-2 8 10t-10 3H-6q-12 7-10-3ZM-10-1h6m-3-3v6m12-2h1m3-3h1'}/>
+                    <text y="111"> {i?'Huang Le Ltd':'7Road Holdings'} </text>
+                    <path class="pen" d="M0 119v32m-4-4 4 4 4-4"/>
+                    <text x="10" y="140" text-anchor="start" fill="currentColor">{i?l('rachat','bought'):l('100 %','100%')}</text>
+                    <rect class="wash" x={-a+9} y="160" width={2*a-18} height="58" rx="8"/>
+                    <text y="181">{i?'Megaspeed':'7Road'}</text>
+                    <text y="200">International</text>
+                  </g>
+                </g>
+              ))}
+              <path class="pen" d={'M'+(w/2-14)+' 189h28m-5-5 5 5-5 5'}/>
+              <text class="detail" x={w/2} y="250">{l('Même société, nouveau nom à Singapour','Same Singapore company, new name')}</text>
+              <text x={w/2} y="272">{l('En juin 2026, Century Huatong détient','In June 2026, Century Huatong held')}</text>
+              <text x={w/2} y="290">{l('9,98 % de la maison mère de 2020.','a 9.98% interest in the former parent.')}</text>
+            </g>
+          )}
+          {mode==='lobby' && (
+            <g>
+              <text class="detail" x="16" y="51">{l('Exportations','Exports')}</text>
+              <path class="grid" d={'M'+((cx(2)+cx(3))/2)+' 38V282M14 181H'+(w-14)}/>
+              {[2025,2026].map((y,i)=><text x={cx(1+i*3)} y="51" text-anchor="middle">{y}</text>)}
+              {[l(n?'Présidence':'Maison-Blanche','White House'), 'Commerce', 'NSC'].map((name,j)=>(
+                <g transform={'translate(0 '+(99+31*j)+')'}>
+                  <path class="mint pen" transform="translate(23 0) scale(.84)" d={icons[j]}/>
+                  <text x="39" y="5">{name}</text>
+                  {q.map((_,i)=>(
+                    <circle cx={cx(i)} cy="0" r="5" class={['111111','010111','001100'][j][i]==='1'?'dot':'hollow'} />
+                  ))}
+                </g>
+              ))}
+              <text x="16" y="204" class="detail">{l('Lobbying total, milliers de dollars','Total lobbying cost, $ thousands')}</text>
+              {q.map((v,i)=>(
+                <g text-anchor="middle">
+                  <text class="detail" x={cx(i)} y="74">{(fr?'T':'Q')+((i+1)%4+1)}</text>
+                  <rect x={cx(i)-(n?8:14)} y={282-v*.12} width={n?16:28} height={v*.12} rx="2" class="bar" />
+                  <text x={cx(i)} y={276-v*.12}>{v}</text>
+                </g>
+              ))}
+              <text x="16" y="262" class="rust">{l('1,97 M$','$1.97m')}</text>
+              <text x="16" y="281" class="detail">{l('sur 18 mois','over 18 months')}</text>
+            </g>
+          )}
+        </svg>
+      </div>
+    );
+  })}
+  <figcaption>{caption} {refs.map(v=><a href={'#source-S'+String(v).padStart(2,'0')}>{'S'+String(v).padStart(2,'0')}</a>)}</figcaption>
+</figure>
+<style>
+  @font-face { font-family: 'BTD Sans'; src: url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+  .btd { width:100%;max-width:560px;container-type:inline-size;margin:1.75rem auto;padding-bottom:.75rem; }
+  .narrow {display:none}
+  svg { display:block;width:100%;height:auto;font:400 13px 'BTD Sans',Arial,sans-serif;letter-spacing:normal;color:var(--color-paper) }
+  .head {font-size:17px}
+  .detail {color:var(--color-muted)}
+  text {fill:currentColor}
+  .frame,.point {fill:var(--color-surface);stroke:var(--color-line-strong)}
+  .mint {color:var(--color-signal)}
+  .rust {color:var(--color-amber)}
+  .dot {fill:var(--color-signal)}
+  .bar {fill:var(--color-amber);fill-opacity:.75}
+  .grid,.hollow {stroke:var(--color-line-strong);fill:none}
+  .wash {fill:currentColor;fill-opacity:.09}
+  .pen {stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .point,.trace {stroke:currentColor;stroke-width:2}
+  figcaption {margin-top:.6rem;color:var(--color-muted);font:400 .75rem/1.5 var(--font-read)}
+  figcaption a {display:inline-block;margin-inline-end:.28em;text-underline-offset:.18em}
+  @container (max-width:504px) { .wide {display:none} .narrow {display:block;max-width:320px;margin-inline:auto} }
+  @media print { .wide {display:block} .narrow {display:none} .btd {break-inside:avoid} }
+</style>

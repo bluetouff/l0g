@@ -98,12 +98,12 @@ assert.equal(ldaFr[0].referenceCandidate, false); assert.equal(ldaFr[0].referenc
 assert.equal(glossaryReferenceBySlug.lda, undefined);
 assert.equal(ldaEn[0].robots, 'noindex,follow');
 assert.equal(englishGlossaryRobots(ldaEn[0]), 'noindex,follow');
-for (const [entry, article] of [
-  [ldaFr[0], '/posts/anthropic-lobbying-washington-controles-exportation/'],
-  [ldaEn[0], '/en/analysis/anthropic-washington-lobbying-export-controls/'],
+for (const [entry, article, bitdeer] of [
+  [ldaFr[0], '/posts/anthropic-lobbying-washington-controles-exportation/', '/posts/bitdeer-cantor-maison-blanche-century-huatong/'],
+  [ldaEn[0], '/en/analysis/anthropic-washington-lobbying-export-controls/', '/en/analysis/bitdeer-cantor-white-house-century-huatong/'],
 ]) {
   assert.equal(entry.guide, article);
-  assert.deepEqual(entry.atlas.articles.map(link => link.href), [article]);
+  assert.deepEqual(entry.atlas.articles.map(link => link.href), [article, bitdeer]);
   assert.deepEqual(entry.atlas.sources.map(link => link.href), ['https://lobbyingdisclosure.house.gov/ldaguidance.pdf']);
   assert.deepEqual(entry.atlas.related, ['controle-export']);
   assert.match(entry.def, /LD-1/u); assert.match(entry.def, /LD-2/u);

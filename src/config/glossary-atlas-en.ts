@@ -320,7 +320,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/analysis/anthropic-washington-lobbying-export-controls/',
     ...usRegulationSection, robots: 'noindex,follow',
     atlas: {
-      articles: [{ label: 'Anthropic’s Washington lobbying network', href: '/en/analysis/anthropic-washington-lobbying-export-controls/', kind: 'article' }],
+      articles: [{ label: 'Anthropic’s Washington lobbying network', href: '/en/analysis/anthropic-washington-lobbying-export-controls/', kind: 'article' }, { label: 'Bitdeer and US export controls', href: '/en/analysis/bitdeer-cantor-white-house-century-huatong/', kind: 'article' }],
       sources: [{ label: 'US House and Senate, LDA guidance dated February 28, 2025', href: 'https://lobbyingdisclosure.house.gov/ldaguidance.pdf', detail: 'Pages 3 and 16: LD-1 registration, LD-2 reports, estimates and earned income. Accessed November 17, 2026. Publication and access times are unspecified.', kind: 'source' }],
       related: ['controle-export'],
     },
