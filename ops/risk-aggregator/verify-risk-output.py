@@ -75,6 +75,11 @@ def main() -> int:
         errors.append("confluence: lastAttemptAt absent")
     if confluence.get("sourceStatus") == "fallback" and confluence.get("items"):
         errors.append("confluence: un repli republie encore des lignes anciennes")
+    journal = confluence.get("filingEvents") or {}
+    if (journal.get("status") not in {"ok", "catching_up"}
+            or journal.get("lastSuccessAt") != confluence.get("lastAttemptAt")
+            or type(journal.get("cursor")) is not int or journal["cursor"] < 1):
+        errors.append("journal 13F indisponible ou sans nouvelle lecture validée")
 
     report = {
         "ok": not errors,
@@ -84,6 +89,8 @@ def main() -> int:
         "summary": risk.get("summary"),
         "historyLast": history.get("snapshot"),
         "confluenceStatus": confluence.get("sourceStatus"),
+        "filingStatus": journal.get("status"),
+        "filingCursor": journal.get("cursor"),
     }
     print(json.dumps(report, ensure_ascii=False, indent=2))
     return 0 if report["ok"] else 1

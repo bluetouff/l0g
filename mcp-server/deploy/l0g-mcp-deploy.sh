@@ -210,6 +210,7 @@ node --check "$CANDIDATE/mcp-server/server.mjs"
 node --check "$CANDIDATE/src/lib/agent-prompts.mjs"
 
 MCP_HOST=127.0.0.1 MCP_PORT="$SMOKE_PORT" MCP_PATH=/mcp \
+L0G_RISK_DATA_DIR="${L0G_RISK_DATA_DIR:?Répertoire des données publiques requis}" \
 L0G_DATA_DIR="${L0G_DEPLOY_BASE:?Racine de déploiement l0g requise}/current" L0G_SITE=https://l0g.fr \
 MCP_ALLOWED_HOSTS=127.0.0.1,localhost MCP_ALLOWED_ORIGINS=https://l0g.fr \
 MCP_GIT_SHA="$GIT_SHA" MCP_RELEASE_ATTESTED=1 NODE_ENV=production \
@@ -220,7 +221,7 @@ for _ in {1..30}; do
   if payload="$(curl --fail --silent --max-time 5 "http://127.0.0.1:${SMOKE_PORT}/healthz" 2>/dev/null)" && \
     HEALTH_PAYLOAD="$payload" EXPECTED_VERSION="$VERSION" EXPECTED_SHA="$GIT_SHA" node -e '
       const h = JSON.parse(process.env.HEALTH_PAYLOAD);
-      process.exit(h.ok && h.server?.version === process.env.EXPECTED_VERSION && h.server?.sha === process.env.EXPECTED_SHA && h.server?.releaseAttested === true ? 0 : 1);
+      process.exit(h.ok && h.data?.riskSnapshot && h.server?.version === process.env.EXPECTED_VERSION && h.server?.sha === process.env.EXPECTED_SHA && h.server?.releaseAttested === true ? 0 : 1);
     '; then
     smoke_ok=true
     break

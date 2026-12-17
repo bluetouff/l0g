@@ -10,6 +10,9 @@ const COMPOSITION = {
   missing_base: 'Dépôt initial manquant',
   missing_amendment: 'Amendement manquant',
   unknown_amendment: 'Amendement non classé',
+  unreconciled_table: 'Écart entre le tableau et les totaux déclarés',
+  omitted_holdings: 'Positions omises dans le dépôt',
+  overlapping_amendment: 'Chevauchement entre les positions déclarées et l’amendement',
 };
 
 const KINDS_EN = {
@@ -23,6 +26,9 @@ const COMPOSITION_EN = {
   missing_base: 'Original filing missing',
   missing_amendment: 'Amendment missing',
   unknown_amendment: 'Unclassified amendment',
+  unreconciled_table: 'Holdings table does not match reported totals',
+  omitted_holdings: 'Holdings omitted from the filing',
+  overlapping_amendment: 'Amendment overlaps previously reported holdings',
 };
 
 export function secSourceUrl(cik, source) {

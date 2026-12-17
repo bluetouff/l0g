@@ -8,6 +8,7 @@ import { glossaryEntries, glossarySections } from '../config/glossary.ts';
 import { methodologyPages, riskBandScaleCaveat } from '../config/methodology.ts';
 import { primaryInstitutions, primarySourcesUpdatedIso } from '../config/primary-sources.ts';
 import {
+  buildSignalFreshness,
   SIGNAL_FRESHNESS_COVERAGE_OPENAPI_SCHEMA,
   SIGNAL_FRESHNESS_OPENAPI_SCHEMA,
 } from '../config/signal-freshness-contract.mjs';
@@ -49,22 +50,7 @@ export const AGENT_SITE = 'https://l0g.fr';
 export { AGENT_VERSION };
 export const AGENT_GENERATED_AT = process.env.L0G_BUILD_TIMESTAMP || new Date().toISOString();
 const OPENAPI_SCHEMA_BASE = `${AGENT_SITE}/openapi.json#/components/schemas`;
-const SIGNAL_STALE_AFTER: Record<string, string> = {
-  us: 'PT36H',
-  eu: 'PT36H',
-  yen: 'PT12H',
-  energie: 'PT6H',
-  debt: 'PT6H',
-};
 const CLAIM_KIND_ENUM = ['fait', 'estimation', 'inférence', 'scénario'];
-
-const RISK_SIGNAL_META: Record<string, { label: string; source: string; methodology: string }> = {
-  us: { label: 'US Macro Dashboard', source: 'https://us.l0g.fr', methodology: `${AGENT_SITE}/methodologie/us-macro/` },
-  eu: { label: 'EU Macro Dashboard', source: 'https://euro.l0g.fr', methodology: `${AGENT_SITE}/methodologie/euro-macro/` },
-  yen: { label: 'Yen Carry Monitor', source: 'https://yct.l0g.fr', methodology: `${AGENT_SITE}/methodologie/yen-carry/` },
-  energie: { label: 'Energie Monitor', source: 'https://energie.l0g.fr', methodology: `${AGENT_SITE}/methodologie/energie/` },
-  debt: { label: 'Debt Risk Radar', source: 'https://debt.l0g.fr', methodology: `${AGENT_SITE}/methodologie/debt-risk-radar/` },
-};
 
 type RiskSnapshotInput = {
   updated?: string | null;
@@ -176,118 +162,6 @@ export function generatedAt() {
 
 export function isoDate(value?: Date) {
   return value ? value.toISOString().slice(0, 10) : null;
-}
-
-function isoDateTimeOrNull(value?: string | null) {
-  if (!value) return null;
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return null;
-  return date.toISOString();
-}
-
-function durationMilliseconds(value: string) {
-  const days = value.match(/^P(\d+)D$/);
-  if (days) return Number(days[1]) * 24 * 60 * 60 * 1000;
-  const hours = value.match(/^PT(\d+)H$/);
-  if (hours) return Number(hours[1]) * 60 * 60 * 1000;
-  return null;
-}
-
-function addDurationIso(value: string, duration: string) {
-  const date = new Date(value);
-  const milliseconds = durationMilliseconds(duration);
-  if (milliseconds == null) return null;
-  date.setTime(date.getTime() + milliseconds);
-  return date.toISOString();
-}
-
-function buildSignalFreshness(risk?: RiskSnapshotInput | null) {
-  const computedAt = generatedAt();
-  const indexed = new Map((risk?.indices ?? []).map((item) => [item.key, item]));
-
-  return Object.entries(RISK_SIGNAL_META).map(([key, meta]) => {
-    const item = indexed.get(key);
-    const provenance = risk?.provenance?.[key] ?? {};
-    const present = Boolean(item);
-    const observedAt = isoDateTimeOrNull(String(item?.observedAt ?? provenance.observedAt ?? '') || null);
-    const sourcePublishedAt = isoDateTimeOrNull(
-      String(item?.sourcePublishedAt ?? item?.sourceUpdatedAt ?? provenance.sourcePublishedAt ?? provenance.generatedAt ?? '') || null,
-    );
-    const sourceCheckedAt = isoDateTimeOrNull(
-      String(item?.sourceCheckedAt ?? provenance.sourceCheckedAt ?? '') || null,
-    );
-    const retrievedAt = isoDateTimeOrNull(
-      String(item?.retrievedAt ?? provenance.retrievedAt ?? '') || null,
-    );
-    const lastAttemptAt = isoDateTimeOrNull(
-      String(item?.lastAttemptAt ?? provenance.lastAttemptAt ?? '') || null,
-    );
-    const lastSuccessAt = isoDateTimeOrNull(
-      String(item?.lastSuccessAt ?? provenance.lastSuccessAt ?? '') || null,
-    );
-    const staleAfter = item?.staleAfter || String(provenance.staleAfter ?? SIGNAL_STALE_AFTER[key] ?? 'P1D');
-    // sourceCheckedAt atteste un contrôle amont sans prétendre que la donnée a
-    // changé. À défaut, revenir à la publication puis à l'observation.
-    const freshnessAnchor = sourceCheckedAt ?? sourcePublishedAt ?? observedAt;
-    const expiresAt = freshnessAnchor ? addDurationIso(freshnessAnchor, staleAfter) : null;
-    const timelinessStatus = expiresAt && Date.parse(computedAt) > Date.parse(expiresAt)
-      ? 'stale'
-      : freshnessAnchor
-        ? 'fresh'
-        : 'unknown';
-    const sourceStatus = present
-      ? item?.sourceStatus === 'fallback' || provenance.sourceStatus === 'fallback'
-        ? 'fallback'
-        : 'ok'
-      : 'missing';
-    const qualityStatus = String(item?.qualityStatus ?? provenance.qualityStatus ?? (present ? 'unknown' : 'missing'));
-    const fallbackUsed = item?.fallbackUsed === true || provenance.fallbackUsed === true;
-    const fallbackReason = item?.fallbackReason
-      ? String(item.fallbackReason)
-      : provenance.fallbackReason
-        ? String(provenance.fallbackReason)
-        : null;
-    const coverage = {
-      signalPresent: present,
-      observedAt: Boolean(observedAt),
-      sourcePublishedAt: Boolean(sourcePublishedAt),
-      retrievedAt: Boolean(retrievedAt),
-      lastAttemptAt: Boolean(lastAttemptAt),
-      lastSuccessAt: Boolean(lastSuccessAt),
-      computedAt: true,
-      staleAfter: durationMilliseconds(staleAfter) !== null,
-    };
-    const missing = Object.entries(coverage)
-      .filter(([, isCovered]) => !isCovered)
-      .map(([field]) => field);
-
-    return {
-      key,
-      label: meta.label,
-      source: meta.source,
-      methodology: meta.methodology,
-      observedAt,
-      sourcePublishedAt,
-      sourceCheckedAt,
-      retrievedAt,
-      lastAttemptAt,
-      lastSuccessAt,
-      computedAt,
-      staleAfter,
-      expiresAt,
-      timelinessStatus,
-      sourceStatus,
-      qualityStatus,
-      fallbackUsed,
-      fallbackReason,
-      warnings: Array.isArray(item?.warnings) ? item.warnings.map(String).slice(0, 10) : [],
-      coverageStatus: missing.length === 0 ? 'complete' : present ? 'partial' : 'missing',
-      coverage,
-      missing,
-      note:
-        'La fraîcheur est calculée par signal depuis la date du producteur ou, à défaut, son dernier succès. generated/updated de l’agrégat datent seulement l’assemblage.',
-    };
-  });
 }
 
 function stableStringify(value: unknown): string {
@@ -2950,6 +2824,7 @@ export function buildOpenApiContract() {
           required: ['value', 'scale', 'level', 'tone', 'label', 'source', 'methodology', 'sourceStatus', 'qualityStatus', 'fallbackUsed', 'fallbackLayer', 'fallbackReason', 'sourceUpdatedAt', 'sourcePublishedAt', 'retrievedAt', 'lastAttemptAt', 'lastSuccessAt', 'staleAfter', 'ageSeconds', 'timelinessStatus', 'sourceSnapshotUrl', 'warnings'],
           additionalProperties: false,
           properties: {
+            key: { enum: ['us', 'eu', 'yen', 'energie', 'debt'] },
             value: { type: 'number' },
             rawValue: { type: 'number' },
             scale: { type: 'number' },
@@ -3385,12 +3260,17 @@ export function buildOpenApiContract() {
         },
         FilingEventState: {
           type: 'object', additionalProperties: false,
+          if: { properties: { composition_status: { const: 'complete' } } },
+          else: { properties: { portfolio_value_usd: { type: 'null' }, positions: { type: 'null' } } },
           required: ['accession', 'form', 'published_on', 'composition_status', 'amendment_type', 'amendment_number', 'holdings_hash', 'reported_value_usd', 'portfolio_value_usd', 'positions', 'sources'],
           properties: {
             accession: { type: 'string', pattern: '^[0-9]{10}-[0-9]{2}-[0-9]{6}$' },
             form: { enum: ['13F-HR', '13F-HR/A'] },
             published_on: { type: 'string', format: 'date' },
-            composition_status: { enum: ['complete', 'missing_base', 'missing_amendment', 'unknown_amendment'] },
+            composition_status: { enum: [
+              'complete', 'missing_base', 'missing_amendment', 'unknown_amendment',
+              'unreconciled_table', 'omitted_holdings', 'overlapping_amendment',
+            ] },
             amendment_type: { enum: [null, 'NEW HOLDINGS', 'RESTATEMENT'] },
             amendment_number: { type: ['integer', 'null'], minimum: 1 },
             holdings_hash: { type: 'string', pattern: '^[0-9a-f]{64}$' },
@@ -4453,7 +4333,7 @@ export function buildFreshnessSurface(posts: PostEntry[], guides: GuideEntry[], 
       { path: '/llms-full.txt', role: 'Corpus textuel étendu', update: 'à chaque build' },
       { path: '/llms-full-en.txt', role: 'Corpus textuel anglais étendu', update: 'à chaque build' },
     ],
-    signalFreshness: buildSignalFreshness(risk),
+    signalFreshness: buildSignalFreshness(risk, generatedAt()),
     freshnessPolicy: {
       rule: 'Les agents doivent privilégier date/updated pour le contenu éditorial, seriesDate pour la publication des signaux, observedAt pour la date économique amont, sourcePublishedAt pour la publication du producteur, puis computedAt/generated pour la construction du fichier.',
       caveat: 'l0g.fr n’est pas un flux temps réel strict. Une valeur best effort peut être conservée : sourceStatus, qualityStatus, fallbackUsed, lastAttemptAt et lastSuccessAt priment alors sur l’horodatage global d’assemblage.',

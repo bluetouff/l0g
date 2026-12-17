@@ -11,15 +11,14 @@
  *   - télémétrie optionnelle limitée à des compteurs agrégés sans IP ni identifiant.
  *   - un serveur + un transport neufs par requête (mode stateless, isolation).
  *
- * Données : lues sur le disque, dans le site déjà déployé (Agent Surface, risk.json
- * et debt-risk.json générés au build), avec un cache lié au répertoire réel de la release. Le texte complet d'un article est
- * extrait à la demande depuis le HTML construit.
+ * Le corpus éditorial est mis en cache par release. En production, les signaux
+ * courants sont relus dans les fichiers publics de l’agrégateur à chaque requête.
  */
 import http from 'node:http';
 import { execFileSync } from 'node:child_process';
-import { realpathSync } from 'node:fs';
-import { readFile, realpath } from 'node:fs/promises';
-import { join } from 'node:path';
+import { constants, realpathSync } from 'node:fs';
+import { open, readFile, realpath } from 'node:fs/promises';
+import { isAbsolute, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
@@ -30,6 +29,7 @@ import { html as html5, parse as parseHtml } from 'parse5';
 import { agentPrompts, renderAgentPrompt } from '../src/lib/agent-prompts.mjs';
 import { MCP_PROTOCOL_VERSION, MCP_VERSION } from '../src/config/agent-contract.mjs';
 import { SignalFreshnessSchema } from './schemas/signal-freshness.mjs';
+import { buildSignalFreshness, SIGNAL_FRESHNESS_KEYS } from '../src/config/signal-freshness-contract.mjs';
 import { createMcpUsageStore, classifyMcpFailure } from './usage-telemetry.mjs';
 import { createReleaseCache } from './release-cache.mjs';
 import { evidenceGraphIndex } from './evidence-graph-index.mjs';
@@ -47,6 +47,8 @@ const MCP_PATH = process.env.MCP_PATH || '/mcp';
 const MCP_COMPACT_PATH = process.env.MCP_COMPACT_PATH || `${MCP_PATH.replace(/\/$/, '')}/compact`;
 const MCP_USAGE_PATH = process.env.MCP_USAGE_PATH || '';
 const DATA_DIR = process.env.L0G_DATA_DIR || fileURLToPath(new URL('../dist/', import.meta.url));
+const RISK_DIR = process.env.L0G_RISK_DATA_DIR;
+const LIVE_RISK = Boolean(RISK_DIR) || process.env.NODE_ENV === 'production';
 const SITE = (process.env.L0G_SITE || 'https://l0g.fr').replace(/\/$/, '');
 const ALLOWED_HOSTS = new Set(
   (process.env.MCP_ALLOWED_HOSTS || 'l0g.fr,127.0.0.1,localhost')
@@ -168,7 +170,7 @@ async function readJson(baseDir, rel) {
 async function readText(baseDir, rel) {
   return readFile(join(baseDir, rel), 'utf-8');
 }
-export const loadData = createReleaseCache(resolveDataDir, async (dataDir) => {
+const loadCorpus = createReleaseCache(resolveDataDir, async (dataDir) => {
   const agent = await readJson(dataDir, 'agents.json');
   const openapi = await readJson(dataDir, 'openapi.json');
   const catalog = await readJson(dataDir, 'api/v1/catalog.json');
@@ -189,11 +191,11 @@ export const loadData = createReleaseCache(resolveDataDir, async (dataDir) => {
   const evidenceGraph = await readJson(dataDir, 'api/v1/evidence-graph.json');
   let risk = null;
   try {
-    risk = await readJson(dataDir, 'api/v1/risk.json');
+    if (!LIVE_RISK) risk = await readJson(dataDir, 'api/v1/risk.json');
   } catch { /* risk optionnel */ }
   let debtRisk = null;
   try {
-    debtRisk = await readJson(dataDir, 'api/v1/debt-risk.json');
+    if (!LIVE_RISK) debtRisk = await readJson(dataDir, 'api/v1/debt-risk.json');
   } catch { /* dette US optionnelle */ }
   let signalHistory = null;
   try {
@@ -205,10 +207,83 @@ export const loadData = createReleaseCache(resolveDataDir, async (dataDir) => {
   } catch { /* historique optionnel */ }
   let confluence = null;
   try {
-    confluence = await readJson(dataDir, 'confluence.json');
+    if (!LIVE_RISK) confluence = await readJson(dataDir, 'confluence.json');
   } catch { /* confluence optionnelle */ }
   return { dataDir, agent, openapi, catalog, searchIndex, claims, sources, freshness, integrity, changes, riskDiff, blackBox, evidenceGraph, risk, debtRisk, signalHistory, riskEvents, confluence };
 });
+
+// Publishers use atomic rename. Bound and read the same descriptor, never a
+// symlink or an arbitrary path supplied in a request.
+async function readPublished(directory, name) {
+  if (!directory || !isAbsolute(directory)) return null;
+  const file = await open(join(directory, name), constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    const stat = await file.stat();
+    if (!stat.isFile() || !stat.size || stat.size > 2_000_000) return null;
+    const bytes = Buffer.alloc(stat.size);
+    const { bytesRead } = await file.read(bytes, 0, bytes.length, 0);
+    return bytesRead === bytes.length ? JSON.parse(bytes.toString('utf8')) : null;
+  } finally {
+    await file.close();
+  }
+}
+
+export async function withLiveRisk(corpus, directory, now = Date.now()) {
+  const [api, detail] = await Promise.all([
+    readPublished(directory, 'api-risk.json').catch(() => null),
+    readPublished(directory, 'confluence.json').catch(() => null),
+  ]);
+  const snapshot = Date.parse(signalTimestamp(api?.snapshot));
+  const generated = Date.parse(signalTimestamp(api?.generated));
+  const current = api?.version === '2' && api.staleAfter === 'PT30M'
+    && ['ok', 'degraded'].includes(api.status) && api.indices && typeof api.indices === 'object'
+    && !Array.isArray(api.indices) && snapshot <= generated && generated <= now && now - snapshot < 30 * 60_000;
+  const rows = current ? SIGNAL_FRESHNESS_KEYS.filter(key => api.indices[key]?.key === key)
+    .map(key => api.indices[key]) : [];
+  const signalFreshness = buildSignalFreshness({ indices: rows }, new Date(now).toISOString());
+  const indices = {};
+  for (const health of signalFreshness) {
+    const { key } = health;
+    const row = rows.find(item => item.key === key);
+    if (!row) continue;
+    const oldest = signalTimestamp(row.observationWindow?.oldest);
+    const latest = signalTimestamp(row.observationWindow?.latest);
+    const dated = row.observedAtMethod === 'latest-component-observation'
+      && oldest && latest && signalTimestamp(row.observedAt)
+      && Date.parse(oldest) <= Date.parse(latest) && Date.parse(latest) === Date.parse(row.observedAt);
+    const requiresDeadline = (key === 'debt' && row.methodologyVersion === '2.0')
+      || (key === 'us' && row.qualityStatus === 'official-delayed');
+    if ((requiresDeadline || row.validUntil != null) && !(Date.parse(signalTimestamp(row.validUntil)) > now)) {
+      health.timelinessStatus = 'stale';
+    }
+    if (row.timelinessStatus !== 'fresh' && health.timelinessStatus === 'fresh') health.timelinessStatus = 'unknown';
+    const covered = dated && health.coverageStatus === 'complete'
+      && (row.coverageStatus === undefined || row.coverageStatus === 'complete');
+    indices[key] = {
+      ...row, methodology: health.methodology, timelinessStatus: health.timelinessStatus,
+      coverageStatus: covered ? 'complete' : 'partial',
+      missing: row.missing === undefined ? health.missing : row.missing,
+      backtestUsable: Boolean(covered && (row.backtestUsable === undefined || row.backtestUsable === true)),
+    };
+  }
+  // The detail and API are written separately. Never join two generations.
+  const summary = current && api.confluence?.generated === api.snapshot ? api.confluence : null;
+  const confluence = summary && detail?.generated === summary.generated
+    && detail?.filingEvents?.streamId === summary.filingEvents?.streamId
+    && detail?.filingEvents?.cursor === api.confluence.filingEvents?.cursor
+    && detail?.sourceStatus === 'ok' && detail.fallbackUsed === false && Array.isArray(detail.items)
+    ? detail : null;
+  return {
+    ...corpus, liveRisk: true, debtRisk: null, confluence,
+    risk: current ? { ...api, indices, confluence: summary } : null,
+    freshness: { ...corpus.freshness, signalFreshness },
+  };
+}
+
+export async function loadData() {
+  const corpus = await loadCorpus();
+  return LIVE_RISK ? withLiveRisk(corpus, RISK_DIR) : corpus;
+}
 
 // --- helpers ---
 const norm = (s) => String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -1300,8 +1375,8 @@ export function buildServer(data, options = {}) {
   const historyCurrent = signalHistory?.current && typeof signalHistory.current === 'object'
     ? signalHistory.current
     : {};
-  const signalCandidates = { ...historyCurrent, ...(risk?.indices || {}) };
-  if (debtRisk?.signal?.key === 'debt') {
+  const signalCandidates = data.liveRisk ? (risk?.indices ?? {}) : { ...historyCurrent, ...(risk?.indices || {}) };
+  if (!data.liveRisk && debtRisk?.signal?.key === 'debt') {
     signalCandidates.debt = {
       ...debtRisk.signal,
       label: debtRisk.provenance?.label || 'Debt Risk Radar',
@@ -3221,7 +3296,8 @@ export function buildServer(data, options = {}) {
         }
 
         const original = result.structuredContent || {};
-        const asOf = original.frame?.date
+        const asOf = (mode === 'current' && original.snapshot)
+          || original.frame?.date
           || original.latestFrame?.date
           || original.anchorDate
           || original.updated
@@ -3237,7 +3313,7 @@ export function buildServer(data, options = {}) {
               }))
             : [];
         const freshnessSummary = mode === 'current' ? {
-          generated: freshness?.generated || original.generated || null,
+          generated: original.generated || null,
           asOf,
           instruments: currentIndices.map((item) => ({
             instrument: item.key || null,
@@ -3412,7 +3488,7 @@ const httpServer = http.createServer(async (req, res) => {
     try {
       const data = await loadData();
       return send(res, 200, {
-        ok: true,
+        ok: !LIVE_RISK || Boolean(RISK_DIR && isAbsolute(RISK_DIR)),
         server: MCP_SERVER_INFO,
         agentSurface: {
           version: data.agent?.version || null,
@@ -3421,6 +3497,7 @@ const httpServer = http.createServer(async (req, res) => {
         data: {
           freshnessVersion: data.freshness?.version || null,
           freshnessGenerated: data.freshness?.generated || null,
+          riskSnapshot: data.risk?.snapshot ?? null,
           claimsVersion: data.claims?.version || null,
           claimsGenerated: data.claims?.generated || null,
         },

@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { buildServer } from './server.mjs';
+import { buildServer, withLiveRisk } from './server.mjs';
 import { classifyMcpFailure } from './usage-telemetry.mjs';
 
 async function withClient(t, surface = 'compact', overrides = {}) {
@@ -334,4 +334,101 @@ test('a nominal zero is a valid current score', async t => {
   assert.deepEqual(signal.availabilityReasons, []);
   assert.equal(signal.value, 0);
   assert.equal(signal.backtestUsable, true);
+});
+
+async function liveFixture(t) {
+  const directory = await mkdtemp(join(tmpdir(), 'l0g-current-'));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const snapshot = '2026-12-16T20:02:55Z';
+  const now = Date.parse(snapshot) + 10_000;
+  const published = { ...energyFixture, key: 'energie', staleAfter: 'PT6H',
+    observedAtMethod: 'latest-component-observation', lastAttemptAt: snapshot, lastSuccessAt: snapshot,
+    observationWindow: { oldest: energyFixture.observedAt, latest: energyFixture.observedAt } };
+  for (const key of ['coverageStatus', 'missing', 'backtestUsable']) delete published[key];
+  const api = { version: '2', staleAfter: 'PT30M', status: 'ok', snapshot, generated: '2026-12-16T20:02:58Z',
+    indices: { energie: published }, confluence: { generated: snapshot, filingEvents: { cursor: 9 } } };
+  const details = { ...api.confluence, sourceStatus: 'ok', fallbackUsed: false, items: [{ ticker: 'TEST' }] };
+  const old = { ...energyFixture, value: 99 };
+  const corpus = { risk: { snapshot: 'old', indices: { energie: old } },
+    debtRisk: { signal: { ...old, key: 'debt' } }, signalHistory: { current: { us: old } },
+    freshness: { generated: '2026-12-01T10:00:00Z' } };
+  const publish = async (value, name = 'api-risk.json') => {
+    await writeFile(join(directory, 'pending'), JSON.stringify(value));
+    await rename(join(directory, 'pending'), join(directory, name));
+  };
+  await publish(api);
+  await publish(details, 'confluence.json');
+  return { directory, api, now, publish, details, read: (at = now) => withLiveRisk(corpus, directory, at) };
+}
+
+test('one static release tracks atomic risk updates on compact, full and resource views', async t => {
+  const { api, publish, read, details } = await liveFixture(t);
+  const live = await read();
+  const { client } = await withClient(t, 'compact', live);
+  const first = (await client.callTool({ name: 'get_risk_state', arguments: { mode: 'current' } })).structuredContent;
+  assert.equal(first.asOf, api.snapshot);
+  assert.equal(first.freshness.generated, api.generated);
+  assert.equal(first.indices.energie.value, 47);
+  assert.equal(first.confluence.filingEvents.cursor, 9);
+  assertWithheld(first.indices.debt);
+  assertWithheld(first.indices.us);
+  assert.equal(live.confluence.items[0].ticker, 'TEST');
+  api.indices.energie.value = 0;
+  api.confluence.filingEvents.cursor++;
+  await publish(api);
+  const next = await read();
+  assert.equal(next.confluence, null);
+  assert.equal(live.risk.indices.energie.value, 47);
+  const full = (await withClient(t, 'full', next)).client;
+  const result = await full.callTool({ name: 'get_risk_indices', arguments: {} });
+  assert.equal(result.structuredContent.indices.energie.value, 0);
+  assert.equal(result.structuredContent.confluence.filingEvents.cursor, 10);
+  const resource = await full.readResource({ uri: 'l0g://signals/current' });
+  assert.equal(JSON.parse(resource.contents[0].text).indices.energie.value, 0);
+  const freshness = await full.callTool({ name: 'get_freshness', arguments: {} });
+  assert.equal(freshness.structuredContent.signalFreshness.find(row => row.key === 'energie').timelinessStatus, 'fresh');
+  await publish({ ...details, filingEvents: { cursor: 10 } }, 'confluence.json');
+  assert.equal((await read()).confluence.filingEvents.cursor, 10);
+  await publish({ ...details, filingEvents: { cursor: 10, streamId: 'b'.repeat(32) } }, 'confluence.json');
+  assert.equal((await read()).confluence, null);
+  api.confluence.generated = '2026-12-15T20:02:55Z';
+  await publish(api);
+  assert.equal((await read()).risk.confluence, null);
+});
+
+test('a stale, absent, malformed or linked aggregate never resurrects static values', async t => {
+  const { api, directory, publish, read } = await liveFixture(t);
+  assert.equal((await read(Date.parse(api.snapshot) + 30 * 60_000)).risk, null);
+  assert.equal((await read(Date.parse(api.generated) - 1)).risk, null);
+  const path = join(directory, 'api-risk.json');
+  await writeFile(path, '{');
+  assert.equal((await read()).risk, null);
+  await rm(path);
+  const absent = await read();
+  assert.equal(absent.risk, null);
+  assert.equal(absent.confluence, null);
+  const { client } = await withClient(t, 'full', absent);
+  const current = await client.callTool({ name: 'get_risk_indices', arguments: {} });
+  assert.equal(current.isError, true);
+  assert.equal(JSON.stringify(current).includes(directory), false);
+  const resource = await client.readResource({ uri: 'l0g://signals/current' });
+  for (const row of Object.values(JSON.parse(resource.contents[0].text).indices)) assertWithheld(row);
+  await publish(api, 'other');
+  await symlink(join(directory, 'other'), path);
+  assert.equal((await read()).risk, null);
+  await publish(api);
+  assert.equal((await read()).risk.snapshot, api.snapshot);
+});
+
+test('a recent aggregate cannot override a source deadline or missing observation', async t => {
+  const { api, publish, read } = await liveFixture(t);
+  const row = api.indices.energie;
+  for (const change of [{ validUntil: api.snapshot }, { sourcePublishedAt: '2026-12-15T00:00:00Z' },
+    { observationWindow: null }, { timelinessStatus: 'unknown' }, { backtestUsable: false }, { missing: ['brent'] }]) {
+    api.indices.energie = { ...row, ...change };
+    await publish(api);
+    const { client } = await withClient(t, 'compact', await read());
+    const result = await client.callTool({ name: 'get_risk_state', arguments: {} });
+    assertWithheld(result.structuredContent.indices.energie);
+  }
 });

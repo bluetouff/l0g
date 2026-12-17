@@ -1,25 +1,15 @@
-# Serveur MCP l0g.fr 1.24.12
+# Serveur MCP l0g.fr 1.24.13
 
-## Indicateurs en différé officiel
+## Actualisation des indicateurs de risque
 
-Quand la publication d’une composante prend du retard, le serveur distingue
-le dernier score publié de la valeur utilisable comme donnée courante.
-Pour l’indicateur énergie, le résumé donne les dates du Brent et du WTI
-lorsqu’elles sont disponibles. La date de la composante la plus récente
-peut correspondre à un autre marché.
+Les vues courantes suivent désormais chaque mise à jour de l’agrégateur,
+y compris entre deux publications du site. Dans `get_risk_state`, `asOf`
+date le relevé et `generated` la génération du fichier de l’API. Les dates
+des observations économiques restent propres à chaque indicateur.
 
-Dans `get_risk_state` en mode `current` et dans `get_risk_indices`,
-`availabilityReasons` précise les motifs d’indisponibilité. La mention
-`official-delayed` signale un différé de publication. Les incidents de
-collecte, les données périmées et les lacunes de couverture sont signalés
-séparément. Le champ `missing` ne signale plus une date d’observation
-manquante au seul motif que la valeur courante est indisponible.
-
-Le dernier score reste consultable dans `lastKnownValue`. Les champs
-`lastKnownObservedAt` et `lastKnownPublishedAt` donnent les dates d’observation
-et de publication lorsqu’elles sont connues. Le détail des composantes
-figure dans `componentDates`. En différé officiel, `value` reste à `null`
-et `backtestUsable` à `false`.
+Si le relevé a atteint 30 minutes ou si le fichier est illisible, la vue
+courante signale son indisponibilité. Les observations historiques
+restent consultables avec leurs propres dates.
 
 ## Accès
 

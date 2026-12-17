@@ -887,12 +887,19 @@ def _confluence_freshness(data, retrieved_at):
     metadata = data.get("metadata") if isinstance(data.get("metadata"), dict) else {}
     enrichment = metadata.get("cache_institutional_enrichment")
     enrichment = enrichment if isinstance(enrichment, dict) else {}
+    coverage = metadata.get("universe_coverage")
+    coverage = coverage if isinstance(coverage, dict) else {}
+    report_date = enrichment.get("report_date") or coverage.get("report_date")
+    try:
+        report_date = _event_day(report_date, retrieved_at)
+    except (ValueError, TypeError):
+        report_date = None
     upstream_generated_at = source_date(data)
     edgar_refresh_verified = metadata.get("edgar_refresh_verified") is True
     return {
         "l0gRetrievedAt": retrieved_at,
         "upstreamGeneratedAt": upstream_generated_at,
-        "institutionalReportDate": enrichment.get("report_date"),
+        "institutionalReportDate": report_date,
         "upstreamServedFromCache": metadata.get("served_from_cache"),
         "edgarRefreshVerified": edgar_refresh_verified,
         "validationStatus": metadata.get("validation_status"),
@@ -911,7 +918,10 @@ def _confluence_age(last_success_at, attempt_at):
 # A bounded mirror of the public 13F journal, independent of Confluence scores.
 FILING_EVENTS_URL = "https://13flow.eu/api/events/filings"
 FILING_EVENT_KINDS = {"baseline", "filing_observed", "amendment_observed", "data_revised"}
-FILING_COMPOSITIONS = {"complete", "missing_base", "missing_amendment", "unknown_amendment"}
+FILING_COMPOSITIONS = {
+    "complete", "missing_base", "missing_amendment", "unknown_amendment",
+    "unreconciled_table", "omitted_holdings", "overlapping_amendment",
+}
 
 
 def _event_integer(value, minimum=0):

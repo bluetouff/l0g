@@ -8,6 +8,7 @@ ConditionPathIsDirectory=@L0G_MCP_BASE@
 [Service]
 Environment=L0G_MCP_BASE=@L0G_MCP_BASE@
 Environment=L0G_DEPLOY_BASE=@L0G_DEPLOY_BASE@
+Environment=L0G_RISK_DATA_DIR=@L0G_RISK_DATA_DIR@
 Type=oneshot
 ExecStart=/usr/local/sbin/l0g-mcp-deploy
 TimeoutStartSec=12min

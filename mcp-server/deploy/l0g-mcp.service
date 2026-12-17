@@ -23,6 +23,7 @@ Environment=MCP_PORT=8848
 Environment=MCP_PATH=/mcp
 Environment=MCP_USAGE_PATH=%S/l0g-mcp/usage.json
 Environment=L0G_DATA_DIR=@L0G_DEPLOY_BASE@/current
+Environment=L0G_RISK_DATA_DIR=@L0G_RISK_DATA_DIR@
 Environment=L0G_SITE=https://l0g.fr
 Environment=MCP_ALLOWED_HOSTS=l0g.fr,127.0.0.1,localhost
 Environment=MCP_ALLOWED_ORIGINS=https://l0g.fr
@@ -65,7 +66,7 @@ AmbientCapabilities=
 # Acces disque : corpus et runtime en lecture seule ; seul StateDirectory persiste
 # les compteurs MCP agrégés sans IP, cookie, session ni empreinte. Les libellés
 # normalisés `other` restent privés sept jours pour la maintenance de taxonomie.
-ReadOnlyPaths=@L0G_DEPLOY_BASE@ @L0G_MCP_BASE@
+ReadOnlyPaths=@L0G_DEPLOY_BASE@ @L0G_MCP_BASE@ @L0G_RISK_DATA_DIR@
 # Limites de ressources
 LimitNOFILE=4096
 LimitCORE=0

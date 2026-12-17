@@ -68,6 +68,18 @@ test('un état incomplet ne produit pas un faux total exploitable', async () => 
   assert.match(stateSummary({ composition_status: 'complete', positions: 1, portfolio_value_usd: null }), /valeur indisponible/);
 });
 
+test('les motifs de quarantaine sont lisibles dans les deux langues sans publier de faux total', async () => {
+  const { stateSummary } = await import('../public/filing-events.js');
+  for (const composition_status of ['unreconciled_table', 'omitted_holdings', 'overlapping_amendment']) {
+    const state = { composition_status, positions: 1, portfolio_value_usd: 10000 };
+    for (const en of [false, true]) {
+      const summary = stateSummary(state, en);
+      assert.match(summary, en ? /Combined total unavailable/ : /total reconstitué indisponible/);
+      assert.doesNotMatch(summary, /inconnue|unknown|10/);
+    }
+  }
+});
+
 test('English 13F summaries preserve precision and withhold unverified totals', async () => {
   const { stateSummary } = await import('../public/filing-events.js');
   assert.match(stateSummary(null, true), /No earlier entry/);

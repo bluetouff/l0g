@@ -55,7 +55,8 @@ agent / client MCP
                           $L0G_DEPLOY_BASE/current/openapi.json
                           $L0G_DEPLOY_BASE/current/api/v1/*.json|*.ndjson
                           $L0G_DEPLOY_BASE/current/risk-events.json
-                          $L0G_DEPLOY_BASE/current/confluence.json
+                          $L0G_RISK_DATA_DIR/api-risk.json
+                          $L0G_RISK_DATA_DIR/confluence.json
                           $L0G_DEPLOY_BASE/current/posts|guides/<slug>/index.html
                           $L0G_DEPLOY_BASE/current/en/analysis|guides/<slug>/index.html
 ```
@@ -65,8 +66,12 @@ agent / client MCP
   `search-index.json`, `claims.json`, `evidence-graph.json`, `sources.json`, `freshness.json`, `integrity.json`,
   `changes.json`, `risk-diff.json`, `black-box.json`, leurs variantes NDJSON, `openapi.json`, `risk.json`, `debt-risk.json`,
   `risk-events.json` et `confluence.json`. Le service ne fait que **lire** ces fichiers.
-  Le cache est lié au répertoire réel de la release atomique : il est conservé tant que le
-  symlink `current` pointe sur la même release, puis rechargé après la bascule.
+  Le cache du corpus suit la release atomique. En production, la vue courante
+  relit les fichiers publics de l’agrégateur à chaque requête. Le détail de
+  Confluence exige la même génération et le même curseur que le résumé.
+  Un agrégat absent, futur ou vieux de 30 minutes rend la vue courante
+  indisponible. Les tests hors production sans répertoire de données dynamiques
+  conservent le corpus statique.
 - Mode **stateless + réponse JSON** : pas de session à stocker, un serveur et un
   transport neufs par requête.
 - Un agrégat MCP séparé compte par jour et endpoint les initialisations,

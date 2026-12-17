@@ -81,8 +81,18 @@ Le tag ne doit pas être déplacé. Une correction crée une nouvelle version Se
 
 ## Configuration locale du service
 
-Conserver le profil de déploiement sur le serveur. Il fournit `L0G_MCP_BASE`
-et `L0G_DEPLOY_BASE`. Générer les unités `l0g-mcp.service` et
+Conserver le profil de déploiement sur le serveur. Il fournit `L0G_MCP_BASE`,
+`L0G_DEPLOY_BASE` et `L0G_RISK_DATA_DIR`. Ce dernier doit désigner le même
+répertoire de publications que les alias Apache de l’agrégateur.
+Pour la migration vers 1.24.13, avant de publier le tag, mettre à jour
+les deux unités et le script de déploiement depuis le commit vérifié.
+Conserver leurs sauvegardes et les surcharges locales. Vérifier la lecture
+de `api-risk.json` et `confluence.json` par le service sans élargir les droits.
+Le contrôle du candidat refuse un agrégat absent ou expiré.
+Comparer après activation le champ `snapshot` et le curseur du journal de
+`get_risk_state` à ceux de `/api/v1/risk.json`, puis répéter après une collecte.
+
+Générer les unités `l0g-mcp.service` et
 `l0g-mcp-deploy.service` à partir des modèles de la version vérifiée depuis le checkout Git vérifié de la même version avec
 `python3 deploy/render-local-config.py <modèle>`. Vérifier les unités rendues
 avec `systemd-analyze verify` avant de les installer. Le timer ne déploie

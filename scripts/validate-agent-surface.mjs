@@ -181,12 +181,30 @@ function validateOpenapiArtifacts() {
     assert(!validateTraffic(malformed), `diagnostic HTML invalide accepté: ${field}`);
   }
   const validateFilingFeed = ajv.getSchema('#/components/schemas/FilingEventFeed');
+  const snapshot = readJson('dist/confluence.json');
+  const schema = readJson('dist/schemas/confluence-snapshot.json');
+  assert(schema.$id === snapshot.schema, 'schéma du snapshot Confluence incohérent');
+  const validateSnapshot = ajv.compile(schema);
+  assert(validateSnapshot(snapshot), `snapshot Confluence invalide: ${JSON.stringify(validateSnapshot.errors?.slice(0, 3))}`);
+  assert(!validateSnapshot({ ...snapshot, sourceStatus: 'fallback', fallbackUsed: true, items: [{ ...snapshot.items[0] }] }),
+    'un repli Confluence doit retirer les lignes');
   assert(validateFilingFeed, 'schema du journal 13F absent');
   const journalFixture = { version: 1, source: 'https://13flow.eu/api/events/filings',
     scope: 'observed_13f_revisions', status: 'unavailable', lastAttemptAt: '2026-09-16T12:00:00Z',
     lastSuccessAt: null, streamId: null, startedAt: null, cursor: 0, historyResetAt: null,
     events: [], retainedLimit: 100 };
   assert(validateFilingFeed(journalFixture), 'un journal indisponible doit rester représentable');
+  const validateState = ajv.getSchema('#/components/schemas/FilingEventState');
+  const accession = '0000902664-26-000001';
+  const state = { accession, form: '13F-HR', published_on: '2026-09-10', amendment_type: null, amendment_number: null,
+    holdings_hash: 'a'.repeat(64), reported_value_usd: 100, portfolio_value_usd: null, positions: null,
+    sources: [{ accession, url: 'https://www.sec.gov/Archives/edgar/data/1998597/000090266426000001/' }] };
+  for (const composition_status of ['unreconciled_table', 'omitted_holdings', 'overlapping_amendment']) {
+    assert(validateState({ ...state, composition_status }), 'statut de quarantaine refusé');
+    assert(!validateState({ ...state, composition_status, positions: 1 }), 'total incomplet accepté');
+    assert(!validateState({ ...state, composition_status, portfolio_value_usd: 0 }), 'valeur non vérifiée acceptée');
+  }
+  assert(!validateState({ ...state, composition_status: 'unknown' }), 'statut inconnu accepté');
   assert(!validateFilingFeed({ ...journalFixture, privateWorkspace: {} }), 'aucun champ privé non documenté');
   assert(!validateFilingFeed({ ...journalFixture, events: [{ id: 'incomplete' }] }), 'événements incomplets refusés');
   const artifacts = [

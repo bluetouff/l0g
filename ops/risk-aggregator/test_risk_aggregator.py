@@ -642,6 +642,13 @@ class AggregatorContractTest(unittest.TestCase):
             self.assertEqual(payload["provenanceStatus"], "partial")
             self.assertEqual(json.loads(output.read_text())["items"][0]["ticker"], "TEST")
 
+    def test_institutional_period_comes_from_the_13f_scope_not_the_retrieval_date(self):
+        for date, expected in [('2026-06-30', '2026-06-30'), ('2026-02-31', None),
+                               ('2026-12-31', None), (None, None)]:
+            data = {'metadata': {'universe_coverage': {'report_date': date}}}
+            result = RISK._confluence_freshness(data, '2026-09-16T12:00:00Z')
+            self.assertEqual(result['institutionalReportDate'], expected)
+
     def test_confluence_failure_preserves_health_but_removes_old_rows(self):
         previous = {
             "version": "2",
@@ -706,6 +713,27 @@ class FilingEventsTest(unittest.TestCase):
         self.assertEqual(later['events'], result['events'])
         self.assertEqual(later['lastSuccessAt'], LATER)
         self.assertEqual(later['events'][0]['firstSeenAt'], NOW)
+
+    def test_incomplete_holdings_advance_cursor_without_publishing_totals(self):
+        original = self.collect(page())
+        statuses = ['unreconciled_table', 'omitted_holdings', 'overlapping_amendment']
+        rows = [event(i) for i in range(2, 5)]
+        for row, status in zip(rows, statuses):
+            row['after'].update(composition_status=status, positions=None, portfolio_value_usd=None)
+        with patch.object(RISK, 'fetch_json', side_effect=[page(rows[:2], head=4, more=True), page(rows[2:])]):
+            result = RISK.collect_filing_events(original, LATER)
+        self.assertEqual((result['status'], result['cursor']), ('ok', 4))
+        states = [row['after'] for row in result['events'][1:]]
+        self.assertEqual([state['composition_status'] for state in states], statuses)
+        self.assertTrue(all(state['positions'] is None and state['portfolio_value_usd'] is None
+                            and state['reported_value_usd'] == 100.25 for state in states))
+        for invalid in [dict(positions=0), dict(portfolio_value_usd=0), dict(composition_status='unknown')]:
+            bad = event(5)
+            bad['after'].update(states[0])
+            bad['after'].update(invalid)
+            rejected = self.collect(page([bad]), result, LATER)
+            self.assertEqual((rejected['status'], rejected['cursor']), ('unavailable', 4))
+            self.assertEqual(rejected['events'], result['events'])
 
     def test_malformed_and_hostile_pages_fail_closed_without_freshening_history(self):
         original = self.collect(page())

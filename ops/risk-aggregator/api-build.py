@@ -17,11 +17,11 @@ import xml.sax.saxutils as sx
 DATA = os.environ.get("L0G_RISK_DATA_DIR", "")
 SITE = "https://l0g.fr"
 META = {
-    "us": {"label": "US Macro Dashboard", "source": "https://us.l0g.fr"},
-    "eu": {"label": "EU Macro Dashboard", "source": "https://euro.l0g.fr"},
-    "yen": {"label": "Yen Carry Monitor", "source": "https://yct.l0g.fr"},
-    "energie": {"label": "Energie Monitor", "source": "https://energie.l0g.fr"},
-    "debt": {"label": "Debt Risk Radar", "source": "https://debt.l0g.fr"},
+    "us": {"label": "US Macro Dashboard", "source": "https://us.l0g.fr", "methodology": SITE + "/methodologie/us-macro/"},
+    "eu": {"label": "EU Macro Dashboard", "source": "https://euro.l0g.fr", "methodology": SITE + "/methodologie/euro-macro/"},
+    "yen": {"label": "Yen Carry Monitor", "source": "https://yct.l0g.fr", "methodology": SITE + "/methodologie/yen-carry/"},
+    "energie": {"label": "Energie Monitor", "source": "https://energie.l0g.fr", "methodology": SITE + "/methodologie/energie/"},
+    "debt": {"label": "Debt Risk Radar", "source": "https://debt.l0g.fr", "methodology": SITE + "/methodologie/debt-risk-radar/"},
 }
 
 
@@ -60,7 +60,7 @@ def build_api_json(risk, confluence):
         key = item.get("key")
         if key not in META:
             continue
-        indices[key] = {**item, "label": META[key]["label"], "source": META[key]["source"]}
+        indices[key] = {**item, **META[key]}
 
     confluence_public = None
     items = (confluence or {}).get("items") if confluence else None
