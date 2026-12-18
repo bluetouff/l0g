@@ -5239,7 +5239,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/analysis/openai-credit-rating-nvidia-guarantee-ipo/',
     ...privateCreditSection,
     atlas: {
-      articles: [{ label: 'OpenAI, Nvidia and the Piketon leases', href: '/en/analysis/openai-nvidia-ohio-leases/', kind: 'article' }, {"label": "Broadcom, Anthropic and Blackstone: risk in the $63bn financing", "href": "/en/analysis/broadcom-anthropic-blackstone-63-billion-risk/", "kind": "article"}, { label: 'When credit starts sorting AI', href: '/en/analysis/when-credit-starts-sorting-ai/', kind: 'article' }],
+      articles: [{ label: 'OpenAI, Nvidia and the Piketon leases', href: '/en/analysis/openai-nvidia-ohio-leases/', kind: 'article' }, {"label": "Broadcom, Anthropic and Blackstone: risk in the $63bn financing", "href": "/en/analysis/broadcom-anthropic-blackstone-63-billion-risk/", "kind": "article"}, { label: 'When credit starts sorting AI', href: '/en/analysis/when-credit-starts-sorting-ai/', kind: 'article' }, { label: 'Wall Street is lending against Nvidia chips', href: '/en/analysis/nvidia-chips-collateral-ai-debt/', detail: 'Broadcom’s annual report ties the guarantee payment to the value recovered on the racks.', kind: 'article' }],
       intuition: 'A guarantee cap is a contractual limit. An eventual payment depends on the trigger, remedies and recoveries.',
       sources: [{ label: 'Nvidia, SEC, Exhibit 10.1', href: 'https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda2027q2ex101.htm', detail: 'A third-party guarantee: definitions, remedies and termination in sections 1, 12 and 13.', kind: 'source' }],
       related: ['investment-grade'],
