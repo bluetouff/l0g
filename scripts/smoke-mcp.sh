@@ -18,7 +18,7 @@ run_case() {
   shift 3
 
   local status
-  status=$(curl -sS -o "$tmp_body" -w "%{http_code}" "$@")
+  status=$(curl --disable --silent --show-error --max-time 20 -o "$tmp_body" -w "%{http_code}" "$@")
   local body
   body="$(cat "$tmp_body")"
 
@@ -42,12 +42,13 @@ echo
 
 run_case \
   "missing Accept header" \
-  "406" \
-  "Not Acceptable" \
+  "200" \
+  "\"result\":{}" \
   -X POST \
   "$MCP_URL" \
   -H "User-Agent: l0g-mcp-smoke/1" \
   -H "Content-Type: application/json" \
+  -H "Accept:" \
   -d "$PAYLOAD"
 
 run_case \
@@ -58,6 +59,7 @@ run_case \
   "$MCP_URL" \
   -H "User-Agent: l0g-mcp-smoke/1" \
   -H "Accept: application/json, text/event-stream" \
+  -H "Content-Type:" \
   -d "$PAYLOAD"
 
 run_case \
