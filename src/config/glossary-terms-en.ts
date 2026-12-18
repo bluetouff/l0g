@@ -1568,9 +1568,10 @@ export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
     "slug": "financement-circulaire",
     "sigle": "Circular financing",
     "nom": "When suppliers help finance their customers",
-    "def": "Money from an investment, loan or guarantee can return to the supplier as sales revenue. Tracing who funds purchases helps assess how independently demand can grow.",
+    "def": "A supplier finances a buyer whose purchases can then generate revenue for that supplier. Support can take the form of equity, credit or a guarantee. Investments, purchase commitments and revenue are recorded at different times. Tracing end-user payments and the support tied to their purchases helps measure independent demand.",
     "sectionTitle": "Private credit & markets",
     "accent": "var(--color-accent)",
+    "guide": "/en/analysis/ai-circular-funding-customer-demand/",
     "atlas": {}
   },
   {
