@@ -1,5 +1,6 @@
 import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
+import { PUBLICATION_NAME } from '../config/entities.ts';
 
 export async function GET(context) {
   const posts = (await getCollection('posts', ({ data }) => !data.draft)).sort(
@@ -7,7 +8,7 @@ export async function GET(context) {
   );
 
   return rss({
-    title: 'l0g.fr',
+    title: PUBLICATION_NAME,
     description: 'Macro, crypto, finance — analyses et signaux faibles. Par Bluetouff.',
     site: context.site,
     items: posts.map((post) => ({

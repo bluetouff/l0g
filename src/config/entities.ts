@@ -1,4 +1,5 @@
 export const SITE_URL = 'https://l0g.fr';
+export const PUBLICATION_NAME = 'l0g';
 export const ORGANIZATION_ID = `${SITE_URL}/#org`;
 export const AUTHOR_PROFILE_URL = `${SITE_URL}/about/`;
 export const AUTHOR_ID = `${AUTHOR_PROFILE_URL}#bluetouff`;
@@ -7,7 +8,7 @@ export const WEBSITE_ID = `${SITE_URL}/#website`;
 export const organizationEntity = {
   '@type': 'NewsMediaOrganization',
   '@id': ORGANIZATION_ID,
-  name: 'l0g',
+  name: PUBLICATION_NAME,
   alternateName: 'l0g.fr',
   legalName: 'Olivier Laurelli (EI)',
   url: `${SITE_URL}/`,
@@ -34,7 +35,7 @@ export const organizationEntity = {
 export const datasetCreatorEntity = {
   '@type': 'Organization',
   '@id': ORGANIZATION_ID,
-  name: 'l0g',
+  name: PUBLICATION_NAME,
   url: `${SITE_URL}/`,
 };
 
@@ -64,7 +65,7 @@ export const websiteEntity = {
   '@type': 'WebSite',
   '@id': WEBSITE_ID,
   url: `${SITE_URL}/`,
-  name: 'l0g',
+  name: PUBLICATION_NAME,
   alternateName: 'l0g.fr',
   inLanguage: ['fr', 'en'],
   creator: { '@id': AUTHOR_ID },

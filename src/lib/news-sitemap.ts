@@ -1,4 +1,5 @@
 import XMLBuilder from 'fast-xml-builder';
+import { PUBLICATION_NAME, SITE_URL } from '../config/entities.ts';
 
 export const NEWS_SITEMAP_MAX_AGE_MS = 2 * 24 * 60 * 60 * 1000;
 export const NEWS_SITEMAP_MAX_ENTRIES = 1_000;
@@ -25,8 +26,10 @@ function normalizeArticle(article: NewsSitemapArticle): NewsSitemapArticle {
   }
 
   const url = new URL(article.url);
-  if (url.protocol !== 'https:' && url.protocol !== 'http:') {
-    throw new Error(`URL Google News non HTTP(S) : ${article.url}`);
+  const prefix = article.language === 'en' ? '/en/analysis/' : '/posts/';
+  if (url.origin !== SITE_URL || url.username || url.password || url.search || url.hash ||
+      !url.pathname.startsWith(prefix) || !/^[^/]+\/$/.test(url.pathname.slice(prefix.length))) {
+    throw new Error(`URL Google News non canonique : ${article.url}`);
   }
 
   const title = article.title.trim();
@@ -83,7 +86,7 @@ export function selectNewsSitemapArticles(
 
 export function buildNewsSitemap(
   articles: NewsSitemapArticle[],
-  { now = new Date(), publicationName = 'l0g' }: NewsSitemapOptions = {},
+  { now = new Date(), publicationName = PUBLICATION_NAME }: NewsSitemapOptions = {},
 ): string {
   const normalizedPublicationName = publicationName.trim();
   if (!normalizedPublicationName) {
