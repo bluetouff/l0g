@@ -137,6 +137,21 @@ function auditYen(data, status, now, errors, warnings) {
   }
   const day = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
     && iso(value + 'T00:00:00Z')?.slice(0, 10) === value;
+  const boj = status?.sources?.boj;
+  if (boj?.status !== 'verified-config') {
+    if (boj?.error_code === 'boj-source-hash') {
+      errors.push('yen: document officiel BoJ modifié, revue requise');
+    } else if (['boj-new-decision', 'boj-stale-config'].includes(boj?.error_code)) {
+      errors.push('yen: décision BoJ à vérifier, confirmer le taux et sa date d’effet');
+    } else {
+      errors.push('yen: contrôle de la décision BoJ absent ou en échec');
+    }
+  } else if (day(boj.next_review_due)) {
+    const days = (Date.parse(boj.next_review_due) - Date.parse(now.slice(0, 10))) / 86_400_000;
+    if (days >= -1 && days <= 2) {
+      warnings.push(`yen: décision BoJ attendue le ${boj.next_review_due}, vérifier sa date d’effet en cas de changement`);
+    }
+  }
   for (const key of ['cot', 'tff']) {
     const meta = status?.sources?.[key];
     const latest = Array.isArray(data?.[key]) ? data[key].at(-1)?.d : null;

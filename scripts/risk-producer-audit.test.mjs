@@ -52,7 +52,7 @@ function fixture() {
     },
     yenStatus: {
       status: 'ok', checked_at: now, last_successful_publication_at: generated.yen,
-      sources: { cot: { ...cftc }, tff: { ...cftc } },
+      sources: { cot: { ...cftc }, tff: { ...cftc }, boj: { status: 'verified-config', next_review_due: '2026-07-31' } },
     },
     energy: { generated: generated.energie, composite: { score: 42.1 }, series: {
       brent: { label: 'Brent', date: '2026-07-13', tip_source: 'eia', source_data_policy: 'official-unfiltered-v1' },
@@ -392,6 +392,18 @@ test('YCT : avertir avant expiration du calendrier et déclencher une alerte à 
   assert.ok(early.ok && early.warnings.some(warning => warning.includes('45 jours')));
   for (const meta of Object.values(input.yenStatus.sources)) meta.calendar_valid_through = '2026-07-30';
   assert.ok(auditRiskFlow(input, now).errors.some(error => error.includes('14 jours')));
+});
+
+test('YCT : distinguer une décision BoJ imminente et un PDF officiel qui ne concorde plus', () => {
+  const input = fixture();
+  input.yenStatus.sources.boj.next_review_due = '2026-07-20';
+  const early = auditRiskFlow(input, now);
+  assert.ok(early.ok && early.warnings.some(warning => warning.includes('décision BoJ attendue le 2026-07-20')));
+  Object.assign(input.yenStatus.sources.boj, { status: 'failed', error_code: 'boj-source-hash' });
+  const failure = auditRiskFlow(input, now);
+  assert.ok(!failure.ok && failure.errors.some(error => error.includes('document officiel BoJ modifié')));
+  input.yenStatus.sources.boj.error_code = 'boj-new-decision';
+  assert.ok(auditRiskFlow(input, now).errors.some(error => error.includes('confirmer le taux et sa date d’effet')));
 });
 
 test('une publication inchangée reste saine après un contrôle producteur récent', () => {
