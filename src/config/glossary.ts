@@ -247,7 +247,7 @@ const rawGlossarySections: GlossarySourceSection[] = [
       {"sigle": "Bonification d’intérêt", "nom": "Prise en charge d’une partie des intérêts par un tiers", "def": "Soutien par lequel un tiers, par exemple le budget public, finance une partie des intérêts dus sur un prêt éligible. Le coût payé par l’emprunteur baisse selon l’assiette, le taux et la durée prévus ; le capital reste à rembourser. L’aide peut diminuer avec le capital restant dû et prendre fin avant le prêt.", "guide": "/posts/chine-credit-immobilier-bonification-mensualites/"},
       {"sigle": "PSL", "nom": "Pledged Supplementary Lending", "def": "Facilité de financement collatéralisée de la Banque populaire de Chine destinée aux banques de développement et de politique publique. Elle fournit des ressources pour les domaines autorisés par la banque centrale. Son taux et son périmètre déterminent ce canal de financement ; une bonification budgétaire des intérêts des ménages suit un autre circuit.", "guide": "/posts/chine-credit-immobilier-bonification-mensualites/"},
       { sigle: 'Repricing obligataire', nom: 'Réévaluation des prix et des rendements obligataires', def: 'Ajustement des prix et des rendements des obligations lorsque les conditions de financement ou les anticipations changent. Pour un titre à flux fixes, une hausse du rendement demandé réduit son prix. La réaction du prix de marché est immédiate ; la transmission aux intérêts de l’émetteur dépend des nouvelles émissions, des échéances et des clauses de taux.', guide: '/posts/le-monde-redecouvre-le-prix-de-l-argent/' },
-      { sigle: 'OFZ', nom: 'Obligations fédérales russes', def: 'Titres de dette émis par l’État fédéral russe. Ils apportent un financement contre des paiements futurs selon les clauses de chaque émission. Un coupon fixe et un coupon variable répartissent différemment le risque de taux ; une opération de repo peut procurer de la liquidité au détenteur d’un titre éligible, sous conditions et avec décote.', guide: '/posts/budget-russe-2027-defense-dette-banques-credit/' },
+      { sigle: 'OFZ', nom: 'Obligations fédérales russes', def: 'Titres de dette émis par l’État fédéral russe. Ils apportent un financement contre des paiements futurs selon les clauses de chaque émission. À paiements futurs identiques, un prix d’adjudication plus bas donne un rendement plus élevé. Un coupon variable évolue avec son taux de référence. Une opération de repo peut procurer de la liquidité au détenteur d’un titre éligible, sous conditions et avec décote.', guide: '/posts/budget-russe-2027-defense-dette-banques-credit/' },
 {
   "sigle": "Offtake",
   "nom": "Contrat d’achat d’une production future",
@@ -4174,7 +4174,10 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   ofz: {
     intuition: 'Le Trésor reçoit des roubles à l’émission ; les conditions du titre déterminent les paiements à venir.',
     whyNow: 'Le financement domestique relie les choix budgétaires russes aux portefeuilles bancaires et aux variations de taux.',
-    articles: [{ label: 'Budget russe 2027 : défense, dette et banques', href: '/posts/budget-russe-2027-defense-dette-banques-credit/', kind: 'article' }],
+    articles: [
+      { label: 'Le prix de la dette de guerre russe', href: '/posts/russie-dette-de-guerre-financement-credit/', kind: 'article' },
+      { label: 'Budget russe 2027 : défense, dette et banques', href: '/posts/budget-russe-2027-defense-dette-banques-credit/', kind: 'article' },
+    ],
     sources: [
       { label: 'Banque de Russie : obligations OFZ', href: 'https://www.cbr.ru/eng/press/event/?id=28292', detail: 'Terminologie des obligations fédérales, 6 février 2026.', kind: 'source' },
       { label: 'Banque de Russie : opérations de repo', href: 'https://www.cbr.ru/eng/oper_br/t_odm/repo_operations/', detail: 'Liquidité, titres éligibles et décotes.', kind: 'source' },

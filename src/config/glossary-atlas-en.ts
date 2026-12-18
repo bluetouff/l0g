@@ -4290,13 +4290,16 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     slug: 'ofz',
     sigle: 'OFZ',
     nom: 'Russian federal government bonds',
-    def: 'Debt securities issued by the Russian federal government. They provide funding in exchange for future payments governed by each issue’s terms. Fixed and floating coupons allocate interest-rate risk differently. A repo can provide liquidity to the holder of an eligible security, subject to conditions and a valuation haircut.',
+    def: 'Debt securities issued by the Russian federal government. They provide funding in exchange for future payments governed by each issue’s terms. For the same future payments, a lower auction price means a higher yield. Floating coupons move with their benchmark rate. A repo can provide liquidity to the holder of an eligible security, subject to conditions and a valuation haircut.',
     guide: '/en/analysis/russia-2027-budget-defence-debt-banks-credit/',
     ...macroSection,
     atlas: {
       intuition: 'The Treasury receives rubles at issuance; the bond’s terms determine subsequent payments.',
       whyNow: 'Domestic financing links Russia’s budget choices to bank portfolios and changes in interest rates.',
-      articles: [{ label: 'Russia’s 2027 budget: defence, debt and banks', href: '/en/analysis/russia-2027-budget-defence-debt-banks-credit/', kind: 'article' }],
+      articles: [
+        { label: 'The rising cost of Russia’s war debt', href: '/en/analysis/russia-war-debt-borrowing-bank-credit/', kind: 'article' },
+        { label: 'Russia’s 2027 budget: defence, debt and banks', href: '/en/analysis/russia-2027-budget-defence-debt-banks-credit/', kind: 'article' },
+      ],
       sources: [
         { label: 'Bank of Russia: OFZ bonds', href: 'https://www.cbr.ru/eng/press/event/?id=28292', detail: 'Federal government bond terminology, February 6, 2026.', kind: 'source' },
         { label: 'Bank of Russia: repo operations', href: 'https://www.cbr.ru/eng/oper_br/t_odm/repo_operations/', detail: 'Liquidity, eligible securities and haircuts.', kind: 'source' },
