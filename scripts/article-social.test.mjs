@@ -239,8 +239,27 @@ test('generator and rendered metadata preserve original artwork and the native s
     fs.mkdirSync(route, { recursive: true });
     const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
     const metas = [['og:image', 'https://l0g.fr' + card.image], ['twitter:image', 'https://l0g.fr' + card.image], ['og:image:alt', card.alt], ['twitter:image:alt', card.alt]].map(([key, value]) => `<meta property="${key}" content="${escape(value)}">`).join('');
-    const ld = { '@graph': [{ '@type': 'NewsArticle', image: [{ url: 'https://l0g.fr' + item.data.ogImage }, { url: 'https://l0g.fr' + card.image }] }] };
-    fs.writeFileSync(path.join(route, 'index.html'), `<head>${metas}<script type="application/ld+json">${JSON.stringify(ld)}</script></head><body><img data-article-image src="${item.data.ogImage}"></body>`);
+    const url = `https://l0g.fr/${prefix}/${item.id}/`;
+    const ld = {
+      '@context': 'https://schema.org',
+      '@graph': [{
+        '@type': 'NewsArticle',
+        url,
+        mainEntityOfPage: { '@id': url },
+        publisher: { '@id': 'https://l0g.fr/#org', name: 'l0g', logo: 'https://l0g.fr/favicon.svg' },
+        image: [{ url: 'https://l0g.fr' + item.data.ogImage }, { url: 'https://l0g.fr' + card.image }],
+      }],
+    };
+    fs.writeFileSync(path.join(route, 'index.html'), [
+      '<head>',
+      `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">`,
+      metas,
+      `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
+      '</head><body>',
+      `<img data-article-image src="${item.data.ogImage}">`,
+      `<a href="https://x.com/intent/tweet?url=${encodeURIComponent(url)}">Share</a>`,
+      '</body>',
+    ].join(''));
   }
   const result = await generateArticleSocial(f.root); assert.equal(result.count, 2);
   fs.cpSync(path.join(f.root, 'public/og'), path.join(f.root, 'dist/og'), { recursive: true });
@@ -250,4 +269,15 @@ test('generator and rendered metadata preserve original artwork and the native s
   await assert.rejects(auditArticleSocial(f.root), /original illustration/);
   fs.writeFileSync(file, good.replace(/https:\/\/l0g\.fr\/og\/analysis\/fr\/[^"]+\.jpg/u, 'https://l0g.fr/og/old.jpg'));
   await assert.rejects(auditArticleSocial(f.root), /stale or mismatched/);
+
+  const alternate = 'https://t.co/example';
+  for (const [html, reason] of [
+    [good.replace('<link rel="canonical"', `<link rel="canonical" href="${alternate}"><link rel="canonical"`), /canonical or og:url/],
+    [good.replace('</head>', '<meta name="robots" content="noindex"></head>'), /indexability/],
+    [good.replace('https://l0g.fr/#org', 'https://example.test/#org'), /publisher/],
+    [good.replace(/(https:\/\/x\.com\/intent\/tweet\?url=)[^"]+/u, `$1${encodeURIComponent(alternate)}`), /original URL/],
+  ]) {
+    fs.writeFileSync(file, html);
+    await assert.rejects(auditArticleSocial(f.root), reason);
+  }
 });
