@@ -83,3 +83,9 @@ test('la limite Google de 1000 entrees echoue explicitement', () => {
     /au-dela de la limite de 1000/,
   );
 });
+
+test('les alias et les URL hors publication ne peuvent pas figurer dans Google News', () => {
+  for (const url of ['https://t.co/test', 'https://l0g.fr/posts/test/share/', 'https://l0g.fr/posts/test/?social=1', 'https://l0g.fr/en/analysis/test/']) {
+    assert.throws(() => buildNewsSitemap([article({ url })], { now: NOW }), /non canonique/);
+  }
+});

@@ -39,6 +39,8 @@ export function validateArticleIdentity(elements, expected) {
 /** Fail closed on stale cards, mismatched languages, altered heroes or broken metadata. */
 export async function auditArticleSocial(root = process.cwd()) {
   let count = 0, totalBytes = 0, largest = 0, identityChecks = 0;
+  const alternateByUrl = new Map();
+  await fs.access(path.join(root, 'dist', new URL(organizationEntity.logo).pathname));
   for (const [collection, lang, prefix] of [['posts', 'fr', 'posts'], ['posts-en', 'en', 'en/analysis']]) {
     for (const file of (await fs.readdir(path.join(root, 'src/content', collection))).filter(name => /\.mdx?$/u.test(name))) {
       const source = await fs.readFile(path.join(root, 'src/content', collection, file), 'utf8');
@@ -47,7 +49,17 @@ export async function auditArticleSocial(root = process.cwd()) {
       if (data.draft) continue;
       const html = await fs.readFile(path.join(root, 'dist', prefix, slug, 'index.html'), 'utf8');
       const elements = elementsIn(fromHtml(html));
-      const article = validateArticleIdentity(elements, `${origin}/${prefix}/${slug}/`);
+      const url = `${origin}/${prefix}/${slug}/`;
+      const article = validateArticleIdentity(elements, url);
+      if (article.inLanguage !== lang || Date.parse(article.datePublished) !== Date.parse(data.pubDate)) {
+        throw new Error(`Article SEO: inconsistent publication date or language (${url}).`);
+      }
+      const links = elements.filter(element => element.tagName === 'link' && element.properties.rel?.includes('alternate') && element.properties.hrefLang);
+      const alternate = new Map(links.map(element => [element.properties.hrefLang, element.properties.href]));
+      if (alternate.size !== links.length || alternate.get(lang) !== url) {
+        throw new Error(`Article SEO: invalid hreflang declarations (${url}).`);
+      }
+      alternateByUrl.set(url, { lang, alternate });
       identityChecks++;
       const card = articleSocialCard({ id: slug, data }, lang, { publicDirectory: path.join(root, 'public') });
       if (!card) continue;
@@ -63,6 +75,13 @@ export async function auditArticleSocial(root = process.cwd()) {
       const meta = await sharp(bytes, { failOn: 'warning', limitInputPixels: 1200 * 630 }).metadata();
       if (meta.format !== 'jpeg' || meta.width !== 1200 || meta.height !== 630 || bytes.length > 400_000) throw new Error(`Article OG: invalid image budget (${lang}/${slug}).`);
       totalBytes += bytes.length; largest = Math.max(largest, bytes.length); count++;
+    }
+  }
+  for (const [url, { lang, alternate }] of alternateByUrl) {
+    const other = lang === 'fr' ? 'en' : 'fr';
+    const target = alternate.get(other);
+    if (target && alternateByUrl.get(target)?.alternate.get(lang) !== url) {
+      throw new Error(`Article SEO: non-reciprocal hreflang (${url}).`);
     }
   }
   console.log(`Article SEO OK: ${identityChecks} original URLs and publisher identities.`);

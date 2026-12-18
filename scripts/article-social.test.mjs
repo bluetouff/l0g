@@ -240,11 +240,15 @@ test('generator and rendered metadata preserve original artwork and the native s
     const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;');
     const metas = [['og:image', 'https://l0g.fr' + card.image], ['twitter:image', 'https://l0g.fr' + card.image], ['og:image:alt', card.alt], ['twitter:image:alt', card.alt]].map(([key, value]) => `<meta property="${key}" content="${escape(value)}">`).join('');
     const url = `https://l0g.fr/${prefix}/${item.id}/`;
+    const french = `https://l0g.fr/posts/${item.id}/`;
+    const english = `https://l0g.fr/en/analysis/${item.id}/`;
     const ld = {
       '@context': 'https://schema.org',
       '@graph': [{
         '@type': 'NewsArticle',
         url,
+        inLanguage: lang,
+        datePublished: new Date(item.data.pubDate).toISOString(),
         mainEntityOfPage: { '@id': url },
         publisher: { '@id': 'https://l0g.fr/#org', name: 'l0g', logo: 'https://l0g.fr/favicon.svg' },
         image: [{ url: 'https://l0g.fr' + item.data.ogImage }, { url: 'https://l0g.fr' + card.image }],
@@ -253,6 +257,7 @@ test('generator and rendered metadata preserve original artwork and the native s
     fs.writeFileSync(path.join(route, 'index.html'), [
       '<head>',
       `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">`,
+      `<link rel="alternate" hreflang="fr" href="${french}"><link rel="alternate" hreflang="en" href="${english}">`,
       metas,
       `<script type="application/ld+json">${JSON.stringify(ld)}</script>`,
       '</head><body>',
@@ -263,6 +268,7 @@ test('generator and rendered metadata preserve original artwork and the native s
   }
   const result = await generateArticleSocial(f.root); assert.equal(result.count, 2);
   fs.cpSync(path.join(f.root, 'public/og'), path.join(f.root, 'dist/og'), { recursive: true });
+  fs.copyFileSync(new URL('../public/favicon.svg', import.meta.url), path.join(f.root, 'dist/favicon.svg'));
   assert.equal((await auditArticleSocial(f.root)).count, 2);
   const file = path.join(f.root, 'dist/posts/risk-funding/index.html'), good = fs.readFileSync(file, 'utf8');
   fs.writeFileSync(file, good.replace('data-article-image src="/illustrations/news/art.jpg"', 'data-article-image src="/wrong.jpg"'));
@@ -275,9 +281,15 @@ test('generator and rendered metadata preserve original artwork and the native s
     [good.replace('<link rel="canonical"', `<link rel="canonical" href="${alternate}"><link rel="canonical"`), /canonical or og:url/],
     [good.replace('</head>', '<meta name="robots" content="noindex"></head>'), /indexability/],
     [good.replace('https://l0g.fr/#org', 'https://example.test/#org'), /publisher/],
+    [good.replace('<meta property="og:url" content="https://l0g.fr', '<meta property="og:url" content="https://example.test'), /canonical or og:url/],
+    [good.replace('"datePublished":"', '"datePublished":"2000-'), /publication date/],
+    [good.replace('hreflang="en" href="https://l0g.fr/en/analysis/risk-funding/', 'hreflang="en" href="https://l0g.fr/en/analysis/missing/'), /non-reciprocal hreflang/],
+    [good.replace('{"@context"', '{invalid,"@context"'), SyntaxError],
     [good.replace(/(https:\/\/x\.com\/intent\/tweet\?url=)[^"]+/u, `$1${encodeURIComponent(alternate)}`), /original URL/],
   ]) {
     fs.writeFileSync(file, html);
     await assert.rejects(auditArticleSocial(f.root), reason);
   }
+  fs.unlinkSync(path.join(f.root, 'dist/favicon.svg'));
+  await assert.rejects(auditArticleSocial(f.root), { code: 'ENOENT' });
 });
