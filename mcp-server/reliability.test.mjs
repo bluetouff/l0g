@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHook } from 'node:async_hooks';
 import { mkdtemp, mkdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -394,6 +395,41 @@ test('one static release tracks atomic risk updates on compact, full and resourc
   api.confluence.generated = '2026-12-15T20:02:55Z';
   await publish(api);
   assert.equal((await read()).risk.confluence, null);
+});
+
+test('compact risk state validates a full filing journal without recursive async allocation', async t => {
+  const snapshot = '2026-12-18T07:33:17Z';
+  const events = Array.from({ length: 100 }, (_, index) => ({
+    sequence: index + 507,
+    kind: 'filing_observed',
+    recorded_at: snapshot,
+    fund: { cik: '0000000001', label: 'Test fund' },
+    before: { filings: ['13F-HR'], holdings: 20, total: 13000, verified: true },
+    after: { filings: ['13F-HR/A'], holdings: 21, total: 13500, verified: true },
+    changed_fields: ['holdings', 'total'],
+  }));
+  const filingEvents = { status: 'ok', cursor: 606, events };
+  const { client } = await withClient(t, 'compact', {
+    risk: { snapshot, indices: { energie: energyFixture }, confluence: { filingEvents } },
+  });
+  const call = () => client.callTool({ name: 'get_risk_state', arguments: { mode: 'current' } });
+
+  let promises = 0;
+  const hook = createHook({ init: (_id, type) => { if (type === 'PROMISE') promises++; } });
+  hook.enable();
+  let result;
+  try {
+    result = await call();
+  } finally {
+    hook.disable();
+  }
+
+  assert.notEqual(result.isError, true);
+  assert.deepEqual(result.structuredContent.confluence.filingEvents, filingEvents);
+  assert.ok(promises < 1_000, `risk output created ${promises} promises`);
+
+  events[0].after.total = NaN;
+  assert.equal((await call()).isError, true);
 });
 
 test('a stale, absent, malformed or linked aggregate never resurrects static values', async t => {

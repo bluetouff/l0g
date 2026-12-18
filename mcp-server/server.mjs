@@ -809,6 +809,11 @@ const RiskStateOutput = ToolOutput.extend({
   methodology: z.string(),
   interpretation: z.array(z.string()),
 }).passthrough();
+// The SDK calls safeParseAsync, which makes Zod v3 allocate every branch
+// of the recursive JSON union at once. This schema has synchronous checks.
+RiskStateOutput.safeParseAsync = async (value, options) => (
+  RiskStateOutput.safeParse(value, { ...options, async: false })
+);
 const OpenapiOutput = ToolOutput.extend({
   openapi: z.string().optional(),
   info: AnyRecord.optional(),

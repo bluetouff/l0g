@@ -1,15 +1,10 @@
-# Serveur MCP l0g.fr 1.24.13
+# Serveur MCP l0g.fr 1.24.14
 
-## Actualisation des indicateurs de risque
+## Stabilité de la lecture des risques
 
-Les vues courantes suivent désormais chaque mise à jour de l’agrégateur,
-y compris entre deux publications du site. Dans `get_risk_state`, `asOf`
-date le relevé et `generated` la génération du fichier de l’API. Les dates
-des observations économiques restent propres à chaque indicateur.
-
-Si le relevé a atteint 30 minutes ou si le fichier est illisible, la vue
-courante signale son indisponibilité. Les observations historiques
-restent consultables avec leurs propres dates.
+`get_risk_state` valide les réponses du journal 13F sans les allocations
+asynchrones qui pouvaient saturer la mémoire du serveur. Le schéma, les
+données renvoyées et les contrôles de fraîcheur sont conservés.
 
 ## Accès
 
