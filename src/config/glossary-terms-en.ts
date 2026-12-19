@@ -3024,7 +3024,8 @@ export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
     "slug": "war-risk",
     "sigle": "War risk insurance",
     "nom": "Cover for shipping in conflict areas",
-    "def": "Insurers can charge an additional premium for voyages through designated high-risk waters. It is often quoted as a percentage of the vessel’s insured value.",
+    "def": "Cover for war risks at sea. Insurers can charge an additional voyage premium based on a ship’s insured value. The charter determines who bears that cost and how discounts are treated. Cargo insurance covers the goods separately.",
+    "guide": "/en/analysis/hormuz-war-insurance-delivered-oil-price/",
     "sectionTitle": "Energy & geopolitics",
     "accent": "var(--color-amber)",
     "atlas": {}
