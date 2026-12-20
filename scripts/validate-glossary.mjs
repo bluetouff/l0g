@@ -1602,12 +1602,12 @@ for (const [entry, article] of [
   assert.deepEqual(entry.atlas.sources.map(link => link.href), ['https://www.bankingsupervision.europa.eu/press/pr/date/2026/html/ssm.pr261214~429efa766a.en.html']);
   assert.deepEqual(entry.atlas.related, ['apr', 'cet1']);
 }
-for (const [entry, article] of [
-  [glossaryEntries.find(item => item.slug === 'cusip'), '/posts/erreurs-13f-portefeuilles/'],
-  [glossaryAtlasEnBySlug.get('cusip'), '/en/analysis/13f-errors-model-portfolios/'],
+for (const [entry, article, followUp] of [
+  [glossaryEntries.find(item => item.slug === 'cusip'), '/posts/erreurs-13f-portefeuilles/', '/posts/nvidia-doublons-13f/'],
+  [glossaryAtlasEnBySlug.get('cusip'), '/en/analysis/13f-errors-model-portfolios/', '/en/analysis/nvidia-13f-double-counting/'],
 ]) {
   assert.equal(entry?.guide, article);
-  assert.deepEqual(entry.atlas.articles.map(link => link.href), [article]);
+  assert.deepEqual(entry.atlas.articles.map(link => link.href), [article, followUp]);
   assert.deepEqual(entry.atlas.sources.map(link => link.href), [
     'https://www.investor.gov/introduction-investing/investing-basics/glossary/cusip-number',
     'https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f',

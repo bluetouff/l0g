@@ -215,7 +215,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     def: 'A nine-character code that identifies a security across filings even when managers abbreviate a company’s name differently. On Form 13F, the put or call field helps distinguish options from the shares they cover.',
     guide: '/en/analysis/13f-errors-model-portfolios/', ...usRegulationSection, robots: 'noindex,follow',
     atlas: {
-      articles: [{ label: 'How Cantor’s filing errors became market data', href: '/en/analysis/13f-errors-model-portfolios/', kind: 'article' }],
+      articles: [{ label: 'How Cantor’s filing errors became market data', href: '/en/analysis/13f-errors-model-portfolios/', kind: 'article' }, { label: 'The phantom purchase of 59 million Nvidia shares', href: '/en/analysis/nvidia-13f-double-counting/', kind: 'article' }],
       guides: [{ label: 'How to analyze SEC Form 13F filings', href: '/en/guides/how-to-analyze-sec-13f-filings/', kind: 'guide' }],
       sources: [
         { label: 'SEC, CUSIP number', href: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/cusip-number', kind: 'source' },

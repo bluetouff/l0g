@@ -1466,7 +1466,7 @@ const treasuryRelated = [
 
 const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   'cusip': {
-    articles: [{ label: 'Les « petites » erreurs de Cantor sur Nvidia', href: '/posts/erreurs-13f-portefeuilles/', kind: 'article' }],
+    articles: [{ label: 'Les « petites » erreurs de Cantor sur Nvidia', href: '/posts/erreurs-13f-portefeuilles/', kind: 'article' }, { label: 'Nvidia et l’achat fantôme de 59 millions d’actions', href: '/posts/nvidia-doublons-13f/', kind: 'article' }],
     guides: [{ label: 'Lire les déclarations 13F', href: '/guides/analyser-13f-sec/', kind: 'guide' }],
     sources: [
       { label: 'SEC, identifiant CUSIP', href: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/cusip-number', kind: 'source' },
