@@ -1056,6 +1056,7 @@ const rawGlossarySections: GlossarySourceSection[] = [
         def: 'Dans les règles américaines EAR, personne située à l’étranger qui reçoit et utilise finalement les biens, logiciels ou technologies exportés ou réexportés. Elle peut être l’acheteur ou le destinataire final. Le transitaire et les autres intermédiaires remplissent des rôles distincts. Identifier cet utilisateur demande de suivre l’opération au-delà de la seule adresse de livraison.',
         guide: '/posts/nvidia-trump-alerte-sommet/',
       },
+      { sigle: 'IDIQ', nom: 'Contrat américain à livraisons et quantités indéterminées', def: 'Un acheteur public fixe un minimum de commandes et un plafond sur une période donnée. Il précise les quantités et les dates de livraison au fil des bons de commande. Plusieurs titulaires peuvent partager un même plafond.', guide: '/posts/cdw-mubadala-marches-informatiques-faa/' },
       { sigle: 'CUSIP', nom: 'Identifiant d’un titre financier', def: 'Code de neuf caractères qui permet de retrouver un titre dans plusieurs déclarations, même si les gérants abrègent différemment le nom de la société. Dans un formulaire 13F, la colonne réservée aux options aide à distinguer les actions des contrats qui portent sur elles.', guide: '/posts/erreurs-13f-portefeuilles/' },
       { sigle: '13F', nom: 'Formulaire 13F', def: "Relevé trimestriel exigé par la SEC des gérants institutionnels qui atteignent le seuil de 100 millions de dollars de titres éligibles sous gestion discrétionnaire. Il présente une partie de leurs placements à la clôture du trimestre. Le délai de dépôt est en général de 45 jours.", guide: '/guides/analyser-13f-sec/' },
       { sigle: 'Form 4', nom: 'Statement of Changes in Beneficial Ownership', def: "Formulaire remis à la SEC, en général sous deux jours ouvrés, par les dirigeants, administrateurs et certains actionnaires détenant plus de 10 % d’une catégorie de titres. Le code P désigne un achat en Bourse ou de gré à gré. La colonne D ou I précise si la détention est directe ou indirecte.", guide: '/guides/analyser-form-4-sec/' },
@@ -1465,6 +1466,14 @@ const treasuryRelated = [
 ];
 
 const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
+  'idiq': {
+    articles: [{ label: 'CDW, Mubadala et les marchés informatiques de Washington', href: '/posts/cdw-mubadala-marches-informatiques-faa/', kind: 'article' }],
+    sources: [
+      { label: 'Acquisition.gov, contrats à quantités indéterminées', href: 'https://www.acquisition.gov/far/16.504', kind: 'source' },
+      { label: 'FAA, consultation SAVES, section B.5', href: 'https://sam.gov/workspace/contract/opp/8d0ffb0c1a154a70867730271b456760/view', kind: 'source' },
+    ],
+    related: ['take-or-pay', 'capex'],
+  },
   'cusip': {
     articles: [{ label: 'Les « petites » erreurs de Cantor sur Nvidia', href: '/posts/erreurs-13f-portefeuilles/', kind: 'article' }, { label: 'Nvidia et l’achat fantôme de 59 millions d’actions', href: '/posts/nvidia-doublons-13f/', kind: 'article' }],
     guides: [{ label: 'Lire les déclarations 13F', href: '/guides/analyser-13f-sec/', kind: 'guide' }],

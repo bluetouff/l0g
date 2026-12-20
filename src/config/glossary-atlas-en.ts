@@ -211,6 +211,19 @@ const uraniumGuide: GlossaryGraphLink = { label: 'Reading the uranium market', h
 
 export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
   {
+    slug: 'idiq', sigle: 'IDIQ', nom: 'Indefinite delivery, indefinite quantity contract',
+    def: 'A US public buyer commits to a minimum and sets a ceiling for a fixed period. Individual orders specify quantities and delivery dates as needs arise. Several contractors can share a single ceiling.',
+    guide: '/en/analysis/cdw-mubadala-faa-it-contracts/', ...usRegulationSection, robots: 'noindex,follow',
+    atlas: {
+      articles: [{ label: 'CDW, Mubadala and the FAA’s IT contracts', href: '/en/analysis/cdw-mubadala-faa-it-contracts/', kind: 'article' }],
+      sources: [
+        { label: 'Acquisition.gov, indefinite-quantity contracts', href: 'https://www.acquisition.gov/far/16.504', kind: 'source' },
+        { label: 'FAA, SAVES solicitation, section B.5', href: 'https://sam.gov/workspace/contract/opp/8d0ffb0c1a154a70867730271b456760/view', kind: 'source' },
+      ],
+      related: ['take-or-pay', 'capex'],
+    },
+  },
+  {
     slug: 'cusip', sigle: 'CUSIP', nom: 'Security identifier',
     def: 'A nine-character code that identifies a security across filings even when managers abbreviate a company’s name differently. On Form 13F, the put or call field helps distinguish options from the shares they cover.',
     guide: '/en/analysis/13f-errors-model-portfolios/', ...usRegulationSection, robots: 'noindex,follow',
