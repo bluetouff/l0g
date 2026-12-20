@@ -1304,6 +1304,7 @@ const privateCreditSignals: GlossaryGraphLink[] = [
 const privateCreditRelated = ['bdc', 'interval-fund', 'nav', 'nav-loan', 'pik', 'pcdr', 'pmr', 'lme', 'lbo', 'ndfi', 'nbfi', 'form-pf'];
 
 const largeLoadArticles: GlossaryGraphLink[] = [
+  { label: 'Thiel Macro et les électriciens américains', href: '/posts/thiel-13flow-electricite-semi-conducteurs/', detail: 'Raccordement des data centers, garanties de Google et contrats de Vistra.', kind: 'article' },
   { label: 'Le kilowatt fantôme', href: '/posts/kilowatt-fantome-reseau-data-center/', detail: 'Tarifs data centers, coût du réseau et risque de transfert vers les abonnés.', kind: 'article' },
   { label: "La dette derrière l'IA", href: '/posts/la-dette-derriere-l-ia-spv-obligations-credit-prive/', detail: 'Dette, SPV et financement des infrastructures de calcul.', kind: 'article' },
   { label: 'La valeur résiduelle garantie', href: '/posts/valeur-residuelle-garantie-credit-infrastructure-ia/', detail: "Dépréciation des actifs d'IA et transfert du risque au garant.", kind: 'article' },

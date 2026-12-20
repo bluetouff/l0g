@@ -95,6 +95,7 @@ const privateCreditShared = { datasets: privateCreditDatasets, signals: usDebtSi
 
 const regulatedUtilitySection = { sectionTitle: 'Regulated utilities & data centres', accent: 'var(--color-amber)' };
 const largeLoadArticles: GlossaryGraphLink[] = [
+  { label: 'Thiel Macro and US power stocks', href: '/en/analysis/thiel-13flow-power-stocks-semiconductors/', detail: 'Data center connections, Google guarantees and Vistra power contracts.', kind: 'article' },
   { label: 'The ghost kilowatt', href: '/en/analysis/the-ghost-kilowatt/', detail: 'Data-centre tariffs, grid costs and ratepayer risk.', kind: 'article' },
   { label: 'The debt behind AI', href: '/en/analysis/the-debt-behind-ai/', detail: 'Debt, SPVs and financing the compute buildout.', kind: 'article' },
   { label: 'The residual value guarantee', href: '/en/analysis/residual-value-guarantee-ai-infrastructure-credit/', detail: 'AI-asset depreciation and risk transferred to a guarantor.', kind: 'article' },
