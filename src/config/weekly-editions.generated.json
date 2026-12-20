@@ -7441,5 +7441,376 @@
       "windowStart": "2026-12-06T08:30:00+01:00",
       "windowEnd": "2026-12-13T08:30:00+01:00"
     }
+  },
+  {
+    "issue": 21,
+    "slug": "2026-12-20",
+    "publishedAt": "2026-12-20T08:30:00+01:00",
+    "title": "L’Hebdo du 20 décembre. À Ormuz, l’assurance de guerre pèse sur le prix du baril",
+    "description": "Édition automatisée du 20 décembre : 20 analyses publiées, avec un focus construit uniquement à partir de métadonnées éditoriales déjà publiées.",
+    "analysis": {
+      "title": "À Ormuz, l’assurance de guerre pèse sur le prix du baril",
+      "href": "/posts/ormuz-assurance-guerre-prix-baril-livre/",
+      "update": "À Ormuz, la prime de guerre se calcule sur la coque. Elle peut se retrouver dans la facture d’une cargaison livrée en Europe."
+    },
+    "lead": "Pour Ormuz, un courtier interrogé par Bloomberg le 18 décembre indique une prime de guerre d’environ 7 % de la valeur du navire, contre 5 % les semaines précédentes.",
+    "number": {
+      "value": "20",
+      "label": "analyses publiées du 13 décembre à 08 h 30 au 20 décembre à 08 h 30",
+      "context": "Décompte automatique des articles publics non brouillons. Il ne mesure ni l’importance des sujets ni leur audience."
+    },
+    "mechanism": "Sur un pétrolier de 100 millions de dollars transportant deux millions de barils, l’écart revient à environ 1 dollar par baril si la hausse est entièrement refacturée.",
+    "test": "Les cotations au départ et à l’arrivée éclairent le prix européen. Attribuer leur écart à l’assurance exige de rapprocher les factures d’une même cargaison.",
+    "limits": [
+      "Le focus est le dernier article de la fenêtre possédant une fiche structurée ; ce choix ne constitue pas un classement d’importance.",
+      "L’édition réutilise uniquement des métadonnées éditoriales déjà publiées et n’ajoute aucun chiffre économique.",
+      "Le graphique mesure une cadence de publication, pas la portée économique des sujets."
+    ],
+    "chart": {
+      "title": "20 analyses publiées en sept jours",
+      "subtitle": "du 13 décembre à 08 h 30 au 20 décembre à 08 h 30, heure de Paris.",
+      "note": "Le graphique compte les publications. Il ne classe ni les sujets ni leur importance.",
+      "observationDate": "2026-12-20",
+      "sourceLabel": "l0g.fr, métadonnées éditoriales publiques",
+      "sourceUrl": "https://l0g.fr/",
+      "csvValueColumn": "published_analyses",
+      "calloutLabel": "LA SEMAINE EN CHIFFRES",
+      "points": [
+        {
+          "label": "dim 13/12",
+          "shortLabel": "dim 13/12",
+          "value": 3,
+          "valueLabel": "3",
+          "nature": "analyses publiées",
+          "scope": "2026-12-13",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "lun 14/12",
+          "shortLabel": "lun 14/12",
+          "value": 3,
+          "valueLabel": "3",
+          "nature": "analyses publiées",
+          "scope": "2026-12-14",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "mar 15/12",
+          "shortLabel": "mar 15/12",
+          "value": 6,
+          "valueLabel": "6",
+          "nature": "analyses publiées",
+          "scope": "2026-12-15",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "mer 16/12",
+          "shortLabel": "mer 16/12",
+          "value": 2,
+          "valueLabel": "2",
+          "nature": "analyses publiées",
+          "scope": "2026-12-16",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "jeu 17/12",
+          "shortLabel": "jeu 17/12",
+          "value": 2,
+          "valueLabel": "2",
+          "nature": "analyses publiées",
+          "scope": "2026-12-17",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "ven 18/12",
+          "shortLabel": "ven 18/12",
+          "value": 3,
+          "valueLabel": "3",
+          "nature": "analyses publiées",
+          "scope": "2026-12-18",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "sam 19/12",
+          "shortLabel": "sam 19/12",
+          "value": 1,
+          "valueLabel": "1",
+          "nature": "analyse publiée",
+          "scope": "2026-12-19",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "dim 20/12",
+          "shortLabel": "dim 20/12",
+          "value": 0,
+          "valueLabel": "0",
+          "nature": "analyses publiées",
+          "scope": "2026-12-20",
+          "tone": "accent",
+          "additive": true
+        }
+      ]
+    },
+    "quote": "Pour Ormuz, un courtier interrogé par Bloomberg le 18 décembre indique une prime de guerre d’environ 7 % de la valeur du navire, contre 5 % les semaines précédentes.",
+    "linkedin": "20 analyses publiées sur l0g du 13 décembre à 08 h 30 au 20 décembre à 08 h 30.\n\nFocus structuré : À Ormuz, l’assurance de guerre pèse sur le prix du baril.\n\nPour Ormuz, un courtier interrogé par Bloomberg le 18 décembre indique une prime de guerre d’environ 7 % de la valeur du navire, contre 5 % les semaines précédentes.\n\nPourquoi le lire : Sur un pétrolier de 100 millions de dollars transportant deux millions de barils, l’écart revient à environ 1 dollar par baril si la hausse est entièrement refacturée.\n\nLimite à garder : Les cotations au départ et à l’arrivée éclairent le prix européen. Attribuer leur écart à l’assurance exige de rapprocher les factures d’une même cargaison.\n\nÉdition, graphique de cadence, CSV et archives : https://l0g.fr/hebdo/2026-12-20/",
+    "threadX": [
+      "1/5 L’Hebdo l0g du 20 décembre compte 20 analyses publiées. Focus : À Ormuz, l’assurance de guerre pèse sur le prix du baril.",
+      "2/5 Pour Ormuz, un courtier interrogé par Bloomberg le 18 décembre indique une prime de guerre d’environ 7 % de la valeur du navire, contre 5 % les semaines précédentes.",
+      "3/5 Pourquoi le lire : Sur un pétrolier de 100 millions de dollars transportant deux millions de barils, l’écart revient à environ 1 dollar par baril si la hausse est entièrement refacturée.",
+      "4/5 Limite : Les cotations au départ et à l’arrivée éclairent le prix européen. Attribuer leur écart à l’assurance exige de rapprocher les factures d’une même cargaison.",
+      "5/5 Édition, graphique, CSV et analyses : https://l0g.fr/hebdo/2026-12-20/"
+    ],
+    "sources": [
+      {
+        "label": "À Ormuz, l’assurance de guerre pèse sur le prix du baril",
+        "href": "/posts/ormuz-assurance-guerre-prix-baril-livre/",
+        "role": "Analyse publiée le 19 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Le prix de la dette de guerre russe",
+        "href": "/posts/russie-dette-de-guerre-financement-credit/",
+        "role": "Analyse publiée le 18 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Quand les fournisseurs de l’IA financent leurs propres clients",
+        "href": "/posts/argent-circulaire-ia-demande-clients/",
+        "role": "Analyse publiée le 18 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Wall Street prend les puces Nvidia en garantie",
+        "href": "/posts/nvidia-puces-garantie-dette-ia/",
+        "role": "Analyse publiée le 18 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Howard Lutnick et les secrets du Bureau ovale",
+        "href": "/posts/nvidia-howard-lutnick-secrets-bureau-ovale/",
+        "role": "Analyse publiée le 17 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Bitdeer, le client des Lutnick qui fait du lobbying à la Maison-Blanche",
+        "href": "/posts/bitdeer-cantor-maison-blanche-century-huatong/",
+        "role": "Analyse publiée le 17 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia fait crédit à ses meilleurs clients",
+        "href": "/posts/nvidia-credit-oracle-amazon/",
+        "role": "Analyse publiée le 16 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia, l’année qui manque à la défense de Jensen Huang",
+        "href": "/posts/nvidia-jensen-huang-2023-maison-blanche/",
+        "role": "Analyse publiée le 16 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Qui gagnerait à la faillite d’OpenAI ou d’Anthropic ?",
+        "href": "/posts/openai-anthropic-faillite/",
+        "role": "Analyse publiée le 15 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "OpenAI, Nvidia et les clés du centre de données de Piketon",
+        "href": "/posts/openai-nvidia-baux-ohio/",
+        "role": "Analyse publiée le 15 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Anthropic et la bataille pour les machines de Claude",
+        "href": "/posts/anthropic-dette-controle-puces/",
+        "role": "Analyse publiée le 15 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia suspend des livraisons en Chine. Qui paie l’attente ?",
+        "href": "/posts/nvidia-chine-livraisons-rtx-5500/",
+        "role": "Analyse publiée le 15 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Lisa Cook, la voix que Trump veut écarter de la Fed",
+        "href": "/posts/trump-lisa-cook-vote-fed/",
+        "role": "Analyse publiée le 15 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Combien vaut l’espoir d’un sauvetage bancaire ?",
+        "href": "/posts/bce-banques-soutien-public-implicite/",
+        "role": "Analyse publiée le 15 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Comment OpenAI se rembourse sur les factures de Cerebras",
+        "href": "/posts/openai-cerebras-remboursement-pret-factures/",
+        "role": "Analyse publiée le 14 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Retirer des espèces en quinze minutes, avec quelle voiture ?",
+        "href": "/posts/retrait-especes-quinze-minutes-voiture-chartres-dreux/",
+        "role": "Analyse publiée le 14 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Strategy achète 500 bitcoins et chaque action en représente moins",
+        "href": "/posts/strategy-bitcoin-rachats-strc/",
+        "role": "Analyse publiée le 14 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Si Bitcoin se divise, qui choisit pour les clients de BlackRock ?",
+        "href": "/posts/bitcoin-postquantique-qui-decide/",
+        "role": "Analyse publiée le 13 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Qui empoche le temps gagné avec l’IA ?",
+        "href": "/posts/ia-temps-gagne-productivite-facturation/",
+        "role": "Analyse publiée le 13 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Data centers en France, qui paie pour les places réservées sur le réseau ?",
+        "href": "/posts/data-centers-france-prix-place-reseau-electrique/",
+        "role": "Analyse publiée le 13 décembre 2026 ; sources, méthode et limites dans le dossier."
+      }
+    ],
+    "sourcesEyebrow": "// analyses et leurs sources",
+    "includedAnalyses": [
+      {
+        "title": "À Ormuz, l’assurance de guerre pèse sur le prix du baril",
+        "href": "/posts/ormuz-assurance-guerre-prix-baril-livre/",
+        "publishedAt": "2026-12-19T17:06:00.000Z"
+      },
+      {
+        "title": "Le prix de la dette de guerre russe",
+        "href": "/posts/russie-dette-de-guerre-financement-credit/",
+        "publishedAt": "2026-12-18T18:29:00.000Z"
+      },
+      {
+        "title": "Quand les fournisseurs de l’IA financent leurs propres clients",
+        "href": "/posts/argent-circulaire-ia-demande-clients/",
+        "publishedAt": "2026-12-18T10:56:00.000Z"
+      },
+      {
+        "title": "Wall Street prend les puces Nvidia en garantie",
+        "href": "/posts/nvidia-puces-garantie-dette-ia/",
+        "publishedAt": "2026-12-18T09:52:00.000Z"
+      },
+      {
+        "title": "Howard Lutnick et les secrets du Bureau ovale",
+        "href": "/posts/nvidia-howard-lutnick-secrets-bureau-ovale/",
+        "publishedAt": "2026-12-17T18:18:21.000Z"
+      },
+      {
+        "title": "Bitdeer, le client des Lutnick qui fait du lobbying à la Maison-Blanche",
+        "href": "/posts/bitdeer-cantor-maison-blanche-century-huatong/",
+        "publishedAt": "2026-12-17T17:28:15.000Z"
+      },
+      {
+        "title": "Nvidia fait crédit à ses meilleurs clients",
+        "href": "/posts/nvidia-credit-oracle-amazon/",
+        "publishedAt": "2026-12-16T10:46:53.000Z"
+      },
+      {
+        "title": "Nvidia, l’année qui manque à la défense de Jensen Huang",
+        "href": "/posts/nvidia-jensen-huang-2023-maison-blanche/",
+        "publishedAt": "2026-12-16T09:33:01.000Z"
+      },
+      {
+        "title": "Qui gagnerait à la faillite d’OpenAI ou d’Anthropic ?",
+        "href": "/posts/openai-anthropic-faillite/",
+        "publishedAt": "2026-12-15T20:40:06.000Z"
+      },
+      {
+        "title": "OpenAI, Nvidia et les clés du centre de données de Piketon",
+        "href": "/posts/openai-nvidia-baux-ohio/",
+        "publishedAt": "2026-12-15T19:49:36.000Z"
+      },
+      {
+        "title": "Anthropic et la bataille pour les machines de Claude",
+        "href": "/posts/anthropic-dette-controle-puces/",
+        "publishedAt": "2026-12-15T18:55:24.000Z"
+      },
+      {
+        "title": "Nvidia suspend des livraisons en Chine. Qui paie l’attente ?",
+        "href": "/posts/nvidia-chine-livraisons-rtx-5500/",
+        "publishedAt": "2026-12-15T12:11:47.000Z"
+      },
+      {
+        "title": "Lisa Cook, la voix que Trump veut écarter de la Fed",
+        "href": "/posts/trump-lisa-cook-vote-fed/",
+        "publishedAt": "2026-12-15T10:44:01.000Z"
+      },
+      {
+        "title": "Combien vaut l’espoir d’un sauvetage bancaire ?",
+        "href": "/posts/bce-banques-soutien-public-implicite/",
+        "publishedAt": "2026-12-15T09:10:19.000Z"
+      },
+      {
+        "title": "Comment OpenAI se rembourse sur les factures de Cerebras",
+        "href": "/posts/openai-cerebras-remboursement-pret-factures/",
+        "publishedAt": "2026-12-14T15:09:37.000Z"
+      },
+      {
+        "title": "Retirer des espèces en quinze minutes, avec quelle voiture ?",
+        "href": "/posts/retrait-especes-quinze-minutes-voiture-chartres-dreux/",
+        "publishedAt": "2026-12-14T13:16:00.000Z"
+      },
+      {
+        "title": "Strategy achète 500 bitcoins et chaque action en représente moins",
+        "href": "/posts/strategy-bitcoin-rachats-strc/",
+        "publishedAt": "2026-12-14T09:24:00.000Z"
+      },
+      {
+        "title": "Si Bitcoin se divise, qui choisit pour les clients de BlackRock ?",
+        "href": "/posts/bitcoin-postquantique-qui-decide/",
+        "publishedAt": "2026-12-13T17:43:00.000Z"
+      },
+      {
+        "title": "Qui empoche le temps gagné avec l’IA ?",
+        "href": "/posts/ia-temps-gagne-productivite-facturation/",
+        "publishedAt": "2026-12-13T14:25:00.000Z"
+      },
+      {
+        "title": "Data centers en France, qui paie pour les places réservées sur le réseau ?",
+        "href": "/posts/data-centers-france-prix-place-reseau-electrique/",
+        "publishedAt": "2026-12-13T11:06:00.000Z"
+      }
+    ],
+    "briefs": [
+      {
+        "title": "À Ormuz, l’assurance de guerre pèse sur le prix du baril",
+        "href": "/posts/ormuz-assurance-guerre-prix-baril-livre/",
+        "topic": "ormuz",
+        "fact": "Pour Ormuz, un courtier interrogé par Bloomberg le 18 décembre indique une prime de guerre d’environ 7 % de la valeur du navire, contre 5 % les semaines précédentes.",
+        "importance": "Sur un pétrolier de 100 millions de dollars transportant deux millions de barils, l’écart revient à environ 1 dollar par baril si la hausse est entièrement refacturée.",
+        "uncertainty": "Les cotations au départ et à l’arrivée éclairent le prix européen. Attribuer leur écart à l’assurance exige de rapprocher les factures d’une même cargaison."
+      },
+      {
+        "title": "Le prix de la dette de guerre russe",
+        "href": "/posts/russie-dette-de-guerre-financement-credit/",
+        "topic": "géopolitique",
+        "fact": "La loi budgétaire russe consacre 9,4 % des dépenses fédérales au service de la dette en 2027 et 10,5 % en 2029, aux arrondis près.",
+        "importance": "Les banques achètent la majorité des obligations mises aux enchères en novembre. Les émissions à taux variable reportent le coût de taux durablement élevés sur le budget.",
+        "uncertainty": "Le budget donne une marge chiffrable avant intérêts. Pour mesurer l’éviction du crédit civil, il faudrait des données sur les nouveaux prêts et les demandes refusées, ventilées par secteur."
+      },
+      {
+        "title": "Quand les fournisseurs de l’IA financent leurs propres clients",
+        "href": "/posts/argent-circulaire-ia-demande-clients/",
+        "topic": "financement IA",
+        "fact": "Les accords avec OpenAI représentent environ 10,8 % du chiffre d’affaires consolidé de Microsoft au trimestre clos le 30 septembre 2026.",
+        "importance": "Le fournisseur peut financer l’acheteur, lui vendre de la capacité ou percevoir une part de ses recettes. Les risques de plusieurs sociétés dépendent alors du même client.",
+        "uncertainty": "La part de la demande finale payée sur des budgets extérieurs à l’écosystème ne se déduit ni des comptes publiés ni de la répartition des ventes par canal."
+      },
+      {
+        "title": "Wall Street prend les puces Nvidia en garantie",
+        "href": "/posts/nvidia-puces-garantie-dette-ia/",
+        "topic": "crédit privé",
+        "fact": "Le Financial Times recense 232 milliards de dollars de financements adossés à des puces d’IA à la mi-décembre 2026.",
+        "importance": "Les loyers remboursent les créanciers tant que le locataire paie. En cas de défaut, le prix récupéré sur le matériel et les garanties déterminent la répartition des pertes.",
+        "uncertainty": "Le prix de sortie d’un lot de serveurs en vente forcée et la concentration des expositions restent mal documentés."
+      }
+    ],
+    "automation": {
+      "strategy": "published-metadata-v1",
+      "generatedAt": "2026-12-20T12:44:45.953Z",
+      "windowStart": "2026-12-13T08:30:00+01:00",
+      "windowEnd": "2026-12-20T08:30:00+01:00"
+    }
   }
 ]
