@@ -3272,7 +3272,7 @@ export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
     "slug": "form-4",
     "sigle": "Form 4",
     "nom": "Statement of changes in beneficial ownership",
-    "def": "Directors, officers and certain holders of more than 10% of a company’s shares generally report covered transactions to the SEC within two business days.",
+    "def": "Directors, officers and certain holders of more than 10% of a class of equity securities generally report covered transactions to the SEC within two business days. Code P means an open-market or private purchase. D and I distinguish direct from indirect ownership.",
     "sectionTitle": "US institutions & regulation",
     "accent": "var(--color-topic-blue)",
     "atlas": {},
