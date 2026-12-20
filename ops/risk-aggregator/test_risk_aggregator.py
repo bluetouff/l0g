@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import importlib.util
+import io
 import json
 import pathlib
 import tempfile
@@ -612,6 +613,58 @@ class AggregatorContractTest(unittest.TestCase):
         self.assertEqual(current["fallbackLayer"], "aggregator")
         self.assertEqual(current["observedAt"], previous["observedAt"])
         self.assertEqual(current["value"], previous["value"])
+
+    def test_large_confluence_keeps_top_15_and_independent_journal(self):
+        upstream = {
+            "generated_at": "2026-09-16T11:04:00.123456Z",
+            "metadata": {"edgar_refresh_verified": True},
+            "kpis": {"n_signals": 16},
+            "signals": [{"ticker": f"TEST{i}", "score": i} for i in range(16)],
+        }
+        raw = json.dumps(upstream).encode()
+        journal = json.dumps(page()).encode()
+        with tempfile.TemporaryDirectory() as directory:
+            output = str(pathlib.Path(directory, "confluence.json"))
+            for size in (5_000_001, 16_000_000):
+                with self.subTest(size=size), patch.object(
+                    RISK.urllib.request, "urlopen", side_effect=[io.BytesIO(raw.ljust(size)), io.BytesIO(journal)]
+                ):
+                    result = RISK.build_confluence({}, NOW, output)
+                    self.assertEqual(result["sourceStatus"], "ok")
+                    self.assertEqual([item["score"] for item in result["items"]], list(range(15, 0, -1)))
+                    self.assertEqual(result["freshness"]["upstreamGeneratedAt"], upstream["generated_at"])
+                    self.assertEqual(result["filingEvents"]["status"], "ok")
+                    self.assertEqual(API_BUILD.build_api_json({}, result)["confluence"]["count"], 15)
+
+    def test_confluence_size_exception_never_applies_to_the_journal_or_other_sources(self):
+        with patch.object(RISK.urllib.request, "urlopen", return_value=io.BytesIO(b"{}".ljust(5_000_001))):
+            with self.assertRaisesRegex(ValueError, "volumineuse"):
+                RISK.fetch_json("https://example.test/other")
+        scores = b'{"signals":[{"ticker":"TEST","score":1}]}'
+        journal = json.dumps(page()).encode().ljust(5_000_001)
+        with tempfile.TemporaryDirectory() as directory, patch.object(
+            RISK.urllib.request, "urlopen", side_effect=[io.BytesIO(scores), io.BytesIO(journal)]
+        ):
+            result = RISK.build_confluence({}, NOW, str(pathlib.Path(directory, "confluence.json")))
+        self.assertEqual(result["sourceStatus"], "ok")
+        self.assertEqual(result["filingEvents"]["status"], "unavailable")
+
+    def test_reject_oversized_or_incomplete_scores_without_losing_journal(self):
+        scores = b'{"kpis":{"n_signals":1},"signals":[{"ticker":"TEST","score":1}]}'
+        previous = {"lastSuccessAt": NOW, "items": [{"ticker": "OLD"}]}
+        cases = (scores.ljust(16_000_001), scores[:-1], scores.replace(b'"n_signals":1', b'"n_signals":2'))
+        with tempfile.TemporaryDirectory() as directory:
+            output = str(pathlib.Path(directory, "confluence.json"))
+            for raw in cases:
+                with self.subTest(size=len(raw)), patch.object(
+                    RISK.urllib.request, "urlopen", side_effect=[io.BytesIO(raw), io.BytesIO(json.dumps(page()).encode())]
+                ):
+                    result = RISK.build_confluence(previous, LATER, output)
+                    self.assertEqual(result["sourceStatus"], "fallback")
+                    self.assertEqual(result["lastSuccessAt"], NOW)
+                    self.assertEqual(result["items"], [])
+                    self.assertEqual(result["filingEvents"]["status"], "ok")
+                    self.assertEqual(result["filingEvents"]["cursor"], 1)
 
     def test_confluence_contract_distinguishes_retrieval_from_edgar_freshness(self):
         upstream = {

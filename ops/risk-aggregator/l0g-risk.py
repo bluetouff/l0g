@@ -36,6 +36,9 @@ CONFLUENCE_URL = os.environ.get(
     "L0G_CONFLUENCE_URL",
     "https://13flow.eu/api/signals/confluence?window=90&min_score=0",
 )
+# The full ranking can exceed 5 MB. Keep the smaller limit for each journal
+# page and for all other producers, and never parse a truncated ranking.
+CONFLUENCE_MAX_BYTES = 16_000_000
 CONFLUENCE_STALE_SECONDS = int(
     os.environ.get("L0G_CONFLUENCE_STALE_SECONDS", str(26 * 3600))
 )
@@ -857,6 +860,10 @@ def _confluence_items(data):
     signals = data.get("signals")
     if not isinstance(signals, list):
         raise ValueError("signals 13FLOW absents")
+    kpis = data.get("kpis")
+    if isinstance(kpis, dict) and "n_signals" in kpis:
+        if type(kpis["n_signals"]) is not int or kpis["n_signals"] != len(signals):
+            raise ValueError("nombre de signaux 13FLOW incohérent")
     signals = sorted(signals, key=lambda row: row.get("score") or 0, reverse=True)
     items = []
     for signal in signals[:15]:
@@ -1093,7 +1100,7 @@ def build_confluence(previous=None, attempt_at=None, output=None):
     attempt_at = iso_z(attempt_at) or now_z()
     output = output or CONFLUENCE_OUT
     try:
-        data = fetch_json(CONFLUENCE_URL)
+        data = fetch_json(CONFLUENCE_URL, max_bytes=CONFLUENCE_MAX_BYTES)
         items = _confluence_items(data)
         freshness = _confluence_freshness(data, attempt_at)
         verified = freshness["edgarRefreshVerified"]
