@@ -1056,7 +1056,8 @@ const rawGlossarySections: GlossarySourceSection[] = [
         def: 'Dans les règles américaines EAR, personne située à l’étranger qui reçoit et utilise finalement les biens, logiciels ou technologies exportés ou réexportés. Elle peut être l’acheteur ou le destinataire final. Le transitaire et les autres intermédiaires remplissent des rôles distincts. Identifier cet utilisateur demande de suivre l’opération au-delà de la seule adresse de livraison.',
         guide: '/posts/nvidia-trump-alerte-sommet/',
       },
-      { sigle: '13F', nom: 'Formulaire 13F', def: "Déclaration trimestrielle imposée par la SEC aux gérants institutionnels exerçant un pouvoir de décision sur plus de 100 millions de dollars de titres américains éligibles. Liste leurs positions longues, avec jusqu'à 45 jours de retard.", guide: '/guides/analyser-13f-sec/' },
+      { sigle: 'CUSIP', nom: 'Identifiant d’un titre financier', def: 'Code de neuf caractères qui permet de retrouver un titre dans plusieurs déclarations, même si les gérants abrègent différemment le nom de la société. Dans un formulaire 13F, la colonne réservée aux options aide à distinguer les actions des contrats qui portent sur elles.', guide: '/posts/erreurs-13f-portefeuilles/' },
+      { sigle: '13F', nom: 'Formulaire 13F', def: "Relevé trimestriel exigé par la SEC des gérants institutionnels qui atteignent le seuil de 100 millions de dollars de titres éligibles sous gestion discrétionnaire. Il présente une partie de leurs placements à la clôture du trimestre. Le délai de dépôt est en général de 45 jours.", guide: '/guides/analyser-13f-sec/' },
       { sigle: 'Form 4', nom: 'Statement of Changes in Beneficial Ownership', def: "Déclaration SEC des transactions d'initiés (dirigeants, administrateurs, actionnaires à plus de 10 %), à déposer dans les deux jours ouvrés. Donnée directionnelle et bien plus fraîche que le 13F.", guide: '/guides/analyser-form-4-sec/' },
       { sigle: '13D', nom: 'Schedule 13D', def: "Déclaration SEC de franchissement de 5 % du capital avec intention d'influence ou de contrôle. Formulaire long de l'activiste ; sa rubrique 4 expose les projets visant la société.", guide: '/guides/13d-vs-13g-sec/' },
       { sigle: '13G', nom: 'Schedule 13G', def: "Version courte du 13D, réservée aux détenteurs passifs et aux institutionnels qualifiés au-delà de 5 % du capital. Le passage du 13G au 13D signale un passage à l'action.", guide: '/guides/13d-vs-13g-sec/' },
@@ -1463,6 +1464,15 @@ const treasuryRelated = [
 ];
 
 const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
+  'cusip': {
+    articles: [{ label: 'Les « petites » erreurs de Cantor sur Nvidia', href: '/posts/erreurs-13f-portefeuilles/', kind: 'article' }],
+    guides: [{ label: 'Lire les déclarations 13F', href: '/guides/analyser-13f-sec/', kind: 'guide' }],
+    sources: [
+      { label: 'SEC, identifiant CUSIP', href: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/cusip-number', kind: 'source' },
+      { label: 'SEC, déclaration des options sur le formulaire 13F', href: 'https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f', kind: 'source' },
+    ],
+    related: ['13f', 'edgar'],
+  },
   'ticket-moderateur': {
     articles: [{ label: 'La Sécu passe une part de la facture aux complémentaires', href: '/posts/securite-sociale-complementaires-sante/', kind: 'article' }],
     sources: [

@@ -210,6 +210,20 @@ const uraniumGuide: GlossaryGraphLink = { label: 'Reading the uranium market', h
 
 export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
   {
+    slug: 'cusip', sigle: 'CUSIP', nom: 'Security identifier',
+    def: 'A nine-character code that identifies a security across filings even when managers abbreviate a company’s name differently. On Form 13F, the put or call field helps distinguish options from the shares they cover.',
+    guide: '/en/analysis/13f-errors-model-portfolios/', ...usRegulationSection, robots: 'noindex,follow',
+    atlas: {
+      articles: [{ label: 'How Cantor’s filing errors became market data', href: '/en/analysis/13f-errors-model-portfolios/', kind: 'article' }],
+      guides: [{ label: 'How to analyze SEC Form 13F filings', href: '/en/guides/how-to-analyze-sec-13f-filings/', kind: 'guide' }],
+      sources: [
+        { label: 'SEC, CUSIP number', href: 'https://www.investor.gov/introduction-investing/investing-basics/glossary/cusip-number', kind: 'source' },
+        { label: 'SEC, reporting options on Form 13F', href: 'https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f', kind: 'source' },
+      ],
+      related: ['13f', 'edgar'],
+    },
+  },
+  {
     slug: 'ticket-moderateur', sigle: 'Statutory co-payment', nom: 'Share of the reference fee left after public reimbursement in France',
     def: 'The portion of an official healthcare reference fee left after France’s statutory health insurer pays its share. It varies by treatment and exemption. Regulated top-up plans cover this balance for eligible treatments under the Social Security Code.',
     guide: '/en/analysis/france-healthcare-top-up-insurance-bills/',
