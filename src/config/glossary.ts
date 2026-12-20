@@ -163,6 +163,18 @@ const rawGlossarySections: GlossarySourceSection[] = [
     titre: 'Macro & banques centrales',
     accent: 'var(--color-signal)',
     entries: [
+      {
+        sigle: 'Ticket modérateur',
+        nom: 'Part du tarif laissée à l’assuré après remboursement public',
+        def: 'Fraction du tarif de référence d’un soin qui reste à couvrir après intervention de l’Assurance maladie. Le taux varie selon le soin et les exonérations. Les garanties des contrats responsables couvrent cette part pour les soins courants concernés, dans les limites prévues par le code de la sécurité sociale.',
+        guide: '/posts/securite-sociale-complementaires-sante/',
+      },
+      {
+        sigle: 'Reste à charge',
+        nom: 'Somme payée directement par le patient après remboursement',
+        def: 'Dépense médicale laissée au patient après les remboursements de l’Assurance maladie et de sa complémentaire, s’il en a une. Elle peut comprendre une franchise, un dépassement ou un soin hors remboursement. Les cotisations d’assurance relèvent d’un autre poste du budget.',
+        guide: '/posts/securite-sociale-complementaires-sante/',
+      },
       {"sigle": "Commissionnaire de transport", "nom": "Organisateur de transport pour le compte d’un client", "def": "En droit français, opérateur qui organise et fait exécuter un transport sous sa responsabilité et en son propre nom pour le compte d’un client. Il peut acheter des prestations à d’autres transporteurs. Dans l’analyse économique du transit, les montants facturés et les services achetés doivent être distingués pour comprendre la rémunération conservée, avant les charges propres de l’organisateur.", "guide": "/posts/cma-cgm-maritime-logistique-marges/"},
       {"sigle": "Qualification industrielle", "nom": "Évaluation d’une technologie dans son usage de production", "def": "Démarche d’essais et d’évaluation visant à apprécier une technologie dans un usage industriel défini. Pour les semi-conducteurs, elle peut examiner la régularité d’un procédé, sa compatibilité avec les autres étapes et ses effets sur la qualité des produits. Les résultats alimentent une décision selon les exigences du client. Les conditions de vente et la commande relèvent ensuite de l’accord commercial.", "guide": "/posts/sk-hynix-preuve-industrielle/"},
       {"sigle": "Externalisation", "nom": "Activité confiée à un prestataire extérieur", "def": "Recours à un prestataire extérieur pour réaliser une activité de l’entreprise. Le travail peut rester dans le même pays ou être effectué à l’étranger. Le changement porte sur l’organisation qui exécute l’activité.", "guide": "/posts/licenciements-ia-delocalisations-qantas-ai-washing/"},
@@ -1208,7 +1220,7 @@ export const slugifyGlossary = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const glossaryUpdatedIso = '2026-12-10';
+export const glossaryUpdatedIso = '2026-12-20';
 
 const seenSlugs = new Map<string, number>();
 const glossaryReferenceCandidateSet = new Set(glossaryReferenceCandidateSlugs);
@@ -1451,6 +1463,21 @@ const treasuryRelated = [
 ];
 
 const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
+  'ticket-moderateur': {
+    articles: [{ label: 'La Sécu passe une part de la facture aux complémentaires', href: '/posts/securite-sociale-complementaires-sante/', kind: 'article' }],
+    sources: [
+      { label: 'Assurance Maladie, le ticket modérateur', href: 'https://www.ameli.fr/assure/remboursements/reste-charge/ticket-moderateur', kind: 'source' },
+      { label: 'Code de la sécurité sociale, article R. 871-2', href: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052861614/2026-06-16', kind: 'source' },
+    ],
+    related: ['reste-a-charge'],
+  },
+  'reste-a-charge': {
+    articles: [{ label: 'La Sécu passe une part de la facture aux complémentaires', href: '/posts/securite-sociale-complementaires-sante/', kind: 'article' }],
+    sources: [
+      { label: 'DREES, les dépenses de santé en 2025', href: 'https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees', detail: 'Fiche 7 sur le reste à charge des ménages.', kind: 'source' },
+    ],
+    related: ['ticket-moderateur'],
+  },
   'controle-d-age': {
     articles: [{ label: 'Australie, réseaux sociaux et limite des 16 ans', href: '/posts/australie-reseaux-sociaux-mineurs-evaluation/', kind: 'article' }],
     sources: [

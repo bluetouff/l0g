@@ -210,6 +210,33 @@ const uraniumGuide: GlossaryGraphLink = { label: 'Reading the uranium market', h
 
 export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
   {
+    slug: 'ticket-moderateur', sigle: 'Statutory co-payment', nom: 'Share of the reference fee left after public reimbursement in France',
+    def: 'The portion of an official healthcare reference fee left after France’s statutory health insurer pays its share. It varies by treatment and exemption. Regulated top-up plans cover this balance for eligible treatments under the Social Security Code.',
+    guide: '/en/analysis/france-healthcare-top-up-insurance-bills/',
+    sectionTitle: 'Macro & central banks', accent: 'var(--color-signal)', robots: 'noindex,follow',
+    atlas: {
+      articles: [{ label: 'France is shifting part of the health bill to top-up insurers', href: '/en/analysis/france-healthcare-top-up-insurance-bills/', kind: 'article' }],
+      sources: [
+        { label: 'Assurance Maladie, statutory co-payment', href: 'https://www.ameli.fr/assure/remboursements/reste-charge/ticket-moderateur', kind: 'source' },
+        { label: 'French Social Security Code, Article R. 871-2', href: 'https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000052861614/2026-06-16', kind: 'source' },
+      ],
+      related: ['reste-a-charge'],
+    },
+  },
+  {
+    slug: 'reste-a-charge', sigle: 'Out-of-pocket health spending', nom: 'Direct payment by the patient after reimbursement',
+    def: 'The amount a patient pays for care after public and supplementary insurance reimbursements. It can include an unreimbursed fee, a deductible or treatment outside cover. Insurance premiums are a separate expense.',
+    guide: '/en/analysis/france-healthcare-top-up-insurance-bills/',
+    sectionTitle: 'Macro & central banks', accent: 'var(--color-signal)', robots: 'noindex,follow',
+    atlas: {
+      articles: [{ label: 'France is shifting part of the health bill to top-up insurers', href: '/en/analysis/france-healthcare-top-up-insurance-bills/', kind: 'article' }],
+      sources: [
+        { label: 'DREES, Health expenditure in 2025', href: 'https://drees.solidarites-sante.gouv.fr/publications-communique-de-presse-infographie-documents-de-reference/261001-les-d%C3%A9penses-de-sant%C3%A9-en-2025-edition-2026-panorama-de-la-drees', detail: 'Fact sheet 7 on household out-of-pocket spending.', kind: 'source' },
+      ],
+      related: ['ticket-moderateur'],
+    },
+  },
+  {
     slug: 'controle-d-age', sigle: 'Age assurance', nom: 'Verifying, estimating or inferring age',
     def: 'Methods used to establish a person’s age or decide whether they meet an age threshold. Verification may use evidence of a date of birth. Estimation uses observed characteristics, while inference draws on information already available. The choice of method affects errors near the threshold and the personal data needed to reach a decision.',
     guide: '/en/analysis/australia-social-media-age-restrictions-evaluation/', sectionTitle: 'Digital economy & data', accent: 'var(--color-signal)',
