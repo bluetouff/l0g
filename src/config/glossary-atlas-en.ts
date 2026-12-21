@@ -5097,13 +5097,25 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     },
   },
   {
+    slug: 'prix-de-transfert',
+    sigle: 'Transfer price',
+    nom: 'Prices charged between related companies',
+    def: 'The price two related companies in different countries agree on for goods, services or the use of technology. A higher royalty reduces profit for the payer and increases it for the recipient, other costs held constant. Tax authorities can compare the terms with those independent businesses would have agreed to.',
+    guide: '/en/analysis/google-tax-france-ireland/', ...macroSection,
+    atlas: {
+      articles: [{ label: 'Google and the profit on ads seen in France', href: '/en/analysis/google-tax-france-ireland/', kind: 'article' }],
+      sources: [{ label: 'French tax authority, transfer pricing guide', href: 'https://www.impots.gouv.fr/sites/default/files/media/3_Documentation/guides_notices/guide_prix_transfert_pme.pdf', detail: '2025 guide to related-party services, royalties and the arm’s length principle.', kind: 'source' }],
+      related: ['taxe-sur-les-services-numeriques', 'incidence-fiscale'],
+    },
+  },
+  {
     slug: 'taxe-sur-les-services-numeriques',
     sigle: 'Digital services tax',
     nom: 'DST, a levy on certain digital revenues',
     def: 'A levy calculated on revenue from digital services specified by law. In France, it covers certain intermediation and targeted advertising services. The rate applies to covered receipts attributable to France once the global and domestic thresholds are met.',
     guide: '/en/analysis/eu-digital-services-tax-bill/', ...macroSection,
     atlas: {
-      articles: [{ label: 'Who would pay for the EU digital services tax?', href: '/en/analysis/eu-digital-services-tax-bill/', kind: 'article' }],
+      articles: [{ label: 'Google and the bill for advertising in France', href: '/en/analysis/google-tax-france-ireland/', kind: 'article' }, { label: 'Who would pay for the EU digital services tax?', href: '/en/analysis/eu-digital-services-tax-bill/', kind: 'article' }],
       sources: [
         { label: 'Légifrance, French taxes on goods and services code', href: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000044595989/LEGISCTA000048626177/', detail: 'Articles L453-45 to L453-83 set the French tax’s scope, thresholds and calculation rules.', kind: 'source' },
         { label: 'European Commission, 2018 draft directive', href: 'https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:52018PC0148', detail: 'Articles 3 and 4 define the taxable services and thresholds in the 2018 proposal.', kind: 'source' },

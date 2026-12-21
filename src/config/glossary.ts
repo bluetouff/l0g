@@ -297,6 +297,12 @@ const rawGlossarySections: GlossarySourceSection[] = [
       { sigle: 'Reverse Yankee', nom: 'Obligation américaine en devise étrangère', def: "Obligation émise par une entreprise américaine dans une devise étrangère, notamment l’euro. Son coût dépend du taux de référence, de la prime de crédit et, le cas échéant, de la couverture du change. Un coupon plus faible dans une autre monnaie ne suffit donc pas à établir une économie de financement.", guide: '/posts/dette-ia-concurrence-etats-taux-credit/' },
       { sigle: 'Incidence fiscale', nom: 'Tax incidence', def: "Répartition économique finale de la charge d’un impôt entre les agents. Elle peut différer de l’identité du redevable légal qui verse la taxe. Pour un droit de douane, les ajustements de prix et de marges peuvent répartir la charge entre fournisseurs, importateurs et clients. Cette répartition dépend des conditions du marché et doit être estimée.", guide: '/posts/trump-5000-dollars-dividende-promesse-dette/' },
       {
+        sigle: 'Prix de transfert',
+        nom: 'Prix des échanges entre sociétés liées',
+        def: 'Montant convenu entre deux entreprises liées situées dans des pays différents pour un bien, un service ou le droit d’utiliser une technologie. Une redevance plus élevée réduit le bénéfice de la société qui la paie et augmente celui de la société qui la reçoit, à coûts constants. Le fisc peut comparer les conditions retenues à celles que des entreprises indépendantes auraient acceptées.',
+        guide: '/posts/google-impots-france-irlande/',
+      },
+      {
         sigle: 'Taxe sur les services numériques',
         nom: 'TSN, prélèvement sur certaines recettes numériques',
         def: 'Prélèvement calculé sur les recettes de services numériques définis par la loi. En France, la TSN concerne certaines prestations d’intermédiation et de publicité ciblée. Le taux s’applique aux recettes taxables rattachées à la France après franchissement des seuils mondial et national.',
@@ -4608,8 +4614,13 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
       { label: 'Réserve fédérale, transmission des droits de douane', href: 'https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html', detail: 'Estimation des effets des changements tarifaires sur les prix à la consommation.', kind: 'source' },
     ],
   },
+  'prix-de-transfert': {
+    articles: [{ label: 'Google et le bénéfice des publicités françaises', href: '/posts/google-impots-france-irlande/', kind: 'article' }],
+    sources: [{ label: 'DGFiP, Les prix de transfert', href: 'https://www.impots.gouv.fr/sites/default/files/media/3_Documentation/guides_notices/guide_prix_transfert_pme.pdf', detail: 'Guide 2025, prestations et redevances entre entreprises liées, principe de pleine concurrence.', kind: 'source' }],
+    related: ['taxe-sur-les-services-numeriques', 'incidence-fiscale'],
+  },
   'taxe-sur-les-services-numeriques': {
-    articles: [{ label: 'Taxe numérique européenne : qui paierait la facture ?', href: '/posts/taxe-numerique-ue-facture/', kind: 'article' }],
+    articles: [{ label: 'Google et la facture des annonceurs français', href: '/posts/google-impots-france-irlande/', kind: 'article' }, { label: 'Taxe numérique européenne : qui paierait la facture ?', href: '/posts/taxe-numerique-ue-facture/', kind: 'article' }],
     sources: [
       { label: 'Légifrance, Code des impositions sur les biens et services', href: 'https://www.legifrance.gouv.fr/codes/section_lc/LEGITEXT000044595989/LEGISCTA000048626177/', detail: 'En France, les articles L453-45 à L453-83 fixent le champ de la taxe, les seuils et le calcul du montant dû.', kind: 'source' },
       { label: 'Commission européenne, proposition de directive de 2018', href: 'https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:52018PC0148', detail: 'Les articles 3 et 4 définissent l’assiette et les seuils du modèle proposé en 2018.', kind: 'source' },
