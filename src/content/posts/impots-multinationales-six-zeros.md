@@ -1,30 +1,42 @@
 ---
-title: "Comment 985 millions de dollars d’impôt deviennent 985 dollars"
-seoTitle: "Impôts de Google et de Cognizant, l’enquête sur 30 multinationales | l0g"
-ogTitle: "Les six zéros de Cognizant"
-description: "Pourquoi 563 millions de dollars séparent-ils deux rapports de Google ? En comparant 30 groupes, l0g a trouvé un piège dans les données de la SEC."
+title: "Impôts de Google, les limites de la transparence européenne"
+seoTitle: "Impôts de Google et transparence fiscale européenne, 30 groupes comparés | l0g"
+ogTitle: "Vérifier les impôts de Google"
+description: "Dans le relevé fiscal européen de la maison mère de Google, une seule ligne regroupe près de 93 % des paiements. Peut-on vérifier le total ?"
 pubDate: "2026-12-21T18:07:00+01:00"
+updatedDate: "2026-12-21T19:00:47+01:00"
+revisionNote: "Nous avons précisé les limites de la comparaison chez Alphabet. Les 563 millions mesurent un écart entre publications. Chez Cognizant, l’erreur concerne l’unité transmise aux logiciels."
 tags: ["Fiscalité", "Alphabet", "Google", "Cognizant", "SEC", "États-Unis", "Union européenne", "Données financières"]
 draft: false
 ogImage: "/illustrations/news/impots-six-zeros-20261221.jpg"
 ogLayout: "immersive"
 quickTake:
-  fact: "Pour 2025, un fichier de la SEC attribue à Cognizant 985 dollars d’impôt sur les bénéfices dans le monde. Le rapport dont ce chiffre est tiré indique 985 millions."
-  importance: "Les logiciels peuvent lire un montant faux dans un rapport qui paraît impeccable à l’écran. Nous avons comparé les paiements publiés par 30 groupes américains à leurs déclarations pays par pays."
-  uncertainty: "Chez Alphabet, les deux documents d’origine restent distants d’environ 563 millions de dollars. Seul un détail des paiements inclus de chaque côté permettrait d’expliquer la différence."
+  fact: "Pour 2025, la somme des impôts payés qu’Alphabet détaille dans son relevé européen est inférieure d’environ 563 millions de dollars au total mondial de ses comptes américains."
+  importance: "Les règles européennes donnent à la France sa propre ligne et regroupent les États-Unis avec le reste du monde. La méthode suivie par Alphabet laisse au lecteur le soin de comparer les totaux."
+  uncertainty: "Les deux méthodes peuvent compter des paiements différents. Les documents consultés ne permettent ni d’attribuer l’écart à une cause précise ni d’en déduire un impayé."
 ---
 
-Combien une multinationale de services informatiques comme Cognizant paie-t-elle d’impôt sur les bénéfices en un an, tous pays confondus ? Nous avons posé la question à la base de données de la SEC, le gendarme américain de la Bourse. Pour 2025, elle nous a répondu **985 dollars**. [S02](#source-S02)
+Dans le relevé fiscal européen d’Alphabet, la maison mère de Google, la France a sa ligne. On peut y lire, au dollar près, le montant de l’impôt sur les bénéfices que le groupe lui attribue pour 2025. En revanche, il faut ouvrir un autre document pour trouver les États-Unis, le pays où Alphabet déclare avoir versé plus de 16 milliards de dollars cette année-là. [S06](#source-S06) [S07](#source-S07)
 
-Nous avons ouvert le rapport annuel déposé par Cognizant. En bas du tableau, en face du total, on lit bien 985. Il faut remonter de quelques lignes pour trouver les deux mots qui changent tout. *In millions.* [S01](#source-S01) [S16](#source-S16)
+Dans le [premier volet de cette enquête](/posts/google-impots-france-irlande/), nous cherchions où Google déclarait le bénéfice d’une publicité vue en France. Pour vérifier nos calculs, nous avons additionné tous les paiements d’impôt sur les bénéfices du relevé européen, reste du monde compris. Notre total est inférieur d’environ **563 millions de dollars** à celui des comptes annuels américains. [S06](#source-S06) [S07](#source-S07)
 
-Les six zéros de Cognizant, on les a trouvés en cherchant **563 millions de dollars chez Google**. Dans le [premier volet de cette enquête](/posts/google-impots-france-irlande/), nous voulions savoir où finissait le bénéfice d’une publicité vue en France. Pour vérifier nos calculs, nous avions additionné les impôts payés dans le monde par Alphabet, la maison mère de Google, à partir du relevé qu’elle a remis en Irlande. Il manquait 563 millions pour retomber sur le montant publié aux États-Unis. [S06](#source-S06) [S07](#source-S07)
+Ces 563 millions mesurent l’écart entre deux façons de rendre compte des paiements. **Rien dans les deux rapports n’indique qu’Alphabet doive cette somme au fisc.** Pour comprendre la différence, il faudrait savoir quels versements et remboursements entrent dans chaque calcul. Jusqu’où un lecteur peut-il aller avec les chiffres que l’Europe rend publics ?
 
-Si les mêmes paiements figurent dans les deux documents, on devrait pouvoir refaire cette addition pour n’importe quelle entreprise. Nous avons tenté l’expérience sur trente multinationales américaines. Il a suffi d’une mauvaise étiquette pour qu’un logiciel nous serve un scandale fiscal sur un plateau. [S08](#source-S08) [S09](#source-S09)
+## Les États-Unis tiennent dans la dernière ligne
 
-## L’étiquette que lit le logiciel
+Le 5 février 2026, Alphabet dépose ses comptes aux États-Unis. Dans la note 14, le groupe distingue les versements au fisc fédéral de ceux destinés aux États et aux collectivités locales. Ensemble, ils représentent **16,577 milliards de dollars**. En ajoutant les impôts payés à l’étranger, on retrouve le total mondial annoncé par Alphabet, soit **21,526 milliards**, remboursements déduits. [S07](#source-S07)
 
-Le rapport de Cognizant contient de quoi faire le calcul de tête. Aux États-Unis, le groupe a payé 272 millions de dollars à l’État fédéral et 140 millions aux États et aux collectivités. Le Royaume-Uni et l’Inde ajoutent à eux deux 472 millions. Avec les 101 millions du reste du monde, on retrouve les **985 millions de dollars** versés par Cognizant, remboursements déduits. [S01](#source-S01) [S16](#source-S16)
+Le 18 décembre, le registre irlandais des sociétés reçoit le relevé européen du même groupe. Cette fois, la France et l’Irlande, regroupées avec d’autres pays dans les comptes américains, apparaissent séparément. La colonne des paiements comporte même des montants négatifs, comme celui de la Finlande. En conservant ces signes, nous obtenons 1,489 milliard de dollars pour les 29 territoires nommés. [S06](#source-S06) [S07](#source-S07)
+
+La dernière ligne réunit tous les autres, dont les États-Unis. Elle pèse **19,474 milliards de dollars**, près de 93 % du total de ce relevé. La directive européenne prévoit précisément cette présentation. Elle impose le détail pour chaque État membre et certains territoires figurant sur les listes fiscales de l’Union, puis regroupe les autres. [S06](#source-S06) [S14](#source-S14)
+
+En additionnant toutes les lignes, nous arrivons à **20 963 209 806 dollars**. Les deux documents parlent d’argent versé en 2025, en dollars. Nous avons écarté la colonne de l’impôt calculé sur les bénéfices de l’année, dont une partie peut être payée plus tard. Détailler les pays de la dernière ligne aiderait à comparer les versements territoire par territoire. Le total, lui, resterait le même. [S06](#source-S06) [S07](#source-S07) [S15](#source-S15)
+
+## Chez Cognizant, six zéros se perdent en chemin
+
+Nous avons refait l’exercice pour 30 multinationales américaines, Alphabet compris. Avant de comparer leurs chiffres, il fallait vérifier que les logiciels lisaient bien les rapports. Chez Cognizant, une multinationale de services informatiques, la différence saute aux yeux. Le groupe déclare avoir payé **985 millions de dollars** dans le monde en 2025. L’un des fichiers du gendarme américain de la Bourse, la SEC, indique **985 dollars** pour cette même rubrique. [S01](#source-S01) [S02](#source-S02) [S08](#source-S08) [S09](#source-S09)
+
+En haut du tableau de Cognizant, deux mots donnent l’unité de toute la colonne. *In millions.* Les cinq montants détaillés confirment la lecture. Aux États-Unis, le groupe déclare avoir versé 272 millions de dollars au fisc fédéral et 140 millions aux États et aux collectivités locales. Le Royaume-Uni et l’Inde ajoutent ensemble 472 millions. Avec les 101 millions du reste du monde, on retrouve 985 millions, remboursements déduits. [S01](#source-S01) [S16](#source-S16)
 
 Pour comparer les entreprises, un logiciel peut se dispenser de lire les tableaux. Dans le [rapport annuel américain](/guides/lire-le-10-k-sec/), chaque montant ainsi balisé porte une étiquette invisible à la lecture ordinaire. Elle indique à quoi correspond le chiffre, dans quelle monnaie il est exprimé et, si nécessaire, combien de zéros il faut ajouter. Ces étiquettes utilisent un langage appelé [XBRL](/glossaire/xbrl/). [S04](#source-S04)
 
@@ -59,23 +71,11 @@ Nous avons examiné les étiquettes du tableau fiscal de Cognizant. Sur les cinq
 
 Quelques pages plus tôt, le même rapport raconte comment l’argent est entré et sorti des caisses de Cognizant. On y retrouve le nombre 985, cette fois avec l’instruction d’ajouter les six zéros. La SEC restitue bien **985 000 000** dans cette autre rubrique. Une nuance compte ici. Seule la première précise que les remboursements ont été déduits. Pour corriger le montant, on peut s’en tenir à l’unité imprimée et à l’addition des cinq lignes du tableau fiscal lui-même. [S01](#source-S01) [S02](#source-S02) [S03](#source-S03)
 
-Le 28 juin 2016, la SEC donnait déjà l’exemple d’une entreprise qui affiche 35 millions dans son rapport et transmet 35 aux logiciels. Dix ans plus tard, il suffit encore de choisir une rubrique plutôt qu’une autre pour faire de Cognizant un contribuable à 985 dollars dans un classement automatisé. [S05](#source-S05)
-
-Nous avions rencontré un problème voisin en étudiant [les portefeuilles que les fonds déclarent à la SEC](/posts/erreurs-13f-portefeuilles/). Ici, on peut repérer le dérapage en remontant à l’en-tête du tableau. Chez Google, la difficulté commence justement quand on a les deux originaux sous les yeux.
-
-## Les 563 millions résistent à la lecture
-
-Le 5 février 2026, Alphabet dépose aux États-Unis ses comptes de l’année précédente. La note fiscale indique combien le groupe a payé dans le monde, une fois les remboursements déduits. Le total, arrondi au million, atteint **21,526 milliards de dollars**. [S07](#source-S07)
-
-Le 18 décembre, le registre irlandais reçoit un document beaucoup plus séduisant pour qui s’intéresse aux impôts de Google. On peut enfin descendre la colonne des paiements, pays par pays. Certains montants portent un signe moins, comme celui de la Finlande. En conservant ces signes, nous arrivons à 1,489 milliard de dollars pour les 29 territoires nommés. [S06](#source-S06)
-
-La ligne suivante englobe à elle seule tout le reste du monde. Elle pèse **19,474 milliards de dollars**, près de 93 % du total. Les règles européennes autorisent ce regroupement. États-Unis compris, on perd d’un coup le détail qui permettrait de comparer les paiements aux chiffres américains. [S06](#source-S06) [S14](#source-S14)
-
-Même en intégrant cette dernière ligne, l’addition s’arrête à **20 963 209 806 dollars**. Les deux publications sont en dollars. Toutes deux parlent d’argent versé en 2025. On aurait compris qu’une entreprise calcule en décembre l’impôt sur ses bénéfices et en règle une partie l’année suivante. Ici, nous avons justement laissé de côté la colonne de l’impôt calculé pour l’année. Les 563 millions restent à expliquer. [S06](#source-S06) [S07](#source-S07)
+Dès 2016, la SEC alertait les entreprises sur ce risque. Nous avions déjà rencontré un problème de lecture automatisée en étudiant [les portefeuilles que les fonds déclarent à la SEC](/posts/erreurs-13f-portefeuilles/). Chez Cognizant, il suffit de rétablir l’unité du tableau pour retrouver le montant déclaré. Chez Alphabet, nous avons refait le calcul à partir des deux documents d’origine. [S01](#source-S01) [S05](#source-S05) [S06](#source-S06) [S07](#source-S07)
 
 ## Trente groupes à l’épreuve de la même addition
 
-Commençons par une entreprise chez qui l’exercice fonctionne. Dans son rapport pays par pays, Teradata a pris la peine d’imprimer le total mondial au dollar près. On lit 71 463 086 dollars. Arrondissons au million, comme le fait l’entreprise dans ses comptes américains. On retrouve exactement les 71 millions annoncés. Chez Veralto, nous avons fait l’addition nous-mêmes. Les 235 055 003 dollars du relevé donnent bien 235 millions dans les comptes. [S11](#source-S11) [S12](#source-S12) [S09](#source-S09)
+Dans son rapport pays par pays, Teradata donne le total mondial au dollar près. On lit 71 463 086 dollars. Arrondissons au million, comme le fait l’entreprise dans ses comptes américains. On retrouve exactement les 71 millions annoncés. Chez Veralto, nous avons fait l’addition nous-mêmes. Les 235 055 003 dollars du relevé donnent bien 235 millions dans les comptes. [S11](#source-S11) [S12](#source-S12) [S09](#source-S09)
 
 Chez American Express, en revanche, les montants publiés dans le relevé déposé en Irlande totalisent un peu plus de 3,1 milliards de dollars. Le groupe annonce 3,195 milliards aux États-Unis. L’écart atteint environ **93 millions de dollars**. Comme chez Alphabet, on peut le constater sans passer par un logiciel d’extraction ni convertir un seul euro. [S13](#source-S13) [S09](#source-S09)
 
@@ -182,13 +182,15 @@ Le Trésor du pays B a encaissé l’argent. Pourtant, la notice range ces dix d
 
 Pour faire varier le total, il faudrait qu’un paiement entre dans un calcul et reste en dehors de l’autre, ou que son montant change. Veralto décrit un cas concret. Quand une filiale distribue des bénéfices à une autre société du groupe, Veralto écarte de son relevé pays par pays les impôts sur ces dividendes. Or c’est justement l’un des groupes chez qui nos deux totaux coïncident au million près. Connaître la règle laisse entière la question de son effet en dollars. [S12](#source-S12)
 
-## La ligne qu’il faudrait demander à Alphabet
+## Pourquoi l’Europe s’arrête au relevé par pays
 
-À la rubrique « Source des données », les instructions européennes autorisent les groupes à puiser jusque dans les comptes qu’ils utilisent pour leur gestion interne. Elles précisent aussi que l’entreprise peut publier les chiffres fiscaux sans expliquer comment elle retombe sur les comptes de l’ensemble du groupe. [S15](#source-S15)
+Dans son relevé, Alphabet indique avoir choisi une méthode que la directive européenne autorise. Le groupe suit les instructions du formulaire fiscal que les multinationales remplissent pour les administrations. À la rubrique « Source des données », ces instructions permettent d’utiliser, entre autres, les comptes de gestion internes ou ceux de chaque filiale. Ces choix peuvent modifier la liste des opérations retenues. [S06](#source-S06) [S14](#source-S14) [S15](#source-S15)
 
-C’est la pièce qui manque à notre enquête. **Quels paiements ou remboursements faut-il ajouter ou retrancher aux 20,963 milliards publiés à Dublin pour retrouver les 21,526 milliards annoncés aux États-Unis ?** Alphabet pourrait répondre en donnant le montant de chaque ajustement et sa raison. Assimiler ces 563 millions à de l’impôt éludé reviendrait à inventer la réponse. [S06](#source-S06) [S07](#source-S07)
+La même rubrique précise que le groupe peut se dispenser de relier les chiffres du formulaire à ceux de ses comptes consolidés. Ces derniers présentent les sociétés du groupe comme une seule entreprise. Autrement dit, **le lecteur peut refaire l’addition sans jamais savoir comment passer d’un total à l’autre**. [S15](#source-S15)
 
-La Commission européenne doit faire le bilan de ces obligations de transparence d’ici au 22 juin 2027. Elle examinera notamment l’intérêt d’ajouter des informations au rapport. Il y a là une demande assez simple à lui soumettre. Que chaque groupe publie, au bas du tableau, le calcul qui permet au lecteur de retrouver le total de ses comptes annuels. [S14](#source-S14)
+Dans le cas d’Alphabet, quelle part des 563 millions tient aux paiements retenus, aux remboursements ou à d’autres différences de méthode ? Les documents consultés laissent la question ouverte. Les deux montants pourraient être exacts chacun dans son cadre. [S06](#source-S06) [S07](#source-S07)
+
+La Commission européenne doit faire le bilan de ces obligations d’ici au 22 juin 2027. Elle examinera notamment l’intérêt d’enrichir le relevé. Nous lui suggérons de demander aux groupes un court tableau qui parte du total des paiements par pays, indique le montant et la raison de chaque ajustement et aboutisse au chiffre des comptes annuels. Aujourd’hui, la France a sa ligne. Il manque encore le calcul au bas de la page. [S14](#source-S14) [S15](#source-S15)
 
 ## Méthode et limites
 
@@ -232,7 +234,7 @@ Dans la version de Taxplorer du 21 décembre 2026, nous avons retenu les rapport
 <li id="source-S07">
 <span class="source-meta">S07 · Alphabet · SEC · Publication : 2026-02-05 · Consulté le : 2026-12-21</span>
 <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm" target="_blank" rel="noopener noreferrer">Comptes consolidés 2025, formulaire 10-K</a>
-<details><summary>Passages et périmètre</summary><p>Note 14. Total mondial de 21 526 millions de dollars d’impôt sur les bénéfices payé, remboursements déduits. La présentation au million limite la précision de la différence.</p></details>
+<details><summary>Passages et périmètre</summary><p>Note 14, en millions de dollars. État fédéral, 13 658, plus États et collectivités, 2 919, soit 16 577 aux États-Unis. Avec les 4 949 payés à l’étranger, le groupe déclare un total mondial de 21 526 millions de dollars d’impôt sur les bénéfices payé, remboursements déduits. La présentation au million limite la précision de la différence.</p></details>
 </li>
 <li id="source-S08">
 <span class="source-meta">S08 · EU Tax Observatory · Version : 2026-12-21 · Consulté le : 2026-12-21</span>
@@ -267,12 +269,12 @@ Dans la version de Taxplorer du 21 décembre 2026, nous avons retenu les rapport
 <li id="source-S14">
 <span class="source-meta">S14 · Union européenne · European Union · Publication : 2021-12-01 · Consulté le : 2026-12-21</span>
 <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32021L2101" target="_blank" rel="noopener noreferrer">Directive 2021/2101 sur la publication des données fiscales</a>
-<details><summary>Passages et périmètre</summary><p>Articles 48 quater et 48 nonies de la directive modifiée (48c et 48h en anglais). Regroupement géographique, option pour les instructions fiscales et réexamen du dispositif.</p></details>
+<details><summary>Passages et périmètre</summary><p>Article 48 quater, paragraphes 3 et 5, et article 48 nonies de la directive modifiée (48c et 48h en anglais). Regroupement géographique, option pour les instructions fiscales et réexamen du dispositif.</p></details>
 </li>
 <li id="source-S15">
 <span class="source-meta">S15 · Union européenne · European Union · Publication : 2016-06-03 · Consulté le : 2026-12-21</span>
 <a href="https://eur-lex.europa.eu/legal-content/FR/TXT/PDF/?uri=CELEX%3A32016L0881#page=12" target="_blank" rel="noopener noreferrer">Les instructions du tableau fiscal, directive 2016/881</a>
-<details><summary>Passages et périmètre</summary><p>Annexe III, section III, B.4 et C.1.4. Sources des données et attribution de la retenue sur des intérêts. Les montants de l’exemple sont fictifs.</p></details>
+<details><summary>Passages et périmètre</summary><p>Annexe III, section III, B.4 et C.1.4. Le point B.4 dispense de rapprocher les données des comptes consolidés. Le point C.1.4 traite de l’attribution de la retenue sur des intérêts. Les montants de l’exemple sont fictifs.</p></details>
 </li>
 <li id="source-S16">
 <span class="source-meta">S16 · Cognizant · Publication : non précisée · Consulté le : 2026-12-21</span>

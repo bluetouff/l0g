@@ -4,8 +4,10 @@ seoTitle: "Google’s tax bill in France and Ireland, inside Alphabet’s 2025 a
 ogTitle: "Where Google books its profits"
 description: "Google knows where an ad appeared. Finding the profit takes a trip through the books of its French and Irish companies and their US parent."
 pubDate: "2026-12-21T14:30:43+01:00"
+updatedDate: "2026-12-21T19:00:47+01:00"
+revisionNote: "Clarification to the link to part two. A scaling error in machine-readable data produced the $985 figure. Cognizant reported $985 million."
 sourceArticle: "google-impots-france-irlande"
-sourceUpdatedDate: "2026-12-21T14:30:43+01:00"
+sourceUpdatedDate: "2026-12-21T19:00:47+01:00"
 tags: ["Google", "Alphabet", "Tax", "Advertising", "France", "Ireland", "European Union", "United States"]
 draft: false
 ogImage: "/illustrations/news/google-facture-paris-dublin-20261221.jpg"
@@ -205,7 +207,7 @@ Back in Lille, France has chosen to levy a [digital services tax](/en/glossary/t
 
 That leaves governments trying to [tax big platforms](/en/analysis/eu-digital-services-tax-bill/) with a tricky choice. A levy on sales sidesteps the argument over the price of a licence. Then comes the question of [who picks up the bill](/en/glossary/incidence-fiscale/). On that €1,000 campaign, the first business to part with an extra €10 in January will be the one buying the ad. [S01](#source-S01)
 
-[In part two](/en/analysis/corporate-tax-six-missing-zeros/), we tried the same exercise for 30 US multinationals. The US regulator’s database put one company, Cognizant, down for just $985 in worldwide income tax.
+[In part two](/en/analysis/corporate-tax-six-missing-zeros/), we compare 30 US multinationals and examine why EU rules leave readers without an explanation for the $563 million difference at Alphabet.
 
 ## Method and limits
 

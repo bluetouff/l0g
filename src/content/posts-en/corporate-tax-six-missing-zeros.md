@@ -1,32 +1,44 @@
 ---
-title: "How $985 million in corporate taxes became $985"
-seoTitle: "Google, Cognizant and the tax bills of 30 US multinationals | l0g"
-ogTitle: "Cognizant’s six missing zeros"
-description: "Two reports from Google’s parent put tax payments $563 million apart. Checking 30 US companies led us to a surprise in the SEC’s data."
+title: "Google’s taxes and the limits of EU disclosure"
+seoTitle: "Google, EU tax transparency and a comparison of 30 US companies | l0g"
+ogTitle: "Checking Google’s tax figures"
+description: "One row covers nearly 93% of payments in a country-by-country report. We tried to match the figures for Google’s parent to its US accounts."
 pubDate: "2026-12-21T18:07:00+01:00"
+updatedDate: "2026-12-21T19:00:47+01:00"
+revisionNote: "We clarified the limits of the Alphabet comparison. The $563 million is a difference between reports. At Cognizant, the error concerns the unit supplied to software."
 sourceArticle: "impots-multinationales-six-zeros"
-sourceUpdatedDate: "2026-12-21T18:07:00+01:00"
+sourceUpdatedDate: "2026-12-21T19:00:47+01:00"
 tags: ["Tax", "Alphabet", "Google", "Cognizant", "SEC", "United States", "European Union", "Financial data"]
 draft: false
 ogImage: "/illustrations/news/impots-six-zeros-20261221.jpg"
 ogLayout: "immersive"
 quickTake:
-  fact: "One public SEC data feed puts IT services company Cognizant’s worldwide income taxes at $985 for 2025. The tax table it draws on says $985 million."
-  importance: "A perfectly legible annual report can feed a wildly inaccurate figure into a spreadsheet. We compared the cash taxes of 30 US companies with their country disclosures."
-  uncertainty: "For Google parent Alphabet, a gap of about $563 million survives a check of both original documents. The public reports lack a breakdown of the adjustments needed to match the totals."
+  fact: "For 2025, the cash income taxes in Alphabet’s European country report add up to about $563 million less than the worldwide figure in its US accounts."
+  importance: "EU rules give France its own row and group the US with the rest of the world. The method Alphabet follows leaves readers to compare the two totals on their own."
+  uncertainty: "The reports can count different payments. The documents we reviewed neither explain the difference nor give grounds to treat it as unpaid tax."
 ---
 
-How much did Cognizant, a multinational IT services company, pay in income taxes across the world in 2025? We put that question to the public database of the US Securities and Exchange Commission. Its answer came back **$985**. [S02](#source-S02)
+Open the European tax report for Alphabet, Google’s parent, and there’s a row for France. It gives the income tax the group attributed to France in 2025 down to the dollar. To find the United States, where Alphabet says it paid more than $16 billion that year, you need a different document. [S06](#source-S06) [S07](#source-S07)
 
-We opened the annual report Cognizant filed with the regulator. At the foot of the tax table, right where the total should be, sat the number 985. A few rows up were the two words that changed everything. *In millions.* [S01](#source-S01) [S16](#source-S16)
+In [part one of this investigation](/en/analysis/google-tax-france-ireland/), we wanted to know where Google books the profit on an ad seen in France. To check our figures we added up every cash income tax entry in the European report, including the rest of the world. Our sum came to about **$563 million less** than the worldwide figure in Alphabet’s US annual report. [S06](#source-S06) [S07](#source-S07)
 
-We stumbled on Cognizant’s six missing zeros while looking for **$563 million at Google**. In [part one of this investigation](/en/analysis/google-tax-france-ireland/), we tried to establish where Google books the profit on an ad seen in France. To check our arithmetic, we added up every dollar of income tax its parent, Alphabet, reported paying worldwide in a filing in Ireland. Our sum came up $563 million short of the figure in its US accounts. [S06](#source-S06) [S07](#source-S07)
+That $563 million is the difference between two ways of reporting payments. **Neither document suggests Alphabet owes that amount to a tax authority.** Accounting for the difference would mean knowing which payments and refunds went into each calculation. How far can a reader get with the figures Europe makes public?
 
-If both reports cover the same payments, the arithmetic should work for any company. We tried it on 30 US multinationals. It took one look at the results to see how easily a spreadsheet could manufacture a tax scandal. [S08](#source-S08) [S09](#source-S09)
+## The US share of the last row
 
-## The software followed the instructions
+On February 5, 2026, Alphabet filed its annual report in the US. Note 14 separates payments to the federal government from those to state and local authorities. Together they come to **$16.577 billion**. Add the income taxes paid abroad and the sum matches Alphabet’s worldwide total of **$21.526 billion** after refunds. [S07](#source-S07)
 
-Cognizant makes it easy to check the math. It paid $272 million to the US federal government and $140 million to state and local authorities. The UK and India together account for another $472 million. Add $101 million for the rest of the world and the total comes to **$985 million after refunds**. [S01](#source-S01) [S16](#source-S16)
+On December 18, the Irish companies registry received Alphabet’s European disclosure. France and Ireland, bundled with other countries in the US accounts, each get a row of their own. A few entries in the cash column carry a minus sign, including Finland’s. Keeping those signs, we got $1.489 billion for the 29 jurisdictions listed by name. [S06](#source-S06) [S07](#source-S07)
+
+The last row covers everywhere else, including the US. It accounts for **$19.474 billion**, nearly 93% of the total in this report. EU rules call for precisely this arrangement. Companies must break out each member state and certain jurisdictions on EU tax lists, then group the others together. [S06](#source-S06) [S14](#source-S14)
+
+The full column adds up to **$20,963,209,806**. Both documents report cash paid in 2025 in US dollars. We set aside the column showing tax accrued on that year’s profits, some of which may be settled later. Breaking down the final row would help readers compare payments country by country. It would leave the worldwide sum unchanged. [S06](#source-S06) [S07](#source-S07) [S15](#source-S15)
+
+## How Cognizant’s tax figure lost six zeros
+
+We tried the same exercise for 30 US multinationals, including Alphabet. First we had to check how well software read the reports. One discrepancy stood out. IT services company Cognizant reported **$985 million** in worldwide income tax payments for 2025. A data feed from the US Securities and Exchange Commission put that same item at **$985**. [S01](#source-S01) [S02](#source-S02) [S08](#source-S08) [S09](#source-S09)
+
+Two words at the top of Cognizant’s table give the unit for the entire column. *In millions.* The five entries bear this out. Cognizant reports $272 million in federal tax and $140 million in state and local taxes. The UK and India together account for another $472 million. Add $101 million for the rest of the world and the total comes to $985 million after refunds. [S01](#source-S01) [S16](#source-S16)
 
 Software comparing thousands of companies can skip the column headings. Behind the numbers in a [US annual report](/en/guides/how-to-read-10-k-sec/), digital labels tell a computer what each tagged figure measures, which currency it uses and how many zeros to add, if any. The language those labels use is called [XBRL](/en/glossary/xbrl/). [S04](#source-S04)
 
@@ -61,19 +73,7 @@ We inspected the labels on Cognizant’s tax table. In the file submitted on Feb
 
 Earlier in the same report, Cognizant lays out the cash that came in and went out over the year. There’s the number 985 again, this time with instructions to add six zeros. Ask the SEC for that field and the answer comes back **985,000,000**. There’s a reason to be careful about swapping one field for another. Only the tax note explicitly says refunds have been deducted. Fortunately, the heading and five amounts in that note are enough to establish the correct figure on their own. [S01](#source-S01) [S02](#source-S02) [S03](#source-S03)
 
-On June 28, 2016, the SEC gave companies an eerily familiar example. A filing might say 35 million and the computer could get 35. Ten years on, the choice of a single field could put Cognizant down for just $985 in a worldwide tax ranking. [S05](#source-S05)
-
-We ran into a similar problem when we examined [the portfolios investment managers report to the SEC](/en/analysis/13f-errors-model-portfolios/). In Cognizant’s case, reading a heading settled the matter. At Google the puzzle only deepened once we had both originals in hand.
-
-## Google’s $563 million gap survives a second look
-
-On February 5, 2026, Alphabet filed its US annual report for the previous year. In the tax note it gave a worldwide figure for cash income taxes, net of refunds. Rounded to the nearest million, that came to **$21.526 billion**. [S07](#source-S07)
-
-On December 18, the Irish companies registry received a document with a tantalizing level of detail for anyone interested in Google’s taxes. Here at last was a column of cash payments broken down by country. Some amounts, including Finland’s, carry a minus sign. Keeping those signs, we got $1.489 billion for the 29 jurisdictions listed by name. [S06](#source-S06)
-
-Then an entire world of payments collapses into a single row. **$19.474 billion**, nearly 93% of the total, falls under all other jurisdictions. EU rules allow that grouping. It sweeps in the United States, taking away the very breakdown a reader would need to check the US figures. [S06](#source-S06) [S14](#source-S14)
-
-Including that last row brings the sum to **$20,963,209,806**. Both documents use US dollars. Both columns cover cash paid in 2025. A company could easily work out its tax bill in December and settle part of it the following year. That’s why we set aside the column showing the tax charge for the year. We’re still $563 million short. [S06](#source-S06) [S07](#source-S07)
+The SEC warned companies about this risk in 2016. We’ve run into problems with automated data before, while examining [the portfolios investment managers report to the SEC](/en/analysis/13f-errors-model-portfolios/). At Cognizant, restoring the unit printed at the top of the table gives us the reported figure. At Alphabet, we did the arithmetic ourselves using the original documents. [S01](#source-S01) [S05](#source-S05) [S06](#source-S06) [S07](#source-S07)
 
 ## How often does the sum work?
 
@@ -184,13 +184,15 @@ Country B has the money. Yet the instructions assign the $10 to the company rece
 
 To change the total, a payment has to come in at a different amount or drop out of one calculation entirely. Veralto describes a real example of an exclusion. When a subsidiary pays a dividend to a related company, Veralto leaves the taxes on that dividend out of its country report. Yet Veralto is one of the companies whose totals match to the nearest million. Knowing the policy still leaves us guessing at its dollar impact. [S12](#source-S12)
 
-## A question for Alphabet
+## The explanation EU rules leave optional
 
-Under “Source of data”, the European instructions give companies a choice that extends all the way to their internal management accounts. The instructions also allow companies to publish their tax figures without showing how they tie back to the accounts for the group as a whole. [S15](#source-S15)
+Alphabet says it used an option in the EU directive that lets companies follow the instructions for the country report they file with tax authorities. Under “Source of data”, those instructions allow groups to draw on a range of records, including internal management accounts and individual subsidiaries’ financial statements. Those choices can affect which transactions count. [S06](#source-S06) [S14](#source-S14) [S15](#source-S15)
 
-That leaves one question for Alphabet. **Which payments or refunds must we add to or subtract from the $20.963 billion filed in Dublin to reach the $21.526 billion reported in the US?** A short list giving the amount and reason for each adjustment would do it. The difference on its own tells us nothing about how much tax, if any, went unpaid. [S06](#source-S06) [S07](#source-S07)
+The same instructions say a company using this method has no obligation to reconcile the figures with its consolidated accounts, which treat the group as a single business. In practice, **a reader can check every addition and still have no way to get from one total to the other**. [S15](#source-S15)
 
-The European Commission has until June 22, 2027, to report on how well these transparency rules work. One item on its agenda is whether to ask companies for more information. A good place to start would be to give the people who can finally read the figures a way to check the total. [S14](#source-S14)
+How much of Alphabet’s $563 million difference comes from the payments included, the treatment of refunds or other accounting choices? The public documents we examined leave that question open. Both figures could be correct under their respective rules. [S06](#source-S06) [S07](#source-S07)
+
+The European Commission has until June 22, 2027, to report on how well the rules work. One item on its agenda is whether to ask companies for more information. We’d suggest a short table starting with the sum of country payments, giving the amount and reason for each adjustment and ending with the figure in the annual accounts. France has its own row now. Readers still need the calculation at the bottom of the page. [S14](#source-S14) [S15](#source-S15)
 
 ## Method and limits
 
@@ -234,7 +236,7 @@ In the December 21, 2026 release of Taxplorer, we selected “Company report” 
 <li id="source-S07">
 <span class="source-meta">S07 · Alphabet · SEC · Published: 2026-02-05 · Accessed: 2026-12-21</span>
 <a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm" target="_blank" rel="noopener noreferrer">2025 annual report on Form 10-K</a>
-<details><summary>Passages and scope</summary><p>Note 14. Worldwide cash income taxes net of refunds total $21,526 million. Reporting in millions limits the precision of the difference.</p></details>
+<details><summary>Passages and scope</summary><p>Note 14, US$ millions. Federal payments of 13,658 plus state and local payments of 2,919 give 16,577 in the US. Foreign payments total 4,949. Worldwide cash income taxes net of refunds total $21,526 million. Reporting in millions limits the precision of the difference.</p></details>
 </li>
 <li id="source-S08">
 <span class="source-meta">S08 · EU Tax Observatory · Version: 2026-12-21 · Accessed: 2026-12-21</span>
@@ -269,12 +271,12 @@ In the December 21, 2026 release of Taxplorer, we selected “Company report” 
 <li id="source-S14">
 <span class="source-meta">S14 · Union européenne · European Union · Published: 2021-12-01 · Accessed: 2026-12-21</span>
 <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32021L2101" target="_blank" rel="noopener noreferrer">Directive 2021/2101 on public income tax information</a>
-<details><summary>Passages and scope</summary><p>Articles 48c and 48h of the amended directive. Geographic grouping, option to use tax instructions and review of the requirements.</p></details>
+<details><summary>Passages and scope</summary><p>Articles 48c(3), 48c(5) and 48h of the amended directive. Geographic grouping, option to use tax instructions and review of the requirements.</p></details>
 </li>
 <li id="source-S15">
 <span class="source-meta">S15 · Union européenne · European Union · Published: 2016-06-03 · Accessed: 2026-12-21</span>
 <a href="https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX%3A32016L0881#page=12" target="_blank" rel="noopener noreferrer">The tax reporting instructions under Directive 2016/881</a>
-<details><summary>Passages and scope</summary><p>Annex III, Section III, B.4 and C.1.4. Data sources and attribution of tax withheld on interest. The example amounts are illustrative.</p></details>
+<details><summary>Passages and scope</summary><p>Annex III, Section III, B.4 and C.1.4. B.4 expressly removes the need to reconcile to consolidated accounts. C.1.4 covers attribution of tax withheld on interest. The example amounts are illustrative.</p></details>
 </li>
 <li id="source-S16">
 <span class="source-meta">S16 · Cognizant · Published: not stated · Accessed: 2026-12-21</span>

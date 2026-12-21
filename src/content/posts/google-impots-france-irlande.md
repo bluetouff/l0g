@@ -4,6 +4,8 @@ seoTitle: "Impôts de Google en France et en Irlande, les comptes 2025 d’Alpha
 ogTitle: "Google et la géographie du profit"
 description: "Google sait où une publicité s’affiche. Pour retrouver le bénéfice, il faut ouvrir les comptes de Paris, de Dublin et de la maison mère américaine."
 pubDate: "2026-12-21T14:30:43+01:00"
+updatedDate: "2026-12-21T19:00:47+01:00"
+revisionNote: "Précision sur le deuxième volet. Le chiffre de 985 dollars venait d’une erreur d’échelle dans les données informatiques. Cognizant déclare 985 millions de dollars."
 tags: ["Google", "Alphabet", "Fiscalité", "Publicité", "France", "Irlande", "Union européenne", "États-Unis"]
 draft: false
 ogImage: "/illustrations/news/google-facture-paris-dublin-20261221.jpg"
@@ -203,7 +205,7 @@ Revenons à Lille. La France a choisi de prélever sa [taxe sur les services num
 
 C’est toute la difficulté pour les États qui veulent [faire contribuer les plateformes](/posts/taxe-numerique-ue-facture/). Taxer les ventes permet de s’épargner la bataille sur le prix d’une licence. Encore faut-il savoir [qui en supporte la charge](/glossaire/incidence-fiscale/). Pour la campagne à 1 000 euros, la première entreprise à sortir dix euros de plus en janvier sera celle qui a acheté la publicité. [S01](#source-S01)
 
-[Dans le deuxième volet](/posts/impots-multinationales-six-zeros/), nous avons refait cette addition pour 30 multinationales américaines. Chez Cognizant, la base de données du régulateur a livré une réponse étonnante. Pour le monde entier, l’entreprise aurait versé 985 dollars.
+[Dans le deuxième volet](/posts/impots-multinationales-six-zeros/), nous comparons les chiffres de 30 multinationales américaines et examinons pourquoi les règles européennes laissent le lecteur sans explication sur les 563 millions d’écart chez Alphabet.
 
 ## Méthode et limites
 
