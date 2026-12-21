@@ -203,6 +203,8 @@ Revenons à Lille. La France a choisi de prélever sa [taxe sur les services num
 
 C’est toute la difficulté pour les États qui veulent [faire contribuer les plateformes](/posts/taxe-numerique-ue-facture/). Taxer les ventes permet de s’épargner la bataille sur le prix d’une licence. Encore faut-il savoir [qui en supporte la charge](/glossaire/incidence-fiscale/). Pour la campagne à 1 000 euros, la première entreprise à sortir dix euros de plus en janvier sera celle qui a acheté la publicité. [S01](#source-S01)
 
+[Dans le deuxième volet](/posts/impots-multinationales-six-zeros/), nous avons refait cette addition pour 30 multinationales américaines. Chez Cognizant, la base de données du régulateur a livré une réponse étonnante. Pour le monde entier, l’entreprise aurait versé 985 dollars.
+
 ## Méthode et limites
 
 Calculs sur les montants en dollars de la section 2 du rapport 2025, avant arrondi. Chypre, l’Estonie, la Lettonie, Malte et la Slovénie restent hors du sous-total européen, sans leur attribuer de montant. Les entrées négatives sont conservées. Les comparaisons américaines portent sur les ventes et résultats mondiaux consolidés, toutes activités confondues. Le scénario de Lille suppose un budget publicitaire consommé identique, hors TVA et autres frais. [S01](#source-S01) [S03](#source-S03) [S09](#source-S09) [S12](#source-S12)

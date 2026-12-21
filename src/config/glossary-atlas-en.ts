@@ -5097,6 +5097,18 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     },
   },
   {
+    slug: 'xbrl',
+    sigle: 'XBRL',
+    nom: 'eXtensible Business Reporting Language',
+    def: 'A language for tagging financial statements so software can read the figures. Tags identify the item, period and unit. In an online report an instruction can turn the number 35 shown in a table headed “in millions” into 35,000,000 for software.',
+    guide: '/en/analysis/corporate-tax-six-missing-zeros/', ...macroSection,
+    atlas: {
+      articles: [{ label: 'Cognizant’s six missing zeros', href: '/en/analysis/corporate-tax-six-missing-zeros/', kind: 'article' }],
+      sources: [{ label: 'SEC guidance on scaling in XBRL', href: 'https://www.sec.gov/newsroom/whats-new/osd-announcement-062816-scaling-june-28-2016', detail: 'How to report numbers shown in millions in a financial statement.', kind: 'source' }],
+      related: ['10-k', 'edgar'],
+    },
+  },
+  {
     slug: 'prix-de-transfert',
     sigle: 'Transfer price',
     nom: 'Prices charged between related companies',

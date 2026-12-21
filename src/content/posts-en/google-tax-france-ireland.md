@@ -205,6 +205,8 @@ Back in Lille, France has chosen to levy a [digital services tax](/en/glossary/t
 
 That leaves governments trying to [tax big platforms](/en/analysis/eu-digital-services-tax-bill/) with a tricky choice. A levy on sales sidesteps the argument over the price of a licence. Then comes the question of [who picks up the bill](/en/glossary/incidence-fiscale/). On that €1,000 campaign, the first business to part with an extra €10 in January will be the one buying the ad. [S01](#source-S01)
 
+[In part two](/en/analysis/corporate-tax-six-missing-zeros/), we tried the same exercise for 30 US multinationals. The US regulator’s database put one company, Cognizant, down for just $985 in worldwide income tax.
+
 ## Method and limits
 
 We used unrounded dollar amounts in section 2 of the 2025 report. Cyprus, Estonia, Latvia, Malta and Slovenia are outside our EU subtotal. We assigned them no figures and kept negative entries in the sum. US shares use consolidated worldwide figures across all businesses. The Lille example holds ad spending constant and excludes VAT and other charges. [S01](#source-S01) [S03](#source-S03) [S09](#source-S09) [S12](#source-S12)

@@ -297,6 +297,12 @@ const rawGlossarySections: GlossarySourceSection[] = [
       { sigle: 'Reverse Yankee', nom: 'Obligation américaine en devise étrangère', def: "Obligation émise par une entreprise américaine dans une devise étrangère, notamment l’euro. Son coût dépend du taux de référence, de la prime de crédit et, le cas échéant, de la couverture du change. Un coupon plus faible dans une autre monnaie ne suffit donc pas à établir une économie de financement.", guide: '/posts/dette-ia-concurrence-etats-taux-credit/' },
       { sigle: 'Incidence fiscale', nom: 'Tax incidence', def: "Répartition économique finale de la charge d’un impôt entre les agents. Elle peut différer de l’identité du redevable légal qui verse la taxe. Pour un droit de douane, les ajustements de prix et de marges peuvent répartir la charge entre fournisseurs, importateurs et clients. Cette répartition dépend des conditions du marché et doit être estimée.", guide: '/posts/trump-5000-dollars-dividende-promesse-dette/' },
       {
+        sigle: 'XBRL',
+        nom: 'eXtensible Business Reporting Language',
+        def: 'Langage qui associe les chiffres d’un rapport financier à des étiquettes lisibles par les logiciels. Elles indiquent notamment la nature du montant, la période et l’unité. Dans un rapport en ligne, une instruction peut transformer le nombre 35 affiché en millions en une valeur de 35 000 000 pour le logiciel.',
+        guide: '/posts/impots-multinationales-six-zeros/',
+      },
+      {
         sigle: 'Prix de transfert',
         nom: 'Prix des échanges entre sociétés liées',
         def: 'Montant convenu entre deux entreprises liées situées dans des pays différents pour un bien, un service ou le droit d’utiliser une technologie. Une redevance plus élevée réduit le bénéfice de la société qui la paie et augmente celui de la société qui la reçoit, à coûts constants. Le fisc peut comparer les conditions retenues à celles que des entreprises indépendantes auraient acceptées.',
@@ -4613,6 +4619,11 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
       { label: '19 CFR § 141.1', href: 'https://www.law.cornell.edu/cfr/text/19/141.1', detail: 'Obligation douanière de l’importateur.', kind: 'source' },
       { label: 'Réserve fédérale, transmission des droits de douane', href: 'https://www.federalreserve.gov/econres/notes/feds-notes/detecting-tariff-effects-on-consumer-prices-in-real-time-part-II-20260408.html', detail: 'Estimation des effets des changements tarifaires sur les prix à la consommation.', kind: 'source' },
     ],
+  },
+  'xbrl': {
+    articles: [{ label: 'Les six zéros de Cognizant', href: '/posts/impots-multinationales-six-zeros/', kind: 'article' }],
+    sources: [{ label: 'SEC, les erreurs d’échelle en XBRL', href: 'https://www.sec.gov/newsroom/whats-new/osd-announcement-062816-scaling-june-28-2016', detail: 'Exemple des montants affichés en millions dans les rapports financiers.', kind: 'source' }],
+    related: ['10-k', 'edgar'],
   },
   'prix-de-transfert': {
     articles: [{ label: 'Google et le bénéfice des publicités françaises', href: '/posts/google-impots-france-irlande/', kind: 'article' }],
