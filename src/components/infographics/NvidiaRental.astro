@@ -1,0 +1,119 @@
+---
+interface Props { lang: 'fr' | 'en'; mode: 'loan' | 'hour' }
+const { lang, mode } = Astro.props;
+const t = (fr:string, en:string) => lang === 'fr' ? fr : en;
+const loan = mode === 'loan';
+const key = 'nr38-' + mode + '-' + lang;
+const title = loan ? t('Le prêt de Glomfjord','The Glomfjord loan') : t('Le partage des recettes','Who gets the hourly fee?');
+const details = loan
+  ? t('Macquarie a avancé 105 millions de dollars. Les paiements du client alimentent un compte de collecte. En cas de résiliation du contrat Spring, un autre client doit signer dans les deux mois.','Macquarie advanced $105 million. Customer payments go into a collection account. If Spring’s contract ends early, the operator must sign a replacement within two months.')
+  : t('Sur une heure facturée huit puis six dollars, Nvidia recevrait cinq dollars dans les deux cas. La part de l’exploitant passerait de trois à un dollar avant frais.','On an hour billed at eight or six dollars, Nvidia would keep five either way. The operator’s share would fall from three dollars to one before costs.');
+const usd = (n:number) => t(n+' $','$'+n);
+const refs = loan ? ['S11','S12'] : ['S16'];
+const symbols = [
+  'M-17 14h34m-32-3h30M-17-6L0-16 17-6Zm3 3h28M-12-3V8m8-11V8m8-11V8m8-11V8M-1-10h2',
+  'M-14-14H14V-2H-14ZM-14 2H14V14H-14ZM-10-8h6M-10 8h6M5-8h.4m4 0h.4M5 8h.4m4 0h.4M0-2v4',
+  'M-16-12H16V9H-16ZM0 9v5m-8 0H8M-11 0h4l3-6L1 4l4-7h6'
+];
+---
+<figure class="nr38" id={key}>
+  {(['wide','small'] as const).map(size=>{
+    const sm = size==='small', w=sm ? 320 : 560;
+    const id=key+'-'+size;
+    const x=sm?46:74, y=w/2, z=w-x;
+    const scale=(w-2*20)/8;
+    const at=(d:number)=>20+d*scale;
+    return (
+      <div class={size}>
+        <svg width="100%" viewBox={'0 0 '+w+' 280'} style="width:100%;height:auto" role="img" aria-labelledby={id+'-t '+id+'-d'}>
+          <title id={id+'-t'}>{title}</title>
+          <desc id={id+'-d'}>{details}</desc>
+          <rect x="1" y="1" width={w-2} height="278" rx="13" class="frame" />
+          <text x="17" y="29" class="title">{title}</text>
+          {loan ? (
+            <g text-anchor="middle">
+              <text class="muted" x="17" y="50" text-anchor="start">{t('Norvège · Crédit de 2025, tirages en 2025 et 2026','Norway · 2025 facility, drawn in 2025 and 2026')}</text>
+              {[x,y,z].map((cx,i)=>(
+                <g transform={'translate('+cx+' 105)'}>
+                  <circle r="24" class="disc" />
+                  <path class="ink" d={symbols[i]}/>
+                  <text y="44">{['Macquarie','Nscale','Spring (SG)'][i]}</text>
+                </g>
+              ))}
+              <g class="mint">
+                <path class="ink" d={'M'+(x+26)+' 105H'+(y-27)+'l-6-4m6 4-6 4M'+(y+27)+' 105H'+(z-27)+'l-6-4m6 4-6 4'}/>
+                <text x={(x+y)/2} y="82">{t('105 M$','$105m')}</text>
+                <text x={(y+z)/2} y="82">{t('Calcul','Compute')}</text>
+              </g>
+              <g class="rust">
+                <path class="ink" d={'M'+z+' 159v15q0 7-7 7H'+(x+7)+'q-7 0-7-7v-15l-4 5m4-5 4 5'}/>
+                <path class="ink" d={'M'+(y+29)+' 177l-5 4 5 4M'+(y-24)+' 177l-5 4 5 4'}/>
+                <rect class="node" x={y-10} y="174" width="20" height="14" rx="3"/>
+                <path class="ink" d={'M'+(y-5)+' 181h10'}/>
+                <text x={y} y="207">{t('Les recettes servent à rembourser le prêt','Customer fees service the loan')}</text>
+              </g>
+              <path class="rule" d={'M17 221H'+(w-17)}/>
+              <g class="mint" transform="translate(32 248)">
+                <path class="ink" d="M-12-9h24v20h-24ZM-12-3h24M-6-13v7M6-13v7M-6 2h3m5 0h3m-11 4h3m5 0h3"/>
+              </g>
+              <text x="56" y="243" text-anchor="start">{t('Si le contrat de Spring prend fin','If Spring’s contract ends early')}</text>
+              <text x="56" y="262" text-anchor="start" class="mint">{t('2 mois pour signer avec un autre client','2 months to sign a new customer')}</text>
+            </g>
+          ) : (
+            <g>
+              <text x="17" y="50" class="muted">{t('Projet de décembre 2026 · dollars par GPU-heure','December 2026 proposal · US dollars per GPU-hour')}</text>
+              {[8,6].map((price,j)=>(
+                <g transform={'translate(0 '+(87+72*j)+')'}>
+                  <text x="20" y="-9">{t('Heure facturée ','Hourly bill ')+usd(price)}</text>
+                  <rect x="20" width={scale*8} height="34" rx="4" class="track" />
+                  <g class="mint">
+                    <rect x="20" width={scale*5-1} height="34" rx="4" class="wash"/>
+                    <text x={at(2.5)} y="22" text-anchor="middle">{'Nvidia '+usd(5)}</text>
+                  </g>
+                  <g class="rust">
+                    <rect x={at(5)+1} width={scale*(price-5)-1} height="34" rx="4" class="wash"/>
+                    <text x={at((price+5)/2)} y="22" text-anchor="middle">{usd(price-5)}</text>
+                  </g>
+                  {j===1 && <g class="muted">
+                    <path class="ink" d={'M'+(at(6)+5)+' 19v-5h'+(2*scale-10)+'v5'}/>
+                    <text x={at(7)} y="-9" text-anchor="middle">{t('−2 $','−$2')}</text>
+                  </g>}
+                </g>
+              ))}
+              <path class="rule" stroke-dasharray="3 4" d={'M'+at(5)+' 71V200'}/>
+              <rect x="20" y="214" width="11" height="11" rx="2" fill="var(--color-signal)"/>
+              <text x="38" y="224">{t('Part de Nvidia','Nvidia’s share')}</text>
+              <rect x={y-4} y="214" width="11" height="11" rx="2" fill="var(--color-amber)"/>
+              <text x={y+14} y="224">{t('Part de l’exploitant','Operator’s share')}</text>
+              <path class="rule" d={'M17 238H'+(w-17)}/>
+              <text class="muted" x="17" y="261">{t('Exemple avant les frais du centre de données','Example before data center operating costs')}</text>
+            </g>
+          )}
+        </svg>
+      </div>
+    )
+  })}
+  <figcaption>{loan
+    ? t('Le contrat de Nscale exige un nouvel engagement au moins aussi long que la durée restante. Le tracé simplifie le circuit des paiements.','Nscale must replace the full remaining term. The diagram simplifies payment flows.')
+    : t('Calcul de l0g selon les seuils approximatifs rapportés par Bloomberg. Prix fictifs, sans minimum de facturation.','Illustration by l0g using the approximate thresholds Bloomberg reported. Hypothetical prices with no minimum bill.')} {refs.map(v=><a href={'#source-'+v}>{v}</a>)}</figcaption>
+</figure>
+<style>
+  @font-face {font-family:'NR38';src:url('/fonts/ukraine-reparations/liberation-sans-400.ttf') format('truetype');font-weight:400;font-display:swap}
+  .nr38 {width:100%;max-width:560px;margin:1.75rem auto;padding-bottom:.75rem;container-type:inline-size}
+  .small {display:none}
+  svg {display:block;width:100%;height:auto;font:400 13px 'NR38',Arial,sans-serif;letter-spacing:normal;color:var(--color-paper)}
+  text {fill:currentColor}
+  .title {font-size:17px}
+  .muted {color:var(--color-muted);font-size:12px}
+  .mint {color:var(--color-signal)}
+  .rust {color:var(--color-amber)}
+  .frame,.disc {fill:var(--color-surface);stroke:var(--color-line-strong)}
+  .rule,.track {stroke:var(--color-line-strong);fill:none}
+  .wash {fill:currentColor;fill-opacity:.11;stroke:currentColor;stroke-width:1}
+  .ink {fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+  .node {fill:var(--color-surface);stroke:currentColor;stroke-width:1.2}
+  figcaption {margin-top:.65rem;color:var(--color-muted);font:400 .75rem/1.5 var(--font-read)}
+  figcaption a {display:inline-block;margin-inline-end:.28em;text-underline-offset:.18em}
+  @container (max-width:500px) { .wide {display:none} .small {display:block;max-width:320px;margin-inline:auto} }
+  @media print { .wide {display:block} .small {display:none} .nr38 {break-inside:avoid} }
+</style>

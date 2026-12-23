@@ -1545,6 +1545,7 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   },
   syndication: {
     articles: [
+      { label: 'Aolani et le prêt de 480 millions de dollars', href: '/posts/nvidia-aolani-location-gpu-credit/', kind: 'article' },
       { label: 'Nvidia : les conditions du financement et le prêt Aolani', href: '/posts/nvidia-financement-garanties-pret-aolani/', kind: 'article' },
       { label: 'Nvidia et les banques qui financent ses puces', href: '/posts/nvidia-credit-zankore-coreweave-meta/', kind: 'article' },
     ],

@@ -308,6 +308,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', robots: 'noindex,follow',
     atlas: {
       articles: [
+        { label: 'Aolani and the proposed $480 million loan', href: '/en/analysis/nvidia-aolani-gpu-rentals-credit/', kind: 'article' },
         { label: 'Nvidia: financing conditions and the Aolani loan', href: '/en/analysis/nvidia-financing-guarantees-aolani-loan/', kind: 'article' },
         { label: 'The banks financing Nvidia’s chips', href: '/en/analysis/nvidia-zankore-coreweave-meta-gpu-loans/', kind: 'article' },
       ],
