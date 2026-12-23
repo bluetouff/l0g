@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { XMLParser, XMLValidator } from 'fast-xml-parser';
-import sharp from 'sharp';
+import { trimGlyph } from './glyph-trim.mjs';
 import postcss from 'postcss';
 import { microsoftContractsSvg, CROYDON_AWARD, CROYDON_CRITERIA } from '../src/lib/microsoftContractsFigures.mjs';
 
@@ -65,7 +65,7 @@ async function textBounds(node) {
     // The same renderer and anchor as the delivered SVG, with enough room on
     // either side to measure both glyph bearings and the actual ascenders.
     const source=`<svg xmlns="http://www.w3.org/2000/svg" width="8192" height="256"><text x="4096" y="160" fill="white" text-anchor="${anchor}" font-family="Arial, Helvetica, sans-serif" font-size="${p['font-size']}" font-weight="${p['font-weight']}">${escaped}</text></svg>`;
-    const {info}=await sharp(Buffer.from(source)).trim().raw().toBuffer({resolveWithObject:true});
+    const info = await trimGlyph(Buffer.from(source));
     const left=-info.trimOffsetLeft-4096-1,top=-info.trimOffsetTop-160-1;
     assert.ok(Number.isFinite(left) && Number.isFinite(top));
     glyphs.set(key,{left,top,right:left+info.width+2,bottom:top+info.height+2});

@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { fromHtml } from 'hast-util-from-html';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, statSync } from 'node:fs';
 import { relative, resolve, sep } from 'node:path';
@@ -42,4 +43,22 @@ export function assertEpubEntriesMatchSource(archive, sourceRoot, files) {
   for (const [name, file] of expected) {
     assert.ok(actual.get(name).equals(readFileSync(file)), `${archive}: ZIP member ${name} differs from its source`);
   }
+}
+
+// The extracted sources are immutable for one edition's offline-link check.
+export function createEpubFragmentLookup() {
+  const documents = new Map();
+  return (file, fragment) => {
+    if (!documents.has(file)) {
+      const ids = new Set();
+      const pending = [fromHtml(readFileSync(file, 'utf8'))];
+      while (pending.length) {
+        const node = pending.pop();
+        if (typeof node.properties?.id === 'string') ids.add(node.properties.id);
+        for (const child of node.children ?? []) pending.push(child);
+      }
+      documents.set(file, ids);
+    }
+    return documents.get(file).has(decodeURIComponent(fragment));
+  };
 }

@@ -6,7 +6,7 @@ import ArticleReadingDock from '../../../components/ArticleReadingDock.astro';
 import { buildArticleEvidence } from '../../../lib/article-evidence.ts';
 import ArticleEvidence from '../../../components/ArticleEvidence.astro';
 import { glossaryEntriesEn } from '../../../config/glossary-atlas-en.ts';
-import { glossarySearchText, textContainsGlossaryToken } from '../../../lib/glossary-matching.mjs';
+import { createGlossaryMatcher, glossarySearchText } from '../../../lib/glossary-matching.mjs';
 import { topics, postMatchesTopic } from '../../../config/topics.ts';
 import { englishSubjectLink } from '../../../config/subjects-en.ts';
 import AnalysisBar from '../../../components/AnalysisBar.astro';
@@ -98,11 +98,11 @@ const evidence = buildArticleEvidence(post.body ?? '', {
   published: post.data.pubDate, updated: post.data.updatedDate, title: post.data.title, url,
 });
 const linkedTerms = articleGlossaryTerms(post.body ?? '');
-const articleText = glossarySearchText(`${post.data.title} ${post.data.description} ${post.body ?? ''}`);
+const mentionsGlossaryTerm = createGlossaryMatcher(glossarySearchText(`${post.data.title} ${post.data.description} ${post.body ?? ''}`));
 const terms = linkedTerms.filter(term => term.href.startsWith('/en/')).slice(0, 2);
 if (terms.length < 2) {
   const matches = glossaryEntriesEn.filter(({ sigle }) =>
-    sigle.length >= 3 && sigle.length <= 32 && textContainsGlossaryToken(articleText, sigle)
+    sigle.length >= 3 && sigle.length <= 32 && mentionsGlossaryTerm(sigle)
   ).sort((a, b) => b.sigle.length - a.sigle.length);
   for (const { sigle, nom, def, slug } of matches) {
     const href = `/en/glossary/${slug}/`;

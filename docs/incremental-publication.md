@@ -27,15 +27,14 @@ aux citations BibTeX. Le passage au jour suivant conserve ainsi les sorties
 
 ## Contrôles SVG
 
-La CI répartit la suite SVG source complète entre quatre runners indépendants,
+La CI répartit la suite SVG source complète entre deux runners indépendants,
 avec le partitionnement natif `--test-shard` de Node 22. Chaque runner conserve
 la limite de trois processus de test simultanés. Le manifeste entier est transmis
-à chacun ; Node sélectionne sa partition et un test vérifie que leur réunion
-exécute chaque fichier exactement une fois.
+à chacun. Node sélectionne sa partition. Le preflight vérifie que chaque fichier
+s’exécute exactement une fois sur les deux runners réunis.
 
-Les quatre partitions restent obligatoires pour la publication et le contrôle
-PR. Un échec bloque la livraison ; les autres partitions poursuivent leurs
-contrôles. Les tests qui lisent les pages générées restent exécutés après Astro.
+Les deux partitions restent obligatoires pour la publication et le contrôle
+PR. Un échec bloque la livraison. L’autre partition poursuit ses contrôles. Les tests qui lisent les pages générées restent exécutés après Astro.
 Les commandes locales continuent d'exécuter les suites complètes.
 
 ## Livres

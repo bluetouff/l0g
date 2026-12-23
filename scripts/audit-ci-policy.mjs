@@ -166,14 +166,17 @@ requireCondition(
     && !sourceJob.includes('needs:') && !buildJob.includes('needs:'),
   'les suites SVG source et le build doivent rester indépendants et en parallèle',
 );
+const policyCommand = rootPackage.scripts['test:ci-policy'] ?? '';
 const sourceStrategy = sourceJob.match(/^    strategy:\n((?: {6,}[^\n]*\n)+)/mu)?.[1];
-const sourceScript = sourceJob.match(/^        run: \|\n((?: {10}[^\n]*\n)+)/mu)?.[1];
+const sourceScript = sourceJob.match(/^        run: (.+)$/mu)?.[1];
 requireCondition(
-  sourceStrategy === "      fail-fast: false\n      matrix:\n        shard: ['1/4', '2/4', '3/4', '4/4']\n"
-    && sourceScript === '          node --test scripts/svg-test-suites.test.mjs\n          npm run test:inline-svg:source -- --shard "$SVG_SHARD"\n'
+  sourceStrategy === "      fail-fast: false\n      matrix:\n        shard: ['1/2', '2/2']\n"
+    && sourceScript === 'npm run test:inline-svg:source -- --shard "$SVG_SHARD"'
+    && /^node --test(?: scripts\/[a-z0-9-]+\.test\.mjs)+ && node scripts\/audit-ci-policy\.mjs$/u.test(policyCommand)
+    && policyCommand.split(' ').includes('scripts/svg-test-suites.test.mjs')
     && /^          SVG_SHARD: \$\{\{ matrix\.shard \}\}$/mu.test(sourceJob)
     && !/^\s*(?:if|continue-on-error):/mu.test(sourceJob),
-  'les quatre partitions SVG fixes doivent toutes être exécutées et obligatoires',
+  'les deux partitions SVG fixes doivent toutes être exécutées et obligatoires',
 );
 requireCondition(
   publicationJob.includes('needs: [build, svg-source]')

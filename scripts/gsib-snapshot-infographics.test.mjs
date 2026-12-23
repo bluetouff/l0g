@@ -8,7 +8,7 @@ import { XMLParser, XMLBuilder, XMLValidator } from 'fast-xml-parser';
 import { Resvg } from '@resvg/resvg-js';
 import opentype from '@shuding/opentype.js';
 import postcss from 'postcss';
-import sharp from 'sharp';
+import { trimGlyph } from './glyph-trim.mjs';
 import { gsibSnapshotSvg, validateGsibSnapshotFigure, GSIB_KINDS } from '../src/lib/gsibSnapshotFigures.mjs';
 
 const kinds = Array.from({ length: 7 }, (_, i) => `figure${i + 1}`);
@@ -172,7 +172,7 @@ async function glyph(n) {
     // Fontconfig resolved this stack to Arial on macOS and DejaVu on Linux.
     // Render the already checked local font explicitly on every platform.
     const png = new Resvg(svg, { font: { loadSystemFonts: false, fontFiles } }).render().asPng();
-    const { info } = await sharp(png).trim().raw().toBuffer({ resolveWithObject: true });
+    const info = await trimGlyph(png);
     const x = -info.trimOffsetLeft - 4096, y = -info.trimOffsetTop - 160;
     glyphCache.set(key, { x, y, right: x + info.width, bottom: y + info.height });
   }

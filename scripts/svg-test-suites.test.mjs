@@ -95,9 +95,9 @@ test('group selection cannot silently omit tests or accept extra CLI arguments',
   assert.throws(() => svgTestFiles('__proto__'));
 });
 
-test('only the four complete source shards are accepted without filtering the file list', () => {
-  assert.deepEqual(SVG_SOURCE_SHARDS, ['1/4', '2/4', '3/4', '4/4']);
-  for (const shard of SVG_SOURCE_SHARDS) {
+test('source shards preserve the complete file list for CI and the legacy four-way split', () => {
+  assert.deepEqual(SVG_SOURCE_SHARDS, ['1/2', '2/2']);
+  for (const shard of [...SVG_SOURCE_SHARDS, '1/4', '2/4', '3/4', '4/4']) {
     assert.deepEqual(parseSvgTestArguments(['--group', 'source', '--shard', shard]), { group: 'source', shard });
     const args = svgTestArguments('source', 4, shard);
     assert.equal(args[3], `--test-shard=${shard}`);
@@ -107,7 +107,7 @@ test('only the four complete source shards are accepted without filtering the fi
       assert.throws(() => svgTestArguments(group, 4, shard));
     }
   }
-  for (const shard of ['', '0/4', '5/4', '1/3', '1/04', '01/4', '1/4 ', '--test-only', null, 1]) {
+  for (const shard of ['', '0/2', '3/2', '2/02', '0/4', '5/4', '1/3', '1/04', '01/4', '1/4 ', '--test-only', null, 1]) {
     assert.throws(() => parseSvgTestArguments(['--group', 'source', '--shard', shard]));
     assert.throws(() => svgTestArguments('source', 4, shard));
   }
@@ -117,7 +117,7 @@ test('only the four complete source shards are accepted without filtering the fi
   ]) assert.throws(() => parseSvgTestArguments(args));
 });
 
-test('native Node sharding executes each manifest path exactly once across all four jobs', (t) => {
+test('native Node sharding executes each manifest path exactly once across both CI jobs', (t) => {
   const temporary = mkdtempSync(resolve(tmpdir(), 'l0g-svg-shards-'));
   t.after(() => rmSync(temporary, { recursive: true, force: true }));
   mkdirSync(resolve(temporary, 'scripts'));
@@ -136,7 +136,7 @@ test('native Node sharding executes each manifest path exactly once across all f
     });
     assert.equal(result.status, 0, `${shard}: ${result.stderr}\n${result.stdout}`);
     const executed = readFileSync(resolve(temporary, 'executed.txt'), 'utf8').trim().split('\n');
-    assert.ok(executed.length >= Math.floor(files.length / 4) && executed.length <= Math.ceil(files.length / 4));
+    assert.ok(executed.length >= Math.floor(files.length / SVG_SOURCE_SHARDS.length) && executed.length <= Math.ceil(files.length / SVG_SOURCE_SHARDS.length));
     observed.push(...executed);
     rmSync(resolve(temporary, 'executed.txt'));
   }
@@ -149,6 +149,24 @@ test('Node test concurrency stays bounded on small and large machines', () => {
     assert.deepEqual(args.slice(0, 3), ['--experimental-strip-types', '--test', `--test-concurrency=${expected}`]);
   }
   for (const value of [0, -1, 1.5, Infinity, NaN]) assert.throws(() => svgTestArguments('source', value));
+});
+
+test('glyph measurements match full-raster trim including detached marks, faint pixels and the canvas edge', async () => {
+  const { trimGlyph } = await import('./glyph-trim.mjs');
+  const { default: sharp } = await import('sharp');
+  const fields = info => [info.width, info.height, info.trimOffsetLeft, info.trimOffsetTop];
+  for (const shapes of [
+    '',
+    '<rect x="17" y="12" width="1" height="1" fill-opacity="0.01"/>',
+    '<rect x="9" y="10" width="18" height="12"/><circle cx="92" cy="48" r="3"/>',
+    '<rect width="8" height="8" fill="white"/>',
+    '<rect x="120" y="60" width="8" height="4"/>',
+    '<text x="64" y="32" text-anchor="middle" font-size="16">Éﬁ · ß</text>',
+  ]) {
+    const svg = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="128" height="64">${shapes}</svg>`);
+    const { info } = await sharp(svg).trim().raw().toBuffer({ resolveWithObject: true });
+    assert.deepEqual(fields(await trimGlyph(svg)), fields(info), shapes);
+  }
 });
 
 test('invalid CLI requests fail before starting test execution', () => {

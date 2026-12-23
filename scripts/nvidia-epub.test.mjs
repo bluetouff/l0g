@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assertEpubEntriesMatchSource } from './epub-test-archive.mjs';
+import { assertEpubEntriesMatchSource, createEpubFragmentLookup } from './epub-test-archive.mjs';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -104,6 +104,7 @@ for(const book of Object.values(nvidiaEditions)){
     const html=readFileSync(join(SOURCE,'EPUB/text',timeline.chapter.chapter),'utf8');for(const phase of ['records1','records2','records3'])assert.ok(panels.some(a=>a.kind===phase)&&html.includes(panels.find(a=>a.kind===phase).name));
   });
   test(`${book.lang}: EPUB ZIP, manifest, spine, navigation and every offline target resolve`,async()=>{
+    const hasFragment = createEpubFragmentLookup();
     assert.ok(existsSync(EPUB),'Build final EPUB before this test');
     const entries=execFileSync('unzip',['-Z1',EPUB],{encoding:'utf8'}).trim().split('\n');
     assert.equal(entries[0],'mimetype');assert.equal(entries.filter(x=>x==='mimetype').length,1);
@@ -125,7 +126,7 @@ for(const book of Object.values(nvidiaEditions)){
         if(['@_href','@_src','@_full-path'].includes(key)&&! /^(?:https?:|mailto:)/u.test(value)){
           const[name,fragment]=String(value).split('#'),target=name?resolve(key==='@_full-path'?SOURCE:dirname(file),decodeURIComponent(name)):file;
           assert.ok(target.startsWith(SOURCE+'/')&&existsSync(target),`Unresolved ${relative(SOURCE,file)}: ${value}`);
-          if(fragment)assert.ok(nodes(fromHtml(readFileSync(target,'utf8'))).some(n=>n.properties?.id===decodeURIComponent(fragment)),`Unresolved fragment ${value}`);
+          if(fragment)assert.ok(hasFragment(target, fragment),`Unresolved fragment ${value}`);
         }
         if(key==='@_src')assert.doesNotMatch(String(value),/^(?:https?:|data:|\/\/)/u);visit(value);
       }};visit(parser.parse(raw));assert.doesNotMatch(raw,/<(?:script|iframe|object|embed|foreignObject|form|input|audio|video)\b|\son\w+=|javascript:|@import/iu);

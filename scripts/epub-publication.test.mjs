@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { dirname, join, normalize, relative, resolve } from 'node:path';
 import test from 'node:test';
 import { englishCollectedEditions } from '../src/config/english-collected-editions.mjs';
-import { assertEpubEntriesMatchSource, readEpubEntries } from './epub-test-archive.mjs';
+import { assertEpubEntriesMatchSource, createEpubFragmentLookup, readEpubEntries } from './epub-test-archive.mjs';
 
 const ROOT = resolve(new URL('..', import.meta.url).pathname);
 const SOURCE = join(ROOT, 'src/epub/l-argent-d-epstein');
@@ -103,6 +103,25 @@ function jpegDimensions(image) {
   }
   throw new Error('dimensions JPEG introuvables');
 }
+
+test('les fragments EPUB sont vérifiés dans la bonne page et la bonne édition', t => {
+  const root = mkdtempSync(join(tmpdir(), 'l0g-epub-fragments-'));
+  t.after(() => rmSync(root, { recursive: true, force: true }));
+  const chapter = join(root, 'chapter.xhtml');
+  const notes = join(root, 'notes.xhtml');
+  writeFileSync(chapter, '<p id="été">Texte</p><!-- <p id="absent"></p> -->');
+  writeFileSync(notes, '<p id="note">Note</p>');
+  const hasFragment = createEpubFragmentLookup();
+  assert.ok(hasFragment(chapter, '%C3%A9t%C3%A9'));
+  assert.ok(hasFragment(notes, 'note'));
+  assert.equal(hasFragment(notes, 'été'), false);
+  assert.equal(hasFragment(chapter, 'absent'), false);
+  assert.throws(() => hasFragment(chapter, '%'), URIError);
+  writeFileSync(chapter, '<p id="nouveau">Révision</p>');
+  const revised = createEpubFragmentLookup();
+  assert.equal(revised(chapter, 'été'), false);
+  assert.ok(revised(chapter, 'nouveau'));
+});
 
 test('le contrôle groupé vérifie la taille réelle, le contenu et le nom de chaque entrée', (t) => {
   const root = mkdtempSync(join(tmpdir(), 'l0g-epub-test-archive-'));

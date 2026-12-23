@@ -49,7 +49,7 @@ import { topicForTag, topicHref } from '../../config/topics.ts';
 import { topics, postMatchesTopic } from '../../config/topics.ts';
 import { glossaryEntries, glossaryEntryBySlug } from '../../config/glossary.ts';
 import { buildArticleEvidence, type ClaimEvidence } from '../../lib/article-evidence.ts';
-import { glossarySearchText, textContainsGlossaryToken } from '../../lib/glossary-matching.mjs';
+import { createGlossaryMatcher, glossarySearchText } from '../../lib/glossary-matching.mjs';
 import { readingTime } from '../../lib/reading-time.ts';
 import { formatDateFr } from '../../lib/freshness.ts';
 import { keepFrenchPunctuation } from '../../lib/typography.ts';
@@ -281,7 +281,7 @@ const trustItems = [
   { label: 'aucun tracker', href: '/rgpd/' },
   { label: 'partage sans script tiers' },
 ];
-const glossaryArticleText = glossarySearchText(`${post.data.title} ${post.data.description} ${post.body ?? ''}`);
+const mentionsGlossaryTerm = createGlossaryMatcher(glossarySearchText(`${post.data.title} ${post.data.description} ${post.body ?? ''}`));
 const linkedGlossarySlugs = Array.from(
   (post.body ?? '').matchAll(/\/glossaire\/([a-z0-9-]+)\/?/gi),
   (match) => match[1].toLocaleLowerCase('fr-FR')
@@ -290,7 +290,7 @@ const mentionedGlossarySlugs = glossaryEntries
   .filter((entry) => {
     const token = entry.sigle.trim();
     if (token.length < 3 || token.length > 32) return false;
-    return textContainsGlossaryToken(glossaryArticleText, token);
+    return mentionsGlossaryTerm(token);
   })
   .sort((a, b) => b.sigle.length - a.sigle.length)
   .map((entry) => entry.slug);

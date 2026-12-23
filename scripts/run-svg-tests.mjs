@@ -5,11 +5,14 @@ import { fileURLToPath } from 'node:url';
 import { svgTestFiles } from './svg-test-suites.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-export const SVG_SOURCE_SHARDS = Object.freeze(['1/4', '2/4', '3/4', '4/4']);
+export const SVG_SOURCE_SHARDS = Object.freeze(['1/2', '2/2']);
+
+// Also accept the original four-way split for existing local commands.
+const supportedShards = [...SVG_SOURCE_SHARDS, '1/4', '2/4', '3/4', '4/4'];
 
 function validateShard(group, shard) {
-  if (shard !== undefined && (group !== 'source' || !SVG_SOURCE_SHARDS.includes(shard))) {
-    throw new Error('SVG sharding requires --group source and --shard 1/4, 2/4, 3/4 or 4/4');
+  if (shard !== undefined && (group !== 'source' || !supportedShards.includes(shard))) {
+    throw new Error(`SVG sharding requires --group source and one of: ${supportedShards.join(', ')}`);
   }
 }
 
@@ -17,7 +20,7 @@ export function parseSvgTestArguments(args) {
   if (args.length === 0) return { group: 'all', shard: undefined };
   if (![2, 4].includes(args.length) || args[0] !== '--group'
     || (args.length === 4 && args[2] !== '--shard')) {
-    throw new Error('Usage: node scripts/run-svg-tests.mjs [--group source|rendered|all [--shard 1/4|2/4|3/4|4/4]]');
+    throw new Error('Usage: node scripts/run-svg-tests.mjs [--group source|rendered|all [--shard index/total]]');
   }
   const group = args[1];
   const shard = args[3];

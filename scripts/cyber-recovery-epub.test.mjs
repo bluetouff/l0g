@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { assertEpubEntriesMatchSource } from './epub-test-archive.mjs';
+import { assertEpubEntriesMatchSource, createEpubFragmentLookup } from './epub-test-archive.mjs';
 import {execFileSync} from 'node:child_process';
 import {readFileSync,readdirSync,existsSync,statSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -109,6 +109,7 @@ for(const book of Object.values(cyberRecoveryEditions)){
     assert.equal(offset,32);
   });
   test(`${book.lang}: EPUB ZIP, manifest, offline targets, metadata, provenance and licences agree`,()=>{
+    const hasFragment = createEpubFragmentLookup();
     assert.ok(existsSync(EPUB),'EPUB must be built before this test');
     const entries=execFileSync('unzip',['-Z1',EPUB],{encoding:'utf8'}).trim().split('\n');
     assert.equal(entries[0],'mimetype');assert.equal(execFileSync('unzip',['-p',EPUB,'mimetype'],{encoding:'utf8'}),'application/epub+zip');
@@ -132,7 +133,7 @@ for(const book of Object.values(cyberRecoveryEditions)){
         if(['@_href','@_src','@_full-path'].includes(k)&&! /^(?:https?:|mailto:)/u.test(v)){
           const [name,fragment]=String(v).split('#'),target=name?resolve(k==='@_full-path'?SOURCE:dirname(file),decodeURIComponent(name)):file;
           assert.ok(target.startsWith(SOURCE+'/')&&existsSync(target),`Unresolved ${file}: ${v}`);
-          if(fragment)assert.ok(nodes(fromHtml(readFileSync(target,'utf8'))).some(a=>a.properties?.id===decodeURIComponent(fragment)),`Missing fragment ${v}`);
+          if(fragment)assert.ok(hasFragment(target, fragment),`Missing fragment ${v}`);
           if(k==='@_href'&&file.endsWith('.xhtml')&&target.endsWith('.svg'))assert.ok(spine.includes(relative(join(SOURCE,'EPUB'),target)));
         }
         if(k==='@_src')assert.doesNotMatch(String(v),/^(?:https?:|data:|\/\/)/u);visit(v);

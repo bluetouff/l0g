@@ -53,7 +53,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        shard: ['1/4', '2/4', '3/4', '4/4']
+        shard: ['1/2', '2/2']
     steps:
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
@@ -66,9 +66,7 @@ jobs:
       - name: Validate SVG source partition
         env:
           SVG_SHARD: ${{ matrix.shard }}
-        run: |
-          node --test scripts/svg-test-suites.test.mjs
-          npm run test:inline-svg:source -- --shard "$SVG_SHARD"
+        run: npm run test:inline-svg:source -- --shard "$SVG_SHARD"
 
   validate-pr-build:
     if: github.event_name == 'pull_request'

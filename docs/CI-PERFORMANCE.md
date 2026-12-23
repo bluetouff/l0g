@@ -7,7 +7,7 @@ l’archive complète attestée ; le serveur ne compile pas le site.
 ## Graphe de validation
 
 - `svg-source` répartit les tests géométriques et métier qui lisent les sources
-  entre quatre jobs obligatoires (`1/4`, `2/4`, `3/4`, `4/4`).
+  entre deux jobs obligatoires (`1/2` et `2/2`).
 - `build` prépare les médias, contrôle les sources, effectue un seul build Astro,
   contrôle les pages produites et teste le serveur MCP contre ces pages.
 - `publish` attend la réussite de **build et svg-source**. Il vérifie le checksum,
@@ -47,7 +47,7 @@ suite. Le test de couverture refuse les oublis, doublons et suites de rendu
 placées parmi les tests source. La concurrence Node est bornée à trois workers
 par runner. La CI transmet la liste complète à chaque job et Node 22 la répartit
 avec `--test-shard`. Un test exécute un témoin pour chaque chemin du manifeste
-afin de vérifier que les quatre partitions couvrent exactement toute la liste.
+afin de vérifier que les deux partitions couvrent exactement toute la liste.
 Une partition en échec bloque la livraison ; les autres poursuivent leurs tests.
 
 `npm run test:ci-policy` vérifie ces contrats, les cas d’échec du prépass et du

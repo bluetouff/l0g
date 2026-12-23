@@ -34,12 +34,19 @@ function textContainsBoundedToken(text, token) {
   return false;
 }
 
+// An article is compared with hundreds of terms during prerendering.
+export function createGlossaryMatcher(searchText) {
+  let normalized;
+  return rawToken => {
+    const token = String(rawToken).trim();
+    if (!token) return false;
+    const isUppercaseAcronym = /[A-Z]/.test(token) && /^[A-Z0-9+.-]{3,}$/.test(token);
+    if (isUppercaseAcronym) return textContainsBoundedToken(searchText, token);
+    normalized ??= normalizeGlossaryText(searchText);
+    return textContainsBoundedToken(normalized, normalizeGlossaryText(token));
+  };
+}
+
 export function textContainsGlossaryToken(searchText, rawToken) {
-  const token = String(rawToken).trim();
-  if (!token) return false;
-
-  const isUppercaseAcronym = /[A-Z]/.test(token) && /^[A-Z0-9+.-]{3,}$/.test(token);
-  if (isUppercaseAcronym) return textContainsBoundedToken(searchText, token);
-
-  return textContainsBoundedToken(normalizeGlossaryText(searchText), normalizeGlossaryText(token));
+  return createGlossaryMatcher(searchText)(rawToken);
 }
