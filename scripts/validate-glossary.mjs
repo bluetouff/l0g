@@ -1646,7 +1646,7 @@ for (const [entry, route] of [
     'https://www.sec.gov/newsroom/whats-new/osd-announcement-062816-scaling-june-28-2016',
   ]);
 }
-assert.equal(glossaryAtlasEn.length, 499, 'Taille de l’atlas bilingue');
+assert.equal(glossaryAtlasEn.length, 500, 'Taille de l’atlas bilingue');
 assert.equal(glossaryEntriesEn.length, glossaryEntries.length, 'Nombre de définitions FR/EN');
 assert.equal(glossaryAtlasEnBySlug.size, glossaryEntriesEn.length, 'Identifiants anglais uniques');
 for (const fr of glossaryEntries) {
@@ -1920,10 +1920,20 @@ for (const slug of ['defi', 'facteur-de-sante', 'timelock']) {
   assert(fr.atlas.sources.every(source => ['www.esma.europa.eu', 'ethereum.org', 'aave.com', 'docs.openzeppelin.com'].includes(new URL(source.href).hostname)));
 }
 
+for (const [entry, route] of [
+  [glossaryEntries.find(item => item.slug === 'marge-sur-couts-variables'), '/posts/prix-heure-sans-internet/'],
+  [glossaryAtlasEnBySlug.get('marge-sur-couts-variables'), '/en/analysis/cost-of-an-hour-offline/'],
+]) {
+  assert.equal(entry?.guide, route);
+  assert.deepEqual(entry.atlas.articles.map(item => item.href), [route]);
+  assert.deepEqual(entry.atlas.related, ['profit-brut']);
+  assert.deepEqual(entry.atlas.sources.map(item => item.href), ['https://bpifrance-creation.fr/taux-marge-couts-variables']);
+}
+
 const sigles = glossaryEntries.map((entry) => entry.sigle.trim().toLocaleLowerCase('fr'));
 assert.equal(new Set(sigles).size, sigles.length, 'Le glossaire contient encore un sigle dupliqué');
-assert.equal(glossaryEntries.length, 875, 'Taille du corpus français');
-assert.equal(glossaryAtlasEntries.length, 489, 'Les nouvelles notions disposent de définitions courtes sourcées');
+assert.equal(glossaryEntries.length, 876, 'Taille du corpus français');
+assert.equal(glossaryAtlasEntries.length, 490, 'Les nouvelles notions disposent de définitions courtes sourcées');
 for (const [slug, related] of [
   ['responsable-du-traitement', 'sous-traitant-rgpd'],
   ['sous-traitant-rgpd', 'responsable-du-traitement'],
@@ -2365,7 +2375,7 @@ assert.equal(decrement?.atlas?.sources?.[0]?.href, 'https://acpr.banque-france.f
 const decrementEn = glossaryAtlasEnBySlug.get('indice-a-decrement');
 assert.equal(decrementEn?.guide, '/en/analysis/structured-products-decrement-indices-savings-risk/');
 assert.deepEqual(decrementEn?.atlas?.sources?.map(source => source.href), decrement?.atlas?.sources?.map(source => source.href));
-assert.equal(glossaryAtlasEdgeCount, 1176, 'Les nouvelles notions conservent leurs relations explicatives');
+assert.equal(glossaryAtlasEdgeCount, 1177, 'Les nouvelles notions conservent leurs relations explicatives');
 for (const [entry, href] of [
   [glossaryEntries.find(item => item.slug === 'spr'), '/posts/petrole-reserves-strategiques-prets-temps/'],
   [glossaryAtlasEnBySlug.get('spr'), '/en/analysis/strategic-oil-reserves-borrowing-time/'],

@@ -1,0 +1,260 @@
+---
+title: "How much does a one-hour internet outage cost?"
+seoTitle: "Internet outage cost calculator for five scenarios | l0g"
+ogTitle: "The cost of an hour offline"
+description: "A sale can survive a failed payment. A hospital can stay open and still face a bill. Try five outage scenarios, from a café to France."
+pubDate: "2026-12-23T18:29:30+01:00"
+updatedDate: "2026-12-23T18:29:30+01:00"
+sourceArticle: "prix-heure-sans-internet"
+sourceUpdatedDate: "2026-12-23T18:29:30+01:00"
+tags: ["Internet","Critical infrastructure","Payments","Operational risk","France","Canada","Banking"]
+draft: false
+ogImage: "/illustrations/news/heure-sans-internet-20261223.jpg"
+ogLayout: "immersive"
+quickTake:
+  fact: "During a Canadian network outage, customers at a Manitoba bakery switched to credit cards. The owner expected higher fees on the sales he kept."
+  importance: "A merchant can lose a customer to a rival across the street while the local economy keeps the sale."
+  uncertainty: "The five scenarios illustrate assumptions. How much work can be made up later depends on spare capacity and on customers’ willingness to wait."
+---
+
+import OutageCost from "../../components/OutageCost.astro";
+
+On 8 July 2022, customers at Chez Angela, a bakery in Brandon, Manitoba, used more cash than usual. Credit cards were the most popular way to pay. The next day, the owner told *Global News* where he expected the nationwide outage to hurt most. It was going to cost him money on the sales he had managed to keep. [S01](#source-S01) [S16](#source-S16)
+
+On an ordinary Friday, some of those customers would have used debit cards. That morning, a network failure at Rogers, one of Canada’s largest telecom companies, had knocked out services at Interac, the network behind those payments. At Chez Angela, credit cards carried a slightly higher fee. A customer buying lunch might barely notice the difference. The baker was thinking about hundreds of transactions. [S01](#source-S01) [S02](#source-S02) [S03](#source-S03)
+
+**How much does an hour offline cost?** At this bakery, part of the answer was on the receipts of people who had paid. To fill in the rest, someone would have to find any customers who left empty-handed and ask where they bought their bread.
+
+Looking for traces of missing purchases took us to cash machines in Switzerland. The search for work that slipped past the official figures led to vaccination records in Toronto and to a Monday in October when British home buyers were waiting for their purchases to go through. In each case, the bill depends on who is keeping the books and when they close them.
+
+[Try the calculator for a shop, a hospital, a bank, a public agency or the French economy](#cout-panne)
+
+## The customer who walks across the street
+
+Picture a café at lunchtime. A customer tries to pay and the card terminal refuses her card. If she has cash, the café makes the sale. If the owner lets her settle up on the way home from work, he has extended a few hours of credit. If she crosses the street to eat at a rival café, he loses a sale. The neighbourhood still sells a lunch.
+
+To put a figure on the loss, start with a comparable hour on the same day of the week at the same time of year. Suppose the café would normally take **€1,000 before tax**. It takes €400 during the outage. After service resumes, it wins back another €450 of business that would have come in during that hour. That recovers three quarters of the €600 missing at restart. The café loses €150 in sales for good. The figures are illustrative and unrelated to the Canadian bakery’s accounts.
+
+The owner reckons he saved €60 on ingredients and packaging for the orders he never filled. That leaves him €90 short of the money he would have had to cover rent and wages and turn a profit. Accountants call that lost [contribution margin](/en/glossary/marge-sur-couts-variables/). Add €40 for getting the connection back and €15 in extra payment fees. The outage costs the café **€145**. [S04](#source-S04)
+
+<figure class="infographic" id="figure-01" style="width:100%;max-width:436px;margin:2.1rem auto 2.45rem;padding-bottom:.4rem">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out1t out1d" viewBox="0 0 400 282" style="display:block;width:100%;height:auto">
+<title id="out1t">One hour of expected sales · €1,000</title>
+<desc id="out1d">The shop takes €400 immediately and €450 later. Losing €150 in sales costs €90 in contribution. Add €55 in expenses for a €145 loss.</desc>
+<rect x="1" y="1" width="398" height="280" rx="14" stroke="var(--color-line-strong)" fill="var(--color-surface)"/>
+<g font-family="var(--font-read,system-ui,sans-serif)" stroke-linejoin="round" stroke-linecap="round" font-weight="400">
+<text x="200" y="27" text-anchor="middle" fill="var(--color-bright)" font-size="16">One hour of expected sales · €1,000</text>
+<path d="M17 41H383" stroke="var(--color-line-strong)" stroke-width="1" fill="none"/>
+<path d="M47 61h27v4q0 12-13 12T48 65ZM75 64h3a4 4 0 0 1-4 8M45 80h34M55 56q-3-3 0-5M62 56q-3-3 0-5M69 56q-3-3 0-5" stroke="var(--color-signal)" stroke-width="1.35" fill="none"/>
+<circle cx="200" cy="65" r="13" stroke="var(--color-bright)" stroke-width="1.4" fill="none"/>
+<path d="M200 56v10l6 3M217 58l-5 1 1-5" stroke="var(--color-bright)" stroke-width="1.35" fill="none"/>
+<path d="M325 79V54h17v25M320 79h27M335 66h23m-6-6 6 6-6 6" stroke="var(--color-accent)" stroke-width="1.35" fill="none"/>
+<text x="62" y="101" text-anchor="middle" fill="var(--color-bright)" font-size="14">On the spot</text>
+<text x="200" y="101" text-anchor="middle" fill="var(--color-bright)" font-size="14">Later</text>
+<text x="338" y="101" text-anchor="middle" fill="var(--color-bright)" font-size="14">Lost</text>
+<text x="62" y="122" text-anchor="middle" fill="var(--color-signal)" font-size="16">€400</text>
+<text x="200" y="122" text-anchor="middle" fill="var(--color-bright)" font-size="16">€450</text>
+<text x="338" y="122" text-anchor="middle" fill="var(--color-accent)" font-size="16">€150</text>
+<rect x="20" y="135" width="144" height="14" rx="0" fill="var(--color-signal)" opacity="0.86"/>
+<rect x="164" y="135" width="162" height="14" rx="0" fill="var(--color-muted)" opacity="0.55"/>
+<rect x="326" y="135" width="54" height="14" rx="0" fill="var(--color-accent)" opacity="0.86"/>
+<path d="M326 154v5h54v-5M353 159v8q0 7-7 7H56q-7 0-7 7v5m-4-4 4 4 4-4" stroke="var(--color-accent)" stroke-width="1.1" fill="none"/>
+<text x="20" y="207" text-anchor="start" fill="var(--color-muted)" font-size="13.4">Lost sales</text>
+<text x="209" y="207" text-anchor="middle" fill="var(--color-muted)" font-size="13.4">Costs saved</text>
+<text x="376" y="207" text-anchor="end" fill="var(--color-muted)" font-size="13.4">Lost contribution</text>
+<text x="52" y="228" text-anchor="middle" fill="var(--color-bright)" font-size="14">€150</text>
+<text x="130" y="228" text-anchor="middle" fill="var(--color-bright)" font-size="14">−</text>
+<text x="209" y="228" text-anchor="middle" fill="var(--color-bright)" font-size="14">€60</text>
+<text x="272" y="228" text-anchor="middle" fill="var(--color-bright)" font-size="14">=</text>
+<text x="334" y="228" text-anchor="middle" fill="var(--color-accent)" font-size="14">€90</text>
+<path d="M18 238H382" stroke="var(--color-line-strong)" stroke-width="1" fill="none"/>
+<text x="200" y="263" text-anchor="middle" fill="var(--color-bright)" font-size="15">€90 lost + €55 in extra costs = €145</text>
+</g>
+</svg>
+<figcaption style="font-size:.86rem;line-height:1.55;margin-top:.7rem">Illustrative l0g figures. Widths show shares of expected sales. Lost contribution equals lost sales less variable costs saved. <a href="#source-S04">S04</a></figcaption>
+</figure>
+
+A detail in the kitchen can change the answer. If the sandwiches were already made and had to go in the bin, the café still paid for the bread and fillings. And if returning customers took the last tables in the evening, forcing regulars to go elsewhere, the recovery looks less impressive. It pays to check the whole evening’s takings.
+
+## Where did the cash go?
+
+For most of a business day in 2022, a till system failure prevented a major Swiss retailer from taking electronic payments nationwide. Rival stores could still take cards. Cash machines worked. Customers had a choice. [S05](#source-S05)
+
+In a [working paper published by the Swiss National Bank in September 2026](https://www.snb.ch/en/publications/research/working-papers/2026/working_paper_2026_12), researchers estimated normal activity for individual shops and cash machines, then compared the gaps across districts. For every **CHF 100 shortfall in card payments**, they estimated about **CHF 68 of extra cash withdrawals**. [S05](#source-S05)
+
+It is tempting to subtract 68 from 100 and put the retailer’s loss at 32 francs. That would require knowing where people spent the cash. Someone might have kept part of a withdrawal in their pocket. Another shopper might have paid for everything with notes they were already carrying. Both decisions are invisible in the data. The [distance to the next cash machine](/en/analysis/cash-withdrawal-fifteen-minutes-car-chartres-dreux/) suddenly matters a great deal. [S05](#source-S05)
+
+One way to find the missing business is to wait until the following day. After the Spanish power cut on 28 April 2025, economists at CaixaBank examined payments and withdrawals made with cards issued by the bank. They compared that Monday with customers’ usual habits and, where appropriate, with regions that had kept the lights on. They estimated a 34% fall in Spanish household spending that day. [S06](#source-S06)
+
+On Tuesday and Wednesday, people spent more than expected. Counting the excess as catch-up spending brought the estimated shortfall down to **15% of what households would normally have spent on the Monday**. Closing the books at midnight would have put the shortfall at more than twice the amount still missing two days later. The calculation relies in part on an estimate of cash purchases. [S06](#source-S06)
+
+<figure class="infographic" id="figure-02" style="width:100%;max-width:436px;margin:2.1rem auto 2.45rem;padding-bottom:.4rem">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out2t out2d" viewBox="0 0 400 270" style="display:block;width:100%;height:auto">
+<title id="out2t">Spain’s rebound after the blackout</title>
+<desc id="out2d">For every €100 of expected Monday spending, the shortfall narrowed from €34 to €15 over two days. The online gap fell from €54 to €28.</desc>
+<rect x="1" y="1" width="398" height="268" rx="14" stroke="var(--color-line-strong)" fill="var(--color-surface)"/>
+<g font-family="var(--font-read,system-ui,sans-serif)" stroke-linejoin="round" stroke-linecap="round" font-weight="400">
+<text x="200" y="27" text-anchor="middle" fill="var(--color-bright)" font-size="16">Spain’s rebound after the blackout</text>
+<path d="M17 41H383" stroke="var(--color-line-strong)" stroke-width="1" fill="none"/>
+<text x="200" y="63" text-anchor="middle" fill="var(--color-muted)" font-size="13.8">Gap per €100 expected on 28 April 2025</text>
+<rect x="22" y="79" width="10" height="10" rx="2" fill="var(--color-accent)" opacity="0.83"/>
+<text x="39" y="89" text-anchor="start" fill="var(--color-bright)" font-size="13.5">Same day</text>
+<rect x="175" y="79" width="10" height="10" rx="2" fill="var(--color-signal)" opacity="0.9"/>
+<text x="192" y="89" text-anchor="start" fill="var(--color-bright)" font-size="13.5">After two days</text>
+<path d="M20 116h7l4 15h17l4-11H29M35 135h1M45 135h1" stroke="var(--color-bright)" stroke-width="1.6" fill="none"/>
+<text x="62" y="130" text-anchor="start" fill="var(--color-bright)" font-size="14">All spending</text>
+<rect x="22" y="142" width="187" height="10" rx="3" fill="var(--color-accent)" opacity="0.83"/>
+<text x="217" y="152" text-anchor="start" fill="var(--color-bright)" font-size="13.8">€34</text>
+<rect x="22" y="161" width="82.5" height="10" rx="3" fill="var(--color-signal)" opacity="0.9"/>
+<text x="113" y="171" text-anchor="start" fill="var(--color-bright)" font-size="13.8">€15</text>
+<path d="M24 205v-15h25v15M20 206h33l-3 3H23ZM34 194l7 3-4 1-1 4Z" stroke="var(--color-bright)" stroke-width="1.35" fill="none"/>
+<text x="62" y="204" text-anchor="start" fill="var(--color-bright)" font-size="14">Online purchases only</text>
+<rect x="22" y="217" width="297" height="10" rx="3" fill="var(--color-accent)" opacity="0.83"/>
+<text x="327" y="227" text-anchor="start" fill="var(--color-bright)" font-size="13.8">€54</text>
+<rect x="22" y="236" width="154" height="10" rx="3" fill="var(--color-signal)" opacity="0.9"/>
+<text x="185" y="246" text-anchor="start" fill="var(--color-bright)" font-size="13.8">€28</text>
+</g>
+</svg>
+<figcaption style="font-size:.86rem;line-height:1.55;margin-top:.7rem">CaixaBank Research estimates for Spain. Each pair uses expected Monday spending in that category. Online purchases are included in the total. <a href="#source-S06">S06</a></figcaption>
+</figure>
+
+In Switzerland, shoppers could walk to a working cash machine. In Spain, the power cut could take out both the till and the machine across the street. Applying one recovery rate to both events would assume customers had the same options.
+
+## In Toronto, one vaccination meant two entries
+
+Back in Canada, an independent review published by the telecom regulator found that the Rogers outage affected more than 12 million customers. Fixed and mobile services shared a core network. In Toronto, some city vaccination clinics got back into the provincial registry using mobile hotspots on a different carrier. Elsewhere, staff wrote down the details by hand, then entered them into the system when service returned. [S02](#source-S02) [S07](#source-S07)
+
+When the patient walked out, the vaccination was complete. The city still had a record to update. If a clerk spent the following morning entering records, which job had to wait? If the clerk stayed late, how much overtime did the city pay? Toronto’s report acknowledges how hard it was to put a price on staff time. One item was easy to locate in the accounts. Rogers credited the city’s bill in August. [S07](#source-S07)
+
+In Hamilton, Ontario, the hospital network relied mainly on Bell. Care continued. Staff still had to check that physicians who used Rogers were available for calls and consultations. **The choice of carrier for a doctor’s own phone could affect the hospital’s on-call arrangements.** [S08](#source-S08)
+
+A crisis exercise published in May 2026 by the International Telecommunication Union and its partners takes that problem further. How long could teams trained on electronic records keep going on paper? A useful drill would measure how many files staff could process by hand and how long it would take them to enter those records afterwards. [S09](#source-S09)
+
+Restoration alone can account for most of the cost. After the WannaCry ransomware attack in May 2017, the UK Department of Health and Social Care put the value of lost care in England’s NHS at £19 million. It estimated another £72 million for IT support in the **aftermath** alone. The department had very little expense data from individual organisations. Its estimates illustrate the workload after a cyberattack, a very different recovery job from bringing a connection back after an hour. [S15](#source-S15)
+
+## By 8 pm the bank was done
+
+On Monday 20 October 2014, an outage in the Bank of England’s settlement system delayed high-value transfers. Home purchases also rely on the CHAPS payment system. The usual 4.20 pm deadline was extended to 8 pm. By close of business every payment submitted to CHAPS had settled. The day’s 142,759 payments were worth £289.3 billion. [S10](#source-S10)
+
+A buyer could still end the day without the keys. The Law Society of England and Wales surveyed members handling affected property transactions. In a voluntary survey with 157 responses, 30% of reported transactions took until the following day or later to complete. The independent reviewers warned against treating the sample as representative. The distinction matters. The bank starts counting when a payment reaches the system. The buyer starts counting when the move is due. [S10](#source-S10)
+
+To find a cost the Bank of England actually incurred, turn the page. By 20 March 2015 it had paid nine compensation claims totalling **£4,056.89**. That entry leaves out any costs borne by commercial banks, solicitors and households. [S10](#source-S10)
+
+An unrelated software failure at Barclays on 31 January 2025 drove demand for phone support to three times its usual level. By the following Monday the bank said it had deployed an extra 1,100 employees to help customers. Overtime and weekend shifts helped. Barclays also moved people off less urgent work. [S11](#source-S11)
+
+## Try an hour offline
+
+Start by changing the share of delayed business you can win back. If every order returns to the café without crowding out other sales, the cost falls to €55. If nobody comes back, the bill rises to €415. The technician charges €40 either way.
+
+<OutageCost lang="en" />
+
+The three service examples track work for seven days after service resumes. At the fictional hospital, twelve of the twenty appointments go ahead during the outage. Six more take place in the following week. **Two patients are still waiting.** The €300 bill covers €120 to restore service and €180 for extra shifts. The consequences of delaying care are outside that figure.
+
+The example bank clears all 1,500 delayed transfers. It pays €300 for restoration and €560 in other costs, a total of €860. City staff clear all 36 outstanding cases at an extra cost of €100, including €10 for restoration. These are adjustable assumptions. Any of the three organisations might clear part of the backlog during regular hours, leaving someone else waiting.
+
+## Is an hour in France worth €304 million?
+
+ENISA, the EU cybersecurity agency, received reports of 188 telecom incidents for 2024, up from 156 for 2023. Over the same period, total user hours lost fell sharply. Even at network level, frequency and scale can move in opposite directions. [S12](#source-S12)
+
+For France, start with [gross value added](/en/glossary/valeur-ajoutee/). This measures output after deducting the goods and services used to produce it. Adding up sales would count the value of the wheat several times as the grain goes to the miller, the flour to the baker and the bread to the café. [S14](#source-S14)
+
+France’s statistics agency, Insee, provisionally puts 2025 gross value added across all industries at €2,664.9 billion in current prices. Spread evenly over 8,760 hours, that comes to **€304.2 million an hour**. The average gives a Sunday at dawn the same weight as a Friday payday. It includes work that carries on offline. [S13](#source-S13)
+
+Suppose 10% of activity stops for one average hour and businesses and public services eventually make up 80% of the shortfall. Of the €30.4 million initially interrupted, **€6.08 million in value added** would be lost. We chose the two percentages to test a scenario. Only the annual base comes from Insee. The model omits knock-on effects such as [a factory shutdown cutting orders for suppliers](/en/analysis/after-cyberattack-04-jlr-gdp-footprint/).
+
+Toronto’s own attempt to price the outage shows how easily a number can take on a life of its own. In a single appendix, city staff arrived at C$11.82 million by estimating the local share of Rogers customer credits and about C$28 million by applying the region’s economic weight to a national cost estimate. The first calculation allocates a bill credit. The second scales a model down to a region. Treating the two figures as the lower and upper bounds of a loss estimate would give a misleading impression of precision. [S07](#source-S07)
+
+## A test for the Friday lunch rush
+
+Interac added a second carrier and a third connection, a project it completed in June 2023. For a café owner considering [a backup connection of their own](/en/analysis/blackouts-who-pays-service-continuity/), a useful test would be to try taking a payment over that second line. If the payment network itself goes down, a card that depends on it will fail on either connection. [S03](#source-S03)
+
+Chez Angela had another option. The customer reached for a credit card and the bakery paid a higher fee. Anyone trying to price that outage should ask the owner for the statement showing those charges. That is where the cost of keeping a customer shows up. [S01](#source-S01)
+
+## Method and limits
+
+Reporting cut-off 23 December 2026. The Rogers incident affected fixed and mobile services. The till, power, software and settlement outages each illustrate a different mechanism. The calculator applies the outage duration to an average hourly rate, then applies the recovery percentage only to interrupted activity. The café and national scenarios assume the remaining shortfall is permanent once all possible catch-up is complete. Local expenses are gross of any reimbursement. Compensation paid by a bank costs the bank money but is a transfer between bank and customer. Adding the five scenarios would double count some losses.
+
+## Sources
+
+<ol class="sources-list" role="list">
+<li id="source-S01">
+<span class="source-meta">S01 · Global News · Published: 2022-07-09 · Accessed: 2026-12-23</span>
+<a href="https://globalnews.ca/news/8978755/manitoba-businesses-and-festivals-hurt-by-rogers-outage/" target="_blank" rel="noopener noreferrer">How Chez Angela took payments during the outage</a>
+<details><summary>Passages and scope</summary><p>Reporting from Manitoba. The Brandon business describes cash, the shift to credit and expected fees. No measured loss.</p></details>
+</li>
+<li id="source-S02">
+<span class="source-meta">S02 · Xona Partners · CRTC · Published: 2024-11 · Accessed: 2026-12-23</span>
+<a href="https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm" target="_blank" rel="noopener noreferrer">Independent assessment of the Rogers outage</a>
+<details><summary>Passages and scope</summary><p>Executive summary, section 3.1. Affected customers, core network and gradual restoration. Service duration varied by customer.</p></details>
+</li>
+<li id="source-S03">
+<span class="source-meta">S03 · Interac · Published: 2022-07-10 · Accessed: 2026-12-23</span>
+<a href="https://www.interac.ca/en/content/news/interac-statement-on-rogers-outage/" target="_blank" rel="noopener noreferrer">Network changes after July 2022</a>
+<details><summary>Passages and scope</summary><p>Updated 30 May 2025. Interac describes a second carrier and a third link, completed in June 2023.</p></details>
+</li>
+<li id="source-S04">
+<span class="source-meta">S04 · Bpifrance Création · Published: not stated · Accessed: 2026-12-23</span>
+<a href="https://bpifrance-creation.fr/taux-marge-couts-variables" target="_blank" rel="noopener noreferrer">Contribution margin ratio</a>
+<details><summary>Passages and scope</summary><p>Definition and formula. Sales, margin and costs in the example are l0g assumptions.</p></details>
+</li>
+<li id="source-S05">
+<span class="source-meta">S05 · A. R. Mäder, C. Meyer, Y. Nacht, D. Gatica-Perez · SNB · Published: 2026-09-16 · Accessed: 2026-12-23</span>
+<a href="https://www.snb.ch/public/asset/en/www-snb-ch/publications/research/working-papers/2026/working_paper_2026_12/publications0_en/working_paper_2026_12.pdf" target="_blank" rel="noopener noreferrer">Cash saves the day</a>
+<details><summary>Passages and scope</summary><p>Working paper 2026-12. Abstract and sections 3 and 4. Card and ATM data, district estimates. Actual cash purchases are unobserved.</p></details>
+</li>
+<li id="source-S06">
+<span class="source-meta">S06 · CaixaBank Research · Published: 2025-06 · Accessed: 2026-12-23</span>
+<a href="https://www.caixabankresearch.com/sites/default/files/content/file/2025/06/18/34454/im06_25_07_ee_focus_7_en_onlyweb.pdf" target="_blank" rel="noopener noreferrer">The economic impact of the blackout in detail</a>
+<details><summary>Passages and scope</summary><p>PDF pages 1 to 3. The bank uses its own card data for in-person payments, e-commerce and withdrawals. See the cash assumptions and regional comparisons.</p></details>
+</li>
+<li id="source-S07">
+<span class="source-meta">S07 · City of Toronto · ConnectTO · Published: 2023-09 · Accessed: 2026-12-23</span>
+<a href="https://www.toronto.ca/legdocs/mmis/2023/ex/bgrd/backgroundfile-239381.pdf" target="_blank" rel="noopener noreferrer">How the outage affected Toronto’s services</a>
+<details><summary>Passages and scope</summary><p>Attachment 3, sections 3.1 and 3.2, pages 1 to 5. Alternative estimates, vaccination, traffic signals and the invoice credit.</p></details>
+</li>
+<li id="source-S08">
+<span class="source-meta">S08 · Hamilton Health Sciences · Published: 2022-07-08 · Accessed: 2026-12-23</span>
+<a href="https://www.hamiltonhealthsciences.ca/share/most-hhs-systems-not-impacted-by-rogers-service-disruption/" target="_blank" rel="noopener noreferrer">Reaching on-call physicians during the Canadian outage</a>
+<details><summary>Passages and scope</summary><p>Original 8 July statement below the 9 July update. Main network and physician availability.</p></details>
+</li>
+<li id="source-S09">
+<span class="source-meta">S09 · ITU · UNDRR · Sciences Po · Published: 2026-05 · Accessed: 2026-12-23</span>
+<a href="https://www.itu.int/dms_pub/itu-s/opb/rep/s-rep-wtisd-2026-pdf-e.pdf" target="_blank" rel="noopener noreferrer">When digital systems fail</a>
+<details><summary>Passages and scope</summary><p>Terrestrial solar storm scenario, PDF page 8. Manual fallback is an assumption tested in a hypothetical exercise.</p></details>
+</li>
+<li id="source-S10">
+<span class="source-meta">S10 · Deloitte · Bank of England · Published: 2015-03-23 · Accessed: 2026-12-23</span>
+<a href="https://www.bankofengland.co.uk/-/media/boe/files/report/2015/independent-review-of-rtgs-outage-on-20-october-2014.pdf" target="_blank" rel="noopener noreferrer">Payment settlement and home sales on 20 October 2014</a>
+<details><summary>Passages and scope</summary><p>Sections 1.2.1 and 1.2.2, pages 6 and 7. Submitted CHAPS payments, voluntary Law Society survey and claims paid as of 20 March 2015.</p></details>
+</li>
+<li id="source-S11">
+<span class="source-meta">S11 · Barclays UK · House of Commons Treasury Committee · Published: 2025-02-26 · Accessed: 2026-12-23</span>
+<a href="https://committees.parliament.uk/publications/46937/documents/242221/default/" target="_blank" rel="noopener noreferrer">Barclays on the January disruption and customer support</a>
+<details><summary>Passages and scope</summary><p>Software issue and call volumes, especially question 7. The bank’s own account to Parliament.</p></details>
+</li>
+<li id="source-S12">
+<span class="source-meta">S12 · ENISA · Published: 2025-07-15 · Accessed: 2026-12-23</span>
+<a href="https://www.enisa.europa.eu/publications/telecom-security-incidents-2024" target="_blank" rel="noopener noreferrer">Telecom Security Incidents 2024</a>
+<details><summary>Passages and scope</summary><p>Public summary. Reports from national authorities and change in user hours lost. Coverage extends beyond internet access.</p></details>
+</li>
+<li id="source-S13">
+<span class="source-meta">S13 · Insee · Published: 2026-05-29 · Accessed: 2026-12-23</span>
+<a href="https://www.insee.fr/fr/statistiques/2830197" target="_blank" rel="noopener noreferrer">Gross value added by industry in France in 2025</a>
+<details><summary>Passages and scope</summary><p>Total row, current prices, provisional 2025 data. Hourly conversion and scenario percentages by l0g.</p></details>
+</li>
+<li id="source-S14">
+<span class="source-meta">S14 · Insee · Published: not stated · Accessed: 2026-12-23</span>
+<a href="https://www.insee.fr/fr/metadonnees/definition/c2239" target="_blank" rel="noopener noreferrer">Definition of gross value added</a>
+<details><summary>Passages and scope</summary><p>Definition B.1b updated 10 January 2024. Output less intermediate consumption.</p></details>
+</li>
+<li id="source-S15">
+<span class="source-meta">S15 · Department of Health and Social Care · Published: 2018-10-11 · Accessed: 2026-12-23</span>
+<a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/747464/securing-cyber-resilience-in-health-and-care-september-2018-update.pdf" target="_blank" rel="noopener noreferrer">Estimating the cost of WannaCry to the NHS in England</a>
+<details><summary>Passages and scope</summary><p>Page 14, Financial Cost table. The department sets out assumptions for lost output and IT support. Estimates are approximate and the table is rounded.</p></details>
+</li>
+<li id="source-S16">
+<span class="source-meta">S16 · Chez Angela · Published: not stated · Accessed: 2026-12-23</span>
+<a href="https://www.chezangela.ca/home/contact" target="_blank" rel="noopener noreferrer">The bakery in Brandon, Manitoba</a>
+<details><summary>Passages and scope</summary><p>Business and location only. The outage account comes from Global News.</p></details>
+</li>
+</ol>

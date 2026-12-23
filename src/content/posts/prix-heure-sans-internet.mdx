@@ -1,0 +1,258 @@
+---
+title: "Combien coûte une heure de panne Internet ?"
+seoTitle: "Combien coûte une panne Internet ? Simulateur et enquête | l0g"
+ogTitle: "Le prix d’une heure sans Internet"
+description: "Une carte refusée, un rendez-vous décalé, un virement en attente. Simulez le coût d’une panne, du commerce à la France entière."
+pubDate: "2026-12-23T18:29:30+01:00"
+updatedDate: "2026-12-23T18:29:30+01:00"
+tags: ["Internet","Infrastructures critiques","Paiements","Risque opérationnel","France","Canada","Banques"]
+draft: false
+ogImage: "/illustrations/news/heure-sans-internet-20261223.jpg"
+ogLayout: "immersive"
+quickTake:
+  fact: "Au Manitoba, pendant une panne de réseau, les clients d’une boulangerie ont payé par carte de crédit. Le commerçant s’attendait à payer davantage de commissions sur les ventes sauvées."
+  importance: "Un client qui traverse la rue pour acheter ailleurs coûte une vente au commerçant. À l’échelle de la ville, la dépense peut rester la même."
+  uncertainty: "Les cinq scénarios sont des simulations. Le rattrapage dépend des créneaux libres et du temps que les clients acceptent d’attendre."
+---
+
+import OutageCost from "../../components/OutageCost.astro";
+
+Le 8 juillet 2022, à Brandon, dans le Manitoba, les clients de la boulangerie Chez Angela ont sorti davantage de billets que d’habitude. La carte de crédit est arrivée en tête des moyens de paiement. Le lendemain, le patron explique à *Global News* que la panne qui vient de frapper le pays va surtout lui coûter de l’argent sur les ventes qu’il a réussi à sauver. [S01](#source-S01) [S16](#source-S16)
+
+D’ordinaire, une partie de ces clients aurait réglé par carte de débit. Ce vendredi-là, une panne chez Rogers, l’un des grands opérateurs télécoms canadiens, a rendu indisponibles les services du réseau de paiement Interac. Chez Angela, la commission sur une carte de crédit était un peu plus élevée. Sur un achat, la différence paraissait dérisoire. Le boulanger, lui, raisonnait sur des centaines de passages en caisse. [S01](#source-S01) [S02](#source-S02) [S03](#source-S03)
+
+**Combien coûte une heure sans Internet ?** Chez ce commerçant, une partie de la réponse se cache dans les tickets de caisse des clients qui ont payé. Pour connaître le reste, il faudrait retrouver les clients qui ont pu repartir les mains vides et savoir où ils ont acheté leur pain.
+
+Nous avons cherché la trace de ces achats jusque dans les retraits aux distributeurs automatiques. La même enquête mène aux registres de vaccination de Toronto et aux ventes de logements que des juristes britanniques devaient conclure un lundi d’octobre. À chaque fois, le bilan change selon la personne qui tient les comptes et le jour où elle les arrête.
+
+[Essayer le simulateur pour un commerce, un hôpital, une banque, une administration ou la France entière](#cout-panne)
+
+## La cliente qui traverse la rue
+
+Imaginons une pause déjeuner. La caisse du café refuse la carte d’une cliente. Si elle paie en espèces, le déjeuner est vendu. Si elle repasse à la sortie du bureau régler son ardoise, le patron lui a consenti quelques heures de crédit. Si elle traverse la rue pour déjeuner en face, il a perdu une vente. Le quartier, lui, a toujours vendu un repas.
+
+Pour chiffrer la perte du café, le patron peut ressortir ses tickets des semaines précédentes, le même jour, entre midi et une heure. Supposons que le café aurait réalisé **1 000 € de ventes hors taxes**. Il en encaisse 400 pendant la coupure. Après la reprise, il parvient à sauver 450 € de commandes supplémentaires qui auraient dû passer pendant cette heure. Sur les 600 € manquants au redémarrage, il a donc récupéré les trois quarts. La perte définitive de chiffre d’affaires s’élève à 150 €. C’est un exemple fictif, distinct du cas canadien.
+
+Sur les 150 € de ventes abandonnées, le patron estime avoir économisé 60 € d’ingrédients et d’emballages. Il lui manque donc 90 € pour payer le loyer, les salaires et dégager un bénéfice. Les comptables appellent cette somme la [marge sur coûts variables](/glossaire/marge-sur-couts-variables/) perdue. Ajoutons 40 € pour remettre la connexion en service et 15 € de surcoût sur les paiements. Pour le café, la facture atteint **145 €**. [S04](#source-S04)
+
+<figure class="infographic" id="figure-01" style="width:100%;max-width:436px;margin:2.1rem auto 2.45rem;padding-bottom:.4rem">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out1t out1d" viewBox="0 0 400 282" style="display:block;width:100%;height:auto">
+<title id="out1t">Une heure à 1 000 € de ventes prévues</title>
+<desc id="out1d">400 euros encaissés sur place, 450 récupérés plus tard et 150 perdus. Les 90 euros de marge perdue et 55 euros de frais donnent un coût de 145 euros.</desc>
+<rect x="1" y="1" width="398" height="280" rx="14" stroke="var(--color-line-strong)" fill="var(--color-surface)"/>
+<g font-family="var(--font-read,system-ui,sans-serif)" stroke-linejoin="round" stroke-linecap="round" font-weight="400">
+<text x="200" y="27" text-anchor="middle" fill="var(--color-bright)" font-size="16">Une heure à 1 000 € de ventes prévues</text>
+<path d="M17 41H383" stroke="var(--color-line-strong)" stroke-width="1" fill="none"/>
+<path d="M47 61h27v4q0 12-13 12T48 65ZM75 64h3a4 4 0 0 1-4 8M45 80h34M55 56q-3-3 0-5M62 56q-3-3 0-5M69 56q-3-3 0-5" stroke="var(--color-signal)" stroke-width="1.35" fill="none"/>
+<circle cx="200" cy="65" r="13" stroke="var(--color-bright)" stroke-width="1.4" fill="none"/>
+<path d="M200 56v10l6 3M217 58l-5 1 1-5" stroke="var(--color-bright)" stroke-width="1.35" fill="none"/>
+<path d="M325 79V54h17v25M320 79h27M335 66h23m-6-6 6 6-6 6" stroke="var(--color-accent)" stroke-width="1.35" fill="none"/>
+<text x="62" y="101" text-anchor="middle" fill="var(--color-bright)" font-size="14">Sur place</text>
+<text x="200" y="101" text-anchor="middle" fill="var(--color-bright)" font-size="14">Plus tard</text>
+<text x="338" y="101" text-anchor="middle" fill="var(--color-bright)" font-size="14">Perdu</text>
+<text x="62" y="122" text-anchor="middle" fill="var(--color-signal)" font-size="16">400 €</text>
+<text x="200" y="122" text-anchor="middle" fill="var(--color-bright)" font-size="16">450 €</text>
+<text x="338" y="122" text-anchor="middle" fill="var(--color-accent)" font-size="16">150 €</text>
+<rect x="20" y="135" width="144" height="14" rx="0" fill="var(--color-signal)" opacity="0.86"/>
+<rect x="164" y="135" width="162" height="14" rx="0" fill="var(--color-muted)" opacity="0.55"/>
+<rect x="326" y="135" width="54" height="14" rx="0" fill="var(--color-accent)" opacity="0.86"/>
+<path d="M326 154v5h54v-5M353 159v8q0 7-7 7H56q-7 0-7 7v5m-4-4 4 4 4-4" stroke="var(--color-accent)" stroke-width="1.1" fill="none"/>
+<text x="20" y="207" text-anchor="start" fill="var(--color-muted)" font-size="13.4">Ventes perdues</text>
+<text x="209" y="207" text-anchor="middle" fill="var(--color-muted)" font-size="13.4">Frais évités</text>
+<text x="376" y="207" text-anchor="end" fill="var(--color-muted)" font-size="13.4">Marge perdue</text>
+<text x="52" y="228" text-anchor="middle" fill="var(--color-bright)" font-size="14">150 €</text>
+<text x="130" y="228" text-anchor="middle" fill="var(--color-bright)" font-size="14">−</text>
+<text x="209" y="228" text-anchor="middle" fill="var(--color-bright)" font-size="14">60 €</text>
+<text x="272" y="228" text-anchor="middle" fill="var(--color-bright)" font-size="14">=</text>
+<text x="334" y="228" text-anchor="middle" fill="var(--color-accent)" font-size="14">90 €</text>
+<path d="M18 238H382" stroke="var(--color-line-strong)" stroke-width="1" fill="none"/>
+<text x="200" y="263" text-anchor="middle" fill="var(--color-bright)" font-size="15">90 € de marge + 55 € de frais = 145 €</text>
+</g>
+</svg>
+<figcaption style="font-size:.86rem;line-height:1.55;margin-top:.7rem">Exemple fictif de l0g. Les largeurs représentent les parts des ventes attendues. La marge correspond aux ventes diminuées des charges variables évitées. <a href="#source-S04">S04</a></figcaption>
+</figure>
+
+Un détail de cuisine suffit à changer le résultat. Si les sandwichs étaient déjà prêts et qu’il faut les jeter, le pain et la garniture restent à la charge du café. Et si les clients revenus le soir ont occupé les dernières tables disponibles au détriment des habitués, le rattrapage est moins bon qu’il y paraît. Il faut regarder les ventes de la soirée entière.
+
+## Les billets retirés au distributeur ont-ils fini dans la caisse ?
+
+En 2022, chez un grand distributeur suisse, une panne du système de caisse a empêché les paiements électroniques pendant presque toute une journée. Les enseignes concurrentes acceptaient les cartes et les distributeurs de billets fonctionnaient. Les clients avaient le choix. [S05](#source-S05)
+
+Dans un [document de travail publié en septembre 2026 par la Banque nationale suisse](https://www.snb.ch/en/publications/research/working-papers/2026/working_paper_2026_12), les auteurs ont estimé l’activité qu’aurait connue chaque magasin et chaque automate un jour ordinaire. Ils ont ensuite comparé les écarts à l’échelle des districts. Là où il manquait l’équivalent de **100 francs suisses de paiements par carte**, les chercheurs ont trouvé environ **68 francs de retraits supplémentaires**. [S05](#source-S05)
+
+On aimerait soustraire 68 de 100 et annoncer que le magasin a perdu 32 francs. Il faudrait pour cela savoir où le porteur de la carte a dépensé l’argent retiré. Il a pu en garder une partie dans sa poche. Son voisin a pu régler toutes ses courses avec les billets qu’il avait déjà sur lui. Les deux gestes échappent aux chercheurs. La [distance jusqu’au prochain distributeur](/posts/retrait-especes-quinze-minutes-voiture-chartres-dreux/) prend ici un sens très concret. [S05](#source-S05)
+
+Pour retrouver les clients qui ont remis leur achat à plus tard, il faut s’intéresser aux journées de bonnes ventes qui suivent la panne. Lors de la panne électrique du 28 avril 2025 en Espagne, les économistes de CaixaBank ont exploité les paiements et retraits effectués avec les cartes de la banque. Ils ont comparé le lundi de la panne aux habitudes de leurs clients et, quand la comparaison s’y prêtait, aux régions épargnées. Les dépenses des ménages espagnols auraient chuté de 34 % ce lundi-là. [S06](#source-S06)
+
+Le mardi et le mercredi, les clients ont dépensé davantage que prévu. En imputant ce supplément au rattrapage, les économistes ramènent le manque à **15 % des dépenses attendues le lundi**. Un bilan arrêté à minuit aurait donc plus que doublé le montant qui restait à récupérer deux jours après. Une partie du calcul repose sur une estimation des achats en espèces. [S06](#source-S06)
+
+<figure class="infographic" id="figure-02" style="width:100%;max-width:436px;margin:2.1rem auto 2.45rem;padding-bottom:.4rem">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="out2t out2d" viewBox="0 0 400 270" style="display:block;width:100%;height:auto">
+<title id="out2t">Espagne, le rebond après la coupure</title>
+<desc id="out2d">Sur 100 euros de dépenses attendues le lundi, le manque passe de 34 à 15 euros en deux jours. Pour les seuls achats en ligne, il passe de 54 à 28 euros.</desc>
+<rect x="1" y="1" width="398" height="268" rx="14" stroke="var(--color-line-strong)" fill="var(--color-surface)"/>
+<g font-family="var(--font-read,system-ui,sans-serif)" stroke-linejoin="round" stroke-linecap="round" font-weight="400">
+<text x="200" y="27" text-anchor="middle" fill="var(--color-bright)" font-size="16">Espagne, le rebond après la coupure</text>
+<path d="M17 41H383" stroke="var(--color-line-strong)" stroke-width="1" fill="none"/>
+<text x="200" y="63" text-anchor="middle" fill="var(--color-muted)" font-size="13.8">Manque pour 100 € attendus le 28 avril 2025</text>
+<rect x="22" y="79" width="10" height="10" rx="2" fill="var(--color-accent)" opacity="0.83"/>
+<text x="39" y="89" text-anchor="start" fill="var(--color-bright)" font-size="13.5">Le jour même</text>
+<rect x="175" y="79" width="10" height="10" rx="2" fill="var(--color-signal)" opacity="0.9"/>
+<text x="192" y="89" text-anchor="start" fill="var(--color-bright)" font-size="13.5">Après deux jours</text>
+<path d="M20 116h7l4 15h17l4-11H29M35 135h1M45 135h1" stroke="var(--color-bright)" stroke-width="1.6" fill="none"/>
+<text x="62" y="130" text-anchor="start" fill="var(--color-bright)" font-size="14">Ensemble des dépenses</text>
+<rect x="22" y="142" width="187" height="10" rx="3" fill="var(--color-accent)" opacity="0.83"/>
+<text x="217" y="152" text-anchor="start" fill="var(--color-bright)" font-size="13.8">34 €</text>
+<rect x="22" y="161" width="82.5" height="10" rx="3" fill="var(--color-signal)" opacity="0.9"/>
+<text x="113" y="171" text-anchor="start" fill="var(--color-bright)" font-size="13.8">15 €</text>
+<path d="M24 205v-15h25v15M20 206h33l-3 3H23ZM34 194l7 3-4 1-1 4Z" stroke="var(--color-bright)" stroke-width="1.35" fill="none"/>
+<text x="62" y="204" text-anchor="start" fill="var(--color-bright)" font-size="14">Dont achats en ligne</text>
+<rect x="22" y="217" width="297" height="10" rx="3" fill="var(--color-accent)" opacity="0.83"/>
+<text x="327" y="227" text-anchor="start" fill="var(--color-bright)" font-size="13.8">54 €</text>
+<rect x="22" y="236" width="154" height="10" rx="3" fill="var(--color-signal)" opacity="0.9"/>
+<text x="185" y="246" text-anchor="start" fill="var(--color-bright)" font-size="13.8">28 €</text>
+</g>
+</svg>
+<figcaption style="font-size:.86rem;line-height:1.55;margin-top:.7rem">Estimations de CaixaBank Research, Espagne entière. Chaque série prend pour base les dépenses du lundi attendues dans sa catégorie. Les achats en ligne font partie du total. <a href="#source-S06">S06</a></figcaption>
+</figure>
+
+La panne suisse laissait les distributeurs de billets en état de marche. La coupure espagnole pouvait priver de courant la caisse et l’automate d’en face. Reprendre le taux de rattrapage de l’une pour calculer le coût de l’autre reviendrait à donner aux clients des solutions dont ils ne disposaient peut-être plus.
+
+## À Toronto, une injection et deux saisies
+
+Revenons au Canada. L’expertise indépendante publiée par le régulateur canadien recense plus de 12 millions de clients touchés par la panne de Rogers. Les services fixes et mobiles partageaient le même cœur de réseau. À Toronto, certains centres municipaux de vaccination ont retrouvé l’accès au registre provincial grâce à des boîtiers connectés à un autre opérateur. Ailleurs, le personnel a consigné les injections à la main, puis saisi les renseignements au retour du réseau. [S02](#source-S02) [S07](#source-S07)
+
+À la sortie du centre, le patient était vacciné. Pour la ville, il restait à mettre son dossier à jour. Si l’agent y a consacré sa matinée du lendemain, quelle tâche a-t-il laissée de côté ? S’il est resté plus tard au guichet, combien a coûté l’heure supplémentaire ? Toronto reconnaît la difficulté de reconstituer le temps mobilisé. Le montant le plus facile à retrouver dans ses comptes est l’avoir accordé par Rogers sur la facture du mois d’août. [S07](#source-S07)
+
+À Hamilton, en Ontario, le réseau hospitalier utilisait surtout les services de Bell. Les soins ont continué. Encore fallait-il pouvoir joindre les médecins de garde abonnés à Rogers. Les équipes ont pris contact avec les praticiens pour vérifier leur disponibilité. **La continuité des soins dépendait aussi du réseau choisi par chaque médecin.** [S08](#source-S08)
+
+Dans un exercice de crise publié en mai 2026, l’Union internationale des télécommunications et ses partenaires poussent la question plus loin. Combien de jours des équipes formées sur dossier électronique pourraient-elles tenir avec du papier ? Cet exercice invite à vérifier combien de dossiers les agents savent traiter à la main, puis combien ils auront le temps de reprendre. [S09](#source-S09)
+
+La remise en état peut à elle seule dominer le coût. Après le rançongiciel WannaCry de mai 2017, le ministère britannique de la Santé a estimé à 19 millions de livres la valeur des soins perdus dans le NHS anglais. Pour la seule assistance informatique **après** l’attaque, il a retenu 72 millions de livres. Le ministère précise que très peu d’établissements lui avaient communiqué leurs coûts. Son estimation porte sur plusieurs semaines de reprise après une attaque informatique. La diviser par la durée de la panne reviendrait à facturer ces semaines de travail aux seules heures d’interruption. [S15](#source-S15)
+
+## À 20 heures, tous les virements soumis sont réglés
+
+Le lundi 20 octobre 2014, une panne du système de règlement de la Banque d’Angleterre retarde les virements de gros montant. Le réseau CHAPS sert aussi à régler l’achat d’un logement. La journée de règlement, qui devait se terminer à 16 h 20, est prolongée jusqu’à 20 heures. À la clôture, la banque a réglé tous les ordres soumis à CHAPS. Les 142 759 paiements du jour totalisent 289,3 milliards de livres. [S10](#source-S10)
+
+Un acheteur peut pourtant finir la journée sans les clés de sa maison. La Law Society d’Angleterre et du pays de Galles a interrogé les juristes concernés. Dans cette enquête volontaire qui a recueilli 157 réponses, 30 % des transactions signalées ont attendu le lendemain ou davantage. Les auteurs de l’audit préviennent que l’échantillon est peu représentatif. Reste une différence décisive. Le compteur de la banque commence quand l’ordre lui parvient. Celui de l’acheteur commence le jour où il doit emménager. [S10](#source-S10)
+
+Les milliards qui passent dans le système donnent la mesure des sommes en transit. Pour trouver une dépense à la charge de la banque, il faut descendre d’une page dans le rapport. Au 20 mars 2015, la Banque d’Angleterre avait payé neuf demandes d’indemnisation pour **4 056,89 livres** au total. Ce relevé laisse hors champ les éventuels frais engagés par les banques commerciales, les professionnels et les ménages. [S10](#source-S10)
+
+Chez Barclays, lors d’une autre panne, d’origine logicielle, le 31 janvier 2025, les demandes par téléphone ont triplé par rapport au niveau habituel. Le lundi suivant, la banque dit avoir mobilisé 1 100 personnes supplémentaires pour répondre aux clients. Une partie du renfort vient des heures supplémentaires et du travail le week-end. Pour le reste, la banque a fait passer d’autres tâches au second plan. [S11](#source-S11)
+
+## Combien coûte la panne chez vous ?
+
+Pour éprouver les cinq scénarios, commencez par faire varier la part du retard qu’on peut résorber. Dans le café, si chaque commande finit par être honorée sans évincer d’autres ventes, il reste 55 € de frais. Si personne ne revient, la facture grimpe à 415 €. Dans les deux cas, le réparateur a facturé 40 €.
+
+<OutageCost lang="fr" />
+
+Les trois exemples de services suivent les opérations pendant sept jours après la reprise. À l’hôpital fictif, douze consultations sur vingt ont lieu pendant l’heure de panne et six sont rattrapées dans la semaine. **Deux patients attendent encore.** Les 300 € correspondent à 120 € de remise en service et à 180 € de vacations supplémentaires. Une consultation retardée peut avoir des conséquences que cette somme ignore.
+
+La banque de l’exemple finit par traiter les 1 500 virements en retard. Elle engage 300 € de remise en service et 560 € de frais supplémentaires, soit 860 €. À la mairie, les agents reprennent les 36 dossiers restés en attente pour 100 € de dépenses, dont 10 € de remise en service. Les montants sont des hypothèses modifiables. Chacun de ces établissements pourrait aussi rattraper une partie du retard sur le temps de travail habituel, au prix d’une attente ailleurs.
+
+## Une heure française vaut-elle 304 millions d’euros ?
+
+L’agence européenne de cybersécurité ENISA a reçu 188 signalements d’incidents télécoms pour 2024, contre 156 pour 2023. Sur la même période, le cumul des heures de service perdues par les utilisateurs a nettement diminué. Même à l’échelle d’un réseau, la fréquence des pannes et leur ampleur peuvent évoluer en sens inverse. [S12](#source-S12)
+
+Pour la France, partons de la [valeur ajoutée](/glossaire/valeur-ajoutee/). Elle mesure la production après déduction des biens et services consommés pour la réaliser. Le blé acheté par le meunier, la farine achetée par le boulanger et le pain vendu au café entreraient plusieurs fois dans le calcul si l’on additionnait les chiffres d’affaires. [S14](#source-S14)
+
+L’Insee évalue provisoirement la valeur ajoutée des branches françaises à 2 664,9 milliards d’euros en 2025, aux prix de l’année. Répartie uniformément sur 8 760 heures, elle donne **304,2 millions d’euros par heure**. Cette moyenne met au même niveau un dimanche à l’aube et un vendredi de paie. Elle inclut aussi le travail qui continue pendant une panne. [S13](#source-S13)
+
+Supposons que pendant une heure moyenne, 10 % de cette activité s’interrompe et que les entreprises et services publics en récupèrent ensuite 80 %. Sur les 30,4 millions d’euros de production nette en suspens, environ **6,08 millions d’euros de valeur ajoutée** resteraient perdus. Ces deux pourcentages servent à tester une hypothèse. Seule la base annuelle vient de l’Insee. Le calcul laisse de côté les effets en cascade, comme [l’arrêt d’une usine qui prive ses fournisseurs de commandes](/posts/apres-cyberattaque-04-jlr-empreinte-pib/).
+
+Toronto a fait l’expérience de la fragilité de ces grands chiffres. Dans la même annexe, les services municipaux aboutissent à 11,82 millions de dollars canadiens en estimant la part locale des avoirs accordés par Rogers, et à environ 28 millions en appliquant à une estimation nationale le poids économique de la région. La première méthode répartit un geste commercial entre les abonnés. La seconde transpose un modèle à un territoire. Les présenter comme une fourchette de pertes donnerait au lecteur une fausse précision. [S07](#source-S07)
+
+## Le test à faire un vendredi midi
+
+Une fois le réseau rétabli, Interac a ajouté un deuxième opérateur et une troisième liaison. Le chantier s’est achevé en juin 2023. Pour le patron d’un café qui voudrait, à son échelle, [financer une solution de secours](/posts/blackout-heures-autonomie-financement/), le plus instructif serait d’essayer d’encaisser une commande avec cette seconde connexion. Si le réseau de paiement lui-même est indisponible, la carte qui en dépend restera muette sur les deux connexions. [S03](#source-S03)
+
+Chez Angela avait une autre possibilité. Le client sortait une carte de crédit et la boulangerie payait une commission plus élevée. Au moment de chiffrer le prix de la panne, c’est aussi le relevé de ces commissions qu’il faut demander au commerçant. On y retrouve le coût des clients qu’il a gardés. [S01](#source-S01)
+
+## Méthode et limites
+
+Enquête arrêtée au 23 décembre 2026. La panne de Rogers touche des services fixes et mobiles. Les incidents de caisse, d’électricité, de logiciel et de règlement bancaire éclairent chacun un mécanisme particulier. Le simulateur reprend les calculs des exemples indépendants de l0g. Il applique la durée à un débit moyen, puis le taux de rattrapage à la seule part interrompue. Pour le commerce et la France, le solde est supposé définitif après tout rattrapage possible. Les dépenses locales sont comptées avant indemnisation éventuelle par un tiers. Une somme versée par la banque à son client est un coût pour la banque et un transfert entre eux. Ajouter les cinq résultats compterait certaines pertes plusieurs fois.
+
+## Sources
+
+<ol class="sources-list" role="list">
+<li id="source-S01">
+<span class="source-meta">S01 · Global News · Publication : 2022-07-09 · Consulté le : 2026-12-23</span>
+<a href="https://globalnews.ca/news/8978755/manitoba-businesses-and-festivals-hurt-by-rogers-outage/" target="_blank" rel="noopener noreferrer">Chez Angela face à la panne d’Interac</a>
+<details><summary>Passages et périmètre</summary><p>Reportage au Manitoba. Le commerçant de Brandon décrit les paiements en espèces, le passage au crédit et le surcoût attendu. Aucun montant de perte publié.</p></details>
+</li>
+<li id="source-S02">
+<span class="source-meta">S02 · Xona Partners · CRTC · Publication : 2024-11 · Consulté le : 2026-12-23</span>
+<a href="https://crtc.gc.ca/eng/publications/reports/xonarp2023.htm" target="_blank" rel="noopener noreferrer">Expertise indépendante de la panne de Rogers</a>
+<details><summary>Passages et périmètre</summary><p>Résumé, section 3.1. Clients affectés, réseau commun et retour progressif des services. Le calendrier du réseau ne donne pas la durée de coupure de chaque client.</p></details>
+</li>
+<li id="source-S03">
+<span class="source-meta">S03 · Interac · Publication : 2022-07-10 · Consulté le : 2026-12-23</span>
+<a href="https://www.interac.ca/en/content/news/interac-statement-on-rogers-outage/" target="_blank" rel="noopener noreferrer">Les liaisons de secours mises en place après juillet 2022</a>
+<details><summary>Passages et périmètre</summary><p>Mise à jour du 30 mai 2025. Interac décrit le second opérateur et le troisième lien, projet achevé en juin 2023.</p></details>
+</li>
+<li id="source-S04">
+<span class="source-meta">S04 · Bpifrance Création · Date de publication inconnue · Consulté le : 2026-12-23</span>
+<a href="https://bpifrance-creation.fr/taux-marge-couts-variables" target="_blank" rel="noopener noreferrer">La marge sur coûts variables</a>
+<details><summary>Passages et périmètre</summary><p>Définition et calcul du taux. Les ventes, le taux et les frais de la simulation sont des hypothèses de l0g.</p></details>
+</li>
+<li id="source-S05">
+<span class="source-meta">S05 · A. R. Mäder, C. Meyer, Y. Nacht, D. Gatica-Perez · SNB · Publication : 2026-09-16 · Consulté le : 2026-12-23</span>
+<a href="https://www.snb.ch/public/asset/en/www-snb-ch/publications/research/working-papers/2026/working_paper_2026_12/publications0_en/working_paper_2026_12.pdf" target="_blank" rel="noopener noreferrer">Les retraits d’espèces pendant une panne de caisse en Suisse</a>
+<details><summary>Passages et périmètre</summary><p>Document de travail 2026-12. Résumé et sections 3 et 4. Données de cartes et de distributeurs, estimations par district. Les dépenses effectives en espèces échappent à ces données.</p></details>
+</li>
+<li id="source-S06">
+<span class="source-meta">S06 · CaixaBank Research · Publication : 2025-06 · Consulté le : 2026-12-23</span>
+<a href="https://www.caixabankresearch.com/sites/default/files/content/file/2025/06/18/34454/im06_25_07_ee_focus_7_en_onlyweb.pdf" target="_blank" rel="noopener noreferrer">Les achats rattrapés après le 28 avril en Espagne</a>
+<details><summary>Passages et périmètre</summary><p>Pages 1 à 3 du PDF. Les auteurs combinent les cartes de la banque, le commerce en ligne et les retraits. Voir les hypothèses relatives aux espèces et les comparaisons régionales.</p></details>
+</li>
+<li id="source-S07">
+<span class="source-meta">S07 · City of Toronto · ConnectTO · Publication : 2023-09 · Consulté le : 2026-12-23</span>
+<a href="https://www.toronto.ca/legdocs/mmis/2023/ex/bgrd/backgroundfile-239381.pdf" target="_blank" rel="noopener noreferrer">Les conséquences de la panne sur les services de Toronto</a>
+<details><summary>Passages et périmètre</summary><p>Annexe 3, sections 3.1 et 3.2, pages 1 à 5. Deux méthodes d’estimation, vaccination, feux de circulation et avoir sur facture.</p></details>
+</li>
+<li id="source-S08">
+<span class="source-meta">S08 · Hamilton Health Sciences · Publication : 2022-07-08 · Consulté le : 2026-12-23</span>
+<a href="https://www.hamiltonhealthsciences.ca/share/most-hhs-systems-not-impacted-by-rogers-service-disruption/" target="_blank" rel="noopener noreferrer">Assurer les gardes pendant la panne canadienne</a>
+<details><summary>Passages et périmètre</summary><p>Communiqué du 8 juillet conservé sous la mise à jour du 9. Réseau principal et disponibilité des médecins.</p></details>
+</li>
+<li id="source-S09">
+<span class="source-meta">S09 · ITU · UNDRR · Sciences Po · Publication : 2026-05 · Consulté le : 2026-12-23</span>
+<a href="https://www.itu.int/dms_pub/itu-s/opb/rep/s-rep-wtisd-2026-pdf-e.pdf" target="_blank" rel="noopener noreferrer">Les limites du travail manuel en cas de panne prolongée</a>
+<details><summary>Passages et périmètre</summary><p>Scénario terrestre de tempête solaire, page 8 du PDF. La continuité manuelle est une hypothèse mise à l’épreuve dans un exercice prospectif.</p></details>
+</li>
+<li id="source-S10">
+<span class="source-meta">S10 · Deloitte · Bank of England · Publication : 2015-03-23 · Consulté le : 2026-12-23</span>
+<a href="https://www.bankofengland.co.uk/-/media/boe/files/report/2015/independent-review-of-rtgs-outage-on-20-october-2014.pdf" target="_blank" rel="noopener noreferrer">Les paiements et les ventes de logements du 20 octobre 2014</a>
+<details><summary>Passages et périmètre</summary><p>Sections 1.2.1 et 1.2.2, pages 6 et 7. Paiements soumis à CHAPS, enquête volontaire de la Law Society et demandes indemnisées au 20 mars 2015.</p></details>
+</li>
+<li id="source-S11">
+<span class="source-meta">S11 · Barclays UK · House of Commons Treasury Committee · Publication : 2025-02-26 · Consulté le : 2026-12-23</span>
+<a href="https://committees.parliament.uk/publications/46937/documents/242221/default/" target="_blank" rel="noopener noreferrer">La panne de janvier et le renfort des équipes de Barclays</a>
+<details><summary>Passages et périmètre</summary><p>Réponses sur l’origine logicielle et les appels, notamment la question 7. Lettre de la banque au Parlement, chiffres déclaratifs.</p></details>
+</li>
+<li id="source-S12">
+<span class="source-meta">S12 · ENISA · Publication : 2025-07-15 · Consulté le : 2026-12-23</span>
+<a href="https://www.enisa.europa.eu/publications/telecom-security-incidents-2024" target="_blank" rel="noopener noreferrer">Les interruptions de services télécoms en 2024</a>
+<details><summary>Passages et périmètre</summary><p>Synthèse publique. Déclarations des autorités nationales et évolution des heures perdues. Le périmètre dépasse le seul accès à Internet.</p></details>
+</li>
+<li id="source-S13">
+<span class="source-meta">S13 · Insee · Publication : 2026-05-29 · Consulté le : 2026-12-23</span>
+<a href="https://www.insee.fr/fr/statistiques/2830197" target="_blank" rel="noopener noreferrer">La valeur ajoutée par branche en France en 2025</a>
+<details><summary>Passages et périmètre</summary><p>Ligne Ensemble, prix courants, chiffres provisoires de 2025. La division par les heures de l’année et les taux retenus dans le simulateur relèvent de l0g.</p></details>
+</li>
+<li id="source-S14">
+<span class="source-meta">S14 · Insee · Date de publication inconnue · Consulté le : 2026-12-23</span>
+<a href="https://www.insee.fr/fr/metadonnees/definition/c2239" target="_blank" rel="noopener noreferrer">Définition de la valeur ajoutée brute</a>
+<details><summary>Passages et périmètre</summary><p>Définition B.1b mise à jour le 10 janvier 2024. Différence entre production et consommations intermédiaires.</p></details>
+</li>
+<li id="source-S15">
+<span class="source-meta">S15 · Department of Health and Social Care · Publication : 2018-10-11 · Consulté le : 2026-12-23</span>
+<a href="https://assets.publishing.service.gov.uk/government/uploads/system/uploads/attachment_data/file/747464/securing-cyber-resilience-in-health-and-care-september-2018-update.pdf" target="_blank" rel="noopener noreferrer">Le coût de WannaCry pour le NHS anglais</a>
+<details><summary>Passages et périmètre</summary><p>Page 14. Tableau Financial Cost. Le ministère explique ses hypothèses, les arrondis et la fragilité des estimations de soins et de support informatique.</p></details>
+</li>
+<li id="source-S16">
+<span class="source-meta">S16 · Chez Angela · Date de publication inconnue · Consulté le : 2026-12-23</span>
+<a href="https://www.chezangela.ca/home/contact" target="_blank" rel="noopener noreferrer">La boulangerie de Brandon, au Manitoba</a>
+<details><summary>Passages et périmètre</summary><p>Établissement et localisation. Le récit du jour de la panne vient de Global News.</p></details>
+</li>
+</ol>

@@ -1,0 +1,134 @@
+---
+import { estimateOutage, printOutage, scenarios } from '../lib/outageCost.mjs';
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const t = (fr: string, en: string) => lang === 'fr' ? fr : en;
+const contexts: Record<string, [string, string, string]> = {
+  shop: [t('Commerce', 'Shop'), t('Ventes hors taxes par heure (€)', 'Hourly sales excluding tax (€)'), t('Déduisez seulement les dépenses évitées sur les ventes perdues pour fixer le taux de marge. Comptez le surcoût des paiements de secours dans les autres frais.', 'Allow only for costs avoided on lost sales when setting the contribution margin. Include any extra payment fees under other costs.')],
+  clinic: [t('Hôpital', 'Hospital'), t('Consultations par heure', 'Appointments per hour'), t('Comptez les vacations supplémentaires. La file d’attente indique les soins restant à assurer. Le coût affiché exclut les conséquences médicales.', 'Include the cost of extra shifts. The backlog represents care still due. The estimate excludes harm to patients.')],
+  bank: [t('Banque', 'Bank'), t('Virements par heure', 'Transfers per hour'), t('Comptez chaque ordre une seule fois. Saisissez les frais de traitement supplémentaires et les indemnisations dans les autres frais. Le capital transféré reste hors du calcul.', 'Count each instruction once. Add extra processing costs and compensation under other costs. The amount transferred stays outside the calculation.')],
+  city: [t('Administration', 'Public agency'), t('Dossiers par heure', 'Cases per hour'), t('Un dossier papier qui reste à saisir est en attente. Seules les dépenses supplémentaires entrent dans la facture, même si les agents y consacrent du temps de travail habituel.', 'A paper file still awaiting entry counts as pending. The estimate includes extra spending only, even when staff use regular working hours to catch up.')],
+  france: [t('France', 'France'), '', t('Base fixe de 2 664,9 milliards d’euros de valeur ajoutée en 2025, répartis sur 8 760 heures. Les taux s’appliquent à toute l’économie, y compris les activités qui continuent hors ligne.', 'Based on €2,664.9 billion of gross value added in 2025 spread evenly across 8,760 hours. Percentages cover the whole economy, including activity that continues offline.')],
+};
+const common: Record<string, string> = {
+  minutes: t('Durée en minutes', 'Minutes offline'),
+  up: t('Activité maintenue (%)', 'Activity maintained (%)'),
+  later: t('Part rattrapée du retard (%)', 'Share of backlog cleared (%)'),
+  margin: t('Marge sur coûts variables (%)', 'Contribution margin (%)'),
+  repair: t('Remise en service (€)', 'Restoration (€)'),
+  extra: t('Autres frais supplémentaires (€)', 'Other extra costs (€)'),
+};
+const invalid = t('Vérifiez les champs signalés et les limites indiquées.', 'Check the highlighted fields against the limits below.');
+---
+<section id="cout-panne" class="outage" aria-labelledby="outage-heading" data-lang={lang}>
+  <h3 id="outage-heading">{t('Calculez le coût d’une coupure', 'Estimate the cost of an outage')}</h3>
+  <p>{t('Cinq exemples indépendants. Modifiez la durée et les hypothèses de chaque scénario. Les calculs restent dans votre navigateur.', 'Five independent examples. Change the duration and assumptions for each scenario. Calculations stay in your browser.')}</p>
+  <noscript><p>{t('Les résultats initiaux restent lisibles. Activez JavaScript pour les modifier.', 'The original results are shown. Enable JavaScript to change the inputs.')}</p></noscript>
+  {Object.entries(scenarios).map(([kind, defaults]) => {
+    const id = 'loss-' + kind;
+    const [name, rate, scope] = contexts[kind];
+    const national = kind === 'france', shop = kind === 'shop', money = national || shop;
+    const initial = estimateOutage(kind, defaults);
+    const labels: Record<string, string> = {
+      normal: t('Activité habituelle', 'Expected activity'),
+      kept: t('Maintenue sur le moment', 'Kept during outage'),
+      blocked: t('En attente à la reprise', 'Backlog at restart'),
+      recovered: t('Rattrapée ensuite', 'Recovered later'),
+      residual: national ? t('Valeur ajoutée perdue', 'Lost value added') : shop ? t('Ventes perdues', 'Lost sales') : t('Encore en attente à sept jours', 'Still pending after seven days'),
+      lostMargin: t('Marge perdue', 'Lost contribution'),
+      cost: national ? t('Perte simulée', 'Modelled loss') : shop ? t('Coût pour le commerce', 'Cost to shop') : t('Dépenses supplémentaires', 'Extra spending'),
+    };
+    return (
+      <details data-outage={kind} open={shop}>
+        <summary><span>{name}</span> <span class="amount" data-key="cost" data-money="1">{printOutage(initial.cost, lang)}</span></summary>
+        <p>{scope}</p>
+        <fieldset disabled>
+          <legend>{money ? t('Après tout rattrapage possible', 'After all possible catch-up') : t('Rattrapage dans les sept jours après la reprise', 'Catch-up within seven days of restart')}</legend>
+          <div class="controls">
+            {Object.entries(defaults).map(([key, value]) => (
+              <label>
+                {key === 'rate' ? rate : common[key]}
+                <input type="text" data-input={key} value={value} inputmode={key === 'minutes' ? 'numeric' : 'decimal'} maxlength={key === 'minutes' ? 4 : 12} required autocomplete="off" spellcheck="false" aria-describedby={id + '-limits ' + id + '-error'} />
+              </label>
+            ))}
+          </div>
+          <p id={id + '-limits'}>{t('De 1 à 1 440 minutes entières. Taux de 0 à 100 %. Autres valeurs positives ou nulles, neuf chiffres entiers au plus. Deux décimales maximum, sans séparateur de milliers.', '1 to 1,440 whole minutes. Percentages from 0 to 100. Other inputs accept up to nine digits before the decimal point, zero or above. Use at most two decimal places and no thousands separators.')}</p>
+          <button type="button">{t('Revenir à l’exemple', 'Reset example')}</button>
+        </fieldset>
+        <p class="error" hidden id={id + '-error'} role="alert">{invalid}</p>
+        <dl aria-live="polite" aria-atomic="true">
+          {Object.entries(initial).filter(([key]) => !(national && key === 'residual')).map(([key, value]) => {
+            const euro = money || key === 'cost';
+            return <div><dt>{labels[key]}</dt><dd data-key={key} data-money={euro ? '1' : '0'}>{printOutage(value, lang, euro)}</dd></div>;
+          })}
+        </dl>
+      </details>
+    );
+  })}
+  <p class="method">{t('Les frais couvrent tout l’incident. Si la durée change, ajustez-les séparément. Les volumes représentent des équivalents de travail, parfois fractionnaires. Chaque résultat est arrondi séparément au centième.', 'Costs cover the whole incident. Adjust them separately when changing duration. Workloads can include fractions of a case. Each result is rounded independently to two decimal places.')}</p>
+</section>
+<script>
+  import { estimateOutage, parseInput, printOutage } from '../lib/outageCost.mjs';
+  function bindOutage() {
+    for (const root of document.querySelectorAll<HTMLElement>('.outage [data-outage]')) {
+      const fieldset = root.querySelector('fieldset');
+      if (!fieldset?.disabled) continue;
+      const inputs = Array.from(fieldset.querySelectorAll('input'));
+      const results = root.querySelectorAll<HTMLElement>('[data-key]');
+      const error = root.querySelector<HTMLElement>('.error');
+      const lang = root.closest<HTMLElement>('.outage')?.dataset.lang === 'en' ? 'en' : 'fr';
+      if (!error) continue;
+      const update = () => {
+        const entries = inputs.map(el => {
+          const key = el.dataset.input ?? '';
+          try { parseInput(key, el.value); el.setAttribute('aria-invalid', 'false'); }
+          catch { el.setAttribute('aria-invalid', 'true'); }
+          return [key, el.value];
+        });
+        try {
+          const values = estimateOutage(root.dataset.outage, Object.fromEntries(entries));
+          for (const result of results) {
+            result.textContent = printOutage(values[result.dataset.key ?? ''], lang, result.dataset.money === '1');
+          }
+          error.hidden = true;
+        } catch {
+          for (const result of results) result.textContent = lang === 'fr' ? 'Indisponible' : 'Unavailable';
+          error.hidden = false;
+        }
+      };
+      fieldset.addEventListener('input', update);
+      fieldset.addEventListener('change', update);
+      fieldset.querySelector('button')?.addEventListener('click', () => {
+        for (const el of inputs) el.value = el.defaultValue;
+        update();
+      });
+      fieldset.disabled = false;
+      update();
+    }
+  }
+  bindOutage();
+  document.addEventListener('astro:page-load', bindOutage);
+</script>
+<style>
+  .outage{container-type:inline-size;scroll-margin-top:6rem;margin:2.2rem auto;padding:clamp(.75rem,3vw,1.35rem);border:1px solid var(--color-line-strong);border-radius:1rem;background:var(--color-surface);color:var(--color-paper);font-family:var(--font-read,system-ui,sans-serif);overflow-wrap:anywhere}
+  .outage h3{margin:0 0 .85rem;font-size:1.28rem;line-height:1.25}
+  .outage p,.outage legend{margin:.65rem 0 1rem;font-size:.94rem;line-height:1.55}
+  .outage details{border-top:1px solid var(--color-line-strong);padding:.25rem 0}
+  .outage summary{cursor:pointer;padding:.8rem 0;font-size:1rem;line-height:1.6}
+  .amount{float:right;color:var(--color-signal);font-family:var(--font-mono);font-size:.92rem;font-weight:400}
+  .outage fieldset{margin:0;border:0;padding:0;min-width:0}
+  .controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+  .controls label{display:flex;flex-direction:column;justify-content:space-between;font-size:.87rem;line-height:1.45}
+  .controls input,.outage button{box-sizing:border-box;min-width:0;min-height:44px;background:var(--color-surface-2);border:1px solid var(--color-line-strong);border-radius:.4rem;padding:.55rem .65rem;color:var(--color-paper);font:inherit}
+  .controls input{width:100%;margin-top:.35rem;font-family:var(--font-mono);font-size:1rem}
+  .controls input[aria-invalid=true]{border-color:var(--color-accent)}
+  .outage .error{color:var(--color-accent)}
+  .outage .method,.outage fieldset p{font-size:.82rem;color:var(--color-muted)}
+  .outage button{font-size:.85rem;cursor:pointer}
+  .outage :focus-visible{outline:2px solid var(--color-signal);outline-offset:3px}
+  .outage dl{margin:1rem 0;line-height:1.5;font-size:.9rem}
+  .outage dl div{display:flex;gap:.45rem;justify-content:space-between;align-items:baseline;flex-wrap:wrap;padding:.42rem 0;border-bottom:1px dotted var(--color-line-strong)}
+  .outage dd{margin:0;font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+  .outage dl div:last-child{color:var(--color-signal);border-bottom:0}
+  @container(max-width:475px){.controls{grid-template-columns:minmax(0,1fr)}.amount{display:block;float:none;margin-left:1rem}}
+</style>

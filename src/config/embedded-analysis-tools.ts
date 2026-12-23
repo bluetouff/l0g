@@ -4,6 +4,33 @@ import type { AnalysisTool } from './analysis-tools.ts';
 // can find the full assumptions and sources.
 export const embeddedAnalysisTools: AnalysisTool[] = [
   {
+    "id": "cout-panne",
+    "status": "active",
+    "category": "economics",
+    "updatedAt": "2026-12-23",
+    "placement": "article",
+    "embeddedComponent": "OutageCost",
+    "artwork": "/illustrations/news/heure-sans-internet-20261223.jpg",
+    "fr": {
+      "title": "Le coût d’une panne Internet",
+      "eyebrow": "réseaux · activité",
+      "question": "Combien reste-t-il à payer quand la connexion revient ?",
+      "description": "Modifiez la durée de la panne et la part du travail rattrapée. Cinq scénarios couvrent le commerce, l’hôpital, la banque, l’administration et la France entière.",
+      "href": "/posts/prix-heure-sans-internet/#cout-panne",
+      "articleHref": "/posts/prix-heure-sans-internet/",
+      "articleLabel": "Lire l’enquête sur les pannes Internet"
+    },
+    "en": {
+      "title": "The cost of an hour offline",
+      "eyebrow": "networks · business continuity",
+      "question": "How much does an outage cost once service returns?",
+      "description": "Change downtime and catch-up rates for a shop, a hospital, a bank, a public agency or the French economy.",
+      "href": "/en/analysis/cost-of-an-hour-offline/#cout-panne",
+      "articleHref": "/en/analysis/cost-of-an-hour-offline/",
+      "articleLabel": "Read the investigation into internet outages"
+    }
+  },
+  {
     "id": "angle-mort-gaz",
     "status": "active",
     "category": "economics",
