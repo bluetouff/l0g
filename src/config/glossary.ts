@@ -4667,7 +4667,10 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   },
   'depense-fiscale': {
     intuition: 'Le coût d’une dérogation fiscale se calcule par rapport à une règle explicite et reste distinct du rendement d’une réforme.',
-    articles: [{ label: 'Dutreil : transmission des fortunes familiales', href: '/posts/dutreil-transmission-fortunes-familiales/', kind: 'article' }],
+    articles: [
+      { label: 'Meta et les exonérations de taxe foncière à Prineville', href: '/posts/meta-zuckerberg-impots-oregon/', kind: 'article' },
+      { label: 'Dutreil : transmission des fortunes familiales', href: '/posts/dutreil-transmission-fortunes-familiales/', kind: 'article' },
+    ],
     sources: [{ label: 'PLF 2025, Voies et moyens, tome II', href: 'https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLF-2025/Voies_et_moyens_Tome_2_2025.pdf#page=35', detail: 'Norme fiscale, effets comportementaux et interactions entre mesures.', kind: 'source' }],
     related: ['equivalent-subvention', 'pacte-dutreil', 'soulte'],
   },

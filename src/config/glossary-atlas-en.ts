@@ -5226,7 +5226,10 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     ...macroSection,
     atlas: {
       intuition: 'Costing a tax concession requires an explicit benchmark; estimating a reform also requires behavioural effects.',
-      articles: [{ label: 'Dutreil: family business inheritance tax relief', href: '/en/analysis/dutreil-family-business-inheritance-tax-relief/', kind: 'article' }],
+      articles: [
+        { label: 'Meta’s property tax breaks in Prineville', href: '/en/analysis/meta-zuckerberg-oregon-tax-breaks/', kind: 'article' },
+        { label: 'Dutreil: family business inheritance tax relief', href: '/en/analysis/dutreil-family-business-inheritance-tax-relief/', kind: 'article' },
+      ],
       sources: [{ label: 'France, 2025 draft budget, revenue assessment, volume II', href: 'https://www2.assemblee-nationale.fr/static/17/Annexes-DL/PLF-2025/Voies_et_moyens_Tome_2_2025.pdf#page=35', detail: 'Tax benchmarks, behavioural effects and interactions between measures.', kind: 'source' }],
       related: ['equivalent-subvention', 'pacte-dutreil', 'soulte'],
     },
