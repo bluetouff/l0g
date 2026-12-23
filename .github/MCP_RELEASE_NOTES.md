@@ -1,10 +1,9 @@
-# Serveur MCP l0g.fr 1.24.14
+# Serveur MCP l0g.fr 1.24.15
 
-## Stabilité de la lecture des risques
+## Mise à jour de sécurité
 
-`get_risk_state` valide les réponses du journal 13F sans les allocations
-asynchrones qui pouvaient saturer la mémoire du serveur. Le schéma, les
-données renvoyées et les contrôles de fraîcheur sont conservés.
+Le serveur MCP embarque Hono 4.13.28. Cette mise à jour inclut le correctif
+de l’[avis de sécurité GHSA-fchq-xxfc-3c5m](https://github.com/advisories/GHSA-fchq-xxfc-3c5m).
 
 ## Accès
 
