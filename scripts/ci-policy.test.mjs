@@ -4,8 +4,34 @@ import { copyFile, cp, mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/p
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { checkCurrentPublication } from './check-current-publication.mjs';
 
 const sourceRoot = new URL('../', import.meta.url);
+
+test('only a confirmed replacement of canonical main stops computation early', () => {
+  const sha = 'a'.repeat(40);
+  const next = 'b'.repeat(40);
+  const env = {
+    GITHUB_ACTIONS: 'true', GITHUB_REPOSITORY: 'bluetouff/l0g', GITHUB_REF: 'refs/heads/main',
+    GITHUB_EVENT_NAME: 'push', GITHUB_SHA: sha, L0G_APPEND_BLACK_BOX_FRAME: '1',
+  };
+  const ref = (id) => `${id}\trefs/heads/main\n`;
+  for (const change of [{ GITHUB_ACTIONS: '' }, { GITHUB_REF: 'refs/pull/1/merge' },
+    { GITHUB_REPOSITORY: 'other/l0g' }, { GITHUB_EVENT_NAME: 'pull_request' }, { L0G_APPEND_BLACK_BOX_FRAME: '' }]) {
+    let reads = 0;
+    checkCurrentPublication({ ...env, ...change }, () => { reads++; return ref(next); });
+    assert.equal(reads, 0);
+  }
+  assert.doesNotThrow(() => checkCurrentPublication(env, () => ref(sha)));
+  assert.doesNotThrow(() => checkCurrentPublication(env, () => { throw new Error('read timed out'); }));
+  for (const ambiguous of ['', ref('invalid'), `${ref(sha)}${ref(next)}`, ref(next).replace('main', 'other')]) {
+    assert.doesNotThrow(() => checkCurrentPublication(env, () => ambiguous));
+  }
+  assert.throws(() => checkCurrentPublication({ ...env, GITHUB_SHA: '' }, () => ref(next)), /invalide/);
+  for (const event of ['push', 'workflow_dispatch']) {
+    assert.throws(() => checkCurrentPublication({ ...env, GITHUB_EVENT_NAME: event }, () => ref(next)), /remplace ce build/);
+  }
+});
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'l0g-ci-policy-'));
@@ -150,6 +176,8 @@ test('CI policy rejects an extra schemeless HTTPS curl operand', async t => {
 });
 
 const workflowRegressions = [
+  ['publication relying only on an advisory main checkpoint', 'publish',
+    (job) => replace(job, 'test "$GITHUB_SHA" = "$(git rev-parse refs/remotes/origin/main)"', 'true'), /confirmer la révision de main/],
   ['an unbounded PR build', 'validate-pr-build',
     (job) => replace(job, '    timeout-minutes: 30\n', ''), /validation PR doit être bornée/],
   ['a gzip timestamp in the static archive', 'build',
@@ -254,7 +282,8 @@ const packageRegressions = [
   ['all builds dropping artifact checks', 'build:verify', ' && node scripts/run-build-checks.mjs verify', '', /vérifier la sécurité des artefacts/],
   ['a second Astro invocation in the CI script', 'build:ci', 'astro build', 'astro build && astro build', /rendu Astro unique/],
   ['skipping native cache preflight', 'build:ci', 'node scripts/incremental-cache.mjs prepare && ', '', /mêmes contrôles complets/],
-  ['sealing before output validation', 'build:ci', 'npm run build:verify && node scripts/incremental-cache.mjs seal', 'node scripts/incremental-cache.mjs seal && npm run build:verify', /mêmes contrôles complets/],
+  ['sealing before output validation', 'build:ci', 'npm run build:verify && node scripts/check-current-publication.mjs && node scripts/incremental-cache.mjs seal', 'node scripts/incremental-cache.mjs seal && npm run build:verify', /mêmes contrôles complets/],
+  ['dropping the post-render main checkpoint', 'build:ci', 'astro build && node scripts/check-current-publication.mjs', 'astro build', /mêmes contrôles complets/],
   ['dropping cache integrity tests', 'build:prepare', 'npm run test:incremental-cache && ', '', /tester le repli sûr/],
 ];
 

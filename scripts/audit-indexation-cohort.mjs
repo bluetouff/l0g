@@ -3,8 +3,8 @@
 import { readFile, readdir, stat, writeFile } from 'node:fs/promises';
 import { extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fromHtml } from 'hast-util-from-html';
 import { toText } from 'hast-util-to-text';
+import { auditHtmlTree } from './audit-html-tree.mjs';
 import { glossaryRedirects } from '../src/config/glossary-redirects.mjs';
 import { legacySurfaceRedirects } from '../src/config/legacy-surface-redirects.mjs';
 import { glossaryAtlasEnBySlug, englishGlossaryRobots } from '../src/config/glossary-atlas-en.ts';
@@ -121,7 +121,7 @@ function internalRoute(raw, baseRoute) {
 }
 
 function pageMetadata(html, route) {
-  const tree = fromHtml(html);
+  const tree = auditHtmlTree(html);
   const pending = [...tree.children].reverse();
   const graphics = [];
   const links = new Set();

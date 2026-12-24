@@ -20,6 +20,11 @@ l’archive complète attestée ; le serveur ne compile pas le site.
 Les jobs de calcul ont seulement `contents: read`. Les droits d’attestation et
 d’écriture appartiennent au publisher. Une publication main en cours n’est pas
 annulée entre les deux pushes. Un SHA devenu obsolète est refusé avant publication.
+Pendant le calcul sur main, le build relit la branche avant le rendu Astro,
+après le rendu et après les contrôles du site. Si une nouvelle révision est
+confirmée, le job se termine en échec à cette étape et libère le runner. Une
+lecture distante indisponible laisse le calcul se poursuivre jusqu'au contrôle
+obligatoire du publisher. Les PR exécutent leur suite complète.
 
 ## Un seul rendu du site
 
@@ -32,6 +37,10 @@ Les pages finales voient donc déjà le nouvel historique.
 Cette écriture exige `L0G_APPEND_BLACK_BOX_FRAME=1` et les coordonnées cohérentes
 d’une publication main. Le build local habituel et les PR lisent l’historique sans
 l’augmenter. Les hashes, schémas et contrôles de chaîne existants sont conservés.
+Chaque lecture vérifie l'enchaînement des frames dans l'ordre des fichiers.
+Pendant un même processus, deux lectures de fichiers aux octets identiques
+peuvent partager la vérification de leur contenu. Une frame ajoutée ou modifiée
+est vérifiée dès la lecture suivante.
 
 ## Commandes et ajout de tests
 

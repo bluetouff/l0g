@@ -3,6 +3,8 @@ import { mkdtemp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import test from 'node:test';
+import { fromHtml } from 'hast-util-from-html';
+import { auditHtmlTree } from './audit-html-tree.mjs';
 import { glossaryAtlasEnBySlug } from '../src/config/glossary-atlas-en.ts';
 import {
   auditBuiltSite,
@@ -11,6 +13,17 @@ import {
   siteSummary,
   stringifyCsv,
 } from './audit-indexation-cohort.mjs';
+
+test('les audits lisent le même arbre HTML en document et en fragment', () => {
+  const html = '<!doctype html><title>A &amp; B</title><noscript><meta name="robots" content="noindex"></noscript>'
+    + '<main><table><tr><td>l0g</table><template><a href="/en/">EN</a></template>'
+    + '<svg viewBox="0 0 1 1"><title>Énergie</title><a href="/series/"></a></svg></main>';
+  for (const fragment of [false, true]) {
+    const reference = fromHtml(html, { fragment });
+    const withoutPositions = JSON.parse(JSON.stringify(reference, (key, value) => key === 'position' ? undefined : value));
+    assert.deepEqual(auditHtmlTree(html, { fragment }), withoutPositions);
+  }
+});
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'l0g-indexation-'));

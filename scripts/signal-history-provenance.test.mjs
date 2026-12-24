@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import { mkdir, mkdtemp, readFile, readdir, rename, rm, symlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import test from 'node:test';
+import { loadBlackBoxArchive } from '../src/lib/black-box-archive.ts';
 
 const historyRelative = `.cache/signal-history-provenance-${process.pid}.ndjson`;
 const metaRelative = `.cache/signal-history-provenance-${process.pid}.meta.json`;
@@ -19,6 +20,39 @@ function stableStringify(value) {
   if (Array.isArray(value)) return `[${value.map(stableStringify).join(',')}]`;
   return `{${Object.keys(value).sort().map((key) => `${JSON.stringify(key)}:${stableStringify(value[key])}`).join(',')}}`;
 }
+
+test('chaque lecture reprend les octets et la chaîne présents, y compris après un ajout', async (t) => {
+  const root = await mkdtemp(resolve(tmpdir(), 'l0g-archive-read-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const directory = resolve(root, 'frames');
+  await mkdir(directory);
+  const makeFrame = (frameId, previousFrameHash) => {
+    const core = { schemaVersion: '2', frameId, previousFrameHash, contemporaryHashes: [{ path: '/agents.json' }] };
+    return { ...core, frameHash: createHash('sha256').update(stableStringify(core)).digest('hex') };
+  };
+  const first = makeFrame('one', null);
+  const second = makeFrame('two', first.frameHash);
+  const path = resolve(directory, '01.json');
+  const nextPath = resolve(directory, '02.json');
+  const read = () => loadBlackBoxArchive(root).frames;
+  await writeFile(path, JSON.stringify(first));
+  read()[0].contemporaryHashes[0].path = 'modified by caller';
+  assert.deepEqual(read(), [first]);
+  await writeFile(nextPath, JSON.stringify(second));
+  assert.deepEqual(read(), [first, second]);
+  await writeFile(path, JSON.stringify({ ...first, frameId: 'new' }));
+  assert.throws(read, /empreinte altérée/);
+  await writeFile(path, JSON.stringify(first));
+  assert.deepEqual(read(), [first, second]);
+  await rename(path, resolve(root, 'original'));
+  assert.throws(read, /chaîne rompue/);
+  await symlink(resolve(root, 'original'), path);
+  assert.throws(read, { code: 'ELOOP' });
+  await rm(path);
+  await rename(resolve(root, 'original'), path);
+  await writeFile(nextPath, JSON.stringify(makeFrame('one', first.frameHash)));
+  assert.throws(read, /frameId dupliqué/);
+});
 
 function surfaceAt(directory, timestamp) {
   const moduleUrl = new URL('../src/lib/signal-history.ts', import.meta.url).href;

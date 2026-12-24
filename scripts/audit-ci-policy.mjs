@@ -95,6 +95,18 @@ requireCondition(
   'l’archive doit rester déterministe, contrôlée par SHA-256 et échouer en cas d’erreur du flux tar',
 );
 const validatePr = job('validate-pr-build');
+const finalMainCheck = [
+  '      - name: Require the current main commit before publication',
+  '        run: |',
+  '          test "$GITHUB_REF" = "refs/heads/main"',
+  '          git fetch --no-tags origin main:refs/remotes/origin/main',
+  '          test "$GITHUB_SHA" = "$(git rev-parse refs/remotes/origin/main)"',
+].join('\n');
+const finalMainPosition = publicationJob.indexOf(finalMainCheck + '\n');
+requireCondition(
+  finalMainPosition >= 0 && finalMainPosition < publicationJob.indexOf('uses: actions/download-artifact@'),
+  'le publisher doit confirmer la révision de main avant de consommer et attester les artefacts',
+);
 requireCondition(
   rootPackage.scripts?.['build:preflight'] === 'node scripts/run-build-checks.mjs preflight'
     && [buildJob, validatePr].every(body => /^          npm run build:preflight$/mu.test(body))
@@ -208,7 +220,7 @@ requireCondition(
 );
 requireCondition(
   rootPackage.scripts?.build === 'npm run build:prepare && node scripts/incremental-cache.mjs prepare && astro build && npm run test:inline-svg && npm run build:verify && node scripts/incremental-cache.mjs seal'
-    && rootPackage.scripts?.['build:ci'] === 'npm run prebuild && npm run build:prepare && node scripts/incremental-cache.mjs prepare && astro build && npm run test:inline-svg:rendered && npm run build:verify && node scripts/incremental-cache.mjs seal'
+    && rootPackage.scripts?.['build:ci'] === 'npm run prebuild && npm run build:prepare && node scripts/check-current-publication.mjs && node scripts/incremental-cache.mjs prepare && astro build && node scripts/check-current-publication.mjs && npm run test:inline-svg:rendered && npm run build:verify && node scripts/check-current-publication.mjs && node scripts/incremental-cache.mjs seal'
     && rootPackage.scripts?.['test:inline-svg'] === 'node scripts/run-svg-tests.mjs'
     && rootPackage.scripts?.['test:inline-svg:source'] === 'node scripts/run-svg-tests.mjs --group source'
     && rootPackage.scripts?.['test:inline-svg:rendered'] === 'node scripts/run-svg-tests.mjs --group rendered',

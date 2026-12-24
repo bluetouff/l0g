@@ -1,6 +1,6 @@
 import { closeSync, constants, existsSync, fstatSync, openSync, readFileSync, readdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { hasValidFrameContent, publicArchiveFrame } from './black-box-frame.mjs';
+import { hasValidFrameContent, publicArchiveFrame, sha256 } from './black-box-frame.mjs';
 
 export type ArchiveHash = {
   path: string;
@@ -32,12 +32,15 @@ const DEFAULT_ARCHIVE_DIR = process.env.L0G_BLACK_BOX_ARCHIVE_DIR
   ? resolve(process.env.L0G_BLACK_BOX_ARCHIVE_DIR)
   : resolve(process.cwd(), '.black-box-archive');
 
-function assertFrame(frame: ArchiveFrame, previous: ArchiveFrame | null, file: string) {
+// A digest is computed from the bytes actually read, never from a frame's
+// declared hash. Only the previous successful scan is retained in this process.
+// null means the verified frame was already public.
+let verifiedProjections = new Map<string, string | null>();
+
+function assertFrameContent(frame: ArchiveFrame, file: string) {
   if (frame.schemaVersion !== '2') throw new Error(`Black Box: schemaVersion invalide dans ${file}`);
   if (!/^[a-f0-9]{64}$/.test(frame.frameHash)) throw new Error(`Black Box: frameHash invalide dans ${file}`);
   if (!hasValidFrameContent(frame)) throw new Error(`Black Box: empreinte altérée dans ${file}`);
-  const expectedPrevious = previous?.frameHash ?? null;
-  if (frame.previousFrameHash !== expectedPrevious) throw new Error(`Black Box: chaîne rompue dans ${file}`);
   if (!Array.isArray(frame.contemporaryHashes) || !frame.contemporaryHashes.length) {
     throw new Error(`Black Box: hashes contemporains absents dans ${file}`);
   }
@@ -48,7 +51,7 @@ function readFrameNoFollow(path: string, file: string) {
   try {
     const stat = fstatSync(descriptor);
     if (!stat.isFile() || stat.size > 5_000_000) throw new Error(`Black Box: fichier archive refusé ${file}`);
-    return readFileSync(descriptor, 'utf8');
+    return readFileSync(descriptor);
   } finally {
     closeSync(descriptor);
   }
@@ -59,12 +62,25 @@ export function loadBlackBoxArchive(directory = DEFAULT_ARCHIVE_DIR) {
   if (!existsSync(framesDirectory)) return { directory, available: false, frames: [] as ArchiveFrame[] };
   const files = readdirSync(framesDirectory).filter((file) => file.endsWith('.json')).sort();
   const frames: ArchiveFrame[] = [];
+  const ids = new Set<string>();
+  const projections = new Map<string, string | null>();
   for (const file of files) {
-    const path = resolve(framesDirectory, file);
-    const frame = JSON.parse(readFrameNoFollow(path, file)) as ArchiveFrame;
-    assertFrame(frame, frames.at(-1) ?? null, file);
-    if (frames.some((item) => item.frameId === frame.frameId)) throw new Error(`Black Box: frameId dupliqué ${frame.frameId}`);
-    frames.push(publicArchiveFrame(frame) as ArchiveFrame);
+    const bytes = readFrameNoFollow(resolve(framesDirectory, file), file);
+    const digest = sha256(bytes);
+    let projection = verifiedProjections.get(digest);
+    let frame = JSON.parse(projection ?? bytes.toString('utf8')) as ArchiveFrame;
+    if (projection === undefined) {
+      assertFrameContent(frame, file);
+      const clean = publicArchiveFrame(frame) as ArchiveFrame;
+      projection = clean === frame ? null : JSON.stringify(clean);
+      frame = clean;
+    }
+    if (frame.previousFrameHash !== (frames.at(-1)?.frameHash ?? null)) throw new Error(`Black Box: chaîne rompue dans ${file}`);
+    if (ids.has(frame.frameId)) throw new Error(`Black Box: frameId dupliqué ${frame.frameId}`);
+    ids.add(frame.frameId);
+    frames.push(frame);
+    projections.set(digest, projection);
   }
+  verifiedProjections = projections;
   return { directory, available: true, frames };
 }

@@ -2,8 +2,8 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join, relative, resolve } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import * as yaml from 'js-yaml';
-import { fromHtml } from 'hast-util-from-html';
 import { toText } from 'hast-util-to-text';
+import { auditHtmlTree } from '../audit-html-tree.mjs';
 import { auditBuiltSite } from '../audit-indexation-cohort.mjs';
 import { scanHtmlElements } from '../../src/lib/html-utils.ts';
 import { ROOT, VERSION, digest } from './storage.mjs';
@@ -20,7 +20,7 @@ export function inspectHtml(html, url) {
   const alternates = headElements.filter(e => e.name === 'link' && e.attributes.has('hreflang')).map(e => ({ language: e.attributes.get('hreflang'), url: e.attributes.get('href') }));
   const h1 = elements.filter(e => e.name === 'h1').length;
   const mainMatch = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
-  const mainText = mainMatch ? toText(fromHtml(mainMatch[1], { fragment: true })).trim() : '';
+  const mainText = mainMatch ? toText(auditHtmlTree(mainMatch[1], { fragment: true })).trim() : '';
   const jsonLd = [];
   let invalidJsonLd = false;
   for (const e of elements.filter(e => e.name === 'script' && e.attributes.get('type') === 'application/ld+json')) {
