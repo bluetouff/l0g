@@ -1651,7 +1651,7 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
     related: ['conflit-d-interets'],
   },
   'conflit-d-interets': {
-    articles: [{ label: 'Jensen Huang sous serment, Megaspeed dans l’acte d’accusation', href: '/posts/nvidia-huang-senat-megaspeed/', kind: 'article' }, { label: 'Nvidia et les assurances de la Maison-Blanche', href: '/posts/nvidia-huang-congres-trump-lutnick/', kind: 'article' }],
+    articles: [{"label": "Trump veut offrir aux États-Unis un bien qu’ils possèdent déjà", "href": "/posts/trump-croix-rouge-washington/", "kind": "article"}, { label: 'Jensen Huang sous serment, Megaspeed dans l’acte d’accusation', href: '/posts/nvidia-huang-senat-megaspeed/', kind: 'article' }, { label: 'Nvidia et les assurances de la Maison-Blanche', href: '/posts/nvidia-huang-congres-trump-lutnick/', kind: 'article' }],
     sources: [{ label: 'Code des États-Unis, 18 USC § 208', href: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title18/html/USCODE-2024-title18-partI-chap11-sec208.htm', kind: 'source' }],
     related: ['controle-export', '13f'],
   },

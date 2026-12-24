@@ -475,7 +475,7 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/analysis/nvidia-huang-congress-trump-lutnick/',
     ...usRegulationSection, robots: 'noindex,follow',
     atlas: {
-      articles: [{ label: 'Jensen Huang under oath, Megaspeed in the indictment', href: '/en/analysis/nvidia-huang-senate-megaspeed/', kind: 'article' }, { label: 'Nvidia and the White House assurances', href: '/en/analysis/nvidia-huang-congress-trump-lutnick/', kind: 'article' }],
+      articles: [{"label": "Trump wants to give the US a building it already owns", "href": "/en/analysis/trump-red-cross-washington/", "kind": "article"}, { label: 'Jensen Huang under oath, Megaspeed in the indictment', href: '/en/analysis/nvidia-huang-senate-megaspeed/', kind: 'article' }, { label: 'Nvidia and the White House assurances', href: '/en/analysis/nvidia-huang-congress-trump-lutnick/', kind: 'article' }],
       sources: [{ label: 'United States Code, 18 USC § 208', href: 'https://www.govinfo.gov/content/pkg/USCODE-2024-title18/html/USCODE-2024-title18-partI-chap11-sec208.htm', kind: 'source' }],
       related: ['controle-export'],
     },
