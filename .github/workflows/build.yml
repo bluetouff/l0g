@@ -46,7 +46,13 @@ concurrency:
 jobs:
   svg-source:
     name: SVG source (${{ matrix.shard }})
+    defaults:
+      run:
+        shell: python3 -I scripts/watch-publication.py {0}
+    env:
+      L0G_RUN_READ_TOKEN: ${{ github.ref == 'refs/heads/main' && github.token || '' }}
     permissions:
+      actions: read
       contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -160,11 +166,17 @@ jobs:
         run: test "$BUILD_RESULT" = success && test "$SVG_RESULT" = success
 
   build:
+    defaults:
+      run:
+        shell: python3 -I scripts/watch-publication.py {0}
+    env:
+      L0G_RUN_READ_TOKEN: ${{ github.token }}
     outputs:
       artifact-id: ${{ steps.release_artifact.outputs.artifact-id }}
       build-attempt: ${{ steps.release_coordinates.outputs.build-attempt }}
     if: github.event_name != 'pull_request'
     permissions:
+      actions: read
       contents: read
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -283,6 +295,8 @@ jobs:
       - name: Package deterministic static release
         env:
           SOURCE_DATE_EPOCH: ${{ env.L0G_SOURCE_DATE_EPOCH }}
+          ENABLE_STATIC_DELTA: ${{ vars.L0G_STATIC_DELTA_ENABLED }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
           mkdir -p release
@@ -295,8 +309,22 @@ jobs:
             echo "L0G_RELEASE_RUN_ATTEMPT=${GITHUB_RUN_ATTEMPT}"
           } > release/source.env
           install -m 0644 release/source.env dist/source.env
+          pointer="$RUNNER_TEMP/checkpoint.tag"
+          # Full releases remain usable during reader rollouts and recovery.
+          if test "$ENABLE_STATIC_DELTA" = '1'; then
+            git fetch --depth=1 --no-tags --filter=blob:none origin refs/heads/built
+            if test -n "$(git ls-tree FETCH_HEAD -- checkpoint.tag)"; then
+              git show FETCH_HEAD:checkpoint.tag > "$pointer"
+            fi
+          fi
+          tag="static-${GITHUB_SHA}-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          python3 -I deploy/l0g-static-release.py prepare dist release "$tag" "$SOURCE_DATE_EPOCH" "$pointer" "$RUNNER_TEMP" "$GITHUB_REPOSITORY"
+          members=(.)
+          if test -f release/members.nul; then
+            members=(--no-recursion --null -T "$PWD/release/members.nul")
+          fi
           tar --sort=name --mtime="@${SOURCE_DATE_EPOCH}" --owner=0 --group=0 --numeric-owner \
-            --pax-option=delete=atime,delete=ctime -C dist -cf - . \
+            --hard-dereference --pax-option=delete=atime,delete=ctime -C dist -cf - "${members[@]}" \
             | gzip -n -3 > release/l0g-site.tar.gz
           (cd release && sha256sum l0g-site.tar.gz > l0g-site.tar.gz.sha256)
 
@@ -357,6 +385,7 @@ jobs:
             /src/lib/black-box-frame.mjs
             /src/lib/public-operations.mjs
             /scripts/publish-static-assets.mjs
+            /deploy/l0g-static-release.py
 
       - uses: actions/checkout@93cb6efe18208431cddfb8368fd83d5badbf9bfd # v5
         with:
@@ -386,12 +415,13 @@ jobs:
           L0G_CI_BUILD_ATTEMPT: ${{ needs.build.outputs.build-attempt }}
         run: node scripts/stage-ci-release.mjs restore --input ci-release --archive .black-box-archive --release release --dist dist
 
-      - name: Attest the complete static release and Agent Surface manifests
+      - name: Attest the static payload, complete file inventory and Agent Surface manifests
         id: attest_static
         uses: actions/attest-build-provenance@0f67c3f4856b2e3261c31976d6725780e5e4c373 # v4.1.1
         with:
           subject-path: |
             release/l0g-site.tar.gz
+            release/site-manifest.json.gz
             dist/agents.json
             dist/openapi.json
             dist/api/v1/integrity.json

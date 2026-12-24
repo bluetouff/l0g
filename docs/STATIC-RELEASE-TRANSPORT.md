@@ -1,9 +1,8 @@
 # Transport de la release statique par GitHub Releases
 
-Le transfert des quelque 248 Mo d'archive par `git push` est remplacé par un upload
-d'assets GitHub Releases. Git conserve uniquement `source.env`, le checksum,
-le bundle d'attestation et `transport.env`. Il ne transporte plus l'archive ni ses
-fragments. La taille effectivement envoyée à Git est journalisée par le publisher.
+GitHub Releases distribue le paquet, sa somme SHA-256, le manifeste complet
+`site-manifest.json.gz` et le bundle Sigstore. La branche `built` transmet les
+métadonnées nécessaires au lecteur. Le publisher journalise le volume du paquet.
 
 ## Séquence et sécurité
 
@@ -26,28 +25,32 @@ GitHub canonique depuis les coordonnées contrôlées, télécharge avec bornes 
 durée et de taille, vérifie SHA-256 et Sigstore avant même de lister l'archive,
 puis applique les protections d'extraction et le contrôle des coordonnées internes.
 Les références distantes sont relues avant la bascule atomique. Un échec conserve
-le symlink courant et les marqueurs. Aucun token permanent ni nouvelle permission
-n'est ajouté au serveur ; les permissions du job CI restent inchangées.
+le site actif en place si la reconstruction ou la vérification échoue.
 
-## Activation en deux temps
+## Mise en service du différentiel
 
-1. Installer le worker compatible depuis les fichiers relus et testés, avec
-   `sudo deploy/activate-worker.sh`. Ce script conserve une sauvegarde datée,
-   installe atomiquement, vérifie le service et restaure worker, unités, symlink
-   et marqueurs si la vérification échoue. Le worker accepte toujours les formats
-   historiques, ce qui permet cette installation avant la bascule du workflow.
-2. Vérifier le SHA-256 installé et le timer, puis fusionner la migration CI.
-3. Contrôler la première release statique : digests des assets, quatre fichiers
-   seulement dans `built`, succès du pipeline et révision effectivement servie.
+1. Publier le workflow en mode complet. Tant que la variable de dépôt GitHub
+   Actions `L0G_STATIC_DELTA_ENABLED` est absente ou vaut `0`, chaque
+   publication crée un point de reprise complet compatible avec le lecteur précédent.
+2. Installer le lecteur et son module Python 3.9 ou ultérieur. Lors d’une mise à
+   niveau, comparer au préalable le lecteur installé à la version du dépôt et
+   conserver les adaptations locales. Vérifier les empreintes installées et le timer.
+3. Régler `L0G_STATIC_DELTA_ENABLED` à `1`. À la publication suivante, vérifier
+   le mode annoncé par le build, le volume des assets et le commit effectivement
+   servi. Remettre la variable à `0` permet au prochain build de créer un point
+   de reprise complet.
 
-Ne pas fusionner la bascule CI tant que le worker compatible n'est pas installé.
-Si `sudo -n` refuse l'installation, l'administrateur exécute la commande dans son
-terminal ; aucun mot de passe ne doit être transmis à l'assistant.
+Le build vérifie l’attestation de l’inventaire de référence avant de l’utiliser.
+Il crée un nouveau point de reprise après sept jours, si plus de la moitié des
+octets ont changé ou si la référence est indisponible. Le serveur lit chaque
+fichier réutilisé dans la version active et contrôle son empreinte en le copiant.
+S’il manque des données, il les récupère dans l’archive complète attestée.
+Les fichiers absents du nouvel inventaire disparaissent à la bascule.
 
 ## Validation
 
 `npm run test:ci-policy` teste notamment la fermeture des dépendances du checkout
-minimal du publisher. `npm run test:deploy` couvre les trois transports, la
+minimal du publisher. `npm run test:deploy` couvre les transports historiques et le différentiel, la
 préservation de la release courante et les refus de téléchargement absent, vide,
 trop grand, altéré ou ambigu, de marqueur malformé et de signature incorrecte.
 Les tests du publisher couvrent publication, reprise de draft, idempotence,

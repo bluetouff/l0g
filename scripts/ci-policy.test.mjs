@@ -176,6 +176,12 @@ test('CI policy rejects an extra schemeless HTTPS curl operand', async t => {
 });
 
 const workflowRegressions = [
+  ['a superseded SVG partition left running', 'svg-source',
+    job => replace(job, 'shell: python3 -I scripts/watch-publication.py {0}', 'shell: bash'), /surveillance en lecture seule/],
+  ['a delta sent before reader activation', 'build',
+    job => replace(job, 'if test "$ENABLE_STATIC_DELTA" = \'1\'; then', 'if true; then'), /transport différentiel doit attester/],
+  ['an unsigned static inventory', 'publish',
+    job => replace(job, '            release/site-manifest.json.gz\n', ''), /transport différentiel doit attester/],
   ['publication relying only on an advisory main checkpoint', 'publish',
     (job) => replace(job, 'test "$GITHUB_SHA" = "$(git rev-parse refs/remotes/origin/main)"', 'true'), /confirmer la révision de main/],
   ['an unbounded PR build', 'validate-pr-build',

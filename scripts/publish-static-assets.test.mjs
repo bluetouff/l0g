@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import { gzipSync } from 'node:zlib';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -19,6 +20,11 @@ function fixture(t) {
   fs.writeFileSync(path.join(directory, 'l0g-site.tar.gz.sha256'), `${digest(archive).slice(7)}  l0g-site.tar.gz\n`);
   fs.writeFileSync(path.join(directory, 'l0g-site.tar.gz.sigstore.jsonl'), 'attestation fixture\n');
   fs.writeFileSync(path.join(directory, 'source.env'), `L0G_RELEASE_SCHEMA=1\nL0G_RELEASE_REPOSITORY=${env.GITHUB_REPOSITORY}\nL0G_RELEASE_SOURCE_REF=${env.GITHUB_REF}\nL0G_RELEASE_SOURCE_SHA=${env.GITHUB_SHA}\nL0G_RELEASE_RUN_ID=123\nL0G_RELEASE_RUN_ATTEMPT=1\n`);
+  const sourceBytes = fs.readFileSync(path.join(directory, 'source.env'));
+  fs.writeFileSync(path.join(directory, 'site-manifest.json.gz'), gzipSync(JSON.stringify({
+    version: 1, tag, checkpoint: tag, epoch: 1,
+    files: { 'source.env': [sourceBytes.length, digest(sourceBytes).slice(7)], 'index.html': [0, digest('').slice(7)] },
+  })));
   let release = null;
   const remote = new Map(), calls = [];
   const run = args => {
@@ -57,7 +63,7 @@ test('Releases carry the archive; Git receives only small metadata and no arbitr
   const f = fixture(t); const result = publishStaticAssets(f.directory, f.output, f.env, f.run);
   assert.equal(result.tag, f.tag); assert.equal(f.release.draft, false);
   assert.equal(result.archiveBytes, 2 * 1024 * 1024); assert.ok(result.gitBytes < 4096);
-  assert.deepEqual(fs.readdirSync(f.output).sort(), ['l0g-site.tar.gz.sha256', 'l0g-site.tar.gz.sigstore.jsonl', 'source.env', 'transport.env']);
+  assert.deepEqual(fs.readdirSync(f.output).sort(), ['checkpoint.tag', 'l0g-site.tar.gz.sha256', 'l0g-site.tar.gz.sigstore.jsonl', 'site-manifest.json.gz', 'source.env', 'transport.env']);
   assert.equal(fs.readFileSync(path.join(f.output, 'transport.env'), 'utf8'), 'L0G_STATIC_TRANSPORT=github-release-v1\n');
   assert.ok(f.calls.some(a => a[1] === 'upload'));
 });
@@ -77,7 +83,7 @@ test('an interrupted draft resumes only missing uploads', t => {
   f.release = { tag_name: f.tag, target_commitish: f.env.GITHUB_SHA, draft: true, prerelease: true };
   f.remote.set('l0g-site.tar.gz', fs.readFileSync(path.join(f.directory, 'l0g-site.tar.gz')));
   publishStaticAssets(f.directory, f.output, f.env, f.run);
-  assert.equal(f.calls.find(a => a[1] === 'upload').slice(3, -2).length, 2);
+  assert.equal(f.calls.find(a => a[1] === 'upload').slice(3, -2).length, 3);
 });
 
 test('foreign coordinates, invalid files and checksums are rejected before network or output', t => {

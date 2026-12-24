@@ -86,6 +86,16 @@ requireCondition(
   build.includes('mcp-server/package-lock.json'),
   'le cache npm doit couvrir le lockfile MCP',
 );
+requireCondition([buildJob, sourceJob].every(body => body.includes('shell: python3 -I scripts/watch-publication.py {0}') && body.includes('actions: read'))
+  && !publicationJob.includes('watch-publication.py') && !build.includes('actions: write'),
+  'la surveillance en lecture seule doit couvrir les calculs et préserver la publication atomique');
+requireCondition(publicationJob.includes('/deploy/l0g-static-release.py')
+  && publicationJob.includes('            release/site-manifest.json.gz\n')
+  && buildJob.includes('python3 -I deploy/l0g-static-release.py prepare')
+  && buildJob.includes('ENABLE_STATIC_DELTA: ${{ vars.L0G_STATIC_DELTA_ENABLED }}')
+  && buildJob.includes('if test "$ENABLE_STATIC_DELTA" = \'1\'; then\n            git fetch --depth=1 --no-tags --filter=blob:none origin refs/heads/built')
+  && buildJob.includes('members=(--no-recursion --null -T "$PWD/release/members.nul")'),
+  'le transport différentiel doit attester le manifeste et limiter le paquet aux fichiers sélectionnés');
 const packaging = buildJob.match(/^      - name: Package deterministic static release\n([\s\S]*?)(?=^      - name:)/mu)?.[1] ?? '';
 requireCondition(
   packaging.includes('set -o pipefail')

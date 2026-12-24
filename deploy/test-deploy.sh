@@ -255,7 +255,9 @@ done
 [ "$workflow" = bluetouff/l0g/.github/workflows/build.yml ]
 [ "$source_ref" = refs/heads/main ]
 [ "$(sed -n 's/^source=//p' "$bundle")" = "$source_digest" ]
-[ "$(sed -n 's/^digest=//p' "$bundle")" = "$(sha256sum "$archive" | awk '{print $1}')" ] || {
+field=digest
+if [ "${archive##*/}" = site-manifest.json.gz ]; then field=inventory; fi
+[ "$(sed -n "s/^${field}=//p" "$bundle")" = "$(sha256sum "$archive" | awk '{print $1}')" ] || {
   echo 'signature fixture invalid' >&2; exit 1;
 }
 SH
@@ -427,6 +429,61 @@ for failure in missing corrupt empty oversized marker marker-extra marker-url am
   if [ "$failure" = invalid-signature ]; then grep -Fq 'signature fixture invalid' "${TMP}/release-negative.log"; fi
 done
 unset L0G_TEST_DOWNLOAD_MODE
+# Exercise the new transport through the same worker, Git refs and atomic symlink.
+publish_artifact delta false true release
+printf 'L0G_STATIC_TRANSPORT=github-release-delta-v1\n' >"${BUILT}/transport.env"
+python3 -I -B - "$ROOT" "$TMP" "$SOURCE_SHA" <<'PY'
+import importlib.util
+import pathlib
+import sys
+import tarfile
+root, tmp = map(pathlib.Path, sys.argv[1:3])
+spec = importlib.util.spec_from_file_location("release", root / "deploy/l0g-static-release.py")
+module = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(module)
+previous = tmp / "www/current"
+source = tmp / "site"
+# The unchanged home is large enough that an article qualifies for a delta.
+(source / "index.html").write_bytes((previous / "index.html").read_bytes())
+(source / "new.html").write_text("new")
+base = tmp / "base-fixture"
+base.mkdir()
+old_tag = "static-" + "0" * 40 + "-1-1"
+tag = "static-" + sys.argv[3] + "-1-1"
+module.prepare(previous.resolve(), base, old_tag, 1)
+module.prepare(source, tmp / "built", tag, 2, module.load_manifest(base / module.MANIFEST, old_tag))
+members = (tmp / "built/members.nul").read_bytes().split(b"\0")[:-1]
+(tmp / "built/members.nul").unlink()
+with tarfile.open(tmp / "release-assets" / module.ARCHIVE, "w:gz") as archive:
+    for name in members:
+        archive.add(source / name.decode(), arcname=name.decode())
+PY
+(cd "${TMP}/release-assets" && sha256sum l0g-site.tar.gz) >"${BUILT}/l0g-site.tar.gz.sha256"
+{
+  printf 'digest=%s\n' "$(cut -d' ' -f1 "${BUILT}/l0g-site.tar.gz.sha256")"
+  printf 'inventory=%s\n' "$(sha256sum "${BUILT}/site-manifest.json.gz" | cut -d' ' -f1)"
+  printf 'source=%s\n' "$SOURCE_SHA"
+} >"${BUILT}/l0g-site.tar.gz.sigstore.jsonl"
+git -C "$BUILT" add -A
+git -C "$BUILT" commit -qm delta
+git -C "$BUILT" push -q origin built
+L0G_DEPLOY_REPO="file://${REMOTE}" L0G_DEPLOY_BASE="$BASE" L0G_DEPLOY_GH_BIN="$FAKE_GH" \
+  PATH="${TMP}/bin:${PATH}" bash "${ROOT}/deploy/deploy.sh"
+cmp "${BASE}/current/index.html" "${RELEASE_CURRENT}/index.html"
+[ "$(cat "${BASE}/current/new.html")" = new ]
+[ ! -e "${RELEASE_CURRENT}/new.html" ]
+DELTA_CURRENT="$(readlink "${BASE}/current")"
+printf 'altered' >>"${BUILT}/site-manifest.json.gz"
+git -C "$BUILT" add site-manifest.json.gz
+git -C "$BUILT" commit -qm invalid-inventory
+git -C "$BUILT" push -q origin built
+if L0G_DEPLOY_REPO="file://${REMOTE}" L0G_DEPLOY_BASE="$BASE" L0G_DEPLOY_GH_BIN="$FAKE_GH" \
+   PATH="${TMP}/bin:${PATH}" bash "${ROOT}/deploy/deploy.sh" >"${TMP}/delta-negative.log" 2>&1; then
+  echo 'Invalid inventory activated' >&2; exit 1
+fi
+grep -Fq 'signature fixture invalid' "${TMP}/delta-negative.log"
+[ "$(readlink "${BASE}/current")" = "$DELTA_CURRENT" ]
+python3 -I -B "${ROOT}/deploy/test-static-delta.py"
 node --test "${ROOT}/scripts/static-transport.test.mjs" "${ROOT}/scripts/publish-static-assets.test.mjs"
 
-printf '{"ok":true,"legacyActivation":true,"chunkActivation":true,"releaseActivation":true,"invalidTransportsRefused":26,"rollbackCompatibility":true}\n'
+printf '{"ok":true,"legacyActivation":true,"chunkActivation":true,"releaseActivation":true,"deltaActivation":true,"invalidTransportsRefused":26,"rollbackCompatibility":true}\n'

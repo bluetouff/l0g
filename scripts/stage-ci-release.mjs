@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const RELEASE_FILES = ['source.env', 'l0g-site.tar.gz', 'l0g-site.tar.gz.sha256'];
+const RELEASE_FILES = ['source.env', 'site-manifest.json.gz', 'l0g-site.tar.gz', 'l0g-site.tar.gz.sha256'];
 const MANIFESTS = ['agents.json', 'openapi.json', 'api/v1/integrity.json', 'api/v1/black-box.json', 'api/v1/agent-bench.json'];
 const FRAME_PATH = /^frames\/[a-zA-Z0-9_-]+\.json$/;
 const GIT_SHA = /^(?:[a-f0-9]{40}|[a-f0-9]{64})$/;
@@ -103,6 +103,7 @@ function sourceCoordinates(file, env) {
 
 function checkRelease(release, env) {
   sourceCoordinates(path.join(release, 'source.env'), env);
+  read(path.join(release, 'site-manifest.json.gz'), 4 * 1024 * 1024);
   const expected = `${sha256File(path.join(release, 'l0g-site.tar.gz'))}  l0g-site.tar.gz\n`;
   if (read(path.join(release, 'l0g-site.tar.gz.sha256'), 128).toString('utf8') !== expected) reject('Release archive checksum mismatch');
 }

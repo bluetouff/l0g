@@ -16,6 +16,8 @@ SERVICE_SOURCE="${WORK}/l0g-deploy.service"
 python3 "${SCRIPT_DIR}/render-local-config.py" "${SCRIPT_DIR}/l0g-deploy.service" >"$SERVICE_SOURCE"
 TIMER_SOURCE="${SCRIPT_DIR}/l0g-deploy.timer"
 WORKER_TARGET="/usr/local/bin/l0g-deploy.sh"
+HELPER_SOURCE="${SCRIPT_DIR}/l0g-static-release.py"
+HELPER_TARGET="/usr/local/bin/l0g-static-release.py"
 SERVICE_TARGET="/etc/systemd/system/l0g-deploy.service"
 TIMER_TARGET="/etc/systemd/system/l0g-deploy.timer"
 BASE="${L0G_DEPLOY_BASE:?Racine de déploiement l0g requise}"
@@ -30,7 +32,7 @@ for command in bash cat chmod cmp cp cut date getent grep install mkdir mv readl
   }
 done
 
-for source_file in "$WORKER_SOURCE" "$SERVICE_SOURCE" "$TIMER_SOURCE"; do
+for source_file in "$WORKER_SOURCE" "$HELPER_SOURCE" "$SERVICE_SOURCE" "$TIMER_SOURCE"; do
   [ -f "$source_file" ] || {
     echo "Fichier de migration absent: $source_file" >&2
     exit 1
@@ -87,6 +89,7 @@ rollback() {
   if [ "$BACKUP_READY" = true ]; then
     echo "Activation refusée; restauration depuis ${BACKUP_DIR}." >&2
     restore_target "$WORKER_TARGET" l0g-deploy.sh
+    restore_target "$HELPER_TARGET" l0g-static-release.py
     restore_target "$SERVICE_TARGET" l0g-deploy.service
     restore_target "$TIMER_TARGET" l0g-deploy.timer
     restore_target "${BASE}/current" current
@@ -102,6 +105,7 @@ trap 'rollback $?' ERR
 trap 'rollback 130' INT
 trap 'rollback 143' TERM
 
+backup_target "$HELPER_TARGET" l0g-static-release.py
 backup_target "$WORKER_TARGET" l0g-deploy.sh
 backup_target "$SERVICE_TARGET" l0g-deploy.service
 backup_target "$TIMER_TARGET" l0g-deploy.timer
@@ -110,6 +114,8 @@ backup_target "${BASE}/.last_source_sha" .last_source_sha
 backup_target "${BASE}/.last_built_sha" .last_built_sha
 BACKUP_READY=true
 
+install -o root -g root -m 0644 "$HELPER_SOURCE" "${HELPER_TARGET}.new.$$"
+mv -Tf -- "${HELPER_TARGET}.new.$$" "$HELPER_TARGET"
 install -o root -g root -m 0755 "$WORKER_SOURCE" "${WORKER_TARGET}.new.$$"
 install -o root -g root -m 0644 "$SERVICE_SOURCE" "${SERVICE_TARGET}.new.$$"
 install -o root -g root -m 0644 "$TIMER_SOURCE" "${TIMER_TARGET}.new.$$"

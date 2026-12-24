@@ -237,11 +237,10 @@ leur validation et leur activation.
 
 ### Contrat de publication attestée
 
-- Le workflow CI publie l'archive statique dans GitHub Releases. `built` ne
-  contient que le marqueur de transport, le SHA-256, le bundle Sigstore et les
-  coordonnées du commit source. Ces coordonnées sont incluses dans
-  l'archive attestée et dupliquées à la racine de `built`; le déployeur exige
-  leur égalité octet par octet avant toute bascule.
+- GitHub Releases distribue le paquet statique et son manifeste complet. La branche
+  `built` transporte les coordonnées de la release, le type de paquet, la référence
+  de reprise, le checksum, le manifeste compressé et le bundle Sigstore. Le lecteur
+  vérifie les coordonnées de la version reconstruite avant la bascule.
 - Le serveur active exclusivement l'archive dont le checksum, l'attestation,
   le workflow signataire, la ref et le commit source ont été vérifiés.
 - L'ancien arbre statique de compatibilité a été retiré après vérification en
@@ -251,13 +250,13 @@ L'index des contrats, runbooks et versions maintenues se trouve dans
 [`docs/README.md`](docs/README.md).
 
 1. `git push` sur `main`.
-2. GitHub Actions construit `dist/`, crée une archive déterministe de toute la
-   sortie, puis l'atteste avec GitHub OIDC et Sigstore.
+2. GitHub Actions construit `dist/` et atteste le paquet et la liste complète
+   des fichiers avec GitHub OIDC et Sigstore. Une archive complète initialise le
+   point de reprise. Les paquets différentiels contiennent les changements depuis ce point.
 3. Le publisher place l'archive dans une release prépubliée sous un identifiant
-   `static-<SHA>-<run>-<tentative>`. Il vérifie les digests des trois assets avant
+   `static-<SHA>-<run>-<tentative>`. Il vérifie les digests des quatre assets avant
    de publier cette release. Aucun asset existant n'est écrasé. Les releases
    statiques sont séparées des versions MCP et ne deviennent pas `Latest`.
-   La branche `built` transporte uniquement quatre petits fichiers de métadonnées.
 4. Le timer systemd poll `built` toutes les 2 min.
    Avant toute bascule, il exige
    que le clone corresponde au HEAD distant de `built`, que le SHA source
@@ -266,9 +265,11 @@ L'index des contrats, runbooks et versions maintenues se trouve dans
    répertoire temporaire privé, avec limites de durée et de taille. Il exige
    ensuite que le SHA-256 global et `gh attestation verify`
    confirment l'archive, le workflow signataire, la ref et le commit source.
-5. L'archive est contrôlée contre les traversées de chemin et les liens, extraite
-   dans une release isolée, puis le symlink servi par Apache est basculé
-   atomiquement.
+5. Le lecteur vérifie les chemins, les types de fichiers et les empreintes. En
+   mode différentiel, il reconstruit le site dans un répertoire neuf et récupère
+   au besoin les fichiers manquants dans le point de reprise attesté. Apache
+   bascule sur ce répertoire lorsque les contrôles aboutissent. Voir le
+   [contrat du transport statique](docs/STATIC-RELEASE-TRANSPORT.md).
 
 Le déploiement statique n'exécute aucune toolchain Node, ne build rien et
 n'ouvre aucun port entrant. Le serveur ne possède aucun token GitHub permanent.
@@ -293,6 +294,7 @@ sudo useradd --system --create-home --shell /usr/sbin/nologin l0gdeploy
 sudo mkdir -p "$L0G_DEPLOY_BASE" && sudo chown l0gdeploy:l0gdeploy "$L0G_DEPLOY_BASE"
 
 # installation initiale des unités
+sudo install -m 0644 deploy/l0g-static-release.py /usr/local/bin/l0g-static-release.py
 sudo install -m 0755 deploy/deploy.sh /usr/local/bin/l0g-deploy.sh
 local_config_work=$(mktemp -d)
 python3 deploy/render-local-config.py deploy/l0g-deploy.service >"$local_config_work/l0g-deploy.service"

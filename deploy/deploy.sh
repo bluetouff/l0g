@@ -17,6 +17,7 @@ BUNDLE_NAME="${ARCHIVE_NAME}.sigstore.jsonl"
 CHECKSUM_NAME="${ARCHIVE_NAME}.sha256"
 COORDINATES_NAME="source.env"
 PARTS_NAME="${ARCHIVE_NAME}.parts.sha256"
+DELTA=false
 PART_BYTES=94371840
 MAX_PARTS=16
 TRANSPORT_NAME=transport.env
@@ -143,9 +144,12 @@ PART_FILES=("${CHECKOUT}/${ARCHIVE_NAME}".part-*)
 shopt -u nullglob
 if [ -e "${CHECKOUT}/${TRANSPORT_NAME}" ] || [ -L "${CHECKOUT}/${TRANSPORT_NAME}" ]; then
   marker="${CHECKOUT}/${TRANSPORT_NAME}"
+  if [ -f "$marker" ] && [ ! -L "$marker" ] && cmp -s "$marker" <(printf 'L0G_STATIC_TRANSPORT=github-release-delta-v1\n'); then
+    DELTA=true
+  fi
   if [ ! -f "$marker" ] || [ -L "$marker" ] || \
      [ "$(wc -c <"$marker")" -gt 128 ] || \
-     ! cmp -s "$marker" <(printf 'L0G_STATIC_TRANSPORT=github-release-v1\n') || \
+     { [ "$DELTA" != true ] && ! cmp -s "$marker" <(printf 'L0G_STATIC_TRANSPORT=github-release-v1\n'); } || \
      [ -e "$ARCHIVE" ] || [ -L "$ARCHIVE" ] || \
      [ -e "$PARTS_MANIFEST" ] || [ -L "$PARTS_MANIFEST" ] || [ "${#PART_FILES[@]}" -ne 0 ]; then
     echo "Transport GitHub Release ambigu ou marqueur invalide" >&2; exit 1
@@ -219,33 +223,48 @@ printf '%s  %s\n' "$checksum_digest" "$ARCHIVE" | sha256sum -c -
   --source-digest "$SOURCE_SHA" \
   --deny-self-hosted-runners
 
-ARCHIVE_LIST="${TMP}/archive.list"
-tar -tzf "$ARCHIVE" >"$ARCHIVE_LIST"
-if [ ! -s "$ARCHIVE_LIST" ]; then
-  echo "Archive statique vide" >&2
-  exit 1
-fi
-while IFS= read -r entry; do
-  case "$entry" in
-    ./|./*) ;;
-    *) echo "Chemin hors racine dans l'archive: $entry" >&2; exit 1 ;;
-  esac
-  case "/${entry#./}/" in
-    */../*) echo "Traversée de chemin dans l'archive: $entry" >&2; exit 1 ;;
-  esac
-done <"$ARCHIVE_LIST"
-if tar -tvzf "$ARCHIVE" | awk '
-  substr($1, 1, 1) != "-" && substr($1, 1, 1) != "d" { bad = 1 }
-  END { exit(bad ? 0 : 1) }
-'; then
-  echo "L'archive contient un lien ou un type de fichier spécial" >&2
-  exit 1
-fi
-
 STAGING="${RELEASES}/.staging-${REMOTE_BUILT_SHA}-$$"
-mkdir -p "$STAGING"
-tar --extract --gzip --file "$ARCHIVE" --directory "$STAGING" \
-  --no-same-owner --no-same-permissions
+mkdir -- "$STAGING"
+if [ "$DELTA" = true ]; then
+  inventory="${CHECKOUT}/site-manifest.json.gz"
+  [ -f "$inventory" ] && [ ! -L "$inventory" ] && [ "$(wc -c <"$inventory")" -le 4194304 ] || exit 1
+  "$GH_BIN" attestation verify "$inventory" --bundle "$BUNDLE" --repo "$REPOSITORY" \
+    --signer-workflow "${REPOSITORY}/.github/workflows/build.yml" --source-ref "refs/heads/${SOURCE_BRANCH}" \
+    --source-digest "$SOURCE_SHA" --deny-self-hosted-runners
+  previous="${TMP}/absent"
+  if [ -L "$CURRENT" ]; then
+    previous="$(readlink -f "$CURRENT")"
+    [[ "$previous" == "$(readlink -f "$RELEASES")/"* ]] || exit 1
+  fi
+  python3 -I -B "$(dirname "${BASH_SOURCE[0]}")/l0g-static-release.py" restore "$inventory" "$RELEASE_TAG" \
+    "$ARCHIVE" "$COORDINATES" "$previous" "$STAGING" "$TMP" "$REPOSITORY" "$GH_BIN"
+else
+  ARCHIVE_LIST="${TMP}/archive.list"
+  tar -tzf "$ARCHIVE" >"$ARCHIVE_LIST"
+  if [ ! -s "$ARCHIVE_LIST" ]; then
+    echo "Archive statique vide" >&2
+    exit 1
+  fi
+  while IFS= read -r entry; do
+    case "$entry" in
+      ./|./*) ;;
+      *) echo "Chemin hors racine dans l'archive: $entry" >&2; exit 1 ;;
+    esac
+    case "/${entry#./}/" in
+      */../*) echo "Traversée de chemin dans l'archive: $entry" >&2; exit 1 ;;
+    esac
+  done <"$ARCHIVE_LIST"
+  if tar -tvzf "$ARCHIVE" | awk '
+    substr($1, 1, 1) != "-" && substr($1, 1, 1) != "d" { bad = 1 }
+    END { exit(bad ? 0 : 1) }
+  '; then
+    echo "L'archive contient un lien ou un type de fichier spécial" >&2
+    exit 1
+  fi
+
+  tar --extract --gzip --file "$ARCHIVE" --directory "$STAGING" \
+    --no-same-owner --no-same-permissions
+fi
 [ -f "${STAGING}/index.html" ] || {
   echo "Release statique sans index.html" >&2
   exit 1

@@ -6,7 +6,8 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const archiveName = 'l0g-site.tar.gz';
-const names = [archiveName, `${archiveName}.sha256`, `${archiveName}.sigstore.jsonl`];
+const inventory = 'site-manifest.json.gz';
+const names = [archiveName, `${archiveName}.sha256`, `${archiveName}.sigstore.jsonl`, inventory];
 const sha256 = file => {
   const hash = createHash('sha256');
   const fd = fs.openSync(file, fs.constants.O_RDONLY | fs.constants.O_NOFOLLOW);
@@ -51,6 +52,9 @@ export function publishStaticAssets(directory, output, env = process.env, run = 
   const archiveHash = sha256(path.join(directory, archiveName));
   if (fs.readFileSync(path.join(directory, names[1]), 'utf8') !== `${archiveHash}  ${archiveName}\n`) reject('Static archive checksum mismatch');
   const tag = `static-${source}-${runId}-${attempt}`;
+  regular(inventory, 4 * 1024 * 1024);
+  const helper = fileURLToPath(new URL('../deploy/l0g-static-release.py', import.meta.url));
+  const checkpoint = execFileSync('python3', ['-I', helper, 'checkpoint', path.join(directory, inventory), tag], { encoding: 'utf8' }).trim();
   // gh release view also resolves pending draft tags via GraphQL. REST's
   // /releases/tags endpoint alone cannot find an interrupted draft publication.
   const api = () => {
@@ -81,7 +85,7 @@ export function publishStaticAssets(directory, output, env = process.env, run = 
       run(['release', 'download', tag, '--repo', repo, '--dir', temporary, '--pattern', asset.name]);
       const existing = path.join(temporary, asset.name);
       if (asset.name === names[2]) {
-        run(['attestation', 'verify', path.join(directory, archiveName), '--bundle', existing, '--repo', repo,
+        for (const subject of [archiveName, inventory]) run(['attestation', 'verify', path.join(directory, subject), '--bundle', existing, '--repo', repo,
           '--signer-workflow', `${repo}/.github/workflows/build.yml`, '--source-ref', 'refs/heads/main',
           '--source-digest', source, '--deny-self-hosted-runners']);
         fs.copyFileSync(existing, local);
@@ -99,8 +103,10 @@ export function publishStaticAssets(directory, output, env = process.env, run = 
   release = api(); validate();
   if (release.draft) reject('Static release is still a draft');
   fs.mkdirSync(output);
-  for (const name of [names[1], names[2], 'source.env']) fs.copyFileSync(path.join(directory, name), path.join(output, name));
-  fs.writeFileSync(path.join(output, 'transport.env'), 'L0G_STATIC_TRANSPORT=github-release-v1\n');
+  for (const name of [names[1], names[2], inventory, 'source.env']) fs.copyFileSync(path.join(directory, name), path.join(output, name));
+  fs.writeFileSync(path.join(output, 'checkpoint.tag'), checkpoint + '\n');
+  const mode = checkpoint === tag ? 'github-release-v1' : 'github-release-delta-v1';
+  fs.writeFileSync(path.join(output, 'transport.env'), `L0G_STATIC_TRANSPORT=${mode}\n`);
   return { tag, archiveBytes: fs.statSync(path.join(directory, archiveName)).size,
     gitBytes: fs.readdirSync(output).reduce((sum, name) => sum + fs.statSync(path.join(output, name)).size, 0) };
 }

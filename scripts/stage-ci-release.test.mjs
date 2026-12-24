@@ -40,6 +40,7 @@ function fixture(t) {
   write(path.join(release, 'source.env'), `L0G_RELEASE_SCHEMA=1\nL0G_RELEASE_REPOSITORY=${env.GITHUB_REPOSITORY}\nL0G_RELEASE_SOURCE_REF=${env.GITHUB_REF}\nL0G_RELEASE_SOURCE_SHA=${env.GITHUB_SHA}\nL0G_RELEASE_RUN_ID=${env.GITHUB_RUN_ID}\nL0G_RELEASE_RUN_ATTEMPT=${env.GITHUB_RUN_ATTEMPT}\n`);
   // The transfer hashes bytes only: it must never interpret or extract the archive.
   const tarBytes = Buffer.from('opaque archive fixture, not a tar file');
+  write(path.join(release, 'site-manifest.json.gz'), 'opaque manifest fixture');
   write(path.join(release, 'l0g-site.tar.gz'), tarBytes);
   write(path.join(release, 'l0g-site.tar.gz.sha256'), `${sha256(tarBytes)}  l0g-site.tar.gz\n`);
   const dist = path.join(root, 'dist');
@@ -65,7 +66,7 @@ test('the sparse publisher contains the complete verifier dependency closure', (
   const minimal = path.join(f.root, 'minimal-publisher');
   for (const pattern of checkout.with['sparse-checkout'].trim().split('\n')) {
     const file = pattern.trim().replace(/^\//, '');
-    assert.match(file, /^(?:(?:scripts|deploy)\/[a-z-]+\.(?:mjs|sh)|src\/lib\/(?:black-box-frame|public-operations)\.mjs)$/);
+    assert.match(file, /^(?:scripts\/[a-z-]+\.mjs|deploy\/l0g-static-release\.py|src\/lib\/(?:black-box-frame|public-operations)\.mjs)$/);
     write(path.join(minimal, file), fs.readFileSync(new URL(`../${file}`, import.meta.url)));
   }
   assert.equal(fs.existsSync(path.join(minimal, 'src/content')), false);
@@ -93,7 +94,7 @@ test('stage and restore preserve every byte without extracting the tar', (t) => 
   assert.equal(fs.readFileSync(path.join(f.output, 'archive-base.txt'), 'utf8'), git(f.archive, 'rev-parse', 'HEAD'));
   fs.unlinkSync(f.framePath);
   restoreRelease(f.restore);
-  for (const file of ['source.env', 'l0g-site.tar.gz', 'l0g-site.tar.gz.sha256']) assert.deepEqual(fs.readFileSync(path.join(f.restore.release, file)), fs.readFileSync(path.join(f.release, file)));
+  for (const file of ['site-manifest.json.gz', 'source.env', 'l0g-site.tar.gz', 'l0g-site.tar.gz.sha256']) assert.deepEqual(fs.readFileSync(path.join(f.restore.release, file)), fs.readFileSync(path.join(f.release, file)));
   for (const file of manifestPaths) assert.deepEqual(fs.readFileSync(path.join(f.restore.dist, file)), fs.readFileSync(path.join(f.dist, file)));
   assert.deepEqual(fs.readFileSync(f.framePath), frame);
   assert.match(git(f.archive, 'status', '--porcelain', '--untracked-files=all'), /^\?\? frames\/utc-.*\.json\n$/);
