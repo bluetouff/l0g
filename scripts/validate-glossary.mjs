@@ -121,8 +121,15 @@ for (const slug of ["reserve-souple", "cout-par-clic", "acos", "roas", "incremen
   assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.deepEqual(fr.atlas.related, en.atlas.related);
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
-  assert.deepEqual(fr.atlas.articles.map(link => link.href), ['/posts/amazon-ads-prix-du-clic/']);
-  assert.deepEqual(en.atlas.articles.map(link => link.href), ['/en/analysis/amazon-ads-price-of-a-click/']);
+  const shopping = slug === 'cout-par-clic' || slug === 'incrementalite';
+  assert.deepEqual(fr.atlas.articles.map(link => link.href), [
+    ...(shopping ? ['/posts/agents-ia-publicite-achats/'] : []),
+    '/posts/amazon-ads-prix-du-clic/',
+  ]);
+  assert.deepEqual(en.atlas.articles.map(link => link.href), [
+    ...(shopping ? ['/en/analysis/ai-shopping-agents-advertising/'] : []),
+    '/en/analysis/amazon-ads-price-of-a-click/',
+  ]);
 }
 
 
