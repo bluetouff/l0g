@@ -114,7 +114,7 @@ The EU’s **Critical Medicines Act** changes the terms on which public authorit
 
 Roussillon’s first deliveries will be worth watching in 2027, along with repeat orders and the number of production lines able to use the ingredient. Buyers across Europe can ask a similar question before signing a contract. If a supplier goes down, which other plant is ready to step in, and how much can it supply? The answer gives a buyer something concrete to work with when deciding how much to pay for security of supply.
 
-*The final instalment follows another input whose availability is decided far from the consumer, fertiliser.*
+*[Read the final instalment, on the geopolitics of fertiliser](/en/analysis/the-price-of-dependence-6-food/).*
 
 ## Sources
 

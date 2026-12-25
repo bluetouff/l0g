@@ -112,7 +112,7 @@ En France, le Comité économique des produits de santé (CEPS) négocie avec le
 
 Pour juger Roussillon en 2027, il faudra suivre les premières livraisons, puis les commandes récurrentes et le nombre de lignes de fabrication capables d’utiliser la substance. À l’échelle européenne, un acheteur peut poser une question du même ordre avant de signer. Si son fournisseur s’arrête, quel autre site est prêt à prendre le relais, et sur quels volumes ? La réponse donne un contenu concret au prix payé pour sécuriser l’approvisionnement.
 
-*Le dernier volet suivra une autre matière première dont la disponibilité se décide loin du consommateur, les engrais.*
+*[Lire le dernier volet sur la géopolitique des engrais](/posts/le-prix-de-nos-dependances-6-alimentation/).*
 
 ## Sources
 
