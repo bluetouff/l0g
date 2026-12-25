@@ -131,7 +131,7 @@ La Suède travaille sur l’autre côté du comptoir. Depuis le **1er juillet 20
 
 Le test utile commence par un achat ordinaire, puis remonte jusqu’au premier maillon qui cède. Combien de personnes peuvent atteindre un point de retrait **en fonctionnement**, quelles coupures y trouvent-elles, et quels commerces peuvent encore vendre et rendre la monnaie ? À Mayotte, le stock que l’IEDOM jugeait suffisant donnait une réponse à la première question de l’approvisionnement. Pour le client devant une machine arrêtée, toute la valeur du dispositif tenait encore au dernier trajet du billet. [S01](#source-S01) [S05](#source-S05) [S08](#source-S08)
 
-*Le prochain volet suit le temps distribué par les satellites, des signaux d’horloge aux services qui en dépendent.*
+*Lire le volet 2/6, [L’heure des satellites et le prix du secours](/posts/le-prix-de-nos-dependances-2-temps/).*
 
 ## Sources
 

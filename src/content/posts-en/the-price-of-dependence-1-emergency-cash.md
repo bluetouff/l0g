@@ -133,7 +133,7 @@ Sweden has been working on the other side of the counter. Since **1 July 2026**,
 
 The practical test starts with an ordinary purchase and works back to the first broken link. How many people can reach a **working** withdrawal point, which notes will it give them, and which shops can still sell goods and make change? In Mayotte, the stock the IEDOM considered adequate answered one question about supply. For a customer in front of a dark cash machine, the last leg of the banknote’s journey still mattered. [S01](#source-S01) [S05](#source-S05) [S08](#source-S08)
 
-*The next instalment follows the time signals sent by satellites and the services that rely on them.*
+*Read part 2 of 6, [Satellite time and the cost of a backup](/en/analysis/the-price-of-dependence-2-satellite-time/).*
 
 ## Sources
 
