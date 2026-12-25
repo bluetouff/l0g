@@ -111,7 +111,7 @@ The US tax authority illustrates the information needed to manage a verification
 
 A failed check can delay someone’s first day at work. For the employer buying the check, the time staff spend reviewing a case by hand is part of the cost. The price, the share of checks completed successfully, the time it takes to correct an error and the route for contesting it each capture a different cost. The UK register makes the service and its certifier visible. Measuring the outcomes for the people going through those checks takes a different set of records. [S07](#source-S07) [S10](#source-S10) [S17](#source-S17)
 
-*For more on France, read [Digital identity and sovereignty under contract](/en/analysis/your-identity-in-your-phone-3-sovereignty-under-contract/). The next instalment follows the technology that power grids depend on.*
+*For more on France, read [Digital identity and sovereignty under contract](/en/analysis/your-identity-in-your-phone-3-sovereignty-under-contract/). Read part 4 of 6, [The power grid runs on factory schedules](/en/analysis/the-price-of-dependence-4-electricity/).*
 
 ## Sources
 

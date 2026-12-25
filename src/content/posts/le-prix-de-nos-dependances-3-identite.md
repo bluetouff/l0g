@@ -109,7 +109,7 @@ L’administration fiscale américaine donne un exemple de l’information néce
 
 Un contrôle qui échoue peut retarder le premier jour de travail. Le temps passé à reprendre le dossier à la main entre aussi dans le coût pour l’employeur. Le tarif, la part des vérifications qui aboutissent, le délai de correction et la voie de recours décrivent chacun un coût différent. Le registre britannique rend visible le nom du vérificateur et celui de son certificateur. Les délais et résultats vécus par les personnes relèvent d’un autre travail de mesure. [S07](#source-S07) [S10](#source-S10) [S17](#source-S17)
 
-*Pour approfondir en France, lire [L’identité souveraine sous contrat](/posts/votre-identite-dans-un-telephone-3-l-identite-souveraine-sous-contrat/). Le prochain volet suit les dépendances technologiques des réseaux électriques.*
+*Pour approfondir en France, lire [L’identité souveraine sous contrat](/posts/votre-identite-dans-un-telephone-3-l-identite-souveraine-sous-contrat/). Lire le volet 4/6, [Les réseaux électriques au rythme des usines](/posts/le-prix-de-nos-dependances-4-electricite/).*
 
 ## Sources
 
