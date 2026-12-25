@@ -3,7 +3,7 @@ title: "Les usines invisibles du médicament"
 seoTitle: "Les usines invisibles du médicament | l0g"
 ogTitle: "Les usines invisibles du médicament"
 description: "Du paracétamol de Roussillon aux achats hospitaliers, enquête sur les usines, les fournisseurs et les contrats qui déterminent la disponibilité des médicaments."
-pubDate: "2026-12-25T21:40:00+01:00"
+pubDate: "2026-12-25T21:36:00+01:00"
 tags: ["Le prix de nos dépendances", "Santé", "Médicaments", "Industrie", "France", "Europe"]
 draft: false
 ogImage: "/illustrations/news/dependances-05-medicament-usine-v1.jpg"

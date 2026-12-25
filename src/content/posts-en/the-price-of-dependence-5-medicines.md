@@ -3,9 +3,9 @@ title: "The invisible factories behind our medicines"
 seoTitle: "The invisible factories behind our medicines | l0g"
 ogTitle: "The invisible factories behind our medicines"
 description: "From a French paracetamol plant to hospital procurement, this investigation traces the factories, suppliers and contracts that keep medicines available."
-pubDate: "2026-12-25T21:40:00+01:00"
+pubDate: "2026-12-25T21:36:00+01:00"
 sourceArticle: "le-prix-de-nos-dependances-5-sante"
-sourceUpdatedDate: "2026-12-25T21:40:00+01:00"
+sourceUpdatedDate: "2026-12-25T21:36:00+01:00"
 tags: ["The price of dependence", "Health", "Medicines", "Industry", "France", "Europe"]
 draft: false
 ogImage: "/illustrations/news/dependances-05-medicament-usine-v1.jpg"
