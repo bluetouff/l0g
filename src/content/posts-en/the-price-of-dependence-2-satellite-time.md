@@ -117,7 +117,7 @@ The UK also plans to distribute a reference by terrestrial radio. The science de
 
 The cost of a backup therefore extends to the point where time is used. A fibre link can bring in another reference when an antenna falls silent, provided that the source at the far end is itself independent and the link remains available. A local oscillator offers a limited window. The practical tests for a service are the error at the equipment, how long it stays within tolerance and whether it can detect a plausible reading that has become wrong. [S01](#source-S01) [S02](#source-S02) [S05](#source-S05)
 
-*The next instalment follows the private intermediaries that certify our identities.*
+*Read part 3 of 6, [Who checks the identity verifiers?](/en/analysis/the-price-of-dependence-3-identity/).*
 
 ## Sources
 

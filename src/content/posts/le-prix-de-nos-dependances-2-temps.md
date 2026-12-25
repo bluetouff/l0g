@@ -115,7 +115,7 @@ Le Royaume-Uni prévoit aussi de distribuer une référence par des émetteurs r
 
 Le prix du secours se joue ainsi jusqu’au point où l’heure est utilisée. Une fibre peut apporter une autre référence lorsque l’antenne ne reçoit plus rien, à condition que la source au bout du trajet dispose elle-même d’une référence indépendante et que la liaison reste disponible. L’oscillateur local couvre, lui, une durée limitée. Pour juger la continuité d’un service, les critères utiles sont l’écart mesuré sur l’équipement, le temps pendant lequel il le tient et la capacité à repérer une heure plausible devenue fausse. [S01](#source-S01) [S02](#source-S02) [S05](#source-S05)
 
-*Le prochain volet suit les intermédiaires privés qui certifient notre identité.*
+*Lire le volet 3/6, [Qui vérifie les vérificateurs d’identité ?](/posts/le-prix-de-nos-dependances-3-identite/).*
 
 ## Sources
 
