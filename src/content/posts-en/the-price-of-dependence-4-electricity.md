@@ -124,7 +124,7 @@ A substation needs to measure the condition of its equipment, issue a command an
 
 In early December 2026, the EU Council and Parliament struck a provisional deal on revising the rules for trans-European energy infrastructure, including power interconnectors. The legislation is still making its way through the institutions. Permits and cross-border coordination can move projects forward. Factory capacity and replacement require other decisions. The buyer needs to book production early enough, the factory needs to deliver, and the grid operator needs to be able to maintain the installation when the original contract ends. The operator’s room to act at each stage matters, from the first deposit to replacing a component years later. [S05](#source-S05) [S06](#source-S06) [S16](#source-S16) [S17](#source-S17) [S18](#source-S18)
 
-*Related reading on [who pays for the capacity reservations of French data centres](/en/analysis/france-data-centres-grid-capacity-cost/). The next instalment follows the factories that supply medicines.*
+*Related reading on [who pays for the capacity reservations of French data centres](/en/analysis/france-data-centres-grid-capacity-cost/). [Read the fifth instalment, on the factories that supply medicines](/en/analysis/the-price-of-dependence-5-medicines/).*
 
 ## Sources
 

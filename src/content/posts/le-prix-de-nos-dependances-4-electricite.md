@@ -122,7 +122,7 @@ Un poste électrique demande aussi de pouvoir mesurer l’état des équipements
 
 Début décembre 2026, le Conseil et le Parlement européens ont trouvé un accord provisoire sur la révision du cadre des infrastructures énergétiques transeuropéennes, dont les interconnexions électriques. La procédure législative se poursuit. Les autorisations et la coordination transfrontalière peuvent faire avancer les projets. Les contraintes industrielles réclament d’autres réponses. L’acheteur doit pouvoir réserver une production assez tôt, l’usine doit pouvoir livrer, et le gestionnaire doit pouvoir maintenir l’installation quand le contrat initial s’achève. La marge de décision du gestionnaire s’exerce aux trois étapes, du premier acompte au remplacement d’une pièce. [S05](#source-S05) [S06](#source-S06) [S16](#source-S16) [S17](#source-S17) [S18](#source-S18)
 
-*À lire aussi, [qui paie les places réservées par les centres de données sur le réseau français](/posts/data-centers-france-prix-place-reseau-electrique/). Le prochain volet suit les usines du médicament.*
+*À lire aussi, [qui paie les places réservées par les centres de données sur le réseau français](/posts/data-centers-france-prix-place-reseau-electrique/). [Lire le cinquième volet sur les usines du médicament](/posts/le-prix-de-nos-dependances-5-sante/).*
 
 ## Sources
 
