@@ -11,6 +11,7 @@ import { insurancePromiseEditions } from '../config/insurance-promise-publicatio
 import { cumcumEditions } from '../config/cumcum-publication.mjs';
 import { ordinaryMachinesEditions } from '../config/ordinary-machines-publication.mjs';
 import { shadowFleetEditions } from '../config/shadow-fleet-publication.mjs';
+import { dependenceEditions } from '../config/dependence-publication.mjs';
 import { aiHeirsEditions } from '../config/ai-heirs-publication.mjs';
 import { trumpWarChestEditions } from '../config/trump-war-chest-publication.mjs';
 import { aiCreditorsEditions } from '../config/ai-creditors-publication.mjs';
@@ -37,8 +38,10 @@ const isEnglish = lang === 'en';
 const displayText = (text: string) => isEnglish ? text : keepFrenchPunctuation(text);
 const isAiHeirs = publication === 'ai-heirs';
 const isTrumpWarChest = publication === 'trump-war-chest';
-const investigation = isAiHeirs || isTrumpWarChest;
-const edition = (isAiHeirs ? aiHeirsEditions : trumpWarChestEditions)[lang];
+const isDependence = publication === 'dependence';
+const investigation = isAiHeirs || isTrumpWarChest || isDependence;
+const edition = (isDependence ? dependenceEditions : isAiHeirs ? aiHeirsEditions : trumpWarChestEditions)[lang];
+const dependence = dependenceEditions[lang];
 const isShadowFleet = publication === 'shadow-fleet';
 const shadowFleet = shadowFleetEditions[lang];
 const isAiCreditors = publication === 'ai-creditors';
@@ -137,11 +140,11 @@ const copy = collected ? {
   discover: 'Explore the book', downloadLabel: 'EPUB 3', fileName: epubFile,
 } : investigation ? {
   coverLabel: `${isEnglish ? 'Explore' : 'Découvrir'} ${edition.title}`, coverAlt: edition.coverAlt,
-  meta: isAiHeirs
+  meta: isDependence || isAiHeirs
     ? (isEnglish ? '// complete investigation · December 2026' : '// enquête intégrale · décembre 2026')
     : isEnglish ? '// complete investigation · November 2026' : '// enquête intégrale · novembre 2026',
-  titleLead: isAiHeirs ? (isEnglish ? 'The Heirs' : 'Les héritiers') : (isEnglish ? 'The Trump Clan’s' : 'Le trésor de guerre'),
-  titleAccent: isAiHeirs ? (isEnglish ? 'to AI' : 'de l’IA') : (isEnglish ? 'War Chest' : 'du clan Trump'),
+  titleLead: isDependence ? dependence.titleLead : isAiHeirs ? (isEnglish ? 'The Heirs' : 'Les héritiers') : (isEnglish ? 'The Trump Clan’s' : 'Le trésor de guerre'),
+  titleAccent: isDependence ? dependence.titleAccent : isAiHeirs ? (isEnglish ? 'to AI' : 'de l’IA') : (isEnglish ? 'War Chest' : 'du clan Trump'),
   deck: edition.subtitle, description: edition.description,
   factsLabel: isEnglish ? 'Edition contents' : 'Contenu de l’édition',
   facts: [
@@ -436,7 +439,7 @@ const copy = collected ? {
     };
 ---
 
-<article class:list={['publication-spotlight', { 'publication-spotlight--ai-heirs': isAiHeirs, 'publication-spotlight--trump-war-chest': isTrumpWarChest, 'publication-spotlight--shadow-fleet': isShadowFleet, 'publication-spotlight--ai-creditors': isAiCreditors, 'publication-spotlight--nvidia': isNvidia, 'publication-spotlight--encryption-backdoor': isEncryptionBackdoor, 'publication-spotlight--ordinary-machines': isOrdinaryMachines, 'publication-spotlight--cumcum': isCumCum, 'publication-spotlight--insurance-promise': isInsurancePromise, 'publication-spotlight--cyber-recovery': isCyberRecovery, 'publication-spotlight--debt': isDebt, 'publication-spotlight--microsoft': isMicrosoft, 'publication-spotlight--recouvrement': isReserves || isRecouvrement || isSlowdown, 'publication-spotlight--auditer': isAuditer, 'publication-spotlight--digital-euro': isDigitalEuro, 'publication-spotlight--water': isWaterElectricity, 'publication-spotlight--invoice': isEInvoicing, 'publication-spotlight--identity': isDigitalIdentity }]}>
+<article class:list={['publication-spotlight', { 'publication-spotlight--dependence': isDependence, 'publication-spotlight--ai-heirs': isAiHeirs, 'publication-spotlight--trump-war-chest': isTrumpWarChest, 'publication-spotlight--shadow-fleet': isShadowFleet, 'publication-spotlight--ai-creditors': isAiCreditors, 'publication-spotlight--nvidia': isNvidia, 'publication-spotlight--encryption-backdoor': isEncryptionBackdoor, 'publication-spotlight--ordinary-machines': isOrdinaryMachines, 'publication-spotlight--cumcum': isCumCum, 'publication-spotlight--insurance-promise': isInsurancePromise, 'publication-spotlight--cyber-recovery': isCyberRecovery, 'publication-spotlight--debt': isDebt, 'publication-spotlight--microsoft': isMicrosoft, 'publication-spotlight--recouvrement': isReserves || isRecouvrement || isSlowdown, 'publication-spotlight--auditer': isAuditer, 'publication-spotlight--digital-euro': isDigitalEuro, 'publication-spotlight--water': isWaterElectricity, 'publication-spotlight--invoice': isEInvoicing, 'publication-spotlight--identity': isDigitalIdentity }]}>
   <a class="publication-cover" href={publicationUrl} aria-label={copy.coverLabel}>
     <img
       src={coverUrl}

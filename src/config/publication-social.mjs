@@ -1,5 +1,7 @@
 // Dedicated landscape cards. Portrait covers remain the book and catalogue artwork.
 const entries = [
+  ['dependence', 'fr', 'le-prix-de-nos-dependances', ['Le prix de nos', 'dépendances'], ['Six enquêtes sur les infrastructures du quotidien'], 'Une rue, sa galerie technique et un poste électrique'],
+  ['dependence', 'en', 'the-price-of-dependence', ['The Price of', 'Dependence'], ['Six investigations into the infrastructure of everyday life'], 'A street, a utility passage and an electricity substation'],
   ['ai-heirs', 'fr', 'les-heritiers-de-l-ia', ['Les héritiers', 'de l’IA'], ['Qui profiterait de la chute d’OpenAI ou d’Anthropic ?'], 'Deux silhouettes se passent une clé dans un centre de données'],
   ['ai-heirs', 'en', 'the-heirs-to-ai', ['The Heirs', 'to AI'], ['Who would profit if OpenAI or Anthropic went under?'], 'Two people exchange a key in a data center'],
   ['trump-war-chest', 'fr', 'le-tresor-de-guerre-du-clan-trump', ['Le trésor de guerre', 'du clan Trump'], ['L’argent public et le pouvoir de décider'], 'Illustration conceptuelle des documents budgétaires et du pouvoir fédéral américain'],

@@ -138,7 +138,11 @@ test('the production catalogue accounts for every raw generator and every source
  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
  const raw=[...pkg.scripts['build:epub:generate'].matchAll(/node (scripts\/[^ &]+\.mjs)/gu)].map(match=>match[1]).filter(file=>file!=='scripts/build-epub.mjs');
  assert.deepEqual(groups.flatMap(group=>group.generators).sort(),raw.sort());
- assert.equal(groups.length,27);
+ assert.equal(groups.length, 28);
+ const dependence = groups.find(group => group.name === 'epub-dependence');
+ assert.deepEqual(dependence.books, ['le-prix-de-nos-dependances', 'the-price-of-dependence']);
+ assert.equal(dependence.inputs.filter(file => /src\/content\/posts(?:-en)?\/(?:le-prix-de-nos-dependances|the-price-of-dependence)-/u.test(file)).length, 12);
+ assert.ok(dependence.inputs.includes('public/publications/dependence-publication-panorama.jpg'));
  const heirs=groups.find(group=>group.name==='epub-ai-heirs');
  assert.deepEqual(heirs.books,['les-heritiers-de-l-ia','the-heirs-to-ai']);
  for(const directory of heirs.books){

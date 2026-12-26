@@ -7,6 +7,7 @@ import { h, fonts, OG } from './og-kit.mjs';
 import { publicationSocialCards } from '../src/config/publication-social.mjs';
 import { renderAiCreditorsPublicationSocial } from './generate-ai-creditors-artwork.mjs';
 import { renderArticleSocialSvg } from './article-social-card.mjs';
+import { dependenceEditions } from '../src/config/dependence-publication.mjs';
 import { shadowFleetEditions } from '../src/config/shadow-fleet-publication.mjs';
 import { aiHeirsEditions } from '../src/config/ai-heirs-publication.mjs';
 import { trumpWarChestEditions } from '../src/config/trump-war-chest-publication.mjs';
@@ -19,7 +20,7 @@ export async function renderPublicationSocial(card, art, options = {}) {
   const meta = await sharp(art).metadata();
   if (meta.width !== 1200 || meta.height !== 630) throw new Error(`Incorrect social artwork dimensions: ${card.art}`);
   const editions = new Map([
-    ['shadow-fleet', shadowFleetEditions], ['trump-war-chest', trumpWarChestEditions], ['ai-heirs', aiHeirsEditions],
+    ['dependence', dependenceEditions], ['shadow-fleet', shadowFleetEditions], ['trump-war-chest', trumpWarChestEditions], ['ai-heirs', aiHeirsEditions],
   ]).get(card.key);
   if (editions) {
     const book = editions[card.lang];

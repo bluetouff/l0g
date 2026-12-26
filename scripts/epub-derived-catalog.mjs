@@ -19,6 +19,7 @@ import { ordinaryMachinesEditions } from '../src/config/ordinary-machines-public
 import { nvidiaEditions } from '../src/config/nvidia-publication.mjs';
 import { englishCollectedEditions } from '../src/config/english-collected-editions.mjs';
 import { nvidiaVolumeTwoEditions } from '../src/config/nvidia-volume-two-publication.mjs';
+import { dependenceEditions } from '../src/config/dependence-publication.mjs';
 import { shadowFleetEditions } from '../src/config/shadow-fleet-publication.mjs';
 import { aiHeirsEditions } from '../src/config/ai-heirs-publication.mjs';
 import { trumpWarChestEditions } from '../src/config/trump-war-chest-publication.mjs';
@@ -162,6 +163,7 @@ export function epubDerivedTasks(root) {
       if (options.coverInput) assets.push(asPublic(book.cover));
       else outputs.push(asPublic(book.cover), ...variants(asPublic(book.cover), [320,640,960]));
       if (options.social) outputs.push(asPublic(book.social));
+      if (options.panoramaInput) assets.push(asPublic(book.panorama));
       if (options.panorama) outputs.push(asPublic(book.panorama), ...variants(asPublic(book.panorama),[640,960,1600]));
     }
     add({name,generators:[generator],books,chapters,assets,extraInputs,outputs:[...outputs,...(options.outputs??[])]});
@@ -204,6 +206,7 @@ export function epubDerivedTasks(root) {
     extraInputs: heirs.map(book => source(book.directory)),
   });
   modern('trump-war-chest','scripts/generate-trump-war-chest-epub.mjs',trumpWarChestEditions,{coverInput:true});
+  modern('dependence','scripts/generate-dependence-epub.mjs',dependenceEditions,{coverInput:true,panoramaInput:true});
   const owners = new Set();
   for (const group of groups) for (const output of group.outputs) {
     if (owners.has(output)) throw new Error(`EPUB output has multiple owners: ${output}`);

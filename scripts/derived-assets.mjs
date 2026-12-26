@@ -12,6 +12,7 @@ import { cumcumEditions } from '../src/config/cumcum-publication.mjs';
 import { ordinaryMachinesEditions } from '../src/config/ordinary-machines-publication.mjs';
 import { nvidiaEditions } from '../src/config/nvidia-publication.mjs';
 import { nvidiaVolumeTwoEditions } from '../src/config/nvidia-volume-two-publication.mjs';
+import { dependenceEditions } from '../src/config/dependence-publication.mjs';
 import { shadowFleetEditions } from '../src/config/shadow-fleet-publication.mjs';
 import { trumpWarChestEditions } from '../src/config/trump-war-chest-publication.mjs';
 import { aiCreditorsEditions } from '../src/config/ai-creditors-publication.mjs';
@@ -32,7 +33,7 @@ const artworkOutputs = [
 ].map((book) => `src/epub-assets/${book.directory}-cover.png`);
 const artworkPrefixes = [
   'cyber-recovery', 'insurance-promise', 'cumcum', 'ordinary-machines', 'encryption-backdoor',
-  'nvidia', 'nvidia-volume-two', 'ai-creditors', 'shadow-fleet', 'trump-war-chest',
+  'nvidia', 'nvidia-volume-two', 'ai-creditors', 'shadow-fleet', 'trump-war-chest', 'dependence',
 ];
 const artworkGenerators = artworkPrefixes.map(prefix => `scripts/generate-${prefix}-artwork.mjs`);
 const artworkCommand = artworkGenerators.map(generator => `node ${generator}`).join(' && ');
@@ -41,7 +42,7 @@ for (const prefix of artworkPrefixes) {
   for (const width of [640, 960, 1600]) artworkOutputs.push(`public/publications/${prefix}-publication-panorama-${width}.webp`);
   artworkOutputs.push(`public/publications/og/art/${prefix}-v1.jpg`);
 }
-for (const book of [...Object.values(trumpWarChestEditions), ...Object.values(shadowFleetEditions), ...Object.values(aiCreditorsEditions), ...Object.values(nvidiaEditions), ...Object.values(nvidiaVolumeTwoEditions), ...Object.values(cumcumEditions), ...Object.values(ordinaryMachinesEditions), ...Object.values(encryptionBackdoorEditions)]) {
+for (const book of [...Object.values(dependenceEditions), ...Object.values(trumpWarChestEditions), ...Object.values(shadowFleetEditions), ...Object.values(aiCreditorsEditions), ...Object.values(nvidiaEditions), ...Object.values(nvidiaVolumeTwoEditions), ...Object.values(cumcumEditions), ...Object.values(ordinaryMachinesEditions), ...Object.values(encryptionBackdoorEditions)]) {
   artworkOutputs.push(publicPath(book.cover));
   for (const width of [320, 640, 960]) artworkOutputs.push(publicPath(book.cover.replace('.jpg', `-${width}.webp`)));
 }
@@ -66,6 +67,7 @@ export const derivedTasks = {
     script: 'build:artwork:generate',
     inputs: ['package-lock.json', 'scripts/derived-assets.mjs', 'scripts/derived-assets-cache.mjs',
       'scripts/epub-dependencies.mjs', ...fonts,
+      'src/epub-assets/dependence-cover-art.jpg', 'src/epub-assets/dependence-panorama.jpg',
       'src/epub-assets/trump-war-chest-cover-art.jpg', 'src/epub-assets/trump-war-chest-panorama.jpg',
       'src/epub-assets/shadow-fleet-cover-art.jpg', 'src/epub-assets/shadow-fleet-panorama.jpg',
       'src/epub-assets/ai-creditors-cover-art.png', 'src/epub-assets/ai-creditors-publication-art.png',
