@@ -13,6 +13,8 @@ const failures = [];
 const metadataOverFormerCutoffs = [];
 const pages = new Map();
 const publicationCovers = new Map([
+  ['publications/le-prix-de-nos-dependances/index.html', 'le-prix-de-nos-dependances'],
+  ['en/publications/the-price-of-dependence/index.html', 'the-price-of-dependence'],
   ['en/auditing-the-unseen/index.html', 'auditing-the-unseen'],
   ['en/publications/auditing-the-unseen/index.html', 'auditing-the-unseen'],
   ['en/publications/the-trade-in-personal-data/index.html', 'the-trade-in-personal-data'],
