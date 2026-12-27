@@ -15,9 +15,10 @@ const latestDate = dataset.milestones.at(-1)!.date;
     subject="AI financing"
     intro="A supplier can sell chips, fund its customer and back the value of equipment. Trace these roles across Nvidia, Anthropic, Google and Broadcom, then the circuits around OpenAI, SB Energy, Aligned, Nebius and SpaceX. A separate Shanghai circuit shows the server collateral reported by Bloomberg."
     boundary="Share subscriptions, compute purchases and guarantees are different obligations. Amounts can cover successive stages of the same circuit and cannot be added together. Each relationship retains its publication date and conditions. SB Energy’s prepayment remains separate from the campus guarantees, with no AIP funding inferred. Shanghai’s declared equipment value is in CNY. Loan principal is unknown."
-    selectedRelation="nvidia-sb-guarantee"
+    selectedRelation="broadcom-spv-residual-support"
     hubs={['nvidia', 'anthropic', 'aip', 'shanghai-longjie-yaoteng']}
     entryPoints={[
+      { label: 'Broadcom and Anthropic: the $43bn guarantee cap', relation: 'broadcom-spv-residual-support', date: latestDate },
       { label: 'Nvidia’s maximum gross guarantee exposure', relation: 'nvidia-sb-guarantee', date: latestDate },
       { label: 'SpaceX signs its GPU finance lease', relation: 'gpu-lessor-spacex', date: '2026-12-04' },
       { label: 'Anthropic closes its private placement', relation: 'nvidia-anthropic-equity', date: '2026-11-25' },
@@ -42,8 +43,9 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="atlas-overview" aria-labelledby="ai-review-title">
-      <p class="ia-review-date">Reviewed <time datetime="2026-12-10">10 December 2026</time></p>
+      <p class="ia-review-date">Reviewed <time datetime="2026-12-27">27 December 2026</time></p>
       <h2 id="ai-review-title">Guarantees and financing agreements</h2>
+      <p>Broadcom’s <a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm">December 16 annual report</a> details a $43 billion guarantee cap for the vehicle leasing equipment to Anthropic. Broadcom also reports that none of those racks had been deployed and no convertible rent notes had been issued as of November 1.</p>
       <p><a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">Nvidia’s December 9 10-Q</a> reports maximum gross exposure of $118 billion at October 25, including $105 billion in guarantees tied to SB Energy. Those guarantees generally take effect when the relevant leases begin.</p>
       <p><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm">SpaceX says it signed the master finance lease</a> on December 1. The lessor can acquire up to approximately $51.3 billion of equipment in tranches. <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm">Anthropic’s November 25 8-K</a> confirms that its approximately $26 billion private placement closed with seven subscribers.</p>
       <details class="ia-previous"><summary>Shanghai’s reported server collateral</summary>

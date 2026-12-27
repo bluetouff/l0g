@@ -164,6 +164,20 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
       "publishedOn": "2026-12-09",
       "locator": "Note 10, Guarantees : exposition brute maximale par catégorie et conditions des garanties de SB Energy. Analyse de gestion, section Land, Power, and Shell : baux, capacité et conditions de démarrage."
+    },
+    {
+      "id": "avgo-8k-20261027",
+      "title": "Broadcom : 8-K sur le montage de location d’octobre",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000119312526434271/d148323d8k.htm",
+      "publishedOn": "2026-10-27",
+      "locator": "Item 2.03 : opération du 26 octobre, formule de la garantie après défaut et plafond à plein déploiement."
+    },
+    {
+      "id": "avgo-10k-20261216",
+      "title": "Broadcom : rapport annuel pour l’exercice clos le 1er novembre 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+      "publishedOn": "2026-12-16",
+      "locator": "Note 14, Guarantees with a Special Purpose Entity : garantie de valeur résiduelle, facilité du véhicule, garanties de swaps et billets convertibles de loyers au 1er novembre."
     }
   ],
   "nodes": [
@@ -1109,6 +1123,20 @@
           "sources": [
             "anthropic-broadcom-npa-20261102"
           ]
+        },
+        {
+          "publishedOn": "2026-12-16",
+          "recordedOn": "2026-12-27",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Billets de loyers · aucune émission au 1er novembre",
+          "claim": "Le 10-K confirme le plafond de 42 milliards de dollars de billets convertibles destinés exclusivement au paiement de loyers, prévu par l’accord publié par Anthropic. Broadcom précise qu’au 1er novembre il n’avait reçu aucun billet et que la facilité ne pouvait pas encore être utilisée, faute de déploiement des équipements.",
+          "limit": "Les 42 milliards désignent une capacité conditionnelle de financement des loyers. Les billets, lorsqu’ils sont émis, servent à régler des loyers éligibles par compensation ou paiement au bailleur. Il s’agit d’un dispositif distinct de la garantie de valeur résiduelle.",
+          "watch": "Première émission, déploiement des équipements et modalités de conversion.",
+          "sources": [
+            "avgo-10k-20261216",
+            "anthropic-broadcom-npa-20261102"
+          ]
         }
       ],
       "reading": {
@@ -1133,6 +1161,27 @@
           "sources": [
             "broadcom-spv-20261026"
           ]
+        },
+        {
+          "publishedOn": "2026-12-16",
+          "recordedOn": "2026-12-27",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Garantie de valeur résiduelle · plafond de 43 Md$",
+          "claim": "Le 10-K détaille le montage d’octobre. Si le locataire fait défaut et que la valeur des équipements ne couvre pas le solde, le soutien de Broadcom couvre l’écart positif entre 72,5 % des loyers restant dus et le produit de la revente ou de la remise en location, dans la limite de 43 milliards de dollars. Au 1er novembre, Broadcom indique qu’aucun équipement n’avait été déployé et qu’aucun passif n’était comptabilisé au titre de cette garantie.",
+          "limit": "Les 43 milliards plafonnent cette garantie, tandis que les 63 milliards annoncés par les partenaires décrivent le montage de financement du véhicule. Les garanties des swaps de taux, dont l’exposition maximale déclarée est de 5,5 milliards, et la facilité de prêt au véhicule pouvant atteindre 1,5 milliard relèvent de mécanismes distincts.",
+          "watch": "Déploiements, paiements des loyers, passif de garantie et valeur de revente des équipements.",
+          "sources": [
+            "avgo-10k-20261216",
+            "avgo-8k-20261027",
+            "broadcom-spv-20261026"
+          ],
+          "amount": {
+            "value": "43000000000",
+            "currency": "USD",
+            "kind": "conditional-cap",
+            "label": "Plafond de la garantie de valeur résiduelle"
+          }
         }
       ],
       "reading": {
@@ -1276,6 +1325,11 @@
       "date": "2026-12-09",
       "label": "Nvidia · ventilation des garanties",
       "change": "Le 10-Q détaille 118 milliards de dollars d’exposition brute maximale au 25 octobre. Le plafond de 105 milliards pour SB Energy figure déjà dans ce total. Le démarrage des baux dépend du financement et de la mise en service du campus."
+    },
+    {
+      "date": "2026-12-16",
+      "label": "Broadcom · plafonds et état du déploiement",
+      "change": "Le 10-K détaille la garantie de valeur résiduelle du montage d’octobre, plafonnée à 43 milliards de dollars. Au 1er novembre, Broadcom indique qu’aucun équipement n’avait été déployé et qu’aucun billet n’avait été émis au titre de la facilité de loyers."
     }
   ]
 }

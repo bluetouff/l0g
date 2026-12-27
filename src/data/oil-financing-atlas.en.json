@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "178d57190a30d458ea02851eb27a351d7ff535ef20f8582afd756012a9466c5d",
+  "sourceSha256": "b944b8e75bb5ae0c00dc2a571fa1e12963b7c3b5536a42737499527397b31462",
   "title": "Oil financing atlas",
   "sources": {
     "sienna-judgment-2023": {
@@ -93,6 +93,14 @@
     "trafigura-annual-20261208": {
       "title": "Trafigura: 2026 annual report",
       "locator": "Report published December 8. Page 17: Gabon agreement. Page 113, note 42: Volare gross proceeds and ownership, CVR subscription and commercial agreements."
+    },
+    "cvr-8k-20261215": {
+      "title": "CVR Energy: Form 8-K on the refinery acquisition closing",
+      "locator": "Items 2.01 and 3.02: acquisition closing and financing, Trafigura’s equity investment and commencement of commercial obligations."
+    },
+    "cvr-424b7-20261215": {
+      "title": "CVR Energy: prospectus supplement for Trafigura’s shares",
+      "locator": "The Transactions, Commercial Partner Equity Investment: common shares, convertible preferred shares and related rights."
     }
   },
   "nodes": {
@@ -617,6 +625,12 @@
           "claim": "Trafigura expects its combined support to exceed $1 billion, including $800 million of equity and support from crude intermediation. The agreements also provide for purchases of certain refined products. CVR’s filing specifies that Trafigura Trading LLC will purchase initial inventories and that CVR subsidiaries take title to crude as it leaves designated storage tanks.",
           "limit": "The annual report describes a pending acquisition and retains the closing condition. The expected total combines two forms of support, and the report gives no separate figure for intermediation.",
           "watch": "Acquisition closing, settlement of the subscription and start of intermediation."
+        },
+        "2026-12-15": {
+          "label": "$800m Trafigura placement closes with the refinery acquisition",
+          "claim": "CVR Energy closed the Mandan and St. Paul Park refinery acquisition on December 15. Trafigura US Holdings bought 11,656,746 common shares and 3,361,088 non-voting convertible preferred shares for $800 million. Another Trafigura affiliate purchased certain inventory linked to the assets. Some crude supply obligations commenced at closing.",
+          "limit": "The $800 million is the equity purchase price. Inventory purchases and crude intermediation are separate. The filings do not quantify cash advanced under the intermediation arrangements.",
+          "watch": "First financial disclosures on inventories and supply flows in the parties’ accounts."
         }
       }
     }
@@ -689,6 +703,10 @@
     "2026-12-08": {
       "label": "Trafigura · annual report",
       "change": "The annual report quantifies the gross proceeds of Volare’s placement and Trafigura’s resulting stake. The announced CVR support remains tied to completion of the acquisition."
+    },
+    "2026-12-15": {
+      "label": "Trafigura and CVR: acquisition closes",
+      "change": "CVR’s Form 8-K confirms the refinery acquisition and Trafigura’s $800 million equity placement. Cash advances under the intermediation arrangements remain unquantified."
     }
   }
 }

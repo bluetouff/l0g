@@ -19,12 +19,12 @@ const latestDate = dataset.milestones.at(-1)!.date;
     subject="financement du pétrole"
     intro="Suivez le paiement d’une cargaison, les avances remboursées par des cargaisons ou leurs recettes, les crédits de négoce et le financement de navires ou de raffineries."
     boundary="Les flèches représentent des relations documentées à différentes dates. Dans chaque fiche, les plafonds, les versements et les engagements conditionnels ont leur propre périmètre."
-    selectedRelation="trafigura-gabon-prepayment"
+    selectedRelation="trafigura-cvr-support"
     hubs={['unicredit', 'trafigura', 'escrow']}
     entryPoints={[
       { label: 'Gabon : le montant versé sur l’avance pétrolière', relation: 'trafigura-gabon-prepayment', date: '2026-08-05' },
       { label: 'Gran Tierra : le remboursement en livraisons de brut', relation: 'trafigura-gran-tierra-prepayment', date: '2026-11-06' },
-      { label: 'CVR : le financement des raffineries', relation: 'trafigura-cvr-support', date: latestDate },
+      { label: 'CVR : le placement Trafigura de 800 M$ clôturé', relation: 'trafigura-cvr-support', date: latestDate },
       { label: 'Comment Volare compte-t-il financer le navire supplémentaire ?', relation: 'volare-fleet-programme', date: latestDate },
       { label: 'Où en est le financement de Volare ?', relation: 'investors-volare', date: latestDate },
       { label: 'Comment les navires exploités sont-ils financés ?', relation: 'bocomm-volare-leasebacks', date: '2026-10-05' },
@@ -43,7 +43,8 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="oil-overview" aria-labelledby="oil-circuits-title">
-      <p><strong>Ajouts vérifiés le <time datetime="2026-12-10">10 décembre 2026</time>.</strong> Le <a href="https://dgb-gabon.net/uploads/investisseurs/p6YcSjjWXj103kdQx2rcTJrxdGCvqDoP.pdf">prospectus du Gabon</a> indique 241 millions de dollars versés au 30 juin au titre d’une avance remboursable sur les recettes de cargaisons de brut. Le <a href="https://www.sec.gov/Archives/edgar/data/1273441/000127344126000039/R13.htm">rapport trimestriel de Gran Tierra</a> détaille des remboursements effectués en livraisons de brut. Le <a href="https://www.trafigura.com/media/miadal41/2026_trafigura_annual_report.pdf">rapport annuel de Trafigura du 8 décembre</a> précise le produit brut du placement Volare, de l’ordre de 549 millions de dollars, et décrit son projet d’investissement dans les activités de raffinage de CVR.</p>
+      <p><strong>Ajout vérifié le <time datetime="2026-12-27">27 décembre 2026</time>.</strong> Le <a href="https://www.sec.gov/Archives/edgar/data/1376139/000137613926000054/cvi-20261215.htm">8-K de CVR Energy</a> confirme le rachat des raffineries de Mandan et St. Paul Park le 15 décembre et la souscription de 800 millions de dollars par Trafigura. Le <a href="https://www.sec.gov/Archives/edgar/data/1376139/000137613926000056/a424b7-cvrenergyprospectus.htm">prospectus</a> détaille aussi le démarrage des contrats de fourniture de brut, conclus pour une durée initiale d’environ dix ans.</p>
+      <p><strong>Ajouts vérifiés le <time datetime="2026-12-10">10 décembre 2026</time>.</strong> Le <a href="https://dgb-gabon.net/uploads/investisseurs/p6YcSjjWXj103kdQx2rcTJrxdGCvqDoP.pdf">prospectus du Gabon</a> indique 241 millions de dollars versés au 30 juin au titre d’une avance remboursable sur les recettes de cargaisons de brut. Le <a href="https://www.sec.gov/Archives/edgar/data/1273441/000127344126000039/R13.htm">rapport trimestriel de Gran Tierra</a> détaille des remboursements effectués en livraisons de brut. Le <a href="https://www.trafigura.com/media/miadal41/2026_trafigura_annual_report.pdf">rapport annuel de Trafigura du 8 décembre</a> précise le produit brut du placement Volare, de l’ordre de 549 millions de dollars.</p>
       <details>
         <summary id="oil-circuits-title">Quatre circuits pour lire le financement</summary>
         <ol>

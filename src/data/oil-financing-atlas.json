@@ -164,6 +164,20 @@
       "url": "https://www.trafigura.com/media/miadal41/2026_trafigura_annual_report.pdf",
       "publishedOn": "2026-12-08",
       "locator": "Rapport publié le 8 décembre. Page 17 : accord gabonais. Page 113, note 42 : produit brut et participation de Volare, souscription et accords commerciaux avec CVR."
+    },
+    {
+      "id": "cvr-8k-20261215",
+      "title": "CVR Energy : 8-K sur la clôture de l’acquisition des raffineries",
+      "url": "https://www.sec.gov/Archives/edgar/data/1376139/000137613926000054/cvi-20261215.htm",
+      "publishedOn": "2026-12-15",
+      "locator": "Items 2.01 et 3.02 : clôture et financement de l’acquisition, placement Trafigura et effets des accords commerciaux."
+    },
+    {
+      "id": "cvr-424b7-20261215",
+      "title": "CVR Energy : prospectus sur les titres acquis par Trafigura",
+      "url": "https://www.sec.gov/Archives/edgar/data/1376139/000137613926000056/a424b7-cvrenergyprospectus.htm",
+      "publishedOn": "2026-12-15",
+      "locator": "Rubrique The Transactions, Commercial Partner Equity Investment : ventilation entre actions ordinaires et actions de préférence convertibles et droits associés."
     }
   ],
   "nodes": [
@@ -1159,6 +1173,20 @@
             "cvr-acquisition-20261103",
             "trafigura-annual-20261208"
           ]
+        },
+        {
+          "publishedOn": "2026-12-15",
+          "recordedOn": "2026-12-27",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Raffineries acquises · placement Trafigura de 800 M$ réalisé",
+          "claim": "CVR Energy clôture l’achat des raffineries de Mandan et St. Paul Park le 15 décembre. Trafigura US Holdings acquiert pour 800 millions de dollars 11 656 746 actions ordinaires et 3 361 088 actions de préférence convertibles sans droit de vote. Une autre filiale de Trafigura acquiert certains stocks liés aux actifs repris. Des obligations de fourniture de brut commencent à la clôture.",
+          "limit": "Les 800 millions correspondent au prix du placement en actions. Le rachat de stocks et l’intermédiation sur le brut sont distincts. Les pièces ne chiffrent pas la somme déjà avancée au titre de l’intermédiation.",
+          "watch": "Premières données financières sur les stocks et les flux de fourniture dans les comptes des parties.",
+          "sources": [
+            "cvr-8k-20261215",
+            "cvr-424b7-20261215"
+          ]
         }
       ]
     }
@@ -1248,6 +1276,11 @@
       "date": "2026-12-08",
       "label": "Trafigura · comptes annuels",
       "change": "Le rapport annuel chiffre le produit brut du placement Volare et la participation de Trafigura après placement. Le soutien annoncé à CVR reste lié à la réalisation de l’acquisition."
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Trafigura et CVR · acquisition clôturée",
+      "change": "Le 8-K de CVR confirme la clôture du rachat des raffineries et le placement de 800 millions de dollars souscrit par Trafigura. Le montant des avances d’intermédiation reste à établir."
     }
   ]
 }

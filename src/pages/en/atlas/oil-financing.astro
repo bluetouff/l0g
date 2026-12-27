@@ -15,12 +15,12 @@ const latestDate = dataset.milestones.at(-1)!.date;
     subject="oil financing"
     intro="Follow a cargo payment, advances repaid through oil deliveries or their proceeds, trader credit facilities, and financing for ships and refineries."
     boundary="Each arrow represents a documented relationship at a particular date. The records specify the scope of facility limits, payments and conditional commitments."
-    selectedRelation="trafigura-gabon-prepayment"
+    selectedRelation="trafigura-cvr-support"
     hubs={['unicredit', 'trafigura', 'escrow']}
     entryPoints={[
       { label: 'Gabon: amounts disbursed under the oil advance', relation: 'trafigura-gabon-prepayment', date: '2026-08-05' },
       { label: 'Gran Tierra: repayment in crude deliveries', relation: 'trafigura-gran-tierra-prepayment', date: '2026-11-06' },
-      { label: 'CVR: refinery financing', relation: 'trafigura-cvr-support', date: latestDate },
+      { label: 'CVR: Trafigura closes its $800m equity investment', relation: 'trafigura-cvr-support', date: latestDate },
       { label: 'How does Volare plan to finance its additional vessel?', relation: 'volare-fleet-programme', date: latestDate },
       { label: 'What is the status of Volare’s financing?', relation: 'investors-volare', date: latestDate },
       { label: 'How are the operating vessels financed?', relation: 'bocomm-volare-leasebacks', date: '2026-10-05' },
@@ -39,7 +39,8 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="oil-overview" aria-labelledby="oil-circuits-title">
-      <p><strong>Additions verified on <time datetime="2026-12-10">10 December 2026</time>.</strong> <a href="https://dgb-gabon.net/uploads/investisseurs/p6YcSjjWXj103kdQx2rcTJrxdGCvqDoP.pdf">Gabon’s offering circular</a> reports $241 million disbursed by June 30 under an advance repaid from cargo proceeds. <a href="https://www.sec.gov/Archives/edgar/data/1273441/000127344126000039/R13.htm">Gran Tierra’s quarterly filing</a> documents repayments made in crude deliveries. <a href="https://www.trafigura.com/media/miadal41/2026_trafigura_annual_report.pdf">Trafigura’s December 8 annual report</a> puts Volare’s gross placement proceeds at approximately $549 million and describes its proposed investment in CVR’s refining operations.</p>
+      <p><strong>Addition verified on <time datetime="2026-12-27">27 December 2026</time>.</strong> <a href="https://www.sec.gov/Archives/edgar/data/1376139/000137613926000054/cvi-20261215.htm">CVR Energy’s Form 8-K</a> confirms the December 15 purchase of the Mandan and St. Paul Park refineries and Trafigura’s $800 million equity investment. The <a href="https://www.sec.gov/Archives/edgar/data/1376139/000137613926000056/a424b7-cvrenergyprospectus.htm">prospectus supplement</a> also records the start of crude supply arrangements with an initial term of about ten years.</p>
+      <p><strong>Additions verified on <time datetime="2026-12-10">10 December 2026</time>.</strong> <a href="https://dgb-gabon.net/uploads/investisseurs/p6YcSjjWXj103kdQx2rcTJrxdGCvqDoP.pdf">Gabon’s offering circular</a> reports $241 million disbursed by June 30 under an advance repaid from cargo proceeds. <a href="https://www.sec.gov/Archives/edgar/data/1273441/000127344126000039/R13.htm">Gran Tierra’s quarterly filing</a> documents repayments made in crude deliveries. <a href="https://www.trafigura.com/media/miadal41/2026_trafigura_annual_report.pdf">Trafigura’s December 8 annual report</a> puts Volare’s gross placement proceeds at approximately $549 million.</p>
       <details>
         <summary id="oil-circuits-title">Four ways to follow the financing</summary>
         <ol>

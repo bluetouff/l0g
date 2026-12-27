@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "8ecd988f131af30c03873e65a30818b7980e5017ae1d5b1d99bda031b2744605",
+  "sourceSha256": "9f030fbbb7dc5ff08afbff03520cb3dd0b4061ad64e28a36fae4ae36b5acbb32",
   "title": "AI financing atlas",
   "sources": {
     "aip-2024": {
@@ -93,6 +93,14 @@
     "nvda-10q-20261209": {
       "title": "Nvidia: Form 10-Q for the quarter ended October 25, 2026",
       "locator": "Note 10, Guarantees: maximum gross exposure by category and SB Energy guarantee terms. Management discussion, Land, Power, and Shell: leases, capacity and commencement conditions."
+    },
+    "avgo-8k-20261027": {
+      "title": "Broadcom: October rack-lease financing on Form 8-K",
+      "locator": "Item 2.03: October 26 transaction, backstop formula on default and cap at full deployment."
+    },
+    "avgo-10k-20261216": {
+      "title": "Broadcom: annual report for the fiscal year ended November 1, 2026",
+      "locator": "Note 14, Guarantees with a Special Purpose Entity: residual value backstop, vehicle facility, swap guarantees and convertible rent notes as of November 1."
     }
   },
   "nodes": {
@@ -576,6 +584,12 @@
           "claim": "Broadcom provides for up to $42bn of convertible notes for eligible rents. Settlement uses set-off or payment to the third-party lessor. Interest is capitalised.",
           "limit": "This cap is not unrestricted cash for Anthropic. Draws depend on service readiness and revenue conditions, including redacted thresholds.",
           "watch": "Draws, service readiness, interest and conversion terms."
+        },
+        "2026-12-16": {
+          "label": "Rent notes: none issued as of November 1",
+          "claim": "The 10-K confirms the $42 billion cap on convertible notes dedicated to rent payments under the agreement disclosed by Anthropic. Broadcom reports that it had received no notes as of November 1 and that the facility was unavailable because no racks had been deployed.",
+          "limit": "The $42 billion is conditional financing capacity for rent. Notes, when issued, settle eligible rent by offset or by payment to the lessor. The facility is separate from the residual value guarantee.",
+          "watch": "First issuance, rack deployments and conversion terms."
         }
       },
       "reading": {
@@ -590,6 +604,13 @@
           "claim": "The partners announce Broadcom support for the vehicle equivalent to first-lien financing.",
           "limit": "The October 26 release does not specify the detailed formula. The $63bn figure describes the whole transaction, not an estimated loss.",
           "watch": "Commissioning, repayments and changes to Broadcom’s support."
+        },
+        "2026-12-16": {
+          "label": "$43bn residual value guarantee cap",
+          "claim": "The 10-K details the October arrangement. If the lessee defaults and the equipment value falls short of its remaining obligations, Broadcom covers any shortfall between 72.5% of the outstanding lease amounts and proceeds from resale or re-lease, subject to a $43 billion cap. Broadcom reported that no racks had been deployed and no residual guarantee liability had been recorded as of November 1.",
+          "limit": "The $43 billion caps the residual value guarantee. The $63 billion announced by the financing partners describes the vehicle’s overall financing structure. Swap guarantees with a reported $5.5 billion maximum exposure and a loan facility of up to $1.5 billion for the vehicle are separate mechanisms.",
+          "watch": "Rack deployments, rent payments, recognized guarantee liability and equipment resale values.",
+          "amountLabel": "Residual value guarantee cap"
         }
       },
       "reading": {
@@ -694,6 +715,10 @@
     "2026-12-09": {
       "label": "Nvidia · breakdown of guarantees",
       "change": "The Form 10-Q reports $118 billion in maximum gross exposure as of October 25, including the $105 billion cap for SB Energy. The lease start depends on financing and commissioning the campus."
+    },
+    "2026-12-16": {
+      "label": "Broadcom: guarantee cap and deployment status",
+      "change": "The 10-K details the October arrangement’s $43 billion residual guarantee cap. Broadcom reported no rack deployments and no issuance under the rent note facility as of November 1."
     }
   }
 }

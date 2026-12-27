@@ -82,7 +82,7 @@ test('Shanghai cannot backdate its reporting or place CNY equipment values in th
   }
 });
 
-test('Shanghai’s additional row remains bounded and is reserved for the AI atlas', () => {
+test('Shanghai’s additional row remains bounded and oil does not gain a row', () => {
   assert.equal(Math.max(...source.nodes.map(item => item.row)), 6);
   for (const row of [-1, 7, 1000, 6.5]) {
     const candidate = structuredClone(source);
@@ -93,11 +93,9 @@ test('Shanghai’s additional row remains bounded and is reserved for the AI atl
   const node = overlap.nodes.find(item => item.id === 'shanghai-longjie-yaoteng');
   node.column = 1;
   assert.throws(() => assertAtlasDataset(overlap), /positions superposées/);
-  for (const dataset of [credit, oil]) {
-    const candidate = structuredClone(dataset);
-    candidate.nodes[0].row = 6;
-    assert.throws(() => assertAtlasDataset(candidate), /position invalide/);
-  }
+  const oilCandidate = structuredClone(oil);
+  oilCandidate.nodes[0].row = 6;
+  assert.throws(() => assertAtlasDataset(oilCandidate), /position invalide/);
 });
 
 test('Anthropic supplier finance preserves disclosure cutoffs and separate purchase, equity and rent obligations', () => {
@@ -449,7 +447,30 @@ test('shared links select only known dates and relations and cannot enable an an
 
 test('links never imply a financing contract from the shared Nvidia node', () => {
   assert.equal(source.relations.some(item => item.from === 'aip' && ['sb-energy', 'openai-tenant'].includes(item.to)), false);
-  assert.equal(source.relations.some(item => item.observations.some(observation => observation.amount) && item.id !== 'nvidia-sb-guarantee'), false);
+  const cappedRelations = source.relations.filter(item => item.observations.some(observation => observation.amount));
+  assert.deepEqual(cappedRelations.map(item => item.id).sort(), ['broadcom-spv-residual-support', 'nvidia-sb-guarantee']);
+});
+
+test('December filings update separate contractual relations at their publication dates', () => {
+  const broadcomId = 'broadcom-spv-residual-support';
+  const novemberState = atlasAt(source, '2026-12-15').relations.find(item => item.id === broadcomId);
+  const decemberState = atlasAt(source, '2026-12-16').relations.find(item => item.id === broadcomId);
+  assert.equal(novemberState.observation.amount, undefined);
+  assert.equal(decemberState.observation.amount.value, '43000000000');
+  assert.equal(atlasSelection(source, '#date=2026-12-16&relation=broadcom-spv-residual-support&scenario=default').scenario, false);
+
+  const cloId = 'investors-arcc-clo11';
+  assert.equal(atlasAt(credit, '2026-12-14').relations.some(item => item.id === cloId), false);
+  const clo = atlasAt(credit, '2026-12-15').relations.find(item => item.id === cloId);
+  assert.equal(clo.to, 'arcc-clo11');
+  assert.equal(clo.observation.amount, undefined);
+  assert.deepEqual(clo.observation.sources, ['arcc-clo11-8k-20261215', 'arcc-clo11-indenture-20261215']);
+
+  const cvrId = 'trafigura-cvr-support';
+  assert.equal(atlasAt(oil, '2026-12-14').relations.find(item => item.id === cvrId).observation.publishedOn, '2026-12-08');
+  const closing = atlasAt(oil, '2026-12-15').relations.find(item => item.id === cvrId);
+  assert.equal(closing.observation.publishedOn, '2026-12-15');
+  assert.equal(closing.observation.amount, undefined);
 });
 
 test('new AI investments enter on publication, separately from the lease guarantee', () => {
@@ -619,8 +640,8 @@ test('Volare’s later stabilisation purchases cannot replace or duplicate the e
 
 test('the additional private-credit row remains bounded and cannot overlap another actor', () => {
   assertAtlasDataset(credit);
-  assert.equal(Math.max(...credit.nodes.map(item => item.row)), 5);
-  for (const row of [-1, 6, 1000, 5.5]) {
+  assert.equal(Math.max(...credit.nodes.map(item => item.row)), 6);
+  for (const row of [-1, 7, 1000, 6.5]) {
     const changed = structuredClone(credit);
     changed.nodes.find(item => item.id === 'pg-insurers').row = row;
     assert.throws(() => assertAtlasDataset(changed), /position invalide/);

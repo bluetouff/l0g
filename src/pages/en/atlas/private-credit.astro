@@ -15,9 +15,11 @@ const latestDate = dataset.milestones.at(-1)!.date;
     subject="private credit"
     intro="Who supplies the capital, who manages the funds, and who borrows? Explore corporate lending around Ares Capital and asset-backed finance around Apollo, Athene and ATLAS SP, including Pagaya’s securitizations and Partners Group’s rated feeders for insurers."
     boundary="The map covers selected published relationships, mainly in the United States. One actor can participate in several financing chains: that does not establish that a bank funds a particular loan or guarantees the other participants. ATLAS SP is a company, separate from l0g’s financial atlases."
-    selectedRelation="arcc-mfic-acquisition"
+    selectedRelation="investors-arcc-clo11"
     hubs={['arcc', 'atlas-sp', 'athene']}
     entryPoints={[
+      { label: 'Ares Capital: $595m of notes sold to third parties', relation: 'investors-arcc-clo11', date: latestDate },
+      { label: 'Ares Capital: the notes it kept', relation: 'arcc-clo11-contribution', date: latestDate },
       { label: 'ARCC and MFIC clear the U.S. antitrust waiting period', relation: 'arcc-mfic-acquisition', date: '2026-12-03' },
       { label: 'Apollo buys back a share of the manager’s fee rights', relation: 'apollo-athene', date: latestDate },
       { label: 'Which guarantees support Atlas’s deferred purchase price?', relation: 'athene-credit-suisse-guarantees', date: latestDate },
@@ -40,9 +42,10 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="credit-overview" aria-labelledby="credit-circuits-title">
-      <p class="credit-review"><strong>Additions verified on <time datetime="2026-12-10">10 December 2026</time>.</strong> The <a href="https://www.ftc.gov/legal-library/browse/early-termination-notices/20270280">FTC granted early termination of the U.S. waiting period</a> for Ares Capital’s proposed acquisition of MFIC. The <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926132180/tm2629230d1_n148c.htm">preliminary filing</a> describes the other conditions, including a vote by MFIC shareholders. In a separate transaction, <a href="https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm">Apollo announced the repurchase</a> of part of James Belardi’s economic interest in the parent of ISG, which manages investments for Athene.</p>
+      <p class="credit-review"><strong>Addition verified on <time datetime="2026-12-27">27 December 2026</time>.</strong> <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926137324/tm2631720d1_8k.htm">Ares Capital’s Form 8-K</a> details a loan securitization that closed on December 10. Its subsidiary sold <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926137324/tm2631720d1_ex4-1.htm">$595 million in secured notes</a> to third parties. Ares Capital retained about $283.8 million in subordinated notes, which rank behind the secured notes under the indenture.</p>
       <details>
         <summary id="credit-circuits-title">Understand the roles in private credit</summary>
+      <p><strong>Additions verified on <time datetime="2026-12-10">10 December 2026</time>.</strong> The <a href="https://www.ftc.gov/legal-library/browse/early-termination-notices/20270280">FTC granted early termination of the U.S. waiting period</a> for Ares Capital’s proposed acquisition of MFIC. The <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926132180/tm2629230d1_n148c.htm">preliminary filing</a> describes the other conditions, including a vote by MFIC shareholders. In a separate transaction, <a href="https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm">Apollo announced the repurchase</a> of part of James Belardi’s economic interest in the parent of ISG, which manages investments for Athene.</p>
         <p>In these financing chains, ARCC lends to companies while ATLAS SP finances portfolios of receivables, including personal loans. Banks remain involved in funding the intermediaries.</p>
         <ol class="credit-roles">
           <li><span>Supply capital</span><h3>Investors and insurers</h3><p>Pension funds, insurers and other investors allocate capital. They may invest through a fund or hold an investment on their own balance sheet.</p></li>

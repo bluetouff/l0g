@@ -136,6 +136,20 @@
       "url": "https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm",
       "publishedOn": "2026-12-09",
       "locator": "8-K signé le 9 décembre, rubrique Repurchase of Partnership Interest : gérant d’Athene, modalités de distribution de la participation et prix annoncé du rachat."
+    },
+    {
+      "id": "arcc-clo11-8k-20261215",
+      "title": "Ares Capital : 8-K sur la clôture du CLO 11",
+      "url": "https://www.sec.gov/Archives/edgar/data/1287750/000110465926137324/tm2631720d1_8k.htm",
+      "publishedOn": "2026-12-15",
+      "locator": "Items 1.01 et 2.03 : clôture le 10 décembre, consolidation, placement des titres garantis et conservation des titres subordonnés."
+    },
+    {
+      "id": "arcc-clo11-indenture-20261215",
+      "title": "Ares Direct Lending CLO 11 : contrat d’émission",
+      "url": "https://www.sec.gov/Archives/edgar/data/1287750/000110465926137324/tm2631720d1_ex4-1.htm",
+      "publishedOn": "2026-12-15",
+      "locator": "Annexe 4.1, section 2.3 : montants nominaux exacts des classes A-1, A-2, B et subordonnée, taux et échéances."
     }
   ],
   "nodes": [
@@ -306,6 +320,20 @@
       "role": "Créancier nommé dans le 10-Q",
       "column": 3,
       "row": 5
+    },
+    {
+      "id": "arcc-clo11-investors",
+      "label": "Porteurs du CLO 11",
+      "role": "Souscripteurs tiers de titres garantis",
+      "column": 1,
+      "row": 6
+    },
+    {
+      "id": "arcc-clo11",
+      "label": "Ares Direct Lending CLO 11",
+      "role": "Véhicule de titrisation consolidé par ARCC",
+      "column": 2,
+      "row": 6
     }
   ],
   "relations": [
@@ -902,6 +930,48 @@
           ]
         }
       ]
+    },
+    {
+      "id": "investors-arcc-clo11",
+      "from": "arcc-clo11-investors",
+      "to": "arcc-clo11",
+      "observations": [
+        {
+          "publishedOn": "2026-12-15",
+          "recordedOn": "2026-12-27",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Titres garantis placés · 595 M$ de nominal",
+          "claim": "Le CLO 11, filiale détenue à 100 % et consolidée par Ares Capital, clôture le 10 décembre une titrisation adossée à des prêts d’entreprises. Les classes garanties A-1, A-2 et B sont placées auprès de tiers. L’addition des nominaux du contrat d’émission donne 595 millions de dollars.",
+          "limit": "Les quelque 878,8 millions de dollars de nominal total incluent 283,755 millions de titres subordonnés conservés par Ares Capital. Le nominal des titres placés diffère du produit net et les acheteurs ne sont pas nommés dans le 8-K.",
+          "watch": "Produit net, remboursements déclarés et composition du portefeuille sous-jacent.",
+          "sources": [
+            "arcc-clo11-8k-20261215",
+            "arcc-clo11-indenture-20261215"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "arcc-clo11-contribution",
+      "from": "arcc",
+      "to": "arcc-clo11",
+      "observations": [
+        {
+          "publishedOn": "2026-12-15",
+          "recordedOn": "2026-12-27",
+          "review": "reviewed",
+          "kind": "contract",
+          "label": "Prêts apportés et titres subordonnés conservés",
+          "claim": "Ares Capital apporte à son véhicule un portefeuille diversifié de prêts de premier rang. Les titres garantis sont adossés à ces prêts. Ares Capital garde la totalité de la tranche subordonnée, soit 283,755 millions de dollars de nominal, éliminés lors de la consolidation.",
+          "limit": "La titrisation est consolidée au bilan d’Ares Capital. Le gestionnaire des actifs du véhicule est Ares Capital Management et l’administrateur du collatéral est U.S. Bank Trust. Ces mandats n’établissent aucun achat de titres par ces entités.",
+          "watch": "Évolution des prêts apportés, réinvestissements et exposition subordonnée conservée.",
+          "sources": [
+            "arcc-clo11-8k-20261215",
+            "arcc-clo11-indenture-20261215"
+          ]
+        }
+      ]
     }
   ],
   "milestones": [
@@ -989,6 +1059,11 @@
       "date": "2026-12-09",
       "label": "Apollo et Athene · commissions du gérant",
       "change": "Le 8-K décrit la part des commissions attachée à la participation de James Belardi dans la maison mère d’ISG et le rachat annoncé de la moitié de ces droits par Apollo."
+    },
+    {
+      "date": "2026-12-15",
+      "label": "Ares Capital · titrisation CLO 11",
+      "change": "La filiale d’Ares Capital a clôturé la titrisation le 10 décembre. Sur environ 878,8 millions de dollars de nominal, 595 millions de titres garantis sont placés auprès de tiers et 283,755 millions de titres subordonnés sont conservés par Ares Capital."
     }
   ]
 }

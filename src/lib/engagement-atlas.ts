@@ -115,7 +115,7 @@ export function assertAtlasDataset(value: unknown, allowProposals = false): asse
     sources.set(source.id, source.publishedOn);
   }
   const positions = new Set<string>();
-  const maximumRow = value.id === 'financement-ia' ? 6 : 5;
+  const maximumRow = value.id === 'financement-ia' || value.id === 'credit-prive' ? 6 : 5;
   for (const node of value.nodes) {
     object(node); text(node.label, 45); text(node.role, 70);
     keys(node, ['id', 'label', 'role', 'column', 'row']);

@@ -13,9 +13,10 @@ const latestDate = dataset.milestones.at(-1)!.date;
     subject="financement de l’IA"
     intro="Un fournisseur peut vendre des puces, financer son client et garantir la valeur des équipements. Suivez ces rôles chez Nvidia, Anthropic, Google et Broadcom, puis les circuits d’OpenAI, SB Energy, Aligned, Nebius et SpaceX. À Shanghai, un circuit séparé représente les garanties sur serveurs rapportées par Bloomberg."
     boundary="Souscriptions en actions, achats de calcul et garanties sont des obligations différentes. Plusieurs montants peuvent couvrir des étapes d’un même circuit et ne s’additionnent pas. Chaque relation conserve sa date de publication et ses conditions. Le préfinancement de SB Energy reste distinct des garanties du campus, sans financement d’AIP déduit. À Shanghai, la valeur déclarée du matériel est en CNY. Le principal des prêts reste à établir."
-    selectedRelation="nvidia-sb-guarantee"
+    selectedRelation="broadcom-spv-residual-support"
     hubs={['nvidia', 'anthropic', 'aip', 'shanghai-longjie-yaoteng']}
     entryPoints={[
+      { label: 'Broadcom et Anthropic : la garantie plafonnée à 43 Md$', relation: 'broadcom-spv-residual-support', date: latestDate },
       { label: 'Nvidia et l’exposition maximale de ses garanties', relation: 'nvidia-sb-guarantee', date: latestDate },
       { label: 'SpaceX : le crédit-bail GPU signé', relation: 'gpu-lessor-spacex', date: '2026-12-04' },
       { label: 'Anthropic : le placement privé clôturé', relation: 'nvidia-anthropic-equity', date: '2026-11-25' },
@@ -40,8 +41,9 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="ia-review" aria-labelledby="ia-review-title">
-      <p class="ia-review-date">Revue du <time datetime="2026-12-10">10 décembre 2026</time></p>
+      <p class="ia-review-date">Revue du <time datetime="2026-12-27">27 décembre 2026</time></p>
       <h2 id="ai-review-title">Garanties et contrats de financement</h2>
+      <p>Dans son <a href="https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm">rapport annuel du 16 décembre</a>, Broadcom détaille une garantie plafonnée à 43 milliards de dollars pour le véhicule qui loue des équipements à Anthropic. Broadcom indique aussi qu’au 1ᵉʳ novembre, aucun de ces équipements n’avait été déployé et qu’aucun billet convertible destiné aux loyers n’avait été émis.</p>
       <p>Le <a href="https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm">10-Q de Nvidia du 9 décembre</a> chiffre à 118 milliards de dollars l’exposition brute maximale au 25 octobre. Ce total comprend les 105 milliards de garanties liées à SB Energy. Ces garanties entrent généralement en vigueur au démarrage des baux concernés.</p>
       <p><a href="https://www.sec.gov/Archives/edgar/data/1181412/000162828026077444/spcx-20261201.htm">SpaceX déclare avoir signé le contrat-cadre de crédit-bail</a> le 1er décembre. Le bailleur peut acquérir jusqu’à environ 51,3 milliards de dollars de matériel par tranches. Chez Anthropic, le <a href="https://www.sec.gov/Archives/edgar/data/2130357/000162828026075973/ant-20261119.htm">8-K du 25 novembre</a> confirme la clôture du placement privé d’environ 26 milliards de dollars auprès de sept souscripteurs.</p>
       <details class="ia-previous"><summary>Shanghai : les serveurs déclarés en garantie</summary>

@@ -13,9 +13,11 @@ const latestDate = dataset.milestones.at(-1)!.date;
     subject="crédit privé"
     intro="Qui apporte les capitaux, qui gère les fonds et qui emprunte ? Explorez les prêts aux entreprises autour d’Ares Capital et le crédit adossé à des actifs autour d’Apollo, d’Athene et d’ATLAS SP, jusqu’aux titrisations de Pagaya et aux feeders de Partners Group destinés aux assureurs."
     boundary="La carte couvre une sélection de relations publiées, principalement aux États-Unis. Un même acteur peut intervenir dans plusieurs circuits : cela n’établit pas qu’une banque finance un prêt précis, ni qu’elle garantit les autres participants. ATLAS SP désigne ici une société, distincte des atlas l0g."
-    selectedRelation="arcc-mfic-acquisition"
+    selectedRelation="investors-arcc-clo11"
     hubs={['arcc', 'atlas-sp', 'athene']}
     entryPoints={[
+      { label: 'Ares Capital : 595 M$ placés auprès de tiers', relation: 'investors-arcc-clo11', date: latestDate },
+      { label: 'Ares Capital : les titres conservés', relation: 'arcc-clo11-contribution', date: latestDate },
       { label: 'ARCC et MFIC : fin du délai antitrust américain', relation: 'arcc-mfic-acquisition', date: '2026-12-03' },
       { label: 'Apollo rachète des droits sur les commissions du gérant', relation: 'apollo-athene', date: latestDate },
       { label: 'Qui garantit le prix différé d’Atlas ?', relation: 'athene-credit-suisse-guarantees', date: latestDate },
@@ -38,9 +40,10 @@ const latestDate = dataset.milestones.at(-1)!.date;
     ]}
   >
     <section slot="overview" class="credit-overview" aria-labelledby="credit-circuits-title">
-      <p class="credit-review"><strong>Ajouts vérifiés le <time datetime="2026-12-10">10 décembre 2026</time>.</strong> La <a href="https://www.ftc.gov/legal-library/browse/early-termination-notices/20270280">FTC a mis fin par anticipation au délai d’attente américain</a> pour le projet de rachat de MFIC par Ares Capital. Le <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926132180/tm2629230d1_n148c.htm">dépôt préliminaire</a> détaille les autres conditions, dont le vote des actionnaires de MFIC. Dans un circuit distinct, <a href="https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm">Apollo annonce le rachat</a> d’une partie des droits économiques de James Belardi dans la maison mère d’ISG, qui gère des placements pour Athene.</p>
+      <p class="credit-review"><strong>Ajout vérifié le <time datetime="2026-12-27">27 décembre 2026</time>.</strong> Le <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926137324/tm2631720d1_8k.htm">8-K d’Ares Capital</a> détaille une titrisation de prêts clôturée le 10 décembre. La filiale a placé <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926137324/tm2631720d1_ex4-1.htm">595 millions de dollars de titres garantis</a> auprès de tiers. Ares Capital a conservé environ 283,8 millions de dollars de titres subordonnés, remboursés après les titres garantis selon les règles du contrat.</p>
       <details>
       <summary id="credit-circuits-title">Comprendre les rôles dans le circuit du crédit privé</summary>
+      <p><strong>Ajouts vérifiés le <time datetime="2026-12-10">10 décembre 2026</time>.</strong> La <a href="https://www.ftc.gov/legal-library/browse/early-termination-notices/20270280">FTC a mis fin par anticipation au délai d’attente américain</a> pour le projet de rachat de MFIC par Ares Capital. Le <a href="https://www.sec.gov/Archives/edgar/data/1287750/000110465926132180/tm2629230d1_n148c.htm">dépôt préliminaire</a> détaille les autres conditions, dont le vote des actionnaires de MFIC. Dans un circuit distinct, <a href="https://www.sec.gov/Archives/edgar/data/1858681/000185868126000074/apo-20261208.htm">Apollo annonce le rachat</a> d’une partie des droits économiques de James Belardi dans la maison mère d’ISG, qui gère des placements pour Athene.</p>
       <p>Dans les circuits présentés, ARCC prête aux entreprises tandis qu’ATLAS SP finance des portefeuilles de créances, dont des prêts personnels. Les banques restent présentes dans le financement des intermédiaires.</p>
       <ol class="credit-roles">
         <li><span>Apporter des capitaux</span><h3>Investisseurs et assureurs</h3><p>Fonds de pension, assureurs et autres investisseurs allouent des capitaux. L’investissement peut passer par un fonds ou être détenu au bilan.</p></li>

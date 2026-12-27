@@ -31,6 +31,14 @@ Chaque traduction porte `sourceSha256`, le SHA-256 du `JSON.stringify` du corpus
 
 ## Trois dates distinctes
 
+### Enrichissement revu le 27 décembre 2026
+
+- IA : le 10-K de Broadcom du 16 décembre rapproche la garantie de valeur résiduelle du montage d’octobre et l’état des équipements au 1er novembre. Le plafond de 43 milliards de dollars couvre cette garantie. Les billets de loyers, les swaps et le prêt au véhicule suivent des mécanismes distincts.
+- Crédit privé : le 8-K d’Ares Capital du 15 décembre documente le CLO 11 clôturé le 10. Les montants nominaux de l’annexe 4.1 donnent 595 millions de dollars de titres garantis placés auprès de tiers et 283,755 millions de titres subordonnés conservés. Une rangée accueille le véhicule et les porteurs de ses titres garantis.
+- Pétrole : le 8-K et le prospectus de CVR du 15 décembre confirment la clôture du rachat des raffineries et le placement de 800 millions de dollars de Trafigura. Le prix des actions, le rachat de stocks et les flux de fourniture figurent sous des rubriques distinctes.
+
+La revue porte sur ces pièces. Les dates de publication, les périodes comptables et les coupes précédentes sont conservées.
+
 ### Enrichissement revu le 10 décembre 2026
 
 - IA : le placement privé d’Anthropic est clôturé le 20 novembre selon son 8-K du 25. Pour SpaceX, les titres dont le prix a été fixé le 20 novembre, la valeur du matériel prévu dans le bail signé le 1er décembre et le principal attendu des loyers décrivent des étapes du même financement. Le 10-Q de Nvidia du 9 décembre inclut le plafond SB Energy dans l’exposition brute maximale publiée au 25 octobre.

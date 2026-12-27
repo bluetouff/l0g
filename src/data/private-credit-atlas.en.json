@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "33a61a0abafc5d27192460accb57a5740185b02a1b4631c6fad485b79cf756be",
+  "sourceSha256": "fd127383818aa60f29f40cffd54923c569e54da6ef4795069b11722f54d40af7",
   "title": "Private credit atlas",
   "sources": {
     "apollo-bnp-2024": {
@@ -77,6 +77,14 @@
     "apollo-isg-20261209": {
       "title": "Apollo: partial repurchase of a stake linked to ISG fees",
       "locator": "8-K signed December 9, under Repurchase of Partnership Interest: Athene’s manager, the interest’s distribution terms and the announced purchase price."
+    },
+    "arcc-clo11-8k-20261215": {
+      "title": "Ares Capital: Form 8-K on the CLO 11 closing",
+      "locator": "Items 1.01 and 2.03: December 10 closing, consolidation, secured notes issued to third parties and subordinated notes retained."
+    },
+    "arcc-clo11-indenture-20261215": {
+      "title": "Ares Direct Lending CLO 11: indenture",
+      "locator": "Exhibit 4.1, Section 2.3: precise face amounts, interest rates and maturities for Classes A-1, A-2, B and the subordinated notes."
     }
   },
   "nodes": {
@@ -175,6 +183,14 @@
     "credit-suisse": {
       "label": "Credit Suisse AG",
       "role": "Creditor named in the 10-Q"
+    },
+    "arcc-clo11-investors": {
+      "label": "CLO 11 noteholders",
+      "role": "Third-party secured note investors"
+    },
+    "arcc-clo11": {
+      "label": "Ares Direct Lending CLO 11",
+      "role": "ARCC consolidated securitization vehicle"
     }
   },
   "relations": {
@@ -471,6 +487,26 @@
           "watch": "Deferred price balance, investor contributions and any guarantee call."
         }
       }
+    },
+    "investors-arcc-clo11": {
+      "observations": {
+        "2026-12-15": {
+          "label": "$595m face amount sold in secured notes",
+          "claim": "CLO 11, a wholly owned and consolidated Ares Capital subsidiary, closed a loan-backed securitization on December 10. Secured Classes A-1, A-2 and B were issued to third parties. Their face amounts in the indenture add up to $595 million.",
+          "limit": "The roughly $878.8 million total face amount includes $283.755 million in subordinated notes retained by Ares Capital. Issued face amounts differ from net proceeds, and the 8-K does not name the buyers.",
+          "watch": "Net proceeds, reported debt repayments and changes in the underlying loan pool."
+        }
+      }
+    },
+    "arcc-clo11-contribution": {
+      "observations": {
+        "2026-12-15": {
+          "label": "Loan contribution and retained subordinated notes",
+          "claim": "Ares Capital contributed a diversified portfolio of first-lien loans to its vehicle. The loans back the secured notes. Ares Capital retained all $283.755 million of subordinated notes, which are eliminated on consolidation.",
+          "limit": "Ares Capital consolidates the securitization. Ares Capital Management manages the assets and U.S. Bank Trust administers the collateral. Those roles do not indicate that either bought notes.",
+          "watch": "Changes in the loan pool, reinvestment and retained subordinated exposure."
+        }
+      }
     }
   },
   "milestones": {
@@ -541,6 +577,10 @@
     "2026-12-09": {
       "label": "Apollo and Athene · the manager’s fees",
       "change": "Apollo’s 8-K describes the fee distributions tied to James Belardi’s stake in ISG’s parent and the announced repurchase of half of those rights."
+    },
+    "2026-12-15": {
+      "label": "Ares Capital: CLO 11 securitization",
+      "change": "The Ares Capital subsidiary closed the deal on December 10. Of roughly $878.8 million in total face amount, third parties bought $595 million in secured notes and Ares Capital retained $283.755 million in subordinated notes."
     }
   }
 }
