@@ -7812,5 +7812,416 @@
       "windowStart": "2026-12-13T08:30:00+01:00",
       "windowEnd": "2026-12-20T08:30:00+01:00"
     }
+  },
+  {
+    "issue": 22,
+    "slug": "2026-12-27",
+    "publishedAt": "2026-12-27T08:30:00+01:00",
+    "title": "L’Hebdo du 27 décembre. La potasse, le minerai dont dépendent nos récoltes",
+    "description": "Édition automatisée du 27 décembre : 24 analyses publiées, avec un focus construit uniquement à partir de métadonnées éditoriales déjà publiées.",
+    "analysis": {
+      "title": "La potasse, le minerai dont dépendent nos récoltes",
+      "href": "/posts/le-prix-de-nos-dependances-6-alimentation/",
+      "update": "Du Canada au Brésil, en passant par le Bélarus, enquête sur les mines, les sanctions et les cargaisons qui déterminent l’accès à cet engrais."
+    },
+    "lead": "Le Canada, la Russie et le Bélarus ont produit quelque 63 % de la potasse mondiale en 2025, selon les estimations de l’USGS.",
+    "number": {
+      "value": "24",
+      "label": "analyses publiées du 20 décembre à 08 h 30 au 27 décembre à 08 h 30",
+      "context": "Décompte automatique des articles publics non brouillons. Il ne mesure ni l’importance des sujets ni leur audience."
+    },
+    "mechanism": "Les États-Unis cherchent des alternatives au Canada. Les douanes brésiliennes enregistrent, elles, un changement rapide dans l’origine de leurs importations.",
+    "test": "Les statistiques douanières identifient le pays d’origine déclaré. Suivre une cargaison jusqu’à une mine nécessite des documents plus précis.",
+    "limits": [
+      "Le focus est le dernier article de la fenêtre possédant une fiche structurée ; ce choix ne constitue pas un classement d’importance.",
+      "L’édition réutilise uniquement des métadonnées éditoriales déjà publiées et n’ajoute aucun chiffre économique.",
+      "Le graphique mesure une cadence de publication, pas la portée économique des sujets."
+    ],
+    "chart": {
+      "title": "24 analyses publiées en sept jours",
+      "subtitle": "du 20 décembre à 08 h 30 au 27 décembre à 08 h 30, heure de Paris.",
+      "note": "Le graphique compte les publications. Il ne classe ni les sujets ni leur importance.",
+      "observationDate": "2026-12-27",
+      "sourceLabel": "l0g.fr, métadonnées éditoriales publiques",
+      "sourceUrl": "https://l0g.fr/",
+      "csvValueColumn": "published_analyses",
+      "calloutLabel": "LA SEMAINE EN CHIFFRES",
+      "points": [
+        {
+          "label": "dim 20/12",
+          "shortLabel": "dim 20/12",
+          "value": 6,
+          "valueLabel": "6",
+          "nature": "analyses publiées",
+          "scope": "2026-12-20",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "lun 21/12",
+          "shortLabel": "lun 21/12",
+          "value": 2,
+          "valueLabel": "2",
+          "nature": "analyses publiées",
+          "scope": "2026-12-21",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "mar 22/12",
+          "shortLabel": "mar 22/12",
+          "value": 0,
+          "valueLabel": "0",
+          "nature": "analyses publiées",
+          "scope": "2026-12-22",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "mer 23/12",
+          "shortLabel": "mer 23/12",
+          "value": 5,
+          "valueLabel": "5",
+          "nature": "analyses publiées",
+          "scope": "2026-12-23",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "jeu 24/12",
+          "shortLabel": "jeu 24/12",
+          "value": 3,
+          "valueLabel": "3",
+          "nature": "analyses publiées",
+          "scope": "2026-12-24",
+          "tone": "accent",
+          "additive": true
+        },
+        {
+          "label": "ven 25/12",
+          "shortLabel": "ven 25/12",
+          "value": 8,
+          "valueLabel": "8",
+          "nature": "analyses publiées",
+          "scope": "2026-12-25",
+          "tone": "amber",
+          "additive": true
+        },
+        {
+          "label": "sam 26/12",
+          "shortLabel": "sam 26/12",
+          "value": 0,
+          "valueLabel": "0",
+          "nature": "analyses publiées",
+          "scope": "2026-12-26",
+          "tone": "signal",
+          "additive": true
+        },
+        {
+          "label": "dim 27/12",
+          "shortLabel": "dim 27/12",
+          "value": 0,
+          "valueLabel": "0",
+          "nature": "analyses publiées",
+          "scope": "2026-12-27",
+          "tone": "accent",
+          "additive": true
+        }
+      ]
+    },
+    "quote": "Le Canada, la Russie et le Bélarus ont produit quelque 63 % de la potasse mondiale en 2025, selon les estimations de l’USGS.",
+    "linkedin": "24 analyses publiées sur l0g du 20 décembre à 08 h 30 au 27 décembre à 08 h 30.\n\nFocus structuré : La potasse, le minerai dont dépendent nos récoltes.\n\nLe Canada, la Russie et le Bélarus ont produit quelque 63 % de la potasse mondiale en 2025, selon les estimations de l’USGS.\n\nPourquoi le lire : Les États-Unis cherchent des alternatives au Canada. Les douanes brésiliennes enregistrent, elles, un changement rapide dans l’origine de leurs importations.\n\nLimite à garder : Les statistiques douanières identifient le pays d’origine déclaré. Suivre une cargaison jusqu’à une mine nécessite des documents plus précis.\n\nÉdition, graphique de cadence, CSV et archives : https://l0g.fr/hebdo/2026-12-27/",
+    "threadX": [
+      "1/5 L’Hebdo l0g du 27 décembre compte 24 analyses publiées. Focus : La potasse, le minerai dont dépendent nos récoltes.",
+      "2/5 Le Canada, la Russie et le Bélarus ont produit quelque 63 % de la potasse mondiale en 2025, selon les estimations de l’USGS.",
+      "3/5 Pourquoi le lire : Les États-Unis cherchent des alternatives au Canada. Les douanes brésiliennes enregistrent, elles, un changement rapide dans l’origine de leurs importations.",
+      "4/5 Limite : Les statistiques douanières identifient le pays d’origine déclaré. Suivre une cargaison jusqu’à une mine nécessite des documents plus précis.",
+      "5/5 Édition, graphique, CSV et analyses : https://l0g.fr/hebdo/2026-12-27/"
+    ],
+    "sources": [
+      {
+        "label": "La potasse, le minerai dont dépendent nos récoltes",
+        "href": "/posts/le-prix-de-nos-dependances-6-alimentation/",
+        "role": "Analyse publiée le 25 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Les usines invisibles du médicament",
+        "href": "/posts/le-prix-de-nos-dependances-5-sante/",
+        "role": "Analyse publiée le 25 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Les réseaux électriques au rythme des usines",
+        "href": "/posts/le-prix-de-nos-dependances-4-electricite/",
+        "role": "Analyse publiée le 25 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Qui vérifie les vérificateurs d’identité ?",
+        "href": "/posts/le-prix-de-nos-dependances-3-identite/",
+        "role": "Analyse publiée le 25 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "L’heure des satellites et le prix du secours",
+        "href": "/posts/le-prix-de-nos-dependances-2-temps/",
+        "role": "Analyse publiée le 25 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Le billet de secours, du coffre à la caisse",
+        "href": "/posts/le-prix-de-nos-dependances-1-especes/",
+        "role": "Analyse publiée le 25 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Le jour où les robots deviendront des contribuables",
+        "href": "/posts/robots-contribuables-financement-retraites/",
+        "role": "Analyse publiée le 25 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Comment le pouvoir iranien tient quand les familles se privent",
+        "href": "/posts/iran-sanctions-economie/",
+        "role": "Analyse publiée le 25 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Trump veut offrir aux États-Unis un bien qu’ils possèdent déjà",
+        "href": "/posts/trump-croix-rouge-washington/",
+        "role": "Analyse publiée le 24 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Les Émirats quittent-ils les affaires de la famille Trump ?",
+        "href": "/posts/trump-emirats-world-liberty/",
+        "role": "Analyse publiée le 24 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "À qui vendre de la pub quand l’IA fait les courses ?",
+        "href": "/posts/agents-ia-publicite-achats/",
+        "role": "Analyse publiée le 24 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Aolani sur liste noire, Nvidia veut louer ses serveurs à l’heure",
+        "href": "/posts/nvidia-aolani-location-gpu-credit/",
+        "role": "Analyse publiée le 23 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Combien coûte un milliardaire à son pays ? Le cas Zuckerberg",
+        "href": "/posts/meta-zuckerberg-impots-oregon/",
+        "role": "Analyse publiée le 23 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Combien coûte une heure de panne Internet ?",
+        "href": "/posts/prix-heure-sans-internet/",
+        "role": "Analyse publiée le 23 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Eurostar, qui d’autre connaît votre numéro de siège ?",
+        "href": "/posts/eurostar-qui-recoit-vos-donnees/",
+        "role": "Analyse publiée le 23 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Après le braquage du Crédit Mutuel Arkéa, qui paie ?",
+        "href": "/posts/arkea-braquage-qui-paie/",
+        "role": "Analyse publiée le 23 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Impôts de Google, les limites de la transparence européenne",
+        "href": "/posts/impots-multinationales-six-zeros/",
+        "role": "Analyse publiée le 21 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Où Google déclare-t-il le bénéfice d’une pub vue en France ?",
+        "href": "/posts/google-impots-france-irlande/",
+        "role": "Analyse publiée le 21 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "CDW, Mubadala et la bataille pour les commandes de la FAA",
+        "href": "/posts/cdw-mubadala-marches-informatiques-faa/",
+        "role": "Analyse publiée le 20 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Le nouveau chef comptable d’Eaton investit plus d’un an de salaire en actions",
+        "href": "/posts/eaton-dirigeants-actions-data-centers/",
+        "role": "Analyse publiée le 20 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Nvidia et l’achat fantôme de 59 millions d’actions",
+        "href": "/posts/nvidia-doublons-13f/",
+        "role": "Analyse publiée le 20 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Le fonds de Peter Thiel lâche quatre électriciens et garde Vistra",
+        "href": "/posts/thiel-13flow-electricite-semi-conducteurs/",
+        "role": "Analyse publiée le 20 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "Les « petites » erreurs de Cantor sur Nvidia",
+        "href": "/posts/erreurs-13f-portefeuilles/",
+        "role": "Analyse publiée le 20 décembre 2026 ; sources, méthode et limites dans le dossier."
+      },
+      {
+        "label": "La Sécu passe une part de la facture aux complémentaires",
+        "href": "/posts/securite-sociale-complementaires-sante/",
+        "role": "Analyse publiée le 20 décembre 2026 ; sources, méthode et limites dans le dossier."
+      }
+    ],
+    "sourcesEyebrow": "// analyses et leurs sources",
+    "includedAnalyses": [
+      {
+        "title": "La potasse, le minerai dont dépendent nos récoltes",
+        "href": "/posts/le-prix-de-nos-dependances-6-alimentation/",
+        "publishedAt": "2026-12-25T21:15:00.000Z"
+      },
+      {
+        "title": "Les usines invisibles du médicament",
+        "href": "/posts/le-prix-de-nos-dependances-5-sante/",
+        "publishedAt": "2026-12-25T20:36:00.000Z"
+      },
+      {
+        "title": "Les réseaux électriques au rythme des usines",
+        "href": "/posts/le-prix-de-nos-dependances-4-electricite/",
+        "publishedAt": "2026-12-25T18:23:00.000Z"
+      },
+      {
+        "title": "Qui vérifie les vérificateurs d’identité ?",
+        "href": "/posts/le-prix-de-nos-dependances-3-identite/",
+        "publishedAt": "2026-12-25T17:52:00.000Z"
+      },
+      {
+        "title": "L’heure des satellites et le prix du secours",
+        "href": "/posts/le-prix-de-nos-dependances-2-temps/",
+        "publishedAt": "2026-12-25T14:40:00.000Z"
+      },
+      {
+        "title": "Le billet de secours, du coffre à la caisse",
+        "href": "/posts/le-prix-de-nos-dependances-1-especes/",
+        "publishedAt": "2026-12-25T13:55:00.000Z"
+      },
+      {
+        "title": "Le jour où les robots deviendront des contribuables",
+        "href": "/posts/robots-contribuables-financement-retraites/",
+        "publishedAt": "2026-12-25T11:40:00.000Z"
+      },
+      {
+        "title": "Comment le pouvoir iranien tient quand les familles se privent",
+        "href": "/posts/iran-sanctions-economie/",
+        "publishedAt": "2026-12-25T10:49:00.000Z"
+      },
+      {
+        "title": "Trump veut offrir aux États-Unis un bien qu’ils possèdent déjà",
+        "href": "/posts/trump-croix-rouge-washington/",
+        "publishedAt": "2026-12-24T10:35:00.000Z"
+      },
+      {
+        "title": "Les Émirats quittent-ils les affaires de la famille Trump ?",
+        "href": "/posts/trump-emirats-world-liberty/",
+        "publishedAt": "2026-12-24T09:35:00.000Z"
+      },
+      {
+        "title": "À qui vendre de la pub quand l’IA fait les courses ?",
+        "href": "/posts/agents-ia-publicite-achats/",
+        "publishedAt": "2026-12-24T08:35:00.000Z"
+      },
+      {
+        "title": "Aolani sur liste noire, Nvidia veut louer ses serveurs à l’heure",
+        "href": "/posts/nvidia-aolani-location-gpu-credit/",
+        "publishedAt": "2026-12-23T18:43:35.000Z"
+      },
+      {
+        "title": "Combien coûte un milliardaire à son pays ? Le cas Zuckerberg",
+        "href": "/posts/meta-zuckerberg-impots-oregon/",
+        "publishedAt": "2026-12-23T18:27:00.000Z"
+      },
+      {
+        "title": "Combien coûte une heure de panne Internet ?",
+        "href": "/posts/prix-heure-sans-internet/",
+        "publishedAt": "2026-12-23T17:29:30.000Z"
+      },
+      {
+        "title": "Eurostar, qui d’autre connaît votre numéro de siège ?",
+        "href": "/posts/eurostar-qui-recoit-vos-donnees/",
+        "publishedAt": "2026-12-23T11:19:00.000Z"
+      },
+      {
+        "title": "Après le braquage du Crédit Mutuel Arkéa, qui paie ?",
+        "href": "/posts/arkea-braquage-qui-paie/",
+        "publishedAt": "2026-12-23T09:20:00.000Z"
+      },
+      {
+        "title": "Impôts de Google, les limites de la transparence européenne",
+        "href": "/posts/impots-multinationales-six-zeros/",
+        "publishedAt": "2026-12-21T17:07:00.000Z"
+      },
+      {
+        "title": "Où Google déclare-t-il le bénéfice d’une pub vue en France ?",
+        "href": "/posts/google-impots-france-irlande/",
+        "publishedAt": "2026-12-21T13:30:43.000Z"
+      },
+      {
+        "title": "CDW, Mubadala et la bataille pour les commandes de la FAA",
+        "href": "/posts/cdw-mubadala-marches-informatiques-faa/",
+        "publishedAt": "2026-12-20T21:57:00.000Z"
+      },
+      {
+        "title": "Le nouveau chef comptable d’Eaton investit plus d’un an de salaire en actions",
+        "href": "/posts/eaton-dirigeants-actions-data-centers/",
+        "publishedAt": "2026-12-20T21:37:16.000Z"
+      },
+      {
+        "title": "Nvidia et l’achat fantôme de 59 millions d’actions",
+        "href": "/posts/nvidia-doublons-13f/",
+        "publishedAt": "2026-12-20T18:03:24.000Z"
+      },
+      {
+        "title": "Le fonds de Peter Thiel lâche quatre électriciens et garde Vistra",
+        "href": "/posts/thiel-13flow-electricite-semi-conducteurs/",
+        "publishedAt": "2026-12-20T17:26:00.000Z"
+      },
+      {
+        "title": "Les « petites » erreurs de Cantor sur Nvidia",
+        "href": "/posts/erreurs-13f-portefeuilles/",
+        "publishedAt": "2026-12-20T16:19:18.000Z"
+      },
+      {
+        "title": "La Sécu passe une part de la facture aux complémentaires",
+        "href": "/posts/securite-sociale-complementaires-sante/",
+        "publishedAt": "2026-12-20T14:49:00.000Z"
+      }
+    ],
+    "briefs": [
+      {
+        "title": "La potasse, le minerai dont dépendent nos récoltes",
+        "href": "/posts/le-prix-de-nos-dependances-6-alimentation/",
+        "topic": "analyse",
+        "fact": "Le Canada, la Russie et le Bélarus ont produit quelque 63 % de la potasse mondiale en 2025, selon les estimations de l’USGS.",
+        "importance": "Les États-Unis cherchent des alternatives au Canada. Les douanes brésiliennes enregistrent, elles, un changement rapide dans l’origine de leurs importations.",
+        "uncertainty": "Les statistiques douanières identifient le pays d’origine déclaré. Suivre une cargaison jusqu’à une mine nécessite des documents plus précis."
+      },
+      {
+        "title": "Comment le pouvoir iranien tient quand les familles se privent",
+        "href": "/posts/iran-sanctions-economie/",
+        "topic": "macro",
+        "fact": "Les prix alimentaires ont augmenté de 113,3 % en un an en Iran. Pour novembre 2026, l’ONU rapporte que les marchés restaient bien approvisionnés.",
+        "importance": "Les routes de la Caspienne, les récoltes locales et les devises réservées au blé aident à garnir les étals. Les familles peuvent avoir renoncé à un achat bien avant la première rupture de stock.",
+        "uncertainty": "Le montant des devises encore utilisables par Téhéran reste inconnu. La hausse des prix, à elle seule, donne peu d’indications sur la solidité politique du régime."
+      },
+      {
+        "title": "Les Émirats quittent-ils les affaires de la famille Trump ?",
+        "href": "/posts/trump-emirats-world-liberty/",
+        "topic": "crypto",
+        "fact": "Le gouvernement émirien annonce que des investisseurs ont donné leur participation dans World Liberty Financial à un trust américain. Selon le Wall Street Journal, elle représente 49 % du capital.",
+        "importance": "Pendant que Washington négociait l’accès des Émirats aux puces américaines, le conseiller émirien à la sécurité nationale soutenait un investissement dans l’entreprise de la famille présidentielle.",
+        "uncertainty": "Le sort de la participation rapportée dans la société qui porte le projet bancaire reste à établir. La valeur actuelle du don est inconnue."
+      },
+      {
+        "title": "Aolani sur liste noire, Nvidia veut louer ses serveurs à l’heure",
+        "href": "/posts/nvidia-aolani-location-gpu-credit/",
+        "topic": "financement IA",
+        "fact": "Depuis le 18 décembre, Washington soumet les livraisons à deux sociétés Aolani à une licence qu’il prévoit en principe de refuser. Les banques avaient déjà suspendu la préparation du prêt selon Bloomberg.",
+        "importance": "Jensen Huang veut garder la propriété de certains serveurs et percevoir une part de leurs recettes. Le nombre d’heures vendues intéresserait alors directement Nvidia.",
+        "uncertainty": "Le sort du prêt reste inconnu. Les conditions proposées aux opérateurs régionaux laissent ouverte la question d’un paiement minimum quand le matériel reste inutilisé."
+      }
+    ],
+    "automation": {
+      "strategy": "published-metadata-v1",
+      "generatedAt": "2026-12-27T11:38:56.100Z",
+      "windowStart": "2026-12-20T08:30:00+01:00",
+      "windowEnd": "2026-12-27T08:30:00+01:00"
+    }
   }
 ]
