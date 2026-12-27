@@ -1,6 +1,7 @@
 /** Short orientation labels for existing controls and outputs. No scenario values. */
 export interface ToolPreview { fr: [string, string, string]; en: [string, string, string]; }
 export const toolPreviews: Record<string, ToolPreview> = {
+  'us-treasury-auctions': {fr:['Maturité d’origine','Rendement adjugé','Bid-to-cover'],en:['Original maturity','High yield','Bid-to-cover']},
   'cout-panne': {fr:['Durée de la panne','Part rattrapée','Coût et activité en attente'],en:['Outage duration','Catch-up rate','Cost and backlog']},
   'angle-mort-gaz': {fr:['Remplissage des stocks','Besoin du jour','Marge ou déficit en GWh/j'],en:['Storage fill level','Daily requirement','Spare capacity or shortfall']},
   'angle-mort-yen': {fr:['Cours du yen en dollars','Effet de levier','Rendement des fonds propres'],en:['Dollar value of the yen','Leverage','Return on equity']},

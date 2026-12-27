@@ -26,6 +26,30 @@ export interface AnalysisTool {
 
 export const analysisTools: AnalysisTool[] = [
   {
+    id: 'us-treasury-auctions',
+    status: 'active',
+    category: 'macro',
+    updatedAt: '2026-12-27',
+    fr: {
+      title: 'Adjudications du Trésor américain',
+      eyebrow: 'dette américaine',
+      description: 'Comparez le rendement, la demande et les montants annoncés aux adjudications de titres nominaux du Trésor américain à 2, 5, 7, 10 et 30 ans.',
+      question: 'Comment la demande et le rendement adjugé évoluent-ils selon la maturité ?',
+      href: '/outils/adjudications-tresor-us/',
+      articleHref: '/posts/adjudications-record-referendum-dette-americaine/',
+      articleLabel: 'Lire l’analyse sur les adjudications',
+    },
+    en: {
+      title: 'U.S. Treasury auctions',
+      eyebrow: 'U.S. government debt',
+      description: 'Compare yields, demand and offering amounts at auctions of nominal 2-, 5-, 7-, 10- and 30-year U.S. Treasury securities.',
+      question: 'How do Treasury auction demand and yields vary by maturity?',
+      href: '/en/tools/us-treasury-auctions/',
+      articleHref: '/en/analysis/record-treasury-auctions-debt-referendum/',
+      articleLabel: 'Read the Treasury auction analysis',
+    },
+  },
+  {
     id: 'crisis-replay',
     version: '1.4.0',
     status: 'active',

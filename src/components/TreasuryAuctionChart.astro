@@ -1,0 +1,127 @@
+---
+import { treasuryChart, treasuryTimeline } from '../lib/treasury-auction-chart.ts';
+import { treasuryCopy, treasuryFormat, type TreasuryLanguage } from '../lib/treasury-copy.ts';
+
+type Row = { auctionDate: string; maturity: number; highYieldPct: string | null; bidToCover: string | null };
+interface Props {
+  id: string;
+  rows: Row[];
+  from: string;
+  to: string;
+  source: string;
+  lang: TreasuryLanguage;
+  hidden?: boolean;
+}
+
+const { id, rows, from, to, source, lang, hidden = false } = Astro.props;
+const copy = treasuryCopy[lang];
+const format = treasuryFormat(lang);
+const timeline = treasuryTimeline(from, to);
+const series = [
+  { key: 'highYieldPct', label: copy.awarded, unit: '%', tone: 'yield' },
+  { key: 'bidToCover', label: copy.cover, unit: '×', tone: 'cover' },
+] as const;
+const axisNumber = new Intl.NumberFormat(copy.locale, { maximumFractionDigits: 2 });
+---
+
+<figure class="treasury-charts" id={`treasury-chart-${id}`} data-treasury-window={id} hidden={hidden}>
+  {series.map(({ key, label, unit, tone }) => {
+    const graph = treasuryChart(rows, key, timeline);
+    const shade = `treasury-${tone}-${id}`;
+    return (
+      <div class:list={['chart-band', tone]} data-chart-measure={key}>
+        <div class="chart-label">{label} <small>({unit})</small></div>
+          <div class="chart-row" hidden={!graph.ticks.length}>
+            <div class="chart-axis" aria-hidden="true">
+              {graph.ticks.map((tick) => <span style={`top:${tick.percent}%`}>{axisNumber.format(tick.value)}</span>)}
+            </div>
+            <div class="chart-field">
+              <svg viewBox="0 0 1000 200" preserveAspectRatio="none"
+                role="img" aria-label={`${label} ${copy.perMaturity} (${unit}) · ${format.date(from)}${copy.rangeSeparator}${format.date(to)}`}>
+                <defs>
+                  <linearGradient id={shade} x2="0%" y2="100%">
+                    <stop offset="0" stop-color="var(--tenor-7)" stop-opacity=".15" />
+                    <stop offset="1" stop-color="var(--tenor-7)" stop-opacity=".02" />
+                  </linearGradient>
+                </defs>
+                <g class="chart-grid" fill="none">
+                  <path class="chart-year-line" data-chart-vertical d={graph.vertical} />
+                  <path data-chart-horizontal d={graph.horizontal} />
+                </g>
+                {graph.series.map(({ maturity, area, line, dots }) => (
+                  <g data-chart-maturity={maturity} style={`color:var(--tenor-${maturity})`}>
+                    <title>{maturity} {copy.yearUnit}</title>
+                    {maturity === 7 && <path data-chart-area d={area} fill={`url(#${shade})`} />}
+                    <path data-chart-line class:list={['chart-line', { 'chart-dashed': maturity === 2 || maturity === 30 }]} d={line} fill="none" />
+                    <path data-chart-dots d={dots} fill="currentColor" />
+                  </g>
+                ))}
+              </svg>
+            </div>
+          </div>
+        <p class="chart-unavailable" hidden={!!graph.ticks.length}>{copy.noData}</p>
+      </div>
+    );
+  })}
+  <div class="chart-years" aria-hidden="true">
+    {timeline.ticks.map((tick) => (
+      <span class:list={{ 'year-start': tick.percent < 5 }} style={`left:${tick.percent}%`}>{tick.year}</span>
+    ))}
+  </div>
+  <figcaption>
+    <span>
+      <time data-chart-from datetime={from}>{format.date(from)}</time>
+      {copy.rangeSeparator}<time data-chart-to datetime={to}>{format.date(to)}</time>
+    </span>
+    <span><span data-chart-count>{format.integer(rows.length)}</span> {copy.numberOfAuctions} · <a href={source}>TreasuryDirect</a></span>
+  </figcaption>
+</figure>
+
+<style>
+  .treasury-charts { --axis-width: 2.2rem; margin: 0; min-width: 0; }
+  .treasury-charts[hidden] { display: none; }
+  .chart-band.cover { margin-top: .8rem; }
+  .chart-label { display: flex; align-items: center; gap: .45rem; color: var(--color-paper); font-size: .79rem; }
+  .chart-label small { color: var(--color-muted); font: inherit; }
+  .chart-row { display: grid; grid-template-columns: var(--axis-width) minmax(0, 1fr); margin-top: .4rem; }
+  .chart-field, .chart-axis { position: relative; }
+  .chart-field { height: clamp(8rem, 16vw, 13rem); }
+  .cover .chart-field { height: clamp(6.5rem, 11vw, 9rem); }
+  .chart-field svg { display: block; width: 100%; height: 100%; overflow: hidden; }
+  .chart-grid { stroke: var(--color-line-strong); opacity: .7; }
+  .chart-grid path { vector-effect: non-scaling-stroke; stroke-width: 1; }
+  .chart-grid .chart-year-line { stroke-dasharray: 2 4; opacity: .76; }
+  .chart-line {
+    stroke: currentColor;
+    stroke-width: 1.55;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .chart-dashed { stroke-dasharray: 4 2; }
+  [data-chart-maturity="7"] .chart-line { stroke-width: 1.95; }
+  [data-chart-maturity][data-muted] { display: none; }
+  .chart-axis :global(span), .chart-years :global(span) {
+    position: absolute;
+    color: var(--color-muted);
+    font: .67rem/1 var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .chart-axis :global(span) { right: .5rem; transform: translateY(-50%); }
+  .chart-years { position: relative; margin-left: var(--axis-width); height: .8rem; }
+  .chart-years :global(span) { transform: translateX(-50%); }
+  .chart-years :global(.year-start) { transform: none; }
+  .chart-unavailable { color: var(--color-muted); padding: .8rem 0; font-size: .8rem; }
+  figcaption {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .25rem .7rem;
+    margin-top: .85rem;
+    color: var(--color-muted);
+    font-size: .72rem;
+  }
+  figcaption a { color: var(--color-signal); text-decoration: underline; text-underline-offset: .15em; }
+  @media (max-width: 560px) { .treasury-charts { --axis-width: 1.85rem; } }
+</style>

@@ -1,0 +1,28 @@
+[Unit]
+Description=Actualiser les adjudications du Trésor américain pour l0g
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=l0gtreasury
+Group=l0gtreasury
+StateDirectory=l0g-treasury
+StateDirectoryMode=0755
+UMask=0022
+ExecStart=/opt/nodejs-lts/bin/node /usr/local/lib/l0g-treasury/scripts/treasury-perspective/refresh.mjs --state-dir /var/lib/l0g-treasury
+TimeoutStartSec=3min
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectControlGroups=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=yes
+CapabilityBoundingSet=
+LimitCORE=0
+MemoryMax=512M
+TasksMax=32

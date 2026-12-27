@@ -1,0 +1,11 @@
+[Unit]
+Description=Vérifier TreasuryDirect après les adjudications de la journée
+
+[Timer]
+OnCalendar=Mon..Fri *-*-* 21:40:00 UTC
+Persistent=true
+RandomizedDelaySec=5m
+Unit=l0g-treasury-auctions.service
+
+[Install]
+WantedBy=timers.target

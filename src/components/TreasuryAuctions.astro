@@ -1,0 +1,422 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TreasuryAuctionChart from './TreasuryAuctionChart.astro';
+import TreasuryAuctionComparison from './TreasuryAuctionComparison.astro';
+import { auctionPageSize, snapshot } from '../lib/treasury-auctions.ts';
+import { auctionResultUrl, auctionSource, csvFileName } from '../lib/treasury-auction-row.ts';
+import { comparisonWindows, maturities, windowStart } from '../lib/treasury-tenors.mjs';
+import { treasuryCopy, treasuryFormat, treasuryRoutes, type TreasuryLanguage } from '../lib/treasury-copy.ts';
+
+const { lang } = Astro.props as { lang: TreasuryLanguage };
+const copy = treasuryCopy[lang];
+const format = treasuryFormat(lang);
+const title = `${copy.title} ${copy.tenors}`;
+const { rows, sources } = snapshot;
+const latest = rows.find((row) => row.maturity === 7)!;
+const latestDate = rows[0].auctionDate;
+const latestReport = auctionResultUrl(latest);
+const earliestDate = rows.at(-1)!.auctionDate;
+const rawOffer = BigInt(latest.offeringUsd);
+const offerBillions = rawOffer % 1_000_000_000n === 0n
+  ? lang === 'fr' ? `${format.integer(String(rawOffer / 1_000_000_000n))} Md$` : `$${format.integer(String(rawOffer / 1_000_000_000n))}bn`
+  : lang === 'fr' ? `${format.integer(latest.offeringUsd)} $` : `$${format.integer(latest.offeringUsd)}`;
+const chronological = [...rows].reverse();
+const windows = comparisonWindows.map(({ id, label, years }) => ({
+  id, label, since: windowStart(latestDate, earliestDate, years),
+}));
+const initialRows = rows.slice(0, auctionPageSize);
+---
+
+<BaseLayout title={title} description={copy.description} lang={lang} sidebar={false} alternateLinks={[
+  { hreflang: 'fr', href: new URL(treasuryRoutes.fr, Astro.site).toString() },
+  { hreflang: 'en', href: new URL(treasuryRoutes.en, Astro.site).toString() },
+  { hreflang: 'x-default', href: new URL(treasuryRoutes.fr, Astro.site).toString() },
+]}>
+  <section class="auction-explorer" data-treasury-explorer data-language={lang}>
+    <header class="auction-heading">
+      <div class="auction-intro">
+        <p class="auction-path"><a href={copy.dataHref}>{copy.data}</a><span aria-hidden="true">/</span> {copy.topic}</p>
+        <h1>{copy.title} <span>{copy.tenors}</span></h1>
+        <p class="auction-lede">{copy.description}</p>
+      </div>
+      <aside class="auction-latest" aria-labelledby="latest-heading">
+        <div class="latest-heading">
+          <h2 id="latest-heading">{copy.lastSeven}</h2>
+          <time data-latest-date datetime={latest.auctionDate}>{format.date(latest.auctionDate)}</time>
+        </div>
+        <dl class="latest-values">
+          <div class="latest-yield">
+            <dt>{copy.yield}</dt>
+            <dd><b data-latest-yield>{format.decimal(latest.highYieldPct)}</b><span data-latest-yield-unit hidden={latest.highYieldPct === null}>{lang === 'fr' ? ' %' : '%'}</span></dd>
+          </div>
+          <div>
+            <dt>{copy.cover}</dt>
+            <dd><b data-latest-cover>{format.decimal(latest.bidToCover)}</b><span data-latest-cover-unit hidden={latest.bidToCover === null}> ×</span></dd>
+          </div>
+          <div>
+            <dt>{copy.offer}</dt>
+            <dd data-latest-offer>{offerBillions}</dd>
+          </div>
+        </dl>
+        <a class="latest-report" data-latest-report href={latestReport ?? auctionSource}>{copy.official} <span aria-hidden="true">↗</span></a>
+      </aside>
+    </header>
+
+    <section class="auction-chart-panel" aria-labelledby="chart-heading">
+      <div class="section-heading chart-heading">
+        <h2 id="chart-heading">{copy.chart}</h2>
+        <div class="chart-ranges" aria-label={copy.chartPeriod} role="group" data-chart-ranges hidden>
+          {windows.map(({ id, label }, index) => (
+            <button type="button" aria-pressed={index === 0 ? 'true' : 'false'}
+              aria-controls={`treasury-chart-${id}`} data-chart-range={id}>{copy.periods[id as keyof typeof copy.periods]}</button>
+          ))}
+        </div>
+      </div>
+      <div class="chart-tenors" aria-label={copy.chartTenors} role="group" data-chart-tenors>
+        {maturities.map((maturity) => (
+          <button type="button" aria-pressed="true" data-chart-tenor={maturity}
+            style={`--tenor-color:var(--tenor-${maturity})`} disabled>
+            <span class:list={['tenor-stroke', { dashed: maturity === 2 || maturity === 30 }]} aria-hidden="true"></span>
+            {maturity} {copy.yearUnit}
+          </button>
+        ))}
+      </div>
+      {windows.map(({ id, since }, index) => (
+        <TreasuryAuctionChart id={id} rows={chronological.filter((row) => row.auctionDate >= since)}
+          from={since} to={latestDate} source={auctionSource} lang={lang} hidden={index !== 0} />
+      ))}
+    </section>
+
+    <p class="archive-date treasury-update" data-treasury-update role="status">
+      {copy.bundled} · <time datetime={sources.Note.retrievedAt}>{format.date(sources.Note.retrievedAt)}</time>
+    </p>
+
+    <TreasuryAuctionComparison lang={lang} />
+
+    <section class="auction-history" aria-labelledby="history-heading" data-auction-history
+      data-page-size={auctionPageSize} data-auction-count={rows.length}>
+      <div class="section-heading history-heading">
+        <div>
+          <h2 id="history-heading">{copy.history}</h2>
+          <p class="archive-date">
+            <time data-history-start datetime={earliestDate}>{format.date(earliestDate)}</time>{copy.rangeSeparator}
+            <time data-history-end datetime={latestDate}>{format.date(latestDate)}</time>
+          </p>
+        </div>
+        <a class="csv-link" href="./resultats.csv" data-full-csv download={csvFileName}>
+          <span aria-hidden="true">↓</span> <span data-full-csv-label>{copy.archiveCsv}</span>
+        </a>
+      </div>
+      <div class="auction-controls">
+        <form class="auction-filters" aria-label={copy.filter} autocomplete="off" hidden>
+          <label>{copy.from} <input type="date" name="from" min={earliestDate} max={latestDate} /></label>
+          <label>{copy.to} <input type="date" name="to" min={earliestDate} max={latestDate} /></label>
+          <label>
+            {copy.originalTenor}
+            <select name="maturity">
+              <option value="">{copy.allTenors}</option>
+              {maturities.map((maturity) => <option value={maturity}>{maturity} {copy.yearUnit}</option>)}
+            </select>
+          </label>
+          <label>
+            {copy.type}
+            <select name="kind">
+              <option value="">{copy.types.all}</option>
+              <option value="new">{copy.newIssue}</option>
+              <option value="reopening">{copy.reopening}</option>
+            </select>
+          </label>
+          <label>CUSIP <input type="search" name="cusip" maxlength="9" spellcheck="false" /></label>
+          <div class="filter-actions">
+            <button type="reset">{copy.reset}</button>
+            <button type="button" class="csv-button" data-filtered-export>{copy.exportSelection}</button>
+          </div>
+        </form>
+        <div class="auction-summary">
+          <p role="status">{format.integer(rows.length)} {copy.numberOfAuctions} · 1–{format.integer(initialRows.length)} {copy.showing}</p>
+          <nav class="auction-pagination" aria-label={copy.pages} data-auction-pages hidden>
+            <button type="button" data-auction-prev disabled>{copy.previous}</button>
+            <button type="button" data-auction-next>{copy.next}</button>
+          </nav>
+        </div>
+      </div>
+
+      <div class="auction-table" role="region" aria-labelledby="auction-caption" tabindex="0" data-results>
+        <table>
+          <caption id="auction-caption">{copy.caption}</caption>
+          <thead>
+            <tr>
+              <th scope="col">{copy.auction}</th>
+              <th scope="col">{copy.tenor}</th>
+              <th scope="col" class="numeric">{copy.yield}</th>
+              <th scope="col" class="numeric">{copy.cover}</th>
+              <th scope="col" class="numeric">{copy.offeringUsd}</th>
+              <th scope="col">{copy.type}</th>
+              <th scope="col">{copy.source}</th>
+            </tr>
+          </thead>
+          <tbody data-auction-body>
+            {initialRows.map((row) => {
+              const pdf = auctionResultUrl(row);
+              return (
+                <tr>
+                  <th scope="row">
+                    <time datetime={row.auctionDate}>{format.date(row.auctionDate)}</time>
+                    <small class="cusip">{row.cusip}</small>
+                  </th>
+                  <td class="auction-maturity">{row.maturity} {copy.yearUnit}</td>
+                  <td class="numeric table-yield">{format.yield(row.highYieldPct)}</td>
+                  <td class="numeric">{format.decimal(row.bidToCover)}</td>
+                  <td class="numeric">{format.integer(row.offeringUsd)}</td>
+                  <td>
+                    <span class:list={['auction-kind', { reopening: row.reopening }]}>{row.reopening ? copy.reopening : copy.newIssue}</span>
+                    {row.reopening && <small>{format.term(row.term)}</small>}
+                  </td>
+                  <td>
+                    {pdf ? (
+                      <a href={pdf} aria-label={`${copy.officialPdf} ${format.date(row.auctionDate)} (PDF)`}>PDF</a>
+                    ) : <a href={auctionSource}>{copy.archive}</a>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <template data-auction-row>
+        <tr>
+          <th scope="row"><time></time><small class="cusip"></small></th>
+          <td class="auction-maturity"></td>
+          <td class="numeric table-yield"></td><td class="numeric bid-to-cover"></td><td class="numeric offering-amount"></td>
+          <td><span class="auction-kind"></span><small class="auction-term"></small></td>
+          <td><a class="auction-report"></a></td>
+        </tr>
+      </template>
+    </section>
+
+    <footer class="auction-method">
+      <h2>{copy.about}</h2>
+      <p>{copy.scope}</p>
+      <p>{copy.fields}</p>
+      <p>{copy.gaps}</p>
+      <p>
+        <a href={auctionSource}>{copy.archives}</a> ·
+        <a href={sources.Note.url}>{copy.notes}</a>, {copy.retrieved} <time data-source-note datetime={sources.Note.retrievedAt}>{format.date(sources.Note.retrievedAt)}</time> ·
+        <a href={sources.Bond.url}>{copy.bonds}</a>, {copy.retrieved} <time data-source-bond datetime={sources.Bond.retrievedAt}>{format.date(sources.Bond.retrievedAt)}</time>.
+      </p>
+    </footer>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/treasury-auctions.ts';
+</script>
+
+<style>
+  .auction-explorer {
+    --board: var(--surface-elevated);
+    --tenor-2: #a4bbff;
+    --tenor-5: #ef9eb9;
+    --tenor-7: var(--color-signal);
+    --tenor-10: var(--color-amber);
+    --tenor-30: #c2aaf1;
+    width: min(100%, 70rem);
+    margin-inline: auto;
+    font-family: var(--font-read);
+  }
+  :global(:root[data-theme="light"]) .auction-explorer {
+    --tenor-2: #415dc0;
+    --tenor-5: #9c3d66;
+    --tenor-30: #6946a6;
+  }
+  .auction-explorer [hidden] { display: none !important; }
+  .auction-explorer a { color: var(--color-signal); text-underline-offset: .18em; }
+  .auction-explorer a:hover { text-decoration: underline; }
+  .auction-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, .57fr);
+    align-items: end;
+    gap: clamp(1.1rem, 3.35vw, 3.7rem);
+    padding-block: .45rem 1.4rem;
+  }
+  .auction-path {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    color: var(--color-muted);
+    font: .72rem/1.5 var(--font-mono);
+  }
+  .auction-path > span { opacity: .7; }
+  .auction-heading h1 {
+    max-width: 28ch;
+    margin-block: .68rem .65rem;
+    color: var(--color-bright);
+    font: 480 clamp(2rem, 4vw, 3.45rem)/1.08 var(--font-display);
+    letter-spacing: -.055em;
+  }
+  .auction-heading h1 span { color: var(--color-signal); white-space: nowrap; }
+  .auction-lede { max-width: 48ch; color: var(--color-muted); font-size: .92rem; line-height: 1.55; }
+  .auction-latest {
+    min-width: 0;
+    padding: .9rem 1rem .7rem;
+    border: 1px solid var(--color-line-strong);
+    border-top-color: color-mix(in srgb, var(--color-signal) 54%, var(--color-line));
+    border-radius: .75rem;
+    background: linear-gradient(140deg, color-mix(in srgb, var(--color-signal) 9%, transparent), transparent 80%), var(--board);
+    box-shadow: inset 0 1px 0 var(--edge-highlight);
+  }
+  .latest-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem .7rem; }
+  .latest-heading h2 { color: var(--color-paper); font-size: .8rem; font-weight: 600; }
+  .latest-heading time { color: var(--color-muted); font: .71rem/1.45 var(--font-mono); }
+  .latest-values {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr .85fr;
+    gap: .75rem;
+    align-items: end;
+    margin-block: .72rem .6rem;
+    color: var(--color-paper);
+  }
+  .latest-values dt { color: var(--color-muted); font-size: .68rem; }
+  .latest-values dd { margin-top: .08rem; font: 520 clamp(.95rem, 1.45vw, 1.25rem)/1.08 var(--font-mono); white-space: nowrap; }
+  .latest-values dd b { font-weight: inherit; }
+  .treasury-update { margin-top: .48rem; }
+  .latest-values span { font-size: .68em; font-weight: 400; }
+  .latest-values .latest-yield dd { color: var(--color-signal); font-size: clamp(1.5rem, 2.7vw, 2.38rem); letter-spacing: -.055em; }
+  .latest-report { width: fit-content; color: var(--color-signal); font-size: .72rem; }
+  .latest-report span { padding-left: .2rem; }
+  .auction-chart-panel {
+    border: 1px solid var(--color-line-strong);
+    border-radius: .8rem;
+    padding: clamp(.85rem, 2.1vw, 1.5rem);
+    background: linear-gradient(165deg, color-mix(in srgb, var(--color-signal) 3%, transparent), transparent 65%), var(--board);
+    box-shadow: inset 0 1px 0 var(--edge-highlight);
+  }
+  .section-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .6rem 1rem; }
+  .section-heading h2 {
+    color: var(--color-bright);
+    font: 500 clamp(1.12rem, 1.9vw, 1.55rem)/1.2 var(--font-display);
+    letter-spacing: -.025em;
+  }
+  .chart-heading { margin-bottom: .95rem; }
+  .chart-tenors { display: flex; flex-wrap: wrap; gap: .35rem .55rem; margin-bottom: .8rem; }
+  .chart-tenors button {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    min-height: 2rem;
+    padding: .25rem .55rem;
+    border: 1px solid var(--color-line);
+    border-radius: .4rem;
+    color: var(--tenor-color);
+    font: .74rem/1.1 var(--font-mono);
+  }
+  .chart-tenors button:enabled { cursor: pointer; }
+  .chart-tenors button[aria-pressed="false"] { color: var(--color-muted); }
+  .tenor-stroke { display: block; width: .9rem; border-top: 2px solid currentColor; }
+  .tenor-stroke.dashed { border-top-style: dashed; }
+  .chart-ranges {
+    display: flex;
+    gap: .2rem;
+    padding: .19rem;
+    border: 1px solid var(--color-line);
+    border-radius: .48rem;
+    background: var(--color-surface);
+  }
+  .chart-ranges button {
+    min-height: 2rem;
+    min-width: 2.7rem;
+    padding: .22rem .58rem;
+    border: 1px solid transparent;
+    border-radius: .32rem;
+    color: var(--color-muted);
+    font: .72rem/1.2 var(--font-mono);
+    cursor: pointer;
+  }
+  .chart-ranges button[aria-pressed="true"] {
+    border-color: color-mix(in srgb, var(--color-signal) 35%, var(--color-line));
+    color: var(--color-signal);
+    background: color-mix(in srgb, var(--color-signal) 10%, var(--color-surface));
+  }
+  .chart-ranges button:hover { color: var(--color-paper); }
+  .auction-history { margin-top: clamp(1.6rem, 4vw, 2.6rem); }
+  .archive-date, .auction-method, .auction-summary p { color: var(--color-muted); font-size: .82rem; }
+  .archive-date { margin-top: .22rem; }
+  .history-heading .csv-link {
+    display: inline-flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 44px;
+    padding: .45rem .72rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: .45rem;
+    font-size: .79rem;
+  }
+  .auction-controls { padding-block: 1.15rem .75rem; }
+  .auction-filters { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem; }
+  .auction-filters label { flex: 1 1 9rem; min-width: 0; font-size: .82rem; }
+  .auction-filters :is(input, select) { display: block; width: 100%; margin-top: .25rem; }
+  .auction-filters :is(input, select, button) {
+    min-height: 44px;
+    border: 1px solid var(--color-line-strong);
+    border-radius: .45rem;
+    padding: .45rem .65rem;
+    background: var(--color-surface);
+    color: var(--color-paper);
+  }
+  .auction-filters :is(input, select, button):focus-visible,
+  .auction-table:focus-visible, .chart-ranges button:focus-visible, .chart-tenors button:focus-visible,
+  .auction-pagination button:focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+  }
+  .filter-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem .6rem; }
+  .filter-actions button { cursor: pointer; }
+  .filter-actions button:disabled { cursor: default; opacity: .6; }
+  .filter-actions .csv-button { border-color: var(--color-signal); color: var(--color-signal); }
+  .auction-summary { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .8rem; justify-content: space-between; margin-block: .7rem .25rem; }
+  .auction-pagination { display: flex; gap: .4rem; }
+  .auction-pagination button { min-height: 44px; padding: .4rem .65rem; border: 1px solid var(--color-line); border-radius: .4rem; font-size: .78rem; }
+  .auction-pagination button:disabled { opacity: .48; }
+  .auction-table {
+    max-width: 100%;
+    max-height: min(37rem, 72vh);
+    overflow: auto;
+    border: 1px solid var(--color-line-strong);
+    border-radius: .65rem;
+  }
+  .auction-table table { width: 100%; border-collapse: collapse; font-size: .86rem; }
+  .auction-table caption { padding: .68rem .75rem; text-align: left; color: var(--color-muted); font-size: .76rem; }
+  .auction-table :is(th, td) { padding: .65rem .7rem; border-top: 1px solid var(--color-line); text-align: left; }
+  .auction-table thead th {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    background: var(--surface-elevated);
+    color: var(--color-bright);
+    font-weight: 600;
+  }
+  .auction-table tbody th { font-weight: 500; white-space: nowrap; }
+  .auction-table tbody tr:hover { background: color-mix(in srgb, var(--color-signal) 4%, transparent); }
+  .auction-table .numeric { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .table-yield { color: var(--color-signal); }
+  .auction-maturity { white-space: nowrap; }
+  .auction-kind { display: inline-block; white-space: nowrap; color: var(--color-muted); }
+  .auction-kind.reopening { color: var(--color-amber); }
+  .auction-table small { display: block; color: var(--color-muted); white-space: nowrap; }
+  .cusip { font-family: var(--font-mono); }
+  .auction-method { margin-top: 1.5rem; max-width: 70ch; line-height: 1.6; }
+  .auction-method h2 { margin-bottom: .45rem; color: var(--color-paper); font-size: 1rem; font-weight: 600; }
+  .auction-method p + p { margin-top: .45rem; }
+  .auction-method a { text-decoration: underline; }
+  @media (max-width: 740px) {
+    .auction-heading { grid-template-columns: minmax(0, 1fr); }
+    .auction-heading h1 { max-width: 24ch; }
+    .auction-latest { max-width: 30rem; }
+  }
+  @media (max-width: 420px) {
+    .auction-heading h1 { font-size: clamp(1.7rem, 7.5vw, 2rem); }
+    .latest-values { gap: .46rem; }
+    .latest-values dd { white-space: normal; }
+    .chart-ranges button, .chart-tenors button { min-height: 2.5rem; }
+  }
+</style>

@@ -1,0 +1,12 @@
+{
+  "name": "l0g-treasury-perspective",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs",
+    "test": "node --test refresh.test.mjs"
+  },
+  "dependencies": {
+    "@perspective-dev/client": "5.13.1"
+  }
+}

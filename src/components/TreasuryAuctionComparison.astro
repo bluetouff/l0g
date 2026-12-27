@@ -1,0 +1,116 @@
+---
+import { pivots } from '../lib/treasury-pivots.ts';
+import { comparisonWindows, maturities } from '../lib/treasury-tenors.mjs';
+import { pivotDisplay } from '../lib/treasury-pivot-display.ts';
+import { treasuryCopy, treasuryFormat, type TreasuryLanguage } from '../lib/treasury-copy.ts';
+
+const { lang } = Astro.props as { lang: TreasuryLanguage };
+const copy = treasuryCopy[lang];
+const format = treasuryFormat(lang);
+const initial = pivots.groups.five.year.all;
+const { from, to } = pivots.windows.five;
+const ordered = [...initial.slice(1).reverse(), initial[0]];
+---
+
+<section class="treasury-comparison" id="comparaison" data-treasury-pivot aria-labelledby="treasury-pivot-heading">
+  <header>
+    <h2 id="treasury-pivot-heading">{copy.compare}</h2>
+    <p>{copy.compareHelp}</p>
+  </header>
+  <form aria-label={copy.compareOptions} hidden>
+    <label>{copy.period}
+      <select name="period">
+        {comparisonWindows.map(({ id }) => <option value={id}>{copy.periods[id as keyof typeof copy.periods]}</option>)}
+      </select>
+    </label>
+    <label>{copy.groupBy}
+      <select name="axis">
+        {Object.entries(copy.axes).map(([id, label]) => <option value={id}>{label}</option>)}
+      </select>
+    </label>
+    <label>{copy.type}
+      <select name="issuance">
+        {Object.entries(copy.types).map(([id, label]) => <option value={id}>{label}</option>)}
+      </select>
+    </label>
+    <label>{copy.measure}
+      <select name="metric">
+        {Object.entries(copy.measures).map(([id, label]) => <option value={id}>{label}</option>)}
+      </select>
+    </label>
+  </form>
+  <p class="pivot-status" role="status">{format.date(from)}{copy.rangeSeparator}{format.date(to)} · {copy.types.all}</p>
+  <div class="pivot-scroll" role="region" aria-labelledby="treasury-pivot-caption" tabindex="0">
+    <table>
+      <caption id="treasury-pivot-caption">{copy.measures.yield}</caption>
+      <thead>
+        <tr>
+          <th scope="col" data-pivot-axis>{copy.axes.year}</th>
+          {maturities.map((maturity) => <th scope="col" style={`--tenor-color:var(--tenor-${maturity})`}>{maturity} {copy.yearUnit}</th>)}
+        </tr>
+      </thead>
+      <tbody>
+        {ordered.map((row) => (
+          <tr class:list={{ 'pivot-total': row.label === null }}>
+            <th scope="row">{row.label ?? copy.entirePeriod}</th>
+            {row.values.map((values) => <td>{pivotDisplay('yield', values, lang)}</td>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+  <p class="pivot-note">{copy.pivotSource}</p>
+</section>
+
+<style>
+  .treasury-comparison { padding-top: clamp(1.7rem, 3vw, 2.5rem); scroll-margin-top: 1rem; }
+  header h2 {
+    color: var(--color-bright);
+    font: 500 clamp(1.12rem, 1.9vw, 1.55rem)/1.2 var(--font-display);
+    letter-spacing: -.025em;
+  }
+  header p, .pivot-note, .pivot-status { margin-top: .32rem; color: var(--color-muted); font-size: .82rem; }
+  form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .7rem; margin-top: .9rem; }
+  form[hidden] { display: none; }
+  label { min-width: 0; color: var(--color-muted); font-size: .79rem; }
+  select {
+    display: block;
+    min-height: 44px;
+    width: 100%;
+    margin-top: .25rem;
+    padding: .42rem .55rem;
+    border: 1px solid var(--color-line-strong);
+    border-radius: .45rem;
+    background: var(--color-surface);
+    color: var(--color-paper);
+  }
+  :is(select, .pivot-scroll):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  .pivot-status { margin-block: .7rem .45rem; }
+  .pivot-scroll {
+    max-height: min(33rem, 70vh);
+    overflow: auto;
+    border: 1px solid var(--color-line-strong);
+    border-radius: .65rem;
+    background: var(--surface-elevated);
+  }
+  table {
+    width: 100%;
+    min-width: 30rem;
+    table-layout: fixed;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-variant-numeric: tabular-nums;
+    font-size: .83rem;
+  }
+  caption { padding: .55rem .7rem; text-align: left; color: var(--color-muted); font-size: .74rem; }
+  .pivot-scroll :global(:is(th, td)) { padding: .53rem .68rem; border-top: 1px solid var(--color-line); text-align: right; white-space: nowrap; }
+  .pivot-scroll :global(th:first-child) { width: 22%; text-align: left; }
+  thead th { position: sticky; top: 0; z-index: 1; background: var(--color-surface); color: var(--color-paper); font-weight: 580; }
+  thead th:not(:first-child) { color: var(--tenor-color); }
+  .pivot-scroll :global(.pivot-total) { background: color-mix(in srgb, var(--color-signal) 7%, var(--surface-elevated)); color: var(--color-paper); }
+  .pivot-scroll :global(tbody th) { font-weight: 530; }
+  .pivot-note { margin-top: .5rem; }
+  @media (max-width: 650px) {
+    form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>
