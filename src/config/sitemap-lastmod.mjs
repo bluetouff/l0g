@@ -193,6 +193,11 @@ export function sitemapLastmod(pageUrl) {
   }
 
   const paths = new Set();
+
+  // The bilingual calculator is served directly from public/.
+  if (pathname === '/outils/aluminium-scrap/' || pathname === '/en/tools/aluminium-scrap/') {
+    return latestCommittedDate([`public${pathname}index.html`], pathname);
+  }
   addDirectPageSources(paths, pathname);
 
   if (pathname === '/' || /^\/\d+\/$/.test(pathname)) {

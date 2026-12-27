@@ -4,7 +4,7 @@ import CitationBox from '../../../components/CitationBox.astro';
 import OperationalGlossaryReference from '../../../components/OperationalGlossaryReference.astro';
 import { glossaryReadingEn } from '../../../lib/glossary-reading-en.ts';
 import { glossaryReferenceEnBySlug } from '../../../config/treasury-buyback-reference.ts';
-import { glossaryEntriesEn, glossaryAtlasEnBySlug, englishGlossaryRobots } from '../../../config/glossary-atlas-en.ts';
+import { glossaryEntriesEn, glossaryAtlasEnBySlug } from '../../../config/glossary-atlas-en.ts';
 import { glossaryCacheKey } from '../../../lib/editorial-build-cache.mjs';
 
 export function getStaticPaths() {
@@ -123,7 +123,6 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 <EnglishLayout
   title={title}
   description={description}
-  robots={englishGlossaryRobots(entry)}
   ogType="article"
   canonical={canonical}
   alternateLinks={alternateLinks}

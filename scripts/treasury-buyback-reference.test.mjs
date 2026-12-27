@@ -4,7 +4,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import { fromHtml } from 'hast-util-from-html';
 import { glossaryEntries } from '../src/config/glossary.ts';
-import { glossaryAtlasEnBySlug, englishGlossaryRobots } from '../src/config/glossary-atlas-en.ts';
+import { glossaryAtlasEnBySlug } from '../src/config/glossary-atlas-en.ts';
 import { glossaryReferenceBySlug, glossaryReferenceWordCount } from '../src/config/glossary-reference-fr.ts';
 import { treasuryBuybackExample, glossaryReferenceEnBySlug } from '../src/config/treasury-buyback-reference.ts';
 
@@ -36,7 +36,7 @@ function treasuryRenderProjection(lang, {
       guide: entry.guide, sectionTitle: entry.sectionTitle, accent: entry.accent,
       ...(lang === 'fr'
         ? { url: entry.url, sectionSlug: entry.sectionSlug, englishSibling: englishEntries.has(entry.slug) }
-        : { robots: englishGlossaryRobots(entry) }),
+        : { robots: 'index,follow' }),
     },
     reference: {
       mechanism: reference.mechanism, standfirst: reference.standfirst,
@@ -152,13 +152,15 @@ function treasurySourceFingerprint(source) {
 // Infrastructure reviews 2026-11-04 and 2026-11-28: route cache keys only. Both templates from
 // Astro.props onward and all Treasury dictionaries/components remain unchanged;
 // the historical editorial dates therefore remain 2026-10-23.
+// 2026-12-27: both glossary routes inherit the indexable layout default.
+// The Treasury entry already used index,follow, and its editorial content is unchanged.
 const treasurySourceReview = {
   dates: { fr: '2026-10-23', en: '2026-10-23' },
   files: {
     'src/components/TreasuryBuybackMechanism.astro': '80be748b80b5e9f7d05919d711595dd4598774ac05a89ca86b408d0d1c11f7ec',
     'src/components/OperationalGlossaryReference.astro': 'bc5902ebdc42d824adba28d7a0ed69d46534d815fb176f0674466008c6b64a68',
-    'src/pages/glossaire/[slug].astro': 'e980c103025986bc329e149fdcc1a10569c27fa9e23ea2a02772c13572c1a214',
-    'src/pages/en/glossary/[slug].astro': 'cc6ea3fc9c14fbdd7dc341aa3d9e7969cb2214263418fabdfd55f72e29795d35',
+    'src/pages/glossaire/[slug].astro': 'a3101b451af85827326748365e7ae9286797de8a5793b69aa67eb9984d37937a',
+    'src/pages/en/glossary/[slug].astro': '6d7ee0237f45d0221b16fc7039c4cefe212abeb9ddfd1002e0d0093ad63c3460',
   },
 };
 
@@ -275,12 +277,11 @@ test('le rachat fictif sépare plafond, nominal, prix et paiement', () => {
   assert.notEqual(e.settlementPayment, e.acceptedPar);
 });
 
-test('seule la nouvelle référence complète est admise dans les deux langues', () => {
+test('la référence Treasury buyback respecte le format long dans les deux langues', () => {
   const fr = glossaryEntries.find(entry => entry.slug === 'treasury-buyback');
   const en = glossaryAtlasEnBySlug.get('treasury-buyback');
   assert(fr.reference && en);
   assert.equal(fr.reference, glossaryReferenceBySlug['treasury-buyback']);
-  assert.equal(englishGlossaryRobots(en), 'index,follow');
   for (const reference of [fr.reference, glossaryReferenceEnBySlug['treasury-buyback']]) {
     const words = glossaryReferenceWordCount(reference);
     assert(words >= 800 && words <= 1200);
@@ -295,7 +296,6 @@ test('seule la nouvelle référence complète est admise dans les deux langues',
     }
   }
   assert.equal(glossaryEntries.find(entry => entry.slug === 'pcdr').reference, undefined);
-  assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('pcdr')), 'noindex,follow');
 });
 
 test('PCDR conserve un univers documenté et une fenêtre, sans population figée ni taux actuel', () => {

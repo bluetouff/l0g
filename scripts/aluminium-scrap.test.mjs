@@ -94,7 +94,10 @@ test('the standalone calculator remains local, bilingual and injection-resistant
   const client = readFileSync(join(ROOT, 'public/outils/aluminium-scrap/calculator.js'), 'utf8');
   const css = readFileSync(join(ROOT, 'public/outils/aluminium-scrap/calculator.css'), 'utf8');
 
-  assert.match(html, /<meta name="robots" content="noindex,follow">/u);
+  for (const route of ['outils/aluminium-scrap', 'en/tools/aluminium-scrap']) {
+    const localizedHtml = readFileSync(join(ROOT, 'public', route, 'index.html'), 'utf8');
+    assert.match(localizedHtml, /<meta name="robots" content="index,follow,max-image-preview:large"/u);
+  }
   assert.match(html, /<link rel="canonical" href="https:\/\/l0g\.fr\/outils\/aluminium-scrap\/">/u);
   assert.match(html, /http-equiv="Content-Security-Policy"/u);
   assert.match(html, /script-src-attr 'none'/u);

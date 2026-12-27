@@ -13,7 +13,7 @@ import {
   glossaryReferenceWordCount,
 } from '../src/config/glossary-reference-fr.ts';
 import { glossaryRedirects } from '../src/config/glossary-redirects.mjs';
-import { glossaryEntriesEn, glossaryAtlasEn, glossaryAtlasEnBySlug, englishGlossaryRobots } from '../src/config/glossary-atlas-en.ts';
+import { glossaryEntriesEn, glossaryAtlasEn, glossaryAtlasEnBySlug } from '../src/config/glossary-atlas-en.ts';
 import { glossaryReferenceEnBySlug } from '../src/config/treasury-buyback-reference.ts';
 import { glossarySearchText, textContainsGlossaryToken } from '../src/lib/glossary-matching.mjs';
 
@@ -28,7 +28,7 @@ assert.equal(syndicationFr.length, 1); assert.equal(syndicationEn.length, 1);
 assert.equal(syndicationFr[0].referenceCandidate, false);
 assert.equal(syndicationFr[0].reference, undefined);
 assert.equal(glossaryReferenceBySlug.syndication, undefined);
-assert.equal(englishGlossaryRobots(syndicationEn[0]), 'noindex,follow');
+
 for (const [entry, article] of [[syndicationFr[0], nvidiaFinancingFr], [syndicationEn[0], nvidiaFinancingEn]]) {
   assert.equal(entry.guide, article);
   assert.equal(entry.atlas.articles.filter(link => link.href === article && link.kind === 'article').length, 1);
@@ -46,7 +46,7 @@ for (const slug of ['offtake', 'garantie-de-pret', 'controle-export']) {
   }
 }
 
-// Contractual cash controls gain sourced atlas entries without promoting indexation.
+// Contractual cash controls gain sourced atlas entries without changing their short format.
 const aiCashFr = '/posts/dette-ia-tresorerie-clauses-contrats/';
 const aiCashEn = '/en/analysis/ai-debt-cash-contract-conditions/';
 const aiCashAgreement = 'https://www.sec.gov/Archives/edgar/data/1769628/000176962826000357/ex101creditagreement.htm';
@@ -56,7 +56,6 @@ for (const slug of ['cash-trap', 'cash-sweep']) {
   assert.equal(french.length, 1); assert.equal(english.length, 1);
   const fr = french[0], en = english[0];
   assert.equal(fr.referenceCandidate, false); assert.equal(fr.reference, undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(en.guide, aiCashEn);
   assert.equal(fr.guide, slug === 'cash-trap' ? aiCashFr : '/posts/les-banquiers-du-baril-3-tchad-glencore-dette-petrole/');
   for (const [entry, article] of [[fr, aiCashFr], [en, aiCashEn]]) {
@@ -73,8 +72,8 @@ assert.equal(publicInspectionFr.length, 1); assert.equal(publicInspectionEn.leng
 assert.equal(publicInspectionFr[0].referenceCandidate, false);
 assert.equal(publicInspectionFr[0].reference, undefined);
 assert.equal(glossaryReferenceBySlug['inspection-publique'], undefined);
-assert.equal(publicInspectionEn[0].robots, 'noindex,follow');
-assert.equal(englishGlossaryRobots(publicInspectionEn[0]), 'noindex,follow');
+
+
 for (const [entry, article] of [
   [publicInspectionFr[0], '/posts/nvidia-conseil-securite-nationale-controles-exportation/'],
   [publicInspectionEn[0], '/en/analysis/nvidia-board-national-security-export-controls/'],
@@ -96,8 +95,8 @@ const ldaEn = glossaryAtlasEn.filter(entry => entry.slug === 'lda');
 assert.equal(ldaFr.length, 1); assert.equal(ldaEn.length, 1);
 assert.equal(ldaFr[0].referenceCandidate, false); assert.equal(ldaFr[0].reference, undefined);
 assert.equal(glossaryReferenceBySlug.lda, undefined);
-assert.equal(ldaEn[0].robots, 'noindex,follow');
-assert.equal(englishGlossaryRobots(ldaEn[0]), 'noindex,follow');
+
+
 for (const [entry, article, bitdeer] of [
   [ldaFr[0], '/posts/anthropic-lobbying-washington-controles-exportation/', '/posts/bitdeer-cantor-maison-blanche-century-huatong/'],
   [ldaEn[0], '/en/analysis/anthropic-washington-lobbying-export-controls/', '/en/analysis/bitdeer-cantor-white-house-century-huatong/'],
@@ -118,7 +117,6 @@ for (const slug of ["reserve-souple", "cout-par-clic", "acos", "roas", "incremen
   const fr = glossaryEntries.find(entry => entry.slug === slug), en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en?.atlas);
   assert.equal(fr.referenceCandidate, false); assert.equal(fr.reference, undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.deepEqual(fr.atlas.related, en.atlas.related);
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
   const shopping = slug === 'cout-par-clic' || slug === 'incrementalite';
@@ -137,7 +135,6 @@ for (const slug of ["reserve-souple", "cout-par-clic", "acos", "roas", "incremen
 for (const slug of ['redondance', 'mvo', 'continuite-de-service']) {
   const fr = glossaryEntries.find(value => value.slug === slug), en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en?.atlas); assert.equal(fr.referenceCandidate, false); assert.equal(fr.reference, undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   for (const [entry, article] of [[fr, "/posts/guerre-machines-07-prix-resilience-secours/"], [en, "/en/analysis/ordinary-machines-07-economics-recovery-capacity/"]]) assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
 }
 assert.deepEqual(glossaryEntries.find(value => value.slug === 'redondance').atlas.sources.map(value => value.href), ["https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf"]);
@@ -149,7 +146,6 @@ for (const [slug, source] of Object.entries({"nis2": "https://eur-lex.europa.eu/
   const fr = glossaryEntries.find(entry => entry.slug === slug), en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en?.atlas);
   assert.equal(fr.referenceCandidate, false); assert.equal(fr.reference, undefined);
-  assert.equal(englishGlossaryRobots(en), "noindex,follow");
   assert.deepEqual(fr.atlas.sources.map(value => value.href), [source]);
   assert.deepEqual(en.atlas.sources.map(value => value.href), [source]);
   assert.deepEqual(fr.atlas.related, en.atlas.related);
@@ -161,7 +157,6 @@ for (const [slug, href] of Object.entries({"pertes-d-exploitation": "https://www
   const fr = glossaryEntries.find(entry => entry.slug === slug), en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en?.atlas);
   assert.equal(fr.referenceCandidate, false); assert.equal(fr.reference, undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.deepEqual(fr.atlas.sources.map(source => source.href), [href]);
   assert.deepEqual(en.atlas.sources.map(source => source.href), [href]);
   assert.deepEqual(fr.atlas.related, en.atlas.related);
@@ -173,7 +168,6 @@ for (const [slug, source] of Object.entries({"attribution-cyber": "https://cert.
   const fr = glossaryEntries.find(x => x.slug === slug), en = glossaryAtlasEnBySlug.get(slug);
   assert(fr && en && fr.atlas && en.atlas);
   assert.equal(fr.referenceCandidate, false); assert.equal(fr.reference, undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.deepEqual(fr.atlas.sources.map(x => x.href), [source]);
   assert.deepEqual(en.atlas.sources.map(x => x.href), [source]);
   assert.deepEqual(fr.atlas.related, en.atlas.related);
@@ -186,7 +180,7 @@ for (const entry of [glossaryEntries.find(x => x.slug === 'telemaintenance'), gl
   assert.deepEqual(entry.atlas.related, ['ot', 'reversibilite']);
 }
 assert.equal(glossaryEntries.find(x => x.slug === 'telemaintenance').referenceCandidate, false);
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('telemaintenance')), 'noindex,follow');
+
 
 // Cold-chain targets and observations retain their distinct scope and short-entry policy.
 for (const [slug, source] of Object.entries({"consigne-de-temperature": "https://www.danfoss.com/en-gb/service-and-support/case-stories/dcs/refrigeration-controllers/", "chaine-du-froid": "https://eur-lex.europa.eu/eli/reg/2004/852/oj?locale=fr"})) {
@@ -194,7 +188,6 @@ for (const [slug, source] of Object.entries({"consigne-de-temperature": "https:/
   const en = glossaryAtlasEn.filter(entry => entry.slug === slug);
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], "/posts/guerre-machines-01-congelateurs-cible/"], [en[0], "/en/analysis/ordinary-machines-01-freezers-target/"]]) {
     assert.equal(entry.guide, article);
     assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
@@ -212,7 +205,6 @@ for (const [slug, source] of Object.entries({"crawl": "https://developers.cloudf
   const en = glossaryAtlasEn.filter(entry => entry.slug === slug);
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   for (const [entry, article] of [[fr[0], "/posts/cloudflare-contenus-ia-compteur-paiement/"], [en[0], "/en/analysis/cloudflare-ai-content-payments-usage-count/"]]) {
     assert.equal(entry.guide, article);
@@ -227,19 +219,17 @@ for (const slug of ['spv', 'reglement-par-compensation', 'pik', 'vrg']) {
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr && en);
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   for (const [entry, article] of [[fr, '/posts/broadcom-anthropic-blackstone-risque-63-milliards/'], [en, '/en/analysis/broadcom-anthropic-blackstone-63-billion-risk/']]) {
     assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
   }
 }
 
-// ASML definitions preserve short-entry indexation and the underlying accounting scope.
+// ASML definitions preserve short format and the underlying accounting scope.
 for (const slug of ['parc-installe', 'profit-brut', 'euv']) {
   const fr = glossaryEntries.filter(entry => entry.slug === slug);
   const en = glossaryAtlasEn.filter(entry => entry.slug === slug);
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], '/posts/asml-seconde-vie-financiere-machines-puces/'], [en[0], '/en/analysis/asml-earnings-engine-installed-base/']]) {
     assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
     assert.equal(entry.atlas.sources.length, 1);
@@ -259,7 +249,6 @@ for (const [slug, sources] of [
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   for (const [entry, article] of [[fr[0], gigaTaxArticles[0]], [en[0], gigaTaxArticles[1]]]) {
     assert.equal(entry.guide, article);
@@ -281,7 +270,6 @@ for (const [slug, expectedSources] of Object.entries(inflationBudgetSources)) {
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   for (const [entry, article] of [[fr[0], inflationBudgetFr], [en[0], inflationBudgetEn]]) {
     assert.equal(entry.guide, article);
@@ -311,7 +299,6 @@ for (const [slug, expectedSources] of Object.entries(learningJuniorsSources)) {
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   for (const [entry, article] of [[fr[0], learningJuniorsFr], [en[0], learningJuniorsEn]]) {
     assert.equal(entry.guide, article);
@@ -342,7 +329,6 @@ for (const slug of ['ioss', 'article-douanier', 'valeur-intrinseque']) {
   const en = glossaryAtlasEn.filter(entry => entry.slug === slug);
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   assert.deepEqual(fr[0].atlas.sources.map(source => source.href), en[0].atlas.sources.map(source => source.href));
   for (const [entry, article] of [[fr[0], smallParcelsFr], [en[0], smallParcelsEn]]) {
@@ -366,7 +352,6 @@ for (const slug of ['dram', 'asp']) {
   const en = glossaryAtlasEn.filter(entry => entry.slug === slug);
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   assert.deepEqual(fr[0].atlas.sources.map(source => source.href), en[0].atlas.sources.map(source => source.href));
   for (const [entry, article] of [[fr[0], pcMemoryFr], [en[0], pcMemoryEn]]) {
@@ -391,7 +376,6 @@ for (const slug of ['financement-mixte', 'premiere-perte', 'concessionnalite', '
   const en = glossaryAtlasEn.filter(entry => entry.slug === slug);
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   assert.deepEqual(fr[0].atlas.sources.map(link => link.href), en[0].atlas.sources.map(link => link.href));
   for (const [entry, article] of [[fr[0], transitionFirstLossFr], [en[0], transitionFirstLossEn]]) {
@@ -409,7 +393,6 @@ for (const slug of ['rldc', 'revenu-de-reserve']) {
   const fr = glossaryEntries.filter(entry => entry.slug === slug), en = glossaryAtlasEn.filter(entry => entry.slug === slug);
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   assert.deepEqual(fr[0].atlas.sources.map(link => link.href), en[0].atlas.sources.map(link => link.href));
   for (const [entry, article] of [[fr[0], reserveIncomeFr], [en[0], reserveIncomeEn]]) {
@@ -428,8 +411,6 @@ for (const [slug, sources] of [["pbc", ["https://delcode.delaware.gov/title8/c00
   const en = glossaryAtlasEn.filter(entry => entry.slug === slug);
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(en[0].robots, 'noindex,follow');
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   for (const [entry, article] of [[fr[0], aiGovernanceFr], [en[0], aiGovernanceEn]]) {
     assert.equal(entry.guide, article);
@@ -452,8 +433,6 @@ for (const slug of ['forward-sur-actions', 'dilution-du-capital', 'action-sans-d
   const en = glossaryAtlasEn.filter(entry => entry.slug === slug);
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(en[0].robots, 'noindex,follow');
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.sources.map(link => link.href), en[0].atlas.sources.map(link => link.href));
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   for (const [entry, article] of [[fr[0], metaFinancingFr], [en[0], metaFinancingEn]]) {
@@ -493,7 +472,6 @@ for (const [slug, sources, related] of [
   assert.equal(en.sectionTitle, 'Digital economy & data');
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.notEqual(fr.def, en.def);
   for (const [entry, article] of [[fr, blackoutArticleFr], [en, blackoutArticleEn]]) {
     assert.equal(entry.guide, article);
@@ -529,7 +507,6 @@ for (const slug of ['retenue-a-la-source', 'pret-de-titres', 'beneficiaire-effec
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.guide, cumCumArticleFr);
   assert.equal(en.guide, cumCumArticleEn);
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
@@ -567,7 +544,7 @@ const proposedAdjustmentFr = glossaryEntries.find(entry => entry.slug === 'propo
 const proposedAdjustmentEn = glossaryAtlasEnBySlug.get('proposition-de-rectification');
 assert.equal(proposedAdjustmentFr.reference, undefined);
 assert.equal(proposedAdjustmentFr.referenceCandidate, false);
-assert.equal(englishGlossaryRobots(proposedAdjustmentEn), 'noindex,follow');
+
 assert.equal(proposedAdjustmentFr.guide, cumCumTimelineFr);
 assert.equal(proposedAdjustmentEn.guide, cumCumTimelineEn);
 assert.deepEqual(proposedAdjustmentFr.atlas.sources.map(source => source.href), proposedAdjustmentEn.atlas.sources.map(source => source.href));
@@ -588,7 +565,6 @@ for (const slug of ['rated-feeder-note', 'rehaussement-de-credit', 'rbc', 'pik',
   assert.equal(fr[0].reference, undefined);
   // Keep the historical feeder candidate without admitting it as an indexed reference.
   assert.equal(fr[0].referenceCandidate, slug === 'rated-feeder-note');
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], feederArticleFr], [en[0], feederArticleEn]]) {
     assert(entry.atlas.articles.some(link => link.href === article));
     assert(!entry.def.includes('—'));
@@ -632,7 +608,6 @@ for (const slug of ['wmt', 'dmt']) {
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], ironOreArticleFr], [en[0], ironOreArticleEn]]) {
     assert.equal(entry.guide, article);
     assert.deepEqual(entry.atlas.articles.map(link => link.href), [article]);
@@ -668,8 +643,6 @@ for (const [slug, sources, related] of [["wafer", ["https://news.samsung.com/glo
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(en[0].robots, 'noindex,follow');
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.notEqual(fr[0].def, en[0].def);
   for (const [entry, article, terms] of [[fr[0], heliumWaferArticleFr, glossaryEntries], [en[0], heliumWaferArticleEn, glossaryAtlasEn]]) {
     assert.equal(entry.guide, article);
@@ -685,7 +658,7 @@ for (const [entry, article, originalGuide] of [[glossaryEntries.find(term => ter
   assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
 }
 
-// Survey definitions retain their sample scope, primary sources and short-page indexation.
+// Survey definitions retain their sample scope, primary sources and short format.
 const cesArticleFr = '/posts/bce-menages-facture-plus-lourde/';
 const cesArticleEn = '/en/analysis/ecb-households-bigger-bills/';
 for (const [slug, sources, related] of [
@@ -700,7 +673,6 @@ for (const [slug, sources, related] of [
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   if (slug !== 'ipch') assert.equal(fr[0].guide, cesArticleFr);
   for (const [entry, article, terms] of [[fr[0], cesArticleFr, glossaryEntries], [en[0], cesArticleEn, glossaryAtlasEn]]) {
     assert.deepEqual(entry.atlas.articles.map(link => link.href), [article]);
@@ -724,8 +696,6 @@ for (const [slug, sources, related] of [
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(en[0].robots, 'noindex,follow');
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article, terms] of [[fr[0], barclaysAiArticleFr, glossaryEntries], [en[0], barclaysAiArticleEn, glossaryAtlasEn]]) {
     assert.equal(entry.guide, article);
     assert.deepEqual(entry.atlas.articles.map(link => link.href), [article]);
@@ -755,8 +725,6 @@ for (const slug of ['agence-de-notation', 'perspective-de-notation']) {
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(en[0].robots, 'noindex,follow');
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.deepEqual(fr[0].atlas.sources.map(link => link.href), en[0].atlas.sources.map(link => link.href));
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   for (const [entry, article, nvidiaArticle, terms] of [[fr[0], ratingsArticleFr, '/posts/nvidia-credit-moodys-wall-street-anthropic/', glossaryEntries], [en[0], ratingsArticleEn, '/en/analysis/nvidia-credit-outlook-wall-street-anthropic/', glossaryAtlasEn]]) {
@@ -776,7 +744,7 @@ for (const slug of ['oat', 'btf', 'coupon-obligataire', 'decote-d-emission', 'pr
   }
 }
 assert.equal(glossaryEntries.find(entry => entry.slug === 'oat').reference, undefined);
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('oat')), 'noindex,follow');
+
 
 // ModCo retains both assets and reserves; its two glossary neighbours link back.
 for (const [entry, article] of [[glossaryEntries.find(item => item.slug === 'modco'), '/posts/assureurs-03-bermudes-reassurance-jackson-athene/'], [glossaryAtlasEnBySlug.get('modco'), '/en/analysis/bermuda-reinsurance-jackson-athene/']]) {
@@ -791,7 +759,7 @@ for (const [entry, article] of [[glossaryEntries.find(item => item.slug === 'mod
   }
 }
 assert.equal(glossaryEntries.find(item => item.slug === 'modco').reference, undefined);
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('modco')), 'noindex,follow');
+
 assert.match(glossaryEntries.find(item => item.slug === 'modco').def, /conserve les actifs et les réserves/);
 assert.match(glossaryAtlasEnBySlug.get('modco').def, /retains both assets and reserves/);
 
@@ -807,7 +775,6 @@ for (const [slug, sources, related] of [
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(en[0].robots, 'noindex,follow'); assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article, terms] of [[fr[0], pensionArticleFr, glossaryEntries], [en[0], pensionArticleEn, glossaryAtlasEn]]) {
     assert.equal(entry.guide, article);
     assert.deepEqual(entry.atlas.articles.map(item => item.href), [article]);
@@ -836,7 +803,6 @@ for (const [slug, sources] of [
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(en[0].robots, 'noindex,follow'); assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.notEqual(fr[0].def, en[0].def); assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   for (const [entry, article, terms] of [[fr[0], '/posts/tsmc-puces-data-centers-risque-electrique/', glossaryEntries], [en[0], '/en/analysis/tsmc-chip-demand-data-center-power-risk/', glossaryAtlasEn]]) {
     const expectedArticles = slug === 'capex'
@@ -866,7 +832,6 @@ for (const [slug, source, related] of [["forbearance", "https://www.sec.gov/Arch
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(en[0].robots, 'noindex,follow'); assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.notEqual(fr[0].def, en[0].def);
   for (const [entry, article, terms] of [[fr[0], vacArticleFr, glossaryEntries], [en[0], vacArticleEn, glossaryAtlasEn]]) {
     assert.equal(entry.guide, article);
@@ -896,7 +861,6 @@ for (const slug of ['sofr', 'rpo', 'capex', 'collateral', 'covenant', 'revenus-d
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], '/posts/nebius-citi-credit-364-jours-gpu/'], [en[0], '/en/analysis/nebius-citi-364-day-gpu-credit/']]) {
     assert.deepEqual(entry.atlas.articles.filter(link => link.href === article).map(link => link.href), [article], `${slug}: missing or duplicate Nebius backlink`);
   }
@@ -908,7 +872,6 @@ for (const [slug, sources] of [
 ]) {
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
-  assert.equal(en.robots, 'noindex,follow');
   assert.notEqual(fr.def, en.def);
   assert.deepEqual(fr.atlas.sources.map(link => link.href), sources);
   assert.deepEqual(en.atlas.sources.map(link => link.href), sources);
@@ -930,7 +893,6 @@ for (const [slug, sources] of [
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(en[0].robots, 'noindex,follow'); assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   assert.equal(fr[0].sectionTitle, 'Énergie & géopolitique'); assert.equal(en[0].sectionTitle, 'Energy & geopolitics');
   assert.notEqual(fr[0].def, en[0].def); assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
   for (const [entry, article, terms] of [[fr[0], '/posts/petrole-flux-gazole-stocks-tresorerie/', glossaryEntries], [en[0], '/en/analysis/oil-flows-diesel-stocks-liquidity/', glossaryAtlasEn]]) {
@@ -961,7 +923,6 @@ for (const [slug, sourceUrls] of [
   const fr = frMatches[0], en = enMatches[0];
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(en.robots, 'noindex,follow'); assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.sectionTitle, 'Banques & gestion du bilan');
   assert.equal(en.sectionTitle, 'Banking & balance-sheet management');
   assert.notEqual(fr.def, en.def);
@@ -999,7 +960,6 @@ for (const slug of ['niveau-de-vie', 'propension-marginale-a-consommer', 'multip
   const fr = frMatches[0], en = enMatches[0];
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(en.robots, 'noindex,follow'); assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.sectionTitle, 'Macro & banques centrales'); assert.equal(en.sectionTitle, 'Macro & central banks');
   assert.notEqual(fr.def, en.def);
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
@@ -1026,8 +986,6 @@ for (const slug of ['prix-de-revient-fiscal', 'imputation-des-moins-values', 'em
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
-  assert.equal(en[0].robots, 'noindex,follow');
   assert.notEqual(fr[0].def, en[0].def);
   assert.deepEqual(fr[0].atlas.sources.map(source => source.href), en[0].atlas.sources.map(source => source.href));
   assert.deepEqual(fr[0].atlas.related, en[0].atlas.related);
@@ -1075,7 +1033,6 @@ for (const [slug, sourceUrls] of [
   const fr = frMatches[0], en = enMatches[0];
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   for (const entry of [fr, en]) {
     assert(entry.atlas); assert(!entry.def.includes('—'));
     assert.deepEqual(entry.atlas.sources.map(source => source.href), sourceUrls);
@@ -1115,7 +1072,6 @@ for (const slug of recoverySlugs) {
   assert.equal(en.guide, '/en/analysis/after-cyberattack-08-faster-recovery-cost/');
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.notEqual(fr.def, en.def);
   for (const [entry, googleCloudArticle] of [[fr, googleCloudBankingArticleFr], [en, googleCloudBankingArticleEn]]) {
     assert.deepEqual(entry.atlas.sources.map(link => link.href), [continuitySource]);
@@ -1150,8 +1106,6 @@ for (const [slug, sources, related] of [
   assert.equal(en.sectionTitle, 'Banking & balance-sheet management');
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined, `${slug}: no reference-page promotion`);
-  assert.equal(en.robots, 'noindex,follow');
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.notEqual(fr.def, en.def, `${slug}: native bilingual wording`);
   for (const entry of [fr, en]) {
     assert.equal(entry.accent, 'var(--color-topic-blue)');
@@ -1218,7 +1172,6 @@ for (const [slug, sources, related] of [
   assert.equal(en.guide, '/en/analysis/after-cyberattack-03-insurance-customer-disruption/');
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   for (const entry of [fr, en]) {
     assert.deepEqual(entry.atlas.sources.map(source => source.href), sources);
     assert.deepEqual(entry.atlas.articles.map(article => article.href), [entry.guide]);
@@ -1240,7 +1193,6 @@ assert.match(glossaryAtlasEnBySlug.get('franchise-temporelle').def, /monetary ex
   const en = glossaryAtlasEnBySlug.get('automatic-stay');
   assert(fr?.atlas && en?.atlas);
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.guide, '/posts/bnc-faillites-americaines-notifications-risque/');
   assert.equal(en.guide, '/en/analysis/bnc-us-bankruptcy-notice-outage-risk/');
   for (const entry of [fr, en]) {
@@ -1258,7 +1210,6 @@ assert.match(glossaryAtlasEnBySlug.get('franchise-temporelle').def, /monetary ex
   const fr = glossaryEntries.find(entry => entry.slug === slug), en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en?.atlas);
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.guide, '/posts/starshield-ukraine-controle-connexion/');
   assert.equal(en.guide, '/en/analysis/starshield-ukraine-terms-of-connection/');
   for (const entry of [fr, en]) {
@@ -1273,7 +1224,6 @@ for (const slug of ['decote-d-emission', 'prime-d-emission']) {
   const fr = glossaryEntries.find(entry => entry.slug === slug), en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en?.atlas, `${slug}: sourced bilingual definitions required`);
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.guide, '/posts/dette-francaise-refinancement-calendrier-taux/');
   assert.equal(en.guide, '/en/analysis/france-debt-refinancing-maturity-interest-costs/');
   assert.deepEqual(fr.atlas.sources.map(item => item.href), ['https://www.assemblee-nationale.fr/dyn/opendata/RAPPANR5L17B1492-tI.html']);
@@ -1289,7 +1239,6 @@ for (const [slug, sourceUrls] of [["flottant", ["https://www.msci.com/index/meth
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en?.atlas, `${slug}: fiches FR/EN et sources requises`);
   assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.guide, '/posts/msci-indonesie-flottant-risque-indices/');
   assert.equal(en.guide, '/en/analysis/msci-indonesia-free-float-index-risk/');
   assert.deepEqual(fr.atlas.sources.map(item => item.href), sourceUrls);
@@ -1316,17 +1265,14 @@ assert.match(glossaryAtlasEnBySlug.get('etf').def, /index or an active strategy/
 assert.match(glossaryEntries.find(entry => entry.slug === 'etf').def, /transactions entre investisseurs.*parts.*créations et rachats.*généralement.*participants autorisés.*titres.*espèces/);
 assert.match(glossaryAtlasEnBySlug.get('etf').def, /Trades between investors.*fund shares.*Creations and redemptions.*generally.*authorised participants.*securities.*cash/);
 
-// Only individually qualified, complete English references may be indexed.
+// Complete English references must meet the bilingual editorial requirements.
 assert.deepEqual(Object.keys(glossaryReferenceEnBySlug), ['treasury-buyback']);
 for (const entry of glossaryAtlasEnBySlug.values()) {
   const reference = glossaryReferenceEnBySlug[entry.slug];
   if (reference) {
-    assert.equal(englishGlossaryRobots(entry), 'index,follow', `${entry.slug}: the qualified English reference must be indexable`);
     assert(glossaryReferenceWordCount(reference) >= 800 && glossaryReferenceWordCount(reference) <= 1_200, `${entry.slug}: complete English reference required`);
     assert(reference.primarySources.length >= 3, `${entry.slug}: primary sources required`);
     assert.equal(reference.updatedIso, glossaryReferenceBySlug[entry.slug]?.updatedIso, `${entry.slug}: bilingual review dates must agree`);
-  } else {
-    assert.equal(englishGlossaryRobots(entry), 'noindex,follow', `${entry.slug}: reference qualification required before indexation`);
   }
 }
 
@@ -1335,7 +1281,7 @@ for (const entry of glossaryAtlasEnBySlug.values()) {
   assert(fr?.atlas && en, 'SWIFT : définition et preuves FR/EN requises');
   assert.equal(fr.guide, '/posts/a7-banques-detour-paiements-russes/');
   assert.equal(en.guide, '/en/analysis/a7-banks-russia-payment-detour/');
-  assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false); assert.equal(en.robots, 'noindex,follow');
+  assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   for (const entry of [fr, en]) {
     assert.equal(entry.nom, 'Society for Worldwide Interbank Financial Telecommunication');
     assert.deepEqual(entry.atlas.sources.map(item => item.href), [
@@ -1366,7 +1312,7 @@ for (const entry of glossaryAtlasEnBySlug.values()) {
   assert(fr?.atlas && en, 'Prêt-relais : définition et preuves FR/EN requises');
   assert.equal(fr.guide, '/posts/softbank-openai-echeances-liberte-attendre/');
   assert.equal(en.guide, '/en/analysis/softbank-openai-financing-freedom-to-wait/');
-  assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false); assert.equal(en.robots, 'noindex,follow');
+  assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   assert.equal(fr.sectionTitle, 'Crédit privé & marchés'); assert.equal(en.sectionTitle, 'Private credit & markets');
   for (const [entry, definitionSource] of [
     [fr, 'https://www.bdc.ca/fr/articles-outils/boite-outils-entrepreneur/gabarits-documents-guides-affaires/glossaire/financement-provisoire'],
@@ -1387,7 +1333,7 @@ for (const entry of glossaryAtlasEnBySlug.values()) {
   assert(fr?.atlas && en, 'Entrepôt sous douane : définition et preuves FR/EN requises');
   assert.equal(fr.guide, '/posts/cuivre-stocks-americains-conditions-retour/');
   assert.equal(en.guide, '/en/analysis/copper-us-stockpiles-conditions-for-return/');
-  assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false); assert.equal(en.robots, 'noindex,follow');
+  assert.equal(fr.reference, undefined); assert.equal(fr.referenceCandidate, false);
   assert.equal(fr.sectionTitle, 'Énergie & géopolitique'); assert.equal(en.sectionTitle, 'Energy & geopolitics');
   for (const entry of [fr, en]) {
     assert.deepEqual(entry.atlas.sources.map(item => item.href), [
@@ -1413,7 +1359,6 @@ for (const [slug, sources, related, sections] of [
   assert.equal(en.guide, '/en/analysis/humana-blackrock-promise-behind-clinics/');
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.sectionTitle, sections[0]);
   assert.equal(en.sectionTitle, sections[1]);
   for (const entry of [fr, en]) {
@@ -1440,7 +1385,6 @@ for (const [slug, source, related] of [
   assert.equal(en.guide, '/en/analysis/european-gas-bridging-gap-between-cargoes/');
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.sectionTitle, 'Énergie & géopolitique');
   assert.equal(en.sectionTitle, 'Energy & geopolitics');
   for (const [entry, winterAnalysis, withdrawalAnalysis] of [
@@ -1472,7 +1416,6 @@ for (const [slug, sources, related] of [
   assert.equal(en.guide, '/en/analysis/ai-wages-power-walk-away/');
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.sectionTitle, 'Macro & banques centrales');
   assert.equal(en.sectionTitle, 'Macro & central banks');
   for (const entry of [fr, en]) {
@@ -1500,7 +1443,7 @@ for (const [entries, article] of [
   assert(entry.atlas.sources.every(source => new URL(source.href).hostname === 'www.stellantis.com'));
   assert.equal(entry.reference, undefined);
 }
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('obligation-hybride')), 'noindex,follow');
+
 // Targeted central-bank funding leaves the borrower credit risk with the bank.
 for (const [entry, article] of [
   [glossaryEntries.find(item => item.slug === 'refinancement-cible'), '/posts/chine-credit-1-pourcent-rachats-actions/'],
@@ -1513,7 +1456,7 @@ for (const [entry, article] of [
 }
 assert.match(glossaryEntries.find(item => item.slug === 'refinancement-cible').def, /conservent le risque de crédit/);
 assert.match(glossaryAtlasEnBySlug.get('refinancement-cible').def, /retain the credit risk/);
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('refinancement-cible')), 'noindex,follow');
+
 // Industrial qualification is sourced in both languages and keeps commercial orders separate.
 for (const [entry, href] of [
   [glossaryEntries.find(item => item.slug === 'qualification-industrielle'), '/posts/sk-hynix-preuve-industrielle/'],
@@ -1527,7 +1470,7 @@ for (const [entry, href] of [
   ]);
   assert.deepEqual(entry.atlas.related, ['wafer']);
 }
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('qualification-industrielle')), 'noindex,follow');
+
 for (const [entry, article] of [
   [glossaryEntries.find(item => item.slug === 'jgb'), '/posts/japon-prix-dette/'],
   [glossaryAtlasEnBySlug.get('jgb'), '/en/analysis/who-prices-japans-debt/'],
@@ -1540,7 +1483,7 @@ for (const [entry, article] of [
   ]);
   assert.deepEqual(entry.atlas.related, ['boj', 'adjudication', 'coupon-obligataire', 'reouverture-obligataire', 'future']);
 }
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('jgb')), 'noindex,follow');
+
 for (const [entry, article] of [
   [glossaryEntries.find(item => item.slug === 'subpoena'), '/posts/nvidia-jensen-huang-2023-maison-blanche/'],
   [glossaryAtlasEnBySlug.get('subpoena'), '/en/analysis/nvidia-jensen-huang-2023-white-house/'],
@@ -1621,7 +1564,7 @@ for (const [entry, article, followUp] of [
   ]);
   assert.deepEqual(entry.atlas.related, ['13f', 'edgar']);
 }
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('cusip')), 'noindex,follow');
+
 for (const [entry, route] of [
   [glossaryEntries.find(item => item.slug === 'idiq'), '/posts/cdw-mubadala-marches-informatiques-faa/'],
   [glossaryAtlasEnBySlug.get('idiq'), '/en/analysis/cdw-mubadala-faa-it-contracts/'],
@@ -1664,7 +1607,7 @@ for (const fr of glossaryEntries) {
 assert.equal(glossaryEntries.find(item => item.slug === 'cds')?.guide, '/posts/fed-credit-ia-coreweave-oracle/');
 const cdsEn = glossaryAtlasEnBySlug.get('cds');
 assert.equal(cdsEn?.guide, '/en/analysis/fed-ai-credit-coreweave-oracle/');
-assert.equal(englishGlossaryRobots(cdsEn), 'noindex,follow');
+
 for (const [entry, article] of [
   [glossaryEntries.find(item => item.slug === 'cds'), '/posts/openai-anthropic-faillite/'],
   [cdsEn, '/en/analysis/openai-anthropic-bankruptcy/'],
@@ -1685,7 +1628,7 @@ for (const [entry, article] of [
   ]);
   assert.deepEqual(entry.atlas.related, ['controle-export']);
 }
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('chief-compliance-officer')), 'noindex,follow');
+
 assert.equal(glossaryAtlasEnBySlug.get('correspondance-bancaire')?.sigle, 'Correspondent banking');
 for (const [entry, article] of [
   [glossaryEntries.find(item => item.slug === 'assurance-d-o'), '/posts/nvidia-apres-huang-contrats-garanties-cout-crise/'],
@@ -1696,14 +1639,14 @@ for (const [entry, article] of [
   for (const side of ['Side A', 'Side B', 'Side C']) assert(entry.def.includes(side));
   assert.equal(entry.atlas.sources.length, 1);
 }
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('assurance-d-o')), 'noindex,follow');
+
 
 // EXIM remains a short, sourced definition with bilingual links and no index promotion.
 const eximFr = glossaryEntries.filter(entry => entry.slug === 'exim');
 const eximEn = glossaryAtlasEn.filter(entry => entry.slug === 'exim');
 assert.equal(eximFr.length, 1); assert.equal(eximEn.length, 1);
 assert.equal(eximFr[0].referenceCandidate, false); assert.equal(eximFr[0].reference, undefined);
-assert.equal(englishGlossaryRobots(eximEn[0]), 'noindex,follow');
+
 for (const [entry, article] of [
   [eximFr[0], '/posts/nvidia-succession-washington-champions-ia/'],
   [eximEn[0], '/en/analysis/nvidia-succession-washington-ai-champions/'],
@@ -1723,7 +1666,7 @@ for (const [entry, article] of [[glossaryEntries.find(entry => entry.slug === 'p
   assert.equal(entry.atlas.sources[0].href, 'https://www.sec.gov/Archives/edgar/data/1801368/000119312525157310/d43796dex106.htm');
 }
 assert.equal(glossaryEntries.find(entry => entry.slug === 'prix-plancher').referenceCandidate, false);
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('prix-plancher')), 'noindex,follow');
+
 for (const slug of ['credits-budgetaires-americains', 'reconciliation-budgetaire']) {
   assert.ok(glossaryAtlasEnBySlug.has(slug), `Missing English budget definition: ${slug}`);
 }
@@ -1735,7 +1678,6 @@ for (const slug of ['preuve-d-humanite', 'zkp', 'calcul-multipartite']) {
   assert(fr?.atlas && en, `${slug}: sourced bilingual definitions required`);
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.guide, '/posts/world-id-finance-preuve-humanite/');
   assert.equal(en.guide, '/en/analysis/world-id-banking-proof-of-human/');
   assert.deepEqual(fr.atlas.sources.map(item => item.href), en.atlas.sources.map(item => item.href));
@@ -1753,7 +1695,6 @@ for (const slug of ['credit-renouvelable', 'pret-senior-garanti']) {
   assert(fr?.atlas && en, `${slug}: sourced bilingual definitions required`);
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.guide, '/posts/jpmorgan-capital-strategique/');
   assert.equal(en.guide, '/en/analysis/jpmorgan-industrial-power-investment/');
   assert.deepEqual(fr.atlas.sources.map(item => item.href), en.atlas.sources.map(item => item.href));
@@ -1772,7 +1713,6 @@ for (const slug of ['offtake', 'silvopastoralisme', 'permanence-du-carbone']) {
   assert(en && fr[0].atlas, `${slug}: bilingual source-backed entries`);
   assert.equal(fr[0].reference, undefined);
   assert.equal(fr[0].referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr[0].guide, '/posts/google-mckinsey-carbone-paturages/');
   assert.equal(en.guide, '/en/analysis/google-mckinsey-pasture-carbon-timber/');
   assert.notEqual(fr[0].def, en.def, `${slug}: native English wording`);
@@ -1795,7 +1735,6 @@ for (const [slug, source, related] of [
   assert.equal(en.guide, '/en/analysis/foreign-aid-cuts-beyond-government-budgets/');
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(en.robots, 'noindex,follow');
   for (const entry of [fr, en]) {
     assert.deepEqual(entry.atlas.sources.map(item => item.href), [source]);
     assert.deepEqual(entry.atlas.articles.map(item => item.href), [entry.guide]);
@@ -1819,9 +1758,8 @@ for (const [slug, source, related] of [
   assert(fr?.atlas && en, `${slug}: définitions et sources FR/EN requises`);
   assert.equal(fr.guide, '/posts/retraites-bermudes-prix-du-retour/');
   assert.equal(en.guide, '/en/analysis/pensions-bermuda-recapture-risk/');
-  assert.equal(fr.reference, undefined, `${slug}: conserver une définition courte en noindex`);
+  assert.equal(fr.reference, undefined, `${slug}: conserver une définition courte`);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(en.robots, 'noindex,follow');
   for (const entry of [fr, en]) {
     assert.deepEqual(entry.atlas.sources.map(item => item.href), [source, ...(slug === 'reassurance-adossee-a-l-actif' ? ['https://content.naic.org/sites/default/files/inline-files/2025-10-L%20RBC%20Asset%20Credit%20Modco-FWH%20proposal.pdf'] : []), ...(slug === 'funds-withheld' ? ['https://www.justgroupplc.co.uk/~/media/Files/J/Just-Retirement-Corp/investor-docs/financial-reports-and-presentations/2026/just-group-annual-report-2025.pdf'] : [])]);
     assert.deepEqual(entry.atlas.articles.map(item => item.href), [...(slug === 'recapture' ? [entry === fr ? '/posts/assureurs-fonds-08-solidite-promesse/' : '/en/analysis/insurers-asset-managers-08-promise/'] : []), entry === fr ? '/posts/assureurs-fonds-07-retour-risques/' : '/en/analysis/insurers-asset-managers-07-risks-return/', ...(slug === 'reassurance-adossee-a-l-actif' ? [entry === fr ? '/posts/assureurs-fonds-06-traitement-risque/' : '/en/analysis/insurers-asset-managers-06-risk-treatment/'] : []), entry.guide, ...(['reassurance-adossee-a-l-actif', 'recapture'].includes(slug) ? [entry === fr ? pensionArticleFr : pensionArticleEn] : []), ...(['reassurance-adossee-a-l-actif', 'recapture', 'funds-withheld'].includes(slug) ? [entry === fr ? '/posts/assureurs-03-bermudes-reassurance-jackson-athene/' : '/en/analysis/bermuda-reinsurance-jackson-athene/'] : [])]);
@@ -1949,7 +1887,6 @@ for (const [slug, related] of [
   const en = glossaryAtlasEnBySlug.get(slug);
   assert.equal(fr.guide, '/posts/eurostar-qui-recoit-vos-donnees/');
   assert.equal(en.guide, '/en/analysis/eurostar-who-gets-your-data/');
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   for (const entry of [fr, en]) {
     assert.deepEqual(entry.atlas.articles.map(item => item.href), [entry.guide]);
     assert.deepEqual(entry.atlas.related, [related]);
@@ -1968,7 +1905,6 @@ for (const [slug, sources, related] of [
   assert.equal(en.guide, '/en/analysis/dollar-facture-energie/');
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(en.robots, 'noindex,follow');
   for (const entry of [fr, en]) {
     assert.deepEqual(entry.atlas.sources.map(item => item.href), sources);
     assert.deepEqual(entry.atlas.articles.map(item => item.href), [entry.guide]);
@@ -1980,7 +1916,7 @@ for (const [slug, sources, related] of [
     assert(!entry.def.includes('—'));
   }
 }
-assert.equal([...glossaryAtlasEnBySlug.values()].filter(entry => englishGlossaryRobots(entry) === 'index,follow').length, 1, 'Seule la référence Treasury buyback qualifiée est ouverte en anglais');
+
 const mortgageArticleFr = '/posts/credits-americains-risque-3-pourcent/';
 const mortgageArticleEn = '/en/analysis/us-mortgages-three-percent-moving-risk/';
 for (const [slug, source, related] of [
@@ -1996,11 +1932,10 @@ for (const [slug, source, related] of [
   assert.equal(en.guide, mortgageArticleEn);
   assert.equal(fr.sectionTitle, 'Crédit privé & marchés');
   assert.equal(en.sectionTitle, 'Private credit & markets');
-  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte en noindex`);
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.equal(fr.referenceCandidate, false, `${slug}: aucune promotion en fiche de référence`);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(en.robots, 'noindex,follow');
   for (const entry of [fr, en]) {
     assert.deepEqual(entry.atlas.articles.map(article => article.href), [entry.guide]);
     assert.deepEqual(entry.atlas.sources.map(item => item.href), [source]);
@@ -2038,8 +1973,7 @@ for (const slug of ['headroom', 'pret-a-recours-limite', 'era']) {
   assert(fr?.atlas && en, `${slug}: définition et sources FR/EN requises`);
   assert.equal(fr.guide, '/posts/ukraine-interets-reparations/');
   assert.equal(en.guide, '/en/analysis/europe-ukraine-loan-cost-of-waiting/');
-  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte en noindex`);
-  assert.equal(en.robots, 'noindex,follow');
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
   assert.deepEqual(fr.atlas.related, en.atlas.related);
   for (const entry of [fr, en]) {
@@ -2078,7 +2012,6 @@ for (const slug of ['el-nino', 'roni']) {
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
   assert.deepEqual(fr.atlas.related, en.atlas.related);
   assert(fr.atlas.sources.every(source => new URL(source.href).hostname.endsWith('.noaa.gov')));
-  assert.equal(en.robots, 'noindex,follow');
 }
 const snapshotFr = glossaryEntries.find(entry => entry.slug === 'g-sib');
 const snapshotEn = glossaryAtlasEnBySlug.get('g-sib');
@@ -2090,7 +2023,7 @@ assert.deepEqual(snapshotFr.atlas.related, ['repo', 'cet1', 'apr']);
 assert.deepEqual(snapshotFr.atlas.related, snapshotEn.atlas.related);
 assert.match(snapshotFr.def, /conséquences.*défaillance.*probabilité/);
 assert.match(snapshotEn.def, /impact of failure.*probability/);
-assert.equal(snapshotEn.robots, 'noindex,follow');
+
 const craArticleFr = '/posts/cyber-resilience-act-circuit-alerte/';
 const craArticleEn = '/en/analysis/cyber-resilience-act-vulnerability-reporting/';
 const craRegulation = 'https://eur-lex.europa.eu/eli/reg/2024/2847/oj';
@@ -2102,11 +2035,10 @@ for (const [slug, sources, related] of [
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en, `${slug}: définition et sources FR/EN requises`);
-  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte en noindex`);
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.equal(fr.referenceCandidate, false, `${slug}: aucune promotion en fiche de référence`);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.guide, craArticleFr);
   assert.equal(en.guide, craArticleEn);
   assert.equal(fr.sectionTitle, 'Économie numérique & données');
@@ -2158,11 +2090,10 @@ for (const [slug, sources, related] of [
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en, `${slug}: définitions et sources FR/EN requises`);
-  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte en noindex`);
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.equal(fr.referenceCandidate, false, `${slug}: aucune promotion en fiche de référence`);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.guide, dutreilArticleFr);
   assert.equal(en.guide, dutreilArticleEn);
   assert.equal(fr.sectionTitle, 'Macro & banques centrales');
@@ -2205,11 +2136,10 @@ for (const [slug, related] of [['ot', ['scada']], ['scada', ['ot']]]) {
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en, `${slug}: définitions et sources FR/EN requises`);
-  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte en noindex`);
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.equal(fr.referenceCandidate, false, `${slug}: aucune promotion en fiche de référence`);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.guide, '/posts/eolien-solaire-acces-cyber-responsabilites/');
   assert.equal(en.guide, '/en/analysis/wind-solar-cyber-access-responsibility/');
   assert.equal(fr.sectionTitle, 'Économie numérique & données');
@@ -2240,11 +2170,10 @@ for (const [slug, sources, related] of [
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en, `${slug}: définitions et sources FR/EN requises`);
-  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte en noindex`);
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.equal(fr.referenceCandidate, false, `${slug}: aucune promotion en fiche de référence`);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
   assert(!glossaryReferenceCandidateSlugs.includes(slug));
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.guide, '/posts/dette-francaise-prix-du-temps/');
   assert.equal(en.guide, '/en/analysis/french-debt-price-of-time/');
   for (const entry of [fr, en]) {
@@ -2270,7 +2199,6 @@ for (const slug of ['inclusion-forcee', 'proposeur-de-rollup']) {
   assert(fr?.atlas && en, `${slug}: définitions et sources FR/EN requises`);
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.guide, '/posts/blast-abstract-blockchain-fermeture-economie/');
   assert.equal(en.guide, '/en/analysis/blast-abstract-blockchain-shutdown-economics/');
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
@@ -2284,8 +2212,7 @@ for (const slug of ['cryptographie-postquantique', 'poids-de-transaction']) {
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en, `${slug}: définitions et sources FR/EN requises`);
-  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte en noindex`);
-  assert.equal(en.robots, 'noindex,follow');
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.equal(fr.guide, '/posts/bitcoin-quantique-prix-changement-cles/');
   assert.equal(en.guide, '/en/analysis/bitcoin-quantum-cost-changing-keys/');
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
@@ -2295,8 +2222,7 @@ for (const slug of ['irrbb', 'eve', 'nii']) {
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en, `${slug}: fiches FR/EN requises`);
-  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte en noindex`);
-  assert.equal(en.robots, 'noindex,follow');
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.equal(fr.guide, '/posts/banques-europeennes-dette-souveraine-choc-obligataire/');
   assert.equal(en.guide, '/en/analysis/european-banks-sovereign-debt-bond-shock/');
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
@@ -2307,8 +2233,7 @@ for (const slug of ['cyclotron', 'tep', 'demi-vie', 'cmo', 'cdmo', 'theranostiqu
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en, `${slug}: fiches FR/EN requises`);
-  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte en noindex`);
-  assert.equal(en.robots, 'noindex,follow');
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.equal(fr.sectionTitle, 'Industrie & santé');
   assert.equal(en.sectionTitle, 'Industry & healthcare');
   assert.equal(fr.guide, '/posts/ge-healthcare-achete-du-temps/');
@@ -2327,7 +2252,6 @@ for (const slug of ['rsu', 'warrant']) {
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en);
   assert.equal(fr.reference, undefined);
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.guide, '/posts/trump-jr-drones-unusual-machines-draganfly-politique-industrielle/');
   assert.equal(en.guide, '/en/analysis/trump-jr-drones-unusual-machines-draganfly-industrial-policy/');
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
@@ -2338,8 +2262,7 @@ for (const slug of ['transmission-des-prix', 'contrefactuel']) {
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en, `${slug}: définition et sources FR/EN requises`);
-  assert.equal(fr.reference, undefined, `${slug}: aucune promotion automatique de l’indexation`);
-  assert.equal(en.robots, 'noindex,follow');
+  assert.equal(fr.reference, undefined, `${slug}: conserver la fiche courte`);
   assert.equal(fr.guide, '/posts/reserves-petrolieres-transmission-prix-pompe/');
   assert.equal(en.guide, '/en/analysis/emergency-oil-reserves-pass-through-pump-prices/');
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
@@ -2350,7 +2273,6 @@ for (const slug of ['lc', 'backwardation']) {
   const fr = glossaryEntries.find(entry => entry.slug === slug);
   const en = glossaryAtlasEnBySlug.get(slug);
   assert(fr?.atlas && en, `${slug}: définition et sources FR/EN requises`);
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.reference, undefined);
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
   assert(fr.atlas.articles.some(article => article.href === '/posts/reserves-petrolieres-ventes-echanges-attribution/'));
@@ -2628,7 +2550,7 @@ for (const entry of [glossaryEntries.find(item => item.slug === 'rpo'), glossary
   assert(entry.atlas.articles.length);
 }
 
-// The LDI entry keeps its existing French URL and remains a short noindex page.
+// The LDI entry keeps its existing French URL and remains a short definition.
 for (const [entry, guide] of [[glossaryEntries.find(item => item.slug === 'ldi'), '/posts/dette-etats-05-appels-marge/'], [glossaryAtlasEnBySlug.get('ldi'), '/en/analysis/dette-etats-05-appels-marge/']]) {
   assert(entry?.atlas);
   assert.equal(entry.guide, guide);
@@ -2637,7 +2559,7 @@ for (const [entry, guide] of [[glossaryEntries.find(item => item.slug === 'ldi')
   assert.deepEqual(entry.atlas.related, ['duration', 'repo', 'appel-de-marge', 'marge-initiale', 'marge-de-variation']);
 }
 assert.equal(glossaryReferenceBySlug.ldi, undefined);
-assert.equal(glossaryAtlasEnBySlug.get('ldi').robots, 'noindex,follow');
+
 
 for (const entry of [glossaryEntries.find(item => item.slug === 'appel-de-marge'), glossaryAtlasEnBySlug.get('appel-de-marge')]) {
   assert(entry?.atlas?.formula);
@@ -2656,7 +2578,6 @@ for (const [slug, source] of [
   assert.equal(en.guide, '/en/analysis/dette-etats-06-prix-sortie/');
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(en.robots, 'noindex,follow');
   const expectedSources = slug === 'profondeur-de-marche'
     ? [source, 'https://www.nasdaq.com/newsroom/how-nasdaq-supports-ipo-process']
     : [source];
@@ -2682,7 +2603,7 @@ for (const [slug, source] of [
   ['qe', 'https://www.bankofengland.co.uk/asset-purchase-facility/2026/2026-q2'],
 ]) {
   const fr = glossaryEntries.find(entry => entry.slug === slug), en = glossaryAtlasEnBySlug.get(slug);
-  assert(fr && en); assert.equal(fr.reference, undefined); assert.equal(en.robots, 'noindex,follow');
+  assert(fr && en); assert.equal(fr.reference, undefined);
   assert.equal(fr.atlas.sources[0].href, source); assert.deepEqual(fr.atlas.related, en.atlas.related);
   assert.equal(en.atlas.sources[0].href, source);
   assert.equal(fr.atlas.articles[0].href, '/posts/dette-etats-07-dernier-acheteur/');
@@ -2693,8 +2614,8 @@ console.log(JSON.stringify({
   ok: true,
   atlasNodes: glossaryAtlasEntries.length,
   referenceCandidates: glossaryReferenceCandidates.length,
-  referenceIndexed: glossaryReferenceEntries.length,
-  shortNoindex: glossaryEntries.length - glossaryReferenceEntries.length,
+  fullReferences: glossaryReferenceEntries.length,
+  shortDefinitions: glossaryEntries.length - glossaryReferenceEntries.length,
   mergedAliases: Object.keys(glossaryRedirects).length,
 }));
 
@@ -2703,7 +2624,6 @@ console.log(JSON.stringify({
   const fr = glossaryEntries.find(entry => entry.slug === 'frr');
   const en = glossaryAtlasEnBySlug.get('frr');
   assert(fr && en, 'FRR/RRF exists in both languages');
-  assert.equal(en.robots, 'noindex,follow');
   assert.equal(fr.guide, '/posts/souverainete-numerique-europe-financement-2026/');
   assert.equal(en.guide, '/en/analysis/europe-digital-sovereignty-funding-cliff-2026/');
   assert.equal(fr.atlas.sources[0].href, en.atlas.sources[0].href);
@@ -2720,7 +2640,6 @@ for (const slug of ['minerais-critiques', 'dependance-nette-aux-importations']) 
   assert.equal(en.guide, '/en/analysis/who-controls-americas-critical-mineral-mines/');
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.deepEqual(fr.atlas.sources.map(source => source.href), en.atlas.sources.map(source => source.href));
   assert.equal(fr.atlas.sources.length, 1);
   assert.ok(new URL(fr.atlas.sources[0].href).hostname.endsWith('.usgs.gov'));
@@ -2742,7 +2661,6 @@ for (const slug of ['minerais-critiques', 'dependance-nette-aux-importations']) 
   assert(fr?.atlas && en, 'Look-to-book requires sourced bilingual definitions');
   assert.equal(fr.reference, undefined);
   assert.equal(fr.referenceCandidate, false);
-  assert.equal(englishGlossaryRobots(en), 'noindex,follow');
   assert.equal(fr.guide, '/posts/billets-avion-agents-ia-signal-demande/');
   assert.equal(en.guide, '/en/analysis/airfares-ai-agents-demand-signals/');
   assert.deepEqual(fr.atlas.related, ['tarification-algorithmique']);
@@ -2762,7 +2680,6 @@ for (const [slug, sources] of Object.entries(encryptionSources)) {
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], '/posts/chiffrement-portes-derobees-gouvernement/'], [en[0], '/en/analysis/france-encryption-backdoor-safeguard/']]) {
     assert.equal(entry.guide, article);
     assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
@@ -2778,7 +2695,6 @@ for (const [slug, sources] of Object.entries(encryptionJourneySources)) {
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], '/posts/chiffrement-messages-appareils-sauvegardes/'], [en[0], '/en/analysis/encryption-messages-devices-backups/']]) {
     assert.equal(entry.guide, article);
     assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
@@ -2793,7 +2709,6 @@ for (const slug of ["journal-d-audit", "moindre-privilege"]) {
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], "/posts/chiffrement-acces-etat-controle-financement/"], [en[0], "/en/analysis/encryption-state-access-control-cost/"]]) {
     assert.equal(entry.guide, article);
     assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
@@ -2810,7 +2725,6 @@ for (const [slug, source] of Object.entries(encryptionBorderSources)) {
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], "/posts/icloud-chiffrement-frontieres-cout-sortie/"], [en[0], "/en/analysis/icloud-encryption-borders-switching-costs/"]]) {
     assert.equal(entry.guide, article);
     assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
@@ -2827,7 +2741,6 @@ for (const [slug, sources] of Object.entries(encryptionDamageSources)) {
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article] of [[fr[0], "/posts/chiffrement-acces-detourne-cout-cyberattaque/"], [en[0], "/en/analysis/encryption-hijacked-access-cyberattack-costs/"]]) {
     assert.equal(entry.guide, article);
     assert.equal(entry.atlas.articles.filter(link => link.href === article).length, 1);
@@ -2847,7 +2760,6 @@ for (const [slug, sources] of Object.entries(evidenceRouteSources)) {
   assert.equal(fr.length, 1); assert.equal(en.length, 1);
   assert.equal(fr[0].reference, undefined); assert.equal(fr[0].referenceCandidate, false);
   assert.equal(glossaryReferenceBySlug[slug], undefined);
-  assert.equal(englishGlossaryRobots(en[0]), 'noindex,follow');
   for (const [entry, article, source] of [
     [fr[0], '/posts/chiffrement-autres-chemins-enquete-preuve/', sources[0]],
     [en[0], '/en/analysis/encryption-alternative-investigation-evidence/', sources[1]],
@@ -2876,4 +2788,3 @@ const validationScopeFr = glossaryEntries.find(item => item.slug === 'perimetre-
 assert.equal(validationScopeFr.reference, undefined);
 assert.equal(validationScopeFr.referenceCandidate, false);
 assert.equal(glossaryReferenceBySlug['perimetre-de-validation'], undefined);
-assert.equal(englishGlossaryRobots(glossaryAtlasEnBySlug.get('perimetre-de-validation')), 'noindex,follow');

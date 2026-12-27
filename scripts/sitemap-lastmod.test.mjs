@@ -80,6 +80,17 @@ for (const base of ['/publications/', '/en/publications/']) {
   });
 }
 
+test('les deux simulateurs aluminium statiques utilisent la date de leur HTML', () => {
+  for (const route of ['/outils/aluminium-scrap/', '/en/tools/aluminium-scrap/']) {
+    const source = `public${route}index.html`;
+    const committed = execFileSync('git', ['log', '-1', '--format=%cI', '--', source], {
+      cwd: new URL('../', import.meta.url),
+      encoding: 'utf8',
+    }).trim();
+    assert.equal(sitemapLastmod(`https://l0g.fr${route}`), new Date(committed).toISOString());
+  }
+});
+
 const cases = [
   {
     url: 'https://l0g.fr/posts/13flow/',

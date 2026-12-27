@@ -5,18 +5,12 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { glossaryRedirects } from './src/config/glossary-redirects.mjs';
 import { legacySurfaceRedirects } from './src/config/legacy-surface-redirects.mjs';
-import { glossaryReferenceEntries } from './src/config/glossary.ts';
-import { glossaryEntriesEn, englishGlossaryRobots } from './src/config/glossary-atlas-en.ts';
 import { sitemapLastmod } from './src/config/sitemap-lastmod.mjs';
 import { weeklySitemapLastmods } from './src/config/weekly-editions.ts';
 import inlineHomeStyles from './scripts/inline-home-styles.mjs';
 import blackBoxPrerender from './scripts/black-box-prerender.mjs';
 import infographicAssetVersions from './scripts/version-infographic-assets.mjs';
 
-const indexedGlossaryUrls = new Set(glossaryReferenceEntries.map((entry) => `https://l0g.fr${entry.url}`));
-const excludedEnglishGlossaryUrls = new Set(glossaryEntriesEn
-  .filter((entry) => englishGlossaryRobots(entry) === 'noindex,follow')
-  .map((entry) => `https://l0g.fr/en/glossary/${entry.slug}/`));
 const weeklyLastmods = weeklySitemapLastmods('https://l0g.fr');
 
 // https://astro.build/config
@@ -41,17 +35,12 @@ export default defineConfig({
   // (Pas d'adapter = build statique par défaut.)
 
   integrations: [mdx(), sitemap({
+    customPages: ['https://l0g.fr/outils/aluminium-scrap/', 'https://l0g.fr/en/tools/aluminium-scrap/'],
     filter: (page) => page !== 'https://l0g.fr/recherche/'
       && page !== 'https://l0g.fr/en/search/'
       && page !== 'https://l0g.fr/cgv/'
       && page !== 'https://l0g.fr/en/watch-terms/'
-      && page !== 'https://l0g.fr/en/404/'
-      && !excludedEnglishGlossaryUrls.has(page)
-      && (
-        page === 'https://l0g.fr/glossaire/'
-        || !page.startsWith('https://l0g.fr/glossaire/')
-        || indexedGlossaryUrls.has(page)
-      ),
+      && page !== 'https://l0g.fr/en/404/',
     serialize: (item) => ({
       ...item,
       lastmod: weeklyLastmods.get(item.url) ?? sitemapLastmod(item.url),

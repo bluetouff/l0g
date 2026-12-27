@@ -5,7 +5,6 @@ import { join } from 'node:path';
 import test from 'node:test';
 import { fromHtml } from 'hast-util-from-html';
 import { auditHtmlTree } from './audit-html-tree.mjs';
-import { glossaryAtlasEnBySlug } from '../src/config/glossary-atlas-en.ts';
 import {
   auditBuiltSite,
   buildCohort,
@@ -33,9 +32,9 @@ async function fixture(t) {
     await mkdir(directory, { recursive: true });
     await writeFile(join(directory, 'index.html'), body);
   };
-  await page('/', '<html lang="fr"><head><title>Accueil</title><link rel="canonical" href="https://l0g.fr/"></head><body><a href="/article/">article</a><a href="/glossaire/court/">terme</a></body></html>');
+  await page('/', '<html lang="fr"><head><title>Accueil</title><link rel="canonical" href="https://l0g.fr/"></head><body><a href="/article/">article</a><a href="/recherche/">recherche</a></body></html>');
   await page('/article/', '<html lang="fr"><head><title>Article</title><meta property="article:published_time" content="2026-08-28T10:00:00Z"><link rel="canonical" href="https://l0g.fr/article/"></head><body>Un contenu indexable et propre.</body></html>');
-  await page('/glossaire/court/', '<html lang="fr"><head><title>Terme</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://l0g.fr/glossaire/court/"></head><body>Définition courte.</body></html>');
+  await page('/recherche/', '<html lang="fr"><head><title>Recherche</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://l0g.fr/recherche/"></head><body>Recherche du site.</body></html>');
   await mkdir(join(dist, 'api/v1'), { recursive: true });
   await writeFile(join(dist, 'api/v1/history.csv'), 'date,value\n');
   await writeFile(join(dist, 'sitemap-0.xml'), '<urlset><url><loc>https://l0g.fr/</loc></url><url><loc>https://l0g.fr/article/</loc></url></urlset>');
@@ -54,7 +53,7 @@ test('classe indexable et noindex voulu depuis le build sans inventer GSC', asyn
   const base = { derniere_exploration: '', canonical_utilisateur: '', canonical_google: '', sitemap: '', date_publication: '' };
   const cohort = buildCohort([
     { ...base, url: 'https://l0g.fr/article/', statut_gsc: 'Explorée, actuellement non indexée' },
-    { ...base, url: 'https://l0g.fr/glossaire/court/', statut_gsc: 'Exclue par noindex' },
+    { ...base, url: 'https://l0g.fr/recherche/', statut_gsc: 'Exclue par noindex' },
     { ...base, url: 'https://l0g.fr/api/v1/history.csv', statut_gsc: 'Explorée, actuellement non indexée' },
     { ...base, url: 'https://l0g.fr/absente/', statut_gsc: 'Détectée, actuellement non indexée' },
   ], site);
@@ -66,40 +65,27 @@ test('classe indexable et noindex voulu depuis le build sans inventer GSC', asyn
   assert.deepEqual(siteSummary(site).sitemap_undesirable, []);
 });
 
-test('reconnaît la politique noindex anglaise sans masquer une exclusion inattendue', async (t) => {
+test('signale un noindex résiduel sur une fiche FR ou EN', async (t) => {
   const dist = await fixture(t);
-  const base = { derniere_exploration: '', canonical_utilisateur: '', canonical_google: '', sitemap: '', date_publication: '' };
-  const route = '/en/glossary/alm/';
-  const directory = join(dist, route);
-  await mkdir(directory, { recursive: true });
-  await writeFile(join(directory, 'index.html'), `<html lang="en"><head><title>Asset-liability management</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://l0g.fr${route}"></head><body>English glossary definition.</body></html>`);
-  const site = await auditBuiltSite(dist);
-  const row = { ...base, url: `https://l0g.fr${route}`, statut_gsc: 'Exclue par noindex' };
-  assert.equal(buildCohort([row], site)[0].decision, 'noindex_voulu');
-  const variants = buildCohort([
-    { ...row, url: 'https://l0g.fr/en/glossary/alm' },
-    { ...row, url: 'https://l0g.fr/en/glossary/alm/index.html' },
-  ], site);
-  assert.deepEqual(variants.map(({ decision }) => decision), ['redirection', 'redirection']);
-
-  // A future editorial admission must still expose stale noindex HTML.
-  const entry = glossaryAtlasEnBySlug.get('alm');
-  const originalRobots = entry.robots;
-  try {
-    entry.robots = 'index,follow';
-    const result = buildCohort([row], site)[0];
-    assert.equal(result.decision, 'inconnue');
-    assert.equal(result.raison_decision, 'noindex hors politique documentée');
-  } finally {
-    if (originalRobots === undefined) delete entry.robots;
-    else entry.robots = originalRobots;
+  const routes = ['/glossaire/alm/', '/en/glossary/alm/'];
+  const sitemap = ['<urlset>'];
+  for (const route of routes) {
+    const directory = join(dist, route);
+    await mkdir(directory, { recursive: true });
+    await writeFile(join(directory, 'index.html'), `<html><head><title>Asset-liability management</title><meta name="robots" content="noindex,follow"><link rel="canonical" href="https://l0g.fr${route}"></head><body>Definition.</body></html>`);
+    sitemap.push(`<url><loc>https://l0g.fr${route}</loc></url>`);
   }
 
-  // Being intentionally excluded never makes inclusion in a sitemap valid.
-  site.sitemap.add(route);
-  assert.equal(buildCohort([row], site)[0].decision, 'inconnue');
-  await writeFile(join(dist, 'sitemap-0.xml'), `<urlset><url><loc>https://l0g.fr${route}</loc></url></urlset>`);
-  assert.deepEqual((await auditBuiltSite(dist)).sitemapUndesirable, [{ route, reasons: ['noindex'] }]);
+  const base = { derniere_exploration: '', canonical_utilisateur: '', canonical_google: '', sitemap: '', date_publication: '' };
+  const rows = routes.map(route => ({ ...base, url: `https://l0g.fr${route}`, statut_gsc: 'Exclue par noindex' }));
+  const site = await auditBuiltSite(dist);
+  for (const row of buildCohort(rows, site)) {
+    assert.equal(row.decision, 'inconnue');
+    assert.equal(row.raison_decision, 'noindex hors politique documentée');
+  }
+  await writeFile(join(dist, 'sitemap-0.xml'), [...sitemap, '</urlset>'].join(''));
+  assert.deepEqual((await auditBuiltSite(dist)).sitemapUndesirable.sort((a, b) => a.route.localeCompare(b.route)),
+    routes.map(route => ({ route, reasons: ['noindex'] })).sort((a, b) => a.route.localeCompare(b.route)));
 });
 
 test('ne présume aucune politique noindex pour une fiche anglaise inconnue', async (t) => {
