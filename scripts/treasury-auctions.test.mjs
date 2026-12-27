@@ -1,11 +1,23 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { assertLocalForms } from './form-security.mjs';
 import { treasuryResults } from './import-treasury-auctions.mjs';
+import { scanHtmlElements } from '../src/lib/html-utils.ts';
 import { treasuryPlot, treasuryScale, treasuryTimeline } from '../src/lib/treasury-auction-chart.ts';
 import { snapshot } from '../src/lib/treasury-auctions.ts';
 import { auctionCsvLine, csvHeader, isTreasuryAuction } from '../src/lib/treasury-auction-row.ts';
 import { pivots } from '../src/lib/treasury-pivots.ts';
 import { maturities } from '../src/lib/treasury-tenors.mjs';
+
+test('auction filters and pivot controls keep inputs local without client scripts', () => {
+  for (const file of ['TreasuryAuctions.astro', 'TreasuryAuctionComparison.astro']) {
+    const component = readFileSync(new URL(`../src/components/${file}`, import.meta.url), 'utf8');
+    const forms = scanHtmlElements(component).filter(({ name }) => name === 'form');
+    assert.equal(forms.length, 1, file);
+    assertLocalForms(file, forms);
+  }
+});
 
 function sourceRow(overrides = {}) {
   return {

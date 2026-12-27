@@ -17,7 +17,7 @@ const ordered = [...initial.slice(1).reverse(), initial[0]];
     <h2 id="treasury-pivot-heading">{copy.compare}</h2>
     <p>{copy.compareHelp}</p>
   </header>
-  <form aria-label={copy.compareOptions} hidden>
+  <form aria-label={copy.compareOptions} method="dialog" autocomplete="off" hidden>
     <label>{copy.period}
       <select name="period">
         {comparisonWindows.map(({ id }) => <option value={id}>{copy.periods[id as keyof typeof copy.periods]}</option>)}

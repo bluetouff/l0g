@@ -108,7 +108,7 @@ const initialRows = rows.slice(0, auctionPageSize);
         </a>
       </div>
       <div class="auction-controls">
-        <form class="auction-filters" aria-label={copy.filter} autocomplete="off" hidden>
+        <form class="auction-filters" aria-label={copy.filter} method="dialog" autocomplete="off" hidden>
           <label>{copy.from} <input type="date" name="from" min={earliestDate} max={latestDate} /></label>
           <label>{copy.to} <input type="date" name="to" min={earliestDate} max={latestDate} /></label>
           <label>
