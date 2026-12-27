@@ -49,7 +49,7 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
 
   <header class="fw-head">
     <p class="fw-label">{site ? places[site] : t('L’épreuve du terrain', 'Public policy in practice')} · {t('Relevé du 27 déc. 2026', '27 Dec 2026 snapshot')}</p>
-    <h1>{site ? <>{names[site]} <em>{q[site]}</em></> : <>{t('Une décision publique', 'Public decisions')} <em>{t('à l’épreuve du terrain', 'on the ground')}</em></>}</h1>
+    <h1>{site ? <>{names[site]} · <em>{q[site]}</em></> : <>{t('Une décision publique', 'Public decisions')} <em>{t('à l’épreuve du terrain', 'on the ground')}</em></>}</h1>
     <p>{site ? context[site] : t('Partez d’une proposition, d’une loi ou d’un contrat. Sur chaque site, une pièce précise permettrait de faire avancer l’enquête.', 'Start with a proposal, a law or a contract. Each field report identifies the next record that could answer an open question.')}</p>
   </header>
 
@@ -95,13 +95,13 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
           </g>
         </svg>
         <div class="fw-key"><span>{t('Récupération prévue', 'Planned recovery')}</span><span>{t('Accord recherché', 'Agreement needed')}</span><span>{t('Usage possible', 'Possible use')}</span></div>
-        <p>{t('Google et RTE évoquent des serres et le séchage de produits agricoles. L’enquête l0g du 6 novembre 2026 laissait le volume sous contrat ouvert. La question à poser au prochain relevé porte sur le nom du client et la quantité qu’il s’engagerait à prendre.', 'Google and RTE discuss greenhouses and crop drying. The November 6 investigation left the contracted volume open. The next check is for a named buyer and a commitment to take a specific amount of heat.')}</p>
+        <p>{t('Google et RTE évoquent des serres et le séchage de produits agricoles. Le 6 novembre 2026, l0g n’avait trouvé aucun volume contractualisé dans les pièces examinées. La question à poser au prochain relevé porte sur le nom du client et la quantité qu’il s’engagerait à prendre.', 'Google and RTE discuss greenhouses and crop drying. The November 6, 2026 investigation found no contracted volume in the records reviewed. The next check is for a named buyer and a commitment to take a specific amount of heat.')}</p>
         <div class="fw-docs"><a href={oz+'#page=92'}>{t('Dossier Google et RTE', 'Google and RTE filing')} · p. 92 ↗</a><a href={article('ozans')}>{t('Enquête l0g du 6 novembre', 'November 6 investigation')} →</a></div>
       </div>
       <div class="fw-route">
         <p class="fw-label">PolRadar.fr · {t('Proposition', 'Proposal')} · v1</p>
         <h2>{t('Une obligation de réinjection ?', 'A local heat network mandate?')}</h2>
-        <p>{t('Raphaël Glucksmann et Yannick Jadot proposent de récupérer la chaleur et de la réinjecter dans les réseaux locaux.', 'Raphaël Glucksmann and Yannick Jadot propose requiring data centers to recover waste heat and feed it into local networks.')}</p>
+        <p>{t('Raphaël Glucksmann et Yannick Jadot proposent d’imposer la récupération de la chaleur et sa réinjection dans les réseaux locaux.', 'Raphaël Glucksmann and Yannick Jadot propose requiring data centers to recover waste heat and feed it into local networks.')}</p>
         <div class="fw-docs"><a href={policy.heat} rel="noreferrer">{back} ↗</a><a href="https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf#page=13">{t('Programme', 'Platform')} · p. 13 ↗</a></div>
         <h3>{t('La règle en France', 'French law')}</h3>
         <p>{t('Le code de l’énergie prévoit déjà la valorisation de la chaleur à partir de 1 MW installé, sous réserve de dérogations. Pour qualifier une installation, il faut établir sa puissance installée. Les chiffres de raccordement ci-dessous mesurent une autre grandeur.', 'French law already provides for waste heat recovery at an installed capacity of at least 1 MW, subject to exemptions. Grid connection figures alone cannot establish installed capacity.')}</p>
@@ -111,13 +111,13 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
     <div class="fw-spread">
       <figure class="fw-panel">
         <figcaption>{t('Raccordement envisagé', 'Proposed grid connection')} · MW</figcaption>
-        {[[t('Vers 2030','Around 2030'),0],[t('Début 2031 envisagé','Early 2031 target'),300],[t('Après renforcement','After grid upgrade'),1200]].map(([label,addition]) =>
+        {[[t('Vers 2030','Around 2030'),0],[t('Vers 2031','Around 2031'),300],[t('Après renforcement','After grid upgrade'),1200]].map(([label,addition]) =>
           <div class="fw-bar">
             <p>{label}<b>{(120+Number(addition)).toLocaleString(en?'en-GB':'fr-FR')} MW</b></p>
             <svg viewBox="0 0 1320 36" aria-hidden="true"><rect width="120" height="36"/><rect x="120" width={addition} height="36" class="fw-blue"/></svg>
           </div>)}
         <p>{t('Les 120 MW du premier raccordement s’ajoutent à ceux de la branche à 400 kV. Sur cette même branche, les 1 200 MW remplaceraient les 300 MW. Ces étapes décrivent une capacité électrique, la livraison de chaleur se mesurerait en MWh thermiques.', 'The initial 120 MW connection would run alongside a 400 kV connection. Its capacity would rise from 300 to 1,200 MW. These figures describe electrical capacity. Heat delivered over time would be measured in thermal MWh.')}</p>
-        <a href={oz+'#page=74'}>Google / RTE · pp. 43, 49, 74, 113 ↗</a>
+        <a href={oz+'#page=76'}>Google / RTE · PDF 45, 51, 61, 76, 115 ↗</a>
       </figure>
       <section class="fw-route">
         <h2>{t('Trois pièces décisives', 'Three records to look for')}</h2>
@@ -141,7 +141,7 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
         <p>{t('Philippe Agnelli propose de favoriser l’électrification industrielle et les services essentiels face aux projets de centres de données jugés spéculatifs.', 'Philippe Agnelli proposes giving industrial electrification and essential services priority over data center projects deemed speculative.')}</p>
         <div class="fw-docs"><a href={policy.queue} rel="noreferrer">{back} ↗</a><a href="https://www.parti-reussirensemble.fr/programme/numerique-ia/">{t('Programme · nº 15', 'Platform · No. 15')} ↗</a></div>
         <h3>{t('À Plan de Campagne', 'At Plan de Campagne')}</h3>
-        <p>{t('Pour engager les travaux, RTE regarde les contrats signés et le rythme prévu de montée en charge. La décision de la Commission de régulation de l’énergie (CRE) décrit le calendrier. Pour établir une priorité sectorielle, il faudrait les critères de sélection et les décisions d’attribution.', 'France’s grid operator RTE ties construction to signed agreements and planned increases in demand. The regulator’s decision explains timing. Establishing sector priority would require selection criteria and actual capacity awards.')}</p>
+        <p>{t('Dans sa décision, la Commission de régulation de l’énergie (CRE) retient la méthode de RTE. Les contrats signés et les montées en charge prévues par ces contrats guident le choix des dates de mise en service. Pour établir une priorité sectorielle, il faudrait les critères de sélection et les décisions d’attribution.', 'France’s energy regulator endorsed grid operator RTE’s approach. Signed agreements and the demand increases specified in them guide the choice of commissioning dates. Establishing sector priority would require selection criteria and actual capacity awards.')}</p>
         <div class="fw-docs"><a href={cre+'#page=4'}>CRE · p. 4 ↗</a><a href={'#'+anchor}>{t('Comparer avec les États-Unis', 'Compare with the US')} ↓</a></div>
       </section>
       <figure class="fw-panel fw-calculator" id="simulation">
@@ -195,6 +195,11 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
         <div class="fw-docs"><a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law/">{t('Signature · Maison-Blanche', 'White House signing notice')} ↗</a><a href={'#'+priority}>{t('Priorité de raccordement en France', 'Priority for French grid access')} ↑</a></div>
       </details>
       <details>
+        <summary>{t('Quelles demandes entrent dans le calcul ?', 'Which requests qualify?')}</summary>
+        <p>{t('La CRE vise les demandeurs bénéficiant de la capacité créée et ayant déposé leur demande à partir du 1ᵉʳ décembre 2022. Elle exclut les conventions signées avant son autorisation. La contribution court de la publication de la décision jusqu’à dix ans après la mise en service des ouvrages mutualisés. Le relevé des demandes ne suffit donc pas à établir les sommes dues.', 'The charge applies to beneficiaries of the new capacity who applied from December 1, 2022 onward. Agreements signed before regulatory approval are excluded. The charge runs from publication of the decision until ten years after commissioning of the shared assets. The demand figures alone cannot establish the amount due.')}</p>
+        <a href={cre+'#page=7'}>CRE · § 2.5.2 ↗</a>
+      </details>
+      <details>
         <summary>{t('Méthode · Deux montants dans la même décision', 'Method · Two cost figures in one decision')}</summary>
         <p>{t('La CRE indique 72,7 M€ page 5 et 72,5 M€ page 8. Le calcul utilise directement la quote-part initiale après réfaction de 30 %, soit 92 500 €/MW, multipliée par la différence entre 550 MW et la puissance choisie. Il exclut les révisions du barème et les raccordements propres à chaque client.', 'The regulator gives €72.7 million on page 5 and €72.5 million on page 8. The model uses the stated initial charge after the 30% reduction, €92,500 per MW, times the difference between 550 MW and the selected capacity. It excludes later rate changes and customer-specific connections.')}</p>
         <div class="fw-docs"><a href={cre+'#page=5'}>CRE · p. 5 ↗</a><a href={cre+'#page=8'}>CRE · p. 8 ↗</a></div>
@@ -208,7 +213,7 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
         <p class="fw-label">{t('Marché','Contract')} {fr.contract} · {fr.lot}</p>
         <h2>{t('Du contrat au service rendu', 'From award to delivery')}</h2>
         <ol class="fw-log" role="list">
-          <li><span>{t('2 déc. 2024 · Marché conclu', '2 Dec 2024 · Contract signed')}</span>
+          <li><span>{t('2 déc. 2024 · Marché conclu', '2 Dec 2024 · Contract concluded')}</span>
             <h3>{fr.winner}</h3>
             <p>{t('La Région désigne le lauréat. La valeur publiée de 228 400 € HT inclut un plafond de commandes.', 'The Region names the awardee. The published €228,400 value before tax includes an order limit.')}</p>
             <a href={sources.result}>BOAMP · 24-138487 · p. 4 ↗</a></li>
