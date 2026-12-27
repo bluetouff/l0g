@@ -13,7 +13,7 @@ const displayText = (text: string) => isEnglish ? text : keepFrenchPunctuation(t
       <a class="collection-language" href={isEnglish ? "/atlas/" : "/en/atlas/"} hreflang={isEnglish ? "fr" : "en"} lang={isEnglish ? "fr" : "en"}>{isEnglish ? "Français" : "English"}</a>
       <div class="collection-kicker"><p class="mono-label">{isEnglish ? '// l0g atlases' : '// Les atlas l0g'}</p><span>{entries.length} {isEnglish ? 'maps to explore' : 'cartes à explorer'}</span></div>
       <h1>{isEnglish ? 'An atlas of' : 'Atlas des'} <span>{isEnglish ? 'financial networks' : 'circuits financiers'}</span></h1>
-      <p class="collection-intro">{isEnglish ? 'Who finances whom, and who guarantees what? From AI to oil, explore the actors and contracts behind financial networks.' : displayText('Qui finance qui ? Qui garantit quoi ? De l’IA au pétrole, explorez les acteurs et les contrats derrière les flux d’argent.')}</p>
+      <p class="collection-intro">{isEnglish ? 'Who finances whom, and who guarantees what? From AI to public contracts, explore the actors and contracts behind financial networks.' : displayText('Qui finance qui ? Qui garantit quoi ? De l’IA aux marchés publics, explorez les acteurs et les contrats derrière les flux d’argent.')}</p>
     </header>
     <div class="atlas-gallery">
       {entries.map((atlas, index) => (
@@ -50,7 +50,7 @@ const displayText = (text: string) => isEnglish ? text : keepFrenchPunctuation(t
   h1 { margin:.75rem 0; max-width:30ch; font-family:var(--font-display); font-size:clamp(1.7rem, 3.8vw, 2.85rem); font-weight:600; line-height:1.16; letter-spacing:-.025em; color:var(--color-bright); }
   h1 span { color:var(--color-signal); }
   .collection-intro { max-width:43rem; margin:0; font-family:var(--font-read); color:var(--color-prose); font-size:1.08rem; line-height:1.75; }
-  .atlas-gallery { display:grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap:1.3rem; }
+  .atlas-gallery { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap:1.3rem; }
   .atlas-cover { --cover-accent:var(--color-signal); display:flex; flex-direction:column; color:var(--color-paper); background:var(--color-surface); border:1px solid var(--color-line); border-radius:var(--radius-panel); overflow:hidden; text-decoration:none; transition:border-color .2s,box-shadow .2s; }
   .atlas-cover--petrole { --cover-accent:var(--color-amber); }
   .cover-art { position:relative; aspect-ratio:1200 / 630; min-width:0; overflow:hidden; background:#090e12; }

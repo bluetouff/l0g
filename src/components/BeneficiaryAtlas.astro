@@ -1,0 +1,306 @@
+---
+import AtlasNavigation from './AtlasNavigation.astro';
+import source from '../data/beneficiary-atlas.json';
+import { project, sources, type Atlas } from '../lib/beneficiary-atlas';
+import '../styles/beneficiary-atlas.css';
+
+interface Props { language: 'fr' | 'en' }
+const { language } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, us: string) => en ? us : fr;
+const { contracts, fr, awarded, observed, ordersSeen, events, ceiling } = project(source);
+const dateFormat = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), {dateStyle:'medium', timeZone:'UTC'});
+const day = (iso: string) => dateFormat.format(new Date(iso));
+const money = (cents: number, currency = 'USD') => (cents / 100).toLocaleString(t('fr-FR', 'en-US'), {
+  style:'currency', currency, currencyDisplay: currency === 'USD' ? 'code' : 'symbol',
+  minimumFractionDigits: currency === 'USD' ? 2 : 0, maximumFractionDigits: 2,
+});
+const eur = (cents: number) => money(cents, 'EUR');
+const orders = contracts.flatMap(c => c.orders.map(o => ({c, o})));
+const ds = [
+  { id: 'datasud', name: fr.winner, role: t('Lauréat', 'Awardee'), kind: 'result' },
+  { id: 'sous-traitance', name: t('Destinataire inconnu', 'Recipient unknown'), role: t('Sous-traitance', 'Subcontracting'), kind: 'sub' },
+  { id: 'ataraxie', name: fr.portal.host, role: t('Hébergement', 'Hosting'), kind: 'host' },
+  { id: 'one-geo', name: fr.portal.developer, role: t('Développement', 'Development'), kind: 'dev' },
+];
+const directory = [
+  ...orders.map(({c,o}) => ({ id: o.piid, name: c.name, sub: 'JWCC · ' + o.piid,
+    terms: ['US USA États-Unis United States JWCC DoD Department of Defense cloud cadre contrat commande award order IDV', c.piid, c.uei, o.piid, c.name,
+      c.piid.endsWith('19') ? 'AWS' : '', c.piid.endsWith('17') ? 'Google Support Services' : ''].join(' ') })),
+  ...ds.map(x => ({ id:x.id, name:x.name, sub:'DataSud · ' + x.role,
+    terms:['FR France DataSud marché contrat PACA Région Sud ' + fr.buyer, x.name, x.role, x.kind === 'dev' ? 'One Geo Suite' : '',
+      x.kind === 'sub' || x.kind === 'result' ? [fr.contract,fr.notice,fr.lot,'BOAMP'].join(' ') : 'portail portal'].join(' ') })),
+];
+function chart(order: Atlas['contracts'][number]['orders'][number]) {
+  const {actions} = order;
+  const first = Date.parse(actions[0].date);
+  const span = Date.parse(actions[actions.length-1].date) - first;
+  const max = Math.max(...actions.map(a => a.balance));
+  const points = actions.map(a => ({
+    x: 8 + Math.round(344 * (Date.parse(a.date) - first) / span),
+    y: 92 - Math.round(80 * a.balance / max),
+  }));
+  const path = 'M8 92' + points.map(p => 'H' + p.x + 'V' + p.y).join('');
+  return { path, points };
+}
+const purposes = {
+  management: t('Gestion du programme JWCC', 'JWCC program management'),
+  offerings: t('Offres de cloud du fournisseur', 'Provider-managed cloud offerings'),
+  program: t('JWCC, objet non précisé', 'JWCC, no further detail'),
+};
+const graph = t('Graphe', 'Graph');
+const list = t('Liste', 'List');
+const docs = t('Pièces à consulter', 'Source documents');
+const go = t('Retour au graphe', 'Back to records');
+---
+<div class="ba" data-beneficiaries>
+  <AtlasNavigation current="beneficiaires" language={language} />
+  <a class="ba-terrain" href={en ? '/en/fieldwork/' : '/terrain/'}>{t('L’épreuve du terrain · Trois projets à suivre', 'Public policy in practice · Three projects to follow')} →</a>
+  <header class="ba-hero">
+    <div>
+      <p class="ba-kicker">04 &nbsp;/&nbsp; {t('Atlas des bénéficiaires', 'Public contract beneficiaries')} &nbsp;·&nbsp; {t('Relevé du', 'Snapshot')} {day(observed)}</p>
+      <h1>{t('Qui a obtenu', 'Who won')} <em>{t('le marché ?', 'the contract?')}</em></h1>
+      <p>{t('Suivez un marché public de l’attribution aux commandes. Retrouvez le rôle de chaque entreprise et la source de chaque montant.', 'Trace public contracts from government agencies to companies and check each amount against the records.')}</p>
+    </div>
+    <img src="/illustrations/public-contracts.svg" alt="" width="600" height="315" />
+  </header>
+
+  <nav class="ba-directory" aria-label={t('Répertoire des marchés', 'Contract directory')}>
+    <a class="ba-case" href="#jwcc" data-open="jwcc" data-case="us">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 11 16 4l13 7v2H3ZM6 16v9m6-9v9m8-9v9m6-9v9M3 28h26M16 9h.1"/></svg>
+      <span><b>JWCC</b><small>{t('États-Unis · Cloud militaire', 'United States · Military cloud')}</small></span><i>↗</i>
+    </a>
+    <a class="ba-case" href="#datasud" data-open="datasud" data-case="fr">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="8" rx="11" ry="4"/><path d="M5 8v16c0 5 22 5 22 0V8M5 16c0 5 22 5 22 0M10 15h1m-1 8h1"/></svg>
+      <span><b>DataSud</b><small>{t('France · Données régionales', 'France · Regional data')}</small></span><i>↗</i>
+    </a>
+    <div class="ba-search" data-enhance hidden>
+      <label for="ba-query">{t('Rechercher dans les deux dossiers', 'Search both files')}</label>
+      <div>
+        <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9"/><path d="m20 20 8 8"/></svg>
+        <input id="ba-query" type="search" maxlength="80" autocomplete="off" placeholder={t('Entreprise, pays, contrat, UEI…', 'Company, country, contract, UEI…')} aria-controls="ba-matches" />
+      </div>
+      <div id="ba-matches" hidden>
+        <p role="status" data-count data-label={t('Résultats', 'Results')}></p>
+        {directory.map(row => <a href={'#'+row.id} data-open={row.id} data-terms={row.terms}><b>{row.name}</b><small>{row.sub}</small></a>)}
+      </div>
+    </div>
+  </nav>
+
+  <section id="jwcc" data-region="us" aria-labelledby="ba-us-title">
+    <header class="ba-heading">
+      <div>
+        <h2 id="ba-us-title">{t('Quatre titulaires,', 'Four contractors,')} <em>{t('un plafond commun', 'one shared ceiling')}</em></h2>
+        <p>{t('Le plafond de 9 milliards USD couvre tout le programme JWCC. Ouvrez une commande pour suivre les engagements.', 'The $9 billion ceiling covers all of JWCC. Select an order to inspect the obligations.')}</p>
+      </div>
+      <div class="ba-switch" data-enhance hidden>
+        <button type="button" data-view="graph" aria-pressed="true">{graph}</button>
+        <button type="button" data-view="list" aria-pressed="false">{list}</button>
+      </div>
+    </header>
+    <div class="ba-workbench">
+      <div class="ba-map" id="ba-map">
+        <div class="ba-map-top"><span class="ba-kicker">{t('Contrats et commandes', 'Contracts and orders')}</span><span>{ordersSeen} {t('commandes', 'orders')} · {events} {t('actes', 'actions')}</span></div>
+        <div class="ba-tree">
+          <div class="ba-root">
+            <b>JWCC</b><span>{t('Défense US', 'US Defense')}</span><small>{day(awarded)}</small>
+          </div>
+          <div class="ba-arcs">
+            <svg viewBox="0 0 64 400" preserveAspectRatio="none" aria-hidden="true">
+              {[50,150,250,350].map(y => <path d={'M1 200C35 200 26 '+y+' 63 '+y}/>)}
+              <circle cx="3" cy="200" r="3"/>
+            </svg>
+          </div>
+          <ul class="ba-branches">
+            {contracts.map(c => (
+              <li class="ba-branch" data-parent={c.piid}>
+                <a class="ba-company" href={'#'+c.orders[0].piid} data-open={c.orders[0].piid}>
+                  <b>{c.name}</b><small>{c.piid}</small>
+                </a>
+                <div class="ba-fork" aria-hidden="true">
+                  <svg viewBox="0 0 50 100" preserveAspectRatio="none">
+                    {c.orders.map((o,i) => <path class:list={{'ba-zero':o.net===0}} d={c.orders.length===1 ? 'M0 50H50' : i===0 ? 'M0 50C26 50 23 25 50 25' : 'M0 50C26 50 23 75 50 75'}/>)}
+                  </svg>
+                </div>
+                <ul>
+                  {c.orders.map(o => <li>
+                    <a class:list={['ba-order',{'ba-zero':o.net===0}]} href={'#'+o.piid} data-open={o.piid} data-order={o.piid}
+                      aria-label={c.name + ', ' + o.piid + ', ' + o.actions.length + t(' actes, ', ' actions, ') + money(o.net)}>
+                      <i aria-hidden="true"></i><b>{o.piid}</b><span>{o.actions.length}</span>
+                      <small>{money(o.net)}</small>
+                    </a>
+                  </li>)}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div class="ba-key">
+          <span>{t('Net positif', 'Positive net')}</span><span>{t('Zéro après retrait', 'Zero after reversal')}</span>
+          <span>{t('Nombre d’actes à droite', 'Action count on right')}</span>
+        </div>
+        <div class="ba-shortcut">
+          <span>{t('Couverture partielle', 'Partial coverage')}</span>
+          <a data-open="HQ003423F0021" href="#HQ003423F0021">{t('Pourquoi AWS est à zéro ?', 'Why is AWS at zero?')} →</a>
+        </div>
+      </div>
+      <div class="ba-focus" aria-live="polite">
+        {orders.map(({c,o}) => {
+          const {points,path} = chart(o);
+          const last = o.actions.length-1;
+          return (
+            <article id={o.piid} class="ba-inspector" data-panel={o.piid} tabindex="-1">
+              <div class="ba-map-top"><span class="ba-kicker">{t('Commande', 'Order')} · {o.piid}</span><a class="ba-back" href="#ba-map">{go} ↑</a></div>
+              <h3>{c.name}</h3>
+              <p class="ba-purpose">{purposes[o.purpose]}</p>
+              <p class="ba-meta">{t('Cadre', 'IDV')} {c.piid} · UEI {c.uei}</p>
+              <div class="ba-amount">{money(o.net)}</div>
+              <p>{t('Engagement net de la commande', 'Net obligation for this order')}</p>
+              {o.net === 0 && <p class="ba-alert">{t('Un retrait intégral ramène le solde à zéro. Les deux actes restent dans le journal.', 'A full reversal brings the balance to zero. Both actions remain on record.')}</p>}
+              <figure>
+                <figcaption>{t('Cumul en USD · dates des actes', 'Running balance in USD · action dates')}</figcaption>
+                <svg class="ba-chart" viewBox="0 0 360 100" role="img" aria-label={t('Évolution des engagements, détail dans le journal', 'Obligations over time, values in the ledger')}>
+                  <path d="M8 12H352M8 52H352M8 92H352" class="ba-rules"/>
+                  <path d={path+'V92Z'} class="ba-shade"/>
+                  <path d={path} class="ba-curve"/>
+                  {points.map((p,i) => <circle cx={p.x} cy={p.y} r={i===last ? 4 : 2.5} data-point={i}/>)}
+                  <line data-cursor x1="352" x2="352" y1="4" y2="95" />
+                </svg>
+                <div class="ba-dates"><span>{day(o.actions[0].date)}</span><span>{day(o.actions[last].date)}</span></div>
+                <label data-enhance hidden>
+                  <span>{t('Parcourir les actes', 'Step through actions')}</span>
+                  <input type="range" min="0" max={last} step="1" value={last} aria-label={t('Acte de la commande ', 'Order action ')+o.piid} />
+                  <output><span>{day(o.actions[last].date)}</span><b>{money(o.net)}</b></output>
+                </label>
+              </figure>
+              <details class="ba-journal" open={o.net === 0}>
+                <summary>{t('Journal des actes', 'Action ledger')} · {o.actions.length}</summary>
+                <table>
+                  <caption>{t('USAspending · USD courants', 'USAspending · nominal USD')}</caption>
+                  <thead><tr><th>{t('Date et acte', 'Date and ID')}</th><th>{t('Variation', 'Change')}</th><th>{t('Cumul', 'Balance')}</th></tr></thead>
+                  <tbody>{o.actions.map(a => <tr>
+                    <td><time datetime={a.date}>{day(a.date)}</time><small>{a.modification}</small></td>
+                    <td class:list={{'ba-minus':a.delta<0}}>{a.delta>0?'+':''}{money(a.delta).replace('USD','').trim()}</td>
+                    <td data-value={money(a.balance)}>{money(a.balance).replace('USD','').trim()}</td>
+                  </tr>)}</tbody>
+                </table>
+              </details>
+              <div class="ba-links">
+                <a href={o.url}>USAspending · {t('commande', 'order')} ↗</a>
+                <a href={c.url}>{t('Cadre', 'IDV')} ↗</a>
+                <a href={c.scopeUrl}>{t('Contrôle', 'Cross-check')} ↗</a>
+              </div>
+              {c.piid.endsWith('17') && <p class="ba-note">{t('L’avis de 2022 cite Google Support Services LLC. USAspending indique Google Public Sector LLC. Le numéro de contrat relie les deux pièces. La continuité juridique reste à établir.', 'The 2022 notice names Google Support Services LLC. USAspending lists Google Public Sector LLC. The contract ID matches. Legal continuity remains unverified.')}</p>}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+    <div class="ba-scope">
+      <div>
+        <h3>{t('Pourquoi seulement sept commandes ?', 'Why only seven orders?')}</h3>
+        <p>{t('USAspending en rattache sept directement aux quatre contrats. Le 22 mars 2024, le Pentagone évoquait déjà plus de 47 commandes liées au programme. Les périmètres diffèrent. On ignore la part couverte par cet extrait.', 'USAspending links seven orders directly to the four contracts. On March 22, 2024, the Pentagon already reported more than 47 orders aligned with the program. These scopes differ. The share covered here is unknown.')}</p>
+      </div>
+      <a class="ba-download" download="jwcc-2026-12-27.csv" href="/atlas/jwcc.csv">↓ &nbsp; CSV · {events} {t('actes', 'actions')}</a>
+    </div>
+    <div class="ba-sources">
+      <h3>{docs}</h3>
+      <p>{t('Joint Warfighting Cloud Capability. Chaque variation correspond à un engagement fédéral ou à sa réduction. Les quatre retraits sont conservés. Les paiements et la consommation de cloud restent inconnus.', 'Joint Warfighting Cloud Capability. Each change records a federal obligation or a reduction. The ledger retains all four reversals. Payments and cloud usage are unknown.')}</p>
+      <p>{t('Historique reconstitué au', 'History reconstructed on')} {day(observed)}. {t('Les dates des actes peuvent précéder leur publication. L’UEI identifie l’entité du contrat-cadre dans le relevé.', 'Actions may predate publication. The UEI identifies the recipient recorded on the parent contract.')}</p>
+      <div class="ba-links">
+        <a href={sources.contract}>DoD · {t('Attribution', 'Award')} · {day(awarded)} ↗</a>
+        <a href={sources.cap}>DoD · {t('Plafond commun', 'Shared ceiling')} · {money(ceiling)} ↗</a>
+        <a href={sources.scope}>DoD · {day('2024-03-22')} ↗</a>
+        <a href={sources.api}>USAspending · API ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="ba-fr" data-region="fr" aria-labelledby="ba-fr-title">
+    <header class="ba-heading">
+      <div>
+        <h2 id="ba-fr-title">{t('Le titulaire, l’hébergeur', 'The contractor, the host')} <em>{t('et les 70 000 €', 'and the €70,000')}</em></h2>
+        <p>{t('Hébergement, maintenance, sécurité et sauvegarde des données régionales. Deux documents décrivent des rôles différents.', 'Hosting, maintenance, security and backup for the regional data platform. Two records describe different roles.')}</p>
+      </div>
+    </header>
+    <div class="ba-workbench">
+      <div class="ba-map ba-fr-map" id="ba-fr-map">
+        <div class="ba-map-top"><span class="ba-kicker">{t('Marché', 'Contract')} {fr.contract}</span><span>{fr.lot}</span></div>
+        <div class="ba-flow">
+          <div><small>{t('Acheteur', 'Buyer')}</small><b>{fr.buyer}</b></div>
+          <span aria-hidden="true">→</span>
+          <a href="#datasud" data-open="datasud"><small>{ds[0].role} ↗</small><b>{ds[0].name}</b></a>
+        </div>
+        <div class="ba-result"><span>{t('Valeur publiée hors taxes', 'Published value before tax')}</span><strong>{eur(fr.result)}</strong></div>
+        <svg class="ba-split" viewBox="0 0 500 10" role="img" aria-label={t('Forfait et maximum sur bons de commande', 'Fixed price and order limit')}>
+          <rect width={fr.fixed*500/fr.result-1} height="10" fill="var(--color-signal)"/>
+          <rect x={fr.fixed*500/fr.result+1} width={fr.limit*500/fr.result-1} height="10" fill="var(--color-topic-blue)"/>
+        </svg>
+        <div class="ba-breakdown"><div><b>{eur(fr.fixed)}</b><small>{t('Forfait HT', 'Fixed price, ex tax')}</small></div>
+          <div><b>{eur(fr.limit)}</b><small>{t('Maximum sur bons HT', 'Order limit, ex tax')}</small></div></div>
+        <a class="ba-sub" href="#sous-traitance" data-open="sous-traitance">
+          <span><small>{ds[1].role}</small><b>{eur(fr.subcontract)}</b></span>
+          <span aria-hidden="true">······ ?</span><b>{ds[1].name} ↗</b>
+        </a>
+        <p>{t('La sous-traitance est déclarée séparément. Elle ne s’ajoute pas à la valeur du marché.', 'Subcontracting is reported separately. It does not increase the award value.')}</p>
+        <div class="ba-map-top"><span class="ba-kicker">{t('Mentions du portail', 'Portal credits')}</span><span>DataSud.fr</span></div>
+        <div class="ba-flow">
+          {ds.slice(2).map(d => <a href={'#'+d.id} data-open={d.id}><small>{d.role} ↗</small><b>{d.name}</b></a>)}
+        </div>
+      </div>
+      <div class="ba-focus" aria-live="polite">
+        {ds.map(d => <article id={d.id} data-panel={d.id} class="ba-inspector" tabindex="-1">
+          <div class="ba-map-top"><span class="ba-kicker">{d.role}</span><a class="ba-back" href="#ba-fr-map">{go} ↑</a></div>
+          <h3>{d.name}</h3>
+          {d.kind === 'result' && <>
+            <p>{t('La Région a retenu NEOGEO TECHNOLOGIES. Au forfait s’ajoutent les prestations commandées au fil des besoins, sans minimum et dans la limite de 130 000 € HT sur toute la durée du marché.', 'The Region awarded this contract to NEOGEO TECHNOLOGIES. A fixed price covers part of the service. Additional orders have a cap for the entire term and no minimum.')}</p>
+            <p class="ba-note">{t('L’avis fixe le cadre financier. Les montants effectivement commandés et payés restent à documenter.', 'The notice sets the financial terms. Actual orders and payments remain undocumented here.')}</p>
+          </>}
+          {d.kind === 'sub' && <>
+            <div class="ba-amount">{eur(fr.subcontract)}</div>
+            <p>{t('L’avis chiffre la part sous-traitée sans nommer son destinataire. Le portail identifie ATARAXIE comme hébergeur. Attribuer cette somme à ATARAXIE demanderait une pièce supplémentaire.', 'The notice gives a subcontract value without naming a recipient. The portal identifies ATARAXIE as host. Linking that amount to ATARAXIE requires another document.')}</p>
+            <p class="ba-alert">{t('Pièce recherchée : un acte de sous-traitance indiquant le titulaire, le sous-traitant, le lot et le montant.', 'Look for a subcontract record naming the contractor, subcontractor, lot and amount.')}</p>
+          </>}
+          {(d.kind === 'host' || d.kind === 'dev') && <>
+            <p>{d.kind === 'host'
+              ? t('Les mentions légales situent l’hébergement du site DataSud.fr sur les serveurs d’ATARAXIE. La période et le contrat correspondant restent à identifier.', 'DataSud credits ATARAXIE with hosting its website. The period and contract behind this service remain unknown.')
+              : t('Le portail crédite NEOGEO TECHNOLOGIES pour le développement de One Geo Suite. Ce rôle technique est documenté indépendamment du marché régional.', 'The portal credits NEOGEO TECHNOLOGIES with developing One Geo Suite. This technical role is documented separately from the regional award.')}</p>
+            <p class="ba-note">{t('Page non datée, relevée le', 'Undated page, observed on')} {day(observed)}. {t('Aucun montant attribué à ce rôle.', 'No amount assigned to this role.')}</p>
+          </>}
+          <div class="ba-links">
+            {(d.kind === 'host' || d.kind === 'dev') ? <a href={sources.portal}>DataSud.fr ↗</a> : <a href={sources.result}>BOAMP · § 6.1.2 ↗</a>}
+            <a href={d.kind==='sub' ? '#ataraxie' : '#sous-traitance'} data-open={d.kind==='sub' ? 'ataraxie' : 'sous-traitance'}>
+              {d.kind==='sub' ? t('Examiner l’hébergement', 'Inspect hosting') : t('Qui reçoit les 70 000 € ?', 'Who receives the €70,000?')} →
+            </a>
+          </div>
+          <h4>{t('Repères du marché', 'Contract dates')}</h4>
+          <ol class="ba-timeline">
+            <li><time datetime={fr.signed}>{day(fr.signed)}</time>{t('Conclusion du marché', 'Contract signed')}</li>
+            <li><time datetime={fr.noticeDate}>{day(fr.noticeDate)}</time>{t('Envoi de l’avis', 'Notice sent')}</li>
+            <li><time datetime={fr.starts}>{day(fr.starts)}</time>{t('Début prévu pour un an', 'One-year term scheduled to start')}</li>
+          </ol>
+          <p>{t('Deux reconductions tacites d’un an sont possibles. La période effective reste à vérifier.', 'The terms allow two automatic one-year renewals. The actual term remains unconfirmed.')}</p>
+        </article>)}
+      </div>
+    </div>
+    <a class="ba-case ba-service" href={en ? '/en/fieldwork/datasud/#service' : '/terrain/datasud/#service'}>
+      <span><small>{t('Du marché à l’exécution', 'From award to delivery')}</small>
+      <b>{t('Qui assure le service au quotidien ?', 'Who provides the service day to day?')}</b></span>
+      <i aria-hidden="true">→</i>
+    </a>
+    <div class="ba-sources">
+      <h3>{docs}</h3>
+      <p>{t('BOAMP 24-138487 · Avis du 10 décembre 2024. Les mentions de DataSud.fr portent sur le site et le logiciel utilisé.', 'BOAMP 24-138487 · Notice dated December 10, 2024. DataSud.fr credits cover the website and its software.')}</p>
+      <div class="ba-links">
+        <a href={sources.split}>{t('Prix et maximum', 'Price and limit')} · p. 2 ↗</a>
+        <a href={sources.terms}>{t('Durée', 'Duration')} · p. 3 ↗</a>
+        <a href={sources.result}>{t('Attribution et sous-traitance', 'Award and subcontracting')} · p. 4 ↗</a>
+        <a href={sources.portal}>DataSud · {t('Mentions légales', 'Legal notice')} ↗</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  import '../scripts/beneficiary-atlas';
+</script>

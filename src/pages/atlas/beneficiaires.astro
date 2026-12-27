@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { atlasAlternateLinks } from '../../config/atlases';
+import BeneficiaryAtlas from '../../components/BeneficiaryAtlas.astro';
+---
+<BaseLayout
+  title="Atlas des bénéficiaires de la décision publique"
+  seoTitle="Bénéficiaires des marchés publics | Atlas l0g"
+  description="Explorez les marchés cloud JWCC et DataSud. Retrouvez les titulaires, les montants publiés, les commandes et les pièces de chaque dossier."
+  alternateLinks={atlasAlternateLinks('beneficiaires')}
+  sidebar={false}
+>
+  <BeneficiaryAtlas language="fr" />
+</BaseLayout>

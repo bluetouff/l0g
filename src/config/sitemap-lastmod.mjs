@@ -209,6 +209,12 @@ export function sitemapLastmod(pageUrl) {
     paths.add('src/config/publication-catalog.mjs');
     paths.add('src/components/PublicationSpotlight.astro');
     if (pathname.includes('/page/')) paths.add(`${directory}/page/[page].astro`);
+  } else if (pathname.startsWith('/terrain/') || pathname.startsWith('/en/fieldwork/')) {
+    paths.add(pathname.startsWith('/en/') ? 'src/pages/en/fieldwork/[...site].astro' : 'src/pages/terrain/[...site].astro');
+    paths.add('src/components/Fieldwork.astro');
+    paths.add('src/lib/fieldwork.ts');
+    paths.add('src/lib/grid-contribution.ts');
+    paths.add('src/scripts/grid-contribution.ts');
   } else if (pathname === '/atlas/' || pathname === '/en/atlas/') {
     paths.add('src/config/atlases.ts');
     paths.add('src/components/AtlasCollection.astro');
@@ -227,6 +233,13 @@ export function sitemapLastmod(pageUrl) {
     paths.add('src/components/AtlasNavigation.astro');
     paths.add('src/config/atlas-ui.ts');
     paths.add('src/config/atlases.ts');
+  } else if (pathname === '/atlas/beneficiaires/' || pathname === '/en/atlas/beneficiaries/') {
+    paths.add('src/data/beneficiary-atlas.json');
+    paths.add('src/lib/beneficiary-atlas.ts');
+    paths.add('src/scripts/beneficiary-atlas.ts');
+    paths.add('src/components/BeneficiaryAtlas.astro');
+    paths.add('src/config/atlases.ts');
+    paths.add('src/components/AtlasNavigation.astro');
   } else if (pathname === '/atlas/financement-ia/') {
     paths.add('src/data/engagement-atlas.json');
     paths.add('src/lib/engagement-atlas.ts');

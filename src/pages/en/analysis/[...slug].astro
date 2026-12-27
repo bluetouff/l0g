@@ -11,6 +11,7 @@ import { topics, postMatchesTopic } from '../../../config/topics.ts';
 import { englishSubjectLink } from '../../../config/subjects-en.ts';
 import AnalysisBar from '../../../components/AnalysisBar.astro';
 import ArticleSourceFiles from '../../../components/ArticleSourceFiles.astro';
+import { caseForArticle } from '../../../lib/fieldwork';
 import { discoveryTool } from '../../../lib/reading-discovery.ts';
 import { getCollection, render } from 'astro:content';
 import { articleSocialCard } from '../../../lib/article-social.mjs';
@@ -212,6 +213,7 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
             Translation freshness warning: the French source was revised after this English version.
           </p>
         )}
+        {caseForArticle(post.id, 'en') && <a class="article-tool-shortcut" href={caseForArticle(post.id, 'en')}>Explore the field evidence <span aria-hidden="true">↗</span></a>}
         {discoveryTool(`/en/analysis/${post.id}/`, 'en') && <a class="article-tool-shortcut" href={discoveryTool(`/en/analysis/${post.id}/`, 'en')}>{'Test the assumptions'} <span aria-hidden="true">↗</span></a>}
         <ReadingResume body={post.body} lang="en" />
       </div>

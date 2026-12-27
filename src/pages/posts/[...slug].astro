@@ -3,6 +3,7 @@ import '../../styles/analysis-opening.css';
 import ArticleReadingDock from '../../components/ArticleReadingDock.astro';
 import AnalysisBar from '../../components/AnalysisBar.astro';
 import ArticleSourceFiles from '../../components/ArticleSourceFiles.astro';
+import { caseForArticle } from '../../lib/fieldwork';
 import { discoveryTool } from '../../lib/reading-discovery.ts';
 import { getCollection, render } from 'astro:content';
 import { articleSocialCard } from '../../lib/article-social.mjs';
@@ -384,6 +385,7 @@ const quickUncertainty = post.data.quickTake?.uncertainty;
           )}
         </div>
         <ArticleRevisionNote note={post.data.revisionNote} date={post.data.updatedDate} lang="fr" />
+        {caseForArticle(post.id, 'fr') && <a class="article-tool-shortcut" href={caseForArticle(post.id, 'fr')}>Examiner les preuves de terrain <span aria-hidden="true">↗</span></a>}
         {discoveryTool(`/posts/${post.id}/`, 'fr') && <a class="article-tool-shortcut" href={discoveryTool(`/posts/${post.id}/`, 'fr')}>{'Tester les hypothèses'} <span aria-hidden="true">↗</span></a>}
         <ReadingResume body={post.body} />
       </div>

@@ -1,0 +1,440 @@
+{
+  "observed": "2026-12-27",
+  "datasud": {
+    "notice": "24-138487",
+    "noticeDate": "2024-12-10",
+    "buyer": "Région Provence-Alpes-Côte d’Azur",
+    "contract": "2024241198",
+    "lot": "LOT-0000",
+    "signed": "2024-12-02",
+    "starts": "2025-01-01",
+    "months": 12,
+    "optionalRenewals": 2,
+    "winner": "NEOGEO TECHNOLOGIES",
+    "currency": "EUR",
+    "result": "228400.00",
+    "fixed": "98400.00",
+    "orderLimit": "130000.00",
+    "subcontract": "70000.00",
+    "subcontractor": null,
+    "portal": {
+      "published": null,
+      "host": "ATARAXIE",
+      "developer": "NEOGEO TECHNOLOGIES"
+    }
+  },
+  "jwcc": {
+    "currency": "USD",
+    "awarded": "2022-12-07",
+    "commonCeiling": "9000000000.00",
+    "cadres": [
+      {
+        "id": "CONT_IDV_HQ003423D0017_9700",
+        "piid": "HQ003423D0017",
+        "uei": "N424F1LU4FK3",
+        "nom_observe": "GOOGLE PUBLIC SECTOR LLC",
+        "count": 2,
+        "net": "13216056.0",
+        "orders": [
+          {
+            "id": "CONT_AWD_HC105023F0005_9700_HQ003423D0017_9700",
+            "piid": "HC105023F0005",
+            "net": "13216056.0",
+            "transactions": [
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_0_HQ003423D0017_0",
+                "date": "2022-12-08",
+                "delta": "814800.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00001_HQ003423D0017_0",
+                "date": "2023-03-14",
+                "delta": "1649159.9"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00002_HQ003423D0017_0",
+                "date": "2023-06-27",
+                "delta": "795240.1"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00003_HQ003423D0017_0",
+                "date": "2023-11-30",
+                "delta": "0.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00004_HQ003423D0017_0",
+                "date": "2023-12-07",
+                "delta": "1628775.01"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00005_HQ003423D0017_0",
+                "date": "2024-03-19",
+                "delta": "271600.01"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00006_HQ003423D0017_0",
+                "date": "2024-05-15",
+                "delta": "1358824.98"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00007_HQ003423D0017_0",
+                "date": "2024-12-05",
+                "delta": "814800.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00008_HQ003423D0017_0",
+                "date": "2025-01-30",
+                "delta": "814800.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00009_HQ003423D0017_0",
+                "date": "2025-03-25",
+                "delta": "0.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00010_HQ003423D0017_0",
+                "date": "2025-05-01",
+                "delta": "814800.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00011_HQ003423D0017_0",
+                "date": "2025-07-11",
+                "delta": "543200.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00012_HQ003423D0017_0",
+                "date": "2025-09-11",
+                "delta": "271600.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00013_HQ003423D0017_0",
+                "date": "2025-12-05",
+                "delta": "814800.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00014_HQ003423D0017_0",
+                "date": "2025-12-23",
+                "delta": "259717.5"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00015_HQ003423D0017_0",
+                "date": "2026-03-06",
+                "delta": "859614.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0005_P00016_HQ003423D0017_0",
+                "date": "2026-05-21",
+                "delta": "1504324.5"
+              }
+            ],
+            "hasNext": false,
+            "description": "JOINT WARFIGHTING CLOUD CAPABILITY PROGAM MANAGEMENT"
+          },
+          {
+            "id": "CONT_AWD_HQ003423F0023_9700_HQ003423D0017_9700",
+            "piid": "HQ003423F0023",
+            "net": "0.0",
+            "transactions": [
+              {
+                "id": "CONT_TX_9700_9700_HQ003423F0023_0_HQ003423D0017_0",
+                "date": "2022-12-07",
+                "delta": "100000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HQ003423F0023_P00001_HQ003423D0017_0",
+                "date": "2023-01-24",
+                "delta": "-100000.0"
+              }
+            ],
+            "hasNext": false,
+            "description": "CLOUD SERVICE PROVIDER CONTROLLED AS-A-SERVICE OFFERINGS ACROSS ALL SECURITY DOMAINS AND AT ALL CLASSIFICATION LEVELS AND IMPACT LEVELS"
+          }
+        ],
+        "hasNext": false
+      },
+      {
+        "id": "CONT_IDV_HQ003423D0018_9700",
+        "piid": "HQ003423D0018",
+        "uei": "FKUCYGRK1EQ3",
+        "nom_observe": "ORACLE AMERICA, INC",
+        "count": 2,
+        "net": "31736728.0",
+        "orders": [
+          {
+            "id": "CONT_AWD_HC105023F0003_9700_HQ003423D0018_9700",
+            "piid": "HC105023F0003",
+            "net": "31736728.0",
+            "transactions": [
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_0_HQ003423D0018_0",
+                "date": "2022-12-08",
+                "delta": "2006841.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00001_HQ003423D0018_0",
+                "date": "2022-12-22",
+                "delta": "2339111.98"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00002_HQ003423D0018_0",
+                "date": "2023-04-11",
+                "delta": "3681411.02"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00003_HQ003423D0018_0",
+                "date": "2023-11-30",
+                "delta": "0.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00004_HQ003423D0018_0",
+                "date": "2023-12-07",
+                "delta": "2616907.58"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00005_HQ003423D0018_0",
+                "date": "2024-02-05",
+                "delta": "668947.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00006_HQ003423D0018_0",
+                "date": "2024-02-27",
+                "delta": "668947.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00007_HQ003423D0018_0",
+                "date": "2024-03-20",
+                "delta": "668947.43"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00008_HQ003423D0018_0",
+                "date": "2024-05-23",
+                "delta": "3403614.99"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00009_HQ003423D0018_0",
+                "date": "2024-12-05",
+                "delta": "2006841.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00010_HQ003423D0018_0",
+                "date": "2025-01-28",
+                "delta": "2006841.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00011_HQ003423D0018_0",
+                "date": "2025-03-25",
+                "delta": "0.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00012_HQ003423D0018_0",
+                "date": "2025-04-24",
+                "delta": "2006840.99"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00013_HQ003423D0018_0",
+                "date": "2025-07-15",
+                "delta": "1337894.01"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00014_HQ003423D0018_0",
+                "date": "2025-09-11",
+                "delta": "668947.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00015_HQ003423D0018_0",
+                "date": "2025-12-05",
+                "delta": "2087628.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00016_HQ003423D0018_0",
+                "date": "2026-02-24",
+                "delta": "2087628.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0003_P00017_HQ003423D0018_0",
+                "date": "2026-05-21",
+                "delta": "3479380.0"
+              }
+            ],
+            "hasNext": false,
+            "description": "JOINT WARFIGHTING CLOUD CAPABILITY PROGRAM MANAGEMENT"
+          },
+          {
+            "id": "CONT_AWD_HQ003423F0022_9700_HQ003423D0018_9700",
+            "piid": "HQ003423F0022",
+            "net": "0.0",
+            "transactions": [
+              {
+                "id": "CONT_TX_9700_9700_HQ003423F0022_0_HQ003423D0018_0",
+                "date": "2022-12-07",
+                "delta": "100000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HQ003423F0022_P00001_HQ003423D0018_0",
+                "date": "2023-01-20",
+                "delta": "-100000.0"
+              }
+            ],
+            "hasNext": false,
+            "description": "JOINT WARFIGHTING CLOUD CAPABILITY"
+          }
+        ],
+        "hasNext": false
+      },
+      {
+        "id": "CONT_IDV_HQ003423D0019_9700",
+        "piid": "HQ003423D0019",
+        "uei": "NQEWN6C1LSU5",
+        "nom_observe": "AMAZON WEB SERVICES, INC.",
+        "count": 1,
+        "net": "0.0",
+        "orders": [
+          {
+            "id": "CONT_AWD_HQ003423F0021_9700_HQ003423D0019_9700",
+            "piid": "HQ003423F0021",
+            "net": "0.0",
+            "transactions": [
+              {
+                "id": "CONT_TX_9700_9700_HQ003423F0021_0_HQ003423D0019_0",
+                "date": "2022-12-07",
+                "delta": "100000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HQ003423F0021_P00001_HQ003423D0019_0",
+                "date": "2023-01-24",
+                "delta": "-100000.0"
+              }
+            ],
+            "hasNext": false,
+            "description": "CLOUD SERVICE PROVIDER CONTROLLED AS-A-SERVICE OFFERINGS ACROSS ALL SECURITY DOMAINS AND AT ALL CLASSIFICATION LEVELS AND IMPACT LEVELS"
+          }
+        ],
+        "hasNext": false
+      },
+      {
+        "id": "CONT_IDV_HQ003423D0020_9700",
+        "piid": "HQ003423D0020",
+        "uei": "FMVPEWNJGLM1",
+        "nom_observe": "MICROSOFT CORPORATION",
+        "count": 2,
+        "net": "54977630.07",
+        "orders": [
+          {
+            "id": "CONT_AWD_HC105023F0004_9700_HQ003423D0020_9700",
+            "piid": "HC105023F0004",
+            "net": "54977630.07",
+            "transactions": [
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_0_HQ003423D0020_0",
+                "date": "2022-12-08",
+                "delta": "3498000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00001_HQ003423D0020_0",
+                "date": "2023-03-15",
+                "delta": "3498000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00002_HQ003423D0020_0",
+                "date": "2023-05-22",
+                "delta": "6996000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00003_HQ003423D0020_0",
+                "date": "2023-11-30",
+                "delta": "0.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00004_HQ003423D0020_0",
+                "date": "2023-12-07",
+                "delta": "4664000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00005_HQ003423D0020_0",
+                "date": "2024-02-26",
+                "delta": "2332000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00006_HQ003423D0020_0",
+                "date": "2024-03-21",
+                "delta": "1166000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00007_HQ003423D0020_0",
+                "date": "2024-05-16",
+                "delta": "5830000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00008_HQ003423D0020_0",
+                "date": "2024-12-05",
+                "delta": "3498000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00009_HQ003423D0020_0",
+                "date": "2025-01-30",
+                "delta": "3498000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00010_HQ003423D0020_0",
+                "date": "2025-03-26",
+                "delta": "0.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00011_HQ003423D0020_0",
+                "date": "2025-04-28",
+                "delta": "3498000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00012_HQ003423D0020_0",
+                "date": "2025-07-01",
+                "delta": "2332000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00013_HQ003423D0020_0",
+                "date": "2025-09-11",
+                "delta": "1166000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00014_HQ003423D0020_0",
+                "date": "2025-12-03",
+                "delta": "3545899.11"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00015_HQ003423D0020_0",
+                "date": "2026-03-06",
+                "delta": "3545899.11"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HC105023F0004_P00016_HQ003423D0020_0",
+                "date": "2026-04-13",
+                "delta": "5909831.85"
+              }
+            ],
+            "hasNext": false,
+            "description": "JOINT WARFIGHTING CLOUD CAPABILITY"
+          },
+          {
+            "id": "CONT_AWD_HQ003423F0018_9700_HQ003423D0020_9700",
+            "piid": "HQ003423F0018",
+            "net": "0.0",
+            "transactions": [
+              {
+                "id": "CONT_TX_9700_9700_HQ003423F0018_0_HQ003423D0020_0",
+                "date": "2022-12-07",
+                "delta": "100000.0"
+              },
+              {
+                "id": "CONT_TX_9700_9700_HQ003423F0018_P00001_HQ003423D0020_0",
+                "date": "2023-01-25",
+                "delta": "-100000.0"
+              }
+            ],
+            "hasNext": false,
+            "description": "JOINT WARFIGHTING CLOUD CAPABILITY"
+          }
+        ],
+        "hasNext": false
+      }
+    ]
+  }
+}

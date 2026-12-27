@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 315" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <defs>
+    <pattern id="grid" width="72" height="36" patternUnits="userSpaceOnUse">
+      <path d="M0 0L72 36M0 36L72 0" stroke="#7ab1bb" stroke-opacity=".16" stroke-width=".8"/>
+    </pattern>
+    <linearGradient id="stone" x2="0" y2="1">
+      <stop stop-color="#285753"/><stop offset="1" stop-color="#11232e"/>
+    </linearGradient>
+    <linearGradient id="metal" x2=".95" y2=".1">
+      <stop stop-color="#142336"/><stop offset="1" stop-color="#243e56"/>
+    </linearGradient>
+    <g id="col" stroke="#83e9d8" stroke-width="1">
+      <path fill="url(#stone)" d="M0 0v59l10 5 5-2V2Z"/>
+      <path d="M3 3v55m4-52v55m4-54v55M-2 0v6l12 6 7-3V3M-2 56v6l12 6 7-3v-6l-7 3-12-6" fill="#204242"/>
+    </g>
+    <g id="server" stroke="#99c6fc" stroke-width="1">
+      <path fill="url(#metal)" d="M0 0v96l42 21 75-38v-96L75-38Z"/>
+      <path fill="#294965" d="M0 0l42 21 75-38-42-21Z"/>
+      <path fill="#0c1a28" d="M42 21v96l75-38v-96Z"/>
+      <path d="M10 0l32 16 21-11-32-16ZM41-16l32 16 22-11-32-16Z"/>
+      <g stroke-width=".7"><path d="M50 24v82m8-86v82m8-86v82m8-86v82m8-86v82m8-86v82m8-86v82m8-86v82"/></g>
+      <path d="M5 10l32 16v81L5 91Z" fill="#0b1c2a"/>
+      <path d="M5 19l32 16M5 28l32 16M5 37l32 16M5 46l32 16M5 55l32 16M5 64l32 16M5 73l32 16M5 82l32 16"/>
+      <path stroke="#79f8cf" stroke-width="2.4" d="M10 17l3 1.5m-3 16.5l3 1.5M10 62l3 1.5M10 80l3 1.5"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="M12 154 288 16l300 150-275 138Z"/>
+  <g stroke="#76e3cd" stroke-width="1.25">
+    <path d="M142 181l157 78 212-106M148 174l151 75 191-96M208 141l100 50 132-66"/>
+    <path stroke-dasharray="3 5" d="M180 190l119 59v-71l110-55M299 261v24"/>
+    <g fill="#72ecd3"><circle cx="299" cy="249" r="4"/><circle cx="308" cy="191" r="3"/><circle cx="248" cy="233.5" r="3"/></g>
+    <path fill="#0b2028" d="M72 154l115 58 89-45v-8l-113-56-91 44Z"/>
+    <path fill="url(#stone)" d="M72 147l115 57 89-45-114-57Z"/>
+    <path fill="#112830" d="M81 144l106 53 79-40v-9l-105-52-80 40Z"/>
+    <path d="M81 136l106 53 79-41M187 189v8m0 7v8"/>
+    <path fill="url(#stone)" d="M101 76v55l92 46 58-29V86L165 43Z"/>
+    <path d="M193 177V98m14-6v77m14-84v77m14-84v77"/>
+    <use href="#col" x="90" y="77"/><use href="#col" x="111" y="87.5"/><use href="#col" x="132" y="98"/><use href="#col" x="153" y="108.5"/><use href="#col" x="174" y="119"/>
+    <path fill="#0d2730" d="M77 72v10l111 55 84-42V85L161 30Z"/>
+    <path fill="#21524f" d="M77 72l111 55 84-42-56-67-84 42Z"/>
+    <path fill="#17383b" d="M77 72l55-12 56 67Z"/>
+    <path d="M89 73l43-8 43 51ZM132 60l84-42M188 127v10"/>
+  </g>
+  <use href="#server" x="341" y="83"/><use href="#server" x="391" y="108"/><use href="#server" x="441" y="133"/>
+  <path stroke="#edb665" stroke-width="1.4" d="M299 249l93-47 41 20 85-43"/>
+  <g fill="#edb665"><circle cx="392" cy="202" r="3"/><circle cx="433" cy="222" r="3"/><circle cx="518" cy="179" r="3"/></g>
+</svg>

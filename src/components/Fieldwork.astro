@@ -1,0 +1,247 @@
+---
+import { articles, locations, names, pathFor, policy, questions, type Edition, type LocationId } from '../lib/fieldwork';
+import { grid, scenario } from '../lib/grid-contribution';
+import { sources, project } from '../lib/beneficiary-atlas';
+import snapshot from '../data/beneficiary-atlas.json';
+import '../styles/fieldwork.css';
+interface Props { language: Edition; site?: LocationId }
+const { language, site } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, us: string) => en ? us : fr;
+const page = (key?: LocationId) => pathFor(language, key);
+const article = (key: keyof typeof articles) => (en ? '/en/analysis/' : '/posts/') + articles[key][language] + '/';
+const atlas = en ? '/en/atlas/beneficiaries/' : '/atlas/beneficiaires/';
+const format = new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR', {style:'currency',currency:'EUR',maximumFractionDigits:0});
+const money = (euros: number) => format.format(euros);
+const fr = project(snapshot).fr;
+const cre = 'https://www.cre.fr/fileadmin/Documents/Deliberations/2025/251217_2025-274_Anticipation_Mutualisation_raccordements.pdf';
+const oz = 'https://www.debatpublic.fr/sites/default/files/2026-11/dc-ozans-dossier-de-concertation-vf-14-oct_.pdf';
+const law = 'https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm';
+const places = {
+  ozans: t('Étrechet · Indre', 'Étrechet · Central France'),
+  'plan-de-campagne': t('Réseau électrique · Bouches-du-Rhône', 'Power grid · Southern France'),
+  datasud: t('Marché régional · Provence-Alpes-Côte d’Azur', 'Regional contract · Provence-Alpes-Côte d’Azur'),
+};
+const context = {
+  ozans: t('Une serre pourrait utiliser la chaleur du futur campus de Google. Entre cette piste et une première livraison, quelles pièces peut-on déjà consulter ?', 'A greenhouse could use heat from Google’s proposed campus. How far has the project progressed from a possible use to a first delivery?'),
+  'plan-de-campagne': t('Près de Marseille, RTE envisage une deuxième tranche de travaux. Si les demandes se confirment, il manquerait 60 MW à la première. La seconde en ajouterait 230.', 'Near Marseille, projected demand would exceed the first stage of a grid expansion by 60 MW. The second stage would add 230 MW.'),
+  datasud: t('Le marché régional couvre l’hébergement, la maintenance, la sécurité et la sauvegarde. Le site et l’avis d’attribution permettent de remonter deux pistes distinctes.', 'The regional contract covers hosting, maintenance, security and backups. The website credits and the award notice provide two separate leads.'),
+};
+const next = {
+  ozans: t('10 janvier 2027 · Fin annoncée de la concertation', '10 January 2027 · Scheduled end of consultation'),
+  'plan-de-campagne': t('À suivre · Contrats de raccordement et paliers de travaux', 'Watch for connection agreements and construction milestones'),
+  datasud: t('1ᵉʳ janvier 2027 · Reconduction à vérifier', '1 January 2027 · Check for a renewal'),
+};
+const q = questions[language];
+const initial = scenario(grid.requests);
+const anchor = en ? 'exit' : 'retrait';
+const priority = en ? 'priorities' : 'priorites';
+const heat = en ? 'heat' : 'chaleur';
+const back = t('Revenir à la mesure', 'Read the proposal in French');
+---
+<article class="fw">
+  <nav aria-label={t('Navigation de terrain', 'Fieldwork navigation')} class="fw-nav">
+    <a href={atlas}>← {t('Atlas des bénéficiaires', 'Public contracts')}</a>
+    <a href={page()} aria-current={!site?'page':undefined}>{t('Terrain', 'Fieldwork')}</a>
+    {locations.map(s => <a href={page(s)} aria-current={site===s?'page':undefined}>{names[s]}</a>)}
+    <a lang={en?'fr':'en'} hreflang={en?'fr':'en'} href={pathFor(en?'fr':'en', site)}>{en?'Français':'English'}</a>
+  </nav>
+
+  <header class="fw-head">
+    <p class="fw-label">{site ? places[site] : t('L’épreuve du terrain', 'Public policy in practice')} · {t('Relevé du 27 déc. 2026', '27 Dec 2026 snapshot')}</p>
+    <h1>{site ? <>{names[site]} <em>{q[site]}</em></> : <>{t('Une décision publique', 'Public decisions')} <em>{t('à l’épreuve du terrain', 'on the ground')}</em></>}</h1>
+    <p>{site ? context[site] : t('Partez d’une proposition, d’une loi ou d’un contrat. Sur chaque site, une pièce précise permettrait de faire avancer l’enquête.', 'Start with a proposal, a law or a contract. Each field report identifies the next record that could answer an open question.')}</p>
+  </header>
+
+  {!site && <>
+    <div class="fw-directory">
+      {locations.map((s,i) => <a href={page(s)}>
+        <span class="fw-label">0{i+1} / {names[s]}</span>
+        <span><b>{q[s]}</b><small>{next[s]}</small></span><i aria-hidden="true">↗</i>
+      </a>)}
+    </div>
+    <section class="fw-index">
+      <h2>{t('Retrouver les décisions et les propositions', 'Trace each decision and proposal')}</h2>
+      <p>{t('Les deux propositions françaises sont des pistes de comparaison. Les projets locaux ont leur propre calendrier. La loi américaine concerne les sites relevant de son champ aux États-Unis.', 'The French proposals provide questions to test on projects with their own timelines. The US law applies to qualifying sites in the United States.')}</p>
+      <div class="fw-docs">
+        <a href={policy.heat} rel="noreferrer">PolRadar.fr · {t('Chaleur locale', 'Heat reuse (FR)')} ↗</a>
+        <a href={policy.queue} rel="noreferrer">PolRadar.fr · {t('Priorités réseau', 'Grid priorities (FR)')} ↗</a>
+        <a href={policy.statute[language]} rel="noreferrer">PolRadar.com · H.R. 2347 ↗</a>
+        <a href={atlas+'#datasud'}>{t('Atlas · Marché DataSud', 'Atlas · DataSud award')} →</a>
+      </div>
+    </section>
+  </>}
+
+  {site==='ozans' && <>
+    <section id={heat} class="fw-spread">
+      <div class="fw-panel">
+        <p class="fw-label">{t('Indre · Projet de Google', 'Indre · Google proposal')}</p>
+        <h2>{t('Du serveur à la serre', 'From server to greenhouse')}</h2>
+        <svg viewBox="0 0 480 135" class="fw-scene" role="img" aria-label={t('Projet de récupération de chaleur, transfert vers une serre à documenter', 'Proposed heat recovery, with delivery to a greenhouse still unverified')}>
+          <g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+            <g class="fw-teal">
+              <path d="M12 106V36l43-22 60 29v67l-42 21-61-25ZM12 36l61 30 42-23M73 66v65M34 34l22-11 38 19-21 11Z"/>
+              {[0,1,2,3].map(i=><path transform={'translate(0 '+i*13+')'} d="M20 50l45 22v8L20 58ZM26 57l5 2m49 10 27-14"/>)}
+              <path d="M115 76h22v-8h32v8h-18v8h18v8h-32v-8h-22M140 47c-9-10 10-12 0-23m12 23c-9-10 10-12 0-23m12 23c-9-10 10-12 0-23"/>
+            </g>
+            <g class="fw-gold">
+              <path d="M174 76h147M174 88h147" stroke-dasharray="5 6" />
+              <circle cx="248" cy="50" r="13"/><path d="M244 46c1-6 10-5 8 1-1 3-4 3-4 6m0 4h.3"/>
+            </g>
+            <g class="fw-blue">
+              <path d="M325 111V60l32-32h77l33 32v51H325ZM325 60h142M357 28l33 32v51M357 45v66M411 60v51M439 60v51M328 100h135M382 28l31 32m-6-32 31 32"/>
+              {[340,374,425,453].map(x=><path transform={'translate('+x+' 98)'} d="M0 0v-16q-10 0-10-10 10 0 10 10 0-12 10-12 0 12-10 12"/>)}
+            </g>
+          </g>
+        </svg>
+        <div class="fw-key"><span>{t('Récupération prévue', 'Planned recovery')}</span><span>{t('Accord recherché', 'Agreement needed')}</span><span>{t('Usage possible', 'Possible use')}</span></div>
+        <p>{t('Google et RTE évoquent des serres et le séchage de produits agricoles. L’enquête l0g du 6 novembre 2026 laissait le volume sous contrat ouvert. La question à poser au prochain relevé porte sur le nom du client et la quantité qu’il s’engagerait à prendre.', 'Google and RTE discuss greenhouses and crop drying. The November 6 investigation left the contracted volume open. The next check is for a named buyer and a commitment to take a specific amount of heat.')}</p>
+        <div class="fw-docs"><a href={oz+'#page=92'}>{t('Dossier Google et RTE', 'Google and RTE filing')} · p. 92 ↗</a><a href={article('ozans')}>{t('Enquête l0g du 6 novembre', 'November 6 investigation')} →</a></div>
+      </div>
+      <div class="fw-route">
+        <p class="fw-label">PolRadar.fr · {t('Proposition', 'Proposal')} · v1</p>
+        <h2>{t('Une obligation de réinjection ?', 'A local heat network mandate?')}</h2>
+        <p>{t('Raphaël Glucksmann et Yannick Jadot proposent de récupérer la chaleur et de la réinjecter dans les réseaux locaux.', 'Raphaël Glucksmann and Yannick Jadot propose requiring data centers to recover waste heat and feed it into local networks.')}</p>
+        <div class="fw-docs"><a href={policy.heat} rel="noreferrer">{back} ↗</a><a href="https://glucks2027.fr/wp-content/uploads/2026/11/livret_100_jours_revolution_ecologique_accessible.pdf#page=13">{t('Programme', 'Platform')} · p. 13 ↗</a></div>
+        <h3>{t('La règle en France', 'French law')}</h3>
+        <p>{t('Le code de l’énergie prévoit déjà la valorisation de la chaleur à partir de 1 MW installé, sous réserve de dérogations. Pour qualifier une installation, il faut établir sa puissance installée. Les chiffres de raccordement ci-dessous mesurent une autre grandeur.', 'French law already provides for waste heat recovery at an installed capacity of at least 1 MW, subject to exemptions. Grid connection figures alone cannot establish installed capacity.')}</p>
+        <a href="https://www.legifrance.gouv.fr/codes/article_lc/LEGIARTI000051560826">Code de l’énergie · L. 236-2 ↗</a>
+      </div>
+    </section>
+    <div class="fw-spread">
+      <figure class="fw-panel">
+        <figcaption>{t('Raccordement envisagé', 'Proposed grid connection')} · MW</figcaption>
+        {[[t('Vers 2030','Around 2030'),0],[t('Début 2031 envisagé','Early 2031 target'),300],[t('Après renforcement','After grid upgrade'),1200]].map(([label,addition]) =>
+          <div class="fw-bar">
+            <p>{label}<b>{(120+Number(addition)).toLocaleString(en?'en-GB':'fr-FR')} MW</b></p>
+            <svg viewBox="0 0 1320 36" aria-hidden="true"><rect width="120" height="36"/><rect x="120" width={addition} height="36" class="fw-blue"/></svg>
+          </div>)}
+        <p>{t('Les 120 MW du premier raccordement s’ajoutent à ceux de la branche à 400 kV. Sur cette même branche, les 1 200 MW remplaceraient les 300 MW. Ces étapes décrivent une capacité électrique, la livraison de chaleur se mesurerait en MWh thermiques.', 'The initial 120 MW connection would run alongside a 400 kV connection. Its capacity would rise from 300 to 1,200 MW. These figures describe electrical capacity. Heat delivered over time would be measured in thermal MWh.')}</p>
+        <a href={oz+'#page=74'}>Google / RTE · pp. 43, 49, 74, 113 ↗</a>
+      </figure>
+      <section class="fw-route">
+        <h2>{t('Trois pièces décisives', 'Three records to look for')}</h2>
+        <details open><summary>{t('Chaleur · convention et livraisons', 'Heat supply and deliveries')}</summary>
+          <p>{t('Identifier le preneur, la puissance thermique et le calendrier. Puis comparer le volume contracté aux relevés datés du compteur de livraison.', 'Identify the buyer, thermal capacity and schedule. Compare the contracted volume with dated meter readings at the delivery point.')}</p></details>
+        <details><summary>{t('Financement · coût par ouvrage', 'Funding by asset')}</summary>
+          <p>{t('Selon le dossier, Google financerait 70 % des postes publics et des premières liaisons et 100 % des secondes liaisons. Une ventilation des coûts permettrait de calculer sa part totale.', 'The filing assigns Google 70% of the public substations and primary connections, and 100% of the backup lines. A cost breakdown is needed to calculate its overall share.')}</p>
+          <a href={oz+'#page=117'}>Google / RTE · pp. 116–117 ↗</a></details>
+        <details><summary>{t('Retrait · premier bâtiment seul', 'Exit after the first building')}</summary>
+          <p>{t('Rechercher les clauses de réduction de puissance, les garanties et la date d’engagement des travaux. Un autre client pourrait-il utiliser les ouvrages déjà construits ?', 'Check capacity reduction terms, guarantees and the date construction costs become binding. Could another customer use the assets?')}</p>
+          <a href={page('plan-de-campagne')+'#'+anchor}>{t('Comparer avec Plan de Campagne', 'Compare with Plan de Campagne')} →</a></details>
+      </section>
+    </div>
+    <p class="fw-follow"><strong>{next.ozans}</strong> {t('Réunion de clôture annoncée le 8 janvier. À la fin de la consultation, relever les réponses publiées, puis vérifier le bilan lorsqu’il paraîtra.', 'The closing meeting is scheduled for January 8. Review the responses when consultation ends and check the final report once published.')} <a href="https://www.concertation-centrededonnees-ozans.fr/fr/">{t('Calendrier officiel', 'Consultation schedule')} ↗</a></p>
+  </>}
+  {site==='plan-de-campagne' && <>
+    <div class="fw-spread fw-policies">
+      <section id={priority} class="fw-route">
+        <p class="fw-label">PolRadar.fr · {t('Proposition', 'Proposal')} · v1</p>
+        <h2>{t('Une usine avant un centre de données ?', 'Should factories get priority?')}</h2>
+        <p>{t('Philippe Agnelli propose de favoriser l’électrification industrielle et les services essentiels face aux projets de centres de données jugés spéculatifs.', 'Philippe Agnelli proposes giving industrial electrification and essential services priority over data center projects deemed speculative.')}</p>
+        <div class="fw-docs"><a href={policy.queue} rel="noreferrer">{back} ↗</a><a href="https://www.parti-reussirensemble.fr/programme/numerique-ia/">{t('Programme · nº 15', 'Platform · No. 15')} ↗</a></div>
+        <h3>{t('À Plan de Campagne', 'At Plan de Campagne')}</h3>
+        <p>{t('Pour engager les travaux, RTE regarde les contrats signés et le rythme prévu de montée en charge. La décision de la Commission de régulation de l’énergie (CRE) décrit le calendrier. Pour établir une priorité sectorielle, il faudrait les critères de sélection et les décisions d’attribution.', 'France’s grid operator RTE ties construction to signed agreements and planned increases in demand. The regulator’s decision explains timing. Establishing sector priority would require selection criteria and actual capacity awards.')}</p>
+        <div class="fw-docs"><a href={cre+'#page=4'}>CRE · p. 4 ↗</a><a href={'#'+anchor}>{t('Comparer avec les États-Unis', 'Compare with the US')} ↓</a></div>
+      </section>
+      <figure class="fw-panel fw-calculator" id="simulation">
+        <p class="fw-label">{t('Simulation · Tarif initial constant', 'Scenario · Initial rate held fixed')}</p>
+        <figcaption>{t('Capacité donnant lieu à contribution', 'Capacity subject to the charge')}</figcaption>
+        <div class="fw-chart">
+          <div class="fw-bar"><p>{t('Premier palier envisagé', 'Planned first stage')}<b>{grid.initial} MW</b></p>
+            <svg viewBox="0 0 550 16" aria-hidden="true"><rect width={grid.initial} height="16"/></svg>
+          </div>
+          <div class="fw-bar"><p>{t('Demandes identifiées en 2025', 'Demand identified in 2025')}<b>{grid.requests} MW</b></p>
+            <svg viewBox="0 0 550 16" aria-hidden="true"><rect width={grid.initial} height="16"/><rect x={grid.initial} width={grid.requests-grid.initial} height="16" class="fw-gold"/></svg>
+          </div>
+          <div class="fw-bar"><p>{t('Capacité avec les deux paliers', 'Capacity with both stages')}<b>{grid.capacity} MW</b></p>
+            <svg viewBox="0 0 550 16" aria-hidden="true">
+              <defs><pattern id="field-stripes" width="7" height="7" patternUnits="userSpaceOnUse"><path d="M0 7 7 0" stroke="var(--color-muted)" stroke-width="1"/></pattern></defs>
+              <rect width={grid.initial} height="16"/><rect x={grid.initial} width={grid.requests-grid.initial} height="16" class="fw-gold"/>
+              <rect x={grid.requests} width={initial.remaining} height="16" fill="url(#field-stripes)"/>
+              <rect data-fill="extra" x={grid.requests} width="0" height="16" class="fw-blue"/>
+            </svg>
+          </div>
+        </div>
+        <label for="field-mw">{t('Hypothèse de contribution', 'Assumed capacity')}<b data-mw>{initial.mw} MW</b></label>
+        <input hidden id="field-mw" type="range" min={grid.requests} max={grid.capacity} step="1" value={initial.mw}/>
+        <output for="field-mw" aria-live="polite">
+          <span>{t('Contributions potentielles restantes', 'Potential additional contributions')}</span>
+          <strong data-euros>{money(initial.euros)}</strong>
+          <span data-formula>{initial.remaining} MW × {money(grid.perMW)}/MW</span>
+        </output>
+        <p>{t('Les 380 MW englobent des offres demandées ou signées. Ici, on suppose que tous ces MW donneraient lieu à contribution. À 550 MW, il ne reste rien à attribuer au tarif initial.', 'The 380 MW includes requested and signed offers. The model assumes all 380 MW would be chargeable. At 550 MW, no further capacity remains to allocate at this rate.')}</p>
+        <a href={cre+'#page=7'}>CRE · 2025-274 · pp. 3–4, 7–8 ↗</a>
+      </figure>
+    </div>
+    <section class="fw-cross" id={anchor}>
+      <p class="fw-label">PolRadar.com · H.R. 2347 · {t('Loi signée le 3 déc. 2026', 'Signed into law on Dec 3, 2026')}</p>
+      <h2>{t('Le client se retire. Qui paie encore ?', 'A customer leaves. Who keeps paying?')}</h2>
+      <div class="fw-comparison">
+        <div>
+          <h3>{t('États-Unis · Coût du service', 'United States · Cost of service')}</h3>
+          <p>{t('Pour les sites de calcul couverts, le recouvrement auprès du propriétaire ou de l’exploitant des surcoûts de fourniture au détail continue après la sortie anticipée. Avant les travaux nécessaires, le fournisseur doit demander des garanties financières ou des contributions suffisantes, en tenant compte de celles déjà fournies.', 'For covered computing sites, the utility must keep recovering the additional cost of retail service from the owner or operator after an early exit. Before undertaking the necessary work, the utility must require financial assurances or contributions and credit qualifying amounts already provided.')}</p>
+          <div class="fw-docs"><a href={policy.statute[language]} rel="noreferrer">{t('Chronologie sur PolRadar.com', 'Timeline on PolRadar.com')} ↗</a><a href={law}>GovInfo · § 2107 ↗</a></div>
+        </div>
+        <div>
+          <h3>{t('France · Ouvrages mutualisés', 'France · Shared infrastructure')}</h3>
+          <p>{t('La CRE décrit le risque en cas d’abandon des projets. Le tarif d’utilisation des réseaux publics d’électricité, payé par les usagers, financerait alors la part inutilisée des investissements mutualisés. Le simulateur chiffre des contributions possibles à Plan de Campagne. Pour calculer une perte, il faudrait connaître les dépenses engagées et les capacités réutilisées.', 'France’s regulator explains that if projects are abandoned, grid users would fund the unused share of pooled investments through network charges. The calculator estimates potential contributions at Plan de Campagne. Estimating a loss would require actual spending and evidence of any reuse.')}</p>
+          <div class="fw-docs"><a href="https://www.cre.fr/fileadmin/Documents/Deliberations/2026/260220_2026-22_SDDR.pdf#page=48">CRE · 2026-22 · p. 48 ↗</a><a href="#simulation">{t('Simuler les contributions', 'Model contributions')} ↑</a></div>
+        </div>
+      </div>
+      <details open>
+        <summary>{t('Périmètre du texte américain', 'Scope of the US provision')}</summary>
+        <p>{t('La règle de recouvrement vise les sites raccordés à compter du 3 décembre 2026 dont le calcul est l’activité principale. Les équipements accessoires d’un autre site industriel ou commercial sont exclus. Les accords approuvés auparavant par un État restent en place, sous réserve d’une révision autorisée par son droit. Cette règle américaine ne régit aucun des trois projets français.', 'The recovery rule covers sites connected on or after December 3, 2026, where computing is the primary purpose. Ancillary equipment at other industrial or commercial facilities is excluded. Earlier state-approved arrangements stand unless revised as state law permits. The US provision does not govern any of the French projects here.')}</p>
+        <div class="fw-docs"><a href="https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-2347-signed-into-law/">{t('Signature · Maison-Blanche', 'White House signing notice')} ↗</a><a href={'#'+priority}>{t('Priorité de raccordement en France', 'Priority for French grid access')} ↑</a></div>
+      </details>
+      <details>
+        <summary>{t('Méthode · Deux montants dans la même décision', 'Method · Two cost figures in one decision')}</summary>
+        <p>{t('La CRE indique 72,7 M€ page 5 et 72,5 M€ page 8. Le calcul utilise directement la quote-part initiale après réfaction de 30 %, soit 92 500 €/MW, multipliée par la différence entre 550 MW et la puissance choisie. Il exclut les révisions du barème et les raccordements propres à chaque client.', 'The regulator gives €72.7 million on page 5 and €72.5 million on page 8. The model uses the stated initial charge after the 30% reduction, €92,500 per MW, times the difference between 550 MW and the selected capacity. It excludes later rate changes and customer-specific connections.')}</p>
+        <div class="fw-docs"><a href={cre+'#page=5'}>CRE · p. 5 ↗</a><a href={cre+'#page=8'}>CRE · p. 8 ↗</a></div>
+      </details>
+    </section>
+    <p class="fw-follow"><strong>{next['plan-de-campagne']}</strong> {t('Rechercher les offres effectivement signées, les engagements de puissance et les clauses d’abandon de chaque tranche.', 'Look for signed offers, binding capacity commitments and withdrawal clauses for each stage.')} <a href={article('plan-de-campagne')}>{t('Lire l’enquête l0g', 'Read the l0g investigation')} →</a></p>
+  </>}
+  {site==='datasud' && <>
+    <section class="fw-spread" id="service">
+      <div class="fw-panel">
+        <p class="fw-label">{t('Marché','Contract')} {fr.contract} · {fr.lot}</p>
+        <h2>{t('Du contrat au service rendu', 'From award to delivery')}</h2>
+        <ol class="fw-log" role="list">
+          <li><span>{t('2 déc. 2024 · Marché conclu', '2 Dec 2024 · Contract signed')}</span>
+            <h3>{fr.winner}</h3>
+            <p>{t('La Région désigne le lauréat. La valeur publiée de 228 400 € HT inclut un plafond de commandes.', 'The Region names the awardee. The published €228,400 value before tax includes an order limit.')}</p>
+            <a href={sources.result}>BOAMP · 24-138487 · p. 4 ↗</a></li>
+          <li><span>{t('1ᵉʳ janv. 2025 · Début prévu', '1 Jan 2025 · Scheduled start')}</span>
+            <h3>{t('Un an et deux reconductions possibles', 'One year and two possible renewals')}</h3>
+            <p>{t('Pour dater la prise en charge effective, rechercher le procès-verbal de reprise ou les premiers documents de réception.', 'A handover report or the first acceptance records could establish when service began.')}</p>
+            <a href={sources.terms}>BOAMP · § 5.1.4 ↗</a></li>
+          <li><span>{t('27 déc. 2026 · Page non datée consultée', '27 Dec 2026 · Undated credits checked')}</span>
+            <h3>{fr.portal.host} · {t('Hébergement du portail', 'Portal hosting')}</h3>
+            <p>{t('Les mentions du site citent aussi NEOGEO TECHNOLOGIES pour le développement de One Geo Suite. La période de ces prestations reste à établir.', 'The website also credits NEOGEO TECHNOLOGIES for developing One Geo Suite. The service periods remain open.')}</p>
+            <a href={sources.portal}>DataSud.fr · {t('Mentions légales', 'Legal notice')} ↗</a></li>
+        </ol>
+      </div>
+      <div class="fw-route">
+        <p class="fw-label">{t('Sous-traitance déclarée', 'Reported subcontracting')}</p>
+        <h2>{money(fr.subcontract/100)} · {t('Destinataire inconnu','Recipient unknown')}</h2>
+        <p>{t('La présence d’ATARAXIE dans les mentions du portail renseigne sur son rôle technique. Pour lui rattacher un montant, il manque une pièce nominative sur ce marché.', 'The portal credits establish ATARAXIE’s technical role. Assigning a contract amount would require a record naming the recipient for this award.')}</p>
+        <a href={atlas+'#sous-traitance'}>{t('Revoir les montants dans l’Atlas', 'Check the figures in the atlas')} →</a>
+        <h3>{t('Trois vérifications distinctes', 'Three separate checks')}</h3>
+        <details open><summary>{t('Identifier le sous-traitant', 'Identify the subcontractor')}</summary>
+          <p>{t('Chercher un acte de sous-traitance rattaché à ce lot, avec nom, prestation et montant. Vérifier les modifications ultérieures.', 'Find a subcontract record for this lot naming the party, service and amount. Check subsequent amendments.')}</p></details>
+        <details><summary>{t('Établir la prestation', 'Verify performance')}</summary>
+          <p>{t('Un procès-verbal de réception ou une attestation de service fait doit préciser la prestation et sa période. Un site accessible ne renseigne pas sur les sauvegardes réalisées.', 'An acceptance or completion certificate should identify the service and period. An accessible portal cannot confirm that backups ran.')}</p></details>
+        <details><summary>{t('Retrouver un règlement', 'Trace a payment')}</summary>
+          <p>{t('Rapprocher la pièce de paiement du prestataire, du bon de commande et de la période. Le montant attribué reste distinct de la somme versée.', 'Match payment records to the provider, order and service period. Keep the award value separate from the amount paid.')}</p></details>
+      </div>
+    </section>
+    <p class="fw-follow"><strong>{next.datasud}</strong> {t('Contrôler la période effective et les éventuelles modifications avant de prolonger le suivi du titulaire.', 'Check the actual term and any amendments before extending the recorded role.')} <a href={atlas+'#datasud'}>{t('Retour au marché','Back to the award')} →</a></p>
+  </>}
+  {site && <nav class="fw-next" aria-label={t('Autres terrains', 'Other projects')}>
+    {locations.filter(s => s!==site).map(s => <a href={page(s)}><span class="fw-label">{names[s]} ↗</span><b>{q[s]}</b></a>)}
+  </nav>}
+</article>
+<script>
+  import '../scripts/grid-contribution';
+</script>

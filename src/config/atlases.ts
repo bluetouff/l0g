@@ -32,6 +32,17 @@ export const atlases = [
     actors: 'UniCredit · Trafigura · Glencore · Tchad',
     question: 'Qui avance l’argent, qui reçoit les recettes ?',
   },
+  {
+    id: 'beneficiaires',
+    href: '/atlas/beneficiaires/',
+    label: 'Marchés publics',
+    theme: 'public',
+    image: '/illustrations/public-contracts.svg',
+    eyebrow: 'France · États-Unis · Cloud',
+    description: 'Remontez du titulaire aux commandes. Les marchés DataSud et JWCC révèlent la portée des montants publiés et les limites des sources.',
+    actors: 'Région Sud · NEOGEO · Google · Oracle · AWS · Microsoft',
+    question: 'Qui a obtenu le marché ?',
+  },
 ] as const;
 
 export const englishAtlases = [
@@ -52,6 +63,12 @@ export const englishAtlases = [
     eyebrow: 'Cargoes · Trading · Public revenues', actors: 'UniCredit · Trafigura · Glencore · Chad',
     description: 'From paying for a cargo to allocating a producing country’s revenues, explore the documented links between banks, traders and borrowers.',
     question: 'Who advances the money, and who receives the revenues?',
+  },
+  {
+    ...atlases[3], href: '/en/atlas/beneficiaries/', label: 'Public contracts',
+    eyebrow: 'France · United States · Cloud',
+    description: 'Follow DataSud and JWCC from contract awards to individual orders. Check each amount against the underlying records.',
+    question: 'Who won the contract?',
   },
 ] as const;
 

@@ -1,0 +1,13 @@
+---
+import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import { atlasAlternateLinks } from '../../../config/atlases';
+import BeneficiaryAtlas from '../../../components/BeneficiaryAtlas.astro';
+---
+<EnglishGuidesLayout
+  title="Public contract beneficiaries"
+  seoTitle="Public contract beneficiaries | l0g Atlas"
+  description="Trace US and French public cloud contracts from JWCC to DataSud. Explore award records, orders and individual obligations with primary sources."
+  alternateLinks={atlasAlternateLinks('beneficiaires')}
+>
+  <BeneficiaryAtlas language="en" />
+</EnglishGuidesLayout>
