@@ -15,17 +15,63 @@ const choices = [
   ['understand', t('/sujets/', '/en/subjects/'), t('Choisir une enquête', 'Find an investigation'), t('Parcourir les dossiers par sujet', 'Browse stories by subject')],
   ['verify', t('/methodologie/', '/en/methodology/'), t('Vérifier un chiffre', 'Check a figure'), t('Origine, calcul et limites', 'Sources, calculations and limits')],
 ] as const;
-const tools = [
-  [t('/guides/', '/en/guides/'), 'Guides'],
-  [t('/outils/', '/en/tools/'), t('Outils', 'Tools')],
-  [t('/atlas/', '/en/atlas/'), t('Atlas', 'Atlases')],
-  [t('/publications/', '/en/publications/'), t('Publications', 'Books')],
-];
+const shortcuts = [
+  { icon: 'guide', href: t('/guides/', '/en/guides/'), label: 'Guides', detail: t('Lire les chiffres', 'Read the numbers') },
+  { icon: 'tools', href: t('/outils/', '/en/tools/'), label: t('Outils', 'Tools'), detail: t('Tester un scénario', 'Test a scenario') },
+  { icon: 'atlas', href: t('/atlas/', '/en/atlas/'), label: t('Atlas', 'Atlases'), detail: t('Suivre les flux', 'Trace financial flows') },
+  { icon: 'books', href: t('/publications/', '/en/publications/'), label: t('Publications', 'Books'), detail: t('Lire hors ligne', 'Read offline') },
+] as const;
 ---
 
 <section class="reading-start" aria-labelledby="start-heading">
   <p class="mono-label">// {t('Comprendre', 'Learn')}</p>
   <h1 id="start-heading">{t('Par où commencer ?', 'Where should I start?')}</h1>
+  <nav class="shortcuts" aria-label={t('Accès directs', 'Quick links')} data-pagefind-ignore>
+    {shortcuts.map(({ icon, href, label, detail }) => (
+      <a href={href} class:list={['shortcut', `shortcut--${icon}`]}>
+        <span class="shortcut-icon">
+          <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+            {icon === 'guide' && (
+              <>
+                <path class="icon-surface" d="M16 8.5c-2.6-2.1-6.1-2.9-10.5-2v17c4.4-.9 7.9-.1 10.5 2 2.6-2.1 6.1-2.9 10.5-2v-17c-4.4-.9-7.9-.1-10.5 2Z" />
+                <path d="M16 8.5v17m-7-13.8c1.4 0 2.7.2 4 .8m-4 3.2c1.4 0 2.7.2 4 .8m6-4c1.3-.6 2.6-.8 4-.8m-4 4.8c1.3-.6 2.6-.8 4-.8" />
+              </>
+            )}
+            {icon === 'tools' && (
+              <>
+                <path d="M5.5 9h8m5 0h8M5.5 16h14m5 0h2M5.5 23h3m5 0h13" />
+                <circle class="icon-surface" cx="16" cy="9" r="2.5" />
+                <circle class="icon-surface" cx="22" cy="16" r="2.5" />
+                <circle class="icon-surface" cx="11" cy="23" r="2.5" />
+              </>
+            )}
+            {icon === 'atlas' && (
+              <>
+                <path class="icon-surface" d="M5.5 8.5l7-3 7 3 7-3v18l-7 3-7-3-7 3Z" />
+                <path d="M12.5 5.5v18m7-15v18" opacity=".58" />
+                <path d="M9.5 18.5c1.6-.3 2.4-3 4.5-3 1.8 0 1.8 2.8 4 2.8s2.7-4.2 4.1-5.3" stroke-dasharray="1 2.4" />
+                <circle cx="8.5" cy="19" r="1" fill="currentColor" stroke="none" />
+                <circle cx="23" cy="12.5" r="1.4" />
+              </>
+            )}
+            {icon === 'books' && (
+              <>
+                <path d="M8.5 9H7a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h13.5" opacity=".58" />
+                <path class="icon-surface" d="M11 5.5h11.5a2 2 0 0 1 2 2v15H11a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" />
+                <path d="M9 19.5h15.5m-6-14v8l-2.5-1.6-2.5 1.6v-8" />
+              </>
+            )}
+          </svg>
+        </span>
+        <svg class="shortcut-arrow" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+          <path d="M4.5 10h10m-4-4 4 4-4 4" />
+        </svg>
+        <span class="shortcut-label">{label}</span>
+        <span class="shortcut-detail">{detail}</span>
+      </a>
+    ))}
+  </nav>
+
   <div class="start-columns">
     <nav aria-label={t('Choisir un parcours', 'Choose a reading path')}>
       {choices.map(([name, href, label, detail]) => (
@@ -46,13 +92,10 @@ const tools = [
       </a>
     )}
   </div>
-  <nav class="shortcuts" aria-label={t('Accès directs', 'Shortcuts')}>
-    {tools.map(([href, label]) => <a href={href}>{label} <span aria-hidden="true">↗</span></a>)}
-  </nav>
 </section>
 <style>
   .reading-start { margin-bottom: 2rem; overflow-wrap: anywhere; }
-  .mono-label, a > span:last-child { color: var(--color-signal); }
+  .mono-label, .choice > span:last-child, .start-story > span { color: var(--color-signal); }
   h1, h2, strong { color: var(--color-bright); font-family: var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
   h1 { font-size: clamp(1.7rem, 3.2vw, 2.8rem); margin: .4rem 0 1.6rem; line-height: 1.16; }
   h2 { font-size: clamp(1.3rem, 2vw, 1.75rem); margin: .5rem 0 .75rem; line-height: 1.22; }
@@ -70,9 +113,72 @@ const tools = [
   img { width: 100%; aspect-ratio: 2 / 1; height: auto; object-fit: cover; border-radius: var(--radius-panel); margin-bottom: 1rem; }
   .start-story p:not(.mono-label) { color: var(--color-paper); font: 1rem/1.55 var(--font-read); }
   .start-story > span { display: block; margin-top: 1rem; font: 600 .9rem/1.5 var(--font-mono); }
-  .shortcuts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 2rem; border-block: 1px solid var(--color-line); }
-  .shortcuts a { display: flex; justify-content: space-between; align-items: center; gap: .35rem; padding: 1rem; font: 500 .9rem/1.45 var(--font-mono); }
-  .shortcuts a + a { border-left: 1px solid var(--color-line); }
+  .shortcuts {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(.55rem, 1.3vw, 1rem);
+    margin-bottom: clamp(1.6rem, 3.2vw, 2.6rem);
+  }
+  .shortcut {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas: "icon arrow" "label label" "detail detail";
+    grid-template-rows: auto auto 1fr;
+    column-gap: .35rem;
+    align-content: start;
+    padding: clamp(.7rem, 1.45vw, 1.15rem);
+    border: 1px solid color-mix(in srgb, var(--shortcut-accent) 32%, var(--color-line-strong));
+    border-radius: var(--radius-panel);
+    background:
+      radial-gradient(ellipse at 0% 0%, color-mix(in srgb, var(--shortcut-accent) 14%, transparent), transparent 80%),
+      var(--color-surface);
+    box-shadow: inset 0 1px 0 var(--edge-highlight);
+    transition: border-color 160ms ease;
+  }
+  .shortcut--guide { --shortcut-accent: var(--color-signal); }
+  .shortcut--tools { --shortcut-accent: var(--color-amber); }
+  .shortcut--atlas { --shortcut-accent: var(--color-topic-blue); }
+  .shortcut--books { --shortcut-accent: var(--color-accent); }
+  .shortcut:hover, .shortcut:focus-visible { border-color: var(--shortcut-accent); }
+  .shortcut:focus-visible { outline-color: var(--shortcut-accent); }
+  .shortcut-icon {
+    grid-area: icon;
+    display: grid;
+    place-items: center;
+    width: clamp(2.4rem, 4vw, 3rem);
+    aspect-ratio: 1;
+    border: 1px solid color-mix(in srgb, var(--shortcut-accent) 42%, var(--color-line));
+    border-radius: 11px 4px 11px 11px;
+    background: color-mix(in srgb, var(--shortcut-accent) 10%, var(--color-surface));
+    color: var(--shortcut-accent);
+  }
+  .shortcut-icon svg { width: 74%; height: auto; }
+  .icon-surface { fill: color-mix(in srgb, currentColor 12%, transparent); }
+  .shortcut-arrow {
+    grid-area: arrow;
+    align-self: center;
+    width: 1.25rem;
+    height: auto;
+    color: var(--shortcut-accent);
+    transition: transform 160ms ease;
+  }
+  .shortcut:hover .shortcut-arrow, .shortcut:focus-visible .shortcut-arrow { transform: translateX(3px); }
+  .shortcut-label {
+    grid-area: label;
+    margin-top: .65rem;
+    color: var(--color-bright);
+    font: 620 clamp(.95rem, 1.55vw, 1.1rem)/1.3 var(--font-display);
+  }
+  .shortcut-detail {
+    grid-area: detail;
+    margin-top: .24rem;
+    color: var(--color-muted);
+    font: 400 .82rem/1.4 var(--font-read);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .shortcut, .shortcut-arrow { transition: none; }
+    .shortcut:hover .shortcut-arrow, .shortcut:focus-visible .shortcut-arrow { transform: none; }
+  }
   @media (max-width: 780px) {
     .start-columns { grid-template-columns: 1fr; }
     h1 { margin-bottom: 1rem; }
@@ -80,8 +186,6 @@ const tools = [
     strong { font-size: 1rem; }
     small { font-size: .82rem; }
     .shortcuts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .shortcuts a { padding: .8rem .5rem; font-size: .83rem; }
-    .shortcuts a:nth-child(odd) { border-left: 0; }
-    .shortcuts a:nth-child(n+3) { border-top: 1px solid var(--color-line); }
+    .shortcut-label { margin-top: .5rem; }
   }
 </style>
