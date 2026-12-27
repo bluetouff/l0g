@@ -58,6 +58,8 @@ La fiche de **Post Office EasyID**, mise à jour le 17 décembre, déroule la ch
 <figcaption style="font-size:.82rem;line-height:1.45;margin-top:.55rem">Circuit simplifié pour un dossier admissible au contrôle numérique. Le contrôle final reste à la charge de l’employeur. Schéma l0g d’après le Home Office et le registre britannique.</figcaption>
 </figure>
 
+Le [guide de vérification d’un service d’identité numérique](/guides/verifier-un-service-d-identite-numerique/) reprend la fiche d’EasyID champ par champ et propose une grille pour examiner un autre service.
+
 ## Le registre révèle un point de concentration
 
 L’export intégral du registre britannique consulté le **25 décembre 2026** contient **67 services** et **48 noms distincts de fournisseurs**. **44 services**, portés par **38 noms de fournisseurs**, mentionnent le droit au travail parmi leurs usages certifiés. Les 67 lignes indiquent le même organisme d’évaluation de la conformité, **Kantara**. Le calcul dénombre les lignes de l’export, puis déduplique les libellés de fournisseurs après normalisation de la casse et des espaces en bordure. Le résultat porte sur les services inscrits à cette date. Les volumes contrôlés et les certificats délivrés hors du registre relèvent d’autres données. [S10](#source-S10)

@@ -60,6 +60,8 @@ The **Post Office EasyID** entry, updated on 17 December, makes the chain visibl
 <figcaption style="font-size:.82rem;line-height:1.45;margin-top:.55rem">Simplified route for an eligible digital check. The employer remains responsible for completing the check. l0g diagram based on the Home Office and the UK register.</figcaption>
 </figure>
 
+The [guide to checking a digital identity service](/en/guides/check-a-digital-identity-service/) annotates the EasyID entry and gives you a checklist for reviewing another service.
+
 ## The register reveals a point of concentration
 
 The full UK register export retrieved on **25 December 2026** contains **67 services** and **48 distinct provider names**. **44 services** from **38 named providers** list right to work among their certified uses. The same conformity assessment body, **Kantara**, appears on all 67 rows. The count takes one row per entry and deduplicates provider names after normalising case and trimming spaces. The count covers services listed on that date. Measuring check volumes or certification activity outside the register would take different data. [S10](#source-S10)
