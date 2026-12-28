@@ -20,6 +20,7 @@ const definitions = [
 
 export const fieldworkSocialCards = definitions.flatMap(([site, number, accent, fr, en]) =>
   [['fr', fr], ['en', en]].map(([language, [label, titleLines, subtitleLines, tags, alt]]) => {
+    if (typeof alt !== 'string' || !alt.trim()) throw new Error('Missing fieldwork image alt text: ' + language + '/' + site);
     const path = (language === 'fr' ? '/terrain/' : '/en/fieldwork/') + (site === 'index' ? '' : site + '/');
     const card = { site, language, number, accent, label, titleLines, subtitleLines, tags, alt, path };
     const hash = createHash('sha256').update(JSON.stringify([revision, card])).digest('hex').slice(0, 12);
