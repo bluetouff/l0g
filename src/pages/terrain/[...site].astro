@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getFieldworkSocial } from '../../config/fieldwork-social.mjs';
 import Fieldwork from '../../components/Fieldwork.astro';
 import { languageLinks, locations, names, questions, type LocationId } from '../../lib/fieldwork';
 
@@ -8,11 +9,14 @@ export function getStaticPaths() {
 }
 interface Props { site?: LocationId }
 const { site } = Astro.props;
+const social = getFieldworkSocial('fr', site);
 const title = site ? names[site] + ' · ' + questions.fr[site] : 'Les décisions publiques à l’épreuve du terrain';
 ---
 <BaseLayout
   title={title}
   seoTitle={title + ' | l0g'}
+  ogImage={social.image}
+  ogImageAlt={social.alt}
   description={site ? ({
     ozans: 'À Étrechet, suivez le raccordement envisagé par Google et les preuves à réunir pour établir un usage local de la chaleur des serveurs.',
     'plan-de-campagne': 'Simulez les contributions au réseau près de Marseille et comparez la règle française au dispositif américain de protection des usagers.',

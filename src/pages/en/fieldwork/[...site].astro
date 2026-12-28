@@ -1,5 +1,6 @@
 ---
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import { getFieldworkSocial } from '../../../config/fieldwork-social.mjs';
 import Fieldwork from '../../../components/Fieldwork.astro';
 import { languageLinks, locations, names, questions, type LocationId } from '../../../lib/fieldwork';
 
@@ -8,11 +9,14 @@ export function getStaticPaths() {
 }
 interface Props { site?: LocationId }
 const { site } = Astro.props;
+const social = getFieldworkSocial('en', site);
 const title = site ? names[site] + ' · ' + questions.en[site] : 'Public policy in practice';
 ---
 <EnglishGuidesLayout
   title={title}
   seoTitle={title + ' | l0g'}
+  ogImage={social.image}
+  ogImageAlt={social.alt}
   description={site ? ({
     ozans: 'Follow the Google campus proposal in France from planned grid capacity to the evidence needed to confirm local use of waste heat.',
     'plan-de-campagne': 'Model the effect of unused grid capacity near Marseille and compare French connection charges with US protections for electricity customers.',
