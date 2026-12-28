@@ -48,7 +48,7 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
   </nav>
 
   <header class="fw-head">
-    <p class="fw-label">{site ? places[site] : t('L’épreuve du terrain', 'Public policy in practice')} · {t('Relevé du 27 déc. 2026', '27 Dec 2026 snapshot')}</p>
+    <p class="fw-label">{site ? places[site] : t('L’épreuve du terrain', 'Public policy in practice')} · {site === 'ozans' ? t('Relevé du 28 déc. 2026', '28 Dec 2026 snapshot') : t('Relevé du 27 déc. 2026', '27 Dec 2026 snapshot')}</p>
     <h1>{site ? <>{names[site]} · <em>{q[site]}</em></> : <>{t('Une décision publique', 'Public decisions')} <em>{t('à l’épreuve du terrain', 'on the ground')}</em></>}</h1>
     <p>{site ? context[site] : t('Partez d’une proposition, d’une loi ou d’un contrat. Sur chaque site, une pièce précise permettrait de faire avancer l’enquête.', 'Start with a proposal, a law or a contract. Each field report identifies the next record that could answer an open question.')}</p>
   </header>
@@ -95,8 +95,13 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
           </g>
         </svg>
         <div class="fw-key"><span>{t('Récupération prévue', 'Planned recovery')}</span><span>{t('Accord recherché', 'Agreement needed')}</span><span>{t('Usage possible', 'Possible use')}</span></div>
-        <p>{t('Google et RTE évoquent des serres et le séchage de produits agricoles. Le 6 novembre 2026, l0g n’avait trouvé aucun volume contractualisé dans les pièces examinées. La question à poser au prochain relevé porte sur le nom du client et la quantité qu’il s’engagerait à prendre.', 'Google and RTE discuss greenhouses and crop drying. The November 6, 2026 investigation found no contracted volume in the records reviewed. The next check is for a named buyer and a commitment to take a specific amount of heat.')}</p>
+        <p>{t('Google et RTE évoquent des serres et le séchage de produits agricoles. Le 6 novembre 2026, l0g n’avait trouvé aucun volume contractualisé dans les pièces examinées.', 'Google and RTE discuss greenhouses and crop drying. The November 6, 2026 investigation found no contracted volume in the records reviewed.')}</p>
         <div class="fw-docs"><a href={oz+'#page=92'}>{t('Dossier Google et RTE', 'Google and RTE filing')} · p. 92 ↗</a><a href={article('ozans')}>{t('Enquête l0g du 6 novembre', 'November 6 investigation')} →</a></div>
+        <h3>{t('17 décembre 2026 · Qui financerait le trajet jusqu’au preneur ?', '17 December 2026 · Who would fund delivery to the heat user?')}</h3>
+        <p>{t('La fiche thématique publiée le 17 décembre précise que Google a sollicité Engie pour évaluer la faisabilité technique et économique des usages locaux. L’étude reste inachevée à la date du document. Elle dépend des besoins du territoire et des décisions de Châteauroux Métropole.', 'The factsheet published on 17 December says Google has asked Engie to assess the technical and economic feasibility of local heat uses. The study was unfinished as of the document date. It depends on local demand and decisions by Châteauroux Métropole.')}</p>
+        <p>{t('Si un projet se confirme et qu’une convention est conclue avec un preneur, Google financerait en principe la récupération et l’export de chaleur à l’intérieur du campus, jusqu’au point de livraison en limite de site. Au-delà, le raccordement, le transport et l’éventuel relèvement de température par pompe à chaleur seraient en principe à la charge des preneurs ou des opérateurs. Google reste ouvert à un accompagnement des infrastructures extérieures.', 'If a project is confirmed and an agreement is signed with a heat user, Google would in principle fund heat recovery and export equipment inside the campus up to the delivery point at its boundary. Beyond that point, connection, transport and any heat-pump temperature lift would in principle fall to users or operators. Google remains open to supporting external infrastructure.')}</p>
+        <p>{t('Ce partage envisagé doit encore se traduire en conventions. La fiche ne confirme ni preneur engagé, ni volume contracté, ni livraison effective.', 'This proposed allocation still needs to be formalised in agreements. The factsheet confirms neither a committed heat user nor a contracted volume or actual delivery.')}</p>
+        <div class="fw-docs"><a href="https://www.concertation-centrededonnees-ozans.fr/api/documents/1300/download#page=1">{t('Fiche chaleur fatale du 17 décembre', '17 December waste heat factsheet')} · pp. 1–3 ↗</a></div>
       </div>
       <div class="fw-route">
         <p class="fw-label">PolRadar.fr · {t('Proposition', 'Proposal')} · v1</p>
@@ -122,7 +127,7 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
       <section class="fw-route">
         <h2>{t('Trois pièces décisives', 'Three records to look for')}</h2>
         <details open><summary>{t('Chaleur · convention et livraisons', 'Heat supply and deliveries')}</summary>
-          <p>{t('Identifier le preneur, la puissance thermique et le calendrier. Puis comparer le volume contracté aux relevés datés du compteur de livraison.', 'Identify the buyer, thermal capacity and schedule. Compare the contracted volume with dated meter readings at the delivery point.')}</p></details>
+          <p>{t('Identifier le preneur, la puissance thermique, les volumes, le calendrier et le financement des ouvrages hors campus. Puis comparer le volume contracté aux relevés datés du compteur de livraison.', 'Identify the buyer, thermal capacity, volumes, schedule and funding for off-site infrastructure. Compare the contracted volume with dated meter readings at the delivery point.')}</p></details>
         <details><summary>{t('Financement · coût par ouvrage', 'Funding by asset')}</summary>
           <p>{t('Selon le dossier, Google financerait 70 % des postes publics et des premières liaisons et 100 % des secondes liaisons. Une ventilation des coûts permettrait de calculer sa part totale.', 'The filing assigns Google 70% of the public substations and primary connections, and 100% of the backup lines. A cost breakdown is needed to calculate its overall share.')}</p>
           <a href={oz+'#page=117'}>Google / RTE · pp. 116–117 ↗</a></details>
