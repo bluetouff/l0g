@@ -69,6 +69,9 @@ for (const key of requiredSignals) {
   if (item.sourceStatus === 'fallback' && (!item.fallbackUsed || !item.fallbackReason)) {
     throw new Error(`Signal ${key}: un repli doit exposer fallbackUsed et fallbackReason.`);
   }
+  if (key === 'yen' && item.fallbackUsed && item.backtestUsable !== false) {
+    throw new Error('Un score yen conservé ne peut pas constituer une nouvelle observation.');
+  }
 }
 
 if (!['ok', 'degraded', 'failed'].includes(risk.status)) {

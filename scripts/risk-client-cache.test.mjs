@@ -2,9 +2,65 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 import vm from 'node:vm';
-import { isRiskSignalUnavailable } from '../src/config/risk-signals.ts';
+import { isRiskSignalUnavailable, retainedYen } from '../src/config/risk-signals.ts';
 
 const code = await readFile(new URL('../src/scripts/risk.js', import.meta.url), 'utf8');
+
+test('Yen: only a bounded, labelled, verified reading survives a delay; no renewed deadline', async (t) => {
+  const start = Date.parse('2026-12-28T15:16:56Z');
+  let now;
+  t.mock.method(Date, 'now', () => now);
+  const held = {
+    key: 'yen', value: 10, scale: 100, level: 'Faible', tone: 'calm', sourceStatus: 'fallback',
+    fallbackUsed: true, fallbackLayer: 'aggregator', qualityStatus: 'degraded', timelinessStatus: 'fresh',
+    sourceCheckedAt: '2026-12-28T15:16:56Z', sourcePublishedAt: '2026-12-28T13:15:39Z',
+    observedAt: '2026-12-24T00:00:00Z', validUntil: '2026-12-29T03:16:56Z',
+  };
+  for (const lang of ['fr', 'en']) {
+    now = start + 3 * 3600_000;
+    const fields = Object.fromEntries(['value', 'level', 'status', 'fill'].map(name => [name, { style: {} }]));
+    const tile = { dataset: {}, querySelector: key => fields[key.slice(6, -1)] };
+    const document = { readyState: 'complete', documentElement: { lang }, addEventListener() {},
+      getElementById: () => null, querySelector: selector => selector.includes('yen') ? tile : null };
+    const timers = new Map();
+    let response = held;
+    vm.runInNewContext(code, { document, Date, fetch: async () => ({ ok: true, json: async () => (
+      { indices: [response, { key: 'debt', value: 50 }] }
+    ) }), window: { setTimeout: fn => fn(), setInterval: (fn, ms) => timers.set(ms, fn) } });
+    const flush = () => new Promise(resolve => setImmediate(resolve));
+    await flush();
+    assert.equal(retainedYen(held), true);
+    assert.equal(isRiskSignalUnavailable(held), true, 'not available for comparison');
+    assert.equal(fields.value.textContent, 10);
+    assert.equal(fields.level.textContent, lang === 'fr' ? 'En attente' : 'Update pending');
+    assert.match(fields.status.textContent, lang === 'fr' ? /Dernier score vérifié/ : /Last verified score/);
+    assert.match(fields.status.textContent, /28\/12.*14:15/);
+    assert.equal(tile.dataset.degraded, 'true');
+    for (const bad of [{ value: null }, { value: 101 }, { value: '10' }, { validUntil: null },
+      { sourceCheckedAt: null }, { observedAt: 'bad' }, { fallbackLayer: 'site-build' },
+      { timelinessStatus: 'stale' }, { validUntil: '2026-12-29T03:16:57Z' }]) {
+      response = { ...held, ...bad };
+      timers.get(900_000)();
+      await flush();
+      assert.equal(retainedYen(response), false);
+      assert.equal(fields.value.textContent, '—');
+    }
+    response = { ...held, value: 0 };
+    timers.get(900_000)();
+    await flush();
+    assert.equal(fields.value.textContent, 0);
+    now = Date.parse(held.validUntil);
+    timers.get(60_000)();
+    assert.equal(fields.value.textContent, '—');
+    assert.equal(retainedYen(held), false);
+    response = { ...held, value: 12, sourceStatus: 'ok', qualityStatus: 'nominal', fallbackLayer: null,
+      validUntil: null, fallbackUsed: false };
+    timers.get(900_000)();
+    await flush();
+    assert.equal(fields.value.textContent, 12);
+    assert.equal(tile.dataset.degraded, 'false');
+  }
+});
 
 test('cached debt remains labelled, expires in an open tab and recovers through static polling', async () => {
   let now = Date.parse('2026-10-10T18:00:00Z');

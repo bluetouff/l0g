@@ -8,7 +8,7 @@ import ObserverHeading from '../components/ObserverHeading.astro';
 import RiskBand from '../components/RiskBand.astro';
 import RiskProvenance from '../components/RiskProvenance.astro';
 import SectionSignature from '../components/SectionSignature.astro';
-import { isRiskSignalUnavailable, riskSignalMeta } from '../config/risk-signals.ts';
+import { isRiskSignalUnavailable, retainedYen, riskSignalMeta } from '../config/risk-signals.ts';
 
 interface Props { english?: boolean; }
 const { english = false } = Astro.props;
@@ -268,11 +268,13 @@ const channels = [
             {node.signals.map((key) => {
               const signal = byKey.get(key);
               if (!signal) return null;
-              const unavailable = isRiskSignalUnavailable(signal);
+              const retained = retainedYen(signal);
+              const unavailable = isRiskSignalUnavailable(signal) && !retained;
               return (
                 <div class="node-signal">
                   <div>
                     <span>{english ? names[key]?.shortName : riskSignalMeta[key].identity.shortName}</span>
+                    {retained && <small>{t('Dernier score vérifié', 'Last verified score')}</small>}
                     <strong>
                       {english ? (unavailable ? 'UNAVAILABLE' : signal.value ?? 'n/a') : unavailable ? 'INDISPONIBLE' : signal.value ?? '—'}
                       {!unavailable && <small>/{signal.scale ?? 100}</small>}

@@ -7,6 +7,15 @@ Il remplace les copies historiques installées manuellement dans
 
 ## Contrat best effort
 
+Pour le yen, un retard identifié d'une seule source (BCE, CFTC ou FRED)
+ou une interruption temporaire de lecture de YCT peut laisser visible le dernier
+score nominal. `validUntil` reste fixé à douze heures après `sourceCheckedAt`,
+jamais après la dernière tentative de l'agrégateur. L'affichage indique
+« En attente » et la publication originale. Les API restent en repli dégradé,
+le contrôle de production signale l'incident et le point est exclu des
+comparaisons et des backtests. Une anomalie d'intégrité, une décision BoJ
+non confirmée ou une échéance dépassée suspend cet affichage.
+
 Debt Risk Radar méthode `2.0` publie `methodologyId`, `methodologyVersion`,
 `validUntil` et la révision `source_sha` du snapshot. L'agrégateur refuse une
 couverture inférieure à 31/31 ou une publication expirée. Une tolérance de

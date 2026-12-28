@@ -8,7 +8,7 @@ import { ACCENT_HEX } from '../../../config/topics.ts';
 import { subjectMonitoring } from '../../../config/subjects-en.ts';
 import { subjectPages } from '../../../lib/subject-pages-en.ts';
 import { signalNamesEn } from '../../../lib/signal-series-en.ts';
-import { isRiskSignalUnavailable, riskSignalMeta, type RiskSignalKey } from '../../../config/risk-signals.ts';
+import { isRiskSignalUnavailable, retainedYen, riskSignalMeta, type RiskSignalKey } from '../../../config/risk-signals.ts';
 import { readingTime } from '../../../lib/reading-time.ts';
 import { serializeInlineScriptData } from '../../../lib/security.ts';
 
@@ -196,11 +196,13 @@ const topicJsonLd = {
       </p>
       <div class="related-signal-grid">
         {relatedSignals.map((signal) => {
-          const unavailable = isRiskSignalUnavailable(signal) || signal.value == null;
+          const retained = retainedYen(signal);
+          const unavailable = (isRiskSignalUnavailable(signal) && !retained) || signal.value == null;
           return (
           <article class="related-signal instrument-plate" style={`--plate-accent:${topicAccent}`}>
             <div>
               <span>{signalNamesEn[signal.key].shortName}</span>
+              {retained && <small>Last verified score</small>}
               <strong>
                 {unavailable ? 'Unavailable' : signal.value}
                 {!unavailable && <small>/{signal.scale ?? 100}</small>}

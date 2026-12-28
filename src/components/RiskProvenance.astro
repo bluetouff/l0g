@@ -1,7 +1,7 @@
 ---
 import { calculationsEn, englishFallback, englishDashboard, englishLevel, englishWarning } from '../lib/dashboard-en.ts';
 import { signalNamesEn } from '../lib/signal-series-en.ts';
-import { isRiskSignalUnavailable, riskSignalMeta } from '../config/risk-signals.ts';
+import { isRiskSignalUnavailable, retainedYen, riskSignalMeta } from '../config/risk-signals.ts';
 
 interface RiskSignal {
   key: string;
@@ -36,7 +36,8 @@ const level = english ? englishLevel(signal.level ?? null) : signal.level;
 const meta = riskSignalMeta[signal.key];
 const calculation = english ? calculationsEn[signal.key] : meta?.calculation;
 const sourceDate = signal.sourceUpdatedAt ?? signal.sourcePublishedAt ?? null;
-const unavailable = isRiskSignalUnavailable(signal);
+const retained = retainedYen(signal);
+const unavailable = isRiskSignalUnavailable(signal) && !retained;
 
 function formatDate(value?: string | null) {
   if (!value) return t('non publiée', 'unpublished');
@@ -81,11 +82,13 @@ const quality =
 
 const citation = english ? [
   identity?.name ?? meta?.label ?? signal.key,
+  retained ? 'last verified reading, update pending' : null,
   unavailable || signal.value == null ? 'reading unavailable' : `${signal.value}/${signal.scale ?? 100}`,
   !unavailable && level ? `risk level ${level}` : null,
   `source date ${formatDate(sourceDate)}`, meta?.source, 'via l0g.fr',
 ].filter(Boolean).join(' · ') : [
   meta?.identity?.citationName ?? meta?.label ?? signal.key,
+  retained ? 'dernier score vérifié, actualisation en attente' : null,
   unavailable ? 'signal indisponible' : `${signal.value ?? 'valeur indisponible'}/${signal.scale ?? 100}`,
   !unavailable && signal.level ? `niveau ${signal.level}` : null,
   `donnée source ${formatDate(sourceDate)}`,
@@ -129,7 +132,7 @@ const citation = english ? [
           <dd>{energyDates.map(line => <span class="energy-date">{line}</span>)}</dd>
         </div>
       )}
-      {unavailable && signal.key !== 'energie' && signal.fallbackReason && (
+      {(unavailable || retained) && signal.key !== 'energie' && signal.fallbackReason && (
         <div>
           <dt>Cause</dt>
           <dd>{english ? englishFallback(signal.fallbackReason) : signal.fallbackReason}</dd>

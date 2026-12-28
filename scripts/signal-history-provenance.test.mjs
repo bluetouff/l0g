@@ -219,6 +219,10 @@ test('la valeur native courante reste distincte de la normalisation 0-100', asyn
       fallbackUsed: false,
       sourceUpdatedAt: '2026-08-03T04:03:17Z',
       observedAt: '2026-08-01T00:00:00Z',
+    }, {
+      key: 'yen', value: 10, scale: 100, sourceStatus: 'fallback', fallbackUsed: true,
+      qualityStatus: 'degraded', sourceUpdatedAt: '2026-08-02T18:00:00Z',
+      observedAt: '2026-07-31T00:00:00Z',
     }],
   }));
 
@@ -233,6 +237,9 @@ test('la valeur native courante reste distincte de la normalisation 0-100', asyn
     assert.equal(current?.rawValue, 0.04);
     assert.equal(current?.observedAt, '2026-08-01T00:00:00.000Z');
     assert.equal(current?.backtestUsable, true);
+    const yen = buildSignalHistorySurface().observations.find(row => row.instrument === 'yen');
+    assert.equal(yen?.value, 10);
+    assert.equal(yen?.backtestUsable, false);
   } finally {
     process.chdir(previousCwd);
     await rm(temporary, { force: true, recursive: true });

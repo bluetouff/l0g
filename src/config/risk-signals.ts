@@ -13,6 +13,12 @@ export type RiskSignalKey = (typeof SIGNAL_KEYS)[number];
 
 export interface RiskSignalHealth {
   key?: string;
+  value?: number | null;
+  scale?: number | null;
+  fallbackUsed?: boolean;
+  sourcePublishedAt?: string | null;
+  sourceCheckedAt?: string | null;
+  observedAt?: string | null;
   methodologyVersion?: string | null;
   validUntil?: string | null;
   qualityStatus?: string | null;
@@ -34,6 +40,22 @@ export function isRiskSignalUnavailable(signal?: RiskSignalHealth | null) {
     || signal.fallbackLayer === 'aggregator'
     || signal.timelinessStatus === 'stale'
   ));
+}
+
+// Display only. A retained reading is still unavailable for comparisons.
+// The standalone, CSP-safe risk.js client follows the same contract.
+export function retainedYen(signal?: RiskSignalHealth | null) {
+  if (!signal || signal.key !== 'yen') return false;
+  const checked = Date.parse(signal.sourceCheckedAt || '');
+  const published = Date.parse(signal.sourcePublishedAt || '');
+  const until = Date.parse(signal.validUntil || '');
+  const now = Date.now();
+  return signal.sourceStatus === 'fallback' && signal.fallbackLayer === 'aggregator'
+    && signal.qualityStatus === 'degraded' && signal.fallbackUsed === true
+    && signal.timelinessStatus === 'fresh' && signal.scale === 100
+    && typeof signal.value === 'number' && Number.isInteger(signal.value) && signal.value >= 0 && signal.value <= 100
+    && Date.parse(signal.observedAt || '') <= published && published <= checked
+    && checked <= now && now < until && until <= checked + 12 * 3600_000;
 }
 
 export interface RiskSignalIdentity {

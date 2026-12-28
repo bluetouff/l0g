@@ -16,12 +16,16 @@ export function englishLevel(value: string | null) {
 }
 
 export function englishFallback(text: string | null) {
+  const delay = /^Actualisation (BCE|CFTC Legacy|CFTC TFF|FRED|YCT) en attente\.$/.exec(text || '');
+  if (delay) return `${delay[1] === 'BCE' ? 'ECB' : delay[1]} update pending.`;
   return text === 'Brent et WTI utilisent le spot quotidien EIA officiel différé.'
     ? 'Brent and WTI use the EIA’s official daily spot prices, published with a delay.'
     : text;
 }
 
 export function englishWarning(text: string) {
+  const translated = englishFallback(text);
+  if (translated && translated !== text) return translated;
   if (text === 'Brent/WTI : source EIA quotidienne officielle, publication différée.') {
     return 'The EIA publishes official daily Brent and WTI prices with a delay.';
   }

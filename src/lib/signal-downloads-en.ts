@@ -3,6 +3,7 @@ import { englishFallback, englishLevel } from './dashboard-en.ts';
 import { englishSeries, signalNamesEn } from './signal-series-en.ts';
 
 const notes = new Map([
+  ['Dernier score yen conservé : aucune nouvelle observation validée.', 'Last verified yen score retained. No new reading was validated.'],
   ['Point sans provenance méthodologique vérifiable pour cette observation ; il reste explicitement non versionné.', 'The methodology could not be verified for this observation. Its version remains unspecified.'],
   ['Date de publication de la source amont non exposée par le snapshot historique.', 'The archived snapshot omits the original publication date.'],
   ['Point issu du journal opérationnel append-only serveur, non attesté individuellement par la CI.', 'This entry comes from the append-only server log and has no individual CI attestation.'],

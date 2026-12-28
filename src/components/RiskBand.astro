@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import riskScriptUrl from '../scripts/risk.js?url';
-import { isRiskSignalExpired, isRiskSignalUnavailable } from '../config/risk-signals.ts';
+import { isRiskSignalExpired, isRiskSignalUnavailable, retainedYen } from '../config/risk-signals.ts';
 
 import { dashboardLevels, englishDashboard, englishLevel } from '../lib/dashboard-en.ts';
 
@@ -95,6 +95,9 @@ function formatDate(value?: string | null, withTime = false) {
 }
 
 function statusText(signal: RiskSignal) {
+  if (retainedYen(signal)) {
+    return t('Dernier score vérifié · ', 'Last verified score · ') + formatDate(signal.sourcePublishedAt, true);
+  }
   const sourceDate = formatDate(signal.sourceUpdatedAt || signal.sourcePublishedAt, true);
   const brentDate = signal.componentDates?.brent;
   const wtiDate = signal.componentDates?.wti;
@@ -175,9 +178,11 @@ const items = [
   { key: 'debt', label: t('Dette US', 'US debt'), href: 'https://debt.l0g.fr' },
 ].map((item) => {
   const signal = signals.get(item.key);
-  const unavailable = signal?.value == null || isRiskSignalUnavailable(signal);
+  const retained = retainedYen(signal);
+  const unavailable = signal?.value == null || (isRiskSignalUnavailable(signal) && !retained);
   return {
     ...item,
+    retained,
     href: english ? englishDashboard(item.href) : item.href,
     signal,
     unavailable,
@@ -223,6 +228,7 @@ const aggregateStatus = aggregateDate
         <article
           class="risk-tile card group"
           data-risk={it.key}
+          data-retained-until={it.retained ? it.signal?.validUntil : undefined}
           data-degraded={isDegraded(it.signal) ? 'true' : 'false'}
         >
           <a
@@ -249,7 +255,7 @@ const aggregateStatus = aggregateDate
                 data-level
                 style={`color:${it.color}`}
               >
-                {english ? (it.unavailable ? 'UNAVAILABLE' : englishLevel(it.signal?.level ?? null)) : it.unavailable ? 'INDISPONIBLE' : it.signal?.level ?? ''}
+                {it.retained ? t('En attente', 'Update pending') : english ? (it.unavailable ? 'UNAVAILABLE' : englishLevel(it.signal?.level ?? null)) : it.unavailable ? 'INDISPONIBLE' : it.signal?.level ?? ''}
               </span>
             </div>
             <div class="risk-track mt-3">

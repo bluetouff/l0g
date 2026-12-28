@@ -593,23 +593,49 @@ def _parse_date(value):
     return datetime.date(int(year), int(month), int(day))
 
 
+class YenDelay(ValueError):
+    """Temporary upstream delay, never a new observation."""
+
+
 def idx_yct(src, attempt_at):
-    data = fetch_json(src["url"])
-    status = fetch_json(src["status_url"])
+    try:
+        data = fetch_json(src["url"])
+        status = fetch_json(src["status_url"])
+    except urllib.error.HTTPError as error:
+        if error.code not in (429, 500, 502, 503, 504):
+            raise
+        raise YenDelay("yct") from error
+    except (TimeoutError, ConnectionError) as error:
+        raise YenDelay("yct") from error
     checked_at = iso_z(status.get("checked_at"))
-    if status.get("status") != "ok" or not checked_at:
-        raise ValueError("statut yct absent ou non nominal")
+    published = source_date(data)
+    if not published or published != iso_z(status.get("last_successful_publication_at")):
+        raise ValueError("publication yct incohérente")
     attempt_time = parse_iso(attempt_at)
     checked_time = parse_iso(checked_at)
-    if attempt_time and checked_time and checked_time - attempt_time > datetime.timedelta(minutes=5):
-        raise ValueError("horloge yct située dans le futur")
+    if (not attempt_time or not checked_time or checked_time < parse_iso(published)
+            or checked_time - attempt_time > datetime.timedelta(minutes=5)):
+        raise ValueError("horloge yct incohérente")
     source_statuses = status.get("sources") or {}
-    for required in ("cot", "tff", "fed", "fx", "boj"):
-        if (source_statuses.get(required) or {}).get("status") not in {
-            "fresh",
-            "verified-config",
-        }:
-            raise ValueError(f"source yct non nominale: {required}")
+    expected = {"cot": "fresh", "tff": "fresh", "fed": "fresh", "fx": "fresh", "boj": "verified-config"}
+    failed = {k for k, state in expected.items() if (source_statuses.get(k) or {}).get("status") != state}
+    if failed or status.get("status") != "ok":
+        if (status.get("status") == "degraded" and status.get("error_code") == "required-source-failed"
+                and len(failed) == 1 and "boj" not in failed):
+            key = next(iter(failed))
+            meta = source_statuses.get(key) or {}
+            delays = {"fx": "fx-stale", "fed": "fred-stale", "cot": "position-stale", "tff": "position-stale"}
+            if meta.get("status") == "failed" and meta.get("error_code") in {
+                delays[key], "network", "deadline", "http-429", "http-500", "http-502", "http-503", "http-504"
+            }:
+                raise YenDelay(key)
+        raise ValueError("statut yct absent ou non nominal")
+    for key in ("cot", "tff", "fx"):
+        latest = data[key][-1]["d"]
+        if not latest or latest != source_statuses[key].get("data_as_of") or latest != data["data_as_of"].get(key):
+            raise ValueError("série yct désynchronisée")
+    if data["cot"][-1]["d"] != data["tff"][-1]["d"]:
+        raise ValueError("relevés CFTC désynchronisés")
     by_date = {}
     for row in data.get("cot") or []:
         date = row.get("d")
@@ -631,20 +657,17 @@ def idx_yct(src, attempt_at):
 
     rates = data.get("rates") or {}
     fed, boj = rates.get("fed"), rates.get("boj")
-    compress = clamp((5.25 - (fed - boj)) / 5.25 * 100.0) if fed is not None and boj is not None else 0.0
+    if not all(type(v) in (float, int) and math.isfinite(v) for v in (fed, boj, latest_net)):
+        raise ValueError("donnée yct absente ou invalide")
+    compress = clamp((5.25 - (fed - boj)) / 5.25 * 100.0)
 
-    fx = data.get("fx") or data.get("fxSeries") or []
-    appreciation = 0.0
-    if len(fx) >= 2 and fx[-1].get("v") and fx[-1].get("d"):
-        last_value, last_date = fx[-1]["v"], _parse_date(fx[-1]["d"])
-        target = last_date - datetime.timedelta(days=28)
-        previous_value = fx[0]["v"]
-        for point in fx:
-            if point.get("d") and _parse_date(point["d"]) <= target and point.get("v"):
-                previous_value = point["v"]
-        if previous_value:
-            appreciation = clamp(-(last_value / previous_value - 1.0) * 100.0 * 22.0)
-
+    fx = data["fx"]
+    last_value, last_date = fx[-1]["v"], _parse_date(fx[-1]["d"])
+    target = last_date - datetime.timedelta(days=28)
+    previous_value = next((p["v"] for p in reversed(fx) if _parse_date(p["d"]) <= target), None)
+    if not all(type(v) in (float, int) and math.isfinite(v) and v > 0 for v in (last_value, previous_value)):
+        raise ValueError("référence BCE absente ou invalide")
+    appreciation = clamp(-(last_value / previous_value - 1.0) * 100.0 * 22.0)
     risk = round(crowd * 0.45 + appreciation * 0.35 + compress * 0.20)
     level = "Faible" if risk < 30 else "Modéré" if risk < 55 else "Élevé" if risk < 78 else "Critique"
     tone = "calm" if risk < 30 else "moderate" if risk < 55 else "elevated" if risk < 78 else "crisis"
@@ -652,7 +675,7 @@ def idx_yct(src, attempt_at):
         {"key": "yen", "value": risk, "scale": 100, "level": level, "tone": tone},
         "yen",
         attempt_at,
-        source_date(data),
+        published,
         src["url"],
         checked_at,
     )
@@ -738,7 +761,7 @@ BUILDERS = {
 }
 
 
-def fallback_item(previous, key, attempt_at, reason):
+def fallback_item(previous, key, attempt_at, reason, *, yen_delay=False):
     if not previous:
         return None
     item = dict(previous)
@@ -756,6 +779,21 @@ def fallback_item(previous, key, attempt_at, reason):
     # date publiée par le producteur, la fraîcheur doit rester inconnue.
     source_time = parse_iso(item.get("sourceUpdatedAt"))
     attempt_time = parse_iso(attempt_at)
+    if key == "yen":
+        # A failed poll never renews the last successful producer check.
+        item.pop("validUntil", None)
+        item["backtestUsable"] = False
+        checked = parse_iso(item.get("sourceCheckedAt"))
+        success = parse_iso(item.get("lastSuccessAt"))
+        if (yen_delay and checked and source_time and success and attempt_time
+                and source_time == parse_iso(item.get("sourcePublishedAt"))
+                and source_time <= checked <= success <= attempt_time
+                and (previous.get("sourceStatus") == "ok" and previous.get("qualityStatus") == "nominal"
+                     or previous.get("sourceStatus") == "fallback" and previous.get("validUntil"))
+                and type(item.get("value")) is int and 0 <= item["value"] <= 100
+                and item.get("scale") == 100 and item.get("observedAt")):
+            source_time = checked
+            item["validUntil"] = iso_z(checked + datetime.timedelta(seconds=STALE_AFTER[key][0]))
     age = max(0, round((attempt_time - source_time).total_seconds())) if source_time and attempt_time else None
     item["ageSeconds"] = age
     item["timelinessStatus"] = (
@@ -776,7 +814,12 @@ def collect_indices(previous, sources=SOURCES, builders=BUILDERS, attempt_at=Non
             indices.append(public_signal(builders[src["type"]](src, attempt_at)))
         except Exception as error:
             reason = safe_error(error)
-            fallback = fallback_item(previous.get(src["key"]), src["key"], attempt_at, reason)
+            delay = isinstance(error, YenDelay)
+            if delay:
+                provider = {"fx": "BCE", "cot": "CFTC Legacy", "tff": "CFTC TFF",
+                            "fed": "FRED", "yct": "YCT"}[error.args[0]]
+                reason = f"Actualisation {provider} en attente."
+            fallback = fallback_item(previous.get(src["key"]), src["key"], attempt_at, reason, yen_delay=delay)
             if fallback:
                 indices.append(fallback)
             else:
