@@ -86,14 +86,14 @@ for (const invariant of [
     fail(`Installateur Node.js MCP incomplet : ${invariant}`);
   }
 }
-if (!honoVersions.length || honoVersions.some((version) => !atLeast(version, '2.1.3'))) {
-  fail(`@hono/node-server vulnérable ou absent dans le lockfile MCP, minimum 2.1.3 pour GHSA-rmxm-3fg6-px4f (${honoVersions.join(', ') || 'absent'})`);
+if (!honoVersions.length || honoVersions.some((version) => !atLeast(version, '2.1.6'))) {
+  fail(`@hono/node-server vulnérable ou absent dans le lockfile MCP, minimum 2.1.6 (${honoVersions.join(', ') || 'absent'})`);
 }
 if (mcpPackage.overrides?.['@hono/node-server'] !== honoVersions[0]) {
   fail(`override @hono/node-server non aligné sur le lockfile MCP (${mcpPackage.overrides?.['@hono/node-server'] || 'absent'} / ${honoVersions[0] || 'absent'})`);
 }
-if (!honoFrameworkVersions.length || honoFrameworkVersions.some((version) => !atLeast(version, '4.13.5'))) {
-  fail(`Hono doit rester corrigé dans tous les lockfiles, minimum 4.13.5 pour GHSA-gqvv-2mrq-wpjv, GHSA-g6gw-c38x-mqfc et GHSA-crvj-82cr-hjcx (${honoFrameworkVersions.join(', ') || 'absent'})`);
+if (!honoFrameworkVersions.length || honoFrameworkVersions.some((version) => !atLeast(version, '4.13.28'))) {
+  fail(`Hono doit rester corrigé dans tous les lockfiles, minimum 4.13.28 (${honoFrameworkVersions.join(', ') || 'absent'})`);
 }
 if (!fastUriVersions.length || fastUriVersions.some((version) => !atLeast(version, '3.1.9'))) {
   fail(`fast-uri doit rester corrigé dans tous les lockfiles, minimum 3.1.9 pour les failles de schéma, d’hôte, de chemin relatif et de suffixe (${fastUriVersions.join(', ') || 'absent'})`);
