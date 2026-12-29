@@ -4,8 +4,9 @@ seoTitle: "Strategy’s STRC buybacks and bitcoin dilution at MSTR | l0g"
 ogTitle: "Strategy buys more bitcoin, less per share"
 description: "Strategy raised $319.7 million in a week and spent $292.7 million buying back preferred stock. How did its common shareholders fare?"
 pubDate: "2026-12-14T10:24:00+01:00"
+updatedDate: "2026-12-29T14:17:00+01:00"
 sourceArticle: "strategy-bitcoin-rachats-strc"
-sourceUpdatedDate: "2026-12-14T10:24:00+01:00"
+sourceUpdatedDate: "2026-12-29T14:17:00+01:00"
 tags: ["Strategy", "Bitcoin", "MSTR", "STRC", "Markets", "Dilution"]
 draft: false
 ogImage: "/illustrations/news/strategy-strc-bitcoin-2026-12-14.jpg"
@@ -13,7 +14,7 @@ ogLayout: "immersive"
 quickTake:
   fact: "In the week to December 6, Strategy used 91.6% of the net proceeds from selling common shares to buy back STRC preferred stock."
   importance: "Existing holders now share the bitcoin hoard with more investors. In exchange, fewer shares have first claim on dividends."
-  uncertainty: "The 12% annual rate applies to December. Future dividend savings depend on rates and how many shares stay out of circulation."
+  uncertainty: "The 12% annual rate applies to December and January record dates. Future dividend savings depend on rates and how many shares stay out of circulation."
 ---
 
 On December 7, Strategy announced it had bought another 500 bitcoin. An investor who held the same number of shares all week might reasonably expect each one to represent a little more bitcoin. By Strategy’s own measure, each share ended the week with **about 1,639 fewer satoshis**, the smallest units of bitcoin. [S01](#source-S01) [S02](#source-S02) [S13](#source-S13) [S15](#source-S15)
@@ -59,6 +60,13 @@ Where did the rest go? Mostly to people selling a different kind of share in the
 <h2 id="strategy-update-2026-12-14" style="margin-top:0">December 14, 2026: Strategy raises its buyback cap</h2>
 <p>From December 7 to 13, Strategy raised <strong>$364.9 million net</strong> selling MSTR common shares. It used $307.2 million to buy back 3.34 million STRC shares, up from $292.7 million the previous week. Buybacks took a smaller share of the proceeds, though: <strong>84.2%, down from 91.6%</strong>. Of the rest, $23.8 million bought 500 bitcoin, the same number as the previous week, and $33.9 million went to cash.</p>
 <p>The board raised the cumulative buyback cap for preferred securities from $4 billion to $5 billion. Past buybacks count toward that cap, leaving $1.29 billion available under the program as of December 13. <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm">Strategy’s December 14, 2026 Form 8-K</a>.</p>
+</aside>
+
+<aside aria-labelledby="strategy-update-2026-12-29" style="border:1px solid var(--color-line-strong);border-inline-start:3px solid var(--color-signal);border-radius:8px;padding:1rem 1.15rem;margin:1.75rem 0">
+<h2 id="strategy-update-2026-12-29" style="margin-top:0">29 December 2026: $300 million raised, no bitcoin bought in the last week</h2>
+<p>From December 7 to 27, Strategy reported sales of 21,352,600 common shares, yielding <strong>$1,294.4 million net of commissions</strong>. It used $878.1 million (67.8%) to repurchase 9,349,800 STRC shares, $92.1 million (7.1%) to buy 2,000 bitcoin, and allocated $324.2 million (25.0%) to USD Cash. The final week alone brought in $300 million, of which $242.6 million bought back STRC and $57.4 million went to cash. No bitcoin was bought or sold; holdings stayed at 855,000 BTC. <a href="#source-S23">S23</a> <a href="#source-S24">S24</a> <a href="#source-S25">S25</a></p>
+<p>The $722.5 million remaining under the $5 billion preferred-stock repurchase program as of December 27 is an authorization, rather than a cash balance or an obligation to spend. The $13.6 million in preferred dividends paid that week came separately from the USD Reserve, which supports dividends and interest. The company's reported common-stock sales include unsettled transactions; they are not a measure of the increase in diluted shares outstanding. The three-week totals sum the amounts disclosed in each weekly filing; percentages are independently rounded. <a href="#source-S23">S23</a> <a href="#source-S24">S24</a> <a href="#source-S25">S25</a></p>
+<p><strong>January dividends:</strong> The December 15 announcement maintains the 12% annualized STRC rate for January record dates and expands calendar-daily record dates to STRF, STRK and STRD from January 1. The declared STRC dividends for January 8, 9 and 10 total $0.10 per share, payable together on January 11. In Strategy's DTC-cleared Nasdaq T+1 example, the seller trading January 8 is expected to retain all three; the buyer receives none. Treatment may differ by broker, venue and clearing arrangements. <a href="#source-S26">S26</a></p>
 </aside>
 
 ## The price of a place at the front of the line
@@ -212,6 +220,8 @@ The starting point matters. From the end of September to December 6, bitcoin per
 
 We checked the filings on the morning of December 14, 2026. Our series runs from October 1 through December 6, the latest week with figures on file. The ten periods follow Strategy’s transaction updates. The first covers only four days. The October 12 release appears as an exhibit to the filing signed October 13. Trading figures are company disclosures. [S01](#source-S01) [S10](#source-S10) [S09](#source-S09) [S22](#source-S22)
 
+The dated updates above are separate from the original October–December 6 series and do not revise its figures or charts.
+
 **A $36.8 million difference.** For October 1 to 25, the first four updates add up to $664.1 million in buybacks. The quarterly report gives $700.9 million. [Note 10](https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm) lists exactly $36.8 million of repurchases still awaiting settlement at the end of September. The lag between trading and settlement could explain the gap. Without a trade-by-trade reconciliation, we use the weekly series throughout. The December 10 STRC notional provides a separate check on the order of magnitude. [S07](#source-S07) [S08](#source-S08) [S09](#source-S09) [S10](#source-S10) [S11](#source-S11) [S21](#source-S21)
 
 **Rounding and balances.** Weekly purchases total 5,335 bitcoin while holdings rose by 5,334. We use balances for the ratios and reported spending for the flows. The November 23 disclosure lists $176.6 million of uses against $176.7 million of proceeds. We leave the gap in place. The assumed share count grew by 4,367,000 in the final week, distinct from the 4,371,371 common shares sold, some still awaiting settlement on December 4. We use the change in the assumed count for the 8,103 bitcoin threshold. [S01](#source-S01) [S03](#source-S03) [S13](#source-S13) [S14](#source-S14)
@@ -330,5 +340,25 @@ We checked the filings on the morning of December 14, 2026. Our series runs from
 <span class="source-meta">S22 · Strategy · 8-K · Published: 2026-10-13 · Accessed: 2026-12-14</span>
 <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526419726/mstr-20261012.htm" target="_blank" rel="noopener noreferrer">Filing of the October 12 release</a>
 <details><summary>Passages and scope</summary><p>8.01, 9.01 · Exhibit 99.1, Signature. Signature date differs from the release date (S09).</p></details>
+</li>
+<li id="source-S23">
+<span class="source-meta">S23 · Strategy · 8-K · Published: 2026-12-14 · Accessed: 2026-12-29</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm" target="_blank" rel="noopener noreferrer">ATM and STRC repurchases, December 7–13</a>
+<details><summary>Passages and scope</summary><p>Item 8.01 · ATM footnote 5, BTC and repurchase tables; cumulative buyback cap.</p></details>
+</li>
+<li id="source-S24">
+<span class="source-meta">S24 · Strategy · 8-K · Published: 2026-12-21 · Accessed: 2026-12-29</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm" target="_blank" rel="noopener noreferrer">ATM and STRC repurchases, December 14–20</a>
+<details><summary>Passages and scope</summary><p>Item 8.01 · ATM footnote 5, BTC and repurchase tables; reserve and cash balances.</p></details>
+</li>
+<li id="source-S25">
+<span class="source-meta">S25 · Strategy · 8-K · Published: 2026-12-28 · Accessed: 2026-12-29</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm" target="_blank" rel="noopener noreferrer">ATM and STRC repurchases, December 21–27</a>
+<details><summary>Passages and scope</summary><p>Item 8.01 · ATM footnote 5, BTC and repurchase tables; preferred buyback capacity and reserve payments.</p></details>
+</li>
+<li id="source-S26">
+<span class="source-meta">S26 · Strategy · 8-K · Published: 2026-12-16 · Accessed: 2026-12-29</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526498519/mstr-20261215.htm" target="_blank" rel="noopener noreferrer">January 2027 dividend schedule</a>
+<details><summary>Passages and scope</summary><p>Report dated December 15, signed December 16 · Item 8.01, January Daily Dividends table and Dividend Entitlement and Trading Mechanics.</p></details>
 </li>
 </ol>
