@@ -21,12 +21,14 @@ test('Fieldwork cards are unique, bilingual, route-specific and versioned', () =
     assert.equal(card.titleLines.length, 3);
   }
   assert.throws(() => getFieldworkSocial('fr','missing-site'));
+  assert.equal(getFieldworkSocial('fr','voiture-electrique').number, '04');
+  assert.match(getFieldworkSocial('en','voiture-electrique').alt,/€19,490/);
   assert.equal(grid.requests, 380);
   assert.equal(grid.capacity, 550);
   assert.equal(scenario(grid.requests).remaining, 170);
 });
 
-test('All eight cards fit the sharing canvas and render compact PNGs', async () => {
+test('All localized cards fit the sharing canvas and render compact PNGs', async () => {
   for (const card of fieldworkSocialCards) {
     const nodes = [];
     await satori(fieldworkCard(card),{width:OG.width,height:OG.height,fonts,onNodeDetected:n=>nodes.push(n)});

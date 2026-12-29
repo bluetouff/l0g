@@ -4,9 +4,9 @@ import { createHash } from 'node:crypto';
 // Bump the renderer revision if the visual template changes.
 const revision = 'fieldwork-v1';
 const definitions = [
-  ['index', '01–03', 'teal',
-    ['TERRAIN', ['La politique', 'à l’épreuve', 'du terrain'], ['Des propositions aux pièces.', 'Des pièces aux coûts.'], ['PROPOSITION', 'PREUVES', 'COÛTS'], 'Trois enquêtes de terrain reliant les propositions politiques aux documents et aux coûts.'],
-    ['FIELDWORK', ['Public policy', 'on the', 'ground'], ['From proposals to evidence.', 'From evidence to costs.'], ['PROPOSAL', 'EVIDENCE', 'COSTS'], 'Three field reports connecting policy proposals, evidence and costs.']],
+  ['index', '01–04', 'teal',
+    ['TERRAIN', ['La politique', 'à l’épreuve', 'du terrain'], ['Des propositions aux pièces.', 'Des pièces aux coûts.'], ['PROPOSITION', 'PREUVES', 'COÛTS'], 'Quatre enquêtes de terrain reliant les propositions politiques aux documents et aux coûts.'],
+    ['FIELDWORK', ['Public policy', 'on the', 'ground'], ['From proposals to evidence.', 'From evidence to costs.'], ['PROPOSAL', 'EVIDENCE', 'COSTS'], 'Four field reports connecting policy proposals, evidence and costs.']],
   ['ozans', '01', 'teal',
     ['OZANS · INDRE', ['Qui financera', 'le trajet de', 'la chaleur ?'], ['Du serveur à la serre.', 'Une convention reste à établir.'], ['CAMPUS', 'HORS SITE', 'ACCORD À ÉTABLIR'], 'Chaleur fatale à Ozans : schéma du transfert envisagé du campus vers une serre, au-delà de la limite du site.'],
     ['OZANS · FRANCE', ['Who funds', 'the route for', 'waste heat?'], ['From server to greenhouse.', 'An agreement is still needed.'], ['CAMPUS', 'OFF SITE', 'AGREEMENT NEEDED'], 'Waste heat at Ozans: schematic of proposed delivery from the campus to a greenhouse beyond its boundary.']],
@@ -16,6 +16,9 @@ const definitions = [
   ['datasud', '03', 'rose',
     ['DATASUD · PACA', ['Du contrat', 'au service', 'rendu'], ['Qui exécute la prestation ?', 'Et qui reçoit le paiement ?'], ['ATTRIBUTION', 'SERVICE', 'PAIEMENT'], 'DataSud : schéma de la chaîne de preuve entre attribution du marché, prestation et paiement.'],
     ['DATASUD · FRANCE', ['From contract', 'to service', 'delivery'], ['Who actually provides the service?', 'And who receives the payment?'], ['AWARD', 'SERVICE', 'PAYMENT'], 'DataSud: evidence chain from contract award to delivery and payment.']],
+  ['voiture-electrique', '04', 'amber',
+    ['MOBILITÉ · FRANCE', ['Une électrique', 'à 10 000 € :', 'qui paie ?'], ['Du prix promis au prix réel.', 'Le CEE occasion en question.'], ['OBJECTIF', 'TWINGO EVOLUTION', 'PROJET : FIN DU CEE OCCASION'], 'Voiture électrique : objectif de campagne de 10 000 €, prix catalogue de 19 490 € pour la Twingo Evolution et projet de suppression du CEE occasion.'],
+    ['MOBILITY · FRANCE', ['A €10,000', 'electric car:', 'who pays?'], ['From promised to actual price.', 'Used-car support under review.'], ['PRICE TARGET', 'TWINGO EVOLUTION', 'DRAFT: END USED-EV CEE'], 'Electric car: €10,000 campaign target, €19,490 list price for the Twingo Evolution and a proposal to remove the used-car certificate.']],
 ];
 
 export const fieldworkSocialCards = definitions.flatMap(([site, number, accent, fr, en]) =>

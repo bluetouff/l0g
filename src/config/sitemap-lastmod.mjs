@@ -212,6 +212,7 @@ export function sitemapLastmod(pageUrl) {
   } else if (pathname.startsWith('/terrain/') || pathname.startsWith('/en/fieldwork/')) {
     paths.add(pathname.startsWith('/en/') ? 'src/pages/en/fieldwork/[...site].astro' : 'src/pages/terrain/[...site].astro');
     paths.add('src/components/Fieldwork.astro');
+    if (/\/voiture-electrique\/$/.test(pathname)) paths.add('src/components/ElectricVehicleFieldwork.astro');
     paths.add('src/lib/fieldwork.ts');
     paths.add('src/lib/grid-contribution.ts');
     paths.add('src/scripts/grid-contribution.ts');

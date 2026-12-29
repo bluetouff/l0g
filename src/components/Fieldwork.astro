@@ -1,5 +1,6 @@
 ---
-import { articles, locations, names, pathFor, policy, questions, type Edition, type LocationId } from '../lib/fieldwork';
+import { articles, locations, nameFor, pathFor, policy, questions, type Edition, type LocationId } from '../lib/fieldwork';
+import ElectricVehicleFieldwork from './ElectricVehicleFieldwork.astro';
 import { grid, scenario } from '../lib/grid-contribution';
 import { sources, project } from '../lib/beneficiary-atlas';
 import snapshot from '../data/beneficiary-atlas.json';
@@ -20,16 +21,19 @@ const law = 'https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-1
 const places = {
   ozans: t('Étrechet · Indre', 'Étrechet · Central France'),
   'plan-de-campagne': t('Réseau électrique · Bouches-du-Rhône', 'Power grid · Southern France'),
+  'voiture-electrique': t('Mobilité · France', 'Mobility · France'),
   datasud: t('Marché régional · Provence-Alpes-Côte d’Azur', 'Regional contract · Provence-Alpes-Côte d’Azur'),
 };
 const context = {
   ozans: t('Une serre pourrait utiliser la chaleur du futur campus de Google. Entre cette piste et une première livraison, quelles pièces peut-on déjà consulter ?', 'A greenhouse could use heat from Google’s proposed campus. How far has the project progressed from a possible use to a first delivery?'),
   'plan-de-campagne': t('Près de Marseille, RTE envisage une deuxième tranche de travaux. Si les demandes se confirment, il manquerait 60 MW à la première. La seconde en ajouterait 230.', 'Near Marseille, projected demand would exceed the first stage of a grid expansion by 60 MW. The second stage would add 230 MW.'),
+  'voiture-electrique': t('Deux candidats visent une voiture électrique française autour de 10 000 €. Le gouvernement, lui, propose de supprimer une aide à l’occasion. Suivons les mécanismes de financement et les prix réels.', 'Two candidates target a French-made electric car at around €10,000. The government is proposing to remove a used-car incentive. Follow the financing mechanisms and actual prices.'),
   datasud: t('Le marché régional couvre l’hébergement, la maintenance, la sécurité et la sauvegarde. Le site et l’avis d’attribution permettent de remonter deux pistes distinctes.', 'The regional contract covers hosting, maintenance, security and backups. The website credits and the award notice provide two separate leads.'),
 };
 const next = {
   ozans: t('10 janvier 2027 · Fin annoncée de la concertation', '10 January 2027 · Scheduled end of consultation'),
   'plan-de-campagne': t('À suivre · Contrats de raccordement et paliers de travaux', 'Watch for connection agreements and construction milestones'),
+  'voiture-electrique': t('18 janvier 2027 · Fin de la consultation CEE', '18 January 2027 · End of certificate consultation'),
   datasud: t('1ᵉʳ janvier 2027 · Reconduction à vérifier', '1 January 2027 · Check for a renewal'),
 };
 const q = questions[language];
@@ -43,29 +47,31 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
   <nav aria-label={t('Navigation de terrain', 'Fieldwork navigation')} class="fw-nav">
     <a href={atlas}>← {t('Atlas des bénéficiaires', 'Public contracts')}</a>
     <a href={page()} aria-current={!site?'page':undefined}>{t('Terrain', 'Fieldwork')}</a>
-    {locations.map(s => <a href={page(s)} aria-current={site===s?'page':undefined}>{names[s]}</a>)}
+    {locations.map(s => <a href={page(s)} aria-current={site===s?'page':undefined}>{nameFor(language, s)}</a>)}
     <a lang={en?'fr':'en'} hreflang={en?'fr':'en'} href={pathFor(en?'fr':'en', site)}>{en?'Français':'English'}</a>
   </nav>
 
   <header class="fw-head">
-    <p class="fw-label">{site ? places[site] : t('L’épreuve du terrain', 'Public policy in practice')} · {site === 'ozans' ? t('Relevé du 28 déc. 2026', '28 Dec 2026 snapshot') : t('Relevé du 27 déc. 2026', '27 Dec 2026 snapshot')}</p>
-    <h1>{site ? <>{names[site]} · <em>{q[site]}</em></> : <>{t('Une décision publique', 'Public decisions')} <em>{t('à l’épreuve du terrain', 'on the ground')}</em></>}</h1>
+    <p class="fw-label">{site ? places[site] : t('L’épreuve du terrain', 'Public policy in practice')} · {!site || site === 'voiture-electrique' ? t('Relevé du 29 déc. 2026', '29 Dec 2026 snapshot') : site === 'ozans' ? t('Relevé du 28 déc. 2026', '28 Dec 2026 snapshot') : t('Relevé du 27 déc. 2026', '27 Dec 2026 snapshot')}</p>
+    <h1>{site ? <>{nameFor(language, site)} · <em>{q[site]}</em></> : <>{t('Une décision publique', 'Public decisions')} <em>{t('à l’épreuve du terrain', 'on the ground')}</em></>}</h1>
     <p>{site ? context[site] : t('Partez d’une proposition, d’une loi ou d’un contrat. Sur chaque site, une pièce précise permettrait de faire avancer l’enquête.', 'Start with a proposal, a law or a contract. Each field report identifies the next record that could answer an open question.')}</p>
   </header>
 
   {!site && <>
     <div class="fw-directory">
       {locations.map((s,i) => <a href={page(s)}>
-        <span class="fw-label">0{i+1} / {names[s]}</span>
+        <span class="fw-label">0{i+1} / {nameFor(language, s)}</span>
         <span><b>{q[s]}</b><small>{next[s]}</small></span><i aria-hidden="true">↗</i>
       </a>)}
     </div>
     <section class="fw-index">
       <h2>{t('Retrouver les décisions et les propositions', 'Trace each decision and proposal')}</h2>
-      <p>{t('Les deux propositions françaises sont des pistes de comparaison. Les projets locaux ont leur propre calendrier. La loi américaine concerne les sites relevant de son champ aux États-Unis.', 'The French proposals provide questions to test on projects with their own timelines. The US law applies to qualifying sites in the United States.')}</p>
+      <p>{t('Les propositions françaises sont des pistes de comparaison. Les projets locaux ont leur propre calendrier. La loi américaine concerne les sites relevant de son champ aux États-Unis.', 'The French proposals provide questions to test on projects with their own timelines. The US law applies to qualifying sites in the United States.')}</p>
       <div class="fw-docs">
         <a href={policy.heat} rel="noreferrer">PolRadar.fr · {t('Chaleur locale', 'Heat reuse (FR)')} ↗</a>
         <a href={policy.queue} rel="noreferrer">PolRadar.fr · {t('Priorités réseau', 'Grid priorities (FR)')} ↗</a>
+        <a href={policy.ev.attal} rel="noreferrer">PolRadar.fr · {t('Bonus occasion', 'Used EV bonus (FR)')} ↗</a>
+        <a href={policy.ev.roussel} rel="noreferrer">PolRadar.fr · {t('Production automobile', 'Car production (FR)')} ↗</a>
         <a href={policy.statute[language]} rel="noreferrer">PolRadar.com · H.R. 2347 ↗</a>
         <a href={atlas+'#datasud'}>{t('Atlas · Marché DataSud', 'Atlas · DataSud award')} →</a>
       </div>
@@ -248,8 +254,9 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
     </section>
     <p class="fw-follow"><strong>{next.datasud}</strong> {t('Contrôler la période effective et les éventuelles modifications avant de prolonger le suivi du titulaire.', 'Check the actual term and any amendments before extending the recorded role.')} <a href={atlas+'#datasud'}>{t('Retour au marché','Back to the award')} →</a></p>
   </>}
+  {site==='voiture-electrique' && <ElectricVehicleFieldwork language={language} />}
   {site && <nav class="fw-next" aria-label={t('Autres terrains', 'Other projects')}>
-    {locations.filter(s => s!==site).map(s => <a href={page(s)}><span class="fw-label">{names[s]} ↗</span><b>{q[s]}</b></a>)}
+    {locations.filter(s => s!==site).map(s => <a href={page(s)}><span class="fw-label">{nameFor(language, s)} ↗</span><b>{q[s]}</b></a>)}
   </nav>}
 </article>
 <script>
