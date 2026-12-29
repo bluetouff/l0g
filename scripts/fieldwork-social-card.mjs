@@ -58,6 +58,20 @@ function art(card) {
       <path d="M77 253v24h260v-24M207 277v24" stroke="${DIM}" stroke-dasharray="4 5"/>
       ${circle(207,301,rose)}
     `);
+  } else if (card.site === 'voiture-electrique') {
+    // Shared scale for the political purchase target and the actual catalogue
+    // price. Their difference is not a subsidy estimate. The dotted box marks
+    // a proposed repeal, not an already-effective repeal.
+    const short = 354 * 10000/19490;
+    drawing = `
+      <rect x="22" y="65" width="370" height="48" rx="8" fill="#172322" stroke="#35514b"/>
+      <rect x="30" y="73" width="${short}" height="32" rx="3" fill="${teal}" opacity=".8"/>
+      <rect x="22" y="172" width="370" height="48" rx="8" fill="#282118" stroke="#594a30"/>
+      <rect x="30" y="180" width="354" height="32" rx="3" fill="${amber}" opacity=".75"/>
+      <path d="M${30+short} 120v45" stroke="${DIM}" stroke-width="1.5" stroke-dasharray="4 5"/>
+      <rect x="22" y="256" width="370" height="62" rx="8" fill="#201b23" stroke="${rose}" stroke-dasharray="5 6" stroke-width="1.5"/>
+      <path d="M37 275h24v25H37Zm4 7h16m-16 7h12" fill="none" stroke="${rose}" stroke-width="1.6"/>
+    `;
   } else {
     drawing = outline(`
       <rect x="24" y="62" width="118" height="170" rx="9" fill="#142020" stroke="#38645c"/>
@@ -96,6 +110,13 @@ function diagram(card) {
   else if (card.site === 'datasud') labels = [
     label(card.tags[0],18,35,118,OG.teal,13),label(card.tags[1],148,35,118,OG.rose,13),label(card.tags[2],278,35,118,OG.amber,13),
     label(en?'RECORDS TO MATCH':'PIÈCES À RAPPROCHER',0,315,W,OG.muted,15)
+  ];
+  else if (card.site === 'voiture-electrique') labels = [
+    label(card.tags[0],22,19,370,OG.teal,13,'flex-start'),
+    label(en?'€10,000':'10 000 €',22,37,370,OG.bright,23,'flex-start'),
+    label(card.tags[1],22,126,370,OG.amber,13,'flex-start'),
+    label(en?'€19,490':'19 490 €',22,144,370,OG.bright,23,'flex-start'),
+    label(card.tags[2],71,277,309,OG.rose,14,'flex-start')
   ];
   else labels = [
     label(card.tags[0],24,33,118,OG.teal,13),label(card.tags[1],148,55,118,OG.rose,13),label(card.tags[2],272,77,118,OG.amber,13)

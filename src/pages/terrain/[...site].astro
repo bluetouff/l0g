@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getFieldworkSocial } from '../../config/fieldwork-social.mjs';
 import Fieldwork from '../../components/Fieldwork.astro';
-import { languageLinks, locations, names, questions, type LocationId } from '../../lib/fieldwork';
+import { languageLinks, locations, nameFor, questions, type LocationId } from '../../lib/fieldwork';
 
 export function getStaticPaths() {
   return [undefined, ...locations].map(site => ({ params: { site }, props: { site } }));
@@ -10,7 +10,7 @@ export function getStaticPaths() {
 interface Props { site?: LocationId }
 const { site } = Astro.props;
 const social = getFieldworkSocial('fr', site);
-const title = site ? names[site] + ' · ' + questions.fr[site] : 'Les décisions publiques à l’épreuve du terrain';
+const title = site ? nameFor('fr', site) + ' · ' + questions.fr[site] : 'Les décisions publiques à l’épreuve du terrain';
 ---
 <BaseLayout
   title={title}
@@ -20,8 +20,9 @@ const title = site ? names[site] + ' · ' + questions.fr[site] : 'Les décisions
   description={site ? ({
     ozans: 'À Étrechet, suivez le raccordement envisagé par Google et les preuves à réunir pour établir un usage local de la chaleur des serveurs.',
     'plan-de-campagne': 'Simulez les contributions au réseau près de Marseille et comparez la règle française au dispositif américain de protection des usagers.',
+    'voiture-electrique': 'Voiture électrique à 10 000 euros : comparez les propositions, le prix réel d’une Twingo et le projet de suppression du CEE d’occasion.',
     datasud: 'Du marché régional au site DataSud, vérifiez les prestations, le rôle de l’hébergeur et les pièces nécessaires pour établir la sous-traitance.',
-  })[site] : 'Comparez des propositions politiques, des règles de raccordement et un marché public avec les pièces disponibles sur trois projets français.'}
+  })[site] : 'Comparez des propositions politiques, des règles de raccordement et un marché public avec les pièces disponibles sur quatre terrains.'}
   alternateLinks={languageLinks(site)}
   sidebar={false}
 >

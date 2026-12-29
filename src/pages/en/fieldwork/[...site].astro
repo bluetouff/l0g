@@ -2,7 +2,7 @@
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import { getFieldworkSocial } from '../../../config/fieldwork-social.mjs';
 import Fieldwork from '../../../components/Fieldwork.astro';
-import { languageLinks, locations, names, questions, type LocationId } from '../../../lib/fieldwork';
+import { languageLinks, locations, nameFor, questions, type LocationId } from '../../../lib/fieldwork';
 
 export function getStaticPaths() {
   return [undefined, ...locations].map(site => ({ params: { site }, props: { site } }));
@@ -10,7 +10,7 @@ export function getStaticPaths() {
 interface Props { site?: LocationId }
 const { site } = Astro.props;
 const social = getFieldworkSocial('en', site);
-const title = site ? names[site] + ' · ' + questions.en[site] : 'Public policy in practice';
+const title = site ? nameFor('en', site) + ' · ' + questions.en[site] : 'Public policy in practice';
 ---
 <EnglishGuidesLayout
   title={title}
@@ -20,8 +20,9 @@ const title = site ? names[site] + ' · ' + questions.en[site] : 'Public policy 
   description={site ? ({
     ozans: 'Follow the Google campus proposal in France from planned grid capacity to the evidence needed to confirm local use of waste heat.',
     'plan-de-campagne': 'Model the effect of unused grid capacity near Marseille and compare French connection charges with US protections for electricity customers.',
+    'voiture-electrique': 'A €10,000 electric car: compare campaign proposals, the Twingo list price and the proposed removal of a used-car certificate.',
     datasud: 'Check the regional award against the DataSud website credits and the records needed to establish subcontracting and service delivery.',
-  })[site] : 'Compare policy proposals, electricity rules and French public contracts with the evidence from three projects.'}
+  })[site] : 'Compare policy proposals, electricity rules and French public contracts with the evidence from four field reports.'}
   alternateLinks={languageLinks(site)}
 >
   <Fieldwork language="en" site={site} />
