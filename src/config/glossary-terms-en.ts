@@ -3,6 +3,12 @@ import type { GlossaryAtlasEnEntry } from './glossary-atlas-en.ts';
 // The slug also identifies the French entry. Each reading link points to its English edition.
 export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
   {
+    slug: 'arbitrage-de-fusion', sigle: 'Merger arbitrage', nom: 'Trading the spread on an announced deal',
+    def: 'A strategy that seeks to earn the difference between the purchase price of target shares and the value offered by the bidder. If a cash bid fails, the result depends on the price at which the holder can sell the shares.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-merger-arbitrage-return/',
+  },
+  {
     slug: 'parite-d-echange', sigle: 'Exchange ratio', nom: 'Buyer shares per target share',
     def: 'Number of buyer shares offered in exchange for one eligible target share. With a fixed ratio, the implied stock consideration moves with the buyer’s share price.',
     sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
