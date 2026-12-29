@@ -3,6 +3,12 @@ import type { GlossaryAtlasEnEntry } from './glossary-atlas-en.ts';
 // The slug also identifies the French entry. Each reading link points to its English edition.
 export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
   {
+    slug: 'parite-d-echange', sigle: 'Exchange ratio', nom: 'Buyer shares per target share',
+    def: 'Number of buyer shares offered in exchange for one eligible target share. With a fixed ratio, the implied stock consideration moves with the buyer’s share price.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-value-of-an-all-stock-takeover-offer/',
+  },
+  {
     slug: 'autocall', sigle: 'Autocall', nom: 'Automatic early redemption',
     def: 'A feature that ends an investment early when the underlying meets a contractual condition on a specified observation date. Separate terms govern coupon eligibility and repayment if the note reaches maturity.',
     sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
