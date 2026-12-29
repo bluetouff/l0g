@@ -2842,6 +2842,9 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   },
   "etf": {
     "intuition": "Le mode de négociation des parts et la stratégie de gestion décrivent des caractéristiques distinctes.",
+    "guides": [
+      { "label": "Calculer le rendement d’un ETF à levier x2", "href": "/guides/calculer-rendement-etf-levier-x2/", "kind": "guide" }
+    ],
     "articles": [
       {
         "label": "MSCI et l’Indonésie : le prix d’un flottant opaque",
