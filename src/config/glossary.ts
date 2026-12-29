@@ -30,6 +30,9 @@ const rawGlossarySections: GlossarySourceSection[] = [
   titre: 'Banques & gestion du bilan',
   accent: 'var(--color-topic-blue)',
   entries: [
+    { sigle: 'H.8', nom: 'Bilan agrégé des banques commerciales aux États-Unis', def: 'Relevé hebdomadaire de la Réserve fédérale. Les encours de crédit y intègrent les prêts effectivement tirés, y compris sur des lignes accordées précédemment.', guide: '/guides/lire-credit-bancaire-americain-h8-sloos/' },
+    { sigle: 'SLOOS', nom: 'Enquête de la Fed sur les conditions de crédit', def: 'Enquête auprès des responsables du crédit sur les critères d’octroi, les conditions des prêts et la demande. Le solde net de durcissement soustrait la part des banques qui assouplissent leurs critères à celle des banques qui les durcissent.', guide: '/guides/lire-credit-bancaire-americain-h8-sloos/' },
+    { sigle: 'Bêta des dépôts', nom: 'Transmission des taux au coût des dépôts', def: 'Variation du taux moyen payé sur les dépôts divisée par celle du taux de référence sur la même période. Le résultat dépend notamment de l’inclusion des comptes non rémunérés.', guide: '/guides/calculer-beta-depots-banque/' },
     {
       sigle: 'Point de retrait privatif', nom: 'Retrait réservé aux clients du réseau',
       def: 'Lieu où un commerçant ou un guichet partenaire remet des espèces aux clients du réseau qui lui a confié ce service. Dans le décompte français de 2025, le retrait se fait aux heures d’ouverture, sans obligation d’achat.',
@@ -1237,7 +1240,7 @@ export const slugifyGlossary = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const glossaryUpdatedIso = '2026-12-20';
+export const glossaryUpdatedIso = '2026-12-29';
 
 const seenSlugs = new Map<string, number>();
 const glossaryReferenceCandidateSet = new Set(glossaryReferenceCandidateSlugs);

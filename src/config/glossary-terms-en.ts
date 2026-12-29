@@ -3,6 +3,24 @@ import type { GlossaryAtlasEnEntry } from './glossary-atlas-en.ts';
 // The slug also identifies the French entry. Each reading link points to its English edition.
 export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
   {
+    slug: 'h-8', sigle: 'H.8', nom: 'US commercial bank balance sheets',
+    def: 'The Federal Reserve’s weekly release on commercial bank assets and liabilities. Outstanding loan balances include amounts drawn on previously approved lines.',
+    sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', atlas: {},
+    guide: '/en/guides/read-us-bank-lending-h8-sloos/',
+  },
+  {
+    slug: 'sloos', sigle: 'SLOOS', nom: 'Senior Loan Officer Opinion Survey',
+    def: 'A Federal Reserve survey on bank lending standards, loan terms and demand. Net tightening is the share of banks tightening standards less the share easing them.',
+    sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', atlas: {},
+    guide: '/en/guides/read-us-bank-lending-h8-sloos/',
+  },
+  {
+    slug: 'beta-des-depots', sigle: 'Deposit beta', nom: 'Pass-through to deposit costs',
+    def: 'The change in the average rate paid on deposits divided by the change in a benchmark rate over the same period. Including zero-interest accounts changes the deposit base.',
+    sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', atlas: {},
+    guide: '/en/guides/calculate-bank-deposit-beta/',
+  },
+  {
     "slug": "cpi",
     "sigle": "CPI",
     "nom": "Consumer Price Index",
