@@ -9,6 +9,12 @@ export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/guides/calculate-merger-arbitrage-return/',
   },
   {
+    slug: 'vente-a-decouvert', sigle: 'Short selling', nom: 'Selling borrowed shares',
+    def: 'Selling borrowed shares creates an obligation to return the same number of shares to the lender. The short seller can buy them back in the market or deliver shares received in a completed stock-for-stock merger.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/hedge-stock-for-stock-merger-arbitrage/',
+  },
+  {
     slug: 'parite-d-echange', sigle: 'Exchange ratio', nom: 'Buyer shares per target share',
     def: 'Number of buyer shares offered in exchange for one eligible target share. With a fixed ratio, the implied stock consideration moves with the buyer’s share price.',
     sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
