@@ -9,6 +9,12 @@ export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/guides/calculate-merger-arbitrage-return/',
   },
   {
+    slug: 'rendement-annualise', sigle: 'Annualized return', nom: 'Return expressed on a yearly basis',
+    def: 'A holding-period return expressed as an equivalent one-year rate. On a 365-day compound basis, raise one plus the holding-period return to the power of 365 divided by the number of days, then subtract one.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-merger-delay-annualized-return/',
+  },
+  {
     slug: 'frais-d-emprunt-de-titres', sigle: 'Stock borrow fee', nom: 'Fee for borrowing securities',
     def: 'The charge for borrowing securities over time, typically based on a daily fee rate and a collateral value. Payments in lieu of dividends and interest on cash borrowing are separate cash flows.',
     sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
