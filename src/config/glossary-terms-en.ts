@@ -3,6 +3,12 @@ import type { GlossaryAtlasEnEntry } from './glossary-atlas-en.ts';
 // The slug also identifies the French entry. Each reading link points to its English edition.
 export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
   {
+    slug: 'autocall', sigle: 'Autocall', nom: 'Automatic early redemption',
+    def: 'A feature that ends an investment early when the underlying meets a contractual condition on a specified observation date. Separate terms govern coupon eligibility and repayment if the note reaches maturity.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-autocall-payoff-at-the-protection-barrier/',
+  },
+  {
     slug: 'h-8', sigle: 'H.8', nom: 'US commercial bank balance sheets',
     def: 'The Federal Reserve’s weekly release on commercial bank assets and liabilities. Outstanding loan balances include amounts drawn on previously approved lines.',
     sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', atlas: {},
