@@ -9,6 +9,12 @@ export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
     guide: '/en/guides/calculate-merger-arbitrage-return/',
   },
   {
+    slug: 'frais-d-emprunt-de-titres', sigle: 'Stock borrow fee', nom: 'Fee for borrowing securities',
+    def: 'The charge for borrowing securities over time, typically based on a daily fee rate and a collateral value. Payments in lieu of dividends and interest on cash borrowing are separate cash flows.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-net-merger-arbitrage-return/',
+  },
+  {
     slug: 'vente-a-decouvert', sigle: 'Short selling', nom: 'Selling borrowed shares',
     def: 'Selling borrowed shares creates an obligation to return the same number of shares to the lender. The short seller can buy them back in the market or deliver shares received in a completed stock-for-stock merger.',
     sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},

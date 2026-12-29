@@ -1882,6 +1882,7 @@ for (const [slug, frGuide, enGuide] of [
   ['sloos', 'lire-credit-bancaire-americain-h8-sloos', 'read-us-bank-lending-h8-sloos'],
   ['beta-des-depots', 'calculer-beta-depots-banque', 'calculate-bank-deposit-beta'],
   ['autocall', 'calculer-remboursement-autocall-barriere-protection', 'calculate-autocall-payoff-at-the-protection-barrier'],
+  ['frais-d-emprunt-de-titres', 'calculer-rendement-net-arbitrage-fusion', 'calculate-net-merger-arbitrage-return'],
   ['vente-a-decouvert', 'couvrir-arbitrage-fusion-paye-en-actions', 'hedge-stock-for-stock-merger-arbitrage'],
   ['arbitrage-de-fusion', 'calculer-rendement-arbitrage-fusion', 'calculate-merger-arbitrage-return'],
   ['parite-d-echange', 'calculer-valeur-offre-rachat-payee-en-actions', 'calculate-value-of-an-all-stock-takeover-offer'],
@@ -1889,7 +1890,7 @@ for (const [slug, frGuide, enGuide] of [
   assert.equal(glossaryEntries.find(entry => entry.slug === slug)?.guide, `/guides/${frGuide}/`);
   assert.equal(glossaryAtlasEnBySlug.get(slug)?.guide, `/en/guides/${enGuide}/`);
 }
-assert.equal(glossaryEntries.length, 883, 'Taille du corpus français');
+assert.equal(glossaryEntries.length, 884, 'Taille du corpus français');
 assert.equal(glossaryAtlasEntries.length, 490, 'Les nouvelles notions disposent de définitions courtes sourcées');
 for (const [slug, related] of [
   ['responsable-du-traitement', 'sous-traitant-rgpd'],
