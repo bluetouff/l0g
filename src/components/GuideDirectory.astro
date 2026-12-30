@@ -34,12 +34,12 @@ const image = (name: string) => '/illustrations/guides/' + name + '.webp';
 
 <div class="guide-library" id="guides-top" data-guide-directory data-lang={lang}>
   <header class="ghero">
-    <img class="compass" width="1200" height="675" src="/illustrations/brand/l0g-guides-compass-v1.jpg" alt="" fetchpriority="high" />
+    <img class="compass" width="1200" height="675" src="/illustrations/brand/l0g-guides-compass-v1.jpg" alt="" loading="lazy" decoding="async" fetchpriority="high" />
     <div>
       <p class="eyebrow">// {fr ? 'Bibliothèque' : 'Library'} &nbsp; / &nbsp; {guides.length} guides</p>
       <h1>Guides</h1>
     </div>
-    <form role="search" data-guide-search data-js autocomplete="off">
+    <form role="search" method="dialog" data-guide-search data-js autocomplete="off">
       <label class="gsearch">
         <ToolIcon name="search" size={21} />
         <input id="guide-search" type="search" maxlength="160" spellcheck="false" aria-controls="guide-results"
@@ -61,7 +61,7 @@ const image = (name: string) => '/illustrations/guides/' + name + '.webp';
       {groups.filter(c => c.cover).map(c => (
         <div class="gtile" data-category={c.id}>
           <a class="photo" href={'#guides-' + c.id} data-view={c.id}>
-            <img src={image(c.cover)} width="640" height="360" alt="" decoding="async" />
+            <img src={image(c.cover)} width="640" height="360" alt="" loading="lazy" decoding="async" />
             <span class="ring"><ToolIcon name="next" /></span>
             <span><span class="eyebrow">{c.count} {c.count === 1 ? 'guide' : 'guides'}</span><strong>{c[lang]}</strong></span>
           </a>
