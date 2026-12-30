@@ -137,3 +137,34 @@ test('embedded tools link to published FR/EN counterparts that render the same c
     }
   }
 });
+
+test('the bilingual atlas covers each tool once and provides local artwork and working shortcuts', async () => {
+  const { toolTopics, quickTools, toolById, coverUrl, thumbnailUrl } = await import('../src/config/tool-topics.ts');
+  const ids = toolTopics.flatMap(topic => topic.ids);
+  assert.deepEqual([...ids].sort(), analysisTools.map(tool => tool.id).sort());
+  assert.equal(new Set(toolTopics.map(topic => topic.id)).size, toolTopics.length);
+  assert.equal(new Set(quickTools).size, quickTools.length);
+  assert.ok(quickTools.every(id => ids.includes(id)));
+  const paths = [...ids.map(thumbnailUrl), ...toolTopics.map(topic => coverUrl(topic.id))];
+  assert.equal(new Set(paths).size, paths.length);
+  for (const path of paths) assert.match(path, /^\/illustrations\/tools\/[a-z0-9-]+\.webp$/);
+  for (const topic of toolTopics) {
+    assert.ok(topic.fr && topic.en && topic.ids.length > 0);
+    assert.ok(!['all', 'saved', 'atlas'].includes(topic.id));
+    assert.match(topic.cover, /^[a-z0-9-]+$/);
+    assert.ok(existsSync(new URL('../public/illustrations/news/' + topic.cover + '.jpg', import.meta.url)));
+    assert.deepEqual(topic.ids.map(toolById).map(tool => tool.id), topic.ids);
+  }
+  assert.throws(() => toolById('__proto__'), /Unknown catalogue tool/);
+});
+
+test('the catalogue keeps its direct links without JS and filters locally', () => {
+  const card = read('src/components/AnalysisToolCard.astro');
+  const view = read('src/components/AnalysisToolsCatalogue.astro');
+  const client = read('src/scripts/tool-catalogue.ts');
+  assert.match(card, /<a [^>]*href=\{copy.href\}/);
+  assert.match(card, /href=\{copy.articleHref\}/);
+  assert.match(view, /href=\{'#tools-' \+ id\}/);
+  assert.match(view, /id=\{'tools-' \+ topic.id\}/);
+  assert.doesNotMatch(client, /innerHTML|insertAdjacentHTML|fetch\(|localStorage|eval\(/);
+});

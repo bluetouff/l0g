@@ -1,14 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AnalysisToolsCatalogue from '../../components/AnalysisToolsCatalogue.astro';
-import { analysisTools } from '../../config/analysis-tools.ts';
+import { catalogueTools } from '../../config/tool-topics.ts';
 import { serializeInlineScriptData } from '../../lib/security.ts';
 
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Outils d’analyse l0g',
   description: 'Simulateurs économiques interactifs, sourcés, gratuits et sans tracker.', url: `${SITE}/outils/`, inLanguage: 'fr',
-  mainEntity: { '@type': 'ItemList', numberOfItems: analysisTools.length, itemListElement: analysisTools.map((tool, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'WebApplication', name: tool.fr.title, url: `${SITE}${tool.fr.href}`, description: tool.fr.description, applicationCategory: 'EducationalApplication', isAccessibleForFree: true } })) },
+  mainEntity: { '@type': 'ItemList', numberOfItems: catalogueTools.length, itemListElement: catalogueTools.map((tool, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'WebApplication', name: tool.fr.title, url: `${SITE}${tool.fr.href}`, description: tool.fr.description, applicationCategory: 'EducationalApplication', isAccessibleForFree: true } })) },
 };
 ---
 
