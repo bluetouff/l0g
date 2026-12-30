@@ -8,6 +8,9 @@ const guides = (await getCollection('guides', ({ data }) => !data.draft))
   .sort((a, b) => (b.data.updatedDate ?? b.data.pubDate).getTime() - (a.data.updatedDate ?? a.data.pubDate).getTime())
   .map(g => ({
     id: g.id,
+    source: g.id,
+    tags: g.data.tags,
+    summary: g.data.summary,
     title: g.data.title,
     description: g.data.description,
     category: g.data.category,

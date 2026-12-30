@@ -1,3 +1,4 @@
+import type { GuideNavigation } from '../config/guide-library.ts';
 import { getCollection } from 'astro:content';
 import { guideSocialCacheKey } from './guide-social.mjs';
 import { articleSocialCacheKey } from './article-social.mjs';
@@ -17,11 +18,11 @@ export async function createEditorialCacheKeys() {
   const collections = { posts, postsEn, guides, guidesEn };
   const config = { paths: financingReadingPaths, frenchDossiers, englishLinks: englishEditorialLinks, suggestions: editorialReadingSuggestions };
   const eligible = createStaticEntryEligibility();
-  return (collection: EditorialCollection, entry: (typeof collections)[EditorialCollection][number]) => {
+  return (collection: EditorialCollection, entry: (typeof collections)[EditorialCollection][number], trail?: GuideNavigation) => {
     if (!eligible(entry)) return undefined;
     const key = editorialCacheKey(collection, entry, collections, config);
     return collection === 'posts' || collection === 'postsEn'
       ? articleSocialCacheKey(key, entry, collection === 'posts' ? 'fr' : 'en')
-      : guideSocialCacheKey(key, entry, collection === 'guides' ? 'fr' : 'en');
+      : guideSocialCacheKey({ key, trail }, entry, collection === 'guides' ? 'fr' : 'en');
   };
 }

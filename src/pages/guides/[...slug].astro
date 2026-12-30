@@ -1,4 +1,6 @@
 ---
+import GuidePath from '../../components/GuidePath.astro';
+import { createGuideNavigation } from '../../config/guide-library.ts';
 import GuideOverview from '../../components/GuideOverview.astro';
 import { getCollection, render } from 'astro:content';
 import '../../styles/central-bank-figures.css';
@@ -20,14 +22,18 @@ import { readingTime } from '../../lib/reading-time.ts';
 export async function getStaticPaths() {
   const guides = await getCollection('guides', ({ data }) => !data.draft);
   const cacheKey = await createEditorialCacheKeys();
-  return guides.map((guide) => ({
-    params: { slug: guide.id },
-    props: { guide },
-    cacheKey: cacheKey('guides', guide),
-  }));
+  const navigation = createGuideNavigation(guides, 'fr');
+  return guides.map((guide) => {
+    const trail = navigation(guide.id);
+    return {
+      params: { slug: guide.id },
+      props: { guide, trail },
+      cacheKey: cacheKey('guides', guide, trail),
+    };
+  });
 }
 
-const { guide } = Astro.props;
+const { guide, trail } = Astro.props;
 const ogImage = guide.data.ogImage ?? `/og/${guide.id}.png`;
 const socialCard = guideSocialCard(guide, 'fr');
 const { Content, headings } = await render(guide);
@@ -121,6 +127,7 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
   searchTags={guide.data.tags}
 >
   <div slot="sidebar" class="guide-sidebar">
+    <GuidePath lang="fr" trail={trail} placement="rail" />
     <SupportCard />
     <Sidebar path={Astro.url.pathname} />
   </div>
@@ -131,7 +138,10 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
 
   <article class="rise max-w-2xl" data-pagefind-body>
     <header class="post-head mb-6">
-      <p class="mono-label post-kicker">// <a href="/guides/" class="link-term">Guides</a></p>
+      <p class="mono-label post-kicker">// <a href="/guides/" class="link-term">Guides</a>
+        <span aria-hidden="true"> / </span><a class="link-term" href={trail.category.href}>{trail.category.label}</a>
+        {trail.subject && <><span aria-hidden="true"> / </span><a class="link-term" href={trail.subject.href}>{trail.subject.label}</a></>}
+      </p>
 
       <h1 class="post-title mt-3">
         {guide.data.title}
@@ -151,11 +161,14 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       </div>
 
       <GuideOverview lang="fr" guideId={guide.id} headings={headings} />
+      <GuidePath lang="fr" trail={trail} placement="compact" />
     </header>
 
     <div class="prose" id="guide-content">
       <Content />
     </div>
+
+    <GuidePath lang="fr" trail={trail} placement="next" />
 
     <FrenchRelatedReading id={guide.id} collection="guides" />
 

@@ -1,0 +1,71 @@
+---
+import type { Edition, GuideNavigation } from '../config/guide-library.ts';
+import ToolIcon from './ToolIcon.astro';
+
+interface Props { lang: Edition; trail: GuideNavigation; placement: 'rail' | 'compact' | 'next' }
+const { lang, trail, placement } = Astro.props;
+const { path, items, subject, current } = trail;
+const fr = lang === 'fr';
+const name = path?.label ?? subject?.label;
+const next = path && items[current + 1];
+const label = path ? (fr ? 'Parcours' : 'Reading path') : (fr ? 'Sur le même thème' : 'Related guides');
+const pad = (n: number) => String(n).padStart(2, '0');
+const step = path ? pad(current + 1) + ' / ' + pad(items.length) : '';
+const nextLabel = fr ? 'Étape suivante' : 'Next step';
+const visible = current >= 0 && items.length > 1;
+---
+{visible && placement === 'next' && next && (
+  <a class="continue" href={next.href} data-pagefind-ignore>
+    <span><small>{nextLabel} · {name}</small>{next.title}</span><ToolIcon name="next" size={20} />
+  </a>
+)}
+{visible && placement !== 'next' && (
+  <details class:list={['trail', placement, lang]} open={placement === 'rail'} data-pagefind-ignore>
+    <summary>
+      <span><small>{label} {step}</small><strong>{name}</strong></span>
+      <ToolIcon name="down" size={17} />
+    </summary>
+    <nav aria-label={label + ' · ' + name}>
+      {items.map((item, index) => item.current ? (
+        path && <span class="here" aria-current="step"><b>{pad(index + 1)}</b>{item.label}<em>{fr ? 'Vous êtes ici' : 'You are here'}</em></span>
+      ) : (
+        <a href={item.href} title={item.title}>
+          {path && <b>{pad(index + 1)}</b>}{item.label}<ToolIcon name="out" size={14} />
+        </a>
+      ))}
+    </nav>
+    {next ? (
+      <a class="follow" href={next.href}>
+        {placement === 'rail' && <img src={'/illustrations/guides/' + path.cover + '.webp'} width="640" height="360" alt="" loading="lazy" decoding="async" />}
+        <small>{nextLabel}</small>
+        {next.prompt}
+      </a>
+    ) : subject && <a class="all" href={subject.href}>{subject.label}<ToolIcon name="next" size={16} /></a>}
+  </details>
+)}
+
+<style>
+  .trail,.continue { font:470 .86rem/1.4 var(--font-read); color:var(--color-bright); border:1px solid var(--color-line-strong); border-radius:12px; background:var(--color-surface); padding:0 1rem; text-wrap:pretty; }
+  .compact { margin-top:1rem; }
+  .rail.en { display:none; margin-bottom:1.2rem; }
+  @media(min-width:960px) { .rail.en { display:block; } .compact.en { display:none; } }
+  @media(min-width:64rem) { .compact.fr { display:none; } }
+  .trail summary,.trail nav > *,.all,.continue { display:flex; align-items:center; gap:.65rem; }
+  .trail summary { padding:.95rem 0; cursor:pointer; list-style:none; }
+  .trail summary::-webkit-details-marker { display:none; }
+  .trail :global(svg),.continue :global(svg) { flex:none; margin-left:auto; color:var(--color-nav-idle); }
+  .trail[open] summary :global(svg) { transform:rotate(180deg); }
+  .trail strong { font:560 1.15rem/1.2 var(--font-read); letter-spacing:-.03em; }
+  .compact strong { font-size:1rem; }
+  .trail small,.continue small { display:block; margin-bottom:.36rem; font:500 .66rem/1.4 var(--font-mono); color:var(--color-signal); text-transform:uppercase; letter-spacing:.065em; }
+  .trail nav > * { min-height:2.75rem; padding:.62rem .25rem; border-top:1px solid var(--color-line); letter-spacing:-.012em; }
+  .trail b,.trail em { font:400 .69rem var(--font-mono); color:var(--color-nav-idle); }
+  .trail .here { padding-inline:.48rem; background:color-mix(in srgb,var(--color-signal) 9%,transparent); border-radius:5px; }
+  .here em { margin-left:auto; text-align:right; font:500 .68rem var(--font-read); }
+  .trail .here,.here b,.here em,.trail :is(a,summary):hover,.all,.continue:hover { color:var(--color-signal); }
+  .trail .follow,.all { border-top:1px solid var(--color-line); padding:.95rem 0; }
+  .trail .follow img { width:100%; height:5.7rem; object-fit:cover; border-radius:6px; margin-bottom:.85rem; }
+  .trail .follow { display:block; font-size:.94rem; font-weight:550; letter-spacing:-.02em; }
+  .continue { margin:2rem 0; font-size:1rem; font-weight:550; padding:1.15rem; }
+  .trail :is(a,summary):focus-visible,.continue:focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
+</style>
