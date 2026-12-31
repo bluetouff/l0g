@@ -117,7 +117,10 @@ test('la configuration versionnée sert les fichiers vivants et neutralise les a
   assert.match(riskProvenance, /unavailable \? 'signal indisponible'/);
   assert.match(radar, /unavailable \? 'INDISPONIBLE'/);
   assert.match(nowPage, /filter\(\(signal\) => !isRiskSignalUnavailable\(signal\)\)/);
-  assert.match(nowPage, /unavailable \? 'INDISPONIBLE'/);
+  const nowIndicators = await readFile(new URL('src/lib/now-indicators.ts', root), 'utf8');
+  assert.match(nowPage, /nowIndicators\(diff, history, riskReadings\(english\), english\)/);
+  assert.match(nowIndicators, /!item\.unavailable .*validScore\(signal\.value\)/);
+  assert.match(nowIndicators, /score === null \? t\('Indisponible', 'Unavailable'\)/);
   assert.match(topicPage, /unavailable \? 'INDISPONIBLE'/);
   const performanceAudit = await readFile(new URL('scripts/audit-performance.mjs', root), 'utf8');
   assert.ok(performanceAudit.includes('hasNumericValue || failsClosed'));

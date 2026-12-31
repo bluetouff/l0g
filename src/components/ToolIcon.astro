@@ -33,6 +33,19 @@ const paths = {
   volatility: 'M1 12h5l3-9 5 18 4-13 2 4h3',
   water: 'M2 7q3 -4 7 0t7 0q3 -4 6 0M2 12q3 -4 7 0t7 0q3 -4 6 0M2 17q3 -4 7 0t7 0q3 -4 6 0',
   world: 'M2 12a10 10 0 0 0 20 0 10 10 0 0 0-20 0Zm6 0a4 10 0 0 0 8 0 4 10 0 0 0-8 0ZM2 12h20',
+  pulse: 'M2 12h5l3-9 4 18 3-9h5',
+  audit: 'M4 3h12l4 4v5M15 3v5h5M4 3v18h7M8 8h3m-3 4h3m6 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7m2.5 6 3 3',
+  rise: 'M3 17l6-6 4 4 8-9M14 6h7v7',
+  fall: 'M3 7l6 6 4-4 8 9M14 18h7v-7',
+  flat: 'M3 12h18',
+  gap: 'M3 12h4m10 0h4M8 19l5-14m-1 14 5-14',
+  note: 'M12 2a10 10 0 1 1 0 20 10 10 0 1 1 0-20m0 9v6m0-10v.4',
+  file: 'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+  chev: 'M9 5l7 7-7 7',
+  arrow: 'M3 12h17m-7-7 7 7-7 7',
+  left: 'M21 12H4m7-7-7 7 7 7',
+  check: 'M4 12l5 5L20 6',
+  bookmark: 'M5 4q0-2 2-2h10q2 0 2 2v18l-7-5-7 5z',
 };
 interface Props { name: keyof typeof paths; size?: number }
 const { name, size = 18 } = Astro.props;

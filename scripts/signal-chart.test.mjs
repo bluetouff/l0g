@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { deltaText, markerTime, sinceVisit, visitPoints } from '../src/lib/now-visit.ts';
 import { nowComparison } from '../src/lib/now-comparison.ts';
 import assert from 'node:assert/strict';
 import { buildSignalChartSnapshot, compactChartPoints, directionForDelta, chartSelection, frenchChartSummary } from '../src/lib/signal-chart.ts';
@@ -163,4 +164,41 @@ test('a same-day methodology change cannot disappear between daily closing point
   assert.deepEqual(drawn.map(p => p.value), [50, 51, 47]);
   assert.equal(drawn[1].breakBefore, true);
   assert.ok(!drawn[2].breakBefore);
+});
+
+test('la date de passage doit être un instant ISO enregistré, valide et non futur', () => {
+  const now = Date.parse('2026-03-01T00:00:00.000Z');
+  assert.equal(markerTime(new Date(now).toISOString(), now), now);
+  for (const raw of [null, '', 'not a date', '2026-02-29T00:00:00.000Z', new Date(now + 1).toISOString()]) {
+    assert.equal(markerTime(raw, now), null);
+  }
+});
+
+test('la visite utilise le dernier relevé connu à la date retenue, y compris un zéro', () => {
+  const history = visitPoints([0, 0, 3].map((value, i) => ({
+    seriesDate: new Date(i + 10).toISOString(), value, scale: 100, sourceStatus: 'ok', methodologyVersion: '1',
+  })));
+  assert.deepEqual(history, [[10, 0, true], [12, 3, true]]);
+  assert.deepEqual(sinceVisit(history, 11, 12, 3), { baseline: 0, delta: 3 });
+  assert.deepEqual(sinceVisit(history, 9, 12, 3), { baseline: null, delta: null });
+  assert.deepEqual(sinceVisit(history, 12, 12, 3), { baseline: 3, delta: null });
+  assert.equal(sinceVisit([[10, 0, true]], 11, 12, 0).delta, 0);
+  assert.equal(deltaText(0, false), 'Stable');
+  assert.equal(deltaText(null, true), 'N/C');
+});
+
+test('une rupture même transitoire, un repli ou une valeur invalide bloquent le calcul', () => {
+  const history = visitPoints(['1', '2', '1', '1', '1'].map((methodologyVersion, i) => ({
+    seriesDate: new Date(i + 10).toISOString(), value: 42, scale: 100,
+    sourceStatus: i === 3 ? 'fallback' : 'ok', methodologyVersion,
+  })));
+  assert.deepEqual(sinceVisit(history, 10, 14, 42), { baseline: 42, delta: null });
+  assert.equal(sinceVisit(history, 12, 14, 42).delta, 0);
+  assert.deepEqual(sinceVisit(history, 13, 14, 42), { baseline: null, delta: null });
+  for (const bad of [null, '42', 101, -1, NaN, Infinity]) {
+    assert.equal(sinceVisit(history, 12, 14, bad).delta, null);
+  }
+  for (const bad of [null, {}, [[10, 1, 'true']], [[10, 101, true]], [[11, 10, true], [10, 11, true]]]) {
+    assert.equal(sinceVisit(bad, 12, 14, 42).delta, null);
+  }
 });

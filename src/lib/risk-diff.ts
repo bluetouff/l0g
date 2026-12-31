@@ -250,8 +250,10 @@ function buildSignalMoves(history: ReturnType<typeof buildSignalHistorySurface>,
   };
 }
 
-export function buildRiskDiffSurface(posts: PostEntry[], guides: GuideEntry[], risk: RiskSnapshotInput | null) {
-  const signalHistory = buildSignalHistorySurface();
+export function buildRiskDiffSurface(
+  posts: PostEntry[], guides: GuideEntry[], risk: RiskSnapshotInput | null,
+  signalHistory = buildSignalHistorySurface(),
+) {
   const anchor =
     signalHistory.coverage.lastSeriesDate ??
     iso(risk?.updated) ??

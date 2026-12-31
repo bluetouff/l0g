@@ -5,16 +5,24 @@ import { join } from 'node:path';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RiskBand from '../components/RiskBand.astro';
 import RiskProvenance from '../components/RiskProvenance.astro';
-import SectionSignature from '../components/SectionSignature.astro';
+import '../styles/now.css';
+import Icon from '../components/ToolIcon.astro';
+import Art from '../components/DashboardArt.astro';
+import Chart from '../components/NowChart.astro';
+import Delta from '../components/NowDelta.astro';
+import { buildSignalHistorySurface } from '../lib/signal-history.ts';
+import { riskReadings } from '../lib/risk-readings.ts';
+import { nowIndicators } from '../lib/now-indicators.ts';
+import { deltaText } from '../lib/now-visit.ts';
 import WeeklyCta from '../components/WeeklyCta.astro';
 import { sortGuides, sortPosts } from '../lib/agent-surface.ts';
-import { nowComparison } from '../lib/now-comparison.ts';
+
 import { buildRiskDiffSurface } from '../lib/risk-diff.ts';
-import { isRiskSignalUnavailable, retainedYen, riskSignalMeta } from '../config/risk-signals.ts';
+import { isRiskSignalUnavailable } from '../config/risk-signals.ts';
 import { serializeInlineScriptData } from '../lib/security.ts';
 
 import EnglishGuidesLayout from '../layouts/EnglishGuidesLayout.astro';
-import { signalNamesEn } from '../lib/signal-series-en.ts';
+
 import { latestWeeklyEdition } from '../config/weekly-editions.ts';
 import { englishWeeklyEditions } from '../config/weekly-editions-en.ts';
 
@@ -22,17 +30,6 @@ interface Props { english?: boolean; }
 const { english = false } = Astro.props;
 const Layout = english ? EnglishGuidesLayout : BaseLayout;
 const t = (fr: string, en: string) => english ? en : fr;
-const levels = new Map([
-  ['Très faible', 'Very low'], ['Faible', 'Low'], ['Modéré', 'Moderate'], ['Modérée', 'Moderate'],
-  ['Élevé', 'High'], ['Élevée', 'High'], ['Très élevé', 'Very high'], ['Critique', 'Critical'],
-  ['Extrême', 'Extreme'], ['Neutre', 'Neutral'], ['Tendu', 'Tight'], ['Vigilance', 'Watch'],
-]);
-function level(value?: string | null) {
-  if (!value) return t('niveau non publié', 'level unavailable');
-  return english ? levels.get(value) ?? value : value;
-}
-const names: Record<string, { shortName: string; description: string }> = signalNamesEn;
-
 type RiskSignal = {
   key: string;
   value?: number | null;
@@ -75,11 +72,6 @@ function formatDate(value?: string | Date | null, withTime = false) {
   });
 }
 
-function signed(value: number | null) {
-  if (value == null) return t('baseline absente', 'baseline unavailable');
-  return `${value > 0 ? '+' : ''}${value.toLocaleString(t('fr-FR', 'en-GB'))} point${(english ? Math.abs(value) !== 1 : Math.abs(value) >= 2) ? 's' : ''}`;
-}
-
 const meaning: Record<string, { importance: string; next: string }> = {
   us: {
     importance: t('Le régime macro américain influence les taux, le dollar, la liquidité mondiale et le prix du risque.', 'The US economy influences interest rates, the dollar, global liquidity and the price investors put on risk.'),
@@ -117,29 +109,28 @@ const riskForDiff = risk ? {
       tone: signal.tone ?? undefined,
     })),
 } : null;
-const diff = buildRiskDiffSurface(posts, guides, riskForDiff);
-const signals = (risk?.indices ?? []).filter((signal) => riskSignalMeta[signal.key]);
-const { selected, moves, example, count } = nowComparison(diff.windows, signals);
+
+const history = buildSignalHistorySurface();
+const diff = buildRiskDiffSurface(posts, guides, riskForDiff, history);
+const { indicators, periods } = nowIndicators(diff, history, riskReadings(english), english);
 const englishPosts = english ? await getCollection('postsEn', ({ data }) => !data.draft) : [];
-const latest = (english ? sortPosts(englishPosts) : posts).slice(0, 6);
 const weekly = english ? latestWeeklyEdition(englishWeeklyEditions(englishPosts)) : null;
-const confidence = english
-  ? ({ haut: 'high', moyen: 'medium', limité: 'limited' } as Record<string, string>)[selected.confidence.label]
-  : selected.confidence.label;
-const caveats = english ? [
-  'Comparisons of models require a public history of earlier versions.',
-  'Changes use the archived observations in signals/history. We compare only indicators with a baseline for the period.',
-  'The dates in public snapshots determine whether a source is out of date. The site build does not request new data from external sources.',
-  'Source dates beyond the snapshot date count as forecast horizons and are excluded from new observations.',
-  'New claims are identified using publication, observation or revision dates in claims.json.',
-] : diff.limitations;
-const daily = selected.window === '1d';
-const referenceLabel = daily ? t('sur 24 heures', '24-hour period') : t('sur sept jours', 'seven-day period');
-const exampleSignal = signals.find((signal) => signal.key === example?.instrument);
+const latest = (english ? sortPosts(englishPosts) : posts).map(post => ({
+  href: t('/posts/', '/en/analysis/') + post.id + '/',
+  title: post.data.title,
+  date: post.data.updatedDate ?? post.data.pubDate,
+})).sort((a, b) => b.date.getTime() - a.date.getTime()).slice(0, 7);
 const seriesBase = t('/series/', '/en/series/');
-const seriesHref = example
-  ? `${seriesBase}?window=${daily ? 1 : 7}&signal=${example.instrument}`
-  : seriesBase;
+const methodBase = t('/methodologie/', '/en/methodology/');
+const tabs = [
+  ['brief', 'pulse', t('Le point', 'Briefing')],
+  ['changes', 'list', t('Variations', 'Changes')],
+  ['verify', 'audit', t('Vérifier', 'Evidence')],
+] as const;
+const clock = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), { timeZone: 'Europe/Paris', hour: '2-digit', minute: '2-digit' });
+const hour = (date?: string | null) => date && Number.isFinite(Date.parse(date)) ? clock.format(Date.parse(date)) : t('Non daté','Undated');
+const day = new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), { timeZone: 'Europe/Paris', day: 'numeric', month: 'short' });
+const initial = periods.find(p => p.count)?.key ?? '1d';
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 
 const jsonLd = {
@@ -165,403 +156,238 @@ const jsonLd = {
   sidebar={false}
 >
   <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
-
-  <article class="now-page" data-pagefind-body>
-    <div class="now-opening">
-      <header class="now-hero">
-        <p class="mono-label">// {t('Maintenant', 'Now')} · {formatDate(selected.until, true)} · {t('heure de Paris', 'Paris time')}</p>
-        <h1>{daily ? t('Depuis 24 heures', 'The past 24 hours') : t('Depuis sept jours', 'The past seven days')}</h1>
-        {example ? (
-          <div class="now-lead">
-            <div>
-              <h2>{english ? names[example.instrument]?.shortName : riskSignalMeta[example.instrument]?.identity.shortName ?? example.label} · {signed(example.delta)}</h2>
-              <p>{meaning[example.instrument]?.importance}</p>
-              {exampleSignal?.qualityStatus === 'official-delayed' && (
-                <p class="now-delay">{t('Cette série inclut des données officielles publiées en différé.', 'This series includes official data released with a delay.')}</p>
-              )}
-              <nav><a href={seriesHref}>{t('Vérifier la série', 'Check the series')} →</a>
-                <a href="#changes-title">{t('Tous les mouvements', 'All changes')} ↓</a></nav>
-            </div>
-            <figure class="now-compare">
-              <figcaption class="mono-label">{t('Publications l0g · Points sur 100', 'l0g releases · Points out of 100')}</figcaption>
-              {[example.baseline, example.current].map((point) => point?.value != null && (
-                <div>
-                  <time datetime={point.seriesDate}>{formatDate(point.seriesDate, true)}</time>
-                  <span class="meter" aria-hidden="true"><span style={{ width: `${point.value}%` }} /></span>
-                  <b>{point.value}</b>
-                </div>
-              ))}
-              <small>{t('Dernier relevé disponible au début de la période et dernier relevé archivé.', 'Last release at or before the start of the period and latest archived release.')}</small>
-            </figure>
-          </div>
-        ) : (
-          <p class="now-unavailable">{t('Aucune comparaison disponible pour cette période.', 'No comparable readings are available for this period.')} <a href={seriesHref}>{t('Consulter les séries', 'Check the series')} →</a></p>
-        )}
-      </header>
-      <RiskBand english={english} />
+  <article class="now-page" data-now data-default-window={initial} data-pagefind-body>
+    <header class="intro">
+      <div class="headline">
+        <h1>{t('Maintenant', 'Now')}<span>.</span></h1>
+        <p><Icon name="time" /><time datetime={diff.anchorDate}>{formatDate(diff.anchorDate, true)}</time><i>·</i>{t('Paris', 'Paris time')}</p>
+      </div>
+      <nav class="extras">
+        <a href={t('/dashboards/', '/en/dashboards/')}><Icon name="all" />{t('Tableaux de bord', 'Dashboards')}</a>
+        <a href={seriesBase}><Icon name="volatility" />{t('Historique', 'History')}</a>
+        <a class="other" href={t('/en/now/', '/maintenant/')} hreflang={t('en', 'fr')} lang={t('en','fr')}>
+          <Icon name="world" />{t('English', 'Français')}
+        </a>
+      </nav>
+    </header>
+    <div class="strip" data-pagefind-ignore>
+      <nav class="tabs" aria-label={t('Présentation', 'Layout')}>
+        {tabs.map(([mode, icon, name]) => (
+          <button type="button" data-tab={mode} aria-pressed="false" aria-controls="now-content">
+            <Icon name={icon} />{name}
+          </button>
+        ))}
+      </nav>
+      <div class="windows" role="group" aria-label={t('Période', 'Period')}>
+        {periods.map(p => <button type="button" data-period={p.key} aria-pressed={p.key === initial}>{p.label}</button>)}
+      </div>
+      <button type="button" class="localmark" data-back hidden><Icon name="left" />{t('Retour', 'Back')}</button>
     </div>
 
-    <section class="visit-panel rise" id="since-last-visit" aria-labelledby="visit-title">
-      <span class="visit-orbit" aria-hidden="true"><i></i></span>
-      <div>
-        <p class="mono-label">{t('// depuis votre dernier passage', '// since your last visit')}</p>
-        <h2 id="visit-title">{t('Votre repère de lecture reste sur cet appareil.', 'Your reading history stays on this device.')}</h2>
-        <p id="visit-summary">
-          {t('Première visite détectée. l0g enregistre uniquement la date de ce passage dans ce navigateur.', 'On your first visit, l0g saves only the time of your visit in this browser.')}
-        </p>
-        <small id="visit-detail">{t('Aucun compte, cookie publicitaire ou suivi distant.', 'No account, advertising cookies or remote tracking.')}</small>
-      </div>
-      <button type="button" id="visit-mark">{t('Marquer comme lu', 'Mark as read')}</button>
-    </section>
-
-    {weekly ? (
-      <a class="visit-panel rise" href="/en/weekly/">
-        <span class="visit-orbit" aria-hidden="true"><i></i></span>
-        <div>
-          <p class="mono-label">// l0g Weekly · {formatDate(weekly.publishedAt)}</p>
-          <strong>{weekly.title}</strong>
-          <p>Read the week’s main stories and see which developments to watch next.</p>
-        </div>
-      </a>
-    ) : <WeeklyCta variant="now" />}
-
-    <section class="now-section" aria-labelledby="changes-title">
-      <SectionSignature
-        index="01"
-        eyebrow={t('mouvements', 'changes')}
-        title={t('Mouvements documentés', 'Changes in the indicators')}
-        id="changes-title"
-        description={t(`Comparaison ${referenceLabel}. Chaque écart repose sur deux publications archivées et une méthode comparable.`, `Comparison for the ${referenceLabel}. A change requires a published starting value.`)}
-      />
-
-      <dl class="now-stats">
-        <div><dt>{t('fenêtre retenue', 'period')}</dt><dd>{selected.window}</dd></div>
-        <div><dt>{t('signaux comparables', 'comparable indicators')}</dt><dd>{count}/{selected.signalMoves.coverage.instruments}</dd></div>
-        <div><dt>{t('confiance documentaire', 'confidence in the evidence')}</dt><dd>{confidence}</dd></div>
-        <div><dt>{t('ancre des données', 'data as of')}</dt><dd>{formatDate(selected.until)}</dd></div>
-      </dl>
-
-      {moves.length ? (
-        <div class="change-grid">
-          {moves.map((move) => {
-            const direction = (move.delta ?? 0) > 0 ? 'hausse' : 'baisse';
-            const signal = signals.find((item) => item.key === move.instrument);
-            const copy = meaning[move.instrument];
-            return (
-              <article class="change-card instrument-plate" data-direction={direction}>
-                <div class="change-head">
-                  <span>{english ? direction === 'hausse' ? 'up' : 'down' : direction}</span>
-                  <strong>{signed(move.delta)}</strong>
-                </div>
-                <h3>{english ? names[move.instrument]?.shortName ?? move.instrument : move.label}</h3>
-                <p class="change-transition">
-                  {level(move.baseline?.level)} <span aria-hidden="true">→</span> {level(move.current?.level)}
-                </p>
-                <dl>
-                  <div>
-                    <dt>{t('Pourquoi c’est important', 'Why it matters')}</dt>
-                    <dd>{copy?.importance ?? t('Ce signal doit être lu dans son propre périmètre et relié aux données qui le composent.', 'Check the underlying data and the scope of this indicator.')}</dd>
-                  </div>
-                  <div>
-                    <dt>{t('Incertitude', 'Uncertainty')}</dt>
-                    <dd>
-                      {move.limitations.length
-                        ? english ? move.baseline ? 'The methodology changed during this period, so the two values cannot be compared.' : 'The series has no reading at or before the start of this period.' : move.limitations.join(' ')
-                        : t(`Variation calculée entre ${formatDate(move.baseline?.seriesDate)} et ${formatDate(move.current?.seriesDate)}. Elle ne démontre pas une causalité.`, `This compares ${formatDate(move.baseline?.seriesDate)} with ${formatDate(move.current?.seriesDate)}. The cause of the change remains open.`)}
-                    </dd>
-                  </div>
-                  <div>
-                    <dt>{t('À vérifier ensuite', 'Next release to check')}</dt>
-                    <dd>{copy?.next ?? t('Consulter la prochaine publication de la source primaire et la méthodologie.', 'Check the next release from the source against the published methodology.')}</dd>
-                  </div>
-                </dl>
-                {signal && <RiskProvenance english={english} signal={signal} />}
-              </article>
-            );
-          })}
-        </div>
-      ) : (
-        <div class="now-empty instrument-plate">
-          <strong>{t('Pas de mouvement comparable à publier sur cette fenêtre.', 'No comparable changes in this period')}</strong>
-          <p>
-            {t('Les archives distinguent les valeurs inchangées des séries sans point de départ comparable.', 'The archive distinguishes unchanged readings from series with no comparable starting point.')}
-          </p>
-        </div>
-      )}
-    </section>
-
-    <section class="now-section" aria-labelledby="signals-title">
-      <SectionSignature
-        index="02"
-        eyebrow={t('instantané daté', 'dated snapshot')}
-        title={t('Les cinq instruments, séparément', 'Five indicators, five different measures')}
-        id="signals-title"
-        description={t('Ces fiches décrivent le relevé publié avec la page. Les indicateurs en haut de page peuvent avoir été actualisés depuis.', 'These notes cover the release included with this page. The indicators at the top may have been updated since.')}
-        href={t('/radar/', '/en/radar/')}
-        linkLabel={t('Voir leurs transmissions', 'Explore the connections')}
-      />
-      <div class="signal-grid">
-        {signals.map((signal) => {
-          const retained = retainedYen(signal);
-          const unavailable = signal.value == null || (isRiskSignalUnavailable(signal) && !retained);
+    <div id="now-content">
+      <section data-view="brief" aria-label={tabs[0][2]}>
+        {periods.map(({ key, duration, lead, index }) => {
+          const item = lead?.periods[index];
           return (
-          <article class="signal-card instrument-plate" id={`signal-${signal.key}`}>
-            <div class="signal-reading">
-              <div>
-                <span>{english ? names[signal.key]?.shortName : riskSignalMeta[signal.key].identity.shortName}</span>
-                <small>{retained && t('Dernier score vérifié · ', 'Last verified score · ')}{formatDate(signal.sourceUpdatedAt ?? signal.sourcePublishedAt, true)}</small>
+            <div data-window={key} hidden={initial !== key}>
+              {lead && item ? (
+                <section class="lead block" data-accent={lead.accent}>
+                  <div class="drawing"><Art slug={lead.slug} /></div>
+                  <div class="copy">
+                    <div class="kicker"><Icon name="pulse" />{lead.short}<i />{duration}</div>
+                    <h2>{item.title}</h2>
+                    <div class="shift"><span>{item.start?.value}</span><Icon name="arrow" />
+                      <span class="val big">{lead.score}<small>/100</small></span><span class:list={['band', lead.tone]}>{lead.level}</span>
+                    </div>
+                    <p>{item.partial
+                      ? t('Certains relevés reposent sur des données partielles ou différées.', 'Some readings use partial or delayed data.')
+                      : meaning[lead.key].importance}</p>
+                    <a class="action" href={'#signal-' + lead.key} data-pick={lead.key}>
+                      {t('Vérifier le calcul', 'Check the calculation')}<Icon name="arrow" />
+                    </a>
+                  </div>
+                  <Chart range={item.range} english={english} window={key} label={item.title} />
+                </section>
+              ) : <p class="empty block">{t('Aucun écart comparable sur cette période.', 'No comparable readings for this period.')}</p>}
+              <div class="sectionhead">
+                <h2>{lead ? t('Les autres indicateurs', 'Other indicators') : t('Les indicateurs', 'Indicators')}</h2>
+                <a href="#changes-title" data-go="changes">{t('Tous les écarts', 'All changes')}<Icon name="arrow" /></a>
               </div>
-              <strong>
-                {english ? (unavailable ? 'UNAVAILABLE' : signal.value ?? 'n/a') : unavailable ? 'INDISPONIBLE' : signal.value ?? '—'}
-                {!unavailable && <small>/{signal.scale ?? 100}</small>}
-              </strong>
+              <div class="shelf4">
+                {indicators.filter(d => d !== lead).map(d => (
+                  <a class="tile block" data-accent={d.accent} href={'#signal-' + d.key} data-pick={d.key}>
+                    <span class="topname">{d.short}<Icon name="arrow" /></span><Art slug={d.slug} />
+                    <span class="reading">
+                      <span class="val">{d.score ?? '—'}{d.score !== null && <small>/100</small>}</span>
+                      <Delta english={english} delta={d.periods[index].delta} issue={d.periods[index].issue} />
+                    </span>
+                    <span class="under"><span>{d.reason || d.periods[index].issue || d.warning || d.level}</span>
+                      <time title={d.status}><Icon name="time" />{hour(d.source)}</time>
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
-            <p>{english ? names[signal.key]?.description : riskSignalMeta[signal.key].identity.description}</p>
-            <RiskProvenance english={english} signal={signal} compact />
-          </article>
           );
         })}
-      </div>
-    </section>
+      </section>
 
-    <section class="now-section" aria-labelledby="latest-title">
-      <SectionSignature
-        index="03"
-        eyebrow="publications"
-        title={t('Les dernières analyses', 'Latest analysis')}
-        id="latest-title"
-        description={t('Les articles nouveaux ou révisés servent aussi au repère local « depuis votre dernier passage ».', 'Your browser checks these publication and revision dates against your last visit.')}
-      />
-      <div class="latest-grid">
-        {latest.map((post, index) => {
-          const refDate = post.data.updatedDate ?? post.data.pubDate;
-          return (
-            <a
-              href={`${t('/posts/', '/en/analysis/')}${post.id}/`}
-              class="latest-card"
-              data-now-article
-              data-published={refDate.toISOString()}
-            >
-              <span>{String(index + 1).padStart(2, '0')}</span>
-              <time datetime={refDate.toISOString()}>{formatDate(refDate)}</time>
-              <strong>{post.data.title}</strong>
-              <p>{post.data.description}</p>
-              <small>{t('Lire l’analyse', 'Read the analysis')} <i aria-hidden="true">›</i></small>
+      <section data-view="changes" id="changes-title" aria-label={tabs[1][2]}>
+        <div class="matrix block">
+          <div class="row cap">
+            <span>{t('Indicateur', 'Indicator')}</span><span>Score /100</span>
+            {periods.map(p => <button type="button" data-period={p.key} aria-pressed={p.key === initial}>{p.label}<Icon name="down" /></button>)}
+            <span>Source · Paris</span>
+          </div>
+          {indicators.map(d => (
+            <a class="row" href={'#signal-' + d.key} data-accent={d.accent} data-pick={d.key}>
+              <span class="topic"><Art slug={d.slug} /><span><strong>{d.short}</strong><small>{d.sub}</small></span></span>
+              <span class="valuebox">
+                <span class:list={['gauge', d.tone]} style={d.score === null ? undefined : {'--pct': d.score + '%'}}><b>{d.score ?? '—'}</b></span>
+                <span class:list={['band',d.tone]}>{d.reason || d.warning || d.level}</span>
+              </span>
+              {d.periods.map((p,j) => <span class:list={['cell',{chosen: p.window === initial}]} data-cell={p.window}>
+                <span class="sr-only">{periods[j].duration} </span><Delta english={english} delta={p.delta} issue={p.issue} />
+              </span>)}
+              <span class="hour" title={d.status}><Icon name="time" />{hour(d.source)}</span><Icon name="chev" />
             </a>
-          );
-        })}
-      </div>
-    </section>
+          ))}
+        </div>
+        <div class="matrix-note">
+          <Icon name="note" /><div>
+            {periods.map(p => <b data-window={p.key} hidden={initial !== p.key}>{p.count}/5 {t('indicateurs comparables sur', 'indicators comparable over')} {p.duration}</b>)}
+            <span>{t('N.C. signifie non comparable. Chaque écart se lit sur l’échelle de son indicateur.', 'N/C means not comparable. Each indicator has its own scale.')}</span>
+          </div>
+          <a href={t('/risk-diff/', '/en/risk-diff/')}><Icon name="out" />{t('Audit des écarts', 'View full audit')}</a>
+        </div>
+      </section>
 
-    <section class="now-note">
-      <p class="mono-label">// {t('limites de lecture', 'coverage and limitations')}</p>
-      <ul>
-        {caveats.map((limit) => <li>{limit}</li>)}
-      </ul>
-      <div>
-        <a href={t('/risk-diff/', '/en/risk-diff/')}>{t('Audit détaillé des mouvements', 'Explore changes in detail')}</a>
-        <a href={t('/series/', '/en/series/')}>{t('Historique des signaux', 'Historical data')}</a>
-        <a href={t('/methodologie/', '/en/methodology/')}>{t('Méthodologies', 'Methods')}</a>
-      </div>
-    </section>
+      <section class="detailgrid" data-view="verify" aria-label={tabs[2][2]}>
+        <nav class="chooser block" aria-label={t('Indicateurs', 'Indicators')}>
+          {indicators.map(d => (
+            <a href={'#signal-' + d.key} data-pick={d.key} data-accent={d.accent}>
+              <Art slug={d.slug} /><span>{d.short}<small>{d.reason || d.warning || d.level}</small></span><b>{d.score ?? '—'}</b><Icon name="chev" />
+            </a>
+          ))}
+        </nav>
+        {indicators.map(d => (
+          <section class="proof block" data-accent={d.accent} data-signal={d.key} id={'signal-' + d.key}>
+            {d.periods.map((item, index) => (
+              <div class="proof-body" data-window={item.window} hidden={initial !== item.window}>
+                <div class="feature">
+                  <div class="reason">
+                    <div class="kicker"><Icon name="audit" />{d.short}<i />{periods[index].label}</div>
+                    <h2>{item.delta === null ? (d.reason || item.issue) : item.title}</h2>
+                    <p>{item.explanation}</p>
+                    <div class="state">
+                      <Delta english={english} delta={item.delta} issue={item.issue} full />
+                      <span>{d.status}</span>
+                    </div>
+                  </div>
+                  <Art slug={d.slug} />
+                </div>
+                <div class="chain">
+                  <div class="step"><span>{t('Départ','Start')}</span><b>{item.start?.value ?? '—'}<small>/100</small></b>
+                    {item.start && <time datetime={item.start.seriesDate}>{day.format(Date.parse(item.start.seriesDate))} <i>·</i> {hour(item.start.seriesDate)}</time>}
+                  </div>
+                  <div class="step middle">
+                    <span>{item.broken ? t('Rupture','Break') : t('Variation','Change')}</span>
+                    <b>{item.delta === null ? <Icon name="gap" /> : deltaText(item.delta, english)}</b>
+                    {item.broken ? <time datetime={item.broken.seriesDate}>{day.format(Date.parse(item.broken.seriesDate))} <i>·</i> {hour(item.broken.seriesDate)}</time>
+                      : <small>{periods[index].duration}</small>}
+                  </div>
+                  <div class="step"><span>{t('Dernier relevé','Latest')}</span><b>{d.score ?? '—'}<small>/100</small></b>
+                    {d.asOf && <time datetime={d.asOf}>{day.format(Date.parse(d.asOf))} <i>·</i> {hour(d.asOf)}</time>}
+                  </div>
+                </div>
+              </div>
+            ))}
+            <div class="refs">
+              <span><Icon name="book" />{d.sources.join(' · ')}</span>
+              <nav>
+                <a href={seriesBase + d.series.slug + '/'}><Icon name="volatility" />{t('Historique', 'History')}</a>
+                <a href={methodBase + (d.methodologySlug ?? d.slug) + '/'}><Icon name="accounts" />{t('Méthode', 'Method')}</a>
+                <a href={d.series.downloads.csv} download><Icon name="file" />CSV</a>
+              </nav>
+            </div>
+            <div class="evidence">
+              {d.signal && <RiskProvenance english={english} signal={d.signal} compact />}
+              <p>{meaning[d.key].next}</p>
+            </div>
+          </section>
+        ))}
+      </section>
+
+      <section data-view="visit" id="since-last-visit" aria-labelledby="visit-title">
+        <div class="summaryline">
+          <div>
+            <h2 id="visit-title" aria-live="polite">{t('Depuis mon passage', 'Since my last visit')}</h2>
+            <p id="visit-detail">{t('Le repère reste dans ce navigateur.', 'The marker stays in this browser.')}</p>
+          </div>
+          <button type="button" id="visit-mark"><Icon name="check" />{t('Marquer comme lu', 'Mark as read')}</button>
+        </div>
+        <div class="two">
+          <section class="movements block">
+            <header><b>{t('Indicateurs', 'Indicators')}</b><span>{t('À ma visite','Last visit')}</span><span>{t('À présent','Now')}</span><span>{t('Écart','Change')}</span></header>
+            {indicators.map(d => (
+              <a href={'#signal-' + d.key} data-pick={d.key} data-accent={d.accent}
+                data-history={JSON.stringify(d.visit)} data-current={d.comparable ? d.score : undefined} data-as-of={d.asOf}>
+                <span class="topic"><Art slug={d.slug} /><strong>{d.short}</strong></span>
+                <span data-before>—</span><b>{d.score ?? '—'}</b><span><span class="delta gap" data-variation>—</span></span>
+              </a>
+            ))}
+            <footer><Icon name="note" />{t('Scores sur 100. N.C. indique une méthode différente ou un relevé manquant.', 'Scores out of 100. N/C indicates a method break or a missing reading.')}</footer>
+          </section>
+          <section class="newsrail block" id="latest-title">
+            <div class="newslead">
+              <h3 class="kicker"><Icon name="book" /><span data-news-count>{t('Dernières analyses','Latest analysis')}</span></h3>
+              <div data-unread></div>
+            </div>
+            <div class="earlier">
+              <h3>{t('Dernières analyses','Latest analysis')}</h3>
+              {latest.slice(0,6).map(post => (
+                <a class="recent" href={post.href} data-now-article data-published={post.date.toISOString()}>
+                  <time datetime={post.date.toISOString()}>{formatDate(post.date, true)}</time>
+                  <strong>{post.title}</strong><Icon name="out" />
+                </a>
+              ))}
+            </div>
+            <a class="all-news" data-next-article={latest[6]?.date.toISOString()} href={t('/', '/en/')}>
+              {t('Toutes les analyses', 'All analysis')}<Icon name="arrow" />
+            </a>
+          </section>
+        </div>
+      </section>
+    </div>
+
+    <a class="journal block" href="#since-last-visit" data-go="visit">
+      <Icon name="bookmark" /><span>{t('Depuis mon passage','Since my last visit')}</span>
+      <span class="subject">{latest[0]?.title}</span><Icon name="arrow" />
+    </a>
+    <footer class="note"><span><Icon name="note" />{t('Archives l0g · Scores sur 100 · Heures de Paris · Chaque série a sa propre méthode.', 'l0g archives · Scores out of 100 · Paris time · Each series has its own method.')}</span>
+      <a href={methodBase}>{t('Lire les méthodes','Explore methods')}<Icon name="arrow" /></a>
+    </footer>
+    <nav class="endlinks"><a href={t('/dashboards/', '/en/dashboards/')}><Icon name="all" />{t('Tableaux de bord','Dashboards')}</a>
+      <a href={seriesBase}><Icon name="volatility" />{t('Historique','History')}</a>
+      <a href={methodBase}>{t('Méthodes','Methods')}</a>
+    </nav>
+    <details class="scope">
+      <summary>{t('Calcul des écarts et limites','How comparisons work')}</summary>
+      <p>{t('Pour chaque période, l0g retient le dernier score publié au plus tard au début de la période et le compare au dernier relevé disponible. Le graphique suit les heures de publication, en heure de Paris. Les écarts ne sont pas des probabilités.',
+        'Each comparison uses the last available reading at or before the start of the period and the latest available reading. The chart uses publication times in Paris. Changes are measured in points, not probabilities.')}</p>
+      {periods.map(p => <p data-window={p.key} hidden={initial !== p.key}>{p.duration} · {t('Confiance documentaire','Confidence in the evidence')} · {p.confidence}</p>)}
+      <a href={t('/risk-diff/', '/en/risk-diff/')}>{t('Audit détaillé des mouvements', 'Explore changes in detail')}</a>
+    </details>
   </article>
+  <details class="now-live">
+    <summary>{t('Derniers scores actualisés depuis la publication', 'Latest readings since publication')}</summary>
+    <RiskBand english={english} />
+  </details>
+  {weekly ? (
+    <a class="now-weekly" href="/en/weekly/">
+      <span>l0g Weekly · {formatDate(weekly.publishedAt)}</span><strong>{weekly.title}</strong>
+    </a>
+  ) : <WeeklyCta variant="now" />}
 </Layout>
 
-<script>
-  // @ts-nocheck
-  (function () {
-    var en = document.documentElement.lang === 'en';
-    var key = 'l0g:last-visit-v1';
-    var summary = document.getElementById('visit-summary');
-    var detail = document.getElementById('visit-detail');
-    var button = document.getElementById('visit-mark');
-    var entries = Array.from(document.querySelectorAll('[data-now-article][data-published]'));
-    if (!summary || !detail || !button) return;
-
-    function validDate(value) {
-      var time = Date.parse(value || '');
-      return Number.isFinite(time) ? time : null;
-    }
-
-    function render(marker) {
-      var markerTime = validDate(marker);
-      if (markerTime === null) {
-        summary.textContent = en ? 'Welcome to your first visit. Your reading history starts here.' : 'Première visite détectée. Votre repère commence maintenant.';
-        detail.textContent = en ? 'Your browser stores the date locally. You can use this feature without an account or remote tracking.' : 'La date est conservée localement dans ce navigateur, sans compte ni suivi distant.';
-        return;
-      }
-      var unread = entries.filter(function (entry) {
-        var published = validDate(entry.getAttribute('data-published'));
-        return published !== null && published > markerTime;
-      });
-      summary.textContent = en
-        ? (unread.length ? unread.length + ' new or revised article' + (unread.length === 1 ? '' : 's') + ' since your last visit.' : 'No new or revised articles since your last visit.')
-        : unread.length
-        ? unread.length + ' analyse' + (unread.length > 1 ? 's' : '') + ' nouvelle' + (unread.length > 1 ? 's' : '') + ' ou révisée' + (unread.length > 1 ? 's' : '') + ' depuis votre repère.'
-        : 'Aucune analyse nouvelle ou révisée depuis votre repère.';
-      detail.textContent = en ? 'Last visit on this device, Paris time: ' + new Date(markerTime).toLocaleString('en-GB', { timeZone: 'Europe/Paris' }) + '.' : 'Repère local : ' + new Date(markerTime).toLocaleString('fr-FR') + '.';
-    }
-
-    var marker = null;
-    try { marker = localStorage.getItem(key); } catch (error) {}
-    if (marker === null) {
-      var firstVisit = new Date().toISOString();
-      try { localStorage.setItem(key, firstVisit); } catch (error) {}
-      render(null);
-    } else {
-      render(marker);
-    }
-
-    button.addEventListener('click', function () {
-      var now = new Date().toISOString();
-      try { localStorage.setItem(key, now); } catch (error) {}
-      render(now);
-      button.textContent = en ? 'Marked as read' : 'Repère mis à jour';
-      window.setTimeout(function () { button.textContent = en ? 'Mark as read' : 'Marquer comme lu'; }, 1800);
-    });
-  })();
-</script>
-
-<style>
-  .now-page { max-width: 1120px; margin: 0 auto; }
-  .now-opening { display: grid; gap: 1.65rem; margin-bottom: 2rem; }
-  .now-hero .mono-label, .visit-panel .mono-label, .now-hero a { color: var(--color-signal); }
-  .now-hero h1 { margin: .4rem 0 1.5rem; color: var(--color-bright); font: 600 clamp(1.7rem,3.2vw,2.8rem)/1.16 var(--font-display); letter-spacing: -.035em; }
-  .now-lead { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; align-items: center; }
-  .now-lead h2 { color: var(--color-bright); font: 550 clamp(1.2rem,2.2vw,1.7rem)/1.25 var(--font-display); margin-bottom: .65rem; text-wrap: balance; }
-  .now-lead p, .now-unavailable { color: var(--color-paper); font: 1rem/1.6 var(--font-read); }
-  .now-lead .now-delay { color: var(--color-amber); font-size: .9rem; margin-top: .55rem; }
-  .now-lead nav { display: flex; flex-wrap: wrap; gap: .5rem 1.35rem; margin-top: 1rem; }
-  .now-hero a { font: 500 .9rem/1.45 var(--font-mono); display: inline-flex; align-items: center; min-height: 44px; }
-  .now-hero a:hover { text-decoration: underline; }
-  .now-compare { padding: 1.15rem; background: var(--color-surface); border: 1px solid var(--color-line); border-radius: var(--radius-panel); }
-  .now-compare > div { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) 3em; align-items: center; gap: .6rem; margin: .9rem 0; font: .82rem/1.5 var(--font-mono); }
-  .now-compare b { text-align: right; font-size: 1.15rem; color: var(--color-bright); }
-  .now-compare small { color: var(--color-muted); font: .83rem/1.5 var(--font-read); }
-  .meter { height: .6rem; background: var(--color-line); }
-  .meter span { display: block; height: 100%; background: var(--color-signal); }
-  .now-compare > div:first-of-type .meter span { background: var(--color-topic-blue); }
-  @media (max-width: 780px) {
-    .now-hero { order: 1; }
-    .now-lead { grid-template-columns: minmax(0,1fr); gap: 1rem; }
-    .now-compare > div { grid-template-columns: minmax(0, 1fr) 3em; row-gap: 0; }
-    .now-compare time { grid-column: 1 / -1; }
-  }
-  .now-stats {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    overflow: hidden;
-    margin: 1.7rem 0 1.5rem;
-    border: 1px solid var(--color-line);
-    border-radius: 11px 3px 11px 11px;
-    background: var(--color-line);
-  }
-  .now-stats div { display: flex; flex-direction: column-reverse; gap: 0.15rem; padding: 0.8rem; background: var(--color-surface); }
-  .now-stats dt { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  .now-stats dd { color: var(--color-signal); font-family: var(--font-display); font-size: 0.95rem; font-weight: 700; }
-  .visit-panel {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: 1rem;
-    align-items: center;
-    margin-top: 1rem;
-    border: 1px solid color-mix(in srgb, var(--color-amber) 32%, var(--color-line));
-    border-radius: 12px 3px 12px 12px;
-    padding: 1rem;
-    background: color-mix(in srgb, var(--color-amber) 4%, var(--color-surface));
-  }
-  .visit-orbit {
-    position: relative;
-    display: grid;
-    width: 2.7rem;
-    height: 2.7rem;
-    place-items: center;
-    border: 1px solid color-mix(in srgb, var(--color-amber) 46%, var(--color-line));
-    border-radius: 50%;
-  }
-  .visit-orbit::before { content: ''; width: 0.45rem; height: 0.45rem; border-radius: 50%; background: var(--color-amber); box-shadow: 0 0 16px var(--color-amber); }
-  .visit-orbit i { position: absolute; inset: 0.3rem; border: 1px dashed color-mix(in srgb, var(--color-signal) 42%, transparent); border-radius: 50%; }
-  .visit-panel h2 { margin-top: 0.25rem; color: var(--color-bright); font-size: 1rem; }
-  .visit-panel p:not(.mono-label) { margin-top: 0.25rem; color: var(--color-paper); font-size: 0.84rem; }
-  .visit-panel small { display: block; margin-top: 0.25rem; color: var(--color-muted); font-size: 0.67rem; }
-  .visit-panel button {
-    border: 1px solid color-mix(in srgb, var(--color-amber) 55%, var(--color-line));
-    border-radius: 999px;
-    padding: 0.58rem 0.8rem;
-    color: var(--color-amber);
-    background: transparent;
-    font-family: var(--font-mono);
-    font-size: 0.62rem;
-    font-weight: 650;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    cursor: pointer;
-  }
-  .visit-panel button:hover { color: var(--color-ink); background: var(--color-amber); }
-  .now-section { padding-top: clamp(3rem, 7vw, 5rem); }
-  .change-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-  .change-card { --plate-accent: var(--color-accent); padding: 1.15rem; }
-  .change-card[data-direction='baisse'] { --plate-accent: var(--color-signal); }
-  .change-head { display: flex; justify-content: space-between; gap: 1rem; color: var(--plate-accent); font-family: var(--font-mono); font-size: 0.64rem; letter-spacing: 0.08em; text-transform: uppercase; }
-  .change-card h3 { margin-top: 1rem; color: var(--color-bright); font-family: var(--font-display); font-size: 1.35rem; line-height: 1.2; }
-  .change-transition { margin-top: 0.4rem; color: var(--color-muted); font-family: var(--font-mono); font-size: 0.66rem; }
-  .change-transition span { color: var(--plate-accent); }
-  .change-card dl { display: grid; gap: 0.8rem; margin-top: 1rem; }
-  .change-card dt { color: var(--plate-accent); font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.07em; text-transform: uppercase; }
-  .change-card dd { margin-top: 0.2rem; color: var(--color-paper); font-size: 0.75rem; line-height: 1.55; }
-  .now-empty { --plate-accent: var(--color-muted); padding: 1.2rem; }
-  .now-empty strong { color: var(--color-bright); }
-  .now-empty p { max-width: 44rem; margin-top: 0.5rem; color: var(--color-muted); line-height: 1.6; }
-  .signal-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.75rem;
-  }
-  .signal-card {
-    --plate-accent: var(--color-signal);
-    display: grid;
-    grid-template-columns: minmax(11rem, 0.75fr) minmax(0, 1.5fr);
-    column-gap: 1rem;
-    align-items: start;
-    min-width: 0;
-    scroll-margin-top: 1rem;
-    padding: 0.9rem;
-  }
-  .signal-reading { display: flex; justify-content: space-between; gap: 0.65rem; align-items: start; }
-  .signal-reading > div { min-width: 0; }
-  .signal-reading span,
-  .signal-reading small { display: block; }
-  .signal-reading span { color: var(--color-paper); font-size: 0.74rem; font-weight: 650; line-height: 1.35; }
-  .signal-reading small { margin-top: 0.25rem; color: var(--color-muted); font-family: var(--font-mono); font-size: 0.54rem; line-height: 1.35; }
-  .signal-reading > strong { color: var(--color-signal); font-family: var(--font-display); font-size: 1.45rem; }
-  .signal-reading > strong small { display: inline; color: var(--color-muted); font-size: 0.56rem; }
-  .signal-card > p { color: var(--color-muted); font-size: 0.67rem; line-height: 1.5; }
-  .signal-card > :global(.risk-provenance) { grid-column: 1 / -1; }
-  .latest-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; overflow: hidden; border: 1px solid var(--color-line); border-radius: 12px 3px 12px 12px; background: var(--color-line); }
-  .latest-card { display: flex; min-width: 0; flex-direction: column; padding: 1rem; background: var(--color-surface); }
-  .latest-card > span { color: var(--color-line-strong); font-family: var(--font-display); font-size: 1.6rem; }
-  .latest-card time { margin-top: 0.8rem; color: var(--color-signal); font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.06em; text-transform: uppercase; }
-  .latest-card strong { margin-top: 0.55rem; color: var(--color-bright); font-size: 0.9rem; line-height: 1.4; }
-  .latest-card p { display: -webkit-box; overflow: hidden; margin-top: 0.5rem; color: var(--color-muted); font-size: 0.71rem; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; }
-  .latest-card small { margin-top: auto; padding-top: 0.9rem; color: var(--color-signal); font-family: var(--font-mono); font-size: 0.58rem; text-transform: uppercase; }
-  .latest-card:hover { background: color-mix(in srgb, var(--color-signal) 6%, var(--color-surface)); }
-  .now-note { margin-top: clamp(3rem, 7vw, 5rem); border-top: 1px dashed var(--color-line); padding-top: 1.2rem; }
-  .now-note > .mono-label { color: var(--color-accent); }
-  .now-note ul { margin-top: 0.8rem; padding-left: 1rem; color: var(--color-muted); font-size: 0.75rem; line-height: 1.6; }
-  .now-note > div { display: flex; flex-wrap: wrap; gap: 0.7rem 1.2rem; margin-top: 1rem; }
-  .now-note a { color: var(--color-signal); font-family: var(--font-mono); font-size: 0.64rem; text-transform: uppercase; }
-  @media (max-width: 900px) {
-    .now-stats { grid-template-columns: 1fr 1fr; }
-    .latest-grid { grid-template-columns: 1fr 1fr; }
-  }
-  @media (max-width: 640px) {
-    .now-stats { grid-template-columns: 1fr; }
-    .visit-panel { grid-template-columns: auto minmax(0, 1fr); }
-    .visit-panel button { grid-column: 1 / -1; width: 100%; }
-    .change-grid,
-    .latest-grid { grid-template-columns: 1fr; }
-    .signal-card { grid-template-columns: 1fr; }
-    .signal-card > p { margin-top: 0.75rem; }
-  }
-</style>
+<script>import '../scripts/now.ts';</script>

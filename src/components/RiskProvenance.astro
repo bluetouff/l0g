@@ -10,8 +10,8 @@ interface RiskSignal {
   level?: string | null;
   sourceStatus?: string | null;
   fallbackUsed?: boolean;
-  componentDates?: Record<string, string | null>;
-  componentSources?: { energy?: Record<string, { status?: string; date?: string | null }> };
+  componentDates?: Record<string, string | null> | null;
+  componentSources?: { energy?: Record<string, { status?: string; date?: string | null }> } | null;
   fallbackLayer?: string | null;
   fallbackReason?: string | null;
   qualityStatus?: string | null;

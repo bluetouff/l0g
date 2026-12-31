@@ -1,0 +1,9 @@
+---
+import Icon from './ToolIcon.astro';
+import { deltaText } from '../lib/now-visit.ts';
+interface Props { english: boolean; delta: number | null; issue?: string; full?: boolean }
+const { english, delta, issue, full } = Astro.props;
+const kind = delta === null ? 'gap' : delta === 0 ? 'flat' : delta > 0 ? 'rise' : 'fall';
+const label = delta === null && full ? (english ? 'Not comparable' : 'Non comparable') : deltaText(delta, english);
+---
+<span class:list={['delta', kind]} title={issue || undefined}><Icon name={kind} />{label}</span>
