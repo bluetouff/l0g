@@ -1,0 +1,158 @@
+---
+import { guideDrawings } from '../lib/guide-cover-art.ts';
+import type { guideOverview } from '../lib/guide-overview.ts';
+import type { Edition } from '../config/guide-library.ts';
+import Art from './GuideIllustration.astro';
+import Icon from './GuideGlyph.astro';
+import '../styles/guide-overview.css';
+
+interface Props {
+  lang: Edition;
+  groups: ReturnType<typeof guideOverview<{ id: string; source: string; title: string; minutes: number }>>;
+}
+const { groups, lang } = Astro.props;
+const fr = lang === 'fr';
+const base = fr ? '/guides/' : '/en/guides/';
+const count = (n: number) => n + (n === 1 ? ' guide' : ' guides');
+const paths = groups.flatMap(group => group.paths);
+const total = groups.reduce((sum, group) => sum + group.count, 0);
+const subjects = groups.reduce((sum, group) => sum + group.subjects.length, 0);
+const tabs = [
+  ['top', 'tiles', fr ? 'Galerie' : 'Gallery'],
+  ['summary', 'rows', fr ? 'Sommaire' : 'Index'],
+  ...(paths.length ? [['paths', 'map', fr ? 'Parcours' : 'Reading paths']] : []),
+  ['all', 'all', fr ? 'Tous les guides' : 'All guides'],
+  ['saved', 'bookmark', fr ? 'Favoris' : 'Favourites'],
+];
+---
+
+<svg class="guide-defs" aria-hidden="true" focusable="false">
+  <defs>
+    {guideDrawings.map(({ id, transform, shapes }) => (
+      <symbol id={'guide-art-' + id} viewBox="0 0 440 310">
+        <g transform={transform || undefined} stroke-linecap="round" stroke-linejoin="round" set:html={shapes} />
+      </symbol>
+    ))}
+  </defs>
+</svg>
+<header class="intro">
+  <div class="headline">
+    <h1>{fr ? 'Les guides' : 'Guides'}<span>.</span></h1>
+    <p>{count(total)} <i>·</i> {subjects} {fr ? 'sous-thèmes' : 'topics'} <i>·</i> {paths.length} {fr ? 'parcours' : 'reading paths'}</p>
+  </div>
+  <form role="search" class="searchbox" method="dialog" data-guide-search data-js autocomplete="off">
+    <Icon name="search" />
+    <input id="guide-search" type="search" maxlength="160" spellcheck="false" aria-controls="guide-results"
+      aria-keyshortcuts="/" aria-label={fr ? 'Rechercher dans tous les guides' : 'Search all guides'}
+      placeholder={fr ? 'Rechercher un guide, un sigle…' : 'Find a guide or an acronym…'} />
+    <kbd class="shortcut" aria-hidden="true">/</kbd>
+  </form>
+</header>
+
+<div class="strip" data-pagefind-ignore>
+  <nav class="gtabs" aria-label={fr ? 'Parcourir les guides' : 'Browse guides'}>
+    {tabs.map(([id, icon, label]) => (
+      <a href={'#guides-' + id} data-view={id} id={id === 'saved' ? 'guides-saved' : undefined}
+        data-js={id === 'saved' ? '' : undefined}>
+        <Icon name={icon} />
+        {id === 'all' ? <><span class="wide">{label}</span><span class="short">{fr ? 'Tous' : 'All'}</span><small>{total}</small></>
+          : id === 'paths' && !fr ? <><span class="wide">{label}</span><span class="short">Paths</span></> : label}
+        {id === 'saved' && <small data-saved></small>}
+      </a>
+    ))}
+  </nav>
+  <a class="gswitch" data-edition href={fr ? '/en/guides/' : '/guides/'} lang={fr ? 'en' : 'fr'} hreflang={fr ? 'en' : 'fr'}>
+    <Icon name="world" />{fr ? 'English' : 'Français'}
+  </a>
+</div>
+
+<section class="gallery" data-panel="top" data-pagefind-ignore aria-label={fr ? 'Galerie' : 'Gallery'}>
+  {groups.map((group, i) => group.question ? (
+    <article class="panel" data-art={group.art}>
+      <a class="door" href={'#guides-' + group.id} data-view={group.id}>
+        <div class="copy">
+          <span class="kicker"><span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><i></i>{count(group.count)}</span>
+          <h2>{group.label}</h2><p class="question">{group.question}</p>
+          <span class="explore">{fr ? 'Explorer' : 'Explore'}<Icon name="arrow" /></span>
+        </div>
+        <Art art={group.art} />
+      </a>
+      {group.links.length > 0 && <div class="shortcuts">
+        {group.links.map(({ guide, label, icon }) => (
+          <a href={base + guide.id + '/'} title={guide.title}><Icon name={icon} />{label}<Icon name="out" /></a>
+        ))}
+      </div>}
+    </article>
+  ) : (
+    <div class="passport" data-art={group.art}>
+      <a href={group.single ? base + group.single.id + '/' : '#guides-' + group.id}
+        data-view={group.single ? undefined : group.id} title={group.single?.title}>
+        <Art art={group.art} /><strong>{group.label}</strong>
+        <span>{group.single ? (fr ? 'Vérifier un service dans un registre public' : 'Check a service against a public register') : count(group.count)}</span>
+        <b>{group.single ? (fr ? 'Lire le guide' : 'Read the guide') : (fr ? 'Explorer' : 'Explore')}<Icon name="out" /></b>
+      </a>
+    </div>
+  ))}
+</section>
+
+<section class="directory" id="guides-summary" data-panel="summary" data-pagefind-ignore aria-label={fr ? 'Sommaire' : 'Index'}>
+  {groups.map(group => (
+    <article class="stack" data-art={group.art}>
+      <a class="branch" href={'#guides-' + group.id} data-view={group.id}>
+        <Art art={group.art} />
+        <span><strong>{group.label}</strong><span class="branchlink">{count(group.count)}<Icon name="arrow" /></span></span>
+      </a>
+      <div class="shelf">
+        {group.single ?
+          <a class="direct" href={base + group.single.id + '/'}><Icon name="identity" />{group.single.title}<Icon name="out" /></a>
+          : group.subjects.map(s => (
+            <a href={'#guides-' + s.id} data-view={s.id}><Icon name={s.id} /><span>{s[lang]}</span><small>{s.items.length}</small></a>
+          ))}
+      </div>
+    </article>
+  ))}
+</section>
+
+{paths.length > 0 && <section class="pathways" id="guides-paths" data-panel="paths" data-pagefind-ignore
+  aria-label={fr ? 'Parcours' : 'Reading paths'}>
+  <nav class="selectpath" aria-label={fr ? 'Choix du thème' : 'Choose a topic'} data-js>
+    {groups.map(group => {
+      const view = group.paths.length ? 'path-' + group.paths[0].id : group.id;
+      return (
+        <a data-art={group.art} data-path-group={group.id} aria-label={group.label} title={group.label}
+          href={group.single ? base + group.single.id + '/' : '#guides-' + view} data-view={group.single ? undefined : view}>
+          <Art art={group.art} />
+          <span class="pathtext"><strong>{group.label}</strong><span>{count(group.count)}</span></span>
+          <Icon name="arrow" />
+        </a>
+      );
+    })}
+  </nav>
+  {groups.map(group => group.paths.map(path => (
+    <article class="lesson" data-art={group.art} id={'guides-path-' + path.id} data-path={'path-' + path.id} data-group={group.id}>
+      {group.paths.length > 1 && <div class="toggles" data-js>
+        {group.paths.map(p => <a href={'#guides-path-' + p.id} data-view={'path-' + p.id}>{p.label}</a>)}
+      </div>}
+      <div class="pathhero">
+        <div>
+          <span class="kicker">{fr ? 'Parcours' : 'Reading path'}<i></i>{count(path.steps.length)} · {path.minutes} min</span>
+          <h2>{path.label}</h2>
+          <a class="primary" href={base + path.steps[0].guide.id + '/'}>{fr ? 'Commencer' : 'Start reading'}<Icon name="arrow" /></a>
+        </div>
+        <Art art={group.art} />
+      </div>
+      <ol class="timeline">
+        {path.steps.map(({ guide, label }, i) => (
+          <li><a href={base + guide.id + '/'}>
+            <span class="node" aria-hidden="true">{i + 1}</span>
+            <span class="titlecol"><strong>{label}</strong><span>{guide.title}</span></span>
+            <small>{guide.minutes} min</small><Icon name="out" />
+          </a></li>
+        ))}
+      </ol>
+      <a class="more" href={'#guides-' + group.id} data-view={group.id}>
+        {fr ? 'Voir les ' : 'View all '}{count(group.count)} · {group.label}<Icon name="arrow" />
+      </a>
+    </article>
+  )))}
+</section>}

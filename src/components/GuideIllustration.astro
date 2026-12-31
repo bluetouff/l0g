@@ -1,0 +1,10 @@
+---
+import GuideCategoryIcon from './GuideCategoryIcon.astro';
+interface Props { art: string }
+const { art } = Astro.props;
+---
+<span class="gravure" aria-hidden="true">
+  {art === 'other'
+    ? <GuideCategoryIcon category="other" />
+    : <svg focusable="false" viewBox="0 0 440 310"><use href={'#guide-art-' + art} /></svg>}
+</span>

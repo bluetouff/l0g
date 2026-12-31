@@ -3,6 +3,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { load } from 'js-yaml';
 import { createGuideNavigation, examples, groupGuides, guidePaths, guideSubjects, variants } from '../src/config/guide-library.ts';
+import { guideOverview } from '../src/lib/guide-overview.ts';
+import { guideDrawings } from '../src/lib/guide-cover-art.ts';
 import { guideDocument, guideQuery, guideScore } from '../src/lib/guide-search.ts';
 
 function collection(lang) {
@@ -62,6 +64,39 @@ for (const lang of ['fr', 'en']) {
     assert.equal(reduced(first.id).items[1].label, third[lang]);
   });
 
+  test(lang + ' guide home uses published translations, counts and reading times', () => {
+    const timed = entries.map((g, index) => ({ ...g, minutes: index + 1 }));
+    const sections = guideOverview(timed, lang);
+    const paths = sections.flatMap(g => g.paths);
+    assert.deepEqual(paths.map(p => p.id).sort(), guidePaths.map(p => p.id).sort());
+    assert.equal(sections.reduce((sum, g) => sum + g.count, 0), entries.length);
+    for (const section of sections) {
+      assert.ok(guideDrawings.some(art => art.id === section.art));
+      if (section.question) assert.equal(section.links.length, 2);
+      for (const link of section.links) {
+        assert.equal(link.guide.category, section.id);
+        assert.ok(entries.some(g => g.id === link.guide.id));
+        assert.ok(section.subjects.find(s => s.id === link.icon).items.includes(link.guide));
+      }
+    }
+    for (const path of paths) {
+      const expected = guidePaths.find(p => p.id === path.id);
+      assert.equal(path.label, expected[lang]);
+      assert.deepEqual(path.steps.map(s => s.label), expected.steps.map(s => s[lang]));
+      assert.deepEqual(path.steps.map(s => s.guide.source), expected.steps.map(s => s.id));
+      assert.equal(path.minutes, expected.steps.reduce((n, s) => n + timed.find(g => g.source === s.id).minutes, 0));
+    }
+    const partial = guideOverview(timed.filter(g => g.source !== 'lire-le-cpi-inflation-us'), lang);
+    const macro = partial.find(s => s.id === 'macro');
+    assert.equal(macro.links.length, 1);
+    assert.equal(macro.paths[0].steps[0].guide.source, 'lire-le-pce-inflation-fed');
+    const future = guideOverview([...timed, { source: 'uncategorised', minutes: 3 }], lang);
+    assert.equal(future.find(g => g.id === 'other').single, undefined);
+    assert.equal(future.find(g => g.id === 'other').art, 'other');
+    assert.deepEqual(guideOverview([], lang), []);
+  });
+
+
   test(lang + ' exact financial notation, query intent and unmatched terms', () => {
     const cases = [
       ['calculer-rendement-etf-levier-x2', 'ETF 2x', 'ETF ×2', 'perte ETF x2', '2x ETF loss',
@@ -97,4 +132,13 @@ test('word boundaries reject misleading fragments and keep short financial codes
   for (const word of ['actions', 'vient']) assert.equal(guideScore(unrelated, guideQuery(word)), 0);
   assert.equal(guideScore(guideDocument('H.4.1', '2020', ''), guideQuery('20')), 0);
   assert.ok(guideScore(guideDocument('ETFs', '', ''), guideQuery('ETF')) > 0);
+});
+
+test('guide symbols contain only local drawing primitives', () => {
+  assert.deepEqual(guideDrawings.map(art => art.id), ['macro', 'fed', 'marches', 'crypto', 'identity']);
+  for (const { shapes, transform } of guideDrawings) {
+    assert.match(transform, /^[\w .(),-]*$/);
+    assert.doesNotMatch(shapes, /<(?!\/?(?:g|path|ellipse)\b)|\b(?:on\w+|style|href)\s*=|url\s*\(|NaN|Infinity|undefined/i);
+    assert.match(shapes, /<path /);
+  }
 });

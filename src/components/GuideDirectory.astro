@@ -1,9 +1,12 @@
 ---
 import '../styles/guide-directory.css';
+import GuideLibraryHome from './GuideLibraryHome.astro';
+import GuideGlyph from './GuideGlyph.astro';
+import { guideOverview } from '../lib/guide-overview.ts';
 import LibraryLinks from './LibraryLinks.astro';
 import GuideCategoryIcon from './GuideCategoryIcon.astro';
 import ToolIcon from './ToolIcon.astro';
-import { examples, groupGuides, guidePaths, subjectCovers, variants, type Edition } from '../config/guide-library.ts';
+import { examples, guidePaths, subjectCovers, variants, type Edition } from '../config/guide-library.ts';
 
 interface Guide {
   id: string;
@@ -19,66 +22,19 @@ interface Guide {
 interface Props { guides: Guide[]; lang: Edition }
 const { guides, lang } = Astro.props;
 const fr = lang === 'fr';
-const groups = groupGuides(guides);
+const groups = guideOverview(guides, lang);
 const all = fr ? 'Tous les guides' : 'All guides';
 const topics = fr ? 'Rubriques' : 'Topics';
 const fav = fr ? 'Favoris' : 'Favourites';
 const base = fr ? '/guides/' : '/en/guides/';
 const fmt = new Intl.DateTimeFormat(fr ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Europe/Paris' });
-const shortcut = [fr ? 'ETF x2' : '2x ETF', 'H.8 & SLOOS', '13F', 'Exxon–Pioneer'];
 const featured = guides.find(g => g.source === 'lire-h41-bilan-fed');
 const pathStarts = guidePaths.map(path => ({ path, start: guides.find(g => g.source === path.steps[0].id) }));
-const other = groups.find(c => c.id === 'other');
 const image = (name: string) => '/illustrations/guides/' + name + '.webp';
 ---
 
 <div class="guide-library" id="guides-top" data-guide-directory data-lang={lang}>
-  <header class="ghero">
-    <img class="compass" width="1200" height="675" src="/illustrations/brand/l0g-guides-compass-v1.jpg" alt="" loading="lazy" decoding="async" fetchpriority="high" />
-    <div>
-      <p class="eyebrow">// {fr ? 'Bibliothèque' : 'Library'} &nbsp; / &nbsp; {guides.length} guides</p>
-      <h1>Guides</h1>
-    </div>
-    <form role="search" method="dialog" data-guide-search data-js autocomplete="off">
-      <label class="gsearch">
-        <ToolIcon name="search" size={21} />
-        <input id="guide-search" type="search" maxlength="160" spellcheck="false" aria-controls="guide-results"
-          aria-label={fr ? 'Rechercher dans tous les guides' : 'Search all guides'}
-          placeholder={fr ? 'Un guide, un sigle, un calcul…' : 'Guide, acronym or calculation…'} />
-      </label>
-      <div class="shortcuts">{shortcut.map(text => <button type="button" data-query={text}>{text}</button>)}</div>
-    </form>
-  </header>
-
-  <nav class="gtabs" aria-label={fr ? 'Parcourir les guides' : 'Browse guides'} data-pagefind-ignore>
-    <a href="#guides-top" data-view="top"><ToolIcon name="all" size={16} />{topics}</a>
-    <a href="#guides-all" data-view="all"><ToolIcon name="list" size={17} />{all}<small>{guides.length}</small></a>
-    <a href="#guides-saved" id="guides-saved" data-view="saved" data-js><ToolIcon name="tag" size={16} />{fav}<small data-saved></small></a>
-  </nav>
-
-  <div data-atlas data-pagefind-ignore>
-    <div class="gtiles">
-      {groups.filter(c => c.cover).map(c => (
-        <div class="gtile" data-category={c.id}>
-          <a class="photo" href={'#guides-' + c.id} data-view={c.id}>
-            <img src={image(c.cover)} width="640" height="360" alt="" loading="lazy" decoding="async" />
-            <span class="ring"><ToolIcon name="next" /></span>
-            <span><span class="eyebrow">{c.count} {c.count === 1 ? 'guide' : 'guides'}</span><strong>{c[lang]}</strong></span>
-          </a>
-          <div class="sublinks">
-            {c.subjects.slice(0, 3).map(s => (
-              <a href={'#guides-' + s.id} data-view={s.id}>{s[lang]}<small>{s.items.length}</small></a>
-            ))}
-            {c.subjects.length > 3 && <a class="more" href={'#guides-' + c.id} data-view={c.id}>+ {c.subjects.length - 3} {fr ? 'sous-thèmes' : 'more topics'}</a>}
-          </div>
-        </div>
-      ))}
-    </div>
-    {other && <div class="gother">
-      <a href="#guides-other" data-view="other"><ToolIcon name="list" />{other[lang]}<small>{other.count}</small></a>
-      {other.count === 1 && other.subjects[0].items.map(g => <a href={base + g.id + '/'}>{g.title}<ToolIcon name="out" size={16} /></a>)}
-    </div>}
-  </div>
+  <GuideLibraryHome {lang} {groups} />
 
   <div class="gindex" id="guides-all">
     <nav class="grail" aria-label={topics} data-js data-pagefind-ignore>
@@ -87,7 +43,7 @@ const image = (name: string) => '/illustrations/guides/' + name + '.webp';
       <p class="eyebrow">{topics}</p>
       {groups.map(c => (
         <a href={'#guides-' + c.id} data-view={c.id}>
-          <span><GuideCategoryIcon category={c.id} /></span>{c[lang]}<small>{c.count}</small>
+          <span><GuideCategoryIcon category={c.id} /></span>{c.label}<small>{c.count}</small>
         </a>
       ))}
       {featured && <a class="gpick" href={base + featured.id + '/'}>
@@ -99,7 +55,7 @@ const image = (name: string) => '/illustrations/guides/' + name + '.webp';
       <div class="gfilters" data-js data-pagefind-ignore>
         <select data-topic aria-label={topics}>
           <option value="all">{fr ? 'Toutes les rubriques' : 'All topics'}</option>
-          {groups.map(c => <option value={c.id}>{c[lang]}</option>)}
+          {groups.map(c => <option value={c.id}>{c.label}</option>)}
         </select>
         <select data-subject aria-label={fr ? 'Sous-thème' : 'Subtopic'}>
           <option value="all">{fr ? 'Tous les sujets' : 'All subjects'}</option>
@@ -112,16 +68,16 @@ const image = (name: string) => '/illustrations/guides/' + name + '.webp';
         <button type="button" data-sort aria-label={fr ? 'Tri alphabétique' : 'Sort alphabetically'} aria-pressed="false">A → Z</button>
       </div>
       {groups.filter(c => c.subjects.length > 1).map(c => (
-        <nav class="gchips" data-chips={c.id} aria-label={c[lang]} hidden data-pagefind-ignore>
+        <nav class="gchips" data-art={c.art} data-chips={c.id} aria-label={c.label} hidden data-pagefind-ignore>
           <a href={'#guides-' + c.id} data-view={c.id}>{fr ? 'Tous' : 'All'}<small>{c.count}</small></a>
-          {c.subjects.map(s => <a href={'#guides-' + s.id} data-view={s.id}>{s[lang]}<small>{s.items.length}</small></a>)}
+          {c.subjects.map(s => <a href={'#guides-' + s.id} data-view={s.id}><GuideGlyph name={s.id} />{s[lang]}<small>{s.items.length}</small></a>)}
         </nav>
       ))}
       <p class="gsaved" hidden>{fr ? 'Ces favoris restent dans cet onglet jusqu’à sa fermeture.' : 'Favourites are kept in this tab until you close it.'}</p>
       <div class="grows">
         {groups.map(c => (
           <Fragment>
-            <h2 class="gcategory" id={'guides-' + c.id}>{c[lang]}</h2>
+            <h2 class="gcategory" id={'guides-' + c.id}>{c.label}</h2>
             {c.subjects.map(s => (
               <Fragment>
                 <h3 id={'guides-' + s.id} data-heading={s.id} data-category={c.id}>
@@ -129,7 +85,7 @@ const image = (name: string) => '/illustrations/guides/' + name + '.webp';
                 </h3>
                 {s.items.map((g, index) => (
                   <div class="grow" data-guide-item={g.source} data-parent={c.id} data-shelf={s.id}
-                    data-keywords={[c[lang], s[lang], ...g.tags, g.summary, variants.get(g.source)].join(' ')}>
+                    data-keywords={[c.label, s[lang], ...g.tags, g.summary, variants.get(g.source)].join(' ')}>
                     <a class="guide-card" href={base + g.id + '/'}>
                       <img class="result-art" src={image(subjectCovers.get(s.id) || c.cover || 'france-identite-recu-identite-v1')} width="640" height="360" loading="lazy" decoding="async" alt="" />
                       <small class="number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</small>
@@ -142,7 +98,7 @@ const image = (name: string) => '/illustrations/guides/' + name + '.webp';
                       <small class="time"><time datetime={g.date.toISOString()}>{fmt.format(g.date)}</time>{g.minutes} min</small>
                       <ToolIcon name="out" size={16} />
                     </a>
-                    <button class="bookmark" data-js type="button" aria-pressed="false" aria-label={fav + ' · ' + g.title}><ToolIcon name="tag" size={17} /></button>
+                    <button class="bookmark" data-js type="button" aria-pressed="false" aria-label={fav + ' · ' + g.title}><GuideGlyph name="bookmark" /></button>
                   </div>
                 ))}
               </Fragment>

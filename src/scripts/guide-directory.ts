@@ -3,7 +3,10 @@ import { guideDocument, guideQuery, guideScore } from '../lib/guide-search.ts';
 function enhance(root: HTMLElement) {
   const fr = root.dataset.lang === 'fr';
   const get = <T extends HTMLElement = HTMLElement>(selector: string) => root.querySelector<T>(selector)!;
-  const atlas = get('[data-atlas]');
+  const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+  const paths = [...root.querySelectorAll<HTMLElement>('[data-path]')];
+  const views = new Set([...panels.map(el => el.dataset.panel!), ...paths.map(el => el.dataset.path!)]);
+  const edition = get<HTMLAnchorElement>('[data-edition]');
   const directory = get('#guides-all');
   const search = get<HTMLInputElement>('#guide-search');
   const clear = get('[data-clear]');
@@ -53,14 +56,18 @@ function enhance(root: HTMLElement) {
     const query = guideQuery(search.value);
     const searching = !!search.value.trim();
     const current = searching ? 'all' : view;
-    const home = current === 'top';
+    const activePath = current === 'paths' ? paths[0] : paths.find(path => path.dataset.path === current);
+    const panel = activePath ? 'paths' : current;
+    const home = views.has(panel);
     const favourites = current === 'saved';
     const parent = parents.get(current) ?? current;
     const flat = searching || alphabetical || favourites || parents.has(current);
-    atlas.hidden = !home;
+    for (const section of panels) section.hidden = section.dataset.panel !== panel;
+    for (const path of paths) path.hidden = path !== activePath;
+    edition.hash = view === 'top' ? '' : 'guides-' + view;
     directory.hidden = home;
     root.toggleAttribute('data-querying', searching);
-    root.toggleAttribute('data-index', !home && view !== 'top');
+
     clear.hidden = !searching;
     note.hidden = !favourites;
     sort.setAttribute('aria-pressed', String(alphabetical));
@@ -73,12 +80,17 @@ function enhance(root: HTMLElement) {
     subject.value = parents.has(current) ? current : 'all';
     subject.hidden = subject.options.length <= 2;
     for (const link of root.querySelectorAll<HTMLElement>('[data-view]')) {
-      const selected = link.dataset.view === current || (link.closest('.grail') && link.dataset.view === parent);
+      const selected = link.hasAttribute('data-path-group')
+        ? link.dataset.pathGroup === activePath?.dataset.group
+        : link.dataset.view === current || (activePath && link.dataset.view === 'paths') ||
+          (link.closest('.grail') && link.dataset.view === parent);
       if (selected) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
     updateSavedCount();
     for (const chips of root.querySelectorAll<HTMLElement>('[data-chips]')) chips.hidden = chips.dataset.chips !== parent;
+
+    if (home) return;
 
     const matches = [];
     for (const item of rows) {
@@ -129,13 +141,20 @@ function enhance(root: HTMLElement) {
   }
 
   function navigate(next: string, push = false) {
-    view = names.has(next) || next === 'saved' ? next : 'top';
+    const focus = document.activeElement;
+    view = views.has(next) || names.has(next) || next === 'saved' ? next : 'top';
     search.value = '';
     alphabetical = false;
     if (push && location.hash !== '#guides-' + view) history.pushState(null, '', '#guides-' + view);
     render();
     if (push) {
-      (view === 'top' ? search : title).focus({ preventScroll: true });
+      // Keep focus on the active control when switching panels, without opening the mobile keyboard.
+      if (directory.hidden) {
+        if (focus?.closest('[hidden]')) {
+          const selected = root.querySelector<HTMLElement>('.lesson:not([hidden]) .toggles [aria-current]');
+          (selected ?? get('.gtabs [aria-current]')).focus({ preventScroll: true });
+        }
+      } else title.focus({ preventScroll: true });
       if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' });
     }
   }
@@ -168,9 +187,12 @@ function enhance(root: HTMLElement) {
   });
   search.addEventListener('input', () => lookup(search.value));
   clear.addEventListener('click', () => { lookup(''); search.focus(); });
-  for (const button of root.querySelectorAll<HTMLElement>('[data-query]')) {
-    button.addEventListener('click', () => { lookup(button.dataset.query!); search.focus(); });
-  }
+  document.addEventListener('keydown', event => {
+    if (event.key !== '/' || event.defaultPrevented || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.target instanceof HTMLElement && (event.target.isContentEditable || event.target.matches('input,textarea,select'))) return;
+    event.preventDefault();
+    search.focus();
+  }, { capture: true });
   topic.addEventListener('change', () => navigate(topic.value, true));
   subject.addEventListener('change', () => navigate(subject.value === 'all' ? topic.value : subject.value, true));
   sort.addEventListener('click', () => { alphabetical = !alphabetical; render(); });

@@ -473,7 +473,7 @@ function oil() {
 
   return s;
 }
-function civic() {
+function civicBuilding() {
   let t = board() + plate(-79, -65, 156, 135);
   t +=
     box(-72, -61, 6, 140, 125, 6, 40, 9, 8) +
@@ -579,6 +579,11 @@ function civic() {
     ),
   );
   t += oval(...point([-3, 58, 124]), 7, 6, 56, ink, 1.1);
+  return t;
+}
+
+function civic() {
+  let t = civicBuilding();
   // A tender document, with a folded corner and a seal.
   t += lift(
     273,
@@ -603,3 +608,9 @@ function civic() {
 
 // Build-time only. Each drawing uses fixed geometry and the surrounding card's theme.
 export const atlasCovers = { ia: chip, credit: loans, petrole: oil, public: civic } as const;
+
+// Shared geometry for the Guides illustrations, built entirely on the server.
+export const coverDrawing = {
+  board, bolt, box, civicBuilding, coins, cylinder, dot, face, flat, ink, lines,
+  oval, paper, plate, r, repeat, shape,
+} as const;
