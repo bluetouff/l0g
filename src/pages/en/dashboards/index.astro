@@ -1,82 +1,8 @@
 ---
-import { englishDashboard } from '../../../lib/dashboard-en.ts';
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
-import RiskBand from '../../../components/RiskBand.astro';
-import '../../../styles/dashboard-index.css';
+import DashboardIndex from '../../../components/DashboardIndex.astro';
 import TrustBar from '../../../components/TrustBar.astro';
-import { dashboards, type Dashboard } from '../../../config/sidebar.ts';
-import { methodologyPagesEn } from '../../../config/methodology-en.ts';
-
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
-const accentVar: Record<string, string> = {
-  teal: 'var(--color-signal)',
-  blue: 'var(--color-topic-blue)',
-  pink: 'var(--color-accent)',
-  amber: 'var(--color-amber)',
-};
-
-type CardCopy = Pick<Dashboard, 'sub' | 'question' | 'cadence'> &
-  Partial<Pick<Dashboard, 'label' | 'stack' | 'sources' | 'l0gEntry'>>;
-const copy: Record<string, CardCopy> = {
-  'us-macro': {
-    sub: 'US economic indicators',
-    question: 'Where are the first signs of strain in US growth, inflation, employment and financial conditions?',
-    sources: ['FRED (Federal Reserve Bank of St. Louis)'],
-    cadence: 'FRED data on each visit',
-  },
-  'eu-macro': {
-    sub: 'Euro area indicators',
-    question: 'Which indicators point to mounting pressure in the euro area?',
-    sources: ['ECB Statistical Data Warehouse', 'Eurostat'],
-    cadence: 'Static snapshot, no API key required',
-    stack: 'Python · static snapshots',
-  },
-  'yen-carry': {
-    sub: 'Yen carry trade',
-    question: 'How vulnerable are speculative positions in the yen to a sudden reversal?',
-    sources: ['CFTC Commitments of Traders', 'ECB', 'FRED'],
-    cadence: 'CFTC positions on Wednesdays and Fridays, subject to schedule changes',
-    stack: 'Static snapshots · MIT licence',
-  },
-  energie: {
-    label: 'Energy Monitor',
-    sub: 'Energy markets',
-    question: 'How much pressure are oil, gas and electricity markets under?',
-    sources: ['Primary data on oil, gas and electricity'],
-    cadence: 'Static snapshot',
-    stack: 'Python · hardened build using the standard library',
-  },
-  'debt-risk-radar': {
-    sub: 'Sovereign debt and credit spreads',
-    question: 'Where do public borrowing, private credit, budget projections and market prices point to rising debt risk?',
-    cadence: 'Public APIs and market data on each visit',
-  },
-  '13flow': {
-    sub: 'Form 13F and Form 4 filings',
-    question: 'Which stocks have insiders bought recently where the funds we track have also added to their holdings?',
-    l0gEntry: { href: '/en/confluence/', label: 'Compare filings' },
-    sources: ['SEC EDGAR (13F-HR and Form 4)', 'OpenFIGI (CUSIP mapping)'],
-    cadence: 'Static snapshot. Quarterly 13F filings. Form 4 is generally due within two business days.',
-    stack: 'Python · EDGAR data · static snapshots',
-  },
-  orbit: {
-    sub: 'Crypto market heatmap',
-    question: 'Which assets are rallying or falling sharply? Where do unusual moves cluster?',
-    sources: ['CoinGecko (prices and market data)', 'FRED (10-year yield and US dollar)'],
-    cadence: 'Snapshot refreshed every two minutes',
-    stack: 'Python standard library · static snapshots',
-  },
-};
-const dashboardCards = dashboards.map((dashboard) => {
-  const slug = dashboard.methodologySlug ?? dashboard.slug;
-  if (!Object.hasOwn(copy, dashboard.slug)) throw new Error('Missing English dashboard copy for ' + dashboard.slug);
-  return {
-    ...dashboard,
-    ...copy[dashboard.slug],
-    methodologyHref: methodologyPagesEn.some(page => page.slug === slug) ? `/en/methodology/${slug}/` : null,
-  };
-});
-
 const trustItems = [
   { label: 'Data snapshots', href: '/en/methodology/' },
   { label: 'Public sources', href: '/en/reference-sites/' },
@@ -94,51 +20,11 @@ const trustItems = [
     { hreflang: 'x-default', href: `${SITE}/dashboards/` },
   ]}
 >
-  <article data-pagefind-body>
-    <div class="dashboard-index">
-    <p class="mono-label">// Monitor</p>
-    <h1>Dashboards</h1>
-    <RiskBand english />
-    <h2>Choose an instrument</h2>
-    {dashboardCards.map((d) => (
-      <article id={d.slug} style={`--instrument:${accentVar[d.accent]}`}>
-        <div class="dashboard-id">
-          <h3>{d.label}{d.beta && <small> beta</small>}</h3>
-          <p>{d.sub}</p>
-        </div>
-        <p>{d.question}</p>
-        <div class="dashboard-links">
-          <a class="open-tool" href={d.l0gEntry?.href ?? englishDashboard(d.href)}
-            target={d.l0gEntry ? undefined : '_blank'} rel={d.l0gEntry ? undefined : 'noopener noreferrer'}>
-            {d.l0gEntry?.label ?? 'Open dashboard'} <span aria-hidden="true">{d.l0gEntry ? '→' : '↗'}</span>
-          </a>
-          {d.l0gEntry && <a href={d.href} target="_blank" rel="noopener noreferrer">Open 13FLOW</a>}
-          {d.methodologyHref && <a href={d.methodologyHref}>Method →</a>}
-        </div>
-        <details>
-          <summary>Sources and updates</summary>
-          <div class="dashboard-details">
-            {d.preview && <img src={d.preview.src} alt={`Preview · ${d.label}`} width={d.preview.width} height={d.preview.height} loading="lazy" decoding="async" />}
-            <dl>
-              <dt>Sources</dt><dd>{d.sources.join(' · ')}</dd>
-              <dt>Updates</dt><dd>{d.cadence}</dd>
-              <dt>Technology</dt><dd>{d.stack}</dd>
-              {d.repo && <><dt>Code</dt><dd><a href={d.repo} target="_blank" rel="noopener noreferrer">Source code ↗</a></dd></>}
-            </dl>
-          </div>
-        </details>
-      </article>
-    ))}
-    <p class="dashboard-note">The inputs, update schedules and time horizons differ. Compare each reading with <a href="/en/series/">its own history</a>.</p>
-    <TrustBar items={trustItems} ariaLabel="Data, code and privacy" />
-  </div>
-
-    <p class="mt-8 max-w-2xl text-sm leading-relaxed text-muted">
-      This page loads its previews from l0g. Opening a dashboard takes you to the service that runs it.
-      For the calculations, see the <a href="/en/methodology/" class="link-term">methodology</a>.
-      To reuse the data, explore the <a href="/en/api/" class="link-term">public API</a> or <a href="/en/mcp/" class="link-term">MCP server</a>.
-    </p>
-  </article>
-
-
+  <DashboardIndex english />
+  <TrustBar items={trustItems} ariaLabel="Data, code and privacy" />
+  <p class="mt-8 max-w-2xl text-sm leading-relaxed text-muted">
+    This page loads its previews from l0g. Opening a dashboard takes you to the service that runs it.
+    For the calculations, see the <a href="/en/methodology/" class="link-term">methodology</a>.
+    To reuse the data, explore the <a href="/en/api/" class="link-term">public API</a> or <a href="/en/mcp/" class="link-term">MCP server</a>.
+  </p>
 </EnglishLayout>

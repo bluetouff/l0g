@@ -210,3 +210,28 @@ test('public energy health uses calendar days, rejects bad dates and prioritises
   assert.equal(await tone('2026-12-15', { fallbackUsed: true }), 'fail');
   assert.equal(await tone('2026-12-15', { componentSources: { energy: { henry_hub: { status: 'stale' } } } }), 'fail');
 });
+
+test('dashboards keep a single card for each reading and a local drawing for each instrument in both languages', async () => {
+  const { dashboardCards } = await import('../src/config/dashboard-copy.ts');
+  const { dashboardSprite } = await import('../src/lib/dashboard-art.ts');
+  const { riskReadings } = await import('../src/lib/risk-readings.ts');
+  const { SIGNAL_KEYS } = await import('../src/config/risk-signals.ts');
+  const svg = dashboardSprite();
+  const ids = [...svg.matchAll(/<g id="([^"]+)"/g)].map(([, id]) => id).filter(id => id !== 'circuit');
+  assert.doesNotMatch(svg, /<script|<foreignObject|\son\w+=|href="(?!#circuit")|\b(?:NaN|Infinity|undefined)\b/i);
+  assert.equal(new Set(ids).size, 7);
+  for (const english of [false, true]) {
+    const cards = dashboardCards(english);
+    assert.deepEqual(cards.map(card => card.slug), ids);
+    assert.deepEqual(cards.filter(card => card.key).map(card => card.key), [...SIGNAL_KEYS]);
+    assert.deepEqual(cards.filter(card => !card.key).map(card => card.slug), ['13flow', 'orbit']);
+    assert.equal(cards.find(card => card.slug === '13flow').l0gEntry.href, english ? '/en/confluence/' : '/confluence/');
+    const { items, statusText, isDegraded } = riskReadings(english);
+    assert.deepEqual(items.map(item => item.key), [...SIGNAL_KEYS]);
+    const expired = { key: 'debt', methodologyVersion: '2.0', validUntil: '2020-01-01T00:00:00Z' };
+    assert.match(statusText(expired), english ? /Expired/ : /expirée/);
+    const stale = { key: 'eu', timelinessStatus: 'stale' };
+    assert.ok(isDegraded(stale));
+    assert.match(statusText(stale), english ? /Stale data/ : /source ancienne/);
+  }
+});

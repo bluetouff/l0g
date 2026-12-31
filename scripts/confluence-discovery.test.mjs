@@ -8,7 +8,7 @@ test('la confluence 13FLOW reste accessible sans connaître son URL', async () =
   const [entry, home, dashboards, sidebarConfig, confluence, navigation] = await Promise.all([
     readFile(new URL('src/components/ConfluenceEntry.astro', root), 'utf8'),
     readFile(new URL('src/pages/[...page].astro', root), 'utf8'),
-    readFile(new URL('src/pages/dashboards.astro', root), 'utf8'),
+    readFile(new URL('src/components/DashboardIndex.astro', root), 'utf8'),
     readFile(new URL('src/config/sidebar.ts', root), 'utf8'),
     readFile(new URL('src/pages/confluence.astro', root), 'utf8'),
     readFile(new URL('src/components/SiteNavigation.astro', root), 'utf8'),
@@ -29,8 +29,9 @@ test('la confluence 13FLOW reste accessible sans connaître son URL', async () =
 
   assert.match(sidebarConfig, /l0gEntry:\s*\{[\s\S]*href: '\/confluence\/'/);
   assert.match(sidebarConfig, /label: 'Voir les confluences'/);
-  assert.match(dashboards, /href=\{d\.l0gEntry\?\.href \?\? d\.href\}/);
-  assert.match(dashboards, /ouvrir 13FLOW/);
+  assert.match(dashboards, /href=\{d\.l0gEntry\.href\}/);
+  assert.match(dashboards, /href=\{d\.href\}/);
+  assert.match(dashboards, /Ouvrir 13FLOW/);
 
   assert.match(navigation, /\{ href: '\/confluence\/', label: 'Signaux croisés'/);
   assert.doesNotMatch(confluence, /<section data-pagefind-ignore>/);

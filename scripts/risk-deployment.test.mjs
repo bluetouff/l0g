@@ -108,7 +108,9 @@ test('la configuration versionnée sert les fichiers vivants et neutralise les a
   assert.ok(riskClient.indexOf('function refresh()') < riskClient.indexOf("fetch('/risk.json'"));
   assert.match(riskBand, /href=\{it\.href\}[\s\S]*?class="risk-tile-main risk-dashboard-link"[\s\S]*?target="_blank"/);
   assert.match(riskBand, /class="risk-proof-link" href=\{`\$\{t\('\/maintenant\/', '\/en\/now\/'\)\}#signal-\$\{it\.key\}`\}/);
-  assert.match(riskBand, /signal\.fallbackUsed && signal\.qualityStatus !== 'official-delayed'/);
+  assert.match(riskBand, /riskReadings\(english\)/);
+  const readings = await readFile(new URL('src/lib/risk-readings.ts', root), 'utf8');
+  assert.match(readings, /signal\.fallbackUsed && signal\.qualityStatus !== 'official-delayed'/);
   assert.match(riskClient, /item\.fallbackUsed && item\.qualityStatus !== 'official-delayed'/);
   assert.match(riskBand, /it\.unavailable \? 'INDISPONIBLE'/);
   assert.match(riskClient, /unavailable \? 'INDISPONIBLE'/);

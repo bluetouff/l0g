@@ -68,6 +68,8 @@ test('editorial and dashboard accents follow theme-aware CSS tokens', () => {
     'src/pages/glossaire.astro',
     'src/pages/glossaire/[slug].astro',
     'src/components/RiskBand.astro',
+    'src/lib/risk-readings.ts',
+    'src/styles/dashboard-index.css',
     'src/scripts/risk.js',
     'src/components/PublicationSpotlight.astro',
     'src/styles/article-tools.css',

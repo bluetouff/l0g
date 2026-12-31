@@ -1,0 +1,160 @@
+---
+import '../styles/dashboard-index.css';
+import Art from './DashboardArt.astro';
+import Icon from './ToolIcon.astro';
+import { dashboardCards } from '../config/dashboard-copy.ts';
+import { methodologyBySlug, methodologyUrl } from '../config/methodology.ts';
+import { methodologyPagesEn } from '../config/methodology-en.ts';
+import { dashboardLevels, englishDashboard, englishLevel } from '../lib/dashboard-en.ts';
+import { riskReadings } from '../lib/risk-readings.ts';
+import { signalSeriesRegistry } from '../lib/signal-history.ts';
+import riskScriptUrl from '../scripts/risk.js?url';
+
+interface Props { english?: boolean }
+const { english = false } = Astro.props;
+const t = (fr: string, en: string) => english ? en : fr;
+const { items, aggregateStatus, statusText, isDegraded } = riskReadings(english);
+const seriesBase = t('/series/', '/en/series/');
+const now = t('/maintenant/', '/en/now/');
+const registry = signalSeriesRegistry();
+const cards = dashboardCards(english).map((card) => {
+  const method = card.methodologySlug ?? card.slug;
+  const methodology = english
+    ? methodologyPagesEn.some(page => page.slug === method) && `/en/methodology/${method}/`
+    : methodologyBySlug.has(method) && methodologyUrl(method);
+  const reading = items.find(item => item.key === card.key);
+  const series = registry.find(series => series.key === card.key);
+  if (card.key && (!reading || !series || !methodology)) throw new Error('Missing indicator for ' + card.slug);
+  return { ...card, href: english ? englishDashboard(card.href) : card.href, reading, series, methodology };
+});
+const groups = [
+  { title: t('Indicateurs de risque', 'Risk indicators'), cards: cards.filter(card => card.key) },
+  { title: t('Exploration des marchés', 'Explore markets'), cards: cards.filter(card => !card.key) },
+];
+const tabs = [
+  ['gallery', 'all', t('Galerie', 'Gallery')],
+  ['overview', 'list', t('Synthèse', 'Overview')],
+  ['details', 'accounts', t('Fiches', 'Details')],
+] as const;
+---
+
+<section class="instruments" data-dashboard data-mode="gallery" aria-labelledby="dashboard-title" data-pagefind-body>
+  <div class="intro">
+    <div>
+      <h1 id="dashboard-title">{t('Tableaux de bord', 'Dashboards')}<span>.</span></h1>
+      <p>{cards.length} instruments <i>·</i> {items.length} {t('indicateurs l0g', 'l0g indicators')}</p>
+    </div>
+    <div class="extras">
+      <a href={now}><Icon name="volatility" />{t('Maintenant', 'Now')}</a>
+      <a href={seriesBase}><Icon name="time" />{t('Historique des indicateurs', 'Indicator history')}</a>
+    </div>
+  </div>
+  <nav class="modes" aria-label={t('Présentation', 'Layout')} data-pagefind-ignore>
+    {tabs.map(([key, icon, name]) => (
+      <button type="button" data-tab={key} aria-pressed="false" aria-controls="dashboard-list">
+        <Icon name={icon} />{name}
+      </button>
+    ))}
+    <a class="other" href={t('/en/dashboards/', '/dashboards/')} lang={t('en', 'fr')} hreflang={t('en', 'fr')}>
+      <Icon name="world" size={16} />{t('English', 'Français')}
+    </a>
+  </nav>
+
+  <div class="directory" id="dashboard-list">
+    <nav class="picker" aria-label={t('Choisir un instrument', 'Choose an instrument')} data-pagefind-ignore>
+      {cards.map(d => (
+        <a data-accent={d.accent} href={'#' + d.slug} data-choice={d.slug}>
+          <Art slug={d.slug} /><span>{d.short}</span><Icon name="next" />
+        </a>
+      ))}
+    </nav>
+    {groups.map((group) => (
+      <div class="collection">
+        <h2 class="caption">{group.title}<small>{group.cards.length}</small></h2>
+        <div class="results">
+          {group.cards.map(d => {
+            const it = d.reading;
+            const score = it && !it.unavailable ? it.signal?.value : null;
+            const issue = it?.retained ? t('En attente', 'Update pending') :
+              it?.unavailable ? t('Indisponible', 'Unavailable') :
+              english ? englishLevel(it?.signal?.level ?? null) : it?.signal?.level;
+            const open = d.slug === '13flow' ? t('Ouvrir 13FLOW', 'Open 13FLOW') : t('Ouvrir ', 'Open ') + d.label;
+            return (
+              <article id={d.slug} class="instrument" data-accent={d.accent}
+                data-risk={d.key} data-retained-until={it?.retained ? it.signal?.validUntil : undefined}
+                data-degraded={isDegraded(it?.signal) ? 'true' : 'false'}>
+                <div class="feature">
+                  <div class="code">{String(d.index + 1).padStart(2, '0')}<i />
+                    {d.l0gEntry ? <><span class="long">{d.topic}</span><span class="brief">SEC</span></> : d.topic}
+                  </div>
+                  <Art slug={d.slug} />
+                  <div class="explanation">
+                    <h2>{d.question}</h2><p>{d.explain}</p>
+                  </div>
+                  <a class="jump" href={d.href} aria-label={open} target="_blank" rel="noopener noreferrer">
+                    <span>{open}</span><Icon name="out" size={22} />
+                  </a>
+                </div>
+                <div class="identity">
+                  <h3>{d.label}{d.beta && <small>{t('Bêta', 'Beta')}</small>}<Icon name="out" size={16} /></h3>
+                  <p>{!it && <Icon name={d.l0gEntry ? 'list' : 'all'} />}{d.sub}</p>
+                </div>
+                {it && (
+                  <a class="reading" href={now + '#signal-' + it.key} data-pagefind-ignore
+                    title={t('Vérifier le signal', 'Check this reading')}>
+                    <span class="sr-only">{t('Vérifier', 'Check')} {it.label} </span>
+                    <span class="number">
+                      <span data-value style={{color: it.color}}>{score ?? '—'}</span><small>/100</small>
+                    </span>
+                    <span class="level" data-level style={{color: it.color}}>{issue}</span>
+                    <span class="stamp" data-status>
+                      {it.signal ? statusText(it.signal) : t('source indisponible', 'source unavailable')}
+                    </span>
+                  </a>
+                )}
+                <div class="origin">
+                  <h4>Sources</h4>
+                  <p>{d.sources.join(' · ')}</p>
+                </div>
+                <div class="actions">
+                  {d.series && <a href={seriesBase + d.series.slug + '/'}>
+                    <Icon name="volatility" />{t('Historique', 'History')}<span class="sr-only"> {d.label}</span>
+                  </a>}
+                  {d.l0gEntry && <a href={d.l0gEntry.href} aria-label={d.l0gEntry.label}>
+                    <Icon name="list" />{t('Confluences', 'Filings')}
+                  </a>}
+                  {d.methodology && <a href={d.methodology}>
+                    <Icon name="accounts" />{t('Méthode', 'Method')}<span class="sr-only"> {d.label}</span>
+                  </a>}
+                  {d.series && <a class="file" href={d.series.downloads.csv} download><Icon name="down" />{t('Série CSV', 'CSV data')}</a>}
+                  {!it && !d.l0gEntry && <>
+                    <a href={d.href} target="_blank" rel="noopener noreferrer"><Icon name="all" />{t('Carte', 'Map')}</a>
+                    <a href={'#' + d.slug} class="more" data-choice={d.slug}><Icon name="accounts" />Sources</a>
+                  </>}
+                  {!it && d.repo && <a class="file" href={d.repo} target="_blank" rel="noopener noreferrer">
+                    <Icon name="out" />{t('Code source', 'Source code')}
+                  </a>}
+                </div>
+                <details class="metadata">
+                  <summary>{t('Aperçu et mises à jour', 'Preview and updates')}</summary>
+                  <p>{d.cadence} · {d.stack}</p>
+                  {it && d.repo && <a href={d.repo} target="_blank" rel="noopener noreferrer">{t('Code source', 'Source code')} ↗</a>}
+                  {d.preview && <img src={d.preview.src} alt={t('Aperçu de ', 'Preview of ') + d.label}
+                    width={d.preview.width} height={d.preview.height} loading="lazy" decoding="async" />}
+                </details>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+    ))}
+  </div>
+  <div class="footnote" data-pagefind-ignore>
+    <p>{t('Scores sur 100 · Méthode et horizon propres à chaque indicateur · Heure de Paris.', 'Scores out of 100 · Each indicator has its own method and time horizon · Paris time.')}
+      <span id="risk-updated" data-levels={english ? JSON.stringify([...dashboardLevels]) : undefined}>{aggregateStatus}</span>
+    </p>
+    <a href={t('/methodologie/', '/en/methodology/')}>{t('Lire les méthodes', 'Explore methods')}<Icon name="next" /></a>
+  </div>
+</section>
+<script src={riskScriptUrl} defer is:inline></script>
+<script>import '../scripts/dashboard-index.ts';</script>

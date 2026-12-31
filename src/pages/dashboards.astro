@@ -1,25 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import RiskBand from '../components/RiskBand.astro';
-import '../styles/dashboard-index.css';
+import DashboardIndex from '../components/DashboardIndex.astro';
 import TrustBar from '../components/TrustBar.astro';
-import { dashboards } from '../config/sidebar.ts';
-import { methodologyBySlug, methodologyUrl, riskBandScaleCaveat } from '../config/methodology.ts';
-
-const accentVar: Record<string, string> = {
-  teal: 'var(--color-signal)',
-  blue: 'var(--color-topic-blue)',
-  pink: 'var(--color-accent)',
-  amber: 'var(--color-amber)',
-};
-
-const dashboardCards = dashboards.map((dashboard) => {
-  const methodologySlug = dashboard.methodologySlug ?? dashboard.slug;
-  return {
-    ...dashboard,
-    methodologyHref: methodologyBySlug.has(methodologySlug) ? methodologyUrl(methodologySlug) : null,
-  };
-});
 
 const trustItems = [
   { label: 'snapshots statiques', href: '/methodologie/' },
@@ -30,8 +12,8 @@ const trustItems = [
 ---
 
 <BaseLayout
-  title="Dashboards & moniteurs"
-  description="Les outils de monitoring du risque en accès libre : macro US, macro zone euro, carry trade yen, stress énergétique. Données publiques, architecture snapshot, code ouvert. Par Bluetouff."
+  title="Tableaux de bord"
+  description="Suivez les indicateurs l0g sur les États-Unis, la zone euro, le yen, l’énergie et la dette. Explorez les déclarations à la SEC et la carte du marché crypto."
   alternateLinks={[
     { hreflang: 'fr', href: new URL('/dashboards/', Astro.site).toString() },
     { hreflang: 'en', href: new URL('/en/dashboards/', Astro.site).toString() },
@@ -39,53 +21,13 @@ const trustItems = [
   ]}
   sidebar={false}
 >
-  <div class="dashboard-index">
-    <p class="mono-label">// Observer</p>
-    <h1>Tableaux de bord</h1>
-    <RiskBand />
-    <h2>Choisir un instrument</h2>
-    {dashboardCards.map((d) => (
-      <article id={d.slug} style={`--instrument:${accentVar[d.accent]}`}>
-        <div class="dashboard-id">
-          <h3>{d.label}{d.beta && <small> beta</small>}</h3>
-          <p>{d.sub}</p>
-        </div>
-        <p>{d.question}</p>
-        <div class="dashboard-links">
-          <a class="open-tool" href={d.l0gEntry?.href ?? d.href}
-            target={d.l0gEntry ? undefined : '_blank'} rel={d.l0gEntry ? undefined : 'noopener noreferrer'}>
-            {d.l0gEntry?.label ?? "Ouvrir l’outil"} <span aria-hidden="true">{d.l0gEntry ? '→' : '↗'}</span>
-          </a>
-          {d.l0gEntry && <a href={d.href} target="_blank" rel="noopener noreferrer">ouvrir 13FLOW</a>}
-          {d.methodologyHref && <a href={d.methodologyHref}>Méthode →</a>}
-        </div>
-        <details>
-          <summary>Sources et mises à jour</summary>
-          <div class="dashboard-details">
-            {d.preview && <img src={d.preview.src} alt={`Aperçu · ${d.label}`} width={d.preview.width} height={d.preview.height} loading="lazy" decoding="async" />}
-            <dl>
-              <dt>Sources</dt><dd>{d.sources.join(' · ')}</dd>
-              <dt>Mise à jour</dt><dd>{d.cadence}</dd>
-              <dt>Technologie</dt><dd>{d.stack}</dd>
-              {d.repo && <><dt>Code</dt><dd><a href={d.repo} target="_blank" rel="noopener noreferrer">Code source ↗</a></dd></>}
-            </dl>
-          </div>
-        </details>
-      </article>
-    ))}
-    <p class="dashboard-note">{riskBandScaleCaveat.summary} Comparez chaque valeur à <a href="/series/">son propre historique</a>.</p>
-    <TrustBar items={trustItems} />
-  </div>
-
+  <DashboardIndex />
+  <TrustBar items={trustItems} />
   <p class="mt-8 max-w-2xl text-xs leading-relaxed text-muted" data-pagefind-ignore>
-    Architecture commune : le serveur interroge les sources publiques et publie un fichier
-    statique. Aucune donnée du visiteur n'est collectée, aucun appel à un tiers n'est émis
-    depuis le navigateur. Le détail méthodologique de chaque indicateur est sur la{' '}
-    <a href="/methodologie/" class="link-term" style="color: var(--color-signal)">page méthodologie</a>.
+    Les aperçus sont hébergés sur l0g. Chaque tableau de bord s’ouvre sur le site qui le publie.
+    Retrouvez le détail des calculs dans la <a href="/methodologie/" class="link-term">méthodologie</a>.
   </p>
   <p class="mt-3 text-xs" style="color: var(--color-accent)" data-pagefind-ignore>
     Ceci n'est pas un conseil en investissement.
   </p>
-
-
 </BaseLayout>
