@@ -10,6 +10,7 @@ import { weeklySitemapLastmods } from './src/config/weekly-editions.ts';
 import inlineHomeStyles from './scripts/inline-home-styles.mjs';
 import blackBoxPrerender from './scripts/black-box-prerender.mjs';
 import infographicAssetVersions from './scripts/version-infographic-assets.mjs';
+import mcpContentLinks from './scripts/mcp-content-links.mjs';
 
 const weeklyLastmods = weeklySitemapLastmods('https://l0g.fr');
 
@@ -45,7 +46,7 @@ export default defineConfig({
       ...item,
       lastmod: weeklyLastmods.get(item.url) ?? sitemapLastmod(item.url),
     }),
-  }), blackBoxPrerender(), inlineHomeStyles(), infographicAssetVersions()],
+  }), blackBoxPrerender(), inlineHomeStyles(), infographicAssetVersions(), mcpContentLinks()],
 
   redirects: Object.fromEntries(
     Object.entries({

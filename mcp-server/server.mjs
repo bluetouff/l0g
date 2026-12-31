@@ -15,6 +15,7 @@
  * courants sont relus dans les fichiers publics de l’agrégateur à chaque requête.
  */
 import http from 'node:http';
+import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { constants, realpathSync } from 'node:fs';
 import { open, readFile, realpath } from 'node:fs/promises';
@@ -32,6 +33,7 @@ import { SignalFreshnessSchema } from './schemas/signal-freshness.mjs';
 import { buildSignalFreshness, SIGNAL_FRESHNESS_KEYS } from '../src/config/signal-freshness-contract.mjs';
 import { createMcpUsageStore, classifyMcpFailure } from './usage-telemetry.mjs';
 import { createReleaseCache } from './release-cache.mjs';
+import { contentIndex, contentRoute, contentTypes, localPath } from './content-index.mjs';
 import { evidenceGraphIndex } from './evidence-graph-index.mjs';
 
 const NODE_MAJOR = Number.parseInt(process.versions.node.split('.')[0], 10);
@@ -157,6 +159,19 @@ setInterval(() => {
 // --- cache des données du site ---
 // Le catalogue et son index normalisé peuvent être libérés ensemble au rechargement.
 const searchIndexCache = new WeakMap();
+const claimIndexes = new WeakMap();
+function indexClaims(list) {
+  if (claimIndexes.has(list)) return claimIndexes.get(list);
+  const byId = new Map(), byArticle = new Map();
+  for (const claim of list) {
+    byId.set(claim.id, claim);
+    if (!byArticle.has(claim.articleSlug)) byArticle.set(claim.articleSlug, []);
+    byArticle.get(claim.articleSlug).push(claim);
+  }
+  const index = { byId, byArticle };
+  claimIndexes.set(list, index);
+  return index;
+}
 async function resolveDataDir() {
   try {
     return await realpath(DATA_DIR);
@@ -175,6 +190,11 @@ const loadCorpus = createReleaseCache(resolveDataDir, async (dataDir) => {
   const openapi = await readJson(dataDir, 'openapi.json');
   const catalog = await readJson(dataDir, 'api/v1/catalog.json');
   const searchIndex = await readJson(dataDir, 'api/v1/search-index.json');
+  try {
+    searchIndex.navigation = await readJson(dataDir, 'api/v1/content-links.json');
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error; // Compatibility with earlier static releases.
+  }
   const claims = await readJson(dataDir, 'api/v1/claims.json');
   const sources = await readJson(dataDir, 'api/v1/sources.json');
   const freshness = await readJson(dataDir, 'api/v1/freshness.json');
@@ -297,23 +317,32 @@ function score(item, tokens) {
   }
   return s;
 }
+const commonWords = new Set(('le la les de des du dans pour par sur un une et en au aux est sont que quelle quel quelles quels comment pourquoi avec ' +
+  'the and to for of in on are is what why how does with from').split(' '));
 function tokensOf(query) {
-  return norm(query).split(/[^\p{L}\p{N}]+/u).filter((token) => token.length > 1).slice(0, 12);
+  // Preserve the punctuation of financial identifiers such as H.8, H.4.1, S&P and 10-K.
+  const parts = norm(query).match(/\b[a-z](?:\.\d)+\b|\b[a-z]&[a-z]\b|\b\d+-[a-z]\b|[\p{L}\p{N}]+/gu) || [];
+  const tokens = [...new Set(parts.filter(token => token.length > 1))];
+  const meaningful = tokens.filter(token => !commonWords.has(token));
+  return (meaningful.length ? meaningful : tokens).slice(0, 12);
 }
-function countToken(haystack, token) {
-  let count = 0;
-  let index = haystack.indexOf(token);
-  while (index !== -1 && count < 20) {
-    count++;
-    index = haystack.indexOf(token, index + token.length);
+// Acronyms such as IA and AI must not match the middle of an unrelated word.
+function tokenPosition(text, token, start = 0) {
+  let pos = text.indexOf(token, start);
+  if (token.length > 2 && !/^\d+$/.test(token) && !/[.&-]/.test(token)) return pos;
+  while (pos !== -1) {
+    if (!/[\p{L}\p{N}]/u.test(text[pos - 1] || '') && !/[\p{L}\p{N}]/u.test(text[pos + token.length] || '')) break;
+    pos = text.indexOf(token, pos + 1);
   }
-  return count;
+  return pos;
 }
 function* walkHtml(root, { htmlOnly = false } = {}) {
   const pending = [root];
   while (pending.length) {
     const node = pending.pop();
     if (htmlOnly && node.namespaceURI && node.namespaceURI !== html5.NS.HTML) continue;
+    if (['script', 'style', 'noscript', 'nav', 'footer', 'dialog'].includes(node.tagName)
+      || node.attrs?.some(a => a.name === 'hidden' || (a.name === 'aria-hidden' && a.value === 'true'))) continue;
     yield node;
     // Keep glossary definitions in excerpts while excluding template markup from section selection.
     const children = (!htmlOnly && node.content?.childNodes) || node.childNodes || [];
@@ -367,20 +396,17 @@ function textOf(node) {
   const text = [];
   for (const child of walkHtml(node)) {
     if (child.nodeName === '#text') text.push(child.value);
+    else if (['p', 'div', 'section', 'br', 'li', 'td', 'th', 'h1', 'h2', 'h3', 'h4'].includes(child.tagName)) text.push(' ');
   }
   return text.join('').replace(/\s+/g, ' ').trim();
 }
-function excerptFor(text, tokens, fallback) {
-  const clean = String(text || '').replace(/\s+/g, ' ').trim();
-  if (!clean) return fallback || '';
-  const normalized = norm(clean);
-  const positions = tokens.map((token) => normalized.indexOf(token)).filter((index) => index >= 0);
+function excerptFor(doc, tokens) {
+  if (!doc.text) return doc.description || '';
+  const positions = tokens.map(token => tokenPosition(doc.normText, token)).filter(i => i >= 0);
   const first = positions.length ? Math.min(...positions) : 0;
   const start = Math.max(0, first - 160);
-  const end = Math.min(clean.length, first + 360);
-  const prefix = start > 0 ? '...' : '';
-  const suffix = end < clean.length ? '...' : '';
-  return `${prefix}${clean.slice(start, end).trim()}${suffix}`;
+  const end = Math.min(doc.text.length, first + 360);
+  return (start ? '...' : '') + doc.text.slice(start, end).replace(/\s+/g, ' ').trim() + (end < doc.text.length ? '...' : '');
 }
 function encodeCursor(cursor) {
   return Buffer.from(JSON.stringify(cursor), 'utf8').toString('base64url');
@@ -455,11 +481,28 @@ function articleChunk(text, options = {}) {
     truncated: nextOffset !== null,
   };
 }
+async function readPage(dataDir, path) {
+  if (!contentRoute(path)) throw new Error('Invalid public route');
+  const root = await realpath(dataDir);
+  const target = join(root, path, 'index.html');
+  if (await realpath(target) !== target) throw new Error('Unexpected public path');
+  const file = await open(target, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
+  try {
+    const stat = await file.stat();
+    if (!stat.isFile() || !stat.size || stat.size > 4_000_000) throw new Error('Invalid page size');
+    const buffer = Buffer.alloc(stat.size);
+    const { bytesRead } = await file.read(buffer, 0, stat.size, 0);
+    if (bytesRead !== stat.size) throw new Error('Incomplete page');
+    return buffer.toString('utf8');
+  } finally {
+    await file.close();
+  }
+}
 async function readSearchDocument(dataDir, candidate) {
   let bodyText = '';
   let pageTitle = candidate.title;
   try {
-    const html = await readText(dataDir, candidate.rel);
+    const html = await readPage(dataDir, localPath(candidate.url, SITE));
     const elements = documentElements(html);
     pageTitle = textOf(elements.heading ?? elements.title) || candidate.title;
     bodyText = textOf(elements.pagefind ?? elements.prose ?? elements.article ?? elements.main);
@@ -485,11 +528,11 @@ async function readSearchDocument(dataDir, candidate) {
 }
 async function buildSearchIndex(dataDir, catalog, sharedSearchIndex) {
   const cached = searchIndexCache.get(catalog);
-  if (cached?.dataDir === dataDir) {
+  if (cached?.dataDir === dataDir && cached.shared === sharedSearchIndex) {
     return cached.index;
   }
   const candidates = Array.isArray(sharedSearchIndex?.documents) && sharedSearchIndex.documents.length
-    ? sharedSearchIndex.documents.map((item) => ({ ...item, rel: null }))
+    ? [...sharedSearchIndex.documents, ...contentIndex(catalog, sharedSearchIndex, SITE).extra]
     : [
     ...(catalog.articles || []).map((item) => ({
       ...item,
@@ -525,6 +568,9 @@ async function buildSearchIndex(dataDir, catalog, sharedSearchIndex) {
     ];
   const index = [];
   for (const candidate of candidates) {
+    const path = localPath(candidate.url, SITE);
+    const route = contentRoute(path);
+    if (route?.type !== candidate.type || route.language !== (candidate.language || 'fr') || route.slug !== candidate.slug) continue;
     if (candidate.rel) index.push(await readSearchDocument(dataDir, candidate));
     else {
       const text = [candidate.description, candidate.text].filter(Boolean).join(' ');
@@ -538,56 +584,83 @@ async function buildSearchIndex(dataDir, catalog, sharedSearchIndex) {
       });
     }
   }
-  searchIndexCache.set(catalog, { dataDir, index });
-  return index;
+  const search = { documents: index, terms: new Map() };
+  searchIndexCache.set(catalog, { dataDir, shared: sharedSearchIndex, index: search });
+  return search;
 }
-function rankSearchDocument(doc, tokens, queryNorm) {
-  let value = 0;
-  const matched = [];
-  const fields = new Set();
-  for (const token of tokens) {
-    let tokenScore = 0;
-    if (doc.normTitle.includes(token)) { tokenScore += 30; fields.add('title'); }
-    if (doc.normMeta.includes(token)) { tokenScore += 12; fields.add('tags'); }
-    if (doc.normDescription.includes(token)) { tokenScore += 8; fields.add('description'); }
-    const bodyCount = countToken(doc.normText, token);
-    if (bodyCount) {
-      tokenScore += Math.min(bodyCount, 12);
-      fields.add('body');
-    }
-    if (tokenScore) matched.push(token);
-    value += tokenScore;
+
+// One byte per page and term. Only fingerprints and hit counts survive a request.
+// Release-scoped and bounded even for high-cardinality queries.
+function termHits(index, token, language) {
+  const key = createHash('sha256').update(language || '*').update('\0').update(token).digest('hex');
+  const cached = index.terms.get(key);
+  if (cached) return cached;
+  const hits = new Uint8Array(index.documents.length);
+  for (let i = 0; i < hits.length; i++) {
+    const doc = index.documents[i];
+    if (language && (doc.language || 'fr') !== language) continue;
+    let count = 0;
+    for (let pos = tokenPosition(doc.normText, token); pos >= 0 && count < 12;
+      pos = tokenPosition(doc.normText, token, pos + token.length)) count++;
+    hits[i] = count
+      | (tokenPosition(doc.normTitle, token) >= 0 ? 16 : 0)
+      | (tokenPosition(doc.normMeta, token) >= 0 ? 32 : 0)
+      | (tokenPosition(doc.normDescription, token) >= 0 ? 64 : 0);
   }
-  if (!value) return null;
-  if (queryNorm && doc.normTitle.includes(queryNorm)) value += 80;
-  if (queryNorm && doc.normText.includes(queryNorm)) value += 40;
-  value += Math.min(matched.length, 6) * 3;
-  return { value, matched, fields: [...fields] };
+  if (index.terms.size >= 128) index.terms.delete(index.terms.keys().next().value);
+  index.terms.set(key, hits);
+  return hits;
 }
-async function searchFullText(dataDir, catalog, sharedSearchIndex, query, limit, language) {
+
+async function searchFullText(dataDir, catalog, sharedSearchIndex, query, limit, language, options = {}) {
   const tokens = tokensOf(query);
   if (!tokens.length) return [];
   const queryNorm = tokens.join(' ');
   const index = await buildSearchIndex(dataDir, catalog, sharedSearchIndex);
-  return index
-    .filter((doc) => !language || doc.language === language)
-    .map((doc) => ({ doc, ranking: rankSearchDocument(doc, tokens, queryNorm) }))
-    .filter((item) => item.ranking)
-    .sort((a, b) => b.ranking.value - a.ranking.value || String(b.doc.date || '').localeCompare(String(a.doc.date || '')))
+  const library = contentIndex(catalog, sharedSearchIndex, SITE);
+  const hits = tokens.map(token => termHits(index, token, language));
+  // An explicit year or number is a constraint for evidence, not a dispensable keyword.
+  const numeric = options.minimum ? hits.filter((_, n) => /^\d+$/.test(tokens[n])) : [];
+  const ranked = [];
+  for (let i = 0; i < index.documents.length; i++) {
+    const doc = index.documents[i];
+    if (options.type && doc.type !== options.type) continue;
+    if (numeric.some(column => !column[i])) continue;
+    if (options.asOf && (!/^\d{4}-\d\d-\d\d$/.test(doc.date) || doc.date > options.asOf
+      || (/^\d{4}-\d\d-\d\d$/.test(doc.updated) && doc.updated > options.asOf))) continue;
+    let score = 0, matched = 0, fields = 0;
+    for (const column of hits) {
+      const flags = column[i];
+      if (!flags) continue;
+      matched++;
+      fields |= flags;
+      score += (flags & 15) + (flags & 16 ? 30 : 0) + (flags & 32 ? 12 : 0) + (flags & 64 ? 8 : 0);
+    }
+    if (matched < (options.minimum || 1)) continue;
+    if (matched === tokens.length) {
+      if (doc.normTitle.includes(queryNorm)) score += 80;
+      if (tokens.length === 1 ? fields & 15 : doc.normText.includes(queryNorm)) score += 40;
+    }
+    ranked.push({ i, doc, fields, score: score + Math.min(matched, 6) * 3 });
+  }
+  return ranked
+    .sort((a, b) => b.score - a.score || String(b.doc.date || '').localeCompare(String(a.doc.date || '')))
     .slice(0, limit)
-    .map(({ doc, ranking }) => ({
+    .map(({ i, doc, fields, score }) => ({
       type: doc.type,
+      slug: doc.slug,
       canonicalId: doc.canonicalId,
+      alternateUrl: options.asOf ? undefined : library.resolve(doc.url)?.alternateUrl,
       language: doc.language || 'fr',
-      translationStatus: doc.translationStatus || 'source',
+      translationStatus: doc.translationStatus,
       title: doc.title,
       url: doc.url,
       date: doc.date || doc.updated || null,
       description: doc.description,
-      excerpt: excerptFor(doc.text, tokens, doc.description),
-      score: ranking.value,
-      matchedTerms: ranking.matched,
-      matchedFields: ranking.fields,
+      excerpt: excerptFor(doc, tokens),
+      score,
+      matchedTerms: tokens.filter((_, n) => hits[n][i]),
+      matchedFields: ['title', 'tags', 'description', 'body'].filter((_, n) => fields & [16, 32, 64, 15][n]),
     }));
 }
 const JsonValue = z.lazy(() => z.union([
@@ -652,8 +725,21 @@ const CompactClaimSchema = z.object({
   classifier: AnyRecord.optional(),
   references: z.array(EvidenceReferenceSchema),
 }).strict();
+const ContentType = z.enum(contentTypes);
+const ConnectionSchema = z.object({
+  relation: z.enum(['translation', 'linksTo', 'linkedFrom']),
+  type: ContentType,
+  slug: z.string(),
+  canonicalId: z.string().optional(),
+  language: LanguageSchema,
+  translationStatus: z.string().optional(),
+  title: z.string(),
+  url: UrlString,
+}).strict();
 const SearchResultSchema = z.object({
-  type: z.enum(['article', 'guide', 'glossary', 'methodology', 'source']),
+  type: ContentType,
+  slug: z.string().optional(),
+  alternateUrl: UrlString.optional(),
   canonicalId: z.string().optional(),
   language: LanguageSchema,
   translationStatus: z.enum(['source', 'current', 'stale', 'missing-source']).optional(),
@@ -940,7 +1026,9 @@ const ArticleOutput = ToolOutput.extend({
   canonicalId: z.string().optional(),
   language: LanguageSchema.nullable().optional(),
   translationStatus: z.enum(['source', 'current', 'stale', 'missing-source']).optional(),
-  type: z.enum(['article', 'guide']).optional(),
+  type: ContentType.optional(),
+  connections: z.array(ConnectionSchema).optional(),
+  claimIds: z.array(z.string()).optional(),
   url: z.string().optional(),
   title: z.string().optional(),
   words: z.number().optional(),
@@ -1180,6 +1268,12 @@ function resourceLinksForPayload(payload) {
       mimeType: 'text/html', priority: 0.95,
     }));
   }
+  for (const id of payload?.claimIds || []) {
+    add(resourceLink(`l0g://claims/${encodeURIComponent(id)}`, id, 'Affirmation et références directes.', { priority: 0.95 }));
+  }
+  for (const item of payload?.connections || []) {
+    add(resourceLink(item.url, item.title, item.relation, { mimeType: 'text/html', priority: 0.7 }));
+  }
   for (const claim of payload?.claims || []) {
     if (!claim?.id) continue;
     add(resourceLink(`l0g://claims/${encodeURIComponent(claim.id)}`, claim.id, 'Claim structurée et provenance directe.', {
@@ -1364,6 +1458,7 @@ export function buildServer(data, options = {}) {
     },
   }, handler);
   const dataDir = data.dataDir || DATA_DIR;
+  const library = contentIndex(catalog, sharedSearchIndex, SITE);
   const articles = catalog.articles || [];
   const guides = catalog.guides || [];
   const articlesFr = articles.filter((item) => item.language !== 'en');
@@ -1373,6 +1468,7 @@ export function buildServer(data, options = {}) {
   const topicsList = catalog.topics || [];
   const claimKinds = ['fait', 'estimation', 'inférence', 'scénario'];
   const claimsList = claims.claims || [];
+  const { byId: claimsById, byArticle: claimsByArticle } = indexClaims(claimsList);
   const methodologies = catalog.methodologies || [];
   const primarySources = sources.primarySources || [];
   const referenceHosts = sources.referenceHosts || [];
@@ -1392,11 +1488,10 @@ export function buildServer(data, options = {}) {
   }
   const signals = Object.fromEntries(expectedSignalKeys.map((key) => [key, publishSignal(key, signalCandidates[key])]));
 
-  function referencesForArticle(record) {
-    const slug = record?.evidenceRef?.articleSlug || record?.slug;
+  function referencesForArticle(articleClaims) {
     const seen = new Set();
     const references = [];
-    for (const claim of claimsList.filter((item) => item.articleSlug === slug)) {
+    for (const claim of articleClaims) {
       for (const reference of claim.references || []) {
         const key = `${reference.href || ''}|${reference.label || ''}`;
         if (seen.has(key)) continue;
@@ -1433,27 +1528,26 @@ export function buildServer(data, options = {}) {
   }
 
   async function readDocument(slug, type, options = {}) {
-    const raw = uriValue(slug);
-    const clean = cleanSlug(raw);
-    const pool = type === 'guide' ? guides : articles;
-    const inferredLanguage = /(?:^|\/)en\/(?:analysis|guides)\//.test(raw) ? 'en' : null;
-    const language = options.language || inferredLanguage;
-    const candidates = pool.filter((item) => item.slug === clean && (!language || item.language === language));
-    const record = candidates.find((item) => item.language === 'fr') || candidates[0];
-    if (!record) resourceNotFound(type, clean);
-    const pathname = new URL(record.url, SITE).pathname.replace(/^\/+|\/+$/g, '');
-    const allowedPath = /^(?:posts|guides|en\/analysis|en\/guides)\/[a-z0-9][a-z0-9-]*$/;
-    if (!allowedPath.test(pathname)) resourceNotFound(type, clean);
-    const html = await readFile(join(dataDir, pathname, 'index.html'), 'utf-8');
+    const record = library.resolve(slug, type, options.language);
+    if (!record) resourceNotFound(type, slug);
+    const path = localPath(record.url, SITE);
+    const html = await readPage(dataDir, path);
     const elements = documentElements(html);
-    const text = textOf(elements.prose ?? elements.pagefind ?? elements.article);
-    const chunk = articleChunk(text, options);
+    const editorial = type === 'guide' || type === 'article';
+    const body = editorial ? elements.prose ?? elements.pagefind ?? elements.article
+      : elements.pagefind ?? elements.main ?? elements.article;
+    const text = textOf(body);
+    if (!text) resourceNotFound(type, slug);
+    const canonicalSlug = record.evidenceRef?.articleSlug || record.canonicalId?.replace(/^article:/, '') || record.slug;
+    const directClaims = type === 'article' ? claimsByArticle.get(canonicalSlug) || [] : [];
     return {
       ...record,
       type,
       title: elements.heading ? textOf(elements.heading) : record.title,
-      ...chunk,
-      references: referencesForArticle(record),
+      ...articleChunk(text, options),
+      references: referencesForArticle(directClaims),
+      claimIds: directClaims.map(claim => claim.id).filter(Boolean),
+      connections: library.connections(record.url, options.connectionLimit),
     };
   }
 
@@ -1462,13 +1556,7 @@ export function buildServer(data, options = {}) {
   }
 
   function resolveCatalogDocument(value, type, language) {
-    const raw = String(value || '');
-    const clean = cleanSlug(raw);
-    const inferredLanguage = /(?:^|\/)en\/(?:analysis|guides)\//.test(raw) ? 'en' : null;
-    const requestedLanguage = language || inferredLanguage;
-    const pool = type === 'guide' ? guides : type === 'article' ? articles : [...articles, ...guides];
-    const matches = pool.filter((item) => item.slug === clean && (!requestedLanguage || item.language === requestedLanguage));
-    return matches.find((item) => item.language === 'fr') || matches[0] || null;
+    return library.resolve(value, type, language);
   }
 
   function normalizeId(value, prefix) {
@@ -1485,7 +1573,7 @@ export function buildServer(data, options = {}) {
 
   function findClaimById(claimId) {
     const id = normalizeId(claimId, 'claims');
-    return { id, claim: claimsList.find((item) => item.id === id) };
+    return { id, claim: claimsById.get(id) };
   }
 
   function findSource(sourceId) {
@@ -1497,7 +1585,7 @@ export function buildServer(data, options = {}) {
       return aliases.some((alias) => norm(alias) === raw);
     }) || primarySources.find((source) => {
       const aliases = [source.slug, source.name, source.shortName, source.officialUrl, hostFromUrl(source.officialUrl)];
-      return aliases.some((alias) => norm(alias).includes(raw) || raw.includes(norm(alias)));
+      return aliases.some((alias) => alias && (norm(alias).includes(raw) || raw.includes(norm(alias))));
     });
     if (primary) return { id, sourceType: 'primarySource', source: primary };
     const host = referenceHosts.find((item) => norm(item.host) === raw)
@@ -1930,7 +2018,7 @@ export function buildServer(data, options = {}) {
     },
     async (uri, variables) => {
       const id = uriValue(variables.claim_id);
-      const claim = claimsList.find((item) => item.id === id);
+      const claim = claimsById.get(id);
       if (!claim) resourceNotFound('claim', id);
       return resourceJson(uri.toString(), compactClaim(claim));
     },
@@ -2310,11 +2398,12 @@ export function buildServer(data, options = {}) {
     'search_content',
     {
       description:
-        "Recherche plein texte locale dans l0g.fr : analyses, guides, glossaire, fiches méthodologiques et sources primaires. " +
+        "Recherche locale sur l0g.fr par type. Texte des analyses et guides, index des références et métadonnées des autres pages. " +
         "Par défaut, le serveur utilise l'index bilingue canonique partagé avec l'Agent Surface et WebMCP, sans fournisseur externe. " +
         "Le mode catalog conserve l'ancien scoring léger sur titre, tags, topics et description.",
       inputSchema: {
         query: z.string().min(1).max(200).describe('Termes de recherche.'),
+        type: ContentType.optional().describe('Famille de contenus. Le mode catalog couvre uniquement article et guide.'),
         language: LanguageSchema.optional().describe('Langue optionnelle : fr ou en. Sans filtre, recherche bilingue.'),
         mode: z.enum(['fulltext', 'catalog']).default('fulltext').describe('fulltext pour le corps des pages, catalog pour le scoring catalogue historique.'),
         limit: z.number().int().min(1).max(10).default(5).describe('Nombre maximum de résultats.'),
@@ -2322,11 +2411,11 @@ export function buildServer(data, options = {}) {
       outputSchema: SearchOutput,
       annotations: { readOnlyHint: true },
     },
-    async ({ query, language, mode, limit }) => {
+    async ({ query, language, mode, limit, type }) => {
       const tokens = norm(query).split(/\s+/).filter(Boolean);
       if (!tokens.length) return reply({ query, mode: mode || 'fulltext', count: 0, results: [] });
       if ((mode || 'fulltext') === 'fulltext') {
-        const results = await searchFullText(dataDir, catalog, sharedSearchIndex, query, limit, language);
+        const results = await searchFullText(dataDir, catalog, sharedSearchIndex, query, limit, language, { type });
         return reply({
           query,
           language: language || null,
@@ -2340,14 +2429,14 @@ export function buildServer(data, options = {}) {
       const pool = [
         ...articles.map((a) => ({ ...a, type: 'article' })),
         ...guides.map((g) => ({ ...g, type: 'guide' })),
-      ].filter((item) => !language || item.language === language);
+      ].filter((item) => (!language || item.language === language) && (!type || item.type === type));
       const ranked = pool
         .map((it) => ({ it, s: score(it, tokens) }))
         .filter((x) => x.s > 0)
         .sort((a, b) => b.s - a.s || String(b.it.date).localeCompare(String(a.it.date)))
         .slice(0, limit)
         .map((x) => ({
-          type: x.it.type, title: x.it.title, url: x.it.url,
+          type: x.it.type, slug: x.it.slug, title: x.it.title, url: x.it.url,
           canonicalId: x.it.canonicalId, language: x.it.language || 'fr', translationStatus: x.it.translationStatus,
           date: x.it.date, description: x.it.description, score: x.s,
         }));
@@ -2388,17 +2477,17 @@ export function buildServer(data, options = {}) {
       }
       const queryTokens = tokensOf(query);
       if (!queryTokens.length) return errorReply({ error: 'requête sans terme de recherche', errorCode: 'invalid_arguments' });
-      const searched = await searchFullText(dataDir, catalog, sharedSearchIndex, query, Math.min(10, limit * 2), language);
-      const minimumMatchedTerms = Math.min(queryTokens.length, Math.max(2, Math.ceil(queryTokens.length * 0.6)));
-      const supported = searched.filter((document) => (document.matchedTerms || []).length >= minimumMatchedTerms);
-      const documents = supported
-        .filter((document) => !requestedAsOf || !document.date || String(document.date).slice(0, 10) <= requestedAsOf)
-        .slice(0, limit);
+      const minimum = Math.min(queryTokens.length, Math.max(2, Math.ceil(queryTokens.length * 0.6)));
+      const documents = await searchFullText(dataDir, catalog, sharedSearchIndex, query, limit, language, {
+        minimum, asOf: requestedAsOf,
+      });
+      if (!requestedAsOf) {
+        for (const doc of documents) doc.connections = library.connections(doc.url, 4);
+      }
       const canonicalArticleSlugs = new Set(documents
         .filter((document) => document.type === 'article' && String(document.canonicalId || '').startsWith('article:'))
         .map((document) => String(document.canonicalId).slice('article:'.length)));
-      const rankedClaims = claimsList
-        .filter((claim) => canonicalArticleSlugs.has(claim.articleSlug))
+      const rankedClaims = [...canonicalArticleSlugs].flatMap(slug => claimsByArticle.get(slug) || [])
         .map((claim) => {
           const text = norm(`${claim.claim} ${claim.articleTitle}`);
           const relevance = queryTokens.reduce((total, token) => total + (text.includes(token) ? 1 : 0), 0);
@@ -2421,7 +2510,7 @@ export function buildServer(data, options = {}) {
       const claimEvidence = rankedClaims.map((claim) => ({
         claimId: claim.id,
         claimResource: `l0g://claims/${encodeURIComponent(claim.id)}`,
-        evidenceTool: { name: 'get_claims', arguments: { claimId: claim.id, includeEvidence: true } },
+        evidenceTool: { name: surface === 'compact' ? 'get_evidence' : 'get_claims', arguments: { claimId: claim.id, includeEvidence: true } },
         articleUrl: claim.articleUrl,
         references: (claim.references || []).map((reference) => reference.href),
       }));
@@ -2445,6 +2534,7 @@ export function buildServer(data, options = {}) {
         'Les éléments adverses sont des candidats lexicaux ou typés, pas des contradictions validées automatiquement.',
         ...(riskDiff?.limitations || []),
       ];
+      if (requestedAsOf) knownLimitations.push('Les pages sans date de publication ISO et les révisions datées après la date demandée sont écartées.');
       if (requestedAsOf && !selectedFrame) knownLimitations.push('Aucune frame Black Box archivée avant asOf : le paquet est filtré par date mais ne constitue pas un replay point-in-time probant.');
       if (requestedAsOf && selectedFrame) knownLimitations.push('La frame asOf atteste les hashes et l’état Black Box archivés ; les documents et claims renvoyés restent le corpus courant filtré par date, pas une copie historique de leurs octets.');
       const citationUrls = [...new Set([
@@ -2472,7 +2562,7 @@ export function buildServer(data, options = {}) {
           generated: freshness.generated,
           corpus: freshness.corpus,
           signalFreshness: freshness.signalFreshness,
-          translations: documents.filter((document) => document.language === 'en').map((document) => ({ canonicalId: document.canonicalId, status: document.translationStatus })),
+          translations: documents.filter((document) => document.language === 'en').map((document) => ({ canonicalId: document.canonicalId, status: document.translationStatus ?? null })),
         },
         riskDiff: selectedRiskWindow ? { anchorDate: riskDiff.anchorDate, window: selectedRiskWindow, freshness: riskDiff.freshness } : null,
         adversarialFindings,
@@ -2516,9 +2606,8 @@ export function buildServer(data, options = {}) {
         list = list.filter((claim) => claim.articleSlug === clean);
       }
       if (sourceId) {
-        const found = claimsForSource(sourceId, { kind, limit: 100 });
-        resolvedSource = found.resolved;
-        list = found.claims;
+        resolvedSource = findSource(sourceId);
+        list = list.filter(claim => (claim.references || []).some(ref => referenceMatchesSource(ref, resolvedSource.id, resolvedSource)));
       }
       if (kind) list = list.filter((claim) => claim.kind === kind);
       if (query) {
@@ -2643,7 +2732,7 @@ export function buildServer(data, options = {}) {
       const article = resolveCatalogDocument(articleSlug, 'article', language);
       const slug = article?.evidenceRef?.articleSlug || cleanSlug(articleSlug);
       if (!article) return errorReply({ error: 'article inconnu', articleSlug: slug });
-      let list = claimsList.filter((claim) => claim.articleSlug === slug);
+      let list = claimsByArticle.get(slug) || [];
       if (kind) list = list.filter((claim) => claim.kind === kind);
       list = list.slice(0, limit).map(compactClaim);
       return reply({
@@ -3055,15 +3144,17 @@ export function buildServer(data, options = {}) {
     'get_article',
     {
       description:
-        "Renvoie le texte d'une analyse ou d'un guide l0g à partir de son slug. " +
+        "Lit une page du catalogue par URL ou slug avec sa traduction et ses liens éditoriaux. " +
         "Le résultat est paginable par offset/length et expose nextOffset pour récupérer la suite. " +
         "Utiliser section=tail ou section=sources pour atteindre rapidement conclusion, limites, méthodologie et sources. " +
         "Pour lire le document complet comme objet, utiliser aussi la ressource l0g://articles/{slug} ou l0g://guides/{slug}.",
       inputSchema: {
-        slug: z.string().min(1).describe("Slug de l'article ou du guide."),
+        slug: z.string().min(1).max(512).describe('URL canonique du résultat ou slug local.'),
+        type: ContentType.optional().describe('Famille pour lever les ambiguïtés entre slugs.'),
+        connectionLimit: z.number().int().min(0).max(12).default(8).describe('Liens de lecture et traduction, distincts des preuves. Zéro pour les désactiver.'),
         language: LanguageSchema.optional().describe('Langue optionnelle : fr ou en. Une URL /en/... permet aussi de l’inférer.'),
         offset: z.number().int().min(0).default(0).describe('Position de départ en caractères pour paginer le texte.'),
-        cursor: z.string().optional().describe('Curseur opaque nextCursor renvoyé par un appel précédent.'),
+        cursor: z.string().max(512).optional().describe('Curseur opaque nextCursor renvoyé par un appel précédent.'),
         limit: z.number().int().min(1000).max(50000).optional().describe('Alias de length, recommandé pour les clients agents.'),
         length: z.number().int().min(1000).max(50000).default(16000).describe('Longueur maximale du segment renvoyé.'),
         section: z.enum(['body', 'head', 'tail', 'sources']).default('body').describe('Section pratique : body avec offset, head, tail ou sources.'),
@@ -3071,13 +3162,12 @@ export function buildServer(data, options = {}) {
       outputSchema: ArticleOutput,
       annotations: { readOnlyHint: true },
     },
-    async ({ slug, language, offset, cursor, limit, length, section: requestedSection }) => {
-      const clean = cleanSlug(slug);
-      const record = resolveCatalogDocument(slug, null, language);
-      if (!record) return errorReply({ error: 'slug inconnu', errorCode: 'document_not_found', slug: clean, language: language || null });
-      const type = guides.includes(record) ? 'guide' : 'article';
+    async ({ slug, language, offset, cursor, limit, length, section: requestedSection, type, connectionLimit }) => {
+      const record = library.resolve(slug, type, language);
+      if (!record) return errorReply({ error: 'document inconnu', errorCode: 'document_not_found', language: language || null });
       try {
-        const document = await readDocument(record.slug, type, {
+        const document = await readDocument(record.url, record.type, {
+          connectionLimit,
           language: record.language || language || 'fr',
           offset,
           cursor,
@@ -3089,7 +3179,8 @@ export function buildServer(data, options = {}) {
           canonicalId: document.canonicalId,
           language: document.language,
           translationStatus: document.translationStatus,
-          type,
+          type: document.type,
+          connections: document.connections,
           url: document.url,
           title: document.title,
           words: document.words,
@@ -3107,6 +3198,7 @@ export function buildServer(data, options = {}) {
           truncated: document.truncated,
           text: document.text,
           references: document.references,
+          claimIds: document.claimIds,
         });
       } catch (error) {
         if (error instanceof McpError && error.data?.reason === 'invalid_cursor') {
@@ -3116,7 +3208,7 @@ export function buildServer(data, options = {}) {
         return errorReply({
           error: missing ? 'contenu indisponible' : 'lecture du document impossible',
           errorCode: missing ? 'content_unavailable' : 'internal_error',
-          slug: clean, language: record.language, url: record.url,
+          slug: record.slug, language: record.language, url: record.url,
         });
       }
     }
@@ -3147,6 +3239,12 @@ export function buildServer(data, options = {}) {
         const freshnessState = (await invoke('get_freshness', { limit: latestLimit })).structuredContent;
         return reply({
           surface: 'compact',
+          reading: {
+            types: contentTypes,
+            indexedPages: (sharedSearchIndex?.documents?.length || 0) + library.extra.length,
+            linksAvailable: sharedSearchIndex?.navigation?.version === 1,
+            follow: 'search_l0g → get_document(slug = url). Les liens de lecture ne constituent pas une preuve.',
+          },
           server: MCP_SERVER_INFO,
           agentSurface: manifest,
           freshness: freshnessState,
@@ -3170,7 +3268,7 @@ export function buildServer(data, options = {}) {
       {
         ...fullTools.get('search_content').config,
         title: 'Search l0g',
-        description: 'Recherche filtrée bilingue dans articles, guides, glossaire, méthodologies et sources. Renvoie des URL canoniques et des extraits bornés.',
+        description: 'Recherche FR/EN par type, y compris outils, atlas et publications. Passer l’URL du résultat à get_document pour poursuivre la lecture.',
       },
       async (args) => invoke('search_content', args),
     );
@@ -3180,7 +3278,7 @@ export function buildServer(data, options = {}) {
       {
         ...fullTools.get('get_article').config,
         title: 'Get document',
-        description: 'Lit un article ou guide l0g par slug, avec pagination opaque, troncature explicite, références et URL canonique.',
+        description: 'Lit une page l0g par URL ou slug avec pagination. Les connexions indiquent traduction, liens sortants et pages qui citent le document. Seules les références documentent les affirmations.',
       },
       async (args) => invoke('get_article', args),
     );
@@ -3475,6 +3573,25 @@ function rateLimitHeaders() {
   };
 }
 
+// Count bytes even without Content-Length. Keep the socket available for the 413 response.
+export async function readMcpBody(request, maxBytes) {
+  let buffer = Buffer.alloc(0);
+  let length = 0;
+  for await (const chunk of request.iterator({ destroyOnReturn: false })) {
+    const next = length + chunk.length;
+    if (next > maxBytes) return null;
+    if (next > buffer.length) {
+      const capacity = Math.min(maxBytes, Math.max(next, buffer.length * 2, 1024));
+      const grown = Buffer.alloc(capacity);
+      buffer.copy(grown, 0, 0, length);
+      buffer = grown;
+    }
+    chunk.copy(buffer, length);
+    length = next;
+  }
+  return new TextDecoder('utf-8', { fatal: true }).decode(buffer.subarray(0, length));
+}
+
 // --- serveur HTTP ---
 const httpServer = http.createServer(async (req, res) => {
   let url;
@@ -3573,7 +3690,7 @@ const httpServer = http.createServer(async (req, res) => {
 
   const contentLength = Number(req.headers['content-length']);
   if (Number.isFinite(contentLength) && contentLength > MAX_BODY) {
-    return send(res, 413, { error: 'payload too large' });
+    return send(res, 413, { error: 'payload too large' }, { Connection: 'close' });
   }
 
   // Streamable HTTP stateless : seul POST est utile (pas de flux serveur en mode JSON).
@@ -3589,45 +3706,35 @@ const httpServer = http.createServer(async (req, res) => {
     }, rateLimitHeaders());
   }
   const contentType = req.headers['content-type'];
-  if (!contentType || !/^application\/json\b/i.test(String(contentType))) {
+  if (!contentType || !/^application\/json\s*(?:;|$)/i.test(String(contentType))) {
     return send(res, 415, { error: 'unsupported content type' });
   }
 
-  // lecture du corps, bornée
-  const chunks = [];
-  let rawBytes = 0;
-  let tooBig = false;
-  req.on('data', (c) => {
-    const chunk = Buffer.isBuffer(c) ? c : Buffer.from(c);
-    rawBytes += chunk.length;
-    chunks.push(chunk);
-    if (rawBytes > MAX_BODY) { tooBig = true; req.destroy(); }
-  });
-  req.on('end', async () => {
-    if (tooBig) return send(res, 413, { error: 'payload too large' });
-    let body;
-    try {
-      const raw = Buffer.concat(chunks).toString('utf8');
-      body = raw ? JSON.parse(raw) : undefined;
-      telemetryBody = body;
-    } catch {
-      return send(res, 400, { jsonrpc: '2.0', error: { code: -32700, message: 'Parse error' }, id: null });
-    }
-    try {
-      const data = await loadData();
-      const server = buildServer(data, { surface: url.pathname === MCP_COMPACT_PATH ? 'compact' : 'full' });
-      const transport = new StreamableHTTPServerTransport({
-        sessionIdGenerator: undefined, // stateless
-        enableJsonResponse: true, // réponse JSON, pas de SSE
-      });
-      res.once('close', () => { transport.close(); server.close(); });
-      await server.connect(transport);
-      await transport.handleRequest(req, res, body);
-    } catch (e) {
-      console.error('[l0g-mcp] streamable request failed', e);
-      if (!res.headersSent) send(res, 500, { jsonrpc: '2.0', error: { code: -32603, message: 'internal error' }, id: null });
-    }
-  });
+  let body;
+  try {
+    const raw = await readMcpBody(req, MAX_BODY);
+    if (raw === null) return send(res, 413, { error: 'payload too large' }, { Connection: 'close' });
+    body = JSON.parse(raw);
+    telemetryBody = body;
+  } catch {
+    if (!res.destroyed) send(res, 400, { jsonrpc: '2.0', error: { code: -32700, message: 'Parse error' }, id: null });
+    return;
+  }
+  try {
+    const data = await loadData();
+    if (res.destroyed) return;
+    const server = buildServer(data, { surface: url.pathname === MCP_COMPACT_PATH ? 'compact' : 'full' });
+    const transport = new StreamableHTTPServerTransport({
+      sessionIdGenerator: undefined,
+      enableJsonResponse: true,
+    });
+    res.once('close', () => { transport.close(); server.close(); });
+    await server.connect(transport);
+    await transport.handleRequest(req, res, body);
+  } catch {
+    console.error('[l0g-mcp] streamable request failed');
+    if (!res.headersSent && !res.destroyed) send(res, 500, { jsonrpc: '2.0', error: { code: -32603, message: 'internal error' }, id: null });
+  }
 });
 
 function resolvesToCurrentModule(entrypoint) {

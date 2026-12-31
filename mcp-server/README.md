@@ -63,7 +63,7 @@ agent / client MCP
 
 - Le service Node **n'écoute qu'en 127.0.0.1**, jamais exposé directement.
 - Les données proviennent du **site déjà déployé** : `agents.json`, `catalog.json`,
-  `search-index.json`, `claims.json`, `evidence-graph.json`, `sources.json`, `freshness.json`, `integrity.json`,
+  `search-index.json`, `content-links.json`, `claims.json`, `evidence-graph.json`, `sources.json`, `freshness.json`, `integrity.json`,
   `changes.json`, `risk-diff.json`, `black-box.json`, leurs variantes NDJSON, `openapi.json`, `risk.json`, `debt-risk.json`,
   `risk-events.json` et `confluence.json`. Le service ne fait que **lire** ces fichiers.
   Le cache du corpus suit la release atomique. En production, la vue courante
@@ -203,10 +203,21 @@ Le JSON n'est donc plus caché dans un bloc texte à reparser.
 |------|------|
 | `discover_l0g` | capacités, versions, fraîcheur, règles et contrats |
 | `search_l0g` | recherche bilingue filtrée dans tout le corpus |
-| `get_document` | article ou guide paginé avec références |
+| `get_document` | lecture paginée par URL ou slug, traduction, liens de lecture et références directes |
 | `get_evidence` | claims, sources et sous-graphe de preuve |
 | `build_research_pack` | paquet de recherche déterministe prêt à citer |
 | `get_risk_state` | courant, diff, historique ou replay |
+
+### Parcourir le corpus
+
+1. Chercher `{"query":"H.8","language":"en","type":"glossary"}` avec `search_l0g`. Le champ facultatif `type` accepte les familles annoncées par `discover_l0g.reading`.
+2. Donner l’URL complète du résultat à `get_document` dans le champ `slug`. Cette forme lève les ambiguïtés entre deux pages de même nom. Pour une page longue, conserver cette URL et poursuivre avec `nextCursor`.
+3. Suivre une entrée de `connections` par son URL. La relation indique une traduction (`translation`), un lien depuis la page (`linksTo`) ou un lien vers elle (`linkedFrom`). Le serveur propose huit liens par défaut, au maximum douze. Utiliser `connectionLimit: 0` pour les pages suivantes.
+4. Pour vérifier une affirmation, passer un des `claimIds` de l’analyse à `get_evidence` avec `claimId`. Les éditions partagent les preuves de l’original français. Une suggestion de lecture reste distincte d’une référence probante.
+
+Le build extrait les liens du contenu principal des pages canoniques indexables. Il retire les liens externes, les paramètres, les fragments et les cibles absentes. Le fichier public `api/v1/content-links.json` complète l’index de recherche existant par les titres, descriptions et intertitres des pages supplémentaires. Il couvre notamment les entrées anglaises du glossaire, les outils, les atlas, les séries, les sujets, les publications et les éditions hebdomadaires. La lecture récupère le HTML publié à la demande. Les pages interactives livrent leur texte statique.
+
+Sans ce fichier, une ancienne version du site reste lisible sur le périmètre de l’index partagé. `reading.linksAvailable` signale la présence du graphe. Les résultats de recherche et les liens suivent la version courante du site. Le filtre `asOf` d’un dossier de recherche écarte les documents sans date de publication ISO et les révisions postérieures connues. Il ne reconstitue pas le texte d’une édition antérieure.
 
 ### Surface complète
 
