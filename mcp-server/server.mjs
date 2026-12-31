@@ -186,6 +186,11 @@ async function readText(baseDir, rel) {
   return readFile(join(baseDir, rel), 'utf-8');
 }
 const loadCorpus = createReleaseCache(resolveDataDir, async (dataDir) => {
+  // Parse the largest archive before the other data structures are resident.
+  let blackBox = null;
+  try {
+    blackBox = await readJson(dataDir, 'api/v1/black-box.json');
+  } catch { /* black box optionnelle */ }
   const agent = await readJson(dataDir, 'agents.json');
   const openapi = await readJson(dataDir, 'openapi.json');
   const catalog = await readJson(dataDir, 'api/v1/catalog.json');
@@ -204,10 +209,6 @@ const loadCorpus = createReleaseCache(resolveDataDir, async (dataDir) => {
   try {
     riskDiff = await readJson(dataDir, 'api/v1/risk-diff.json');
   } catch { /* risk diff optionnel */ }
-  let blackBox = null;
-  try {
-    blackBox = await readJson(dataDir, 'api/v1/black-box.json');
-  } catch { /* black box optionnelle */ }
   const evidenceGraph = await readJson(dataDir, 'api/v1/evidence-graph.json');
   let risk = null;
   try {
@@ -400,13 +401,19 @@ function textOf(node) {
   }
   return text.join('').replace(/\s+/g, ' ').trim();
 }
+// Join for normalization and for the selected excerpts only. Keeping a second
+// raw copy for every page would retain an additional corpus per release.
+function searchText(description, body) {
+  return description && body ? description + ' ' + body : description || body || '';
+}
 function excerptFor(doc, tokens) {
-  if (!doc.text) return doc.description || '';
+  const text = searchText(doc.description, doc.text);
+  if (!text) return '';
   const positions = tokens.map(token => tokenPosition(doc.normText, token)).filter(i => i >= 0);
   const first = positions.length ? Math.min(...positions) : 0;
   const start = Math.max(0, first - 160);
-  const end = Math.min(doc.text.length, first + 360);
-  return (start ? '...' : '') + doc.text.slice(start, end).replace(/\s+/g, ' ').trim() + (end < doc.text.length ? '...' : '');
+  const end = Math.min(text.length, first + 360);
+  return (start ? '...' : '') + text.slice(start, end).replace(/\s+/g, ' ').trim() + (end < text.length ? '...' : '');
 }
 function encodeCursor(cursor) {
   return Buffer.from(JSON.stringify(cursor), 'utf8').toString('base64url');
@@ -512,18 +519,17 @@ async function readSearchDocument(dataDir, candidate) {
   const description = candidate.description || '';
   const tags = candidate.tags || [];
   const topics = candidate.topics || [];
-  const text = [description, bodyText].filter(Boolean).join(' ');
   return {
     ...candidate,
     title: pageTitle,
     description,
     tags,
     topics,
-    text,
+    text: bodyText,
     normTitle: norm(pageTitle),
     normDescription: norm(description),
     normMeta: norm([...tags, ...topics, candidate.category, candidate.shortName, candidate.name].filter(Boolean).join(' ')),
-    normText: norm(text),
+    normText: norm(searchText(description, bodyText)),
   };
 }
 async function buildSearchIndex(dataDir, catalog, sharedSearchIndex) {
@@ -573,14 +579,12 @@ async function buildSearchIndex(dataDir, catalog, sharedSearchIndex) {
     if (route?.type !== candidate.type || route.language !== (candidate.language || 'fr') || route.slug !== candidate.slug) continue;
     if (candidate.rel) index.push(await readSearchDocument(dataDir, candidate));
     else {
-      const text = [candidate.description, candidate.text].filter(Boolean).join(' ');
       index.push({
         ...candidate,
-        text,
         normTitle: norm(candidate.title),
         normDescription: norm(candidate.description),
         normMeta: norm([...(candidate.tags || []), ...(candidate.topics || [])].join(' ')),
-        normText: norm(text),
+        normText: norm(searchText(candidate.description, candidate.text)),
       });
     }
   }
