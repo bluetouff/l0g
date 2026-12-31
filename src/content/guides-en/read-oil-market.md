@@ -3,9 +3,9 @@ title: "Reading the oil market: price, curve, supply and data"
 description: "A reference guide to the oil market: Brent versus WTI and why two benchmark prices coexist, how price is formed between paper and physical markets, what contango and backwardation say about the balance, the role of OPEC+ and spare capacity, strategic stocks, and the data calendar to follow."
 summary: "The oil market is read through benchmark prices such as Brent and WTI, futures curves, physical differentials, OPEC+ supply, U.S. shale, spare capacity and inventories. The key data calendar includes API estimates on Tuesday, EIA inventories on Wednesday, Baker Hughes rigs on Friday, and monthly reports from the IEA, OPEC and EIA."
 pubDate: 2026-07-04T21:00:00+02:00
-updatedDate: 2026-07-04T21:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-le-marche-petrolier"
-sourceUpdatedDate: 2026-07-04T21:00:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["oil", "commodities", "macro"]
 category: marches
 draft: false
@@ -46,13 +46,11 @@ This structure means price moves can reflect either physical scarcity or financi
 
 ## Contango and backwardation: reading the curve
 
-Each future maturity has its own price. Connecting them produces a futures curve. Its shape is often more informative than spot.
+Each maturity has its own price. In **backwardation**, near-dated prices are higher than prices for later delivery. The [EIA’s April 2026 analysis of Brent](https://www.eia.gov/TodayinEnergy/detail.php?id=67544) links the spot premium over futures to buyers seeking prompt replacement barrels during the closure of Hormuz.
 
-In **backwardation**, spot is above future prices. The curve slopes downward. The market is paying for immediate barrels, which usually signals tightness. Backwardation discourages storage: holding oil to sell later earns less than selling now. It is typical of supply shocks or strong demand.
+In **contango**, deferred prices are higher. Buying today and selling forward can pay for storage when the spread covers storage, funding, losses and delivery costs. With a hypothetical purchase at **$70** a barrel, a forward sale at **$73** and **$2** of costs, the trade earns **$1** a barrel. If costs reach $4, the trade loses $1.
 
-In **contango**, spot is below future prices. The curve slopes upward. The market has immediate surplus and pays for storage. Deep contango can make it profitable to buy physical oil, store it and sell futures. The extreme case was April 20, 2020, when the front WTI contract settled around **-$37** because holders could not take delivery at saturated Cushing storage.
-
-A negative oil price was not a market joke. It was a physical storage failure expressed through a futures contract.
+On **April 20, 2020**, the front WTI contract closed at [**−$37.63 per barrel**](https://www.eia.gov/todayinenergy/detail.php?id=43495). The EIA points to limited available storage in Cushing and thin liquidity close to expiry. That price applied to the specific contract and its delivery terms.
 
 <figure class="guide-figure">
   <div class="gf-title">Two shapes of the oil futures curve</div>

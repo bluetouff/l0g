@@ -3,9 +3,9 @@ title: "How LNG cargoes move between the US, Europe and Asia"
 description: "Compare Henry Hub, TTF and JKM prices, convert their units and see how shipping costs, storage and the 2026 Hormuz crisis affected the trade in natural gas."
 summary: "Natural gas trades at different prices in Louisiana, the Netherlands and Northeast Asia. Liquefied natural gas (LNG) connects those markets. Chilling the gas to −162°C, transporting it and turning it back into gas uses about 10 to 15% of its energy. Shipping costs, export capacity, European storage and access to routes through Hormuz all influence where a cargo can earn the best return."
 pubDate: 2026-07-16T18:20:00+02:00
-updatedDate: 2026-07-16T18:20:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-le-marche-du-gaz-et-du-gnl"
-sourceUpdatedDate: 2026-07-16T18:20:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["energy", "gas", "lng", "commodities", "macro"]
 category: marches
 draft: false
@@ -17,31 +17,7 @@ draft: false
 
 Three prices dominate international gas trading. Henry Hub is a physical delivery point in Louisiana, the benchmark for US gas and the basis for most US LNG export contracts. [TTF](/en/glossary/ttf/), the Title Transfer Facility, is a Dutch virtual trading point that has become Europe's benchmark, quoted in euros per megawatt-hour. JKM, the Japan-Korea Marker published by S&P Global Platts, is the benchmark for spot LNG delivered to Northeast Asia.
 
-Henry Hub tends to be the cheapest of the three because the United States produces abundant gas it long struggled to export. TTF and JKM tend to trade higher because importers also pay to transport the gas. According to the [LNG association](https://liquefiednaturalgas.org/market/pricing/), TTF and JKM sustain a premium of $5 to $10 per MMBtu over Henry Hub, precisely to cover liquefaction, shipping and the relative scarcity of supply in Asia and Europe.
-
-<figure class="guide-figure">
-  <div class="gf-title">Three basins, three prices</div>
-  <div class="gf-unit">Indicative levels in dollars per MMBtu, order of magnitude early 2026.</div>
-  <ul class="gf-bars">
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>Henry Hub (US)</span><b>~4</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:30.77%;--gf-fill:var(--color-signal)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>TTF (Europe)</span><b>~12</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:92.31%;--gf-fill:var(--color-amber)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>JKM (Asia)</span><b>~13</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-accent)"></span></span>
-    </li>
-  </ul>
-  <div class="gf-notes">
-    <p>The TTF/JKM premium over Henry Hub ($5-10/MMBtu) covers liquefaction, shipping and scarcity.</p>
-    <p>Sources: LNG Allies, LNGPriceIndex, ICE. Indicative levels, highly volatile.</p>
-  </div>
-  <figcaption>Henry Hub serves as the base; TTF and JKM add the cost of the voyage. The spread between them, more than their level, governs the market. Sources: LNG Allies, LNGPriceIndex.</figcaption>
-</figure>
+The three benchmarks describe different deliveries. Henry Hub prices gas in the US network, TTF prices gas in Europe, and JKM prices LNG delivered to Northeast Asia. In its [spring 2026 comparison](https://www.eia.gov/todayinenergy/detail.php?id=67604), the EIA reports that European and Asian benchmarks rose after the Strait of Hormuz closed while Henry Hub fell. US terminals had little spare capacity to export more. A regional premium can therefore change even when shipping costs move little.
 
 ## How tankers connect regional markets
 
@@ -69,9 +45,9 @@ Henry Hub and JKM prices are quoted in dollars per million British thermal units
 
 ## Where will the next cargo go?
 
-A trader who can choose where to deliver an LNG cargo compares the proceeds after costs. If JKM in Asia exceeds TTF in Europe by enough to cover extra freight and the value of the gas that evaporates on the voyage, the trader has an incentive to send the tanker to Asia. Reverse the price gap and Europe becomes the more attractive destination.
+For a cargo whose contract allows a choice of destination, compare net proceeds for the same delivery window. In a hypothetical example, the European destination pays **$12/MMBtu** and the Asian one **$13/MMBtu** after aligning the quotes. If the Asian route adds **$1.40/MMBtu** in freight and boil-off, the extra $1 in revenue falls short. Europe retains a **$0.40/MMBtu** advantage. In practice, check destination rights and terminal access as well.
 
-This arbitrage has a political consequence. In a shock, Europe and Asia compete for the same cargoes, and the marginal price rises for whoever has to outbid. That is what happened during the [2026 Hormuz crisis](/en/analysis/hormuz-crisis-asia-economic-toll/), when the suspension of part of Qatari production removed at a stroke nearly a fifth of world LNG supply, sending TTF above 60 euros a megawatt-hour in a single session. Record US export volumes only partly offset it, because LNG often sets the marginal price in Europe.
+For March 2026, [the EIA estimates](https://www.eia.gov/TodayinEnergy/detail.php?id=68064) that disruptions through Hormuz cut off around **20%** of global LNG supplies, mostly from Qatar. Asian buyers, which imported roughly **80%** of Qatari LNG according to the EIA, had to look for spot cargoes.
 
 ## Storage and chokepoints: the shock absorbers
 
@@ -87,7 +63,7 @@ If gas prices spike in Europe, how quickly can another ship deliver a cargo ther
 
 ## Sources
 
-- LNG Allies (liquefiednaturalgas.org), "LNG Pricing & Market Benchmarks: Henry Hub, TTF, JKM Explained" (role of the three benchmarks, $5-10/MMBtu TTF/JKM premium over Henry Hub): https://liquefiednaturalgas.org/market/pricing/
+- [EIA, comparison of LNG benchmarks in spring 2026](https://www.eia.gov/todayinenergy/detail.php?id=67604).
 - LNG Allies, "LNG Market" (liquefaction-shipping-regasification chain, world trade ~400 Mt in 2024, energy cost of 10 to 15%): https://liquefiednaturalgas.org/market/
 - ICE, "Natural gas benchmarks: a new landscape" (globalisation of gas, liquidity and hedging of the benchmarks): https://www.ice.com/insights/market-pulse/lng-trading-liquidity-hedging-a-new-landscape-for-natural-gas-benchmarks
 - LNGPriceIndex, JKM, TTF and Henry Hub quotes (indicative levels and units): https://lngpriceindex.com/lng-benchmark

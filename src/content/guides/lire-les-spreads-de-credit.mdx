@@ -3,7 +3,7 @@ title: "Lire les spreads de crédit : OAS, échelle de qualité et signal de str
 description: "Guide de référence sur les spreads de crédit : ce que mesure l'écart de rendement entre une obligation d'entreprise et un Treasury, pourquoi l'OAS (option-adjusted spread) est la mesure de référence, l'échelle de qualité de l'investment grade au CCC, la décomposition d'un spread entre perte attendue, prime de risque et prime de liquidité, le rôle des CDS et des indices CDX, et la lecture du spread comme signal avancé de stress. Avec les niveaux de 2026, au plus serré depuis 2007, et le débat sur la complaisance du marché."
 summary: "Le spread de crédit est le prix du risque de prêter à une entreprise plutôt qu'à l'État : l'écart de rendement entre une obligation privée et un Treasury de même maturité. Sa mesure de référence est l'OAS (option-adjusted spread), publié par les indices ICE BofA. Le lire suppose de connaître l'échelle de qualité (de l'investment grade au CCC), de décomposer le spread entre perte attendue et primes, et de le suivre comme signal avancé : sa vitesse d'écartement dit le stress avant les défauts. En 2026, les spreads sont au plus serré depuis 2007."
 pubDate: 2026-07-08T08:00:00+02:00
-updatedDate: 2026-07-08T08:00:00+02:00
+updatedDate: 2026-12-31
 tags: ["macro", "crédit", "marchés", "méthodologie"]
 category: marches
 draft: false
@@ -32,17 +32,17 @@ Le risque de crédit se hiérarchise par notation, et le spread suit cette éche
 
 <InfographicBars
   responsive
-  title="L'échelle de qualité, en 2026"
-  subtitle="Spread de crédit (OAS) par catégorie de notation, en points de base."
-  max={950}
+  title="OAS par indice au 30 juin 2026"
+  subtitle="Indices obligataires américains, en points de base."
+  max={1000}
   items={[
-    { label: "Investment grade (AAA à BBB-)", value: 77, valueLabel: "~77 pb", tone: "signal" },
-    { label: "High yield, indice large (BB à CCC)", value: 285, valueLabel: "~285 pb", tone: "amber" },
-    { label: "CCC et moins", value: 900, valueLabel: "~900 pb", tone: "blue" },
+    { label: "Investment grade (AAA à BBB-)", value: 76, valueLabel: "76 pb", tone: "signal" },
+    { label: "High yield, indice large (BB à CCC)", value: 275, valueLabel: "275 pb", tone: "amber" },
+    { label: "CCC et moins", value: 970, valueLabel: "970 pb", tone: "blue" },
   ]}
-  note="Ordres de grandeur du premier semestre 2026."
+  note="Le sous-indice CCC et moins appartient à l’univers high yield."
   source="Source : ICE BofA / Federal Reserve Bank of St. Louis (FRED)."
-  caption="Le spread ne monte pas en ligne droite le long de l'échelle de notation : il explose dans le bas, où la probabilité de défaut croît bien plus vite que la note. Source : ICE BofA, FRED."
+  caption="Le sous-indice CCC et moins affiche un OAS de 970 pb contre 275 pb pour le high yield large. Un OAS rémunère plusieurs risques, dont le défaut et la liquidité. Source · ICE BofA via FRED."
 />
 
 L'écart entre le haut et le bas de cette échelle est lui-même un signal. Quand il se creuse, le marché discrimine : il fait payer cher le risque le plus faible et laisse tranquilles les émetteurs solides, signe d'une inquiétude ciblée. Quand il s'écrase, tout le monde se finance presque au même prix, signe d'un appétit pour le risque indifférencié, souvent le prélude aux mauvaises surprises.
@@ -63,25 +63,19 @@ D'où l'intérêt de suivre l'écart entre le CDX et le spread comptant, la « b
 
 Bien lu, un spread ne se juge pas à son seul niveau mais à quatre lectures croisées. Le **niveau**, d'abord, situé dans son historique : un spread dans son décile le plus bas dit un marché cher, sans dire quand il se retournera. La **vitesse**, ensuite, qui compte davantage : un spread qui double en quelques semaines est un signal de stress bien plus fort qu'un niveau élevé mais stable. L'**échelle de qualité**, dont l'écartement entre CCC et BB signale le retour de la discrimination. Enfin le [ratio de détresse](/glossaire/ratio-de-detresse/), la part du high yield dont le spread dépasse 1 000 points de base, qui mesure la taille du segment déjà en difficulté et précède les vagues de défaut. Un spread bas mais un ratio de détresse qui monte est une divergence à ne pas ignorer.
 
-## 2026 : au plus serré depuis 2007
+<span id="2026--au-plus-serré-depuis-2007"></span>
 
-Début 2026, les spreads sont exceptionnellement comprimés. Le high yield large traite autour de [285 points de base, son niveau de juin 2007](https://fred.stlouisfed.org/series/BAMLH0A0HYM2), à la veille de la crise financière. L'investment grade a touché [71 points de base en janvier, au plus serré depuis 1998](https://www.morningstar.com/bonds/corporate-credit-spreads-trading-tightest-decile-historical-range) et l'épisode LTCM. Pour mesurer cette compression, il suffit de rappeler où le high yield est monté lors des derniers chocs : environ 1 100 points de base au plus fort de mars 2020, près de 2 000 en 2008.
+## Comparer les OAS sur trois dates
 
-<InfographicBars
-  responsive
-  title="Des spreads au plus serré depuis 2007"
-  subtitle="Spread du high yield américain (OAS), aujourd'hui et lors des derniers chocs, en points de base."
-  max={2000}
-  items={[
-    { label: "Pic de la crise financière (déc. 2008)", value: 2000, valueLabel: "~2 000 pb", tone: "muted" },
-    { label: "Pic du choc Covid (mars 2020)", value: 1100, valueLabel: "~1 100 pb", tone: "blue" },
-    { label: "Aujourd'hui (2026)", value: 285, valueLabel: "~285 pb", tone: "signal" },
-  ]}
-  source="Source : ICE BofA / Federal Reserve Bank of St. Louis (FRED)."
-  caption="À 285 points de base, le high yield rémunère à peine plus le risque qu'à la veille de 2008. La marge d'écartement, en cas de choc, est considérable. Source : ICE BofA, FRED."
-/>
+Les séries ICE BofA, publiées par FRED, donnent l’[OAS du high yield américain](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) et celui de l’[investment grade américain](https://fred.stlouisfed.org/series/BAMLC0A0CM) en points de pourcentage. Multiplier la valeur par 100 donne les points de base du tableau. Par exemple, le 30 juin 2026, 2,75 % donne **275 pb**.
 
-Faut-il y voir de la complaisance ? En partie, mais pas seulement, et l'honnêteté commande de donner l'autre lecture. La composition des indices s'est améliorée : le high yield d'aujourd'hui est de meilleure qualité moyenne que celui de 2007, avec davantage de BB et moins de CCC, si bien qu'un [spread structurellement plus bas peut se justifier par un risque moyen plus faible](https://www.troweprice.com/en/us/insights/are-structural-spread-changes-concealing-value-in-credit). Reste que même corrigé de cet effet, le coussin est mince : à ces niveaux, un spread rémunère mal le risque d'un retournement, et l'essentiel du mouvement possible est à la hausse. Un spread serré n'annonce pas une crise, mais il en réduit d'autant le préavis.
+| Date d’observation | High yield | Investment grade |
+| --- | ---: | ---: |
+| 1ᵉʳ mai 2025 | 378 pb | 109 pb |
+| 2 janvier 2026 | 283 pb | 79 pb |
+| 30 juin 2026 | 275 pb | 76 pb |
+
+Les deux indices se sont resserrés sur ces dates. Pour comparer à une autre époque, il faut aussi regarder la composition des indices. [T. Rowe Price](https://www.troweprice.com/en/us/insights/are-structural-spread-changes-concealing-value-in-credit) relève que la répartition des notations et la durée des obligations ont évolué. Un écart historique d’OAS ne s’interprète donc pas directement comme une variation de la probabilité de défaut à portefeuille constant.
 
 ## Le miroir du crédit privé
 
@@ -97,9 +91,9 @@ Pour les sigles employés ici, le [glossaire](/glossaire/) reprend les définiti
 
 **Sources principales :**
 
-- [ICE BofA US High Yield Index Option-Adjusted Spread (FRED, BAMLH0A0HYM2)](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) : niveau du spread high yield, environ 285 points de base en 2026, série historique et pics de 2008 (~2 000 pb) et mars 2020 (~1 100 pb).
-- [ICE BofA US Corporate Index Option-Adjusted Spread (FRED, BAMLC0A0CM)](https://fred.stlouisfed.org/series/BAMLC0A0CM) : spread de l'investment grade, autour de 77 points de base au printemps 2026.
-- [ICE BofA CCC & Lower US High Yield Index OAS (FRED, BAMLH0A3HYC)](https://fred.stlouisfed.org/series/BAMLH0A3HYC) : spread du bas de l'échelle de qualité, de l'ordre de 900 points de base en 2026.
-- [Morningstar, « Corporate Credit Spreads Trading in Tightest Decile of Historical Range »](https://www.morningstar.com/bonds/corporate-credit-spreads-trading-tightest-decile-historical-range) : investment grade au plus serré depuis 1998 (71 pb en janvier 2026), spreads dans leur décile le plus bas.
+- [ICE BofA, OAS du high yield américain (FRED, BAMLH0A0HYM2)](https://fred.stlouisfed.org/series/BAMLH0A0HYM2).
+- [ICE BofA, OAS de l’investment grade américain (FRED, BAMLC0A0CM)](https://fred.stlouisfed.org/series/BAMLC0A0CM).
+- [ICE BofA, OAS des obligations américaines notées CCC ou moins (FRED, BAMLH0A3HYC)](https://fred.stlouisfed.org/series/BAMLH0A3HYC).
+
 - [T. Rowe Price, « Are structural spread changes concealing value in credit? »](https://www.troweprice.com/en/us/insights/are-structural-spread-changes-concealing-value-in-credit) : amélioration structurelle de la qualité des indices high yield, lecture nuancée de spreads bas.
 - [ICE, Markit CDX.NA.HY](https://www.ice.com/products/28687609/Markit-CDXNAHY) : construction et rôle des indices CDX comme baromètre synthétique du risque de crédit.

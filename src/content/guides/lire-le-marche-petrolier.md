@@ -3,7 +3,7 @@ title: "Lire le marché pétrolier : prix, courbe, offre et données"
 description: "Guide de référence sur le marché du pétrole : la différence entre Brent et WTI et pourquoi deux prix coexistent, comment le prix se forme entre papier et physique, ce que la forme de la courbe à terme (contango, backwardation) raconte de l'équilibre offre-demande, le rôle de l'OPEP+ et de sa capacité de réserve, la mécanique des stocks stratégiques, et le calendrier des données à suivre : EIA le mercredi, API le mardi, Baker Hughes le vendredi. Avec le marché de 2026, déformé par le choc d'Ormuz, comme cas d'école."
 summary: "Le marché pétrolier se lit à travers deux prix de référence, le Brent (mer du Nord, mondial) et le WTI (Cushing, américain) ; un prix qui se forme d'abord sur les marchés à terme puis se décline en différentiels physiques ; une courbe dont la pente signale la tension ou l'abondance ; et un équilibre offre-demande piloté par l'OPEP+, le schiste américain et les stocks. Le suivre suppose de connaître le calendrier des données : inventaires EIA le mercredi, capacité de réserve, rapports mensuels de l'IEA et de l'OPEP."
 pubDate: 2026-07-04T21:00:00+02:00
-updatedDate: 2026-07-04T21:00:00+02:00
+updatedDate: 2026-12-31
 tags: ["pétrole", "matières premières", "macro"]
 category: marches
 draft: false
@@ -43,11 +43,11 @@ Cette architecture a une conséquence que l'on oublie souvent. Comme le prix se 
 
 ## Contango et backwardation : lire la pente de la courbe
 
-Puisqu'il existe un prix pour chaque échéance future, on peut relier ces prix en une **courbe à terme**, et c'est sa pente qui porte l'information la plus dense du marché. Deux configurations s'opposent.
+Chaque échéance a son prix. En **backwardation**, les échéances proches valent plus cher que les lointaines. La [note de l’EIA sur le Brent d’avril 2026](https://www.eia.gov/TodayinEnergy/detail.php?id=67544) relie la cherté du comptant, par rapport aux futures, à la recherche de barils de remplacement à livrer rapidement pendant la fermeture d’Ormuz.
 
-En **backwardation**, le prix au comptant est supérieur aux prix des échéances lointaines : la courbe descend. Le message est celui d'un marché tendu, où l'on paie une prime pour disposer du baril tout de suite. Cette forme décourage le stockage, puisque garder du pétrole pour le vendre plus tard reviendrait à le céder moins cher. C'est la configuration typique d'un choc d'offre ou d'une demande vigoureuse, celle qu'a prise le Brent au plus fort de la crise d'Ormuz en 2026.
+En **contango**, les échéances lointaines valent plus cher que les proches. Acheter aujourd’hui et vendre à terme peut rémunérer le stockage si l’écart couvre l’entreposage, le financement, les pertes et les coûts de livraison. Avec un achat fictif à **70 $** le baril, une vente à terme à **73 $** et **2 $** de coûts, il reste **1 $** par baril. Si les coûts atteignent 4 $, l’opération perd 1 $.
 
-En **contango**, la relation s'inverse : le comptant est moins cher que les échéances futures, la courbe monte. Le marché signale une abondance immédiate, un excédent qu'il faut loger quelque part. Cette pente rémunère le stockage : acheter au comptant, vendre à terme et engranger l'écart, une fois payés l'entreposage et le financement. Quand le contango devient assez profond, il rend même rentable le **stockage flottant**, du brut gardé dans des tankers à l'ancre faute de cuves à terre. Le cas extrême reste le 20 avril 2020 : en plein effondrement de la demande pandémique, saturé de brut sans preneur ni capacité de stockage à Cushing, le contrat WTI du mois a clôturé à environ **−37 dollars**, les détenteurs payant pour se débarrasser d'une livraison qu'ils ne pouvaient honorer. Un prix négatif n'est pas une aberration de marché : c'est un manque physique de réservoir.
+Le **20 avril 2020**, le contrat WTI le plus proche a clôturé à [**−37,63 $ le baril**](https://www.eia.gov/todayinenergy/detail.php?id=43495). L’EIA relève à la fois un manque de capacité de stockage disponible à Cushing et une faible liquidité à l’approche de l’échéance. Le prix concernait ce contrat et sa livraison.
 
 <figure class="guide-figure">
   <div class="gf-title">Les deux pentes de la courbe à terme du pétrole</div>
@@ -62,10 +62,10 @@ En **contango**, la relation s'inverse : le comptant est moins cher que les éch
   </svg>
   <div class="gf-scale"><span>Comptant</span><span>Échéance future</span></div>
   <div class="gf-notes">
-    <p>Futur &gt; comptant · excédent Rémunère le stockage</p>
-    <p>Comptant &gt; futur · marché tendu Décourage le stockage</p>
+    <p>Futur &gt; comptant · comparer l’écart au coût de portage</p>
+    <p>Comptant &gt; futur · prime pour la livraison immédiate</p>
   </div>
-  <figcaption>En <strong>contango</strong>, les échéances lointaines valent plus que le comptant : le marché est excédentaire et rémunère le stockage. En <strong>backwardation</strong>, le comptant vaut plus : le marché est tendu. La pente de la courbe est souvent un signal plus fiable que le niveau du prix.</figcaption>
+  <figcaption>Un prix à terme supérieur au comptant peut financer le stockage si l’écart couvre les coûts de portage. La backwardation donne une prime à la livraison immédiate. Source · Schéma l0g.</figcaption>
 </figure>
 
 ## L'offre : OPEP+, schiste et capacité de réserve

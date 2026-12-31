@@ -3,9 +3,9 @@ title: "How to assess a bank’s financial health"
 description: "Silicon Valley Bank failed in 48 hours. Learn how to compare capital and liquidity ratios, spot unrealized losses and assess the risks of uninsured deposits."
 summary: "A bank can fail if its capital cannot absorb losses or if it runs out of cash to meet withdrawals. Silicon Valley Bank faced both risks in 2023. Compare CET1 and leverage ratios with liquidity measures such as the LCR and NSFR. Then check unrealized losses on bonds and how much funding comes from uninsured deposits."
 pubDate: 2026-07-10T14:00:00+02:00
-updatedDate: 2026-07-10T14:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-la-solidite-d-une-banque"
-sourceUpdatedDate: 2026-07-10T14:00:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["banks", "regulation", "liquidity", "risk", "markets"]
 category: fed
 draft: false
@@ -102,7 +102,7 @@ Silicon Valley Bank met the regulatory definition of “well capitalized”. Yet
   <dl class="gf-roster">
     <div><dt>Uninsured deposits</dt><dd><b>~94%</b> <span class="gf-detail">a liability base ready to flee</span></dd></div>
     <div><dt>Unrealized losses (HTM)</dt><dd><b>~$15bn</b> <span class="gf-detail">the size of its equity</span></dd></div>
-    <div><dt>Withdrawals sought on 9 March</dt><dd><b>&gt; $40bn</b> <span class="gf-detail">and ~$100bn the next day</span></dd></div>
+    <div><dt>Deposit outflows on 9 March</dt><dd><b>&gt; $40bn</b> <span class="gf-detail">~$100bn more expected on 10 March</span></dd></div>
     <div><dt>Regulatory capital</dt><dd><b>compliant</b> <span class="gf-detail">&quot;well capitalized&quot; on paper</span></dd></div>
   </dl>
   <div class="gf-notes">
@@ -111,13 +111,13 @@ Silicon Valley Bank met the regulatory definition of “well capitalized”. Yet
   <figcaption>Compliant regulatory capital stopped nothing: <strong>94%</strong> uninsured deposits, <strong>$15 billion</strong> of hidden losses and <strong>over $40 billion</strong> of withdrawals in one day were enough. Solvency did not save liquidity. Source: Federal Reserve.</figcaption>
 </figure>
 
-The sequence was blinding. To meet the first withdrawals, SVB had to sell securities, realizing its unrealized losses and confirming the doubt about its solvency. The news spread within hours in a hyper-connected community, and on 9 March 2023 customers sought to withdraw more than $40 billion in a single day, with some $100 billion more expected the next day. No bank survives that. SVB fell on 10 March, a victim not of a credit default but of a liquidity crisis triggered by a solvency flaw its balance sheet masked. The Fed responded with the [BTFP](/en/glossary/btfp/), a facility lending against securities valued at par to neutralize precisely those unrealized losses.
+On March 8, SVB announced securities sales and a capital raise. The [Fed’s supervisory review](https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm) records more than **$40 billion** in outflows on March 9. Management expected **another $100 billion** the following day. That was the anticipated outflow when the bank was closed on March 10. After the failures, the Fed set up the [BTFP](/en/glossary/btfp/), a facility that lent against eligible securities valued at par.
 
 ## Checking a bank’s accounts
 
 Compare the reported CET1 ratio with the losses the bank might face if it had to sell bonds held to maturity. The leverage ratio gives a second perspective because it ignores the risk weights assigned to assets. Use the LCR and NSFR to assess funding pressures, bearing in mind how quickly customers can move money online. A high share of uninsured deposits from a small group of connected customers can leave even a well-capitalized bank vulnerable to sudden withdrawals.
 
-None of these numbers is enough on its own. A bank can be solvent and illiquid, well capitalized in the regulatory sense yet fragile because its losses are off balance sheet and its depositors nervous. A bank's soundness is not a number, it is the coherence between these dials. And the last one, the hardest to quantify, remains trust: it appears in no ratio, but it is always the first to leave.
+Held-to-maturity securities remain on the balance sheet at amortized cost. The gap to market value matters when withdrawals force the bank to sell. Read unrealized losses alongside usable collateral and the concentration of deposits.
 
 ## Sources and further reading
 

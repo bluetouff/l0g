@@ -3,9 +3,9 @@ title: "How to Read the Treasury Market: Auctions, Curve and Term Premium"
 description: "A reference guide to U.S. government debt: the composition of the market, from bills to notes and bonds; quarterly refunding and auction mechanics; how to read an auction through bid-to-cover, tail and dealer takedown; what the shape of the yield curve signals; how to decompose a long yield into rate expectations and term premium; who owns the debt; and which stress thermometers to watch. With 2026 figures as illustration."
 summary: "The Treasury market is the foundation of the global financial system: more than $28 trillion of marketable U.S. government debt in bills, notes and bonds. Reading it means understanding quarterly refunding, auction mechanics, the yield curve and the split between expected short rates and term premium."
 pubDate: 2026-07-08T18:00:00+02:00
-updatedDate: 2026-07-08T18:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-le-marche-des-treasuries"
-sourceUpdatedDate: 2026-07-07T06:35:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["macro", "rates", "us treasury"]
 category: marches
 draft: false
@@ -49,28 +49,17 @@ The first is **[bid-to-cover](/en/glossary/bid-to-cover/)**, the ratio of total 
 
 ## The yield curve, a leading signal
 
-Link the yields of different maturities and you get the [yield curve](/en/glossary/courbe-des-taux/), whose shape carries dense macro information. In normal times it slopes upward: lending for longer earns more. When it flattens and then **inverts**, with short rates above long rates, it is a warning signal: the market expects a slowdown and future rate cuts. The New York Fed notes that the gap between the ten-year and the two-year has preceded each of the last eight U.S. recessions.
+The [yield curve](/en/glossary/courbe-des-taux/) links yields by maturity. It inverts when short-term yields exceed long-term yields. The [New York Fed model](https://www.newyorkfed.org/research/capital_markets/ycfaq.html) uses the **ten-year minus three-month** slope to estimate recession risk twelve months ahead. The example below uses ten years minus two years, a different comparison.
 
-In 2026, the curve exited a long inversion and steepened again. At the end of June 2026, the ten-year yield stood near 4.38% and the two-year near 4.07%, putting the curve back in positive territory. A steepening driven by long yields rising faster than short yields has a name: bear steepening. It often points to concerns about debt supply and inflation rather than a simple easing cycle. The direction of the slope matters as much as its level.
+On **June 30, 2026**, the Federal Reserve Board series put the **[two-year yield at 4.14%](https://fred.stlouisfed.org/series/DGS2)** and the **[ten-year yield at 4.44%](https://fred.stlouisfed.org/series/DGS10)**. The ten-year minus two-year slope was **+30 basis points**: (4.44 − 4.14) × 100. To interpret a change in the slope, check which yield moved. When both rise and the ten-year rises more, traders call it a bear steepening.
 
 ## Decomposing a long yield: term premium
 
 A long yield is not a single object. It has two parts. The first is the average expected path of short rates over the life of the bond, meaning what the market thinks the Fed will do, a path connected to the [dot plot](/en/guides/read-dot-plot-sep/). The second is the [term premium](/en/glossary/prime-de-terme/), the extra compensation demanded for locking up money for a long time and bearing the risk that rates, inflation or debt supply move against the investor. The benchmark model is Adrian, Crump and Moench at the New York Fed.
 
-After a decade at or below zero for much of the time, the ten-year term premium turned positive again in 2026. It stood at around 0.73 percentage point in April 2026, below its median of roughly 1.41 percentage points over sixty-five years. The premium could rise further as debt issuance grows. A rise can offset a fall in expected short-term rates, which helps explain why a Fed rate cut may leave long-term yields unchanged.
+The [New York Fed’s ACM model](https://www.newyorkfed.org/research/data_indicators/term-premia-tabs) splits its fitted yield into the expected average short rate and an estimated term premium. That premium is model-dependent and can be negative. The constant-maturity yields above measure the market slope. To reproduce the decomposition, take all three ACM series for the same maturity and date.
 
-<InfographicBars
-  responsive
-  title="Term premium is back, but still below its norm"
-  subtitle="Ten-year term premium, ACM model, in percentage points."
-  items={[
-    { label: "Today, 2026", value: 0.73, valueLabel: "0.73 pt", tone: "signal" },
-    { label: "65-year median", value: 1.41, valueLabel: "1.41 pt", tone: "amber" },
-  ]}
-  note="Negative or close to zero for a decade before 2026."
-  source="Source: Federal Reserve Bank of New York, ACM model."
-  caption="Back in positive territory in 2026, term premium remains below its historical median: there is room for it to rise if debt supply keeps swelling. Source: New York Fed."
-/>
+**Worked example.** If the expected average drops from 3.60% to 3.35% and the premium rises from 0.60 to 0.85 percentage points, the fitted yield stays at **4.20%**. The two 25-basis-point moves cancel. With the same drop in expected rates and a steady premium, the fitted yield falls to 3.95%. These are illustrative assumptions.
 
 The [September 2026 Fed hike and ten-year Treasury yields](/en/analysis/fed-rate-hikes-long-yields-term-premium/) give a worked example of why the policy rate, expected short rates and the term premium need to be read together.
 

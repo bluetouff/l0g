@@ -3,13 +3,13 @@ title: "Lire les CLO et les prêts à effet de levier : tranches, cascade et vra
 description: "Guide de référence sur les prêts à effet de levier et les CLO : la matière première (prêts syndiqués à taux variable, souvent cov-lite), la mécanique de la titrisation en tranches de l'AAA à l'equity, la cascade des paiements et les tests de protection, la distinction décisive avec les CDO subprime de 2008, les vrais risques (taux variable, faibles covenants, restructurations qui masquent les défauts), et la rivalité montante avec le crédit privé. Un marché de plus de 1 000 milliards de dollars, décodé."
 summary: "Un prêt à effet de levier est un crédit syndiqué à taux variable consenti à une entreprise endettée, sous la catégorie investissement. Les CLO regroupent des centaines de ces prêts et émettent des tranches de risque échelonné, de l'AAA payée en premier à l'equity qui absorbe les premières pertes. Premier acheteur de ce marché de plus de 1 000 milliards de dollars, le CLO a mieux résisté que le CDO subprime en 2008, mais concentre le risque de crédit d'aujourd'hui. Le lire suppose de comprendre la cascade, les tests de surcollatéralisation, l'érosion des covenants et les restructurations qui masquent le vrai taux de défaut."
 pubDate: 2026-07-11T14:00:00+02:00
-updatedDate: 2026-07-11T14:00:00+02:00
+updatedDate: 2026-12-31
 tags: ["crédit", "titrisation", "marchés", "risque"]
 category: marches
 draft: false
 ---
 
-*Il existe une machine qui transforme des prêts risqués à des entreprises endettées en obligations notées AAA, aussi sûres en apparence que la dette d'un État. Cette machine, le CLO, achète les deux tiers d'un marché de plus de 1 000 milliards de dollars, et on l'accuse régulièrement d'être le prochain 2008. L'accusation est en partie injuste, en partie méritée. Injuste, car le CLO a précisément traversé la crise de 2008 sans casse, là où son cousin le CDO subprime s'effondrait. Méritée, car il concentre aujourd'hui une part majeure du risque de crédit aux entreprises, dans un marché de plus en plus opaque. Ce guide sépare la légende de la mécanique.*
+*Un CLO finance un portefeuille de prêts à effet de levier en émettant plusieurs catégories de titres. Les créanciers seniors sont payés en priorité, tandis que les investisseurs subordonnés supportent les premières pertes. Pour comprendre la protection des tranches, il faut suivre le portefeuille, la cascade de paiements et les tests prévus par le contrat.*
 
 ## Le prêt à effet de levier, la matière première
 
@@ -19,7 +19,7 @@ Ces prêts financent l'économie du rachat : les [LBO](/glossaire/lbo/), les acq
 
 ## Le CLO, une usine à tranches
 
-Seul, un prêt à effet de levier est illiquide et risqué. Regroupé avec des centaines d'autres dans un [CLO](/glossaire/clo/), il change de nature. Le CLO, pour Collateralized Loan Obligation, est un véhicule de [titrisation](/glossaire/titrisation/) : il achète un portefeuille de cent cinquante à trois cents prêts, et finance cet achat en émettant ses propres titres, répartis en tranches de risque croissant. C'est le premier acheteur du marché des prêts à effet de levier, dont il absorbe environ les deux tiers.
+Seul, un prêt à effet de levier est illiquide et risqué. Regroupé avec des centaines d'autres dans un [CLO](/glossaire/clo/), il change de nature. Le CLO, pour Collateralized Loan Obligation, est un véhicule de [titrisation](/glossaire/titrisation/) : il achète un portefeuille de cent cinquante à trois cents prêts, et finance cet achat en émettant ses propres titres, répartis en tranches de risque croissant. Les CLO figurent parmi les principaux investisseurs du marché des prêts à effet de levier.
 
 <figure class="guide-figure">
   <div class="gf-title">La cascade d&#x27;un CLO : des tranches empilées</div>
@@ -43,7 +43,7 @@ La magie apparente de la titrisation tient dans cette hiérarchie. Même si le p
 
 Le cœur d'un CLO est sa cascade, l'ordre dans lequel l'argent circule. Chaque trimestre, les intérêts payés par les prêts remboursent d'abord les frais et la tranche senior, puis descendent tranche par tranche, l'equity ne touchant que le résidu. Les pertes suivent le chemin inverse, du bas vers le haut. Cette structure serait fragile sans garde-fous : les tests de surcollatéralisation.
 
-Ces tests vérifient en permanence que la valeur des prêts dépasse suffisamment celle des tranches. Si trop de prêts sont dégradés ou font défaut, un test échoue, et la cascade se reconfigure automatiquement : l'argent qui allait à l'equity est détourné pour rembourser par anticipation la tranche senior, jusqu'à ce que le coussin soit reconstitué. Le gérant du CLO doit aussi respecter des limites, notamment un plafond de prêts notés CCC, souvent autour de 7,5 % du portefeuille. Au-delà, la surcharge en actifs très risqués déclenche elle aussi des mécanismes de protection. Le CLO est donc un véhicule activement géré et doté d'un pare-feu interne, deux traits qui le distinguent d'un simple panier statique.
+Le test de surcollatéralisation rapporte la valeur ajustée des prêts au principal des tranches couvertes par le test. Le [Conseil de stabilité financière](https://www.fsb.org/uploads/P220125-1.pdf) indique que les seuils usuels de prêts notés CCC+ ou moins vont de **5 % à 7,5 %**, selon le contrat. Dans cet [exemple de contrat déposé à la SEC](https://www.sec.gov/Archives/edgar/data/1889668/000119312523296697/d509361dex101.htm), l’excédent au-dessus du seuil fait l’objet d’une décote dans le numérateur. Si le ratio ajusté tombe sous le minimum contractuel, la cascade peut rediriger vers le remboursement des tranches senior des flux qui seraient allés aux tranches subordonnées.
 
 ## CLO et CDO : des structures distinctes depuis 2008
 
@@ -53,24 +53,9 @@ Le CLO, lui, s'adosse à des prêts d'entreprises réparties dans des dizaines d
 
 ## Les vrais risques
 
-Écarter la légende du nouveau subprime ne signifie pas que le CLO est sans danger. Ses risques sont simplement différents. Le premier tient au taux variable : les entreprises emprunteuses paient plus cher quand les taux montent, érodant leur capacité de remboursement au pire moment. Le deuxième est l'érosion des covenants : la norme cov-lite retarde le constat de défaut et abaisse le recouvrement. Le troisième est le plus insidieux, et il brouille la lecture même du risque.
+La hausse des taux renchérit le service des prêts à taux variable. Des clauses de protection moins exigeantes peuvent aussi retarder l’intervention des prêteurs. Les [restructurations négociées](/glossaire/lme/), ou LME, ajoutent un enjeu de mesure. Le débiteur peut proposer un échange à certains créanciers ou modifier la priorité des sûretés. Certaines opérations constituent déjà un défaut au sens de l’agence de notation, même si les coupons continuent d’être payés. [S&P Global Ratings](https://www.spglobal.com/content/dam/spglobal/corporate/en/images/general/special-editorial/buying-time-post-default-with-private-credit.pdf#page=8) distingue notamment les défauts de paiement et les échanges de dette en situation de détresse.
 
-<figure class="guide-figure">
-  <div class="gf-title">Le défaut ne dit plus tout</div>
-  <div class="gf-unit">Pourquoi le taux de défaut classique sous-estime le stress du crédit, 2025-2026.</div>
-  <dl class="gf-roster">
-    <div><dt>Taux de défaut de paiement</dt><dd><b>~1,2 %</b> <span class="gf-detail">le chiffre rassurant (fin 2025)</span></dd></div>
-    <div><dt>Part des restructurations (LME)</dt><dd><b>~2/3</b> <span class="gf-detail">de l&#x27;activité de défaut par émetteur</span></dd></div>
-    <div><dt>Recouvrement (cov-lite)</dt><dd><b>en baisse</b> <span class="gf-detail">moins de protection, moins récupéré</span></dd></div>
-    <div><dt>Plafond de prêts CCC</dt><dd><b>~7,5 %</b> <span class="gf-detail">au-delà, les protections se déclenchent</span></dd></div>
-  </dl>
-  <div class="gf-notes">
-    <p>Sources : S&amp;P Global Ratings, Moody&#x27;s, PineBridge.</p>
-  </div>
-  <figcaption>Le taux de défaut affiché, autour de <strong>1,2 %</strong>, paraît anodin. Mais les <strong>restructurations négociées</strong> (LME), qui repoussent le défaut sans l'éviter, forment aujourd'hui les deux tiers de l'activité de détresse. Le chiffre rassurant masque un stress bien réel. Sources : S&P Global, Moody's.</figcaption>
-</figure>
-
-Ce troisième risque est celui des [restructurations négociées](/glossaire/lme/), ou LME, pour liability management exercises. Plutôt que de faire défaut ouvertement, une entreprise en difficulté échange sa dette, étend ses maturités ou apporte du collatéral à certains créanciers au détriment des autres. Le taux de défaut classique reste ainsi trompeusement bas, autour de 1,2 % fin 2025, alors que ces manœuvres représentent désormais l'essentiel de l'activité de détresse. La statistique la plus regardée sous-estime donc le stress réel du crédit à effet de levier. Un CLO peut afficher peu de défauts tout en détenant des prêts en voie de restructuration silencieuse.
+**Exemple sur 100 emprunteurs.** Sur douze mois, un emprunteur manque un paiement et deux autres font chacun un échange classé en défaut. Le taux de défaut de paiement est **1 ÷ 100 = 1 %**. Le taux qui inclut les échanges est **(1 + 2) ÷ 100 = 3 %**. Les trois émetteurs sont distincts et le périmètre reste le même. Sur un portefeuille réel, vérifier le dénominateur, le traitement des échanges et si le taux est calculé par emprunteur ou en pondérant les encours.
 
 ## La rivalité avec le crédit privé
 

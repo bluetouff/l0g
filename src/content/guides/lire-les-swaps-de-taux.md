@@ -3,7 +3,7 @@ title: "Lire les swaps de taux : IRS, OIS et swap spread"
 description: "Guide de référence sur les swaps de taux d'intérêt : la mécanique de l'échange fixe contre variable sur un notionnel, le taux de swap et sa courbe, l'OIS comme lecture des paris sur la banque centrale, la bascule de LIBOR vers SOFR, le swap spread et son signe qui s'inverse sur les longues maturités, le rôle de la compensation et des marges, et la spirale LDI britannique de 2022 comme cas d'école. Le plus grand marché de dérivés du monde, décodé."
 summary: "Un swap de taux échange des flux d'intérêts sur un capital de référence, le notionnel : une partie paie un taux fixe, l'autre un taux variable indexé sur le SOFR. C'est l'outil central de couverture du risque de taux et le plus grand marché de dérivés du monde. Le lire suppose de comprendre le taux de swap et sa courbe, l'OIS qui reflète la trajectoire anticipée de la banque centrale, la bascule de LIBOR vers SOFR, le swap spread contre le Treasury, et la mécanique de marge qui, lors de la crise LDI britannique de 2022, a transformé un choc de taux en ventes forcées de dette souveraine."
 pubDate: 2026-07-11T09:00:00+02:00
-updatedDate: 2026-07-11T09:00:00+02:00
+updatedDate: 2026-12-31
 tags: ["taux", "dérivés", "marchés", "banques centrales"]
 category: marches
 draft: false
@@ -50,22 +50,19 @@ La bascule n'est pas qu'un changement de nom. Le LIBOR incorporait une prime de 
 
 ## Le swap spread : swaps et Treasuries
 
-Revenons à l'écart entre la courbe des swaps et celle des emprunts d'État. Ce [swap spread](/glossaire/swap-spread/) est la différence entre le taux de swap et le rendement du Treasury de même maturité. Longtemps positif, il traduisait une prime logique : un swap avec une banque est réputé un peu plus risqué qu'un titre d'État. Depuis 2015, pourtant, le swap spread des longues maturités est passé en territoire négatif, une anomalie apparente où le taux de swap est inférieur au rendement de l'État.
+Le [swap spread](/glossaire/swap-spread/) est le taux fixe d’un swap moins le rendement d’un Treasury de même échéance. La [BRI a documenté des spreads négatifs à plusieurs maturités américaines en 2015](https://www.bis.org/publications/recent-dislocations-fixed-income-derivatives-markets). Le signe se mesure à chaque date et pour chaque échéance.
 
 <figure class="guide-figure">
-  <div class="gf-title">Le swap spread, et son signe qui s&#x27;inverse</div>
-  <div class="gf-unit">Écart entre le taux de swap et le rendement du Treasury de même maturité.</div>
+  <div class="gf-title">Deux façons de réduire le swap spread</div>
+  <div class="gf-unit">Exemple fictif, taux à dix ans</div>
   <dl class="gf-grid">
-    <div><dt>Maturités courtes</dt><dd>spread positif : le swap paie une prime</dd></div>
-    <div><dt>Maturités longues</dt><dd>spread négatif depuis 2015</dd></div>
+    <div><dt>Le Treasury seul monte</dt><dd>Swap 4,25 % − Treasury 4,50 % = <b>−25 pb</b></dd></div>
+    <div><dt>Le taux de swap seul baisse</dt><dd>Swap 4,05 % − Treasury 4,30 % = <b>−25 pb</b></dd></div>
   </dl>
-  <div class="gf-notes">
-    <p>Cause : le coût de bilan et les contraintes de levier des banques renchérissent la détention de Treasuries.</p>
-  </div>
-  <figcaption>Sur les <strong>courtes maturités</strong>, le taux de swap dépasse le rendement du Treasury, un spread positif classique. Sur les <strong>longues</strong>, le rapport s'inverse depuis 2015 : détenir un Treasury coûte du bilan aux banques, ce qui déprime son prix face au swap. Le signe du spread est devenu un thermomètre de contraintes réglementaires.</figcaption>
+  <figcaption>Au départ, 4,25 % moins 4,30 % donne −5 pb. Augmenter le Treasury de 20 pb ou réduire le taux de swap de 20 pb donne le même spread à −25 pb. Les mécanismes sont documentés par la BRI.</figcaption>
 </figure>
 
-Cette inversion n'est pas une erreur de marché, c'est un signal. Détenir un Treasury physique consomme du bilan et du capital réglementaire pour une banque, alors qu'un swap, hors bilan, n'en consomme presque pas. Quand la contrainte de bilan se resserre, les investisseurs préfèrent l'exposition synthétique du swap au titre physique, ce qui pousse le taux de swap sous le rendement de l'État. Le swap spread est ainsi devenu un baromètre des tensions de bilan et de la réglementation bancaire, autant que du risque de crédit. Son resserrement ou son écartement brutal peut aussi trahir le débouclage d'un arbitrage à levier, comme les quelque 60 milliards de dollars de positions dénouées en avril 2025, un épisode que nous avons relié au [basis trade dans notre article dédié](/posts/basis-trade-fed-radiographie-pari-record/).
+La [BRI](https://www.bis.org/publications/negative-interest-rate-swap-spreads-signal-pressure-government-debt-absorption) décrit deux canaux. Une offre accrue d’emprunts d’État peut faire monter leur rendement quand la capacité des intermédiaires à les porter est limitée. Une forte demande de swaps pour recevoir le taux fixe peut aussi faire baisser le taux fixe de marché. Financer un Treasury en repo mobilise du bilan. Le swap implique pour sa part une exposition de contrepartie et, selon le contrat, des marges. La comparaison du coût réel dépend de ces conditions de financement et de couverture.
 
 ## Compensation et marges : la sécurité qui peut mordre
 

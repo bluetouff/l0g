@@ -3,7 +3,7 @@ title: "Lire la solidité d'un assureur-vie : capital, réassurance et actifs op
 description: "Guide de référence pour juger la solidité d'un assureur-vie : le ratio de capital réglementaire (RBC) et ses seuils d'action de la NAIC, la lecture du bilan statutaire (Schedule D contre Schedule BA), la réassurance cédée aux Bermudes, la part d'actifs affiliés et illiquides, les désignations NAIC et les notations privées, la fragilité du passif de rentes, et pourquoi un assureur bien noté peut cacher un risque déplacé hors du regard. Avec la chute de 777 Re comme cas d'école."
 summary: "Juger la solidité d'un assureur-vie revient à croiser plusieurs cadrans : son capital réglementaire (le ratio RBC et les seuils d'action de la NAIC), la composition de ses actifs (bons et obligations en Schedule D, actifs alternatifs et affiliés en Schedule BA), le levier et la destination de sa réassurance (souvent cédée à un affilié aux Bermudes), la qualité des notations qui portent son capital (publiques ou privées), et la nature de son passif (rentes à passif long mais rachetable). Un assureur peut afficher un ratio de capital confortable tout en ayant déplacé le risque vers un compartiment moins régulé. La chute de 777 Re en 2024 montre par où le fil se rompt."
 pubDate: 2026-07-16T18:00:00+02:00
-updatedDate: 2026-07-16T18:00:00+02:00
+updatedDate: 2026-12-31
 tags: ["assurance", "crédit privé", "régulation", "risque", "marchés"]
 category: marches
 draft: false
@@ -52,7 +52,7 @@ C'est la fonction des [rated feeder notes](/glossaire/rated-feeder-note/) : un v
 
 Le troisième cadran est le plus spécifique à l'assurance. Un assureur peut céder une partie de ses engagements à un réassureur, qui les reprend en échange d'une commission et réinvestit les actifs correspondants. Cette [réassurance adossée à l'actif](/glossaire/reassurance-adossee-a-l-actif/) est légitime en soi, mais deux paramètres en changent la portée : le levier de réassurance, c'est-à-dire la part des engagements cédés rapportée au capital, et la destination de la cession.
 
-La destination est devenue le sujet. Selon l'enquête de Bloomberg sur le secteur, les assureurs-vie américains ont cédé 2 400 milliards de dollars de réserves en 2024, dont plus de 1 100 milliards vers des juridictions offshore, les Bermudes en tête, où le régime prudentiel et comptable est plus souple. Quand le réassureur bermudien appartient au même groupe que l'assureur cédant, la cession ne transfère pas vraiment le risque : elle le déplace vers un bilan moins régulé, sous le contrôle du même actionnaire. Lire un assureur suppose donc de vérifier non seulement combien il cède, mais à qui.
+Selon l’enquête de Bloomberg citée ci-dessous, les assureurs-vie américains ont cédé environ 2 400 milliards de dollars de réserves en 2024, dont plus de 1 100 milliards vers des juridictions offshore. La [BRI](https://www.bis.org/publications/qr-202409/shifting-landscapes-life-insurance-and-financial-stability) distingue le risque pour l’assureur cédant et le risque à l’échelle du groupe. Une cession à un réassureur affilié peut déplacer les engagements et modifier les exigences prudentielles de chaque entité. À l’échelle consolidée, le groupe reste exposé à la part conservée en son sein. Vérifiez le lien capitalistique, le collatéral et le régime applicable au réassureur.
 
 <figure class="guide-figure">
   <div class="gf-title">La réassurance, et où elle part</div>
@@ -68,7 +68,7 @@ La destination est devenue le sujet. Selon l'enquête de Bloomberg sur le secteu
     </li>
   </ul>
   <div class="gf-notes">
-    <p>Le risque n&#x27;est pas transféré s&#x27;il part chez un réassureur du même groupe.</p>
+    <p>Une cession intragroupe déplace le risque entre les entités.</p>
     <p>Source : Bloomberg (enquête 2025 sur l&#x27;assurance-vie américaine).</p>
   </div>
   <figcaption>Près de la moitié des réserves cédées part offshore. Quand le réassureur est affilié, la cession déplace le risque sans le sortir du périmètre du groupe. Source : Bloomberg.</figcaption>

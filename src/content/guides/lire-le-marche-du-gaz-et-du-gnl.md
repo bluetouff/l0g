@@ -3,7 +3,7 @@ title: "Lire le marché du gaz et du GNL : les trois indices et l'arbitrage entr
 description: "Guide de référence sur le marché mondial du gaz naturel : pourquoi il n'existe pas un prix unique mais trois indices régionaux (Henry Hub aux États-Unis, TTF en Europe, JKM en Asie), la chaîne du GNL de la liquéfaction à la regazéification, les unités et leurs conversions, l'arbitrage des cargaisons entre bassins, le rôle du stockage européen et des goulots comme Ormuz, et les signaux à suivre. Avec la crise d'Ormuz de 2026 comme fil rouge."
 summary: "Le gaz naturel n'a pas un prix mondial unique comme le pétrole, mais trois indices régionaux : le Henry Hub américain (le moins cher, livraison physique en Louisiane), le TTF néerlandais (référence européenne, coté en euros par mégawattheure) et le JKM asiatique (spot du GNL livré en Asie du Nord-Est). Le gaz liquéfié (GNL) relie ces bassins : refroidi à −162°C, transporté par méthanier, puis regazéifié, avec une perte d'énergie de l'ordre de 10 à 15 %. L'écart entre les indices, net des coûts de transport, commande la direction des cargaisons. Lire ce marché suppose de suivre les trois prix, le stockage européen, les goulots comme Ormuz et la capacité d'export."
 pubDate: 2026-07-16T18:20:00+02:00
-updatedDate: 2026-07-16T18:20:00+02:00
+updatedDate: 2026-12-31
 tags: ["énergie", "gaz", "gnl", "matières premières", "macro"]
 category: marches
 draft: false
@@ -15,31 +15,7 @@ draft: false
 
 Le marché mondial du gaz s'organise autour de trois références. Le [Henry Hub](/glossaire/henry-hub/) est un point de livraison physique en Louisiane, prix directeur du gaz aux États-Unis et socle de la plupart des contrats d'export de GNL américain. Le [TTF](/glossaire/ttf/), Title Transfer Facility, est un point d'échange virtuel néerlandais devenu la référence européenne, coté en euros par mégawattheure. Le [JKM](/glossaire/jkm/), Japan-Korea Marker publié par S&P Global Platts, est l'indice du GNL spot livré en Asie du Nord-Est.
 
-Ces trois prix ne s'alignent pas, et leur hiérarchie a une logique. Le Henry Hub est structurellement le moins cher, car les États-Unis produisent un gaz abondant qu'ils peinaient longtemps à exporter. Le TTF et le JKM cotent plus haut, parce qu'ils intègrent le coût d'acheminer du gaz liquéfié jusqu'à eux. Selon les données de l'[association du GNL](https://liquefiednaturalgas.org/market/pricing/), le TTF et le JKM soutiennent une prime de 5 à 10 dollars par MMBtu sur le Henry Hub, précisément pour couvrir la liquéfaction, le transport et la rareté relative de l'offre en Asie et en Europe.
-
-<figure class="guide-figure">
-  <div class="gf-title">Trois bassins, trois prix</div>
-  <div class="gf-unit">Niveaux indicatifs en dollars par MMBtu, ordre de grandeur début 2026.</div>
-  <ul class="gf-bars">
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>Henry Hub (US)</span><b>~4</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:30.77%;--gf-fill:var(--color-signal)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>TTF (Europe)</span><b>~12</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:92.31%;--gf-fill:var(--color-amber)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>JKM (Asie)</span><b>~13</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-accent)"></span></span>
-    </li>
-  </ul>
-  <div class="gf-notes">
-    <p>La prime TTF/JKM sur le Henry Hub (5 à 10 $/MMBtu) couvre liquéfaction, transport et rareté.</p>
-    <p>Sources : LNG Allies, LNGPriceIndex, ICE. Niveaux indicatifs, très volatils.</p>
-  </div>
-  <figcaption>Le Henry Hub sert de base ; le TTF et le JKM y ajoutent le coût du voyage. L'écart entre eux, plus que leur niveau, gouverne le marché. Sources : LNG Allies, LNGPriceIndex.</figcaption>
-</figure>
+Ces indices ne décrivent pas la même livraison. Le Henry Hub cote le gaz sur le réseau américain, le TTF sur le réseau européen et le JKM une cargaison de GNL livrée en Asie du Nord-Est. La [comparaison publiée par l’EIA au printemps 2026](https://www.eia.gov/todayinenergy/detail.php?id=67604) montre qu’après la fermeture du détroit d’Ormuz les références européenne et asiatique ont augmenté tandis que le Henry Hub a reculé. Les terminaux américains avaient peu de capacité disponible pour exporter davantage. Une prime régionale peut donc varier même quand le coût du trajet bouge peu.
 
 ## La chaîne du GNL : le lien entre les bassins
 
@@ -67,9 +43,9 @@ Comparer les trois indices exige de manier leurs unités, et c'est là que les e
 
 ## L'arbitrage : qui capte la cargaison
 
-Une fois les prix alignés, la mécanique devient limpide. Une cargaison de GNL non engagée par contrat de long terme part vers le bassin qui la paie le mieux, net des coûts. Concrètement, si le JKM asiatique dépasse le TTF européen de plus que le coût de transport et de l'évaporation en route, les cargaisons se détournent de l'Europe vers l'Asie, et inversement. L'écart TTF-JKM est ainsi la boussole du marché : il ne dit pas seulement quel bassin est le plus cher, il dit où iront les prochains navires.
+Pour une cargaison dont le contrat laisse le choix de la destination, on compare les recettes nettes sur la même échéance. Dans un exemple fictif, le débouché européen rapporte **12 $/MMBtu** et le débouché asiatique **13 $/MMBtu**, une fois les prix rendus comparables. Si le détour asiatique ajoute **1,40 $/MMBtu** de fret et de pertes de gaz, le gain de prix de 1 $ ne couvre pas ce surcoût. L’Europe conserve un avantage de **0,40 $/MMBtu**. En pratique, vérifier aussi les droits de destination et l’accès aux terminaux.
 
-Cet arbitrage a une conséquence politique. En cas de choc, l'Europe et l'Asie se disputent les mêmes cargaisons, et le prix marginal monte pour celui qui doit surenchérir. C'est ce qui s'est produit lors de la [crise d'Ormuz de 2026](/posts/crise-ormuz-asie-impacts-economiques/), quand la suspension d'une partie de la production qatarie a retiré d'un coup près d'un cinquième de l'offre mondiale de GNL, propulsant le TTF au-dessus de 60 euros le mégawattheure en une seule séance. Le montant américain record d'export n'a compensé qu'en partie, parce que le GNL fixe souvent le prix marginal en Europe.
+En mars 2026, [l’EIA estime](https://www.eia.gov/TodayinEnergy/detail.php?id=68064) que les perturbations des livraisons via Ormuz ont interrompu environ **20 %** de l’approvisionnement mondial en GNL, surtout en provenance du Qatar. Les acheteurs asiatiques, qui importaient environ **80 %** du GNL qatari selon l’EIA, ont dû chercher des cargaisons sur le marché spot.
 
 ## Le stockage et les goulots : les amortisseurs
 
@@ -85,7 +61,7 @@ Le gaz est un marché de tuyaux et de navires avant d'être un marché de prix. 
 
 ## Sources
 
-- LNG Allies (liquefiednaturalgas.org), « LNG Pricing & Market Benchmarks: Henry Hub, TTF, JKM Explained » (rôle des trois indices, prime de 5 à 10 $/MMBtu du TTF/JKM sur le Henry Hub) : https://liquefiednaturalgas.org/market/pricing/
+- [EIA, comparaison des prix du GNL au printemps 2026](https://www.eia.gov/todayinenergy/detail.php?id=67604).
 - LNG Allies, « LNG Market » (chaîne liquéfaction-transport-regazéification, commerce mondial ~400 Mt en 2024, coût énergétique de 10 à 15 %) : https://liquefiednaturalgas.org/market/
 - ICE, « Natural gas benchmarks: a new landscape » (globalisation du gaz, liquidité et couverture des indices) : https://www.ice.com/insights/market-pulse/lng-trading-liquidity-hedging-a-new-landscape-for-natural-gas-benchmarks
 - LNGPriceIndex, cotations JKM, TTF et Henry Hub (niveaux indicatifs et unités) : https://lngpriceindex.com/lng-benchmark

@@ -3,9 +3,9 @@ title: "Reading a life insurer's soundness: capital, reinsurance and opaque asse
 description: "A reference guide to judging a life insurer's soundness: the regulatory capital ratio (RBC) and its NAIC action levels, reading the statutory balance sheet (Schedule D versus Schedule BA), reinsurance ceded to Bermuda, the share of affiliated and illiquid assets, NAIC designations and private ratings, the fragility of an annuity liability, and why a well-rated insurer can hide a risk moved out of sight. With the collapse of 777 Re as the case study."
 summary: "Judging a life insurer's soundness means cross-checking several dials: its regulatory capital (the RBC ratio and the NAIC action levels), the composition of its assets (bonds and equities in Schedule D, alternative and affiliated assets in Schedule BA), the leverage and destination of its reinsurance (often ceded to an affiliate in Bermuda), the quality of the ratings that carry its capital (public or private), and the nature of its liability (annuities with a long but surrenderable liability). An insurer can post a comfortable capital ratio while having moved the risk into a less-regulated compartment. The collapse of 777 Re in 2024 shows where the thread snaps."
 pubDate: 2026-07-16T18:00:00+02:00
-updatedDate: 2026-07-16T18:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-la-solidite-d-un-assureur-vie"
-sourceUpdatedDate: 2026-07-16T18:00:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["insurance", "private credit", "regulation", "risk", "markets"]
 category: marches
 draft: false
@@ -54,7 +54,7 @@ That is the function of rated feeder notes: a feeder vehicle invests in a privat
 
 The third dial is the most specific to insurance. An insurer can cede part of its commitments to a reinsurer, which takes them on in exchange for a commission and reinvests the corresponding assets. This asset-intensive reinsurance is legitimate in itself, but two parameters change its reach: the reinsurance leverage, the share of commitments ceded relative to capital, and the destination of the cession.
 
-The destination has become the subject. According to Bloomberg's investigation of the sector, US life insurers ceded $2.4 trillion of reserves in 2024, of which more than $1.1 trillion went to offshore jurisdictions, Bermuda first, where the prudential and accounting regime is more accommodating. When the Bermuda reinsurer belongs to the same group as the ceding insurer, the cession does not really transfer the risk: it moves it onto a less-regulated balance sheet, under the same shareholder's control. Reading an insurer therefore means checking not only how much it cedes, but to whom.
+According to the Bloomberg investigation cited below, US life insurers ceded around $2.4 trillion of reserves in 2024, including more than $1.1 trillion to offshore jurisdictions. The [BIS](https://www.bis.org/publications/qr-202409/shifting-landscapes-life-insurance-and-financial-stability) distinguishes risk for the ceding insurer from risk for the group. A cession to an affiliate can shift liabilities and change the regulatory requirements for each entity. The consolidated group retains the exposure kept within it. Check ownership, collateral and the rules that apply to the reinsurer.
 
 <figure class="guide-figure">
   <div class="gf-title">Reinsurance, and where it goes</div>
@@ -70,7 +70,7 @@ The destination has become the subject. According to Bloomberg's investigation o
     </li>
   </ul>
   <div class="gf-notes">
-    <p>The risk is not transferred if it goes to a same-group reinsurer.</p>
+    <p>An intragroup cession shifts risk between entities.</p>
     <p>Source: Bloomberg (2025 investigation into US life insurance).</p>
   </div>
   <figcaption>Nearly half of ceded reserves go offshore. When the reinsurer is affiliated, the cession moves the risk without taking it out of the group's perimeter. Source: Bloomberg.</figcaption>

@@ -3,9 +3,9 @@ title: "Reading blockchain data and its blind spots"
 description: "A reference guide to on-chain data: public permanent ledgers versus delayed regulatory filings, how to read activity (active addresses, exchange flows), valuation metrics (realised cap, MVRV, SOPR, NVT), DeFi TVL and its double-counting traps, and the blind spots that make interpretation hard."
 summary: "On-chain data is the set of transactions and balances publicly recorded on a blockchain. It is radically transparent and near real-time, but it requires metrics and labelling heuristics: active addresses, exchange flows, MVRV, SOPR and TVL are useful only if one remembers that an address is not an identity and most trading still occurs off-chain."
 pubDate: 2026-06-29T19:30:00+02:00
-updatedDate: 2026-06-29T19:30:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-la-donnee-on-chain"
-sourceUpdatedDate: 2026-06-29T19:30:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["crypto", "on-chain", "data"]
 category: crypto
 draft: false
@@ -27,25 +27,7 @@ The most cited activity metric is active addresses: addresses that sent or recei
 
 Transaction count and volume have the same problem. A Bitcoin transaction can return change to the sender. Exchange internal transfers can inflate activity without representing economic usage. That is why data providers publish adjusted versions, removing transfers between addresses controlled by the same entity or very short-lived outputs. Without adjustment, you are measuring noise.
 
-Exchange flows are watched closely by institutional crypto desks. Coins moving onto exchanges may be available for sale; coins leaving exchanges for self-custody may signal longer-term holding. But even that signal has become more ambiguous. Bitcoin exchange reserves fell from roughly **3.2 million BTC** in February 2020 to about **2.40 million BTC**, roughly **12%** of supply, by late April 2026. Read naively, that looks like accumulation. Read carefully, it is blurred by spot ETFs: since 2024, more than **1.45 million BTC** have moved into institutional custody, and some providers classify those addresses alongside exchange infrastructure.
-
-A withdrawal is no longer automatically a retail cold-storage signal.
-
-<figure class="guide-figure">
-  <div class="gf-title">Bitcoin held on exchanges</div>
-  <div class="gf-unit">Approximate balances · million BTC</div>
-  <ul class="gf-bars">
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>Feb 2020</span><b>3.20</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>Late Apr 2026</span><b>2.40</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:75%;--gf-fill:var(--color-amber)"></span></span>
-    </li>
-  </ul>
-  <figcaption>Custody changes can move coins out of exchange wallets without a sale. Source · TRdesk and Glassnode.</figcaption>
-</figure>
+An exchange reserve is the sum of balances the provider assigns to that exchange. [Glassnode](https://research.glassnode.com/exchange-metrics/) explains how it identifies and clusters addresses. Adding addresses or revising labels can change the published balance, including the historical series. A transfer to a custodian, for example to hold assets for an ETF, can move a balance from one address group to another. Use the same series and wallet coverage to compare two dates. To interpret an outflow, check the destination and who controls the two addresses.
 
 ## Valuation: realised cap, MVRV, SOPR, NVT
 
@@ -70,27 +52,9 @@ None of these ratios should be read alone or across assets without context. Bitc
 
 ## DeFi: TVL and double counting
 
-In decentralised finance, the flagship metric is total value locked, or TVL: the dollar value of assets deposited in protocols. The open reference is DefiLlama, whose protocol adapters are public and auditable.
+Total value locked (TVL) is an estimate, in dollars, of tokens deposited in protocols. [DefiLlama’s definitions](https://docs.llama.fi/analysts/data-definitions) explain how its aggregates handle receipt tokens redeposited into another protocol. Keep the chain coverage and **Doublecount** setting fixed when comparing dates.
 
-By mid-June 2026, total DeFi TVL was around **$71.8 billion** across more than 450 chains, down about **37%** year-to-date and almost **60%** below the November 2021 peak of roughly **$177 billion**. Ethereum concentrated about **53%** of TVL, showing reconcentration rather than unstoppable multichain diffusion.
-
-TVL has three traps. First, it rises when token prices rise, even without new capital inflow. Second, double counting is real: an asset can be deposited, tokenised and redeposited across protocols. Third, TVL is not the size of the crypto market. [Stablecoin](/en/glossary/stablecoin/) market capitalisation, around **$314 billion** in mid-2026, was more than four times DeFi TVL.
-
-<figure class="guide-figure">
-  <div class="gf-title">Capital recorded in DeFi</div>
-  <div class="gf-unit">Total value locked · approximate USD billions</div>
-  <ul class="gf-bars">
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>Nov 2021 peak</span><b>177</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>Mid-Jun 2026</span><b>71.8</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:40.56%;--gf-fill:var(--color-amber)"></span></span>
-    </li>
-  </ul>
-  <figcaption>Token prices and repeated use of collateral can change this total independently of net deposits. Source · DefiLlama snapshots cited by CoinLaw.</figcaption>
-</figure>
+Consider **100 tokens** deposited at **$10** each. If their price rises to **$12**, TVL rises from **$1,000 to $1,200** even though nobody adds a token. If another protocol takes the corresponding receipt tokens as collateral, the double-count setting determines whether their value also appears in the aggregate. [Stablecoin](/en/glossary/stablecoin/) market capitalization measures the value of the outstanding supply, which covers a different set of balances.
 
 ## The limits of public transaction records
 
@@ -121,7 +85,7 @@ The blockchain made public what traditional finance often hides: balances, trans
 - [Glassnode research on exchange metrics and address clustering](https://research.glassnode.com/exchange-metrics/)
 - [Glassnode documentation for active addresses, MVRV, SOPR, NVT and realised price](https://docs.glassnode.com/basic-api/endpoints/indicators)
 - [Newhedge on the MVRV ratio and its origin](https://newhedge.io/bitcoin/mvrv)
-- [TRdesk on Bitcoin exchange reserves and ETF custody](https://trdesk.com/exchange-reserve)
-- [DefiLlama methodology and TVL/stablecoin data](https://defillama.com/)
-- [CoinLaw DeFi market statistics based on DefiLlama snapshots](https://coinlaw.io/decentralized-finance-market-statistics/)
+
+- [DefiLlama, TVL definitions and the Doublecount setting](https://docs.llama.fi/analysts/data-definitions).
+
 - [Bitget Academy on exchange reserves and interpretation limits](https://www.bitget.com/academy/btc-exchange-reserve)

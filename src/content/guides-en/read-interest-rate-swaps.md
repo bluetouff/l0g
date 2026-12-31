@@ -3,9 +3,9 @@ title: "Reading interest rate swaps: IRS, OIS and swap spreads"
 description: "A reference guide to interest rate swaps: the mechanics of exchanging fixed for floating on a notional, the swap rate and its curve, OIS as a read on central-bank bets, the shift from LIBOR to SOFR, the swap spread and its sign flipping negative at long maturities, the role of clearing and margin, and the 2022 UK LDI spiral as a case study. The largest derivatives market in the world, decoded."
 summary: "An interest rate swap exchanges interest flows on a reference amount, the notional: one party pays a fixed rate, the other a floating rate indexed to SOFR. It is the core tool for hedging interest-rate risk and the largest derivatives market in the world. Reading it requires understanding the swap rate and its curve, OIS as a gauge of the expected central-bank path, the LIBOR-to-SOFR shift, the swap spread against Treasuries, and the margin mechanics that, in the 2022 UK LDI crisis, turned a rate shock into forced sales of sovereign debt."
 pubDate: 2026-07-11T09:00:00+02:00
-updatedDate: 2026-07-11T09:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-les-swaps-de-taux"
-sourceUpdatedDate: 2026-07-11T09:00:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["rates", "derivatives", "markets", "central-banks"]
 category: marches
 draft: false
@@ -52,22 +52,19 @@ The shift is not just a change of name. LIBOR embedded a bank-risk premium and e
 
 ## The swap spread: swaps and Treasuries
 
-Back to the gap between the swap curve and the government-bond curve. This [swap spread](/en/glossary/swap-spread/) is the difference between the swap rate and the Treasury yield of the same maturity. Long positive, it reflected a logical premium: a swap with a bank is deemed slightly riskier than a government bond. Since 2015, however, the long-maturity swap spread has turned negative, an apparent anomaly where the swap rate is below the government yield.
+The [swap spread](/en/glossary/swap-spread/) is the fixed swap rate minus the yield on a Treasury of the same maturity. The [BIS documented negative spreads at several US maturities in 2015](https://www.bis.org/publications/recent-dislocations-fixed-income-derivatives-markets). Check the sign for the actual date and tenor.
 
 <figure class="guide-figure">
-  <div class="gf-title">The swap spread, and its flipping sign</div>
-  <div class="gf-unit">Gap between the swap rate and the Treasury yield of the same maturity.</div>
+  <div class="gf-title">Two ways the swap spread can fall</div>
+  <div class="gf-unit">Hypothetical example, ten-year rates</div>
   <dl class="gf-grid">
-    <div><dt>Short maturities</dt><dd>positive spread: the swap pays a premium</dd></div>
-    <div><dt>Long maturities</dt><dd>negative spread since 2015</dd></div>
+    <div><dt>Only the Treasury yield rises</dt><dd>Swap 4.25% − Treasury 4.50% = <b>−25 bp</b></dd></div>
+    <div><dt>Only the swap rate falls</dt><dd>Swap 4.05% − Treasury 4.30% = <b>−25 bp</b></dd></div>
   </dl>
-  <div class="gf-notes">
-    <p>Cause: banks&#x27; balance-sheet costs and leverage limits make holding Treasuries expensive.</p>
-  </div>
-  <figcaption>At <strong>short maturities</strong>, the swap rate exceeds the Treasury yield, a classic positive spread. At <strong>long</strong> ones, the relationship has flipped since 2015: holding a Treasury costs balance sheet for banks, depressing its price against the swap. The sign of the spread has become a thermometer of regulatory constraints.</figcaption>
+  <figcaption>The starting spread is 4.25% minus 4.30%, or −5 bp. Raising the Treasury yield or cutting the swap rate by 20 bp gives the same −25 bp spread. The BIS documents both mechanisms.</figcaption>
 </figure>
 
-This inversion is not a market error, it is a signal. Holding a physical Treasury consumes balance sheet and regulatory capital for a bank, whereas a swap, off balance sheet, consumes almost none. When the balance-sheet constraint tightens, investors prefer the synthetic exposure of the swap to the physical security, pushing the swap rate below the government yield. The swap spread has thus become a barometer of balance-sheet and bank-regulation pressures, as much as of credit risk. A sharp tightening or widening can also betray the unwind of a leveraged arbitrage, like the roughly $60 billion of positions unwound in April 2025, an episode we tied to the [basis trade in our dedicated article](/en/analysis/the-fed-on-the-basis-trade/).
+The [BIS](https://www.bis.org/publications/negative-interest-rate-swap-spreads-signal-pressure-government-debt-absorption) describes two channels. Additional government bond supply can raise yields when dealers have limited capacity to hold the bonds. Strong demand to receive fixed in swaps can drive down the fixed swap rate. Financing a Treasury in repo uses balance-sheet capacity. A swap creates counterparty exposure and can require margin. The cost comparison depends on those funding and hedging terms.
 
 ## Clearing and margin: the safeguard that can bite
 

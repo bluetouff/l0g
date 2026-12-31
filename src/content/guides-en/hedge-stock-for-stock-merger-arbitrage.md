@@ -72,7 +72,7 @@ For the contract terms, see [valuing an all-stock takeover offer](/en/guides/cal
 
 <ol class="sources-list" role="list">
 <li id="source-S01">
-<span class="source-meta">S01 · ExxonMobil · SEC EDGAR · Prospectus dated 2024-01-05 · Filed with the SEC: 2024-01-08 · Accessed: 2026-12-29</span>
+<span class="source-meta">S01 · ExxonMobil · SEC EDGAR · Published: 2024-01-05 · Filed: 2024-01-08 · Accessed: 2026-12-29</span>
 <a href="https://www.sec.gov/Archives/edgar/data/34088/000119312524003809/d558467d424b3.htm" target="_blank" rel="noopener noreferrer">Merger prospectus and comparative per-share market prices</a>
 <details><summary>Passages and scope</summary><p>See Comparative Per Share Market Price and Dividend Information (5 January 2024 row), Merger Consideration and Fractional Shares. The closing prices and exchange ratio are historical. The exit prices are illustrative.</p></details>
 </li>

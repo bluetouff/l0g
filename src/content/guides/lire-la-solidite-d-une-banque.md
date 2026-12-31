@@ -3,7 +3,7 @@ title: "Lire la solidité d'une banque : capital, liquidité et pertes cachées"
 description: "Guide de référence pour juger la solidité d'une banque : la différence entre solvabilité et liquidité, les ratios de fonds propres (CET1, ratio de levier) et de liquidité (LCR, NSFR), le piège des pertes latentes dissimulées en portefeuille détenu jusqu'à l'échéance, la fragilité du passif et des dépôts non assurés, et pourquoi une banque rentable peut disparaître en 48 heures. Avec la chute de Silicon Valley Bank comme cas d'école."
 summary: "Juger la solidité d'une banque revient à lire deux choses distinctes : sa solvabilité, c'est-à-dire le capital dont elle dispose pour absorber des pertes (ratio CET1, ratio de levier), et sa liquidité, c'est-à-dire sa capacité à honorer des retraits (LCR, NSFR). Une banque peut mourir de l'une ou de l'autre. Le cas de SVB en 2023 montre le piège : des pertes latentes cachées dans un portefeuille détenu jusqu'à l'échéance, un passif concentré en dépôts non assurés, et une ruée numérique fatale en 48 heures. Lire une banque suppose donc de croiser capital, liquidité, pertes latentes et structure des dépôts."
 pubDate: 2026-07-10T14:00:00+02:00
-updatedDate: 2026-07-10T14:00:00+02:00
+updatedDate: 2026-12-31
 tags: ["banques", "régulation", "liquidité", "risque", "marchés"]
 category: fed
 draft: false
@@ -100,7 +100,7 @@ Silicon Valley Bank réunissait toutes les fragilités en même temps, ce qui en
   <dl class="gf-roster">
     <div><dt>Dépôts non assurés</dt><dd><b>~94 %</b> <span class="gf-detail">un passif prêt à fuir</span></dd></div>
     <div><dt>Pertes latentes (HTM)</dt><dd><b>~15 Md$</b> <span class="gf-detail">l&#x27;ordre de ses fonds propres</span></dd></div>
-    <div><dt>Retraits demandés le 9 mars</dt><dd><b>&gt; 40 Md$</b> <span class="gf-detail">et ~100 Md$ le lendemain</span></dd></div>
+    <div><dt>Sorties de dépôts le 9 mars</dt><dd><b>&gt; 40 Md$</b> <span class="gf-detail">~100 Md$ supplémentaires attendus le 10 mars</span></dd></div>
     <div><dt>Capital réglementaire</dt><dd><b>conforme</b> <span class="gf-detail">« bien capitalisée » sur le papier</span></dd></div>
   </dl>
   <div class="gf-notes">
@@ -109,13 +109,13 @@ Silicon Valley Bank réunissait toutes les fragilités en même temps, ce qui en
   <figcaption>Un capital réglementaire conforme n'a rien empêché : <strong>94 %</strong> de dépôts non assurés, <strong>15 milliards</strong> de pertes cachées et <strong>plus de 40 milliards</strong> de retraits en une journée ont suffi. La solvabilité n'a pas sauvé la liquidité. Source : Réserve fédérale.</figcaption>
 </figure>
 
-L'enchaînement fut fulgurant. Pour faire face aux premiers retraits, SVB a dû vendre des titres, matérialisant ses pertes latentes et confirmant le doute sur sa solvabilité. La nouvelle s'est propagée en heures dans un milieu hyperconnecté, et le 9 mars 2023, les clients ont demandé le retrait de plus de 40 milliards de dollars en une seule journée, avec quelque 100 milliards supplémentaires attendus le lendemain. Aucune banque ne survit à cela. SVB est tombée le 10 mars, victime non d'un défaut de crédit mais d'une crise de liquidité déclenchée par une faille de solvabilité que son bilan masquait. La Fed a répondu par le [BTFP](/glossaire/btfp/), une facilité prêtant contre les titres valorisés au pair pour neutraliser justement ces pertes latentes.
+Le 8 mars, SVB a annoncé la vente de titres et une levée de capital. Selon le [rapport de supervision de la Fed](https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm), plus de **40 milliards de dollars** sont sortis le 9 mars. La direction s’attendait à **100 milliards supplémentaires** le lendemain. Il s’agit d’une anticipation de retraits au moment où la banque a été fermée le 10 mars. Après les faillites, la Fed a créé le [BTFP](/glossaire/btfp/), une facilité qui prêtait contre certains titres valorisés au pair.
 
 ## Lire une banque en pratique
 
 Juger la solidité d'une banque, c'est donc croiser plusieurs cadrans plutôt que se fier à un seul. Le CET1 dit combien de pertes elle peut absorber, mais il faut le lire net des pertes latentes cachées en HTM, pas seulement tel qu'affiché. Le ratio de levier corrige l'illusion d'un bilan gonflé d'actifs prétendument sans risque. Le LCR et le NSFR disent si elle tient un choc de financement, en gardant à l'esprit qu'une ruée numérique va plus vite que leurs hypothèses. Et la structure du passif, part de dépôts non assurés et concentration de la clientèle, dit à quelle vitesse l'argent peut fuir.
 
-Aucun de ces chiffres ne suffit isolément. Une banque peut être solvable et illiquide, bien capitalisée au sens réglementaire et pourtant fragile parce que ses pertes sont hors bilan et ses déposants nerveux. La solidité d'une banque n'est pas un nombre, c'est la cohérence entre ces cadrans. Et le dernier, le plus difficile à quantifier, reste la confiance : elle ne figure dans aucun ratio, mais c'est toujours elle qui part la première.
+Les titres HTM figurent au bilan au coût amorti. L’écart avec leur valeur de marché devient important si les retraits obligent la banque à vendre. Lisez donc les pertes latentes avec les actifs mobilisables pour se financer et la concentration des dépôts.
 
 ## Sources et pour aller plus loin
 

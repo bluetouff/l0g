@@ -4,9 +4,9 @@ seoTitle: "How to read credit spreads and OAS | l0g"
 description: "A reference guide to credit spreads: what the yield gap between a corporate bond and a Treasury measures, why OAS is the reference measure, the quality ladder from investment grade to CCC, how to decompose a spread into expected loss, risk premium and liquidity premium, the role of CDS and CDX indexes, and how to read spreads as a forward stress signal. With 2026 levels near the tightest since 2007 and the market-complacency debate."
 summary: "A credit spread is the price of lending to a company rather than the government: the yield gap between a corporate bond and a Treasury of comparable maturity. The reference measure is OAS, published through ICE BofA indexes. Reading it means knowing the quality scale, the spread decomposition and its role as an early stress signal."
 pubDate: 2026-07-08T18:00:00+02:00
-updatedDate: 2026-07-08T18:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-les-spreads-de-credit"
-sourceUpdatedDate: 2026-07-08T08:00:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["macro", "credit", "markets", "methodology"]
 category: marches
 draft: false
@@ -33,17 +33,17 @@ Credit risk is ordered by rating, and spreads follow that ladder in a highly non
 
 <InfographicBars
   responsive
-  title="The quality ladder, 2026"
-  subtitle="Credit spread, OAS, by rating bucket, in basis points."
-  max={950}
+  title="OAS by index on June 30, 2026"
+  subtitle="US bond indexes, in basis points."
+  max={1000}
   items={[
-    { label: "Investment grade, AAA to BBB-", value: 77, valueLabel: "~77 bp", tone: "signal" },
-    { label: "High yield broad index, BB to CCC", value: 285, valueLabel: "~285 bp", tone: "amber" },
-    { label: "CCC and lower", value: 900, valueLabel: "~900 bp", tone: "blue" },
+    { label: "Investment grade, AAA to BBB-", value: 76, valueLabel: "76 bp", tone: "signal" },
+    { label: "High yield broad index, BB to CCC", value: 275, valueLabel: "275 bp", tone: "amber" },
+    { label: "CCC and lower", value: 970, valueLabel: "970 bp", tone: "blue" },
   ]}
-  note="Orders of magnitude for the first half of 2026."
+  note="The CCC and lower subindex sits inside the high-yield universe."
   source="Source: ICE BofA / Federal Reserve Bank of St. Louis, FRED."
-  caption="Spreads do not rise in a straight line along the rating scale: they explode at the bottom, where default probability rises much faster. Source: ICE BofA, FRED."
+  caption="CCC and lower bonds had an OAS of 970 bp versus 275 bp for broad high yield. OAS compensates for several risks, including default and liquidity. Source · ICE BofA via FRED."
 />
 
 The gap between the top and bottom of this scale is itself a signal. When it widens, the market discriminates: it makes the weakest risk pay dearly while leaving solid issuers alone, a sign of targeted concern. When it compresses, almost everyone funds near the same price, a sign of indiscriminate risk appetite, often the prelude to unpleasant surprises.
@@ -64,25 +64,19 @@ That is why the difference between CDX and cash spreads, the basis, matters. Whe
 
 A spread is not judged by level alone, but through four crossed readings. **Level** first, placed in history: a spread in its tightest decile says the market is expensive, not when it will turn. **Speed** matters more: a spread doubling in weeks is a much stronger stress signal than a high but stable spread. The **quality scale** shows whether CCC is separating from BB, meaning discrimination is returning. Finally, the [distress ratio](/en/glossary/ratio-de-detresse/), the share of high yield trading above 1,000 bp, measures the part of the market already in trouble and often precedes default waves. A low spread with a rising distress ratio is a divergence not to ignore.
 
-## 2026: tightest since 2007
+<span id="2026-tightest-since-2007"></span>
 
-In early 2026, spreads are exceptionally compressed. Broad high yield trades near **285 basis points**, around its June 2007 level on the eve of the financial crisis. Investment grade touched **71 basis points** in January, the tightest since 1998 and the LTCM episode. To understand that compression, remember where high yield went in recent shocks: roughly 1,100 bp in March 2020, near 2,000 bp in 2008.
+## Comparing OAS on three dates
 
-<InfographicBars
-  responsive
-  title="Spreads at their tightest since 2007"
-  subtitle="U.S. high-yield spread, OAS, today and during recent stress peaks, in basis points."
-  max={2000}
-  items={[
-    { label: "Global financial crisis peak, Dec. 2008", value: 2000, valueLabel: "~2,000 bp", tone: "muted" },
-    { label: "Covid shock peak, March 2020", value: 1100, valueLabel: "~1,100 bp", tone: "blue" },
-    { label: "Today, 2026", value: 285, valueLabel: "~285 bp", tone: "signal" },
-  ]}
-  source="Source: ICE BofA / Federal Reserve Bank of St. Louis, FRED."
-  caption="At 285 bp, high yield pays barely more for risk than before 2008. The room to widen under stress is enormous. Source: ICE BofA, FRED."
-/>
+The FRED series from ICE BofA quote the [US high-yield OAS](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) and [US investment-grade OAS](https://fred.stlouisfed.org/series/BAMLC0A0CM) in percentage points. Multiply by 100 to get basis points. On June 30, 2026, for instance, 2.75% is **275 bp**.
 
-Is this complacency? Partly, but not only, and the honest reading includes the counterargument. Index composition has improved: today’s high yield is of higher average quality than in 2007, with more BB and fewer CCC names, so a structurally lower spread can be justified by lower average risk. Still, even after correcting for this, the cushion is thin. At these levels, spreads poorly compensate for reversal risk, and the main possible move is upward. A tight spread does not announce a crisis. It reduces the warning time.
+| Observation date | High yield | Investment grade |
+| --- | ---: | ---: |
+| May 1, 2025 | 378 bp | 109 bp |
+| January 2, 2026 | 283 bp | 79 bp |
+| June 30, 2026 | 275 bp | 76 bp |
+
+Both indexes tightened across those dates. Longer comparisons also depend on how the indexes were composed. [T. Rowe Price](https://www.troweprice.com/en/us/insights/are-structural-spread-changes-concealing-value-in-credit) points to changes in the ratings mix and bond duration. A historical change in OAS therefore gives no direct measure of how default probabilities changed for a fixed portfolio.
 
 ## The private-credit mirror
 
@@ -96,4 +90,8 @@ The [glossary](/en/glossary/) defines the acronyms. Credit-related dates should 
 
 ---
 
-**Main sources:** ICE BofA U.S. High Yield Index Option-Adjusted Spread, FRED BAMLH0A0HYM2; ICE BofA U.S. Corporate Index OAS, FRED BAMLC0A0CM; ICE BofA CCC & Lower U.S. High Yield Index OAS, FRED BAMLH0A3HYC; Morningstar, “Corporate Credit Spreads Trading in Tightest Decile of Historical Range”; T. Rowe Price, “Are structural spread changes concealing value in credit?”; ICE, Markit CDX.NA.HY.
+**Main sources**
+
+- [ICE BofA US High Yield OAS (FRED, BAMLH0A0HYM2)](https://fred.stlouisfed.org/series/BAMLH0A0HYM2).
+- [ICE BofA US Corporate OAS (FRED, BAMLC0A0CM)](https://fred.stlouisfed.org/series/BAMLC0A0CM).
+- [ICE BofA CCC and Lower US High Yield OAS (FRED, BAMLH0A3HYC)](https://fred.stlouisfed.org/series/BAMLH0A3HYC).

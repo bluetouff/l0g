@@ -1,11 +1,11 @@
 ---
 title: "Reading the copper market: Dr. Copper, LME, tariffs and supply balance"
-description: "A reference guide to the copper market: why it is called Dr. Copper, where its price is set between London, New York and Shanghai, the COMEX-LME split caused by the US tariff, concentrated mine supply and the smelter-charge signal (TC/RCs), electrification-driven demand, and the deficit expected in 2026. With a metal around $13,000 a tonne as the thread."
+description: "Read LME, COMEX and Shanghai copper prices, US duties on refined copper, smelter charges and revisions to the ICSG’s global refined copper balance."
 summary: "Copper prices reflect industrial demand, mine supply, refining and the movement of metal between exchanges. Read the spreads between the LME, COMEX and Shanghai, compare smelter charges and check the date of each global balance forecast."
 pubDate: 2026-07-11T16:00:00+02:00
-updatedDate: 2026-12-31T16:24:00+01:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-le-marche-du-cuivre"
-sourceUpdatedDate: 2026-12-31T16:24:00+01:00
+sourceUpdatedDate: 2026-12-31
 tags: ["copper", "commodities", "macro", "markets"]
 category: marches
 draft: false
@@ -38,32 +38,18 @@ The world price of copper is set first at the [London Metal Exchange](/en/glossa
 
 This neat three-price balance shattered in 2025. The reason is not geological, it is a tariff, and it is worth pausing on, because it shows how a political decision can fracture a global market.
 
-## The 2026 split: the tariff that cuts the price in two
+<span id="the-2026-split-the-tariff-that-cuts-the-price-in-two"></span>
 
-In 2025, Washington invoked [Section 232](/en/glossary/section-232/) of its trade law, the one that allows tariffs on imports deemed a threat to national security, to target copper. The announcement of a coming tariff triggered a rush: traders front-loaded cargoes to the United States before it took effect, swelling COMEX stocks to a record of about 650,000 tonnes and pushing the New York price well above the London one.
+## Refined copper duties and the COMEX–LME spread
 
-<figure class="guide-figure">
-  <div class="gf-title">The COMEX-LME split</div>
-  <div class="gf-unit">The US tariff (Section 232) pulls the New York price away from the world price.</div>
-  <ul class="gf-bars">
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>LME London (world price), flat curve</span><b>~$13,300/t</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:91.72%;--gf-fill:var(--color-signal)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>COMEX New York, tariff-driven (toward 2027)</span><b>~$14,500/t</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-amber)"></span></span>
-    </li>
-  </ul>
-  <div class="gf-notes">
-    <p>COMEX stocks at a record (~650 kt), swollen by front-running.</p>
-    <p>Refined copper tariff: 15% in 2027, then 30% in 2028.</p>
-    <p>Sources: COMEX, LME, Goldman Sachs Research, ING. 2026-2027 orders of magnitude.</p>
-  </div>
-  <figcaption>The New York price broke away from the world price: the premium reflects the coming tariff, <strong>15% in 2027 then 30% in 2028</strong>. Goldman estimates a tariff of 25% or more widens the COMEX-LME gap by <strong>$0.30 to $0.80 a pound</strong>. Sources: Goldman Sachs, ING.</figcaption>
-</figure>
+The [July 2025 proclamation](https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/), issued under [Section 232](/en/glossary/section-232/), imposed a **50%** tariff on specified semifinished and copper-intensive derivative products. It called for a separate review of refined copper. The [December 30, 2026 proclamation](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/) then set a **15% duty from January 1, 2027**, rising to **30% from January 1, 2028**, on covered refined copper imports. Check the proclamation and its [tariff annex](https://www.whitehouse.gov/wp-content/uploads/2026/12/2026Copper232.prc_.ANNEX_.pdf) for product coverage and exceptions.
 
-This split is instructive. It reminds us that copper is not a single price but a family of prices, and that a regulatory shock can misalign them durably. It also shows how a tariff, before it even fully exists, distorts physical flows: what is scarce elsewhere is stockpiled in the United States, creating apparent scarcity in London and abundance in New York. For the arbitrageur, the gap is an opportunity; for the US manufacturer, it is a surcharge. Reading copper in 2026 means first asking which price you are talking about.
+| Assumption for one metric tonne of covered copper | Duty in dollars | Value plus duty |
+| --- | ---: | ---: |
+| $10,000 customs value at 15% | $1,500 | $11,500 |
+| $10,000 customs value at 30% | $3,000 | $13,000 |
+
+The example applies the duty to the same customs value, before the freight and other costs used to compare destinations. It shows the hypothetical levy. To measure a COMEX–LME spread, take both quotes at the same time, match maturities, convert the COMEX price to dollars per metric tonne, and account for delivery terms. Deliverable inventory and the cost of moving metal can also affect the quoted spread.
 
 ## Supply: concentrated mines, long lead times, thinning ore
 
@@ -117,7 +103,7 @@ One last caution about the famous Dr. Copper signal. Copper remains a valuable b
 
 - [International Copper Study Group (ICSG)](https://icsg.org/): global data on copper production, consumption and market balance.
 - [London Metal Exchange, copper price and stocks](https://www.lme.com/en/metals/non-ferrous/lme-copper): the world reference for price and warehouses.
-- Goldman Sachs Research and ING, analyses of the US tariff (Section 232) impact on the COMEX-LME gap, 2026.
+- [White House, December 30, 2026 proclamation on copper imports](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/).
 - [ICSG, April 2026 forecast](https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/) and [October 2026 forecast](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/). Successive estimates for the global refined copper balance.
 - l0g, [Copper: the shortage arriving via Hormuz and El Niño](/en/analysis/copper-shortage-hormuz-el-nino/).
 - Related guides: [Reading the gold market](/en/guides/read-gold-market/), [Reading the uranium market](/en/guides/read-uranium-market/) and [Reading the oil market](/en/guides/read-oil-market/).

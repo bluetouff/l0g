@@ -3,7 +3,7 @@ title: "Lire le marché des Treasuries : adjudications, courbe et prime de terme
 description: "Guide de référence sur la dette de l'État américain : la composition du marché (bills, notes, bonds), la mécanique du refinancement trimestriel et de l'adjudication, comment lire une émission (bid-to-cover, tail, dealer takedown), ce que signale la forme de la courbe des taux, la décomposition d'un taux long entre anticipation de taux et prime de terme, qui détient la dette, et les thermomètres de stress à surveiller. Avec les chiffres de 2026 en illustration."
 summary: "Le marché des Treasuries est le socle du système financier mondial : plus de 28 000 milliards de dollars de dette négociable de l'État américain, en bills (un an ou moins), notes (2 à 10 ans) et bonds (long terme). Le lire suppose de comprendre le refinancement trimestriel, la mécanique d'adjudication (bid-to-cover, tail, primary dealers), la forme de la courbe des taux et la décomposition d'un taux long entre anticipation de taux et prime de terme."
 pubDate: 2026-07-07T06:35:00+02:00
-updatedDate: 2026-07-07T06:35:00+02:00
+updatedDate: 2026-12-31
 tags: ["macro", "taux", "trésor us"]
 category: marches
 draft: false
@@ -47,28 +47,17 @@ Le premier est le **bid-to-cover**, le rapport entre le total des offres reçues
 
 ## La courbe des taux, un signal avancé
 
-En reliant les rendements des différentes maturités, on obtient la courbe des taux, dont la forme porte une information macroéconomique dense. En temps normal, elle monte : prêter plus longtemps rapporte davantage. Quand elle s'aplatit puis s'**inverse**, les taux courts passant au-dessus des taux longs, c'est un signal d'alerte : le marché anticipe un ralentissement et de futures baisses de taux. La Réserve fédérale de New York rappelle que l'écart entre le dix ans et le deux ans a précédé chacune des huit dernières récessions américaines.
+La courbe des taux relie les rendements des différentes échéances. Elle s’inverse quand les taux courts dépassent les taux longs. Le [modèle de la Fed de New York](https://www.newyorkfed.org/research/capital_markets/ycfaq.html) utilise la pente **dix ans moins trois mois** pour estimer le risque de récession à douze mois. L’exemple ci-dessous calcule la pente dix ans moins deux ans, une autre façon de suivre la courbe.
 
-En 2026, la courbe est sortie d'une inversion prolongée pour se repentifier. Fin juin 2026, le dix ans s'établissait autour de 4,38 % et le deux ans autour de 4,07 %, soit une courbe de nouveau positive. Une re-pentification par le haut, où les taux longs montent plus vite que les courts, porte un nom, le « bear steepening », et traduit souvent une inquiétude sur l'offre de dette et l'inflation plutôt qu'un simple cycle de baisse. Le sens de la pente compte autant que son niveau.
+Le **30 juin 2026**, les séries du Conseil des gouverneurs donnent **[4,14 % à deux ans](https://fred.stlouisfed.org/series/DGS2)** et **[4,44 % à dix ans](https://fred.stlouisfed.org/series/DGS10)**. La pente dix ans moins deux ans est de **+30 points de base** : (4,44 − 4,14) × 100. Pour comprendre une variation de cette pente, il faut vérifier lequel des deux taux a bougé. Quand les deux montent et que le dix ans monte davantage, on parle de pentification par le haut.
 
 ## Décomposer un taux long : la prime de terme
 
 Un rendement long n'est pas un bloc, il se décompose en deux. La première brique est la moyenne des taux courts anticipés sur la durée de vie du titre, c'est-à-dire ce que le marché pense que fera la Fed, une trajectoire que l'on relie au [dot plot](/guides/lire-le-dot-plot-sep/). La seconde est la [prime de terme](/glossaire/prime-de-terme/), le supplément exigé pour immobiliser son argent longtemps et supporter le risque que les taux, l'inflation ou l'offre de dette évoluent défavorablement. Le modèle de référence, celui d'Adrian, Crump et Moench à la Réserve fédérale de New York, permet d'estimer cette prime.
 
-Sa lecture a changé en 2026. Négative ou nulle pendant une décennie, la prime de terme à dix ans est repassée en positif, autour de 0,73 point en données d'avril 2026, tout en restant sous sa médiane de long terme, proche de 1,41 point sur soixante-cinq ans. Deux enseignements en découlent. D'une part, une prime redevenue positive mais encore modérée laisse de la marge pour monter si l'offre de dette gonfle. D'autre part, dans ce régime, une baisse de taux de la Fed ne se traduit plus automatiquement par une détente des taux longs, car la prime peut monter quand l'anticipation de taux baisse.
+Dans le [modèle ACM de la Fed de New York](https://www.newyorkfed.org/research/data_indicators/term-premia-tabs), le rendement ajusté par le modèle se décompose entre la moyenne attendue des taux courts et une prime de terme estimée. La prime dépend du modèle et peut être négative. Les rendements à échéance constante cités plus haut mesurent la pente du marché. Pour la décomposition, prendre les trois séries ACM de même échéance et de même date.
 
-<InfographicBars
-  responsive
-  title="La prime de terme, revenue mais sous sa norme"
-  subtitle="Prime de terme à 10 ans (modèle ACM), en points de pourcentage."
-  items={[
-    { label: "Aujourd'hui (2026)", value: 0.73, valueLabel: "0,73 pt", tone: "signal" },
-    { label: "Médiane sur 65 ans", value: 1.41, valueLabel: "1,41 pt", tone: "amber" },
-  ]}
-  note="Négative ou nulle pendant une décennie avant 2026."
-  source="Source : Federal Reserve Bank of New York (modèle ACM)."
-  caption="Revenue en territoire positif en 2026, la prime de terme reste sous sa médiane historique : il existe une marge de hausse si l'offre de dette continue de gonfler. Source : Fed de New York."
-/>
+**Exemple de calcul.** Si la moyenne attendue passe de 3,60 % à 3,35 % et la prime de 0,60 à 0,85 point, le rendement du modèle reste à **4,20 %**. Les deux mouvements de 25 points de base se compensent. Avec la même baisse des anticipations et une prime stable, le rendement tombe à 3,95 %. Les valeurs sont des hypothèses pédagogiques.
 
 ## Qui détient la dette américaine
 

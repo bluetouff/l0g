@@ -3,7 +3,7 @@ title: "Lire la donnée on-chain : la transparence de la blockchain, et ses masq
 description: "Guide de référence sur la donnée on-chain : le registre public permanent face aux dépôts réglementaires à retard, comment lire l'activité (adresses actives, flux d'exchange), la valorisation (capitalisation réalisée, MVRV, SOPR, NVT) et la DeFi (TVL, ses doubles comptes), puis surtout la part que la chaîne tait. Une adresse n'est pas une identité, l'essentiel du trading reste hors chaîne, et les étiquettes sont l'œuvre de fournisseurs faillibles."
 summary: "La donnée on-chain regroupe les transactions et soldes inscrits publiquement sur une blockchain. Radicalement transparente et en temps réel, elle se lit avec des métriques (adresses actives, flux d'exchange, MVRV, SOPR, TVL) et surtout des heuristiques d'étiquetage : la chaîne montre tout, mais une adresse n'est pas une identité et l'essentiel du trading reste hors chaîne."
 pubDate: 2026-06-29T19:30:00+02:00
-updatedDate: 2026-06-29T19:30:00+02:00
+updatedDate: 2026-12-31
 tags: ["crypto", "on-chain", "data"]
 category: crypto
 draft: false
@@ -25,28 +25,7 @@ La métrique d'activité la plus citée est le nombre d'adresses actives, soit l
 
 Le volume et le nombre de transactions souffrent du même travers à l'état brut. Une transaction Bitcoin renvoie souvent de la monnaie à son émetteur sous forme de « sortie de change », et les transferts internes d'une plateforme gonflent les compteurs sans correspondre à une activité économique réelle. C'est pourquoi les fournisseurs publient des versions ajustées, qui écartent les transferts entre adresses d'une même entité ou les sorties de très courte durée de vie. Sans cet ajustement, on mesure du bruit.
 
-Les flux d'exchange sont le signal le plus surveillé par les bureaux institutionnels. L'idée est simple : des pièces qui entrent sur les plateformes peuvent être prêtes à être vendues, des pièces qui en sortent vers l'auto-conservation traduisent plutôt une intention de détention longue. La réserve d'exchange, le stock total détenu sur les adresses de plateformes, recule depuis des années : d'un pic d'environ **3,2 millions** de bitcoins en février 2020, elle est tombée autour de **2,40 millions**, soit près de **12 %** de l'offre, fin avril 2026, d'après les agrégateurs on-chain. Lu seul, ce reflux raconte une histoire d'accumulation. Lu de près, il est brouillé par un phénomène récent : depuis le lancement des ETF au comptant début 2024, plus de **1,45 million** de bitcoins ont rejoint la conservation institutionnelle, souvent classée dans les mêmes adresses d'exchange par certains fournisseurs. Une partie du « retrait » n'est donc pas une mise en chambre froide par des particuliers, mais un rééquilibrage d'ETF.
-
-<figure class="guide-figure">
-  <div class="gf-title">Les réserves quittent les plateformes</div>
-  <div class="gf-unit">Bitcoins détenus sur les adresses d&#x27;exchange, en millions. Un signal devenu ambigu.</div>
-  <ul class="gf-bars">
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>févr. 2020</span><b>3,2 M</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>avr. 2026</span><b>2,40 M · ≈ 12 % de l&#x27;offre</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:75%;--gf-fill:var(--color-amber)"></span></span>
-    </li>
-  </ul>
-  <div class="gf-notes">
-    <p>Le piège : la destination du « retrait »</p>
-    <p>Depuis 2024, plus de 1,45 M de bitcoins sont passés en conservation d&#x27;ETF, souvent classés dans les mêmes adresses d&#x27;exchange par les fournisseurs. Une sortie n&#x27;est donc plus forcément une mise en auto-conservation.</p>
-    <p>Source : données on-chain agrégées (CryptoQuant, Glassnode), avril 2026.</p>
-  </div>
-  <figcaption>Les réserves de bitcoins sur les plateformes sont passées d'environ <strong>3,2 millions</strong> en février 2020 à près de <strong>2,40 millions</strong> fin avril 2026, soit environ <strong>12 %</strong> de l'offre. Mais une partie du recul reflète le transfert de plus de <strong>1,45 million</strong> de bitcoins vers la conservation d'ETF, souvent comptée dans les mêmes adresses : le signal « sortie égale accumulation » s'est brouillé. Sources : agrégateurs on-chain (CryptoQuant, Glassnode).</figcaption>
-</figure>
+Les réserves d’une plateforme sont la somme des soldes que le fournisseur rattache à cette plateforme. [Glassnode](https://research.glassnode.com/exchange-metrics/) explique comment il identifie et regroupe ces adresses. L’ajout d’adresses ou une correction des étiquettes peut modifier le niveau publié, y compris dans l’historique. Un transfert vers un dépositaire, par exemple pour un ETF, peut aussi déplacer un solde d’un groupe d’adresses à un autre. Pour comparer deux dates, utilisez une même série et vérifiez le périmètre des portefeuilles. Pour interpréter une sortie, examinez la destination et le lien entre les deux adresses.
 
 ## Lire la valorisation : capitalisation réalisée, MVRV, SOPR, NVT
 
@@ -72,22 +51,9 @@ Deux compléments affinent la lecture. Le SOPR, ou ratio de profit des sorties d
 
 ## Lire la DeFi : la TVL et ses doubles comptes
 
-Pour la finance décentralisée, la mesure reine est la valeur totale verrouillée, ou TVL : la somme des actifs déposés dans les contrats d'un protocole, valorisée en dollars. La référence ouverte est DefiLlama, dont les calculs reposent sur des adaptateurs par protocole publiés en source ouverte, ce qui rend la méthode auditable. Mi-juin 2026, la TVL DeFi totale s'établit autour de **71,8 milliards** de dollars sur plus de 450 chaînes, en repli d'environ **37 %** depuis le début de l'année et de près de **60 %** sous le pic de novembre 2021, à **177 milliards**. Ethereum en concentre **53 %**, signe d'une reconcentration.
+La valeur totale verrouillée (TVL) est une estimation en dollars des jetons déposés dans les protocoles. Les [définitions de DefiLlama](https://docs.llama.fi/analysts/data-definitions) indiquent comment ses agrégats traitent notamment les jetons de reçu redéposés dans un autre protocole. Pour comparer deux dates, utilisez la même liste de chaînes et le même réglage **Doublecount**.
 
-Trois pièges guettent. La TVL gonfle avec les prix des jetons déposés, donc une hausse peut ne traduire qu'un effet de valorisation, pas un afflux de capital. Le double comptage est réel : un actif déposé, re-déposé puis remis en jeu dans un autre protocole peut être compté plusieurs fois, une distorsion que DefiLlama tente de neutraliser avec des filtres dédiés au staking liquide et aux pools imbriqués. Enfin, la TVL n'est pas la taille du marché : la capitalisation des stablecoins, autour de **314 milliards** de dollars mi-2026, pèse près de **4,4 fois** la TVL DeFi, et c'est elle qui irrigue l'essentiel des échanges. Pour la lecture détaillée de ces réserves, le guide sur les [stablecoins et le GENIUS Act](/guides/stablecoins-genius-act/) montre pourquoi une offre émise n'est pas une offre en circulation.
-
-<figure class="guide-figure">
-  <div class="gf-title">La DeFi se contracte et se reconcentre</div>
-  <div class="gf-unit">Valeur totale verrouillée (TVL), mi-juin 2026. Source : DefiLlama.</div>
-  <div class="gf-label"><b>Répartition de la TVL (≈ 71,8 Md$)</b></div>
-  <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:53%;--gf-fill:var(--color-signal)"></span><span style="--gf-width:47%;--gf-fill:var(--color-amber)"></span></span>
-  <div class="gf-series"><span style="--gf-series-color:var(--color-signal)">Ethereum 53 %</span><span style="--gf-series-color:var(--color-amber)">autres chaînes 47 %</span></div>
-  <div class="gf-notes">
-    <p>Un recul marqué en 2026 ≈ −37 % depuis janvier · ≈ −60 % sous le pic de nov. 2021 (177 Md$).</p>
-    <p>À relativiser Les stablecoins (≈ 314 Md$) pèsent près de 4,4 fois la TVL DeFi.</p>
-  </div>
-  <figcaption>Mi-2026, la valeur verrouillée en DeFi tourne autour de <strong>71,8 milliards</strong> de dollars, dont <strong>53 %</strong> sur Ethereum, en repli d'environ <strong>37 %</strong> depuis janvier et de près de <strong>60 %</strong> sous le pic de 2021. Rapportée à la capitalisation des stablecoins, près de <strong>314 milliards</strong>, elle pèse peu. Source : DefiLlama.</figcaption>
-</figure>
+Prenons **100 jetons** déposés à **10 $** l’unité. Si le prix passe à **12 $**, la TVL passe de **1 000 $ à 1 200 $** même si personne ne dépose un jeton supplémentaire. Si un autre protocole reçoit les jetons de reçu équivalents, le réglage de double comptage détermine si leur valeur apparaît aussi dans l’agrégat. La capitalisation d’un [stablecoin](/glossaire/stablecoin/) mesure la valeur de l’offre émise, un périmètre différent.
 
 ## Les angles morts de la chaîne
 
@@ -112,7 +78,7 @@ Reste la leçon de fond, qui est aussi le paradoxe de la donnée on-chain. La bl
 - [Glassnode, « Bitcoin On-Chain Exchange Metrics: The Good, The Bad, The Ugly »](https://research.glassnode.com/exchange-metrics/) : étiquetage des adresses d'exchange par heuristiques et clustering, ensemble d'adresses approchant 25 millions, séries révisables.
 - [Glassnode Docs, Addresses et Indicators](https://docs.glassnode.com/basic-api/endpoints/indicators) : définitions des adresses actives et d'accumulation, MVRV ajusté par entité, SOPR ajusté, NVT, prix réalisé.
 - [Newhedge, « Bitcoin MVRV Ratio »](https://newhedge.io/bitcoin/mvrv) : introduction du MVRV par Murad Mahmudov et David Puell en octobre 2018, seuils d'euphorie et de capitulation, capitalisation réalisée.
-- [TRdesk, « Bitcoin Exchange Reserves »](https://trdesk.com/exchange-reserve) : réserve d'exchange à environ 2,40 millions de bitcoins (≈ 12,1 %) au 29 avril 2026, pic de 3,2 millions en février 2020, conservation d'ETF supérieure à 1,45 million de bitcoins et brouillage du signal de flux.
-- [DefiLlama, page d'accueil et méthodologie](https://defillama.com/) : TVL DeFi totale autour de 71,8 milliards de dollars et capitalisation des stablecoins autour de 314 milliards mi-juin 2026, adaptateurs par protocole en source ouverte.
-- [CoinLaw, statistiques de marché DeFi 2026 (d'après instantané DefiLlama du 18 juin 2026)](https://coinlaw.io/decentralized-finance-market-statistics/) : TVL en repli de 37,3 % depuis janvier et de 59,6 % sous le pic de novembre 2021 (177,48 milliards), part d'Ethereum à 53,1 %.
+
+- [DefiLlama, définitions de la TVL et réglage Doublecount](https://docs.llama.fi/analysts/data-definitions).
+
 - [Bitget Academy, « How Bitcoin Exchange Reserves Impact Price »](https://www.bitget.com/academy/btc-exchange-reserve) : offre illiquide autour de 70 % de l'offre en circulation début 2026, lecture des réserves et de leurs limites.

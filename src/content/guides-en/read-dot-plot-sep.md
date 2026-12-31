@@ -4,9 +4,9 @@ seoTitle: "How to read the Fed dot plot and SEP | l0g"
 description: "A reference guide to the Federal Reserve dot plot and Summary of Economic Projections: what the dots really show, why they are neither a plan nor a forecast but a median of individual views on appropriate policy, how to read the central tendency, the neutral rate and the gap with market pricing. With the June 2026 SEP, the first under Warsh, where the 2026 median flipped from an implied cut to an implied hike."
 summary: "The dot plot is the cluster of rate projections in the Fed’s Summary of Economic Projections, published four times a year. Each FOMC participant marks the policy rate they judge appropriate for each year-end and the longer run. It is not a plan or promise, but a set of anonymous, individual, conditional views that can shift sharply from one quarter to the next."
 pubDate: 2026-07-08T18:00:00+02:00
-updatedDate: 2026-07-08T18:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-le-dot-plot-sep"
-sourceUpdatedDate: 2026-06-30T12:30:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["macro", "central banks", "Fed"]
 category: fed
 draft: false
@@ -24,9 +24,9 @@ The Fed publishes three readings for each variable. The median is the middle poi
 
 ## June 2026: a one-quarter flip
 
-On June 17, 2026, the Fed kept its policy-rate target range at **3.50% to 3.75%**, by unanimous vote, unchanged since the last cut in December 2025. It was the first meeting chaired by Kevin Warsh, sworn in on May 22. Notably, Warsh submitted no dot: the June plot reflected eighteen of nineteen participants, the new chair being an open critic of the tool and having launched a task force to review it.
+On June 17, 2026, the Fed [kept its target range at **3.50–3.75%**](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm). Its midpoint, **3.625%**, is the reference for grouping the dots.
 
-The content surprised markets. The median policy rate for end-2026 came in at **3.8%**, versus **3.4%** in March. In one quarter, the message inverted: the March median still implied a cut by year-end, while the June median implied a hike relative to the current rate. Of the eighteen 2026 dots, one saw a cut, eight saw no change, and nine saw at least one hike. The reason was visible in the other variables: the median 2026 PCE inflation projection jumped from **2.7%** to **3.6%**, core PCE from **2.7%** to **3.3%**, while growth was lowered from **2.4%** to **2.2%** and unemployment to **4.3%**. Seventeen of the eighteen participants saw inflation risks tilted upward.
+The median projected rate for year-end 2026 rose from **3.4% in March** to **3.8% in June**. [Figure 2 of the SEP](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260617.htm) shows 18 dots for that horizon: one at 3.375%, eight at 3.625%, three at 3.875%, five at 4.125% and one at 4.375%. The ninth and tenth dots are 3.625% and 3.875%. Their average is **3.75%**, which the Fed reports as **3.8%** after rounding. That puts the median just above the June target range midpoint.
 
 <figure class="guide-figure">
   <div class="gf-title">Where the 18 Fed participants stood</div>
@@ -48,9 +48,11 @@ The content surprised markets. The median policy rate for end-2026 came in at **
   <figcaption>Each dot represents one participant. Nine projected a higher rate, eight no change and one a lower rate. Source · Federal Reserve, 17 June 2026 SEP.</figcaption>
 </figure>
 
+Compared with the [March SEP](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260318.htm), the 2026 median rose from **2.7% to 3.6%** for headline PCE inflation and from **2.7% to 3.3%** for core PCE. Median growth fell from **2.4% to 2.2%**. Those revisions give the economic context. The public tables summarize individual projections without pairing each person’s inflation outlook with their rate dot.
+
 ## Reading the path, neutral rate and market gap
 
-Beyond the current year, the dot plot draws a path. In June 2026, the median peaked at **3.8%** at end-2026, then slipped to **3.6%** at end-2027 and **3.4%** at end-2028: the committee saw a near-term tightening partly unwound later. The far-right point, the longer-run projection, deserves special attention. It represents the level to which each variable would converge under appropriate policy and in the absence of new shocks. For the policy rate, it is the estimate of the neutral rate, the famous r-star, neither accommodative nor restrictive. In June 2026 it sat around **3%**, well below the current rate: the Fed judged itself restrictive.
+Beyond the current year, the dot plot draws a path. In June 2026, the median peaked at **3.8%** at end-2026, then slipped to **3.6%** at end-2027 and **3.4%** at end-2028: those three medians describe a tightening followed by a partial reversal. The far-right point, the longer-run projection, deserves special attention. It represents the level to which each variable would converge under appropriate policy and in the absence of new shocks. For the policy rate, it is the estimate of the neutral rate, the famous r-star, neither accommodative nor restrictive. In June 2026 it sat around **3%**, well below the current rate: that gap provides a reference for judging how restrictive policy was.
 
 The most useful reflex is not to read the median alone, but to compare it with the market. Fed funds futures, summarized by tools such as FedWatch, show the path markets actually price. Before the June meeting, that market expected no 2026 cut and leaned toward a hike by year-end. The median dots converged toward that reading. When dots and market align, the signal strengthens. When they diverge, one of them is wrong, and that gap becomes the thing to watch. Positioning in rate futures, visible through the [CFTC COT report](/en/guides/read-cftc-cot-report/), usefully completes the read.
 

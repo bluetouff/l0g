@@ -70,7 +70,7 @@ Le guide sur [la valeur d’une offre payée en actions](/guides/calculer-valeur
 
 <ol class="sources-list" role="list">
 <li id="source-S01">
-<span class="source-meta">S01 · ExxonMobil · SEC EDGAR · Prospectus du 2024-01-05 · Dépôt SEC : 2024-01-08 · Consulté le : 2026-12-29</span>
+<span class="source-meta">S01 · ExxonMobil · SEC EDGAR · Publication : 2024-01-05 · Dépôt : 2024-01-08 · Consulté le : 2026-12-29</span>
 <a href="https://www.sec.gov/Archives/edgar/data/34088/000119312524003809/d558467d424b3.htm" target="_blank" rel="noopener noreferrer">Prospectus de fusion et cours comparés d’Exxon et de Pioneer</a>
 <details><summary>Passages et périmètre</summary><p>Rubriques « Comparative Per Share Market Price and Dividend Information » (ligne du 5 janvier 2024), « Merger Consideration » et « Fractional Shares ». Les deux clôtures et la parité sont documentées. Les prix de sortie sont des scénarios.</p></details>
 </li>

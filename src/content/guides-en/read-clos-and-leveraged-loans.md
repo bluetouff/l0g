@@ -3,15 +3,15 @@ title: "Reading CLOs and leveraged loans: tranches, waterfall and real risks"
 description: "A reference guide to leveraged loans and CLOs: the raw material (syndicated floating-rate loans, often cov-lite), the mechanics of tranched securitization from AAA to equity, the payment waterfall and protection tests, the decisive distinction from the 2008 subprime CDOs, the real risks (floating rate, weak covenants, restructurings that mask defaults), and the rising rivalry with private credit. A market of over $1 trillion, decoded."
 summary: "A leveraged loan is a syndicated, floating-rate credit to an already-indebted, sub-investment-grade company. CLOs pool hundreds of these loans and issue tranches of graded risk, from the AAA paid first to the equity that absorbs the first losses. The leading buyer of this $1 trillion-plus market, the CLO held up better than the subprime CDO in 2008, but concentrates today's corporate credit risk. Reading it requires understanding the waterfall, overcollateralization tests, the erosion of covenants, and the restructurings that mask the true default rate."
 pubDate: 2026-07-11T14:00:00+02:00
-updatedDate: 2026-07-11T14:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-les-clo-et-prets-a-effet-de-levier"
-sourceUpdatedDate: 2026-07-11T14:00:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["credit", "securitization", "markets", "risk"]
 category: marches
 draft: false
 ---
 
-*There is a machine that turns risky loans to indebted companies into AAA-rated bonds, seemingly as safe as a government's debt. This machine, the CLO, buys two-thirds of a market of more than $1 trillion, and it is regularly accused of being the next 2008. The accusation is partly unfair, partly deserved. Unfair, because the CLO came through the 2008 crisis without damage, exactly where its cousin the subprime CDO collapsed. Deserved, because it concentrates a major share of today's corporate credit risk, in an increasingly opaque market. This guide separates the legend from the mechanics.*
+*A CLO finances a pool of leveraged loans by issuing several classes of securities. Senior creditors are paid first, while junior investors absorb losses first. To assess the protection of each tranche, look at the collateral, the payment waterfall and the tests in the indenture.*
 
 ## The leveraged loan, the raw material
 
@@ -21,7 +21,7 @@ These loans finance the buyout economy: [LBOs](/en/glossary/lbo/), acquisitions,
 
 ## The CLO, a tranche factory
 
-Alone, a leveraged loan is illiquid and risky. Pooled with hundreds of others in a [CLO](/en/glossary/clo/), it changes nature. The CLO, for Collateralized Loan Obligation, is a [securitization](/en/glossary/titrisation/) vehicle: it buys a portfolio of 150 to 300 loans, and funds that purchase by issuing its own securities, split into tranches of rising risk. It is the leading buyer of the leveraged loan market, absorbing about two-thirds of it.
+Alone, a leveraged loan is illiquid and risky. Pooled with hundreds of others in a [CLO](/en/glossary/clo/), it changes nature. The CLO, for Collateralized Loan Obligation, is a [securitization](/en/glossary/titrisation/) vehicle: it buys a portfolio of 150 to 300 loans, and funds that purchase by issuing its own securities, split into tranches of rising risk. CLOs are among the main investors in the leveraged loan market.
 
 <figure class="guide-figure">
   <div class="gf-title">A CLO waterfall: stacked tranches</div>
@@ -45,7 +45,7 @@ The apparent magic of securitization lies in this hierarchy. Even if the portfol
 
 The heart of a CLO is its waterfall, the order in which money flows. Each quarter, the interest paid by the loans first covers fees and the senior tranche, then descends tranche by tranche, the equity receiving only the residual. Losses follow the reverse path, from the bottom up. This structure would be fragile without safeguards: the overcollateralization tests.
 
-These tests continuously check that the value of the loans sufficiently exceeds that of the tranches. If too many loans are downgraded or default, a test fails, and the waterfall reconfigures automatically: money that went to the equity is diverted to prepay the senior tranche, until the cushion is rebuilt. The CLO manager must also respect limits, notably a cap on CCC-rated loans, often around 7.5% of the portfolio. Beyond it, the overload of very risky assets also triggers protective mechanisms. The CLO is therefore an actively managed vehicle with an internal firewall, two traits that set it apart from a static basket.
+The overcollateralization test compares the adjusted collateral value with the principal of the notes covered by the test. The [Financial Stability Board](https://www.fsb.org/uploads/P220125-1.pdf) reports typical thresholds of **5% to 7.5%** for loans rated CCC+ or lower, depending on the deal. In this [example indenture filed with the SEC](https://www.sec.gov/Archives/edgar/data/1889668/000119312523296697/d509361dex101.htm), the excess above the threshold is subject to a haircut in the numerator. If the adjusted ratio falls below its required level, the waterfall can divert cash from junior holders to repay senior notes.
 
 ## CLO and CDO: structural differences since 2008
 
@@ -55,24 +55,9 @@ The CLO, by contrast, is backed by loans to companies spread across dozens of se
 
 ## The real risks
 
-Dismissing the new-subprime legend does not mean the CLO is danger-free. Its risks are simply different. The first is the floating rate: borrowing companies pay more when rates rise, eroding their ability to repay at the worst moment. The second is the erosion of covenants: the cov-lite norm delays the recognition of default and lowers recovery. The third is the most insidious, and it blurs the very reading of risk.
+Rising rates make floating-rate loans more expensive to service. Lighter covenants can also delay intervention by lenders. [Liability management exercises](/en/glossary/lme/), or LMEs, add a measurement problem. A borrower may offer an exchange to some creditors or change the priority of collateral claims. Some transactions already qualify as defaults under agency criteria even if coupons are still being paid. [S&P Global Ratings](https://www.spglobal.com/content/dam/spglobal/corporate/en/images/general/special-editorial/buying-time-post-default-with-private-credit.pdf#page=8) distinguishes missed payments from distressed exchanges.
 
-<figure class="guide-figure">
-  <div class="gf-title">Default no longer tells the whole story</div>
-  <div class="gf-unit">Why the traditional default rate understates credit stress, 2025-2026.</div>
-  <dl class="gf-roster">
-    <div><dt>Payment default rate</dt><dd><b>~1.2%</b> <span class="gf-detail">the reassuring figure (end-2025)</span></dd></div>
-    <div><dt>Share of restructurings (LMEs)</dt><dd><b>~2/3</b> <span class="gf-detail">of default activity by issuer</span></dd></div>
-    <div><dt>Recovery (cov-lite)</dt><dd><b>falling</b> <span class="gf-detail">less protection, less recovered</span></dd></div>
-    <div><dt>CCC loan cap</dt><dd><b>~7.5%</b> <span class="gf-detail">beyond it, protections trigger</span></dd></div>
-  </dl>
-  <div class="gf-notes">
-    <p>Sources: S&amp;P Global Ratings, Moody&#x27;s, PineBridge.</p>
-  </div>
-  <figcaption>The reported default rate, around <strong>1.2%</strong>, looks benign. But <strong>negotiated restructurings</strong> (LMEs), which push default back without avoiding it, now make up two-thirds of distress activity. The reassuring figure masks real stress. Sources: S&P Global, Moody's.</figcaption>
-</figure>
-
-This third risk is that of [negotiated restructurings](/en/glossary/lme/), or LMEs, for liability management exercises. Rather than defaulting openly, a struggling company swaps its debt, extends its maturities or grants collateral to some creditors at the expense of others. The traditional default rate thus stays deceptively low, around 1.2% at end-2025, while these manoeuvres now make up the bulk of distress activity. In other words, the most-watched statistic understates the real stress in leveraged credit. A CLO can show few defaults while holding loans in silent restructuring.
+**Example with 100 borrowers.** Over twelve months, one borrower misses a payment and two others each complete an exchange classified as a default. The payment default rate is **1 ÷ 100 = 1%**. The rate including the exchanges is **(1 + 2) ÷ 100 = 3%**. The three issuers are distinct and the denominator stays the same. For an actual portfolio, check the denominator, treatment of exchanges, and whether the rate counts borrowers or weights them by balances.
 
 ## The rivalry with private credit
 

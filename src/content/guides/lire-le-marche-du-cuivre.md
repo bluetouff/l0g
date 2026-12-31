@@ -1,9 +1,9 @@
 ---
 title: "Lire le marché du cuivre : Dr. Copper, LME, tarifs et bilan de l’offre"
-description: "Guide de référence sur le marché du cuivre : pourquoi on l'appelle Dr. Copper, où se forme son prix entre Londres, New York et Shanghai, le grand écart COMEX-LME provoqué par le tarif américain, l'offre minière concentrée et le signal des frais de fonderie (TC/RC), la demande tirée par l'électrification, et le déficit attendu en 2026. Avec un métal autour de 13 000 dollars la tonne comme fil conducteur."
+description: "Lire les prix au LME, au COMEX et à Shanghai, les droits américains sur le cuivre raffiné, les frais de fonderie et les révisions du bilan mondial de l’ICSG."
 summary: "Le cours du cuivre reflète le cycle industriel, l’offre des mines, le raffinage et les déplacements de métal entre places. Suivez les écarts entre le LME, le COMEX et Shanghai, les frais facturés par les fondeurs et les révisions du bilan mondial de cuivre raffiné."
 pubDate: 2026-07-11T16:00:00+02:00
-updatedDate: 2026-12-31T16:24:00+01:00
+updatedDate: 2026-12-31
 tags: ["cuivre", "matières premières", "macro", "marchés"]
 category: marches
 draft: false
@@ -36,32 +36,18 @@ Le prix mondial du cuivre se fixe d'abord au [London Metal Exchange](/glossaire/
 
 Ce bel équilibre à trois prix a volé en éclats en 2025. La raison n'est pas géologique, elle est douanière, et elle mérite qu'on s'y arrête, car elle illustre comment une décision politique peut fracturer un marché mondial.
 
-## Le grand écart de 2026 : le tarif qui coupe le prix en deux
+<span id="le-grand-écart-de-2026--le-tarif-qui-coupe-le-prix-en-deux"></span>
 
-En 2025, Washington a invoqué la [Section 232](/glossaire/section-232/) de sa loi commerciale, celle qui autorise des tarifs sur les importations jugées menaçantes pour la sécurité nationale, pour viser le cuivre. L'annonce d'un tarif à venir a déclenché une ruée : les négociants ont précipité des cargaisons vers les États-Unis avant l'entrée en vigueur, gonflant les stocks du COMEX à un record d'environ 650 000 tonnes, et faisant bondir le prix new-yorkais bien au-dessus du prix londonien.
+## Droits sur le cuivre raffiné et écart COMEX-LME
 
-<figure class="guide-figure">
-  <div class="gf-title">Le grand écart COMEX-LME</div>
-  <div class="gf-unit">Le tarif américain (Section 232) écarte le prix new-yorkais du prix mondial.</div>
-  <ul class="gf-bars">
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>LME Londres (prix mondial), courbe à plat</span><b>~13 300 $/t</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:91.72%;--gf-fill:var(--color-signal)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>COMEX New York, tiré par le tarif (vers 2027)</span><b>~14 500 $/t</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-amber)"></span></span>
-    </li>
-  </ul>
-  <div class="gf-notes">
-    <p>Stocks COMEX à un record (~650 kt), gonflés par l&#x27;anticipation.</p>
-    <p>Tarif sur le cuivre raffiné : 15 % en 2027, puis 30 % en 2028.</p>
-    <p>Sources : COMEX, LME, Goldman Sachs Research, ING. Ordres de grandeur 2026-2027.</p>
-  </div>
-  <figcaption>Le prix new-yorkais s'est détaché du prix mondial : la prime reflète le tarif à venir, <strong>15 % en 2027 puis 30 % en 2028</strong>. Goldman estime qu'un tarif de 25 % ou plus élargit l'écart COMEX-LME de <strong>0,30 à 0,80 dollar la livre</strong>. Sources : Goldman Sachs, ING.</figcaption>
-</figure>
+La [proclamation de juillet 2025](https://www.whitehouse.gov/presidential-actions/2025/07/adjusting-imports-of-copper-into-the-united-states/), prise au titre de la [Section 232](/glossaire/section-232/), a instauré un droit de **50 %** sur certains produits semi-finis et dérivés à forte teneur en cuivre. Pour le raffiné, elle prévoyait un examen. La [proclamation du 30 décembre 2026](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/) fixe ensuite un droit de **15 % au 1ᵉʳ janvier 2027**, puis de **30 % au 1ᵉʳ janvier 2028** pour les importations de cuivre raffiné visées. Le périmètre et les exceptions se lisent dans le texte et son [annexe tarifaire](https://www.whitehouse.gov/wp-content/uploads/2026/12/2026Copper232.prc_.ANNEX_.pdf).
 
-Ce grand écart est riche d'enseignements. Il rappelle que le cuivre n'est pas un prix unique mais une famille de prix, et qu'un choc réglementaire peut les désaligner durablement. Il montre aussi comment un tarif, avant même d'exister pleinement, déforme les flux physiques : on stocke aux États-Unis ce qui manque ailleurs, créant une pénurie apparente à Londres et une abondance à New York. Pour l'arbitragiste, l'écart est une opportunité ; pour l'industriel américain, c'est un surcoût. Lire le cuivre en 2026, c'est d'abord se demander de quel prix on parle.
+| Hypothèse sur une tonne de cuivre visée | Droit en dollars | Valeur avec le droit |
+| --- | ---: | ---: |
+| Valeur en douane de 10 000 $, taux de 15 % | 1 500 $ | 11 500 $ |
+| Valeur en douane de 10 000 $, taux de 30 % | 3 000 $ | 13 000 $ |
+
+Dans cet exemple, on applique le droit à la même valeur en douane, avant le fret et les autres frais retenus pour comparer les deux débouchés. Le résultat chiffre le prélèvement hypothétique. Pour mesurer un écart COMEX-LME, il faut relever les deux contrats au même moment, retenir des échéances comparables, convertir la cotation du COMEX en dollars par tonne métrique, puis tenir compte des conditions de livraison. L’écart coté dépend aussi des stocks livrables et du coût de déplacer le métal.
 
 ## L'offre : mines concentrées, délais longs, minerai qui s'appauvrit
 
@@ -113,7 +99,7 @@ Une dernière précaution s'impose sur le fameux signal Dr. Copper. Le cuivre re
 
 - [International Copper Study Group (ICSG)](https://icsg.org/) : données mondiales de production, consommation et équilibre du marché du cuivre.
 - [London Metal Exchange, prix et stocks du cuivre](https://www.lme.com/en/metals/non-ferrous/lme-copper) : référence mondiale du prix et des entrepôts.
-- Goldman Sachs Research et ING, analyses de l'impact du tarif américain (Section 232) sur l'écart COMEX-LME, 2026.
+- [Maison-Blanche, proclamation du 30 décembre 2026 sur les importations de cuivre](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/).
 - [ICSG, prévision d’avril 2026](https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/) et [prévision d’octobre 2026](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/). Estimations successives du bilan mondial de cuivre raffiné.
 - l0g, [Cuivre : le shortage qui arrive par Ormuz et El Niño](/posts/cuivre-shortage-ormuz-el-nino-2026/).
 - Guides liés : [Lire le marché de l'or](/guides/lire-le-marche-de-l-or/), [Lire le marché de l'uranium](/guides/lire-le-marche-de-l-uranium/) et [Lire le marché pétrolier](/guides/lire-le-marche-petrolier/).

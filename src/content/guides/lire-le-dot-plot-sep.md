@@ -3,7 +3,7 @@ title: "Lire le dot plot et le SEP : les projections de la Fed, mode d'emploi"
 description: "Guide de référence sur le dot plot et le Summary of Economic Projections de la Fed : ce que le nuage de points montre vraiment, pourquoi ce n'est ni un plan ni une prévision mais une médiane d'avis individuels sur la politique appropriée, comment lire la tendance centrale, le taux neutre et l'écart avec le marché. Avec le SEP de juin 2026, premier sous Warsh, où la médiane 2026 a basculé d'une baisse à une hausse."
 summary: "Le dot plot est le nuage de points du Summary of Economic Projections de la Fed, publié quatre fois par an : chaque participant du FOMC y situe le taux directeur qu'il juge approprié pour chaque fin d'année et à long terme. Ce n'est ni un plan ni une promesse, mais une médiane d'avis individuels et anonymes, conditionnels à la prévision de chacun, qui change fortement d'un trimestre à l'autre."
 pubDate: 2026-06-30T12:30:00+02:00
-updatedDate: 2026-06-30T12:30:00+02:00
+updatedDate: 2026-12-31
 tags: ["macro", "banques centrales", "Fed"]
 category: fed
 draft: false
@@ -23,9 +23,9 @@ La Fed publie trois lectures de chaque variable. La médiane, le point du milieu
 
 ## Le SEP de juin 2026 : une bascule en un trimestre
 
-Le 17 juin 2026, la Fed a maintenu son taux directeur dans la fourchette de **3,50 %** à **3,75 %**, par un vote unanime, inchangé depuis la dernière baisse de décembre 2025. C'était la première réunion présidée par Kevin Warsh, investi le 22 mai. Fait notable, Warsh n'a pas soumis de point : le dot plot de juin reflète dix-huit des dix-neuf participants, le nouveau président étant un critique assumé de l'outil, au point d'avoir lancé une task force chargée d'en réviser le principe.
+Le 17 juin 2026, la Fed a [maintenu sa fourchette cible à **3,50–3,75 %**](https://www.federalreserve.gov/newsevents/pressreleases/monetary20260617a.htm). Le milieu de la fourchette, **3,625 %**, sert de repère pour classer les points du graphique.
 
-Le contenu, lui, a surpris. La médiane du taux directeur de fin 2026 est ressortie à **3,8 %**, contre **3,4 %** en mars. En un trimestre, le message s'est inversé : là où la médiane de mars impliquait encore une baisse d'ici la fin d'année, celle de juin implique désormais une hausse par rapport au taux actuel. Sur les dix-huit points de 2026, un seul anticipait une baisse, huit le statu quo, et neuf au moins une hausse. La cause est claire dans les autres variables : la projection d'inflation PCE pour 2026 a bondi de **2,7 %** à **3,6 %** en médiane, et l'inflation sous-jacente de **2,7 %** à **3,3 %**, pendant que la croissance était abaissée de **2,4 %** à **2,2 %** et le chômage à **4,3 %**. Dix-sept des dix-huit participants jugeaient les risques sur l'inflation orientés à la hausse.
+La médiane du taux de fin 2026 passe de **3,4 % en mars** à **3,8 % en juin**. La [figure 2 du SEP](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260617.htm) recense 18 points à cette échéance. Un se situe à 3,375 %, huit à 3,625 %, trois à 3,875 %, cinq à 4,125 % et un à 4,375 %. Les 9ᵉ et 10ᵉ points valent 3,625 % et 3,875 %. Leur moyenne donne **3,75 %**, arrondi à **3,8 %** dans le tableau de la Fed. La nouvelle médiane se situe ainsi au-dessus du milieu de la fourchette de juin.
 
 <figure class="guide-figure">
   <div class="gf-title">Le dot plot de juin 2026, fin d&#x27;année 2026</div>
@@ -45,9 +45,9 @@ Le contenu, lui, a surpris. La médiane du taux directeur de fin 2026 est ressor
     </li>
   </ul>
   <div class="gf-notes">
-    <p>Taux de référence en juin : 3,625 %. Projections de fin 2026 à 3,375 % (1), 3,625 % (8), 3,875 % (4) et 4,125 % (5). Médiane 3,8 %.</p>
+    <p>Taux de référence en juin : 3,625 %. Projections de fin 2026 à 3,375 % (1), 3,625 % (8), 3,875 % (3), 4,125 % (5) et 4,375 % (1). Médiane 3,8 %.</p>
     <p>En mars, la médiane 2026 était à 3,4 %, soit une baisse implicite.</p>
-    <p>Sources : Fed, SEP du 17 juin 2026 ; répartition d&#x27;après CNBC.</p>
+    <p>Source · Réserve fédérale, SEP du 17 juin 2026, figure 2.</p>
   </div>
   <figcaption>Pour fin 2026, un seul participant voyait une baisse, huit le maintien, et neuf au moins une hausse, portant la médiane à <strong>3,8 %</strong> contre <strong>3,4 %</strong> en mars. Le taux directeur était alors maintenu à <strong>3,50 %-3,75 %</strong>. Warsh n'a pas soumis de point. Sources : Réserve fédérale, SEP du 17 juin 2026 ; répartition rapportée par CNBC.</figcaption>
 </figure>
@@ -71,9 +71,11 @@ Le contenu, lui, a surpris. La médiane du taux directeur de fin 2026 est ressor
   <figcaption>Entre mars et juin 2026, la Fed a relevé sa projection d'inflation PCE 2026 de <strong>2,7 %</strong> à <strong>3,6 %</strong> (sous-jacente : <strong>2,7 %</strong> à <strong>3,3 %</strong>), abaissé la croissance à <strong>2,2 %</strong> et le chômage à <strong>4,3 %</strong>, et remonté la médiane du taux de <strong>3,4 %</strong> à <strong>3,8 %</strong>. Un profil d'inflation plus collante qui justifie le virage du dot plot. Source : Réserve fédérale, SEP de mars et juin 2026.</figcaption>
 </figure>
 
+Par rapport au [SEP de mars](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260318.htm), la médiane de l’inflation PCE 2026 passe de **2,7 % à 3,6 %**, celle du PCE sous-jacent de **2,7 % à 3,3 %**, et celle de la croissance de **2,4 % à 2,2 %**. Ces révisions donnent le contexte économique. Les projections sont individuelles et le tableau public ne permet pas de relier le point de taux d’une personne à son propre scénario d’inflation.
+
 ## Lire la trajectoire, le taux neutre et l'écart avec le marché
 
-Au-delà de l'année en cours, le dot plot dessine une trajectoire. En juin 2026, la médiane culmine à **3,8 %** fin 2026, puis redescend à **3,6 %** fin 2027 et **3,4 %** fin 2028 : le comité voit un resserrement de court terme partiellement défait ensuite. Le point le plus à droite, la projection de long terme, mérite une attention particulière. Il représente le niveau vers lequel chaque variable convergerait sous une politique appropriée et en l'absence de nouveaux chocs. Pour le taux directeur, c'est l'estimation du taux neutre, le fameux r-étoile, ni accommodant ni restrictif. En juin 2026, il se situait autour de **3 %**, soit nettement en dessous du taux courant : la Fed se jugeait donc en territoire restrictif.
+Au-delà de l'année en cours, le dot plot dessine une trajectoire. En juin 2026, la médiane culmine à **3,8 %** fin 2026, puis redescend à **3,6 %** fin 2027 et **3,4 %** fin 2028 : ces trois médianes dessinent un profil de resserrement suivi d’un repli. Le point le plus à droite, la projection de long terme, mérite une attention particulière. Il représente le niveau vers lequel chaque variable convergerait sous une politique appropriée et en l'absence de nouveaux chocs. Pour le taux directeur, c'est l'estimation du taux neutre, le fameux r-étoile, ni accommodant ni restrictif. En juin 2026, il se situait autour de **3 %**, soit nettement en dessous du taux courant : l’écart donne un repère pour apprécier le degré de restriction de la politique monétaire.
 
 Le réflexe le plus utile n'est pas de lire la médiane seule, mais de la confronter au marché. Les contrats à terme sur fed funds, résumés par des outils comme la jauge FedWatch, donnent la trajectoire que le marché price réellement. Avant la réunion de juin, ce marché n'attendait aucune baisse en 2026 et anticipait plutôt une hausse d'ici la fin d'année. La médiane des points a convergé vers cette lecture. Quand dots et marché s'alignent, le signal se renforce ; quand ils divergent, l'un des deux se trompe, et c'est cet écart qu'il faut surveiller. Le positionnement des grands intervenants sur les futures de taux, lisible dans le [rapport COT de la CFTC](/guides/lire-cot-cftc/), complète utilement cette lecture.
 

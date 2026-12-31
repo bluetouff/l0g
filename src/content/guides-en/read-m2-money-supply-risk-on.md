@@ -4,9 +4,9 @@ seoTitle: "US M2 money supply: deposits, liquidity and risk assets | l0g"
 description: "Read the Fed’s M2 definition, distinguish deposits from bank reserves, and assess the limits of links between money supply, equities and crypto."
 summary: "M2 is the Fed's broad money aggregate: liquid money and near-money held by the nonbank public. It is often used as a liquidity barometer for risk assets, but it is a stock, not a flow. It is useful as a directional signal only when read with velocity, composition and the broader macro regime."
 pubDate: 2026-06-29T15:30:00+02:00
-updatedDate: 2026-10-15T18:26:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "m2-masse-monetaire-risk-on"
-sourceUpdatedDate: 2026-06-29T15:30:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["macro", "central banks", "crypto", "liquidity"]
 category: macro
 draft: false
@@ -39,7 +39,7 @@ The crucial point: M2 is a **stock**, not a flow of money into equities or crypt
 
 Use the [Fed’s H.6 release](https://www.federalreserve.gov/releases/h6/current/default.htm) or [FRED’s M2SL series](https://fred.stlouisfed.org/series/M2SL), recording the observation month, units, seasonal adjustment and retrieval date. Historical data can be revised. A level from an old article is not a current reading.
 
-For a year-over-year change, compare the same monthly series with its value twelve months earlier. The calculation is `(current / year-earlier - 1) × 100`. Keep the level and growth rate together: slower growth can coexist with a rising stock. The [June 23, 2026 release](https://www.federalreserve.gov/releases/h6/20260623/) is an archived example of the release format, not the latest observation.
+For a year-over-year change, compare the same monthly series twelve months apart. In the [M2SL data](https://fred.stlouisfed.org/series/M2SL) retrieved on December 31, 2026, seasonally adjusted M2 was **$21,808.8 billion in May 2025** and **$22,980.7 billion in May 2026**. The calculation is (22,980.7 ÷ 21,808.8 − 1) × 100 = **5.37%**. The [June 2026 release](https://www.federalreserve.gov/releases/h6/20260623/) shows the archived release format. Revisions can change the underlying observations.
 
 <figure class="guide-figure">
   <div class="gf-title">Measuring annual M2 growth</div>
