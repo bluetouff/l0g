@@ -1,10 +1,10 @@
 {
-  "serverVersion": "1.24.15",
+  "serverVersion": "1.25.0",
   "protocolVersion": "2025-11-25",
   "primaryTool": "get_risk_state",
   "recommendedSurface": "/api/mcp/compact",
   "researchSurface": "/api/mcp",
-  "toolsetHash": "ad0d1a8c7fb92372053495531e1da16d8279b91e5445ebee0163183c3533ed83",
+  "toolsetHash": "ab62128fc6e20fd55b15eaef4f0770bbf0b41365b8cf01b3a40486822144c5f2",
   "tools": [
     {
       "name": "build_research_pack",
@@ -33,9 +33,9 @@
     {
       "name": "get_article",
       "semanticVersion": "1.0.0",
-      "descriptionHash": "f59fbd0fa6355bf4e785b6577ca31b26441b29f6a6ce94ce215ddf5121e830b4",
-      "inputSchemaHash": "258917a619bf7c709cef075f24e5eb4c679fe2270fddb8f5d22181b233bbd783",
-      "outputSchemaHash": "f50f8cee47de07f16f59fdbabfc9ffcccf509c55b80b82195487edc41183ce4f",
+      "descriptionHash": "52bb6485c1362942f47e65a920c433b1126d58ec3897f9ab4607b4ad194eb45a",
+      "inputSchemaHash": "ae1285cfc95a9b989870905a2ef3fa07ee87b53bda41b76a0d16fb0391aa7a22",
+      "outputSchemaHash": "4a9b55435fd178ff67e763183f354cf19f39e292f4a2e4c071eab2960ca0ce3f",
       "changeType": "non-breaking"
     },
     {
@@ -73,9 +73,9 @@
     {
       "name": "get_document",
       "semanticVersion": "1.0.0",
-      "descriptionHash": "edfe264ab124f396da2aca3d0cfdf067a94d0318b5867f68fc671b2e88897fe2",
-      "inputSchemaHash": "258917a619bf7c709cef075f24e5eb4c679fe2270fddb8f5d22181b233bbd783",
-      "outputSchemaHash": "f50f8cee47de07f16f59fdbabfc9ffcccf509c55b80b82195487edc41183ce4f",
+      "descriptionHash": "716c2b9416b123c7d03edac421d5f40051bbd0aae689d89ec370589603840ad1",
+      "inputSchemaHash": "ae1285cfc95a9b989870905a2ef3fa07ee87b53bda41b76a0d16fb0391aa7a22",
+      "outputSchemaHash": "4a9b55435fd178ff67e763183f354cf19f39e292f4a2e4c071eab2960ca0ce3f",
       "changeType": "initial"
     },
     {
@@ -193,17 +193,17 @@
     {
       "name": "search_content",
       "semanticVersion": "1.0.0",
-      "descriptionHash": "da0416344bed0823827882e52c3fe93b6fff4bfa19a1d664e6569b7c708820d4",
-      "inputSchemaHash": "ab4000770ddf7e78e92283d789e9cedaa8180bdf8b75b916b19e676a301db37a",
-      "outputSchemaHash": "3140ea1f113e1fa826615cf8127c68ab4bac58dacac296c978229a01d6b74b91",
+      "descriptionHash": "8ff734bb8da986fc6f05bbdac1feb9303004049eb194b937ac07c9e7d9f70e16",
+      "inputSchemaHash": "6b02510b4a0c6276a7fe623aafbaf0b242e4bdbd8a0da22a17da195de9ab6a35",
+      "outputSchemaHash": "5c0c532b72cb513147ecd4a907f48fdc70ac279856fa2362c0ba62dbb77149d7",
       "changeType": "non-breaking"
     },
     {
       "name": "search_l0g",
       "semanticVersion": "1.0.0",
-      "descriptionHash": "29af9d11dd62baba765d574d698ceab879e5476e37337bbb41cccc766957a7f2",
-      "inputSchemaHash": "ab4000770ddf7e78e92283d789e9cedaa8180bdf8b75b916b19e676a301db37a",
-      "outputSchemaHash": "3140ea1f113e1fa826615cf8127c68ab4bac58dacac296c978229a01d6b74b91",
+      "descriptionHash": "f2bb8fc16f0c6b4d5ca792370e6b209e8e6936e07b16c8af2d2028bec740a8b6",
+      "inputSchemaHash": "6b02510b4a0c6276a7fe623aafbaf0b242e4bdbd8a0da22a17da195de9ab6a35",
+      "outputSchemaHash": "5c0c532b72cb513147ecd4a907f48fdc70ac279856fa2362c0ba62dbb77149d7",
       "changeType": "initial"
     },
     {
@@ -218,7 +218,7 @@
   "surfaces": {
     "full": {
       "path": "/api/mcp",
-      "toolsetHash": "308089d28b7cd33969dc516ad684613558bbb7e82ca20623420210fc67dc22da",
+      "toolsetHash": "0ac91c12b75297a999b6b36b38ed2e81180527f1ffcf9fde89fc0b991abb1fd3",
       "tools": [
         "build_research_pack",
         "get_agent_manifest",
@@ -243,11 +243,11 @@
         "verify_artifact"
       ],
       "toolCount": 21,
-      "toolsListBytes": 51288
+      "toolsListBytes": 52823
     },
     "compact": {
       "path": "/api/mcp/compact",
-      "toolsetHash": "9c5bd74d6462b2ee673379666d73c6dd96103b03c5189c0033ed846628be6cba",
+      "toolsetHash": "71da86b79f057b4adbdc4dbfc0bbaa554558bc25c508c4f02621fb666a9cc34a",
       "tools": [
         "build_research_pack",
         "discover_l0g",
@@ -257,7 +257,7 @@
         "search_l0g"
       ],
       "toolCount": 6,
-      "toolsListBytes": 12373
+      "toolsListBytes": 13957
     }
   }
 }

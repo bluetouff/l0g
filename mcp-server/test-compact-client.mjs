@@ -31,14 +31,34 @@ try {
   if (!search.structuredContent?.results?.length) throw new Error('search_l0g sans résultat');
   if (!(search.content || []).some((item) => item.type === 'resource_link')) throw new Error('search_l0g sans lien canonique natif');
 
+  if (discovery.structuredContent.reading?.linksAvailable) {
+    const definitions = await call('search_l0g', { query: 'H.8', language: 'en', type: 'glossary', limit: 3 });
+    const term = definitions.structuredContent?.results?.find(item => item.canonicalId === 'glossary:h-8');
+    if (!term?.alternateUrl) throw new Error('H.8 sans traduction');
+    const entry = await call('get_document', { slug: term.url, limit: 1000 });
+    const guide = entry.structuredContent?.connections?.find(item => item.type === 'guide' && item.language === 'en');
+    if (!guide || !entry.structuredContent.text) throw new Error('H.8 sans guide ou définition');
+    const next = await call('get_document', { slug: guide.url, limit: 1000 });
+    if (!next.structuredContent?.text || next.structuredContent.type !== 'guide') throw new Error('Guide H.8 illisible');
+    const french = await call('get_document', { slug: term.alternateUrl, limit: 1000 });
+    if (!french.structuredContent?.text || french.structuredContent.language !== 'fr'
+      || french.structuredContent.canonicalId !== term.canonicalId) throw new Error('Fiche française H.8 introuvable');
+  }
+
   const document = await call('get_document', { slug: 'economie-des-intentions', language: 'fr', limit: 1000 });
   if (!document.structuredContent?.text || typeof document.structuredContent?.truncated !== 'boolean') throw new Error('get_document sans texte ou troncature explicite');
 
   const evidence = await call('get_evidence', { articleSlug: 'economie-des-intentions', mode: 'claims', limit: 3 });
   if (!evidence.structuredContent?.claims?.length) throw new Error(`get_evidence sans claim: ${JSON.stringify(evidence.structuredContent)}`);
+  if (!document.structuredContent.claimIds?.includes(evidence.structuredContent.claims[0].id)) {
+    throw new Error('Lien entre texte et preuve absent');
+  }
 
   const pack = await call('build_research_pack', { query: 'stablecoins Treasuries', language: 'en', limit: 2 });
   if (!pack.structuredContent?.documents?.length || !Array.isArray(pack.structuredContent?.citationUrls)) throw new Error('build_research_pack compact incomplet');
+  if (pack.structuredContent.claimEvidence.some(item => item.evidenceTool.name !== 'get_evidence')) {
+    throw new Error('Le paquet renvoie vers un outil absent de la surface compacte');
+  }
 
   const risk = await call('get_risk_state', { mode: 'current' });
   if (!risk.structuredContent?.indices || risk.structuredContent?.mode !== 'current' || risk.structuredContent?.primary !== true) {

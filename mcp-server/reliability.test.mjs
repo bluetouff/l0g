@@ -6,8 +6,22 @@ import { join } from 'node:path';
 import { tmpdir } from 'node:os';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { buildServer, withLiveRisk } from './server.mjs';
+import { Readable } from 'node:stream';
+import { buildServer, readMcpBody, withLiveRisk } from './server.mjs';
+import { readBlackBox, readFrames, readSearchIndex, readSignalHistory } from './surface-reader.mjs';
 import { classifyMcpFailure } from './usage-telemetry.mjs';
+
+test('body limits count bytes across chunks, preserve UTF-8 and leave room for an HTTP error', async () => {
+  const text = JSON.stringify({ value: 'é'.repeat(1200) });
+  const bytes = Buffer.from(text);
+  const parts = [bytes.subarray(0, 11), bytes.subarray(11, 1500), bytes.subarray(1500)];
+  assert.equal(await readMcpBody(Readable.from(parts), bytes.length), text);
+  const stream = Readable.from(parts);
+  assert.equal(await readMcpBody(stream, bytes.length - 1), null);
+  assert.equal(stream.destroyed, false);
+  stream.destroy();
+  await assert.rejects(readMcpBody(Readable.from([Buffer.from([0xc3])]), 1), TypeError);
+});
 
 async function withClient(t, surface = 'compact', overrides = {}) {
   const dataDir = await mkdtemp(join(tmpdir(), 'l0g-mcp-reliability-'));
@@ -32,6 +46,123 @@ async function withClient(t, surface = 'compact', overrides = {}) {
   t.after(async () => { await client.close(); await server.close(); await rm(dataDir, { recursive: true, force: true }); });
   return { client, record, text, dataDir };
 }
+
+for (const surface of ['compact', 'full']) {
+  test(surface + ': follow search results, translations, forward and reverse links without attributing evidence', async t => {
+    const term = { type: 'glossary', slug: 'duration', canonicalId: 'glossary:duration', language: 'fr',
+      url: 'https://l0g.fr/glossaire/duration/', title: 'Duration', description: 'Durée', text: 'obligations' };
+    const analysis = { type: 'article', slug: 'duration', canonicalId: 'article:duration', language: 'en',
+      url: 'https://l0g.fr/en/analysis/duration/', title: 'Bond duration', description: 'Sensitivity', text: 'Bond duration' };
+    const pages = [
+      { path: '/glossaire/duration/', alternate: '/en/glossary/duration/', links: [] },
+      { path: '/en/glossary/duration/', alternate: '/glossaire/duration/', title: 'Duration', description: 'Bond sensitivity',
+        links: ['/en/tools/duration/', '/en/tools/duration/', '/en/tools/absent/', '/en/glossary/duration/'] },
+      { path: '/en/tools/duration/', title: 'Duration calculator', description: 'Illustration', links: [] },
+      { path: '/en/analysis/duration/', links: ['/en/glossary/duration/'] },
+      { path: '/private/duration/', title: 'Hidden', description: 'Hidden', links: [] },
+    ];
+    const { client, dataDir } = await withClient(t, surface, {
+      catalog: { articles: [analysis] },
+      searchIndex: { documents: [term, analysis], navigation: { version: 1, pages } },
+      claims: { claims: [{ articleSlug: 'duration', references: [{ label: 'Article only', href: 'https://example.org/' }] }] },
+    });
+    for (const page of pages.slice(0, 4)) {
+      const dir = join(dataDir, page.path);
+      await mkdir(dir, { recursive: true });
+      await writeFile(join(dir, 'index.html'), '<main><article><h1>Duration</h1><p>Visible</p><script>hidden</script><nav>hidden</nav><div hidden>hidden</div></article></main>');
+    }
+    const search = args => client.callTool({ name: surface === 'compact' ? 'search_l0g' : 'search_content', arguments: args });
+    const read = args => client.callTool({ name: surface === 'compact' ? 'get_document' : 'get_article', arguments: args });
+    const result = await search({ query: 'duration', language: 'en', type: 'glossary', limit: 1 });
+    assert.equal(result.structuredContent.count, 1);
+    const [hit] = result.structuredContent.results;
+    assert.equal(hit.alternateUrl, term.url);
+    assert.equal(hit.slug, 'duration');
+    const page = await read({ slug: hit.url });
+    assert.equal(page.structuredContent.type, 'glossary');
+    assert.match(page.structuredContent.text, /Visible/);
+    assert.doesNotMatch(page.structuredContent.text, /hidden/);
+    assert.deepEqual(page.structuredContent.references, []);
+    const links = page.structuredContent.connections;
+    assert.deepEqual(links.map(item => item.relation), ['translation', 'linksTo', 'linkedFrom']);
+    assert.deepEqual(links.map(item => item.type), ['glossary', 'tool', 'article']);
+    for (const item of links) {
+      assert.ok(page.content.some(block => block.type === 'resource_link' && block.uri === item.url));
+      const next = await read({ slug: item.url, connectionLimit: 0 });
+      assert.notEqual(next.isError, true);
+      assert.equal(next.structuredContent.url, item.url);
+      assert.deepEqual(next.structuredContent.connections, []);
+    }
+    assert.equal((await read({ slug: 'duration', type: 'glossary', language: 'en', connectionLimit: 1 })).structuredContent.connections.length, 1);
+    for (const slug of ['https://example.org/en/glossary/duration/', '/private/duration/', '/en/tools/absent/']) {
+      assert.equal((await read({ slug })).structuredContent.errorCode, 'document_not_found');
+    }
+    assert.equal((await read({ slug: hit.url, language: 'fr' })).isError, true);
+    assert.equal((await read({ slug: hit.url, type: 'article' })).isError, true);
+    assert.equal((await read({ slug: hit.url, connectionLimit: 13 })).isError, true);
+    assert.equal((await search({ query: 'hidden' })).structuredContent.count, 0);
+  });
+}
+
+test('document reads stay inside the immutable public directory and errors omit local paths', async t => {
+  const { client, record, dataDir } = await withClient(t);
+  const target = join(dataDir, 'en/analysis/test-article/index.html');
+  await rename(target, join(dataDir, 'side-file'));
+  await symlink(join(dataDir, 'side-file'), target);
+  const result = await client.callTool({ name: 'get_document', arguments: { slug: record.url } });
+  assert.equal(result.isError, true);
+  assert.ok(!JSON.stringify(result).includes(dataDir));
+  assert.equal(result.structuredContent.text, undefined);
+});
+
+test('filter on actual publication dates before ranking and do not infer missing dates', async t => {
+  const documents = Array.from({ length: 14 }, (_, i) => ({
+    type: 'article', slug: 'page-' + i, url: 'https://l0g.fr/posts/page-' + i + '/', language: 'fr',
+    title: i === 13 ? 'Archives' : 'Obligations privées', description: 'Obligations privées', text: 'financement',
+    date: i === 10 ? null : i >= 11 ? '2026-01-01' : '2026-09-01',
+    updated: i === 11 ? '2026-10-01' : null,
+  }));
+  const { client } = await withClient(t, 'compact', { searchIndex: { documents } });
+  const result = await client.callTool({ name: 'build_research_pack', arguments: {
+    query: 'Les obligations privées', language: 'fr', asOf: '2026-03-01', limit: 2,
+  } });
+  assert.deepEqual(result.structuredContent.documents.map(doc => doc.slug), ['page-12', 'page-13']);
+  assert.ok(result.structuredContent.documents.every(doc => !doc.connections));
+});
+
+test('short acronyms require word boundaries and repeated words cannot inflate evidence coverage', async t => {
+  const documents = ['Capital social', 'IA et énergie'].map((title, i) => ({
+    type: 'guide', language: 'fr', slug: 'guide-' + i, title, url: 'https://l0g.fr/guides/guide-' + i + '/',
+  }));
+  const { client } = await withClient(t, 'compact', { searchIndex: { documents } });
+  const search = query => client.callTool({ name: 'search_l0g', arguments: { query, language: 'fr' } });
+  const { results } = (await search('IA')).structuredContent;
+  assert.deepEqual(results.map(item => item.slug), ['guide-1']);
+  assert.deepEqual((await search('ia IA')).structuredContent.results, results);
+  assert.equal((await search('énergie')).structuredContent.results[0].slug, 'guide-1');
+});
+
+test('a research pack does not silently drop a requested year or match it inside a larger number', async t => {
+  const documents = ['2024', '20250', '2025'].map((year, i) => ({
+    type: 'guide', language: 'fr', slug: 'guide-' + i, title: 'Inflation des prix ' + year,
+    url: 'https://l0g.fr/guides/guide-' + i + '/', canonicalId: 'guide:' + i,
+  }));
+  const { client } = await withClient(t, 'compact', { searchIndex: { documents } });
+  const pack = year => client.callTool({ name: 'build_research_pack', arguments: {
+    query: 'Inflation des prix ' + year, language: 'fr',
+  } });
+  assert.deepEqual((await pack('2025')).structuredContent.documents.map(doc => doc.slug), ['guide-2']);
+  assert.deepEqual((await pack('2023')).structuredContent.documents, []);
+});
+
+test('resource templates accept a slug with a pagination query', async t => {
+  const { client } = await withClient(t, 'full');
+  const page = await client.readResource({ uri: 'l0g://en/articles/test-article?section=sources&limit=1000' });
+  const data = JSON.parse(page.contents[0].text);
+  assert.equal(data.section, 'sources');
+  assert.equal(data.length, 1000);
+  assert.ok(data.nextCursor);
+});
 
 test('search caches remain bound to the release directory when a catalog object is reused', async t => {
   const catalog = { articles: [{ slug: 'test-article', language: 'fr', type: 'article', url: 'https://l0g.fr/posts/test-article/', title: 'Synthetic evidence' }], guides: [] };
@@ -397,39 +528,64 @@ test('one static release tracks atomic risk updates on compact, full and resourc
   assert.equal((await read()).risk.confluence, null);
 });
 
-test('compact risk state validates a full filing journal without recursive async allocation', async t => {
-  const snapshot = '2026-12-18T07:33:17Z';
-  const events = Array.from({ length: 100 }, (_, index) => ({
-    sequence: index + 507,
-    kind: 'filing_observed',
-    recorded_at: snapshot,
-    fund: { cik: '0000000001', label: 'Test fund' },
-    before: { filings: ['13F-HR'], holdings: 20, total: 13000, verified: true },
-    after: { filings: ['13F-HR/A'], holdings: 21, total: 13500, verified: true },
-    changed_fields: ['holdings', 'total'],
-  }));
-  const filingEvents = { status: 'ok', cursor: 606, events };
-  const { client } = await withClient(t, 'compact', {
-    risk: { snapshot, indices: { energie: energyFixture }, confluence: { filingEvents } },
+for (const surface of ['compact', 'full']) {
+  test(surface + ' risk output validates the filing journal without recursive async allocation', async t => {
+    const snapshot = '2026-12-18T07:33:17Z';
+    const events = Array.from({ length: 100 }, (_, index) => ({
+      sequence: index + 507,
+      kind: 'filing_observed',
+      recorded_at: snapshot,
+      fund: { cik: '0000000001', label: 'Test fund' },
+      before: { filings: ['13F-HR'], holdings: 20, total: 13000, verified: true },
+      after: { filings: ['13F-HR/A'], holdings: 21, total: 13500, verified: true },
+      changed_fields: ['holdings', 'total'],
+    }));
+    const filingEvents = { status: 'ok', cursor: 606, events };
+    const { client } = await withClient(t, surface, {
+      risk: { snapshot, indices: { energie: energyFixture }, confluence: { filingEvents } },
+    });
+    const call = () => client.callTool(surface === 'compact'
+      ? { name: 'get_risk_state', arguments: { mode: 'current' } }
+      : { name: 'get_signal_history', arguments: { key: 'debt', limit: 5 } });
+
+    let promises = 0;
+    const hook = createHook({ init: (_id, type) => { if (type === 'PROMISE') promises++; } });
+    hook.enable();
+    let result;
+    try {
+      result = await call();
+    } finally {
+      hook.disable();
+    }
+
+    assert.notEqual(result.isError, true);
+    const response = result.structuredContent.confluence;
+    assert.deepEqual((surface === 'compact' ? response : response.summary).filingEvents, filingEvents);
+    assert.ok(promises < 1_000, `risk output created ${promises} promises`);
+
+    events[0].after.total = NaN;
+    assert.equal((await call()).isError, true);
   });
-  const call = () => client.callTool({ name: 'get_risk_state', arguments: { mode: 'current' } });
+}
 
-  let promises = 0;
-  const hook = createHook({ init: (_id, type) => { if (type === 'PROMISE') promises++; } });
-  hook.enable();
-  let result;
-  try {
-    result = await call();
-  } finally {
-    hook.disable();
-  }
-
-  assert.notEqual(result.isError, true);
-  assert.deepEqual(result.structuredContent.confluence.filingEvents, filingEvents);
-  assert.ok(promises < 1_000, `risk output created ${promises} promises`);
-
-  events[0].after.total = NaN;
-  assert.equal((await call()).isError, true);
+test('large archive resources expose a bounded recent window and the full source without mutating the corpus', async t => {
+  const frames = Array.from({ length: 31 }, (_, i) => ({ date: '2026-07-' + String(31 - i).padStart(2, '0') }));
+  const observations = Array.from({ length: 501 }, (_, i) => ({ seriesDate: new Date(i * 86400000).toISOString() }));
+  const { client } = await withClient(t, 'full', { blackBox: { frames }, signalHistory: { observations } });
+  const read = async key => JSON.parse((await client.readResource({ uri: 'l0g://' + key })).contents[0].text);
+  const page = await read('black-box');
+  assert.equal(page.frames.length, 30);
+  assert.equal(page.total, 31);
+  assert.equal(page.truncated, true);
+  assert.equal(page.fullUrl, 'https://l0g.fr/api/v1/black-box.json');
+  assert.equal(page.frames[0].date, '2026-07-02');
+  assert.equal(frames[0].date, '2026-07-31');
+  const history = await read('signals/history');
+  assert.equal(history.returned, 500);
+  assert.equal(history.total, 501);
+  assert.equal(history.observations[0].seriesDate, observations[1].seriesDate);
+  const replay = await client.callTool({ name: 'get_black_box', arguments: { date: '2026-07-01' } });
+  assert.equal(replay.structuredContent.frame.date, '2026-07-01');
 });
 
 test('a stale, absent, malformed or linked aggregate never resurrects static values', async t => {
@@ -466,5 +622,81 @@ test('a recent aggregate cannot override a source deadline or missing observatio
     const { client } = await withClient(t, 'compact', await read());
     const result = await client.callTool({ name: 'get_risk_state', arguments: {} });
     assertWithheld(result.structuredContent.indices.energie);
+  }
+});
+
+test('indexed archive preserves exact prior-day replay, duplicate dates and bounded reads across UTF-8 chunks', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'l0g-mcp-frames-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'api/v1'), { recursive: true });
+  const path = join(root, 'api/v1/black-box.json');
+  const frames = Array.from({ length: 34 }, (_, i) => ({
+    date: i < 2 ? '2026-07-01' : '2026-07-03',
+    frameId: 'id-' + i, frameHash: 'hash-' + i,
+    signals: [{ text: 'été 🛶\n    },\n    {'.repeat(1500), index: i }],
+  }));
+  const payload = { version: '2', coverage: { frames: frames.length }, frames, policy: { text: 'vérité' } };
+  const publish = body => writeFile(path, JSON.stringify(body, null, 2) + '\n');
+  await publish(payload);
+  const index = await readBlackBox(root);
+  assert.deepEqual(index.frames[1], { date: frames[1].date, frameId: 'id-1', frameHash: 'hash-1' });
+  assert.deepEqual(index.policy, payload.policy);
+  assert.deepEqual(await readFrames(index.frames.slice(-30)), frames.slice(-30));
+  await assert.rejects(readFrames(index.frames), /limit/);
+  const { client } = await withClient(t, 'full', { blackBox: index });
+  const replay = async args => (await client.callTool({ name: 'get_black_box', arguments: args })).structuredContent;
+  assert.equal((await replay({ date: '2026-06-30' })).frame, null);
+  assert.deepEqual((await replay({ date: '2026-07-02' })).frame, frames[1]);
+  assert.deepEqual((await replay({ limitFrames: 2 })).frames, frames.slice(-2));
+  const resource = await client.readResource({ uri: 'l0g://black-box' });
+  assert.deepEqual(JSON.parse(resource.contents[0].text).frames, frames.slice(-30));
+  frames[0].signals[0].index = 7;
+  await publish(payload);
+  await assert.rejects(readFrames(index.frames.slice(0, 1)), /unavailable/);
+  await rename(path, path + '.old');
+  await symlink(path + '.old', path);
+  await assert.rejects(readBlackBox(root));
+  await assert.rejects(readFrames(index.frames.slice(-1)), /unavailable/);
+});
+
+test('indexed archive accepts an empty history and rejects truncated, oversized or inconsistent records', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'l0g-mcp-invalid-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'api/v1'), { recursive: true });
+  const path = join(root, 'api/v1/black-box.json');
+  await writeFile(path, '{"frames":[]}');
+  assert.deepEqual(await readBlackBox(root), { frames: [] });
+  const frame = { date: '2026-12-31', frameId: 'id', frameHash: 'hash' };
+  const valid = JSON.stringify({ frames: [frame] }, null, 2);
+  for (const raw of [
+    valid.slice(0, -6), valid.replace('2026-12-31', 'bad'),
+    valid.replace('"hash"', '"' + 'x'.repeat(1024 * 1024) + '"'),
+    JSON.stringify({ coverage: { frames: 2 }, frames: [frame] }, null, 2),
+  ]) {
+    await writeFile(path, raw);
+    await assert.rejects(readBlackBox(root));
+  }
+});
+
+test('chunked search and signal surfaces preserve multilingual rows, metadata, ordering and strict counts', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'l0g-mcp-surfaces-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'api/v1/signals'), { recursive: true });
+  for (const [file, field, key, read] of [
+    ['search-index', 'documents', 'counts', readSearchIndex],
+    ['signals/history', 'observations', 'coverage', readSignalHistory],
+  ]) {
+    const path = join(root, 'api/v1', file + '.json');
+    const rows = Array.from({ length: 60 }, (_, i) => ({
+      slug: 'article-' + i, text: 'Méthode 日本語\n    }'.repeat(750), nested: [{ number: i, status: null }],
+    }));
+    const surface = { [key]: { [field]: rows.length }, [field]: rows, notes: ['méta', 'test'] };
+    await writeFile(path, JSON.stringify(surface, null, 2));
+    assert.deepEqual(await read(root), surface);
+    surface[key][field]++;
+    await writeFile(path, JSON.stringify(surface, null, 2));
+    await assert.rejects(read(root), /Inconsistent/);
+    await writeFile(path, JSON.stringify({ [field]: [] }, null, 2));
+    assert.deepEqual((await read(root))[field], []);
   }
 });
