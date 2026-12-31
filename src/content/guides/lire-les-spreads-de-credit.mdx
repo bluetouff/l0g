@@ -1,16 +1,16 @@
 ---
 title: "Lire les spreads de crédit : OAS, échelle de qualité et signal de stress"
-description: "Guide de référence sur les spreads de crédit : ce que mesure l'écart de rendement entre une obligation d'entreprise et un Treasury, pourquoi l'OAS (option-adjusted spread) est la mesure de référence, l'échelle de qualité de l'investment grade au CCC, la décomposition d'un spread entre perte attendue, prime de risque et prime de liquidité, le rôle des CDS et des indices CDX, et la lecture du spread comme signal avancé de stress. Avec les niveaux de 2026, au plus serré depuis 2007, et le débat sur la complaisance du marché."
-summary: "Le spread de crédit est le prix du risque de prêter à une entreprise plutôt qu'à l'État : l'écart de rendement entre une obligation privée et un Treasury de même maturité. Sa mesure de référence est l'OAS (option-adjusted spread), publié par les indices ICE BofA. Le lire suppose de connaître l'échelle de qualité (de l'investment grade au CCC), de décomposer le spread entre perte attendue et primes, et de le suivre comme signal avancé : sa vitesse d'écartement dit le stress avant les défauts. En 2026, les spreads sont au plus serré depuis 2007."
+description: "Lire les spreads de crédit, comparer les OAS par catégorie et replacer les indices high yield et investment grade dans leur historique. Exemples chiffrés sur les séries ICE BofA."
+summary: "Le spread de crédit mesure le supplément de rendement d’une obligation par rapport à une référence. L’OAS ajuste cet écart pour les options incorporées. Le guide relie les primes de défaut et de liquidité aux écarts observés dans les séries ICE BofA, de l’investment grade au high yield."
 pubDate: 2026-07-08T08:00:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2026-12-31T19:30:37+01:00
 tags: ["macro", "crédit", "marchés", "méthodologie"]
 category: marches
 draft: false
 ---
 import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
-*Le spread de crédit est le prix, exprimé en points de base, du risque de prêter à une entreprise plutôt qu'à l'État. C'est l'un des rares indicateurs qui parle avant que les défauts n'arrivent : quand il s'écarte, le marché a déjà décidé que le risque montait. Ce guide reprend les spreads de bout en bout, de la définition de l'OAS à la lecture de l'échelle de qualité, jusqu'au signal de stress. L'année 2026, où les spreads touchent leurs plus bas depuis 2007, sert d'illustration et de mise en garde.*
+*Le spread de crédit mesure le supplément de rendement demandé sur une obligation d’entreprise par rapport à une référence. Les investisseurs le suivent pour évaluer la rémunération du risque de défaut et la liquidité du marché. Les séries ICE BofA permettent ici de comparer plusieurs dates en gardant le même indice.*
 
 <span id="quest-ce-quun-spread-de-crédit"></span>
 
@@ -75,7 +75,7 @@ Les séries ICE BofA, publiées par FRED, donnent l’[OAS du high yield améric
 | 2 janvier 2026 | 283 pb | 79 pb |
 | 30 juin 2026 | 275 pb | 76 pb |
 
-Les deux indices se sont resserrés sur ces dates. Pour comparer à une autre époque, il faut aussi regarder la composition des indices. [T. Rowe Price](https://www.troweprice.com/en/us/insights/are-structural-spread-changes-concealing-value-in-credit) relève que la répartition des notations et la durée des obligations ont évolué. Un écart historique d’OAS ne s’interprète donc pas directement comme une variation de la probabilité de défaut à portefeuille constant.
+Les deux indices se sont resserrés sur ces dates. Pour situer les **275 pb du 30 juin 2026**, la [même série high yield](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) donnait **259 pb le 22 janvier 2025**. Pour comparer à une autre époque, il faut aussi regarder la composition des indices. [T. Rowe Price](https://www.troweprice.com/en/us/insights/are-structural-spread-changes-concealing-value-in-credit) relève que la répartition des notations et la durée des obligations ont évolué. Une variation d’OAS reflète donc aussi des changements de composition.
 
 ## Le miroir du crédit privé
 

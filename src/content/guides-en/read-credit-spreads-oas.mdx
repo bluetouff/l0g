@@ -1,19 +1,19 @@
 ---
 title: "How to Read Credit Spreads: OAS, Quality Scale and Stress Signal"
 seoTitle: "How to read credit spreads and OAS | l0g"
-description: "A reference guide to credit spreads: what the yield gap between a corporate bond and a Treasury measures, why OAS is the reference measure, the quality ladder from investment grade to CCC, how to decompose a spread into expected loss, risk premium and liquidity premium, the role of CDS and CDX indexes, and how to read spreads as a forward stress signal. With 2026 levels near the tightest since 2007 and the market-complacency debate."
+description: "Read credit spreads, compare option-adjusted spreads by credit quality, and put high-yield and investment-grade index readings in historical context using ICE BofA data."
 summary: "A credit spread is the price of lending to a company rather than the government: the yield gap between a corporate bond and a Treasury of comparable maturity. The reference measure is OAS, published through ICE BofA indexes. Reading it means knowing the quality scale, the spread decomposition and its role as an early stress signal."
 pubDate: 2026-07-08T18:00:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2026-12-31T19:28:04+01:00
 sourceGuide: "lire-les-spreads-de-credit"
-sourceUpdatedDate: 2026-12-31
+sourceUpdatedDate: 2026-12-31T19:28:04+01:00
 tags: ["macro", "credit", "markets", "methodology"]
 category: marches
 draft: false
 ---
 import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
-*A credit spread is the price, in basis points, of lending to a company rather than the state. It is one of the rare indicators that speaks before defaults arrive: when it widens, the market has already decided risk is rising. This guide covers spreads end to end, from the definition of OAS to the credit-quality scale and the stress signal. The year 2026, with spreads at their tightest since 2007, serves as both illustration and warning.*
+*A credit spread measures the extra yield investors demand on a corporate bond over a reference rate. It reflects compensation for default risk and for the difficulty of trading the bond. The ICE BofA data below show how to compare different dates using the same index.*
 
 ## The extra yield investors demand
 
@@ -76,7 +76,7 @@ The FRED series from ICE BofA quote the [US high-yield OAS](https://fred.stlouis
 | January 2, 2026 | 283 bp | 79 bp |
 | June 30, 2026 | 275 bp | 76 bp |
 
-Both indexes tightened across those dates. Longer comparisons also depend on how the indexes were composed. [T. Rowe Price](https://www.troweprice.com/en/us/insights/are-structural-spread-changes-concealing-value-in-credit) points to changes in the ratings mix and bond duration. A historical change in OAS therefore gives no direct measure of how default probabilities changed for a fixed portfolio.
+Both indexes tightened across those dates. For context, the [same high-yield series](https://fred.stlouisfed.org/series/BAMLH0A0HYM2) read **259 bp on January 22, 2025**, against **275 bp on June 30, 2026**. Over longer periods, check the composition of the index. [T. Rowe Price](https://www.troweprice.com/en/us/insights/are-structural-spread-changes-concealing-value-in-credit) points to changes in the ratings mix and bond duration. Those changes can also affect the historical OAS comparison.
 
 ## The private-credit mirror
 

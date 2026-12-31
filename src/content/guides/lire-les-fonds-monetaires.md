@@ -1,21 +1,21 @@
 ---
 title: "Lire les fonds monétaires : 2a-7, valeur liquidative stable et risque de ruée"
-description: "Guide de référence sur les fonds monétaires : à quoi ils servent, les trois familles (gouvernemental, prime, municipal), le corset de la règle 2a-7 de la SEC, la valeur liquidative stable à un dollar et la hantise de « rompre le pair », la réforme de 2023 qui a supprimé les gates, et leur rôle systémique de robinet de bons du Trésor et de repo. Avec le record de 8 000 milliards de dollars d'encours en 2026."
-summary: "Un fonds monétaire est un placement collectif en titres courts et sûrs, bons du Trésor, repo, billets de trésorerie, qui promet une sécurité et une liquidité proches du cash avec un rendement. On distingue les fonds gouvernementaux, les plus sûrs, des fonds prime, plus rémunérateurs mais plus risqués. La règle 2a-7 de la SEC encadre leur qualité, leur maturité et leurs coussins de liquidité, et leur permet de viser une valeur liquidative stable à un dollar. Le lire suppose de comprendre le risque de ruée, la réforme de 2023 et leur rôle de premier acheteur de dette d'État courte, alors que leurs encours atteignent un record de 8 000 milliards de dollars."
+description: "Comprendre les fonds monétaires américains, les catégories de la SEC, la valeur liquidative, les exigences de liquidité et le rôle des fonds dans le financement à court terme."
+summary: "Les fonds monétaires placent des liquidités dans des instruments à court terme. La règle 2a-7 fixe les actifs admissibles, limite la maturité des portefeuilles et encadre le risque de rachat. Les catégories gouvernementale, prime et exonérée d’impôt se distinguent par leurs actifs et leurs règles de valorisation."
 pubDate: 2026-07-11T11:00:00+02:00
-updatedDate: 2026-12-31T16:24:00+01:00
+updatedDate: 2026-12-31T19:29:16+01:00
 tags: ["liquidité", "fonds monétaires", "régulation", "marchés"]
 category: fed
 draft: false
 ---
 
-*Où va l'argent quand il n'est ni à la banque ni investi ? Une grande partie dort dans les fonds monétaires, un réservoir de près de 8 000 milliards de dollars aux États-Unis que presque personne ne regarde, jusqu'au jour où il se vide. Ces fonds financent une part majeure de la dette courte de l'État, absorbent les excédents de trésorerie de la planète, et se trouvent au cœur de chaque crise de liquidité, de 2008 à mars 2020. Réputés sans histoire, ils sont en réalité l'un des points les plus sensibles de la plomberie financière. Ce guide explique comment ils fonctionnent, et comment les lire.*
+*En mai 2026, les fonds monétaires américains déclarés à la SEC représentaient [**8 388,3 milliards de dollars d’actif net**](https://www.sec.gov/files/investment/mmf-statistics-05-2026.pdf#page=7), hors fonds nourriciers. Leur taille compte pour le marché des bons du Trésor et du repo. Pour comprendre leur rôle, commencez par regarder les actifs qu’ils achètent et les conditions auxquelles leurs porteurs peuvent demander un rachat.*
 
 ## Un fonds monétaire, en bref
 
 Un [fonds monétaire](/glossaire/mmf/) est un placement collectif qui investit exclusivement dans des titres à très court terme et de grande qualité : bons du Trésor, pensions livrées (repo), dette d'agence, billets de trésorerie d'entreprises solides. Sa promesse tient en trois mots : sécurité, liquidité, rendement. On y place son cash comme sur un compte, on peut le retirer à tout moment, et il rapporte un intérêt proche des taux courts du marché. C'est le véhicule d'attente par excellence, celui où trésoriers d'entreprise, gérants et particuliers garent leurs liquidités entre deux emplois.
 
-Cette commodité repose sur une fiction utile : la valeur liquidative stable à un dollar. Là où le prix d'un fonds actions varie sans cesse, un fonds monétaire s'efforce de maintenir chaque part à exactement un dollar, si bien que l'épargnant a l'impression de détenir du cash, pas un placement risqué. Tout l'édifice réglementaire vise à rendre cette fiction tenable. Et tout le danger surgit le jour où elle cesse de l'être.
+Les fonds gouvernementaux et les fonds de détail peuvent viser une valeur liquidative stable, le plus souvent à un dollar par part. Un fonds à valeur liquidative flottante laisse son prix suivre la valeur du portefeuille. Une part stable peut aussi subir une perte si les actifs se déprécient suffisamment.
 
 ## Gouvernemental, prime, municipal : trois familles
 
@@ -25,23 +25,23 @@ Les fonds monétaires ne se valent pas. Trois familles se distinguent par ce qu'
   <div class="gf-title">Trois familles de fonds monétaires</div>
   <div class="gf-unit">Leurs actifs, et le compromis rendement-risque.</div>
   <dl class="gf-roster gf-explainer">
-    <div><dt>Gouvernemental</dt><dd>Bons du Trésor, dette d&#x27;agence, pensions livrées (repo). Le plus sûr, valeur liquidative constante à 1 $, l&#x27;essentiel des encours.</dd></div>
+    <div><dt>Gouvernemental</dt><dd>Au moins 99,5 % en liquidités, titres publics admissibles et repos intégralement garantis.</dd></div>
     <div><dt>Prime</dt><dd>En plus : billets de trésorerie et certificats de dépôt privés. Mieux rémunéré, plus risqué, VL flottante pour l&#x27;institutionnel.</dd></div>
     <div><dt>Municipal</dt><dd>Dette courte des collectivités locales américaines. Revenu souvent exonéré d&#x27;impôt, marché plus étroit.</dd></div>
   </dl>
   <div class="gf-notes">
     <p>Sources : SEC, Investment Company Institute.</p>
   </div>
-  <figcaption>Les fonds <strong>gouvernementaux</strong> ne détiennent que de la dette d'État et du repo, d'où leur sûreté et leur valeur liquidative constante. Les fonds <strong>prime</strong> ajoutent de la dette privée courte, plus rémunératrice et plus risquée. Les fonds <strong>municipaux</strong> visent l'avantage fiscal. Sources : SEC, ICI.</figcaption>
+  <figcaption>La catégorie dépend des actifs que le fonds peut détenir. La valeur liquidative dépend aussi du statut de détail ou institutionnel. Source · SEC, règle 2a-7.</figcaption>
 </figure>
 
-La distinction entre gouvernemental et [prime](/glossaire/fonds-prime/) est la plus lourde de conséquences. Un fonds gouvernemental ne peut guère faire défaut, puisqu'il ne prête qu'à l'État et contre collatéral d'État. Un fonds prime, lui, détient des [billets de trésorerie](/glossaire/billet-de-tresorerie/) et des certificats de dépôt d'entreprises et de banques, qui rapportent davantage mais peuvent perdre de la valeur, voire devenir invendables en cas de stress. C'est cette famille prime qui a rompu le pair en 2008 et subi les ruées de 2020, tandis que les fonds gouvernementaux, eux, voyaient affluer l'argent en quête de sécurité.
+Un fonds gouvernemental investit au moins **99,5 % de son actif total** en liquidités, en titres publics admissibles ou en pensions intégralement garanties. Les fonds prime peuvent également acheter des [billets de trésorerie](/glossaire/billet-de-tresorerie/) et des certificats de dépôt. Ces instruments exposent le portefeuille au risque de crédit des émetteurs et aux conditions de revente. Voir la [définition réglementaire du fonds gouvernemental, règle 2a-7(a)(14)](https://www.govinfo.gov/content/pkg/FR-2023-08-03/html/2023-15124.htm).
 
 ## La règle 2a-7 : le corset réglementaire
 
-Pour qu'un fonds puisse promettre une valeur stable, la SEC lui impose un corset précis, la [règle 2a-7](/glossaire/2a-7/). Elle limite ce qu'il peut détenir et comment. La qualité de crédit doit être élevée. La maturité moyenne pondérée du portefeuille ne peut dépasser soixante jours, bornant l'exposition au risque de taux. Surtout, le fonds doit conserver des coussins d'actifs immédiatement mobilisables : depuis la réforme de 2023, au moins 25 % en actifs liquides à un jour et 50 % à une semaine. Ces coussins sont sa première ligne de défense contre les retraits.
+La [règle 2a-7](https://www.govinfo.gov/content/pkg/FR-2023-08-03/html/2023-15124.htm) encadre notamment la qualité de crédit et plafonne la maturité moyenne pondérée à **60 jours**. Depuis la réforme de 2023, les minima de liquidité sont de **25 %** en actifs liquides à un jour et de **50 %** à une semaine. Les fonds exonérés d’impôt sont dispensés du seuil à un jour. Le seuil hebdomadaire s’applique aussi à eux.
 
-La règle distingue aussi deux types de valorisation. Les fonds gouvernementaux et les fonds de détail conservent une valeur liquidative constante à un dollar, arrondie. Les fonds prime institutionnels, depuis la réforme de 2016, doivent afficher une valeur liquidative flottante, qui varie au quatrième décimal en fonction de la valeur de marché réelle du portefeuille. L'idée était de déshabituer les gros investisseurs de l'illusion du dollar fixe, et de rendre les retraits de panique moins mécaniques. Le résultat fut mitigé, on va le voir.
+Les fonds gouvernementaux et les fonds de détail peuvent utiliser une méthode qui vise un prix stable. Les fonds prime et les fonds exonérés d’impôt réservés aux institutionnels publient une valeur liquidative flottante, calculée sur la valeur des actifs et arrondie avec au moins quatre décimales pour une part autour d’un dollar. [SEC, modalités de valorisation de la règle 2a-7](https://www.govinfo.gov/content/pkg/FR-2023-08-03/html/2023-15124.htm).
 
 ## Rompre le pair : la hantise
 
@@ -63,7 +63,7 @@ Le cauchemar d'un fonds monétaire porte un nom, [rompre le pair](/glossaire/bre
   <figcaption>Une perte fait passer la valeur sous un dollar, déclenchant une ruée, donc des ventes forcées qui font baisser la valeur davantage. Le <strong>Reserve Primary Fund</strong> a rompu le pair en 2008 ; en <strong>2020</strong>, la Fed a dû tendre un filet aux fonds prime. Sources : SEC, Réserve fédérale.</figcaption>
 </figure>
 
-L'histoire a deux dates. En septembre 2008, le Reserve Primary Fund, le plus ancien fonds monétaire américain, détenait pour 785 millions de dollars de billets de trésorerie de Lehman Brothers. La faillite de la banque a fait tomber sa valeur liquidative à 0,97 dollar, déclenchant une ruée générale sur les fonds prime que seule une garantie fédérale exceptionnelle a stoppée. En mars 2020, le scénario a failli se répéter : la ruée vers le cash a vidé les fonds prime, et la Réserve fédérale a créé en urgence une facilité de soutien, la MMLF, pour racheter leurs actifs et enrayer la panique. Deux fois en douze ans, un produit vendu comme du quasi-cash a exigé le secours de l'État.
+En septembre 2008, la faillite de Lehman Brothers a fait passer la valeur liquidative du Reserve Primary Fund sous le pair. En mars 2020, face aux retraits sur des fonds monétaires, la Fed a créé le [MMLF](https://www.federalreserve.gov/monetarypolicy/mmlf.htm). La Fed de Boston prêtait aux établissements admissibles, avec pour garantie les actifs que ces établissements avaient achetés aux fonds. Les fonds pouvaient ainsi vendre des actifs pour faire face aux rachats.
 
 ## La réforme de 2023 : adieu les gates
 
@@ -75,24 +75,24 @@ Prenons 100 millions de dollars d’actif net et 6 millions de rachats bruts san
 
 ## Le rôle systémique : robinet de T-bills et de repo
 
-Au-delà de leur mécanique interne, les fonds monétaires comptent parce qu'ils sont énormes et concentrés sur un segment précis. Avec près de 8 000 milliards de dollars d'encours, un record atteint en mai 2026 sous l'effet d'une ruée vers la sécurité, ils sont l'un des premiers acheteurs de [bons du Trésor](/glossaire/t-bill/) et un pilier du marché du [repo](/guides/lire-le-marche-du-repo-sofr/). Ce qu'ils font de leur cash irrigue toute la plomberie du financement court.
+La [SEC](https://www.sec.gov/files/investment/mmf-statistics-05-2026.pdf#page=7) comptait **8 388,3 milliards de dollars** d’actif net en mai 2026 sur les formulaires N-MFP, hors fonds nourriciers. Ces fonds sont des acheteurs importants de [bons du Trésor](/glossaire/t-bill/) et interviennent aussi sur le marché du [repo](/guides/lire-le-marche-du-repo-sofr/).
 
 <figure class="guide-figure">
-  <div class="gf-title">Un réservoir de 8 000 milliards</div>
+  <div class="gf-title">Fonds monétaires et facilité ON RRP</div>
   <div class="gf-unit">Où dort le cash, et pourquoi il compte pour la dette courte de l&#x27;État.</div>
   <dl class="gf-roster">
-    <div><dt>Encours des fonds monétaires US</dt><dd><b>~8 000 Md$</b> <span class="gf-detail">record, mai 2026</span></dd></div>
-    <div><dt>Facilité RRP de la Fed</dt><dd><b>2 500 Md$ vers ~0</b> <span class="gf-detail">vidée de 2023 à 2025</span></dd></div>
+    <div><dt>Actif net des fonds monétaires US</dt><dd><b>8 388,3 Md$</b> <span class="gf-detail">mai 2026, hors fonds nourriciers</span></dd></div>
+    <div><dt>Usage de l’ON RRP</dt><dd><b>2 553,7 à 0,84 Md$</b> <span class="gf-detail">30 décembre 2022 et 12 décembre 2025</span></dd></div>
     <div><dt>Rôle sur le marché</dt><dd><b>acheteur majeur</b> <span class="gf-detail">de T-bills et de repo</span></dd></div>
     <div><dt>Cousin de marché</dt><dd><b>les stablecoins</b> <span class="gf-detail">mêmes réserves en T-bills</span></dd></div>
   </dl>
   <div class="gf-notes">
-    <p>Sources : Investment Company Institute, Réserve fédérale, Bloomberg.</p>
+    <p>Sources · SEC, formulaires N-MFP. Fed de New York via FRED, série RRPONTSYD.</p>
   </div>
-  <figcaption>À <strong>8 000 milliards de dollars</strong>, les fonds monétaires sont un acheteur de premier plan de dette d'État courte, au moment où le Trésor en émet des montants record. La vidange de la facilité <strong>RRP</strong> les a poussés vers les T-bills et le repo de marché. Sources : ICI, Fed.</figcaption>
+  <figcaption>L’actif net couvre les fonds recensés par la SEC. L’ON RRP mesure l’usage quotidien de la facilité par les contreparties admissibles. Les deux mesures ont des périmètres et des dates distincts.</figcaption>
 </figure>
 
-Leur comportement porte deux signaux. D'abord, la facilité de prises en pension inversées de la Fed, le [RRP](/glossaire/rrp/), où ils garaient leur cash excédentaire, est passée de plus de 2 500 milliards de dollars en 2023 à près de zéro en 2025 : cet argent est allé chercher du rendement ailleurs, notamment dans les T-bills, absorbant une partie de l'émission record que nous avons décrite dans notre article sur [les adjudications du Trésor](/posts/adjudications-record-referendum-dette-americaine/). Ensuite, la taille des fonds monétaires est un baromètre de l'aversion au risque : quand elle gonfle vite, comme en 2026, c'est souvent que les investisseurs préfèrent la sécurité rémunérée du monétaire à l'incertitude des actifs risqués. Enfin, un cousin est né de la même logique, les stablecoins de paiement, dont les réserves en bons du Trésor courts en font des fonds monétaires qui s'ignorent, comme le montre notre [guide des stablecoins](/guides/stablecoins-genius-act/).
+La [série RRPONTSYD](https://fred.stlouisfed.org/series/RRPONTSYD) donne **2 553,7 milliards de dollars le 30 décembre 2022**, un maximum de **2 375,2 milliards en 2023**, puis **0,84 milliard le 12 décembre 2025**. Les fonds monétaires admissibles comparent le rendement de cette facilité avec celui des bons du Trésor ou du repo privé. Pour savoir comment leurs portefeuilles ont évolué, il faut suivre les actifs qu’ils déclarent à la SEC, en plus de l’usage agrégé de l’ON RRP.
 
 ## Lire les fonds monétaires en pratique
 
@@ -105,7 +105,9 @@ Une mise en garde, enfin. La stabilité affichée d'un fonds monétaire est un c
 - [U.S. Securities and Exchange Commission, réforme des fonds monétaires de 2023 (fact sheet)](https://www.sec.gov/files/33-11211-fact-sheet.pdf) : frais de liquidité obligatoires, suppression des gates, coussins relevés.
 - [Investment Company Institute, statistiques hebdomadaires des fonds monétaires](https://www.ici.org/research/stats/mmf) : encours par famille de fonds.
 - [U.S. SEC, statistiques des fonds monétaires](https://www.sec.gov/data-research/statistics-data-visualizations/money-market-fund-statistics) : composition des portefeuilles et maturité.
-- Bloomberg, encours des fonds monétaires à un record de 8,3 mille milliards de dollars en mai 2026.
+- [SEC, actifs nets des fonds monétaires en mai 2026, tableau 2.1](https://www.sec.gov/files/investment/mmf-statistics-05-2026.pdf#page=7).
+- [Fed de New York via FRED, usage quotidien de l’ON RRP](https://fred.stlouisfed.org/series/RRPONTSYD).
+- [Réserve fédérale, conditions du MMLF](https://www.federalreserve.gov/monetarypolicy/mmlf.htm).
 - l0g, [Adjudications record : le référendum hebdomadaire sur la dette américaine](/posts/adjudications-record-referendum-dette-americaine/).
 - Guides liés : [Lire la liquidité : réserves, TGA, RRP](/guides/liquidite-tresor-dts-tga-rrp/), [Lire le marché du repo et le SOFR](/guides/lire-le-marche-du-repo-sofr/) et [Lire les stablecoins et le GENIUS Act](/guides/stablecoins-genius-act/).
 </content>

@@ -3,7 +3,7 @@ title: "Lire le marché des Treasuries : adjudications, courbe et prime de terme
 description: "Guide de référence sur la dette de l'État américain : la composition du marché (bills, notes, bonds), la mécanique du refinancement trimestriel et de l'adjudication, comment lire une émission (bid-to-cover, tail, dealer takedown), ce que signale la forme de la courbe des taux, la décomposition d'un taux long entre anticipation de taux et prime de terme, qui détient la dette, et les thermomètres de stress à surveiller. Avec les chiffres de 2026 en illustration."
 summary: "Le marché des Treasuries est le socle du système financier mondial : plus de 28 000 milliards de dollars de dette négociable de l'État américain, en bills (un an ou moins), notes (2 à 10 ans) et bonds (long terme). Le lire suppose de comprendre le refinancement trimestriel, la mécanique d'adjudication (bid-to-cover, tail, primary dealers), la forme de la courbe des taux et la décomposition d'un taux long entre anticipation de taux et prime de terme."
 pubDate: 2026-07-07T06:35:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2026-12-31T19:28:04+01:00
 tags: ["macro", "taux", "trésor us"]
 category: marches
 draft: false
@@ -31,7 +31,7 @@ La dette fédérale américaine négociable dépasse 28 000 milliards de dollars
   caption="Les notes de 2 à 10 ans forment le gros du marché, devant les bills courts et les bonds longs. Sources : U.S. Treasury, SIFMA."
 />
 
-Cette structure a une conséquence directe : l'État doit refinancer en permanence. Sur le seul exercice 2026, le Trésor doit remplacer environ **9 700 milliards de dollars** de titres arrivant à échéance, en plus de financer le déficit courant. Le taux d'intérêt moyen payé sur cette dette était d'environ **3,4 %** au printemps 2026, un niveau qui monte lentement à mesure que la dette ancienne, contractée à taux bas, est remplacée par de la dette neuve plus chère.
+À l’échéance d’un titre, le Trésor doit rembourser le principal. Pour l’exercice 2026, le [GAO estimait à environ **9 700 milliards de dollars**](https://www.gao.gov/assets/gao-26-107529.pdf#page=19) l’encours arrivant à échéance à refinancer, en plus des besoins liés au déficit. Remplacer un titre par une nouvelle émission plus chère augmente le coût d’intérêt à mesure que le stock de dette se renouvelle.
 
 ## Comment l'État émet : refinancement et adjudication
 
@@ -61,7 +61,9 @@ Dans le [modèle ACM de la Fed de New York](https://www.newyorkfed.org/research/
 
 ## Qui détient la dette américaine
 
-La demande est aussi importante que l'offre, et sa composition dit beaucoup du risque. La Réserve fédérale, longtemps grand acheteur via l'assouplissement quantitatif, s'est retirée avec la fin du resserrement, sujet traité dans notre guide sur le [bilan de la Fed](/guides/lire-h41-bilan-fed/). Les détenteurs étrangers possèdent environ 8 500 milliards de dollars de Treasuries, soit 28 à 30 % de la dette négociable, avec le Japon en tête devant le Royaume-Uni et la Chine, mais leur part recule à mesure que la dette croît plus vite qu'eux, une dynamique que l'on suit dans les [données TIC](/guides/lire-les-donnees-tic/).
+La [table historique TIC du Trésor](https://ticdata.treasury.gov/Publish/mfhhis01.txt) chiffre les avoirs étrangers en Treasuries à **9 270,5 milliards de dollars en décembre 2025**. Les trois plus grosses lignes sont alors le Japon, le Royaume-Uni et la Chine continentale. Le pays affiché est celui auquel les titres sont attribués dans les statistiques. Le [guide des données TIC](/guides/lire-les-donnees-tic/) montre comment lire ce classement.
+
+La Fed intervient aussi sur le marché. En décembre 2025, après l’arrêt de la réduction de son portefeuille, elle a [annoncé des achats de Treasuries courts, principalement des bons du Trésor](https://www.newyorkfed.org/markets/opolicy/operating_policy_251210a), pour maintenir un niveau suffisant de réserves bancaires. Le [guide du bilan de la Fed](/guides/lire-h41-bilan-fed/) explique comment ces opérations s’inscrivent à son actif.
 
 Le reste se répartit entre acteurs domestiques, dont certains sont plus stables que d'autres. Les fonds monétaires et les émetteurs de stablecoins achètent surtout des bills courts. Les hedge funds, eux, portent d'énormes positions à effet de levier via le [basis trade](/glossaire/basis-trade/), un arbitrage entre le comptant et le contrat à terme, dont le débouclage brutal peut déstabiliser le marché, comme en mars 2020. Une demande de plus en plus assurée par des acteurs à levier est une demande moins fiable en cas de stress.
 
@@ -87,7 +89,8 @@ Ce cadre prend tout son sens quand l'équilibre se tend, comme le montre notre a
 **Sources principales :**
 
 - [U.S. Department of the Treasury, Monthly Statement of the Public Debt](https://fiscaldata.treasury.gov/datasets/monthly-statement-public-debt/) : composition de la dette par type de titre (notes, bills, bonds, TIPS, FRN) et encours.
-- [U.S. Department of the Treasury, estimations d'emprunt et refinancement trimestriel](https://home.treasury.gov/news/press-releases/sb0485) : besoins de refinancement d'environ 9 700 milliards de dollars pour l'exercice 2026, taille des émissions.
+- [GAO, besoins de refinancement du Trésor pour l’exercice 2026](https://www.gao.gov/assets/gao-26-107529.pdf#page=19).
+- [Trésor américain, estimations d’emprunt négociable](https://home.treasury.gov/news/press-releases/sb0485).
 - [SIFMA, US Treasury Securities Statistics](https://www.sifma.org/research/statistics/us-treasury-securities-statistics) : taille du marché, encours par instrument, volumes d'émission et d'échange.
 - [Charles Schwab, « How Do Treasury Auctions Work? »](https://www.schwab.com/learn/story/how-do-treasury-auctions-work) : mécanique de l'enchère à prix unique, catégories de soumissionnaires, when-issued.
 - [Loomis Sayles, « The Anatomy of a Treasury Auction »](https://www.loomissayles.com/insights/the-anatomy-of-a-treasury-auction/) : lecture du bid-to-cover, du tail et du dealer takedown, seuils d'interprétation.

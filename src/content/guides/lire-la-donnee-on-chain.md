@@ -3,17 +3,17 @@ title: "Lire la donnée on-chain : la transparence de la blockchain, et ses masq
 description: "Guide de référence sur la donnée on-chain : le registre public permanent face aux dépôts réglementaires à retard, comment lire l'activité (adresses actives, flux d'exchange), la valorisation (capitalisation réalisée, MVRV, SOPR, NVT) et la DeFi (TVL, ses doubles comptes), puis surtout la part que la chaîne tait. Une adresse n'est pas une identité, l'essentiel du trading reste hors chaîne, et les étiquettes sont l'œuvre de fournisseurs faillibles."
 summary: "La donnée on-chain regroupe les transactions et soldes inscrits publiquement sur une blockchain. Radicalement transparente et en temps réel, elle se lit avec des métriques (adresses actives, flux d'exchange, MVRV, SOPR, TVL) et surtout des heuristiques d'étiquetage : la chaîne montre tout, mais une adresse n'est pas une identité et l'essentiel du trading reste hors chaîne."
 pubDate: 2026-06-29T19:30:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2026-12-31T19:26:38+01:00
 tags: ["crypto", "on-chain", "data"]
 category: crypto
 draft: false
 ---
 
-*Une société cotée ne révèle ses positions qu'une fois par trimestre, avec quarante-cinq jours de retard, dans un formulaire normalisé. Une blockchain publique, elle, inscrit chaque transaction dans un registre permanent, consultable par tous, en quelques secondes. C'est l'inverse exact du modèle réglementaire : pas de délai, pas de déclarant, pas de filtre. On pourrait croire l'opacité vaincue. Elle ne l'est pas, elle a seulement changé de forme. Ce guide montre comment lire ce registre, quelles métriques portent un signal, et pourquoi la transparence radicale de la chaîne n'est jamais une lisibilité immédiate.*
+*Les portefeuilles déclarés à la SEC donnent une photographie à une date précise. Une blockchain publique conserve une trace des opérations enregistrées au fil des blocs. On peut suivre les mouvements entre adresses, mais il faut encore déterminer qui les contrôle et ce que chaque transfert représente.*
 
 ## Le registre public permanent
 
-Une blockchain publique est une base de données répliquée et horodatée où chaque transaction validée reste inscrite définitivement. Tout est lisible : montants, adresses, dates, soldes. Là où la lecture d'un [formulaire 13F](/guides/analyser-13f-sec/) ou d'un [formulaire 4](/guides/analyser-form-4-sec/) suppose d'attendre un dépôt trimestriel ou de quelques jours, la donnée on-chain est continue et brute. La vérité de référence n'est pas un fournisseur tiers, c'est le réseau lui-même : faire tourner son propre nœud donne accès à l'intégralité de l'historique, sans intermédiaire.
+Sur une blockchain publique, le registre associe aux opérations validées des montants, des adresses et des repères temporels. Le [formulaire 13F](/guides/analyser-13f-sec/) répond à une autre logique. Les [gérants institutionnels qui remplissent les critères de la SEC](https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f) y déclarent chaque trimestre leurs positions en titres relevant de la section 13(f). Le 13F renseigne sur les titres détenus à la fin du trimestre. Le registre on-chain suit les mouvements enregistrés à mesure qu’ils surviennent.
 
 Deux grands modèles de comptabilité coexistent, et ils changent la façon de lire. Bitcoin fonctionne en UTXO, des « sorties de transaction non dépensées » : un solde n'est que la somme de fragments reçus et pas encore redépensés, ce qui permet de dater précisément chaque pièce à son dernier mouvement. Ethereum fonctionne en modèle de comptes, plus proche d'un livre de soldes, mieux adapté aux contrats intelligents. Cette différence explique pourquoi certaines métriques se calculent nativement sur Bitcoin et de façon approchée ailleurs.
 

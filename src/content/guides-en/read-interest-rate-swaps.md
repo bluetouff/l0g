@@ -3,9 +3,9 @@ title: "Reading interest rate swaps: IRS, OIS and swap spreads"
 description: "A reference guide to interest rate swaps: the mechanics of exchanging fixed for floating on a notional, the swap rate and its curve, OIS as a read on central-bank bets, the shift from LIBOR to SOFR, the swap spread and its sign flipping negative at long maturities, the role of clearing and margin, and the 2022 UK LDI spiral as a case study. The largest derivatives market in the world, decoded."
 summary: "An interest rate swap exchanges interest flows on a reference amount, the notional: one party pays a fixed rate, the other a floating rate indexed to SOFR. It is the core tool for hedging interest-rate risk and the largest derivatives market in the world. Reading it requires understanding the swap rate and its curve, OIS as a gauge of the expected central-bank path, the LIBOR-to-SOFR shift, the swap spread against Treasuries, and the margin mechanics that, in the 2022 UK LDI crisis, turned a rate shock into forced sales of sovereign debt."
 pubDate: 2026-07-11T09:00:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2026-12-31T19:26:38+01:00
 sourceGuide: "lire-les-swaps-de-taux"
-sourceUpdatedDate: 2026-12-31
+sourceUpdatedDate: 2026-12-31T19:26:38+01:00
 tags: ["rates", "derivatives", "markets", "central-banks"]
 category: marches
 draft: false
@@ -46,9 +46,9 @@ The OIS plays a second role, more technical but fundamental: it serves as the "r
 
 ## From LIBOR to SOFR: the great shift
 
-For decades, the floating leg of swaps was indexed to [LIBOR](/en/glossary/libor/), an interbank rate calculated from banks' submissions. The scandal over its manipulation, revealed after 2008, sealed its fate. For the dollar, LIBOR stopped being published at the end of June 2023, replaced by [SOFR](/en/glossary/sofr/), a rate backed by actual [repo](/en/glossary/repo/) transactions on Treasuries, hence far harder to rig. We detail how it is built in our [repo and SOFR guide](/en/guides/read-repo-market-sofr/).
+Many dollar swaps once used [LIBOR](/en/glossary/libor/) for their floating leg. The rate was calculated from submissions by a panel of banks. The [US dollar LIBOR panel ceased at the end of June 2023](https://www.fca.org.uk/news/news-stories/us-dollar-libor-panel-has-now-ceased). Synthetic **one-, three- and six-month** settings continued for legacy contracts during the transition. The FCA records their [last publication on September 30, 2024](https://www.fca.org.uk/news/press-releases/end-libor). [SOFR](/en/glossary/sofr/) is based on repurchase agreements backed by Treasuries. Our [repo and SOFR guide](/en/guides/read-repo-market-sofr/) explains how it is calculated.
 
-The shift is not just a change of name. LIBOR embedded a bank-risk premium and existed for several maturities; SOFR is an overnight, secured rate with no credit premium. The whole edifice of swaps had to be rebuilt on this new foundation, and once-common instruments, such as forward rate agreements, have virtually disappeared in the post-LIBOR world. It is one of the largest market overhauls ever undertaken, and it happened almost without a hitch.
+The shift is not just a change of name. LIBOR embedded a bank-risk premium and existed for several maturities; SOFR is an overnight rate based on secured transactions, without LIBOR’s unsecured bank-credit component. The whole edifice of swaps had to be rebuilt on this new foundation, and once-common instruments, such as forward rate agreements, have virtually disappeared in the post-LIBOR world. It is one of the largest market overhauls ever undertaken, and it happened almost without a hitch.
 
 ## The swap spread: swaps and Treasuries
 

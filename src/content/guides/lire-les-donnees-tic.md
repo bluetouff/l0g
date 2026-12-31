@@ -3,7 +3,7 @@ title: "Lire les données TIC : qui finance vraiment la dette américaine"
 description: "Ouvrir les tableaux TIC du Trésor américain, distinguer les encours des achats nets de Treasuries et interpréter les chiffres par pays malgré le biais de conservation."
 summary: "Le Trésor américain publie les encours de Treasuries détenus par des non-résidents et les flux de capitaux transfrontaliers. Il faut distinguer les deux séries et tenir compte des circuits de garde pour interpréter le classement par pays."
 pubDate: 2026-06-30T11:00:00+02:00
-updatedDate: 2026-12-31T16:24:00+01:00
+updatedDate: 2026-12-31T19:28:04+01:00
 tags: ["macro", "dette", "dédollarisation"]
 category: fed
 draft: false
@@ -15,7 +15,7 @@ Pour connaître l’encours de dette américaine détenu par les non-résidents,
 
 Le Treasury International Capital est l'ensemble de relevés tenus par le Trésor américain, avec la Fed de New York comme agent, qui suivent les mouvements de capitaux de portefeuille entre résidents et non-résidents. Deux briques importent pour la dette. D'abord les flux mensuels : les achats et ventes nets de titres américains à long terme par les étrangers, publiés environ six semaines après la fin du mois. Ensuite les encours, dont la table phare des grands détenteurs étrangers de Treasuries, le Major Foreign Holders, qui classe les pays par stock détenu.
 
-Fin 2025, ces non-résidents détenaient environ **9 270 milliards** de dollars de Treasuries, un record battu début 2026 au-delà de **9 400 milliards**. C'est considérable, mais à relativiser : cela représente de l'ordre de **30 %** de la dette négociable, une part qui décline lentement depuis quinze ans à mesure que la détention domestique, Fed comprise, monte. Lire le TIC, c'est donc d'abord garder en tête que l'étranger est un financeur majeur mais minoritaire, et de moins en moins dominant.
+Dans la [table historique MFH du Trésor](https://ticdata.treasury.gov/Publish/mfhhis01.txt), les avoirs étrangers atteignent **9 270,5 milliards de dollars en décembre 2025**, après **9 350,5 milliards en novembre**. Le total est un encours de titres attribués à des détenteurs non résidents. Pour le rapporter à la dette américaine, il faut choisir une mesure de dette et relever les deux montants à la même date.
 
 Dans la [table historique MFH du Trésor](https://ticdata.treasury.gov/Publish/mfhhis01.txt), la colonne de décembre 2025 donne **1 185,5 milliards de dollars** pour le Japon, **863,2 milliards** pour le Royaume-Uni et **684,4 milliards** pour la Chine continentale. La Belgique, le Luxembourg, les Îles Caïmans et l’Irlande figurent aussi parmi les principaux détenteurs. Le pays déclaré peut correspondre au lieu de conservation ou de domiciliation du fonds.
 
@@ -114,10 +114,10 @@ Lue dans la durée, et corrigée mentalement du biais de conservation, la donné
   <figcaption>En une décennie, la Chine est passée d'environ <strong>1 270 milliards</strong> de dollars de Treasuries à moins de <strong>700 milliards</strong>, pendant que les titres attribués au Royaume-Uni passaient de <strong>152</strong> à environ <strong>863 milliards</strong>. Une partie de ces titres peut être conservée au Royaume-Uni pour des investisseurs d’autres pays. <a href="https://ticdata.treasury.gov/Publish/mfhhis01.txt">Trésor américain, table MFH</a>.</figcaption>
 </figure>
 
-Le troisième mouvement est le plus discret et le plus important. Au sein des détentions étrangères, la part des institutions officielles, banques centrales et fonds souverains, recule. Elle dépassait **53 %** du total fin 2021 ; elle est tombée autour de **42 %** fin 2025, alors même que le total atteignait un record. Mécaniquement, ce sont les investisseurs privés, gérants de fonds, assureurs, fonds spéculatifs, qui ont porté la hausse. L'acheteur marginal de la dette américaine n'est plus la banque centrale étrangère arrimée au dollar, mais un investisseur privé sensible au rendement, donc plus volatil. C'est un changement de nature du financement extérieur, que la seule lecture du total masque.
+Dans la [table MFH](https://ticdata.treasury.gov/Publish/mfhhis01.txt), la part des institutions officielles dans les avoirs étrangers en Treasuries passe de plus de **53 % fin 2021** à environ **42 % fin 2025**, alors que le total augmente sur la période. Les avoirs privés ont donc augmenté. Pour identifier les acheteurs lors d’une émission donnée, il faut des données d’adjudication ou de transactions correspondant à cette émission.
 
 <figure class="guide-figure">
-  <div class="gf-title">L&#x27;acheteur marginal est devenu privé</div>
+  <div class="gf-title">La part des détenteurs officiels a reculé</div>
   <div class="gf-unit">Répartition des détentions étrangères de Treasuries, officiel contre privé.</div>
   <div class="gf-label"><b>Fin 2021 · total ≈ 7 740 Md$</b></div>
   <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:53%;--gf-fill:var(--color-muted)"></span><span style="--gf-width:47%;--gf-fill:var(--color-signal)"></span></span>
@@ -128,7 +128,7 @@ Le troisième mouvement est le plus discret et le plus important. Au sein des d�
   <div class="gf-notes">
     <p>Détenteurs officiels : env. 4 118 Md$ (2021) puis 3 878 Md$ (2025). Source : Trésor américain (MFH).</p>
   </div>
-  <figcaption>La part des détenteurs officiels étrangers, banques centrales et fonds souverains, est passée d'environ <strong>53 %</strong> fin 2021 à <strong>42 %</strong> fin 2025, leur encours reculant de <strong>4 118</strong> à <strong>3 878 milliards</strong> de dollars pendant que le total grimpait. Le financement extérieur de la dette américaine repose désormais davantage sur des investisseurs privés sensibles au rendement. Source : Trésor américain, table MFH.</figcaption>
+  <figcaption>Les avoirs des institutions officielles étrangères passent d’environ <strong>4 118</strong> à <strong>3 878 milliards de dollars</strong> entre fin 2021 et fin 2025. Leur part tombe d’environ <strong>53 %</strong> à <strong>42 %</strong> des détentions étrangères. Source · Trésor américain, table MFH.</figcaption>
 </figure>
 
 ## Lire le TIC en pratique

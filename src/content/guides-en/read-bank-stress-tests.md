@@ -3,9 +3,9 @@ title: "How the Fed’s bank stress tests affect dividends and buybacks"
 description: "The Fed projects nine quarters of losses and revenues to assess how much capital banks could lose in a crisis. Follow the 2026 test from recession scenario to dividends and buybacks."
 summary: "The Federal Reserve uses a hypothetical recession to test the solvency of large U.S. banks. Learn how DFAST and CCAR fit together, how a fall in the CET1 capital ratio affects the Stress Capital Buffer and why a bank that passes can still face a run on deposits."
 pubDate: 2026-07-13T04:50:00+02:00
-updatedDate: 2026-12-31T16:24:00+01:00
+updatedDate: 2026-12-31T19:30:07+01:00
 sourceGuide: "lire-un-stress-test-bancaire"
-sourceUpdatedDate: 2026-12-31T16:24:00+01:00
+sourceUpdatedDate: 2026-12-31T19:30:07+01:00
 tags: ["banks", "regulation", "risk", "fed", "capital"]
 category: fed
 draft: false
@@ -17,7 +17,7 @@ draft: false
 
 Two acronyms appear throughout the Fed’s publications. Each answers a different question. [DFAST](/en/glossary/dfast/), the Dodd-Frank Act Stress Test, is the quantitative part, born of the 2010 law: it asks about survival. Would the bank keep its capital above regulatory minimums if a severe recession struck? [CCAR](/en/glossary/ccar/), the Comprehensive Capital Analysis and Review, is the capital-planning part: it asks about distribution. Can the bank pay dividends and buy back its shares while staying sound under stress? The first tests resilience, the second draws the consequences for capital policy.
 
-The test covers only large banks, those above $100 billion in assets, sorted into categories by size and complexity. In 2026, thirty-two firms were subject to it. Smaller banks fall outside the test. Some recent failures have occurred among regional lenders, as our [guide to bank financial health](/en/guides/read-bank-health/) explains.
+The [Fed’s testing framework](https://www.federalreserve.gov/publications/2026-june-stress-test-results-accessibility-tables.htm) covers certain US bank holding companies and US intermediate holding companies of foreign banks with **$100 billion or more in consolidated assets**. The supervisory category determines testing frequency. Category IV firms [generally take the test in even-numbered years](https://www.federalreserve.gov/frrs/regulations/section-25244-analysis-conducted-by-the-board.htm). The Fed tested **32 firms in 2026**. For other banks, capital, funding and deposits can be assessed using our [guide to bank financial health](/en/guides/read-bank-health/).
 
 ## The Fed’s severely adverse scenario
 
@@ -82,7 +82,7 @@ The [Fed left existing SCBs in place in 2026](https://www.federalreserve.gov/pub
 
 The test has several limitations. The first concerns the choice of shocks. Its scenarios draw on past crises, a 2008-style recession, and nothing guarantees the next shock will resemble them. The second is that the scenario is known in advance: banks can shape their balance sheets to look good in it, which improves the score without necessarily strengthening real resilience. The third is that it is a point-in-time snapshot, quickly outdated as portfolios shift.
 
-The fourth limitation matters most during a bank run. The test focuses on whether a bank can absorb losses. It says much less about how quickly the bank can raise cash to meet withdrawals. Yet it was a liquidity run, not a solvency shortfall, that killed Silicon Valley Bank in 2023, a bank that was not even subject to the test. The most common way banks fail, a deposit flight at the speed of an app, is precisely the one the stress test captures least. Passing the test is therefore no blank cheque, as several voices in the sector recalled at the very moment when regulation, with the framework revision and the lightening of Basel III, was loosening the capital constraint. A clean bill of solvency says nothing about vulnerability to a run.
+The solvency test measures how much capital can absorb losses in the scenario. Assessing whether a bank can meet sudden withdrawals also means looking at its deposits, liquid reserves and available funding. The [Fed’s review of Silicon Valley Bank](https://www.federalreserve.gov/publications/2023-April-SVB-Federal-Reserve-Regulation.htm) illustrates the distinction. After moving into Category IV, the group was due to take its first supervisory stress test in **2024**, under the transition schedule. The bank failed in March 2023.
 
 ## Reading the stress test in practice
 

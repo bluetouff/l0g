@@ -3,19 +3,19 @@ title: "Reading blockchain data and its blind spots"
 description: "A reference guide to on-chain data: public permanent ledgers versus delayed regulatory filings, how to read activity (active addresses, exchange flows), valuation metrics (realised cap, MVRV, SOPR, NVT), DeFi TVL and its double-counting traps, and the blind spots that make interpretation hard."
 summary: "On-chain data is the set of transactions and balances publicly recorded on a blockchain. It is radically transparent and near real-time, but it requires metrics and labelling heuristics: active addresses, exchange flows, MVRV, SOPR and TVL are useful only if one remembers that an address is not an identity and most trading still occurs off-chain."
 pubDate: 2026-06-29T19:30:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2026-12-31T19:26:38+01:00
 sourceGuide: "lire-la-donnee-on-chain"
-sourceUpdatedDate: 2026-12-31
+sourceUpdatedDate: 2026-12-31T19:26:38+01:00
 tags: ["crypto", "on-chain", "data"]
 category: crypto
 draft: false
 ---
 
-*A listed company reveals positions through quarterly filings. A public blockchain records transactions continuously in a permanent ledger that anyone can inspect. It looks like the opposite of regulatory opacity: no delay, no filer, no gatekeeper. But opacity has not disappeared. It has changed shape. This guide explains how to read the ledger, which metrics carry signal, and why radical transparency is never immediate readability.*
+*Portfolios disclosed to the SEC provide a snapshot at a given date. A public blockchain records activity as successive blocks are added. The ledger lets you follow transfers between addresses. Identifying who controls those addresses and interpreting the transfers takes another step.*
 
 ## The public permanent ledger
 
-A public blockchain is a replicated, timestamped database where validated transactions remain permanently recorded. Amounts, addresses, timestamps and balances are visible. Unlike a [13F filing](/en/guides/how-to-analyze-sec-13f-filings/) or a Form 4, there is no quarterly delay. The reference source is the network itself; running a node gives access to the full history without an intermediary.
+A public blockchain records validated transfers, including amounts, addresses and timing. A [Form 13F](/en/guides/how-to-analyze-sec-13f-filings/) provides a different kind of evidence. [Institutional investment managers that meet the SEC’s filing criteria](https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f) report their quarter-end holdings in Section 13(f) securities. The filing describes positions at a particular date. The blockchain records individual transfers as they occur.
 
 Two accounting models matter. Bitcoin uses UTXOs, unspent transaction outputs: a balance is the sum of fragments received and not yet spent. Ethereum uses an account model, closer to a balance ledger and better suited to smart contracts. This difference shapes which metrics are native and which are approximate.
 

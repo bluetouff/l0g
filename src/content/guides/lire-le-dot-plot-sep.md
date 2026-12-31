@@ -3,7 +3,7 @@ title: "Lire le dot plot et le SEP : les projections de la Fed, mode d'emploi"
 description: "Guide de référence sur le dot plot et le Summary of Economic Projections de la Fed : ce que le nuage de points montre vraiment, pourquoi ce n'est ni un plan ni une prévision mais une médiane d'avis individuels sur la politique appropriée, comment lire la tendance centrale, le taux neutre et l'écart avec le marché. Avec le SEP de juin 2026, premier sous Warsh, où la médiane 2026 a basculé d'une baisse à une hausse."
 summary: "Le dot plot est le nuage de points du Summary of Economic Projections de la Fed, publié quatre fois par an : chaque participant du FOMC y situe le taux directeur qu'il juge approprié pour chaque fin d'année et à long terme. Ce n'est ni un plan ni une promesse, mais une médiane d'avis individuels et anonymes, conditionnels à la prévision de chacun, qui change fortement d'un trimestre à l'autre."
 pubDate: 2026-06-30T12:30:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2026-12-31T19:26:38+01:00
 tags: ["macro", "banques centrales", "Fed"]
 category: fed
 draft: false
@@ -75,7 +75,7 @@ Par rapport au [SEP de mars](https://www.federalreserve.gov/monetarypolicy/fomcp
 
 ## Lire la trajectoire, le taux neutre et l'écart avec le marché
 
-Au-delà de l'année en cours, le dot plot dessine une trajectoire. En juin 2026, la médiane culmine à **3,8 %** fin 2026, puis redescend à **3,6 %** fin 2027 et **3,4 %** fin 2028 : ces trois médianes dessinent un profil de resserrement suivi d’un repli. Le point le plus à droite, la projection de long terme, mérite une attention particulière. Il représente le niveau vers lequel chaque variable convergerait sous une politique appropriée et en l'absence de nouveaux chocs. Pour le taux directeur, c'est l'estimation du taux neutre, le fameux r-étoile, ni accommodant ni restrictif. En juin 2026, il se situait autour de **3 %**, soit nettement en dessous du taux courant : l’écart donne un repère pour apprécier le degré de restriction de la politique monétaire.
+En juin 2026, les médianes de fin d’année s’établissaient à **3,8 %**, **3,6 %** et **3,4 %** pour 2026, 2027 et 2028. Dans le [tableau 1 du SEP](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260617.htm), la médiane de long terme du taux des fed funds était de **3,1 % en termes nominaux**, avec une inflation PCE de long terme à **2,0 %**. Soustraire 2,0 à 3,1 donne **environ 1,1 %** en termes réels. Cette approximation part des médianes du SEP. Le [r-étoile](https://www.newyorkfed.org/research/policy/rstar) est le taux réel de court terme compatible avec une économie à plein régime et une inflation stable. Son estimation dépend de la méthode retenue. Pour juger de la restriction de la politique monétaire à une date donnée, il faut aussi tenir compte de l’inflation attendue à l’horizon considéré.
 
 Le réflexe le plus utile n'est pas de lire la médiane seule, mais de la confronter au marché. Les contrats à terme sur fed funds, résumés par des outils comme la jauge FedWatch, donnent la trajectoire que le marché price réellement. Avant la réunion de juin, ce marché n'attendait aucune baisse en 2026 et anticipait plutôt une hausse d'ici la fin d'année. La médiane des points a convergé vers cette lecture. Quand dots et marché s'alignent, le signal se renforce ; quand ils divergent, l'un des deux se trompe, et c'est cet écart qu'il faut surveiller. Le positionnement des grands intervenants sur les futures de taux, lisible dans le [rapport COT de la CFTC](/guides/lire-cot-cftc/), complète utilement cette lecture.
 

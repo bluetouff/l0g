@@ -1,11 +1,11 @@
 ---
 title: "How to Read the U.S. Jobs Report: NFP and Its Traps"
-description: "A reference guide to the BLS Employment Situation: the two surveys that can contradict each other, what NFP really measures, the ±122,000 confidence interval that makes a single print fragile, monthly revisions and the annual benchmark revision that erased 911,000 jobs, the difference between U3 and U6, and why a falling unemployment rate can be bad news. With the May 2026 report as a case study."
+description: "Read the BLS Employment Situation report. Compare its payroll and household surveys, work out the NFP confidence interval and reproduce the March and April revisions from the May 2026 release."
 summary: "The U.S. jobs report, or Employment Situation, published by the BLS on the first Friday of the month, rests on two separate surveys: the establishment survey produces NFP, nonfarm payroll employment, while the household survey produces the unemployment rate. The headline is heavily traded but fragile: wide confidence interval, large revisions, and two measures that often disagree."
 pubDate: 2026-07-08T16:30:00+02:00
-updatedDate: 2026-07-08T16:30:00+02:00
+updatedDate: 2026-12-31T19:30:37+01:00
 sourceGuide: "lire-le-rapport-emploi-nfp"
-sourceUpdatedDate: 2026-06-30T14:00:00+02:00
+sourceUpdatedDate: 2026-12-31T19:30:37+01:00
 tags: ["macro", "employment", "central banks"]
 category: macro
 draft: false
@@ -25,7 +25,7 @@ These two employment measures often diverge, and that is normal: one counts jobs
 
 NFP measures the net monthly change in nonfarm payroll employment. In May 2026, it came in at **172,000**, far above consensus near 80,000, and was read as a robust labor market that pushed rate-cut expectations further away. The number includes a statistical adjustment, the birth-death model, which estimates jobs created or destroyed by firms that are born or die before appearing in the sample.
 
-The central trap is ignored by almost every comment: NFP is an estimate, not a count. The BLS states that the 90% confidence interval for the monthly change is roughly plus or minus **122,000**. In other words, the May print at **172,000** is, with 90% confidence, really somewhere between about **50,000** and **294,000**. Any print below **122,000** is not statistically distinguishable from zero. On top of that, the first estimate is based on only about **60%** of expected responses, versus **70%** before the pandemic. The number delivered as fact on the first Friday is therefore a first approximation, based on a fraction of a survey that covers only a quarter of employment.
+The [BLS](https://www.bls.gov/news.release/archives/empsit_06052026.htm) gives a margin of about **±122,000 jobs** for the 90% confidence interval around the monthly change. For the May 2026 estimate of **+172,000**, the interval runs from roughly **+50,000 to +294,000**. With that margin, a change small in absolute terms, such as **−50,000**, yields an interval that includes zero. The first estimate can also change as more responses arrive.
 
 <figure class="guide-figure">
   <div class="gf-title">Confidence interval for the NFP estimate</div>
@@ -41,34 +41,34 @@ The central trap is ignored by almost every comment: NFP is an estimate, not a c
   </svg>
   <div class="gf-scale"><span>0</span><span>+100</span><span>+200</span><span>+300</span></div>
   <div class="gf-notes">
-    <p>Below +122,000, the print is not distinguishable from zero.</p>
+    <p>An interval that includes zero leaves the direction of change uncertain.</p>
   </div>
-  <figcaption>The May 2026 NFP print, <strong>+172,000</strong>, carries a 90% confidence interval of about plus or minus <strong>122,000</strong>, or a real range from <strong>+50,000</strong> to <strong>+294,000</strong>. Any print below <strong>122,000</strong> is not statistically distinguishable from zero. Source: BLS, Employment Situation technical note, May 2026.</figcaption>
+  <figcaption>Applying the approximate <strong>±122,000</strong> margin to the May 2026 estimate of <strong>+172,000</strong> jobs gives a 90% interval of <strong>+50,000 to +294,000</strong>. Source · BLS, May 2026 release, technical note.</figcaption>
 </figure>
 
 ## Revisions, or why the first number often lies
 
-The report is corrected in two ways, and this is where much of the signal sits. First, each month, the previous two months are revised as late responses come in. In the May report, March was revised up from **29,000** to **214,000**, and April from **64,000** to **179,000**, adding **93,000** more jobs than initially reported. Revisions can go both ways, and they often move more than the current month’s surprise.
+Each month, the BLS revises its estimates for the previous two months as more responses arrive. In the [May 2026 release](https://www.bls.gov/news.release/archives/empsit_06052026.htm), March payroll growth went from **+185,000 to +214,000**, a revision of **+29,000**. April moved from **+115,000 to +179,000**, a revision of **+64,000**. Together, the two revisions added **93,000** jobs to estimated payroll growth over March and April.
 
-Second, once a year, the establishment survey is benchmarked to near-exhaustive unemployment-insurance records. The gap between the March survey estimate and the actual count is used as an approximate measure of total error. That correction has been huge in recent years. The preliminary benchmark revision for March 2025 subtracted **911,000** jobs, or **0.6%** of the total. Once the process was finalized in early 2026, 2025 job creation was cut from **584,000** to **181,000**, a reduction of more than **400,000** jobs: the actual pace was only about **15,000** per month, versus **48,000** shown in real time. For much of 2025, the reported labor market was almost three times stronger than the reality later confirmed. Reading NFP always means remembering that the first print can be erased.
+Each year the BLS also benchmarks the establishment survey to unemployment-insurance records. Its [preliminary September 2025 estimate](https://www.bls.gov/news.release/archives/prebmk_09092025.htm) put the downward adjustment to the March 2025 employment level at **911,000 jobs**, before seasonal adjustment. The [February 2026 release](https://www.bls.gov/news.release/archives/empsit_02112026.htm) separately reported that total payroll growth in 2025 had been revised from **+584,000 to +181,000**. Dividing by twelve gives averages of about **49,000 and 15,000 jobs a month**.
 
 <figure class="guide-figure">
   <div class="gf-title">When the revision erases the number</div>
   <div class="gf-unit">2025 job creation: average monthly pace, in thousands.</div>
   <ul class="gf-bars">
     <li class="gf-bar-row">
-      <div class="gf-label"><span>Reported in real time</span><b>≈ 48 / month</b></div>
+      <div class="gf-label"><span>Reported in real time</span><b>≈ 49 / month</b></div>
       <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
     </li>
     <li class="gf-bar-row">
       <div class="gf-label"><span>After benchmark revision</span><b>≈ 15 / month</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:31.25%;--gf-fill:var(--color-amber)"></span></span>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:31%;--gf-fill:var(--color-amber)"></span></span>
     </li>
   </ul>
   <div class="gf-notes">
     <p>2025 cut from +584,000 to +181,000 jobs, with preliminary March revision at −911,000. Source: BLS.</p>
   </div>
-  <figcaption>The benchmark revision cut 2025 job creation from <strong>584,000</strong> to <strong>181,000</strong>, an actual pace of roughly <strong>15,000</strong> per month versus the <strong>48,000</strong> shown at the time. The preliminary March 2025 revision alone subtracted <strong>911,000</strong> jobs. Source: BLS, CES program and benchmark revision.</figcaption>
+  <figcaption>The estimates for total payroll growth in 2025 translate to a monthly average of about <strong>49,000</strong> before the revision and <strong>15,000</strong> after it. Source · BLS, February 2026 release.</figcaption>
 </figure>
 
 ## Unemployment: U3, U6 and the participation trap
@@ -113,9 +113,8 @@ Read properly, the jobs report remains the best monthly X-ray of the U.S. labor 
 
 **Main sources:**
 
-- [BLS, “The Employment Situation, May 2026”](https://www.bls.gov/news.release/empsit.nr0.htm): NFP +172,000 in May, March and April revised to +214,000 and +179,000, average hourly earnings +0.3% month over month and +3.4% year over year, workweek at 34.3 hours, next release on July 2, 2026.
-- [BLS, Employment Situation technical note](https://www.bls.gov/news.release/empsit.tn.htm): two surveys, CES and CPS, birth-death model, benchmark revision using unemployment-insurance records, 90% confidence interval for monthly NFP change of plus or minus 122,000.
+- [BLS, archived May 2026 employment release](https://www.bls.gov/news.release/archives/empsit_06052026.htm). See the monthly revisions, both survey tables and the technical note on confidence intervals.
 - [BLS, Current Employment Statistics program](https://www.bls.gov/ces/): preliminary March 2025 benchmark revision of −911,000, or −0.6%, real average hourly earnings down 0.1% in May, publication schedule.
-- [BLS, household survey, Employment Situation A tables](https://www.bls.gov/news.release/empsit.pdf): U3 unemployment at 4.3%, broad U6 at 8.1%, participation rate at 61.8%, long-term unemployed and discouraged workers.
-- [Real Investment Advice, “BLS Jobs Report Is Broken?”](https://realinvestmentadvice.com/resources/blog/bls-jobs-report-is-broken-is-there-a-better-measure/): 2025 cut from +584,000 to +181,000 after benchmark, actual pace around 15,000 per month versus 48,000 reported, response rate falling toward 60%, sample covering 26% of employment.
+- [BLS, preliminary March 2025 benchmark estimate](https://www.bls.gov/news.release/archives/prebmk_09092025.htm).
+- [BLS, employment release incorporating the 2025 benchmark revision](https://www.bls.gov/news.release/archives/empsit_02112026.htm).
 - [CNBC, “Jobs report May 2026”](https://www.cnbc.com/2026/06/05/jobs-report-may-2026.html): print well above consensus, U6 slightly lower at 8.1%, household employment up 149,000, context around BLS leadership change in summer 2025.

@@ -5,9 +5,9 @@ ogTitle: "Who really finances U.S. debt? Read the TIC data"
 description: "Use U.S. Treasury TIC flows and holdings without misreading custody bias. Track Japan, China, the UK, Belgium, the Caymans and foreign demand."
 summary: "TIC data are the U.S. Treasury's cross-border securities data. They show foreign holdings and flows into U.S. assets, including Treasuries. They are indispensable for reading who finances U.S. debt, but they are custody-based: securities are assigned to the country of the custodian, not necessarily to the final owner."
 pubDate: 2026-06-30T11:00:00+02:00
-updatedDate: 2026-12-31T16:24:00+01:00
+updatedDate: 2026-12-31T19:28:04+01:00
 sourceGuide: "lire-les-donnees-tic"
-sourceUpdatedDate: 2026-12-31T16:24:00+01:00
+sourceUpdatedDate: 2026-12-31T19:28:04+01:00
 tags: ["macro", "debt", "dedollarization"]
 category: fed
 draft: false
@@ -19,7 +19,7 @@ draft: false
 
 Treasury International Capital is the set of reports maintained by the U.S. Treasury, with the New York Fed as agent, tracking portfolio capital movements between U.S. residents and non-residents. Two pieces matter for U.S. debt: monthly net purchases and sales of long-term U.S. securities by foreigners, and holdings data, especially the Major Foreign Holders table for Treasuries.
 
-At the end of 2025 non-residents held [roughly **$9.27 trillion** of Treasuries](https://ticdata.treasury.gov/Publish/mfhhis01.txt). For a separate measure of scale, the Congressional Research Service put foreign holdings at [**30%** of federal debt held by the public in December **2024**](https://www.congress.gov/crs-product/RS22331). The stock and the share refer to different year-ends. Foreign holders are a major source of financing alongside domestic investors.
+In the [Treasury’s historical MFH table](https://ticdata.treasury.gov/Publish/mfhhis01.txt), foreign holdings totalled **$9,270.5 billion in December 2025**, down from **$9,350.5 billion in November**. The figures measure the stock of securities attributed to nonresident holders. To express that stock as a share of US debt, choose a debt measure and take both amounts on the same date.
 
 The [Treasury’s historical MFH table](https://ticdata.treasury.gov/Publish/mfhhis01.txt) lists **$1,185.5 billion** for Japan, **$863.2 billion** for the United Kingdom and **$684.4 billion** for mainland China in December 2025. Belgium, Luxembourg, the Cayman Islands and Ireland also rank among the main holders. The reported country can reflect the place of custody or fund domicile.
 

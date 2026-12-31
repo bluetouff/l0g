@@ -3,7 +3,7 @@ title: "Lire les swaps de taux : IRS, OIS et swap spread"
 description: "Guide de référence sur les swaps de taux d'intérêt : la mécanique de l'échange fixe contre variable sur un notionnel, le taux de swap et sa courbe, l'OIS comme lecture des paris sur la banque centrale, la bascule de LIBOR vers SOFR, le swap spread et son signe qui s'inverse sur les longues maturités, le rôle de la compensation et des marges, et la spirale LDI britannique de 2022 comme cas d'école. Le plus grand marché de dérivés du monde, décodé."
 summary: "Un swap de taux échange des flux d'intérêts sur un capital de référence, le notionnel : une partie paie un taux fixe, l'autre un taux variable indexé sur le SOFR. C'est l'outil central de couverture du risque de taux et le plus grand marché de dérivés du monde. Le lire suppose de comprendre le taux de swap et sa courbe, l'OIS qui reflète la trajectoire anticipée de la banque centrale, la bascule de LIBOR vers SOFR, le swap spread contre le Treasury, et la mécanique de marge qui, lors de la crise LDI britannique de 2022, a transformé un choc de taux en ventes forcées de dette souveraine."
 pubDate: 2026-07-11T09:00:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2026-12-31T19:26:38+01:00
 tags: ["taux", "dérivés", "marchés", "banques centrales"]
 category: marches
 draft: false
@@ -44,9 +44,9 @@ L'OIS joue un second rôle, plus technique mais fondamental : il sert de taux «
 
 ## De LIBOR à SOFR : la grande bascule
 
-Pendant des décennies, la jambe variable des swaps s'indexait sur le [LIBOR](/glossaire/libor/), un taux interbancaire calculé à partir de déclarations de banques. Le scandale de sa manipulation, révélé après 2008, a scellé son sort. Pour le dollar, le LIBOR a cessé d'être publié fin juin 2023, remplacé par le [SOFR](/glossaire/sofr/), un taux adossé à des transactions réelles de pension livrée sur Treasuries, donc bien plus difficile à truquer. Nous détaillons sa fabrication dans notre [guide du marché du repo et du SOFR](/guides/lire-le-marche-du-repo-sofr/).
+La jambe variable de nombreux swaps en dollars était indexée sur le [LIBOR](/glossaire/libor/), calculé à partir des déclarations d’un panel de banques. Le [panel du LIBOR en dollars](https://www.fca.org.uk/news/news-stories/us-dollar-libor-panel-has-now-ceased) a cessé fin juin 2023. Les versions synthétiques à **un, trois et six mois** ont continué à être publiées pour faciliter la transition des contrats existants. La FCA situe leur [dernière publication au 30 septembre 2024](https://www.fca.org.uk/news/press-releases/end-libor). Le [SOFR](/glossaire/sofr/) repose sur des transactions de pension livrée garanties par des Treasuries. Le [guide du repo et du SOFR](/guides/lire-le-marche-du-repo-sofr/) détaille son calcul.
 
-La bascule n'est pas qu'un changement de nom. Le LIBOR incorporait une prime de risque bancaire et existait pour plusieurs maturités ; le SOFR est un taux au jour le jour, garanti, sans prime de crédit. Tout l'édifice des swaps a dû être reconstruit sur cette nouvelle fondation, et des instruments autrefois courants, comme les accords de taux futurs, ont quasiment disparu dans le monde post-LIBOR. C'est l'une des refontes de marché les plus vastes jamais menées, et elle s'est faite presque sans heurt.
+La bascule n'est pas qu'un changement de nom. Le LIBOR incorporait une prime de risque bancaire et existait pour plusieurs maturités ; le SOFR est un taux au jour le jour issu de prêts garantis par des Treasuries, sans la composante de crédit bancaire non garanti du LIBOR. Tout l'édifice des swaps a dû être reconstruit sur cette nouvelle fondation, et des instruments autrefois courants, comme les accords de taux futurs, ont quasiment disparu dans le monde post-LIBOR. C'est l'une des refontes de marché les plus vastes jamais menées, et elle s'est faite presque sans heurt.
 
 ## Le swap spread : swaps et Treasuries
 

@@ -1,9 +1,9 @@
 ---
 title: "Lire le rapport emploi américain : le NFP et ses pièges"
-description: "Guide de référence sur l'Employment Situation du BLS : les deux enquêtes qui se contredisent, ce que mesure vraiment le NFP, l'intervalle de confiance de plus ou moins 122 000 qui rend un chiffre fragile, les révisions mensuelles et la révision de référence annuelle qui a effacé 911 000 emplois, la différence entre U3 et U6, et pourquoi un taux de chômage qui baisse peut être une mauvaise nouvelle. Avec le rapport de mai 2026 comme cas d'école."
+description: "Lire le rapport emploi américain du BLS. Distinguer les enquêtes entreprises et ménages, calculer l’intervalle de confiance du NFP et refaire les révisions de mars et avril dans le communiqué de mai 2026."
 summary: "Le rapport emploi américain (Employment Situation), publié par le BLS le premier vendredi du mois, repose sur deux enquêtes distinctes : l'enquête entreprises produit le NFP (emplois salariés non agricoles), l'enquête ménages produit le taux de chômage. Le chiffre de tête est très suivi mais fragile : intervalle de confiance large, révisions importantes, et deux mesures qui se contredisent souvent."
 pubDate: 2026-06-30T14:00:00+02:00
-updatedDate: 2026-06-30T14:00:00+02:00
+updatedDate: 2026-12-31T19:30:37+01:00
 tags: ["macro", "emploi", "banques centrales"]
 category: macro
 draft: false
@@ -23,7 +23,7 @@ Ces deux mesures de l'emploi divergent souvent, et c'est normal : l'une recense 
 
 Le NFP mesure la variation nette du nombre d'emplois salariés non agricoles sur le mois. En mai 2026, il est ressorti à **172 000**, bien au-dessus du consensus d'environ 80 000, ce qui a été lu comme un marché du travail robuste et a éloigné un peu plus la perspective d'une baisse de taux. Le chiffre intègre un ajustement statistique, le modèle birth-death, qui estime les emplois créés ou détruits par les entreprises qui naissent et disparaissent sans figurer encore dans l'échantillon.
 
-Le piège central est ignoré de presque tous les commentaires : le NFP est une estimation, pas un comptage. Le BLS précise que l'intervalle de confiance à 90 % de la variation mensuelle est de l'ordre de plus ou moins **122 000**. Concrètement, le chiffre de mai à **172 000** est en réalité compris, à 90 % de confiance, entre environ **50 000** et **294 000**. Et tout chiffre publié sous **122 000** n'est statistiquement pas distinguable de zéro. À cela s'ajoute que la première estimation ne repose que sur environ **60 %** des réponses attendues, contre **70 %** avant la pandémie. Le nombre asséné comme un fait le premier vendredi est donc une première approximation, fondée sur une fraction d'un sondage qui ne couvre qu'un quart de l'emploi.
+Le [BLS](https://www.bls.gov/news.release/archives/empsit_06052026.htm) donne une marge d’environ **±122 000 emplois** pour l’intervalle de confiance à 90 % de la variation mensuelle. Pour les **+172 000** de mai 2026, cet intervalle va approximativement de **+50 000 à +294 000**. Avec cette marge, une variation proche de zéro en valeur absolue, comme **−50 000**, donne un intervalle qui contient zéro. La première estimation peut aussi bouger au fil des réponses reçues.
 
 <figure class="guide-figure">
   <div class="gf-title">L’intervalle de confiance du chiffre NFP</div>
@@ -39,34 +39,34 @@ Le piège central est ignoré de presque tous les commentaires : le NFP est une 
   </svg>
   <div class="gf-scale"><span>0</span><span>+100</span><span>+200</span><span>+300</span></div>
   <div class="gf-notes">
-    <p>Sous +122 000, le chiffre n&#x27;est pas distinguable de zéro.</p>
+    <p>Quand l’intervalle contient zéro, le test ne permet pas de trancher le sens de la variation.</p>
   </div>
-  <figcaption>Le NFP de mai 2026, <strong>+172 000</strong>, porte un intervalle de confiance à 90 % d'environ plus ou moins <strong>122 000</strong>, soit une fourchette réelle de <strong>+50 000</strong> à <strong>+294 000</strong>. Tout chiffre publié sous <strong>122 000</strong> n'est pas statistiquement distinguable de zéro. Source : BLS, note technique de l'Employment Situation, mai 2026.</figcaption>
+  <figcaption>Pour l’estimation de mai 2026, <strong>+172 000</strong> emplois, appliquer la marge approximative de <strong>±122 000</strong> donne un intervalle à 90 % de <strong>+50 000 à +294 000</strong>. Source · BLS, communiqué de mai 2026, note technique.</figcaption>
 </figure>
 
 ## Les révisions, ou pourquoi le premier chiffre ment souvent
 
-Le rapport se corrige de deux façons, et c'est là que se joue l'essentiel. Chaque mois d'abord, les deux mois précédents sont révisés à mesure que les réponses tardives arrivent. Dans le rapport de mai, mars a été relevé de **29 000** à **214 000** et avril de **64 000** à **179 000**, soit **93 000** emplois de plus que publié initialement. Ces révisions peuvent aller dans les deux sens, et elles déplacent souvent plus que la surprise du mois.
+Chaque mois, le BLS révise ses estimations des deux mois précédents à mesure que des réponses arrivent. Dans le [communiqué de mai 2026](https://www.bls.gov/news.release/archives/empsit_06052026.htm), la variation de mars est passée de **+185 000 à +214 000** emplois, soit **+29 000**. Celle d’avril est passée de **+115 000 à +179 000**, soit **+64 000**. Au total, l’estimation des créations d’emplois de mars et d’avril augmente de **93 000**.
 
-Une fois par an ensuite, l'enquête entreprises est recalée sur les registres quasi exhaustifs de l'assurance chômage, c'est la révision de référence. L'écart entre l'estimation par sondage de mars et le décompte réel sert de mesure approchée de l'erreur totale. Or cette correction a été massive ces dernières années. La révision de référence préliminaire pour mars 2025 a retranché **911 000** emplois, soit **0,6 %** du total. Une fois le processus bouclé début 2026, la création d'emplois de l'année 2025 a été ramenée de **584 000** à **181 000**, une coupe de plus de **400 000** postes : le rythme réel n'était plus que d'environ **15 000** emplois par mois, contre les **48 000** affichés en temps réel. Pendant une grande partie de 2025, le marché du travail rapporté était près de trois fois plus vigoureux que la réalité confirmée ensuite. Lire le NFP, c'est donc toujours garder à l'esprit que le premier chiffre peut être effacé.
+Le BLS recale aussi chaque année l’enquête auprès des établissements sur les registres de l’assurance chômage. Son [estimation préliminaire de septembre 2025](https://www.bls.gov/news.release/archives/prebmk_09092025.htm) indiquait une baisse de **911 000 emplois** du niveau de mars 2025 avant correction des variations saisonnières. Le [communiqué de février 2026](https://www.bls.gov/news.release/archives/empsit_02112026.htm) indique séparément que la croissance totale des emplois salariés en 2025 a été révisée de **+584 000 à +181 000**. Sur douze mois, ces deux estimations donnent environ **49 000 et 15 000 emplois par mois**.
 
 <figure class="guide-figure">
   <div class="gf-title">Quand la révision efface le chiffre</div>
   <div class="gf-unit">Création d&#x27;emplois en 2025 : rythme mensuel moyen, en milliers.</div>
   <ul class="gf-bars">
     <li class="gf-bar-row">
-      <div class="gf-label"><span>Annoncé en temps réel</span><b>≈ 48 / mois</b></div>
+      <div class="gf-label"><span>Annoncé en temps réel</span><b>≈ 49 / mois</b></div>
       <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
     </li>
     <li class="gf-bar-row">
       <div class="gf-label"><span>Après révision de référence</span><b>≈ 15 / mois</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:31.25%;--gf-fill:var(--color-amber)"></span></span>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:31%;--gf-fill:var(--color-amber)"></span></span>
     </li>
   </ul>
   <div class="gf-notes">
     <p>Année 2025 ramenée de +584 000 à +181 000 emplois (révision préliminaire de mars : −911 000). Source : BLS.</p>
   </div>
-  <figcaption>La révision de référence a ramené la création d'emplois de 2025 de <strong>584 000</strong> à <strong>181 000</strong>, soit un rythme réel d'environ <strong>15 000</strong> par mois contre les <strong>48 000</strong> affichés sur le moment. La révision préliminaire pour mars 2025 retranchait à elle seule <strong>911 000</strong> emplois. Source : BLS, programme CES et révision de référence.</figcaption>
+  <figcaption>La révision des créations d’emplois pour l’ensemble de 2025 correspond à des rythmes mensuels moyens d’environ <strong>49 000</strong> avant révision et <strong>15 000</strong> après. Source · BLS, communiqué de février 2026.</figcaption>
 </figure>
 
 ## Le chômage : U3, U6 et le piège de la participation
@@ -113,9 +113,8 @@ Bien lu, le rapport emploi reste la meilleure radiographie mensuelle du marché 
 
 **Sources principales :**
 
-- [BLS, « The Employment Situation, May 2026 »](https://www.bls.gov/news.release/empsit.nr0.htm) : NFP de +172 000 en mai, révisions de mars (+214 000) et avril (+179 000), salaire horaire +0,3 % sur le mois et +3,4 % sur un an, durée du travail à 34,3 heures, prochaine parution le 2 juillet 2026.
-- [BLS, note technique de l'Employment Situation](https://www.bls.gov/news.release/empsit.tn.htm) : deux enquêtes (CES et CPS), modèle birth-death, révision de référence sur les registres de l'assurance chômage, intervalle de confiance à 90 % de la variation mensuelle du NFP de plus ou moins 122 000.
+- [BLS, communiqué archivé sur l’emploi de mai 2026](https://www.bls.gov/news.release/archives/empsit_06052026.htm). L’archive réunit les révisions mensuelles, les deux enquêtes et la note technique sur les intervalles de confiance.
 - [BLS, programme Current Employment Statistics](https://www.bls.gov/ces/) : révision de référence préliminaire pour mars 2025 de −911 000 (−0,6 %), salaire horaire réel en baisse de 0,1 % en mai, calendrier des publications.
-- [BLS, enquête ménages (Employment Situation, données A)](https://www.bls.gov/news.release/empsit.pdf) : taux de chômage U3 à 4,3 %, mesure large U6 à 8,1 %, taux de participation à 61,8 %, chômeurs de longue durée et travailleurs découragés.
-- [Real Investment Advice, « BLS Jobs Report Is Broken? »](https://realinvestmentadvice.com/resources/blog/bls-jobs-report-is-broken-is-there-a-better-measure/) : année 2025 ramenée de +584 000 à +181 000 au benchmark, rythme réel d'environ 15 000 par mois contre 48 000 affichés, taux de réponse en baisse vers 60 %, échantillon couvrant 26 % de l'emploi.
+- [BLS, estimation préliminaire du recalage de mars 2025](https://www.bls.gov/news.release/archives/prebmk_09092025.htm).
+- [BLS, communiqué intégrant les chiffres recalés de 2025](https://www.bls.gov/news.release/archives/empsit_02112026.htm).
 - [CNBC, « Jobs report May 2026 »](https://www.cnbc.com/2026/06/05/jobs-report-may-2026.html) : chiffre très au-dessus du consensus, U6 en léger repli à 8,1 %, employés en hausse de 149 000 côté ménages, contexte du remaniement de la direction du BLS à l'été 2025.

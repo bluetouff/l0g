@@ -4,9 +4,9 @@ seoTitle: "How to read the Fed dot plot and SEP | l0g"
 description: "A reference guide to the Federal Reserve dot plot and Summary of Economic Projections: what the dots really show, why they are neither a plan nor a forecast but a median of individual views on appropriate policy, how to read the central tendency, the neutral rate and the gap with market pricing. With the June 2026 SEP, the first under Warsh, where the 2026 median flipped from an implied cut to an implied hike."
 summary: "The dot plot is the cluster of rate projections in the Fed’s Summary of Economic Projections, published four times a year. Each FOMC participant marks the policy rate they judge appropriate for each year-end and the longer run. It is not a plan or promise, but a set of anonymous, individual, conditional views that can shift sharply from one quarter to the next."
 pubDate: 2026-07-08T18:00:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2026-12-31T19:26:38+01:00
 sourceGuide: "lire-le-dot-plot-sep"
-sourceUpdatedDate: 2026-12-31
+sourceUpdatedDate: 2026-12-31T19:26:38+01:00
 tags: ["macro", "central banks", "Fed"]
 category: fed
 draft: false
@@ -52,7 +52,7 @@ Compared with the [March SEP](https://www.federalreserve.gov/monetarypolicy/fomc
 
 ## Reading the path, neutral rate and market gap
 
-Beyond the current year, the dot plot draws a path. In June 2026, the median peaked at **3.8%** at end-2026, then slipped to **3.6%** at end-2027 and **3.4%** at end-2028: those three medians describe a tightening followed by a partial reversal. The far-right point, the longer-run projection, deserves special attention. It represents the level to which each variable would converge under appropriate policy and in the absence of new shocks. For the policy rate, it is the estimate of the neutral rate, the famous r-star, neither accommodative nor restrictive. In June 2026 it sat around **3%**, well below the current rate: that gap provides a reference for judging how restrictive policy was.
+The June 2026 medians for the year-end policy rate were **3.8%**, **3.6%** and **3.4%** for 2026 through 2028. [SEP Table 1](https://www.federalreserve.gov/monetarypolicy/fomcprojtabl20260617.htm) put the longer-run median federal funds rate at **3.1% in nominal terms** and longer-run PCE inflation at **2.0%**. The difference gives an approximate real rate of **1.1%** implied by those medians. [R-star](https://www.newyorkfed.org/research/policy/rstar) is the real short-term rate consistent with an economy at full strength and stable inflation. Its estimate depends on the method used. Assessing how restrictive policy is at a given date also requires checking expected inflation at the relevant horizon.
 
 The most useful reflex is not to read the median alone, but to compare it with the market. Fed funds futures, summarized by tools such as FedWatch, show the path markets actually price. Before the June meeting, that market expected no 2026 cut and leaned toward a hike by year-end. The median dots converged toward that reading. When dots and market align, the signal strengthens. When they diverge, one of them is wrong, and that gap becomes the thing to watch. Positioning in rate futures, visible through the [CFTC COT report](/en/guides/read-cftc-cot-report/), usefully completes the read.
 
