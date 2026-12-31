@@ -35,22 +35,30 @@ At 119 days, the trade earns **$28,267.37** in the reference example, including 
 
 A **30-day** delay adds **$993.54** to the Exxon borrow fee and **$2,876.00** to the interest on the cash loan. The trade earns **2.03%** on equity over 149 days, or **5.05% annualized**. A **90-day** delay adds **$2,980.63** and **$8,628.00** respectively. The return falls to **1.39%** over 209 days, or **2.44% annualized**.
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 252" role="img" aria-labelledby="delay-en-title delay-en-desc" style="display:block;width:100%;height:auto">
-<title id="delay-en-title">Annualized return by holding period</title><desc id="delay-en-desc">From 119 to 209 days, the annualized return falls from 7.40% to 4.15% at constant profit. With extra costs it falls to 2.44%.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<text x="12" y="21">Annualized return by holding period</text>
-<path d="M12 43H36" stroke="var(--color-muted)" stroke-width="2.5" stroke-dasharray="5 3"/><text x="43" y="49">Time alone</text>
-<path d="M205 43H229" stroke="var(--color-accent)" stroke-width="2.5"/><text x="236" y="49">Time and carry</text>
-<path d="M65 68H380 M65 131H380" stroke="var(--color-line-strong)" stroke-dasharray="2 4"/><path d="M65 194H380" stroke="var(--color-muted)"/>
-<text x="52" y="73" text-anchor="end">8%</text><text x="52" y="136" text-anchor="end">4%</text><text x="52" y="199" text-anchor="end">0%</text>
-<path d="M65 77.45L170 101.55L380 128.64" fill="none" stroke="var(--color-muted)" stroke-width="2.5" stroke-dasharray="5 3"/>
-<path d="M65 77.45L170 114.46L380 155.57" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
-<g fill="var(--color-accent)"><circle cx="65" cy="77.45" r="3"/><circle cx="170" cy="114.46" r="3"/><circle cx="380" cy="155.57" r="3"/></g>
-<text x="65" y="218" text-anchor="middle">119</text><text x="170" y="218" text-anchor="middle">149</text><text x="380" y="218" text-anchor="middle">209</text>
-<text x="222" y="243" text-anchor="middle">Calendar days</text>
-</g></svg>
-<figcaption>Compound rates on a 365-day basis. Carry costs rise by $128.9847975 for each day of delay. Both lines hold dividends constant.</figcaption>
+<figure class="guide-figure gf-compact">
+  <div class="gf-title">Annualized return by holding period</div>
+  <div class="gf-series">
+    <span class="gf-dashed" style="--gf-series-color:var(--color-muted)">Time alone</span>
+    <span style="--gf-series-color:var(--color-accent)">Time and carry</span>
+  </div>
+  <div class="gf-diagram" style="--gf-w:420;--gf-h:182;--gf-top:50">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 420 182" role="img" aria-labelledby="delay-en-title delay-en-desc" style="display:block;width:100%;height:auto">
+      <title id="delay-en-title">Annualized return by holding period</title>
+      <desc id="delay-en-desc">From 119 to 209 days, the annualized return falls from 7.40% to 4.15% at constant profit. With extra costs it falls to 2.44%.</desc>
+      <path d="M65 68H380 M65 131H380" stroke="var(--color-line-strong)" stroke-dasharray="2 4"/><path d="M65 194H380" stroke="var(--color-muted)"/>
+      <path d="M65 77.45L170 101.55L380 128.64" fill="none" stroke="var(--color-muted)" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <path d="M65 77.45L170 114.46L380 155.57" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
+      <g fill="var(--color-accent)"><circle cx="65" cy="77.45" r="3"/><circle cx="170" cy="114.46" r="3"/><circle cx="380" cy="155.57" r="3"/></g>
+    </svg>
+    <span class="gf-right" style="--x:52;--y:68">8%</span>
+    <span class="gf-right" style="--x:52;--y:131">4%</span>
+    <span class="gf-right" style="--x:52;--y:194">0%</span>
+    <span style="--x:65;--y:217">119</span>
+    <span style="--x:170;--y:217">149</span>
+    <span style="--x:380;--y:217">209</span>
+  </div>
+  <div class="gf-axis-title">Calendar days</div>
+  <figcaption>Compound rates on a 365-day basis. Carry costs rise by $128.9847975 for each day of delay. Both lines hold dividends constant.</figcaption>
 </figure>
 
 ## Check whether the delay crosses a dividend ex-date

@@ -32,35 +32,33 @@ These are the fields to pull out of the public record. The entry showed a **17 D
 | **Right to Work, Right to Rent, Disclosure and Barring Service** | These are supplementary codes for specific uses. For a hiring check, look for **Right to Work**. |
 | **6 October 2026 → 4 November 2028** | The issue and expiry dates shown for the certificate. Reopen the live entry on the day of the check to confirm the status and dates then in force. |
 
-<figure style="margin-block:1.35rem 1.6rem">
-  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 174" role="img" aria-labelledby="easyid-en-title easyid-en-desc" style="width:100%;height:auto;max-width:480px;display:block;margin-inline:auto;font-family:var(--font-read)">
-    <title id="easyid-en-title">Checking an applicant and certifying the service</title>
-    <desc id="easyid-en-desc">The applicant presents a document to EasyID, supplied by Yoti. The employer receives the result. Kantara certifies the service and OfDIA publishes its register entry.</desc>
-    <g fill="none" stroke="var(--color-signal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+<figure class="guide-figure gf-compact">
+  <div class="gf-diagram" style="--gf-w:440;--gf-h:202">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 202" role="img" aria-labelledby="easyid-en-title easyid-en-desc" style="display:block;width:100%;height:auto">
+      <title id="easyid-en-title">Checking an applicant and certifying the service</title>
+      <desc id="easyid-en-desc">The applicant presents a document to EasyID, supplied by Yoti. The employer receives the result. Kantara certifies the service and OfDIA publishes its register entry.</desc>
+      <g fill="none" stroke="var(--color-signal)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M66 58H208m-6-4 6 4-6 4M232 58H374m-6-4 6 4-6 4"/>
       <circle cx="59" cy="58" r="3.5"/>
       <circle cx="220" cy="58" r="6"/>
       <circle cx="381" cy="58" r="3.5"/>
-    </g>
-    <g fill="none" stroke="var(--color-muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M59 133v-17h322v17M220 116V72m-4 6 4-6 4 6"/>
-      <circle cx="59" cy="137" r="3.5"/>
-      <circle cx="381" cy="137" r="3.5"/>
-    </g>
-    <g fill="var(--color-paper)" font-size="17.5" text-anchor="middle">
-      <text x="59" y="34">Applicant</text>
-      <text x="220" y="34" fill="var(--color-signal)" font-weight="550">EasyID / Yoti</text>
-      <text x="381" y="34">Employer</text>
-      <text x="59" y="162">Kantara</text>
-      <text x="381" y="162">OfDIA</text>
-    </g>
-    <g fill="var(--color-muted)" font-size="16.5" text-anchor="middle">
-      <text x="138" y="83">Document</text>
-      <text x="302" y="83">Result</text>
-      <text x="138" y="107">Certifies</text>
-      <text x="302" y="107">Registers</text>
-    </g>
-  </svg>
+      </g>
+      <g fill="none" stroke="var(--color-muted)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M59 159v-17h322v17M220 142V72m-4 6 4-6 4 6"/>
+      <circle cx="59" cy="163" r="3.5"/>
+      <circle cx="381" cy="163" r="3.5"/>
+      </g>
+    </svg>
+    <span style="--x:59;--y:25">Applicant</span>
+    <span class="gf-highlight" style="--x:220;--y:25">EasyID / Yoti</span>
+    <span style="--x:381;--y:25">Employer</span>
+    <span style="--x:138;--y:84">Document</span>
+    <span style="--x:302;--y:84">Result</span>
+    <span style="--x:138;--y:117">Certifies</span>
+    <span style="--x:302;--y:117">Registers</span>
+    <span style="--x:59;--y:187">Kantara</span>
+    <span style="--x:381;--y:187">OfDIA</span>
+  </div>
   <figcaption>EasyID handles the applicant’s evidence. Kantara and the Office for Digital Identities and Attributes (OfDIA) deal with the service itself. Sources <a href="#source-S02">S02</a>, <a href="#source-S04">S04</a> and <a href="#source-S05">S05</a>.</figcaption>
 </figure>
 

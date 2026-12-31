@@ -30,24 +30,31 @@ Pour isoler le mécanisme, prenons un fonds fictif qui atteint exactement son ob
 
 La part a gagné **20** à la hausse, puis perdu environ **21,82** à la baisse. L’écart de **1,82** vient de la composition des rendements journaliers. L’indice termine à son niveau initial avec une variation cumulée de **0 %**.
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 224" role="img" aria-labelledby="etf-roundtrip-fr-title etf-roundtrip-fr-desc" style="display:block;width:100%;height:auto">
-<title id="etf-roundtrip-fr-title">L’indice revient à 100, le fonds termine à 98,18</title>
-<desc id="etf-roundtrip-fr-desc">Clôtures en base 100. L’indice monte à 110 et revient à 100. Le fonds monte à 120 et finit à 98,18.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<path d="M16 19h27" stroke="var(--color-muted)" stroke-width="2" stroke-dasharray="4 3"/><text x="50" y="24">Indice</text>
-<path d="M146 19h27" stroke="var(--color-signal)" stroke-width="3"/><text x="180" y="24">ETF x2</text>
-<path d="M36 160H358" stroke="var(--color-line-strong)" fill="none"/>
-<path d="M36 160L194 109L352 160" fill="none" stroke="var(--color-muted)" stroke-width="2" stroke-dasharray="5 4"/>
-<path d="M36 160L194 58L352 169.27" fill="none" stroke="var(--color-signal)" stroke-width="2.6"/>
-<g fill="var(--color-muted)"><circle cx="194" cy="109" r="3.5"/><circle cx="352" cy="160" r="3.5"/></g>
-<g fill="var(--color-signal)"><circle cx="36" cy="160" r="4"/><circle cx="194" cy="58" r="4"/><circle cx="352" cy="169.27" r="4"/></g>
-<text x="16" y="147">100</text><text x="194" y="49" text-anchor="middle">120</text><text x="194" y="131" text-anchor="middle">110</text>
-<text x="365" y="155">100</text><text x="365" y="184">98,18</text>
-<text x="36" y="210" text-anchor="middle">Départ</text><text x="194" y="210" text-anchor="middle">Séance 1</text><text x="352" y="210" text-anchor="middle">Séance 2</text>
-</g>
-</svg>
-<figcaption>Simulation des clôtures sur une même échelle, en base 100. Le modèle double chaque rendement quotidien de l’indice avant coûts. Les deux courbes reprennent les valeurs du tableau.</figcaption>
+<figure class="guide-figure gf-compact">
+  <div class="gf-series">
+    <span class="gf-dashed" style="--gf-series-color:var(--color-muted)">Indice</span>
+    <span style="--gf-series-color:var(--color-signal)">ETF x2</span>
+  </div>
+  <div class="gf-diagram" style="--gf-w:436;--gf-h:210;--gf-top:18">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 436 210" role="img" aria-labelledby="etf-roundtrip-fr-title etf-roundtrip-fr-desc" style="display:block;width:100%;height:auto">
+      <title id="etf-roundtrip-fr-title">L’indice revient à 100, le fonds termine à 98,18</title>
+      <desc id="etf-roundtrip-fr-desc">Clôtures en base 100. L’indice monte à 110 et revient à 100. Le fonds monte à 120 et finit à 98,18.</desc>
+      <path d="M36 160H358" stroke="var(--color-line-strong)" fill="none"/>
+      <path d="M36 160L194 109L352 160" fill="none" stroke="var(--color-muted)" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M36 160L194 58L352 169.27" fill="none" stroke="var(--color-signal)" stroke-width="2.6"/>
+      <g fill="var(--color-muted)"><circle cx="194" cy="109" r="3.5"/><circle cx="352" cy="160" r="3.5"/></g>
+      <g fill="var(--color-signal)"><circle cx="36" cy="160" r="4"/><circle cx="194" cy="58" r="4"/><circle cx="352" cy="169.27" r="4"/></g>
+    </svg>
+    <span style="--x:27;--y:135">100</span>
+    <span class="gf-highlight" style="--x:194;--y:35">120</span>
+    <span style="--x:194;--y:133">110</span>
+    <span class="gf-left" style="--x:365;--y:145">100</span>
+    <span class="gf-left gf-highlight" style="--x:365;--y:180">98,18</span>
+    <span style="--x:36;--y:211">Départ</span>
+    <span style="--x:194;--y:211">Séance 1</span>
+    <span style="--x:352;--y:211">Séance 2</span>
+  </div>
+  <figcaption>Simulation des clôtures sur une même échelle, en base 100. Le modèle double chaque rendement quotidien de l’indice avant coûts. Les deux courbes reprennent les valeurs du tableau.</figcaption>
 </figure>
 
 ## Pourquoi l’exposition passe de 200 à 240

@@ -31,20 +31,21 @@ The bid **did complete**. On 8 June 2023, the state acquired the remaining share
 
 The second row assumes a **break price**, the price at which the holder could sell after a failed deal. The €7.84 July close is observable. Its use as the exit price is hypothetical. EDF’s generation outlook, power prices and the wider stock market could all change the value of its shares in the meantime. At that assumed exit, **(7.84 − 11.88) ÷ 11.88 = −34.01%**, rounded. [S02](#source-S02)
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 166" style="display:block;width:100%;height:auto" role="img" aria-labelledby="edf-en-title edf-en-desc">
-<title id="edf-en-title">Profit and loss on 100 EDF shares</title>
-<desc id="edf-en-desc">The €12 profit extends just to the right of zero. The hypothetical €404 loss extends to the left.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<text x="12" y="23">Profit and loss on 100 EDF shares</text>
-<path d="M365 65V84 M365 115V144" fill="none" stroke="var(--color-line-strong)" stroke-width="1.5"/>
-<text x="12" y="59">Bid completes</text><text x="402" y="59" text-anchor="end">+€12</text>
-<path d="M365 74h9.6" fill="none" stroke="var(--color-signal)" stroke-width="6"/>
-<text x="12" y="109">Break at pre-bid price</text><text x="402" y="109" text-anchor="end">−€404</text>
-<path d="M41.8 124H365" fill="none" stroke="var(--color-accent)" stroke-width="6"/>
-<text x="365" y="160" text-anchor="middle">€0</text>
-</g></svg>
-<figcaption>Euro profit or loss on the €1,188 invested on 10 August 2022. Both lines use the same scale. The loss assumes a sale at €7.84. <a href="#source-S02">S02</a> · <a href="#source-S03">S03</a></figcaption>
+<figure class="guide-figure gf-compact" style="--gf-zero:90%" aria-labelledby="edf-en-title" aria-describedby="edf-en-desc">
+  <div class="gf-title" id="edf-en-title">Profit and loss on 100 EDF shares</div>
+  <span id="edf-en-desc" hidden>The €12 profit extends just to the right of zero. The hypothetical €404 loss extends to the left.</span>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Bid completes</span><b>+€12</b></div>
+      <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:90%;--gf-width:2.4%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Break at pre-bid price</span><b>−€404</b></div>
+      <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:9.2%;--gf-width:80.8%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-zero">€0</div>
+  <figcaption>Euro profit or loss on the €1,188 invested on 10 August 2022. Both lines use the same scale. The loss assumes a sale at €7.84. <a href="#source-S02">S02</a> · <a href="#source-S03">S03</a></figcaption>
 </figure>
 
 ## Find the success rate that covers the downside

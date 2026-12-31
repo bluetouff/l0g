@@ -37,22 +37,32 @@ The broker lends shares on one side of the trade and cash on the other. The exam
 
 The **1%** fee uses a constant balance equal to the initial value of the Exxon short. For an actual trade, sum the daily charges using the broker’s collateral marks, borrow rates and settlement dates. If entering gross borrow fees, add any interest credited on short sale proceeds separately. The **6%** applies only to the cash debit. Both rates are illustrative. [S07](#source-S07)
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 232" role="img" aria-labelledby="net-en-title net-en-desc" style="display:block;width:100%;height:auto">
-<title id="net-en-title">From gross spread to net profit</title><desc id="net-en-desc">The $41,852.71 spread rises by $1,763.85 after dividends, then falls by $3,941.06 and $11,408.13 to $28,267.37.</desc>
-<g fill="var(--color-paper)" font-size="16"><text x="12" y="21">From gross spread to net profit</text>
-<text x="12" y="46">Price spread</text><text x="408" y="46" text-anchor="end">$41,852.71</text>
-<path d="M12 57H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M12.00 57H376.12" stroke="var(--color-muted)" stroke-width="5"/>
-<text x="12" y="87">After dividends</text><text x="408" y="87" text-anchor="end">$43,616.56</text>
-<path d="M12 98H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M376.12 98H391.46" stroke="var(--color-signal)" stroke-width="5"/>
-<text x="12" y="128">After stock borrow</text><text x="408" y="128" text-anchor="end">$39,675.50</text>
-<path d="M12 139H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M391.46 139H357.18" stroke="var(--color-accent)" stroke-width="5"/>
-<text x="12" y="169">After interest</text><text x="408" y="169" text-anchor="end">$28,267.37</text>
-<path d="M12 180H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M357.18 180H257.93" stroke="var(--color-accent)" stroke-width="5"/>
-<text x="12" y="210">Net profit</text><text x="408" y="210" text-anchor="end">$28,267.37</text>
-<path d="M12 221H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M12.00 221H257.93" stroke="var(--color-signal)" stroke-width="5"/>
-</g></svg>
-<figcaption>Cumulative US dollar profit over 119 days. Intermediate segments show how much each item adds or subtracts. Assumed rates are 1% on stock borrow and 6% on cash debt. <a href="#source-S01">S01</a> · <a href="#source-S03">S03</a> · <a href="#source-S04">S04</a></figcaption>
+<figure class="guide-figure gf-compact" aria-labelledby="net-en-title" aria-describedby="net-en-desc">
+  <div class="gf-title" id="net-en-title">From gross spread to net profit</div>
+  <span id="net-en-desc" hidden>The $41,852.71 spread rises by $1,763.85 after dividends, then falls by $3,941.06 and $11,408.13 to $28,267.37.</span>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Price spread</span><b>$41,852.71</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 4185271 / 4500000);--gf-fill:var(--color-muted)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>After dividends</span><b>$43,616.56</b></div>
+      <span class="gf-meter" aria-hidden="true"><span class="gf-change" style="--gf-start:calc(100% * 4185271 / 4500000);--gf-width:calc(100% * 176385 / 4500000);--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>After stock borrow</span><b>$39,675.50</b></div>
+      <span class="gf-meter" aria-hidden="true"><span class="gf-change" style="--gf-start:calc(100% * 3967550 / 4500000);--gf-width:calc(100% * 394106 / 4500000);--gf-fill:var(--color-accent)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>After interest</span><b>$28,267.37</b></div>
+      <span class="gf-meter" aria-hidden="true"><span class="gf-change" style="--gf-start:calc(100% * 2826737 / 4500000);--gf-width:calc(100% * 1140813 / 4500000);--gf-fill:var(--color-accent)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Net profit</span><b>$28,267.37</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 2826737 / 4500000);--gf-fill:var(--color-signal)"></span></span>
+    </li>
+  </ul>
+  <figcaption>Cumulative US dollar profit over 119 days. Intermediate segments show how much each item adds or subtracts. Assumed rates are 1% on stock borrow and 6% on cash debt. <a href="#source-S01">S01</a> · <a href="#source-S03">S03</a> · <a href="#source-S04">S04</a></figcaption>
 </figure>
 
 ## Divide the net profit by equity committed

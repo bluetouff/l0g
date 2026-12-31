@@ -33,22 +33,30 @@ Le résultat de référence est de **28 267,37 $** sur 119 jours, après dividen
 
 Avec **30 jours** de report, l’arbitragiste paie **993,54 $** de plus pour les actions Exxon et **2 876,00 $** de plus sur son crédit. Le gain de période tombe à **2,03 %** du capital engagé, soit **5,05 % annualisés** sur 149 jours. Avec **90 jours**, les deux coûts supplémentaires sont de **2 980,63 $** et **8 628,00 $**. Le gain de période est alors de **1,39 %**, soit **2,44 % annualisés** sur 209 jours.
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 252" role="img" aria-labelledby="delay-fr-title delay-fr-desc" style="display:block;width:100%;height:auto">
-<title id="delay-fr-title">Rendement annualisé selon la durée</title><desc id="delay-fr-desc">De 119 à 209 jours, le rendement baisse de 7,40 à 4,15 % à gain constant. Avec les coûts supplémentaires, il tombe à 2,44 %.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<text x="12" y="21">Rendement annualisé selon la durée</text>
-<path d="M12 43H36" stroke="var(--color-muted)" stroke-width="2.5" stroke-dasharray="5 3"/><text x="43" y="49">Délai seul</text>
-<path d="M205 43H229" stroke="var(--color-accent)" stroke-width="2.5"/><text x="236" y="49">Délai et portage</text>
-<path d="M65 68H380 M65 131H380" stroke="var(--color-line-strong)" stroke-dasharray="2 4"/><path d="M65 194H380" stroke="var(--color-muted)"/>
-<text x="52" y="73" text-anchor="end">8 %</text><text x="52" y="136" text-anchor="end">4 %</text><text x="52" y="199" text-anchor="end">0 %</text>
-<path d="M65 77.45L170 101.55L380 128.64" fill="none" stroke="var(--color-muted)" stroke-width="2.5" stroke-dasharray="5 3"/>
-<path d="M65 77.45L170 114.46L380 155.57" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
-<g fill="var(--color-accent)"><circle cx="65" cy="77.45" r="3"/><circle cx="170" cy="114.46" r="3"/><circle cx="380" cy="155.57" r="3"/></g>
-<text x="65" y="218" text-anchor="middle">119</text><text x="170" y="218" text-anchor="middle">149</text><text x="380" y="218" text-anchor="middle">209</text>
-<text x="222" y="243" text-anchor="middle">Jours calendaires</text>
-</g></svg>
-<figcaption>Taux composés sur une base de 365 jours. Le portage ajoute 128,9847975 $ par jour de report dans ce scénario. Les deux courbes gardent les dividendes constants.</figcaption>
+<figure class="guide-figure gf-compact">
+  <div class="gf-title">Rendement annualisé selon la durée</div>
+  <div class="gf-series">
+    <span class="gf-dashed" style="--gf-series-color:var(--color-muted)">Délai seul</span>
+    <span style="--gf-series-color:var(--color-accent)">Délai et portage</span>
+  </div>
+  <div class="gf-diagram" style="--gf-w:420;--gf-h:182;--gf-top:50">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 50 420 182" role="img" aria-labelledby="delay-fr-title delay-fr-desc" style="display:block;width:100%;height:auto">
+      <title id="delay-fr-title">Rendement annualisé selon la durée</title>
+      <desc id="delay-fr-desc">De 119 à 209 jours, le rendement baisse de 7,40 à 4,15 % à gain constant. Avec les coûts supplémentaires, il tombe à 2,44 %.</desc>
+      <path d="M65 68H380 M65 131H380" stroke="var(--color-line-strong)" stroke-dasharray="2 4"/><path d="M65 194H380" stroke="var(--color-muted)"/>
+      <path d="M65 77.45L170 101.55L380 128.64" fill="none" stroke="var(--color-muted)" stroke-width="2.5" stroke-dasharray="5 3"/>
+      <path d="M65 77.45L170 114.46L380 155.57" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
+      <g fill="var(--color-accent)"><circle cx="65" cy="77.45" r="3"/><circle cx="170" cy="114.46" r="3"/><circle cx="380" cy="155.57" r="3"/></g>
+    </svg>
+    <span class="gf-right" style="--x:52;--y:68">8 %</span>
+    <span class="gf-right" style="--x:52;--y:131">4 %</span>
+    <span class="gf-right" style="--x:52;--y:194">0 %</span>
+    <span style="--x:65;--y:217">119</span>
+    <span style="--x:170;--y:217">149</span>
+    <span style="--x:380;--y:217">209</span>
+  </div>
+  <div class="gf-axis-title">Jours calendaires</div>
+  <figcaption>Taux composés sur une base de 365 jours. Le portage ajoute 128,9847975 $ par jour de report dans ce scénario. Les deux courbes gardent les dividendes constants.</figcaption>
 </figure>
 
 ## Vérifier si le report franchit un détachement de dividende

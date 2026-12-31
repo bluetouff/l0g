@@ -30,20 +30,21 @@ In the definitive proxy statement/prospectus, the *Merger Consideration* section
 
 At **$90**, the calculation gives **2.3234 × $90 = $209.106** before rounding. Each $1 decline in Exxon stock takes **$2.3234** off the value offered for one Pioneer share. A $10 decline therefore cuts the offer by **$23.234**, exactly **10%** of its starting value of $232.34 in this example. Keep the unrounded amount when valuing an entire holding.
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 187" role="img" aria-labelledby="offer-en-title offer-en-desc" style="display:block;width:100%;height:auto">
-<title id="offer-en-title">Stock consideration for 100 Pioneer shares</title>
-<desc id="offer-en-desc">Both bars value the same 232.34 Exxon shares. A drop in Exxon from 100 to 90 dollars reduces the position from 23,234 to 20,910.60 dollars.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<text x="12" y="24">Offer value for 100 Pioneer shares</text>
-<text x="12" y="63">Exxon at $100</text><text x="402" y="63" text-anchor="end">$23,234.00</text>
-<path d="M12 76H402" stroke="var(--color-muted)" stroke-width="6"/>
-<text x="12" y="110">Exxon at $90</text><text x="363" y="110" text-anchor="end">$20,910.60</text>
-<path d="M12 123H363" stroke="var(--color-signal)" stroke-width="6"/><path d="M363 123H402" stroke="var(--color-line-strong)" stroke-width="2" stroke-dasharray="3 3"/>
-<path d="M363 137v8h39v-8" fill="none" stroke="var(--color-accent)" stroke-width="1.5"/>
-<text x="402" y="171" text-anchor="end">Decrease of $2,323.40</text>
-</g></svg>
-<figcaption>Hypothetical US dollar values, before settlement of the fractional share. Both bars start at zero and use the fixed 2.3234 exchange ratio in the merger prospectus.</figcaption>
+<figure class="guide-figure gf-compact" aria-labelledby="offer-en-title" aria-describedby="offer-en-desc">
+  <div class="gf-title" id="offer-en-title">Offer value for 100 Pioneer shares</div>
+  <span id="offer-en-desc" hidden>Both bars value the same 232.34 Exxon shares. A drop in Exxon from 100 to 90 dollars reduces the position from 23,234 to 20,910.60 dollars.</span>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Exxon at $100</span><b>$23,234.00</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-muted)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Exxon at $90</span><b>$20,910.60</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:90%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes gf-end"><p>Decrease of $2,323.40</p></div>
+  <figcaption>Hypothetical US dollar values, before settlement of the fractional share. Both bars start at zero and use the fixed 2.3234 exchange ratio in the merger prospectus.</figcaption>
 </figure>
 
 ## Work out the shares and cash for a 100-share position

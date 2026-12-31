@@ -30,23 +30,30 @@ Assume both trades execute at the 5 January closing prices and the stock loan st
 
 At **$90**, the shares received are worth **11,617 × $90 = $1,045,530**, leaving the unhedged holder **$104,870** below the entry cost. The short earns **11,617 × ($102.63 − $90) = $146,722.71**. At **$110**, the unhedged holder keeps all the upside. The hedged holder gave up that upside by selling the Exxon entitlement in advance. [S01](#source-S01)
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 252" role="img" aria-labelledby="hedge-en-title hedge-en-desc" style="display:block;width:100%;height:auto">
-<title id="hedge-en-title">Gross profit or loss at completion</title>
-<desc id="hedge-en-desc">As Exxon moves from $90 to $110, the unhedged result rises from a $104,870 loss to a $127,470 gain. The hedged profit remains $41,852.71.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<text x="12" y="21">Gross profit or loss at completion</text>
-<path d="M12 43h22" stroke="var(--color-accent)" stroke-width="2.5"/><text x="40" y="49">Unhedged</text>
-<path d="M202 43h22" stroke="var(--color-signal)" stroke-width="2.5" stroke-dasharray="5 3"/><text x="231" y="49">Hedged</text>
-<path d="M85 86H385 M85 196H385" stroke="var(--color-line-strong)" stroke-dasharray="2 4"/><path d="M85 141H385" stroke="var(--color-muted)"/>
-<text x="77" y="91" text-anchor="end">+$100k</text><text x="77" y="146" text-anchor="end">$0</text><text x="77" y="201" text-anchor="end">−$100k</text>
-<path d="M85 198.679L385 70.8915" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
-<path d="M85 117.981H385" stroke="var(--color-signal)" stroke-width="2.5" stroke-dasharray="6 3"/>
-<circle cx="274.45" cy="117.981" r="3.3" fill="var(--color-paper)"/>
-<text x="85" y="221" text-anchor="middle">$90</text><text x="235" y="221" text-anchor="middle">$100</text><text x="385" y="221" text-anchor="middle">$110</text>
-<text x="235" y="246" text-anchor="middle">Exxon share price at completion</text>
-</g></svg>
-<figcaption>US dollars on 5,000 Pioneer shares bought at the 5 January 2024 close. Each $1 rise in Exxon adds $11,617 to the unhedged position. The short offsets that move in full if the shares are exchanged. <a href="#source-S01">S01</a></figcaption>
+<figure class="guide-figure gf-compact">
+  <div class="gf-title">Gross profit or loss at completion</div>
+  <div class="gf-series">
+    <span style="--gf-series-color:var(--color-accent)">Unhedged</span>
+    <span class="gf-dashed" style="--gf-series-color:var(--color-signal)">Hedged</span>
+  </div>
+  <div class="gf-diagram" style="--gf-w:456;--gf-h:186;--gf-top:56;--gf-left:-24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 56 456 186" role="img" aria-labelledby="hedge-en-title hedge-en-desc" style="display:block;width:100%;height:auto">
+      <title id="hedge-en-title">Gross profit or loss at completion</title>
+      <desc id="hedge-en-desc">As Exxon moves from $90 to $110, the unhedged result rises from a $104,870 loss to a $127,470 gain. The hedged profit remains $41,852.71.</desc>
+      <path d="M85 86H385 M85 196H385" stroke="var(--color-line-strong)" stroke-dasharray="2 4"/><path d="M85 141H385" stroke="var(--color-muted)"/>
+      <path d="M85 198.679L385 70.8915" fill="none" stroke="var(--color-accent)" stroke-width="2.5"/>
+      <path d="M85 117.981H385" stroke="var(--color-signal)" stroke-width="2.5" stroke-dasharray="6 3"/>
+      <circle cx="274.45" cy="117.981" r="3.3" fill="var(--color-paper)"/>
+    </svg>
+    <span class="gf-right" style="--x:77;--y:86">+$100k</span>
+    <span class="gf-right" style="--x:77;--y:141">$0</span>
+    <span class="gf-right" style="--x:77;--y:196">−$100k</span>
+    <span style="--x:85;--y:222">$90</span>
+    <span style="--x:235;--y:222">$100</span>
+    <span style="--x:385;--y:222">$110</span>
+  </div>
+  <div class="gf-axis-title">Exxon share price at completion</div>
+  <figcaption>US dollars on 5,000 Pioneer shares bought at the 5 January 2024 close. Each $1 rise in Exxon adds $11,617 to the unhedged position. The short offsets that move in full if the shares are exchanged. <a href="#source-S01">S01</a></figcaption>
 </figure>
 
 ## Unwind both legs if the deal breaks

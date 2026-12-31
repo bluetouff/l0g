@@ -25,27 +25,29 @@ Open the **April 17, 2020 H.8 release** and go to page 2. Line 10, *Commercial a
 
 Subtract the first balance from the last. **2,870.9 − 2,551.1 = $319.8 billion**. Divide by the opening balance to calculate growth over the interval. **319.8 ÷ 2,551.1 × 100 = 12.54%**, or **12.5% in three weeks**. Use the archived release to reproduce the figures at their published precision. [S01](#source-S01)
 
-<figure class="central-bank-figure" style="max-width:26rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 180" role="img" lang="en" aria-labelledby="bank-chart-title bank-chart-desc" style="display:block;width:100%;height:auto">
-<title id="bank-chart-title">Business loan balances above March 18</title>
-<desc id="bank-chart-desc">Increase in C&amp;I loans since March 18, 2020, in billions of dollars.</desc>
-<text x="10" y="20" text-anchor="start" fill="var(--color-paper)" font-size="16">Cumulative change · $ billions</text>
-<line x1="22" y1="140" x2="383" y2="140" stroke="var(--color-line-strong)" stroke-width="1"/>
-<polyline points="31,140.0 145,85.4 259,54.5 370,47.3" fill="none" stroke="var(--color-signal)" stroke-width="2.5"/>
-<circle cx="31" cy="140.0" r="3.5" fill="var(--color-signal)"/>
-<text x="31" y="129" text-anchor="start" fill="var(--color-paper)" font-size="16">0</text>
-<text x="31" y="166" text-anchor="start" fill="var(--color-paper)" font-size="16">Mar 18</text>
-<circle cx="145" cy="85.4" r="3.5" fill="var(--color-signal)"/>
-<text x="145" y="74" text-anchor="middle" fill="var(--color-paper)" font-size="16">+188.2</text>
-<text x="145" y="166" text-anchor="middle" fill="var(--color-paper)" font-size="16">Mar 25</text>
-<circle cx="259" cy="54.5" r="3.5" fill="var(--color-signal)"/>
-<text x="259" y="43" text-anchor="middle" fill="var(--color-paper)" font-size="16">+294.9</text>
-<text x="259" y="166" text-anchor="middle" fill="var(--color-paper)" font-size="16">Apr 1</text>
-<circle cx="370" cy="47.3" r="3.5" fill="var(--color-signal)"/>
-<text x="370" y="36" text-anchor="end" fill="var(--color-paper)" font-size="16">+319.8</text>
-<text x="370" y="166" text-anchor="end" fill="var(--color-paper)" font-size="16">Apr 8</text>
-</svg>
-<figcaption>Federal Reserve H.8, April 17, 2020. Seasonally adjusted C&amp;I loan balances, rebased to show the change since March 18.</figcaption>
+<figure class="guide-figure gf-compact">
+  <div class="gf-title">Cumulative change · $ billions</div>
+  <div class="gf-diagram" style="--gf-w:412;--gf-h:178;--gf-top:4">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 412 178" role="img" lang="en" aria-labelledby="bank-chart-title bank-chart-desc" style="display:block;width:100%;height:auto">
+      <title id="bank-chart-title">Business loan balances above March 18</title>
+      <desc id="bank-chart-desc">Increase in C&amp;I loans since March 18, 2020, in billions of dollars.</desc>
+      <line x1="22" y1="140" x2="383" y2="140" stroke="var(--color-line-strong)" stroke-width="1"/>
+      <polyline points="31,140.0 145,85.4 259,54.5 370,47.3" fill="none" stroke="var(--color-signal)" stroke-width="2.5"/>
+      <circle cx="31" cy="140.0" r="3.5" fill="var(--color-signal)"/>
+      <circle cx="145" cy="85.4" r="3.5" fill="var(--color-signal)"/>
+      <circle cx="259" cy="54.5" r="3.5" fill="var(--color-signal)"/>
+      <circle cx="370" cy="47.3" r="3.5" fill="var(--color-signal)"/>
+    </svg>
+    <span style="--x:31;--y:116">0</span>
+    <span style="--x:135;--y:62">+188.2</span>
+    <span style="--x:245;--y:30">+294.9</span>
+    <span class="gf-highlight" style="--x:370;--y:23">+319.8</span>
+    <span class="gf-left" style="--x:5;--y:165">Mar 18</span>
+    <span style="--x:145;--y:165">Mar 25</span>
+    <span style="--x:259;--y:165">Apr 1</span>
+    <span class="gf-right" style="--x:404;--y:165">Apr 8</span>
+  </div>
+  <figcaption>Federal Reserve H.8, April 17, 2020. Seasonally adjusted C&amp;I loan balances, rebased to show the change since March 18.</figcaption>
 </figure>
 
 ## Calculate net tightening from the survey responses

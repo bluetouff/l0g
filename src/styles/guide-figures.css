@@ -181,7 +181,7 @@
 .guide-figure .gf-meter-signed::after {
   content: '';
   position: absolute;
-  inset: 0 auto 0 50%;
+  inset: 0 auto 0 var(--gf-zero, 50%);
   border-inline-start: 1px solid var(--color-nav-idle);
 }
 .guide-figure :is(.gf-meter,.gf-series) + .gf-label { margin-top: .65rem; }
@@ -356,3 +356,50 @@
 .guide-figure .gf-ticks:first-child span { line-height: 0; }
 .guide-figure .gf-ticks:last-child { inset: 100% 0 auto; margin-top: .2rem; }
 .guide-figure .gf-ticks:last-child span { width: 0; display: flex; justify-content: center; }
+
+/* The drawing scales with the column. Position each label in the SVG's
+   coordinate system while keeping its type at the page's reading size. */
+.prose figure.guide-figure.gf-compact { max-width: 28rem; }
+.guide-figure .gf-diagram {
+  position: relative;
+  margin-top: .75rem;
+  font-size: .8125rem;
+  line-height: 1.2;
+}
+.guide-figure .gf-diagram > span {
+  position: absolute;
+  left: calc(100% * (var(--x) - var(--gf-left, 0)) / var(--gf-w));
+  top: calc(100% * (var(--y) - var(--gf-top, 0)) / var(--gf-h));
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.guide-figure .gf-diagram > .gf-left { transform: translateY(-50%); }
+.guide-figure .gf-diagram > .gf-right { transform: translate(-100%, -50%); }
+.guide-figure .gf-diagram > .gf-highlight {
+  color: var(--color-signal);
+  font-weight: 550;
+}
+.guide-figure .gf-axis-title {
+  margin-top: .25rem;
+  text-align: center;
+  font-size: .8125rem;
+  color: var(--color-nav-idle);
+}
+.guide-figure .gf-series .gf-dashed::before {
+  background: repeating-linear-gradient(to right, var(--gf-series-color) 0 30%, transparent 30% 50%);
+}
+
+/* Long labels wrap in their column, leaving the full amount on one line. */
+.guide-figure.gf-compact .gf-bars .gf-label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: .6rem;
+}
+.guide-figure.gf-compact .gf-bars b { white-space: nowrap; }
+.guide-figure .gf-change { margin-inline-start: var(--gf-start); }
+.guide-figure .gf-zero {
+  width: max-content;
+  margin: .25rem 0 0 var(--gf-zero);
+  transform: translateX(-50%);
+  font-size: .8125rem;
+}

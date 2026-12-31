@@ -29,20 +29,21 @@ L’OPA **a abouti**. Le 8 juin 2023, lors du retrait obligatoire, les actionnai
 
 La seconde ligne est une **hypothèse de revente**. Les 7,84 € sont bien un cours historique, mais personne n’a observé de cours d’échec puisque le rachat a eu lieu. Entre juillet et août, les perspectives de production, le marché de l’électricité ou le marché actions pouvaient modifier la valeur d’EDF indépendante. Si l’on retient 7,84 €, la perte vaut **(7,84 − 11,88) ÷ 11,88 = −34,01 %**. [S02](#source-S02)
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 166" style="display:block;width:100%;height:auto" role="img" aria-labelledby="edf-fr-title edf-fr-desc">
-<title id="edf-fr-title">Gain et perte pour 100 actions EDF</title>
-<desc id="edf-fr-desc">Le gain de 12 euros s’étend légèrement à droite du zéro. La perte hypothétique de 404 euros s’étend à gauche.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<text x="12" y="23">Gain et perte pour 100 actions EDF</text>
-<path d="M365 65V84 M365 115V144" fill="none" stroke="var(--color-line-strong)" stroke-width="1.5"/>
-<text x="12" y="59">Offre réalisée</text><text x="402" y="59" text-anchor="end">+12 €</text>
-<path d="M365 74h9.6" fill="none" stroke="var(--color-signal)" stroke-width="6"/>
-<text x="12" y="109">Échec au cours de référence</text><text x="402" y="109" text-anchor="end">−404 €</text>
-<path d="M41.8 124H365" fill="none" stroke="var(--color-accent)" stroke-width="6"/>
-<text x="365" y="160" text-anchor="middle">0 €</text>
-</g></svg>
-<figcaption>Écart en euros par rapport aux 1 188 € investis le 10 août 2022. Les deux segments ont la même échelle. Le scénario de perte suppose une revente à 7,84 €. <a href="#source-S02">S02</a> · <a href="#source-S03">S03</a></figcaption>
+<figure class="guide-figure gf-compact" style="--gf-zero:90%" aria-labelledby="edf-fr-title" aria-describedby="edf-fr-desc">
+  <div class="gf-title" id="edf-fr-title">Gain et perte pour 100 actions EDF</div>
+  <span id="edf-fr-desc" hidden>Le gain de 12 euros s’étend légèrement à droite du zéro. La perte hypothétique de 404 euros s’étend à gauche.</span>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Offre réalisée</span><b>+12 €</b></div>
+      <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:90%;--gf-width:2.4%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Échec au cours de référence</span><b>−404 €</b></div>
+      <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:9.2%;--gf-width:80.8%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-zero">0 €</div>
+  <figcaption>Écart en euros par rapport aux 1 188 € investis le 10 août 2022. Les deux segments ont la même échelle. Le scénario de perte suppose une revente à 7,84 €. <a href="#source-S02">S02</a> · <a href="#source-S03">S03</a></figcaption>
 </figure>
 
 ## Trouver le taux de réussite nécessaire pour couvrir la perte

@@ -34,22 +34,26 @@ Prenons **2 000 dollars de nominal**, soit deux titres au prix d’émission. Le
 
 **À 4 861**, le coupon final disparaît. Pour le capital, le contrat applique **toute la variation de l’indice depuis 5 719,90**. Le calcul devient **2 000 × 4 861 ÷ 5 719,90 ≈ 1 699,68 dollars**. Sur les **344,07 dollars** d’écart entre les deux versements, **300,32 dollars** correspondent au capital perdu et **43,75 dollars** au dernier coupon. Le porteur supporte ainsi la baisse depuis l’origine, y compris les quinze premiers points de pourcentage. [S01](#source-S01)
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 224" role="img" aria-labelledby="autocall-fr-title autocall-fr-desc" style="display:block;width:100%;height:auto">
-<title id="autocall-fr-title">Le saut du remboursement à 85 %</title>
-<desc id="autocall-fr-desc">Pour deux titres, le versement tend vers 1 700 dollars sous la barrière. Dès 85 % du niveau initial, il passe à 2 043,75 dollars et reste à ce montant au-dessus du seuil.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<text x="12" y="23">Versement à l’échéance · dollars US</text>
-<path d="M56 178H382 M219 42V193" stroke="var(--color-line-strong)" stroke-dasharray="3 4" fill="none"/>
-<path d="M56 178L219 126" stroke="var(--color-accent)" stroke-width="2.6" fill="none"/>
-<path d="M219 36.625H382" stroke="var(--color-signal)" stroke-width="2.6" fill="none"/>
-<circle cx="219" cy="126" r="4.3" stroke="var(--color-accent)" stroke-width="2.2" fill="var(--color-ink)"/>
-<circle cx="219" cy="36.625" r="4.3" fill="var(--color-signal)"/>
-<text x="58" y="167">1 500</text><text x="230" y="134">1 700</text><text x="371" y="62" text-anchor="end">2 043,75</text>
-<text x="56" y="201" text-anchor="middle">75 %</text><text x="219" y="201" text-anchor="middle">85 %</text><text x="382" y="201" text-anchor="middle">95 %</text>
-</g>
-</svg>
-<figcaption>En abscisse, clôture finale en proportion du niveau initial. Le cercle vide figure la limite sous le seuil. Le point plein indique le versement dû à la barrière, dernier coupon inclus. Calcul pour deux titres sans rappel préalable, d’après les conditions de JPMorgan.</figcaption>
+<figure class="guide-figure gf-compact">
+  <div class="gf-title">Versement à l’échéance · dollars US</div>
+  <div class="gf-diagram" style="--gf-w:420;--gf-h:207;--gf-top:13">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 13 420 207" role="img" aria-labelledby="autocall-fr-title autocall-fr-desc" style="display:block;width:100%;height:auto">
+      <title id="autocall-fr-title">Le saut du remboursement à 85 %</title>
+      <desc id="autocall-fr-desc">Pour deux titres, le versement tend vers 1 700 dollars sous la barrière. Dès 85 % du niveau initial, il passe à 2 043,75 dollars et reste à ce montant au-dessus du seuil.</desc>
+      <path d="M56 178H382 M219 42V193" stroke="var(--color-line-strong)" stroke-dasharray="3 4" fill="none"/>
+      <path d="M56 178L219 126" stroke="var(--color-accent)" stroke-width="2.6" fill="none"/>
+      <path d="M219 36.625H382" stroke="var(--color-signal)" stroke-width="2.6" fill="none"/>
+      <circle cx="219" cy="126" r="4.3" stroke="var(--color-accent)" stroke-width="2.2" fill="var(--color-ink)"/>
+      <circle cx="219" cy="36.625" r="4.3" fill="var(--color-signal)"/>
+    </svg>
+    <span style="--x:56;--y:148">1 500</span>
+    <span class="gf-left" style="--x:240;--y:126">1 700</span>
+    <span class="gf-right gf-highlight" style="--x:380;--y:61">2 043,75</span>
+    <span style="--x:56;--y:203">75 %</span>
+    <span class="gf-em" style="--x:219;--y:203">85 %</span>
+    <span style="--x:382;--y:203">95 %</span>
+  </div>
+  <figcaption>En abscisse, clôture finale en proportion du niveau initial. Le cercle vide figure la limite sous le seuil. Le point plein indique le versement dû à la barrière, dernier coupon inclus. Calcul pour deux titres sans rappel préalable, d’après les conditions de JPMorgan.</figcaption>
 </figure>
 
 ## Distinguer le versement final des coupons déjà encaissés

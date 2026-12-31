@@ -28,23 +28,24 @@ Pour calculer le coût moyen de **tous les dépôts**, diviser les intérêts ve
 
 Sur tous les dépôts, **173 ÷ 334 = 0,518**, soit un bêta d’environ **52 %**. Sur les dépôts rémunérés, **239 ÷ 334 = 0,716**, soit **72 %**. Ces estimations comparent deux moyennes annuelles publiées et arrondies. Elles mesurent la transmission entre les exercices 2022 et 2023. Un calcul cumulé depuis la veille de la première hausse partirait d’une autre base. [S01](#source-S01) [S02](#source-S02)
 
-<figure class="central-bank-figure" style="max-width:26rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 180" role="img" lang="fr" aria-labelledby="bank-chart-title bank-chart-desc" style="display:block;width:100%;height:auto">
-<title id="bank-chart-title">La hausse transmise aux dépôts</title>
-<desc id="bank-chart-desc">Variations des taux moyens annuels de 2022 à 2023, en points de base.</desc>
-<text x="10" y="21" text-anchor="start" fill="var(--color-paper)" font-size="16">Écart en points de base · 2022 à 2023</text>
-<text x="10" y="61" text-anchor="start" fill="var(--color-paper)" font-size="16">Fonds fédéraux</text>
-<line x1="166" y1="56" x2="329.65999999999997" y2="56" stroke="var(--color-muted)" stroke-width="5"/>
-<text x="401" y="61" text-anchor="end" fill="var(--color-paper)" font-size="16">+334</text>
-<text x="10" y="108" text-anchor="start" fill="var(--color-paper)" font-size="16">Tous les dépôts</text>
-<line x1="166" y1="103" x2="250.76999999999998" y2="103" stroke="var(--color-signal)" stroke-width="5"/>
-<text x="401" y="108" text-anchor="end" fill="var(--color-paper)" font-size="16">+173</text>
-<text x="10" y="155" text-anchor="start" fill="var(--color-paper)" font-size="16">Dépôts rémunérés</text>
-<line x1="166" y1="150" x2="283.11" y2="150" stroke="var(--color-signal)" stroke-width="5"/>
-<text x="401" y="155" text-anchor="end" fill="var(--color-paper)" font-size="16">+239</text>
-<line x1="166" y1="37" x2="166" y2="166" stroke="var(--color-line-strong)" stroke-width="1"/>
-</svg>
-<figcaption>East West Bancorp et Fed. Chaque barre part de zéro. Diviser la hausse du coût des dépôts par les 334 points de base du taux de référence.</figcaption>
+<figure class="guide-figure gf-compact" aria-labelledby="bank-chart-title" aria-describedby="bank-chart-desc">
+  <div class="gf-title" id="bank-chart-title">Écart en points de base · 2022 à 2023</div>
+  <span id="bank-chart-desc" hidden>Variations des taux moyens annuels de 2022 à 2023, en points de base.</span>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Fonds fédéraux</span><b>+334</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 334 / 334);--gf-fill:var(--color-muted)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Tous les dépôts</span><b>+173</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 173 / 334);--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Dépôts rémunérés</span><b>+239</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 239 / 334);--gf-fill:var(--color-signal)"></span></span>
+    </li>
+  </ul>
+  <figcaption>East West Bancorp et Fed. Chaque barre part de zéro. Diviser la hausse du coût des dépôts par les 334 points de base du taux de référence.</figcaption>
 </figure>
 
 ## Pourquoi les deux bêtas diffèrent

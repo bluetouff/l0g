@@ -35,22 +35,32 @@ L’emprunt des actions Exxon et le prêt d’argent destiné à l’achat de Pi
 
 Le **1 %** s’applique ici à une assiette constante égale à la valeur de la vente d’Exxon à l’entrée. Pour refaire le calcul à partir d’un relevé, additionner les frais quotidiens sur l’assiette de garantie et au taux effectivement facturés, entre les dates de règlement. Ajouter les intérêts éventuellement crédités sur le produit de la vente à découvert si les frais ont été saisis bruts. Le **6 %** s’applique uniquement à la dette en espèces. Les deux taux sont illustratifs. [S07](#source-S07)
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 232" role="img" aria-labelledby="net-fr-title net-fr-desc" style="display:block;width:100%;height:auto">
-<title id="net-fr-title">Du spread brut au gain net</title><desc id="net-fr-desc">Le spread de 41 852,71 $ augmente de 1 763,85 $ après dividendes, puis diminue de 3 941,06 $ et de 11 408,13 $ pour finir à 28 267,37 $.</desc>
-<g fill="var(--color-paper)" font-size="16"><text x="12" y="21">Du spread brut au gain net</text>
-<text x="12" y="46">Écart de prix</text><text x="408" y="46" text-anchor="end">41 852,71 $</text>
-<path d="M12 57H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M12.00 57H376.12" stroke="var(--color-muted)" stroke-width="5"/>
-<text x="12" y="87">Après dividendes</text><text x="408" y="87" text-anchor="end">43 616,56 $</text>
-<path d="M12 98H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M376.12 98H391.46" stroke="var(--color-signal)" stroke-width="5"/>
-<text x="12" y="128">Après frais d’emprunt</text><text x="408" y="128" text-anchor="end">39 675,50 $</text>
-<path d="M12 139H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M391.46 139H357.18" stroke="var(--color-accent)" stroke-width="5"/>
-<text x="12" y="169">Après intérêts</text><text x="408" y="169" text-anchor="end">28 267,37 $</text>
-<path d="M12 180H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M357.18 180H257.93" stroke="var(--color-accent)" stroke-width="5"/>
-<text x="12" y="210">Gain net</text><text x="408" y="210" text-anchor="end">28 267,37 $</text>
-<path d="M12 221H408" stroke="var(--color-line-strong)" stroke-width="1"/><path d="M12.00 221H257.93" stroke="var(--color-signal)" stroke-width="5"/>
-</g></svg>
-<figcaption>Montants cumulés en dollars sur 119 jours. Les segments intermédiaires indiquent la variation apportée par chaque poste. Taux supposés : 1 % sur les titres, 6 % sur la dette en espèces. <a href="#source-S01">S01</a> · <a href="#source-S03">S03</a> · <a href="#source-S04">S04</a></figcaption>
+<figure class="guide-figure gf-compact" aria-labelledby="net-fr-title" aria-describedby="net-fr-desc">
+  <div class="gf-title" id="net-fr-title">Du spread brut au gain net</div>
+  <span id="net-fr-desc" hidden>Le spread de 41 852,71 $ augmente de 1 763,85 $ après dividendes, puis diminue de 3 941,06 $ et de 11 408,13 $ pour finir à 28 267,37 $.</span>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Écart de prix</span><b>41 852,71 $</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 4185271 / 4500000);--gf-fill:var(--color-muted)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Après dividendes</span><b>43 616,56 $</b></div>
+      <span class="gf-meter" aria-hidden="true"><span class="gf-change" style="--gf-start:calc(100% * 4185271 / 4500000);--gf-width:calc(100% * 176385 / 4500000);--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Après frais d’emprunt</span><b>39 675,50 $</b></div>
+      <span class="gf-meter" aria-hidden="true"><span class="gf-change" style="--gf-start:calc(100% * 3967550 / 4500000);--gf-width:calc(100% * 394106 / 4500000);--gf-fill:var(--color-accent)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Après intérêts</span><b>28 267,37 $</b></div>
+      <span class="gf-meter" aria-hidden="true"><span class="gf-change" style="--gf-start:calc(100% * 2826737 / 4500000);--gf-width:calc(100% * 1140813 / 4500000);--gf-fill:var(--color-accent)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Gain net</span><b>28 267,37 $</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 2826737 / 4500000);--gf-fill:var(--color-signal)"></span></span>
+    </li>
+  </ul>
+  <figcaption>Montants cumulés en dollars sur 119 jours. Les segments intermédiaires indiquent la variation apportée par chaque poste. Taux supposés : 1 % sur les titres, 6 % sur la dette en espèces. <a href="#source-S01">S01</a> · <a href="#source-S03">S03</a> · <a href="#source-S04">S04</a></figcaption>
 </figure>
 
 ## Rapporter le gain net aux fonds propres

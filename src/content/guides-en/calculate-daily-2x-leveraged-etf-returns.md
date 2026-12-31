@@ -32,24 +32,31 @@ To see how the daily reset works, consider a hypothetical fund that hits its tar
 
 The share gained **20** on the way up and lost roughly **21.82** on the way down. Daily compounding accounts for the **1.82** shortfall. The index finishes where it started, with a cumulative return of **0%**.
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 224" role="img" aria-labelledby="etf-roundtrip-en-title etf-roundtrip-en-desc" style="display:block;width:100%;height:auto">
-<title id="etf-roundtrip-en-title">The index breaks even while the fund ends lower</title>
-<desc id="etf-roundtrip-en-desc">Closing values rebased to 100. The index reaches 110 and returns to 100. The fund reaches 120 and finishes at 98.18.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<path d="M16 19h27" stroke="var(--color-muted)" stroke-width="2" stroke-dasharray="4 3"/><text x="50" y="24">Index</text>
-<path d="M146 19h27" stroke="var(--color-signal)" stroke-width="3"/><text x="180" y="24">2x ETF</text>
-<path d="M36 160H358" stroke="var(--color-line-strong)" fill="none"/>
-<path d="M36 160L194 109L352 160" fill="none" stroke="var(--color-muted)" stroke-width="2" stroke-dasharray="5 4"/>
-<path d="M36 160L194 58L352 169.27" fill="none" stroke="var(--color-signal)" stroke-width="2.6"/>
-<g fill="var(--color-muted)"><circle cx="194" cy="109" r="3.5"/><circle cx="352" cy="160" r="3.5"/></g>
-<g fill="var(--color-signal)"><circle cx="36" cy="160" r="4"/><circle cx="194" cy="58" r="4"/><circle cx="352" cy="169.27" r="4"/></g>
-<text x="16" y="147">100</text><text x="194" y="49" text-anchor="middle">120</text><text x="194" y="131" text-anchor="middle">110</text>
-<text x="365" y="155">100</text><text x="365" y="184">98.18</text>
-<text x="36" y="210" text-anchor="middle">Start</text><text x="194" y="210" text-anchor="middle">Day 1</text><text x="352" y="210" text-anchor="middle">Day 2</text>
-</g>
-</svg>
-<figcaption>Simulated closing values on a common scale, starting at 100. The model doubles each daily index return before costs. The table gives the values used to draw both lines.</figcaption>
+<figure class="guide-figure gf-compact">
+  <div class="gf-series">
+    <span class="gf-dashed" style="--gf-series-color:var(--color-muted)">Index</span>
+    <span style="--gf-series-color:var(--color-signal)">2x ETF</span>
+  </div>
+  <div class="gf-diagram" style="--gf-w:436;--gf-h:210;--gf-top:18">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 18 436 210" role="img" aria-labelledby="etf-roundtrip-en-title etf-roundtrip-en-desc" style="display:block;width:100%;height:auto">
+      <title id="etf-roundtrip-en-title">The index breaks even while the fund ends lower</title>
+      <desc id="etf-roundtrip-en-desc">Closing values rebased to 100. The index reaches 110 and returns to 100. The fund reaches 120 and finishes at 98.18.</desc>
+      <path d="M36 160H358" stroke="var(--color-line-strong)" fill="none"/>
+      <path d="M36 160L194 109L352 160" fill="none" stroke="var(--color-muted)" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M36 160L194 58L352 169.27" fill="none" stroke="var(--color-signal)" stroke-width="2.6"/>
+      <g fill="var(--color-muted)"><circle cx="194" cy="109" r="3.5"/><circle cx="352" cy="160" r="3.5"/></g>
+      <g fill="var(--color-signal)"><circle cx="36" cy="160" r="4"/><circle cx="194" cy="58" r="4"/><circle cx="352" cy="169.27" r="4"/></g>
+    </svg>
+    <span style="--x:27;--y:135">100</span>
+    <span class="gf-highlight" style="--x:194;--y:35">120</span>
+    <span style="--x:194;--y:133">110</span>
+    <span class="gf-left" style="--x:365;--y:145">100</span>
+    <span class="gf-left gf-highlight" style="--x:365;--y:180">98.18</span>
+    <span style="--x:36;--y:211">Start</span>
+    <span style="--x:194;--y:211">Day 1</span>
+    <span style="--x:352;--y:211">Day 2</span>
+  </div>
+  <figcaption>Simulated closing values on a common scale, starting at 100. The model doubles each daily index return before costs. The table gives the values used to draw both lines.</figcaption>
 </figure>
 
 ## Why the fund increases its exposure from 200 to 240

@@ -117,8 +117,16 @@ test('The yen carry guides show the three published weights and point to the mat
     assert.deepEqual(weights, [45, 35, 20], lang);
     const href = lang === 'fr' ? '/methodologie/yen-carry/' : '/en/methodology/yen-carry/';
     const figure = unique(guides[lang], n => n.tagName === 'figure' && links(n).includes(href), href);
-    const labels = elements(figure).filter(n => n.tagName === 'text').map(n => n.children[0]?.value);
-    const percentages = labels.filter(label => /^\d+\s*%$/.test(label)).map(label => parseInt(label, 10));
-    assert.deepEqual(percentages, weights, href);
+    const rows = elements(figure).filter(n => n.properties.className?.includes('gf-bar-row'));
+    assert.equal(rows.length, weights.length, href);
+    rows.forEach((row, i) => {
+      const nodes = elements(row);
+      const label = unique(nodes, n => n.tagName === 'b', href);
+      assert.equal(label.children[0]?.value?.replace(/\s/g, ''), String(weights[i]) + '%', href);
+      const meter = unique(nodes, n => n.properties.className?.includes('gf-meter'), href);
+      const bar = unique(meter.children, n => n.type === 'element', href);
+      const width = bar.properties.style?.match(/(?:^|;)\s*--gf-width:\s*(\d+)%(?:;|$)/);
+      assert.equal(Number(width?.[1]), weights[i], href);
+    });
   }
 });

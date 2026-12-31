@@ -23,27 +23,29 @@ Ouvrir le relevé **H.8 du 17 avril 2020**, page 2. La ligne 10, *Commercial and
 
 La différence donne **2 870,9 − 2 551,1 = 319,8 milliards de dollars**. En la rapportant au montant de départ, on obtient **319,8 ÷ 2 551,1 × 100 = 12,54 %**, soit **12,5 % en trois semaines**. Pour retrouver les chiffres à la décimale près, utiliser cette édition archivée. [S01](#source-S01)
 
-<figure class="central-bank-figure" style="max-width:26rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 180" role="img" lang="fr" aria-labelledby="bank-chart-title bank-chart-desc" style="display:block;width:100%;height:auto">
-<title id="bank-chart-title">L’encours supplémentaire depuis le 18 mars</title>
-<desc id="bank-chart-desc">Hausse des prêts C&amp;I depuis le 18 mars 2020, en milliards de dollars.</desc>
-<text x="10" y="20" text-anchor="start" fill="var(--color-paper)" font-size="16">Hausse cumulée · milliards de dollars</text>
-<line x1="22" y1="140" x2="383" y2="140" stroke="var(--color-line-strong)" stroke-width="1"/>
-<polyline points="31,140.0 145,85.4 259,54.5 370,47.3" fill="none" stroke="var(--color-signal)" stroke-width="2.5"/>
-<circle cx="31" cy="140.0" r="3.5" fill="var(--color-signal)"/>
-<text x="31" y="129" text-anchor="start" fill="var(--color-paper)" font-size="16">0</text>
-<text x="31" y="166" text-anchor="start" fill="var(--color-paper)" font-size="16">18 mars</text>
-<circle cx="145" cy="85.4" r="3.5" fill="var(--color-signal)"/>
-<text x="145" y="74" text-anchor="middle" fill="var(--color-paper)" font-size="16">+188,2</text>
-<text x="145" y="166" text-anchor="middle" fill="var(--color-paper)" font-size="16">25 mars</text>
-<circle cx="259" cy="54.5" r="3.5" fill="var(--color-signal)"/>
-<text x="259" y="43" text-anchor="middle" fill="var(--color-paper)" font-size="16">+294,9</text>
-<text x="259" y="166" text-anchor="middle" fill="var(--color-paper)" font-size="16">1er avr.</text>
-<circle cx="370" cy="47.3" r="3.5" fill="var(--color-signal)"/>
-<text x="370" y="36" text-anchor="end" fill="var(--color-paper)" font-size="16">+319,8</text>
-<text x="370" y="166" text-anchor="end" fill="var(--color-paper)" font-size="16">8 avr.</text>
-</svg>
-<figcaption>Fed, H.8 du 17 avril 2020. Écart à l’encours C&amp;I du 18 mars, à partir des données corrigées des variations saisonnières.</figcaption>
+<figure class="guide-figure gf-compact">
+  <div class="gf-title">Hausse cumulée · milliards de dollars</div>
+  <div class="gf-diagram" style="--gf-w:412;--gf-h:178;--gf-top:4">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 4 412 178" role="img" lang="fr" aria-labelledby="bank-chart-title bank-chart-desc" style="display:block;width:100%;height:auto">
+      <title id="bank-chart-title">L’encours supplémentaire depuis le 18 mars</title>
+      <desc id="bank-chart-desc">Hausse des prêts C&amp;I depuis le 18 mars 2020, en milliards de dollars.</desc>
+      <line x1="22" y1="140" x2="383" y2="140" stroke="var(--color-line-strong)" stroke-width="1"/>
+      <polyline points="31,140.0 145,85.4 259,54.5 370,47.3" fill="none" stroke="var(--color-signal)" stroke-width="2.5"/>
+      <circle cx="31" cy="140.0" r="3.5" fill="var(--color-signal)"/>
+      <circle cx="145" cy="85.4" r="3.5" fill="var(--color-signal)"/>
+      <circle cx="259" cy="54.5" r="3.5" fill="var(--color-signal)"/>
+      <circle cx="370" cy="47.3" r="3.5" fill="var(--color-signal)"/>
+    </svg>
+    <span style="--x:31;--y:116">0</span>
+    <span style="--x:135;--y:62">+188,2</span>
+    <span style="--x:245;--y:30">+294,9</span>
+    <span class="gf-highlight" style="--x:370;--y:23">+319,8</span>
+    <span class="gf-left" style="--x:5;--y:165">18 mars</span>
+    <span style="--x:145;--y:165">25 mars</span>
+    <span style="--x:259;--y:165">1er avr.</span>
+    <span class="gf-right" style="--x:404;--y:165">8 avr.</span>
+  </div>
+  <figcaption>Fed, H.8 du 17 avril 2020. Écart à l’encours C&amp;I du 18 mars, à partir des données corrigées des variations saisonnières.</figcaption>
 </figure>
 
 ## Calculer le durcissement net dans le SLOOS

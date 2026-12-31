@@ -30,23 +30,24 @@ Page 40 of the 2023 Form 10-K gives both years’ average deposit costs. For the
 
 For all deposits, **173 ÷ 334 = 0.518**, a beta of about **52%**. For interest-bearing deposits, **239 ÷ 334 = 0.716**, or **72%**. Both estimates use rounded annual averages. They capture the change between 2022 and 2023. A cumulative beta measured from just before the first rate hike would use a different starting point. [S01](#source-S01) [S02](#source-S02)
 
-<figure class="central-bank-figure" style="max-width:26rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 412 180" role="img" lang="en" aria-labelledby="bank-chart-title bank-chart-desc" style="display:block;width:100%;height:auto">
-<title id="bank-chart-title">Deposit costs followed the benchmark</title>
-<desc id="bank-chart-desc">Annual average rate changes from 2022 to 2023 in basis points.</desc>
-<text x="10" y="21" text-anchor="start" fill="var(--color-paper)" font-size="16">Change in basis points · 2022 to 2023</text>
-<text x="10" y="61" text-anchor="start" fill="var(--color-paper)" font-size="16">Fed funds</text>
-<line x1="166" y1="56" x2="329.65999999999997" y2="56" stroke="var(--color-muted)" stroke-width="5"/>
-<text x="401" y="61" text-anchor="end" fill="var(--color-paper)" font-size="16">+334</text>
-<text x="10" y="108" text-anchor="start" fill="var(--color-paper)" font-size="16">All deposits</text>
-<line x1="166" y1="103" x2="250.76999999999998" y2="103" stroke="var(--color-signal)" stroke-width="5"/>
-<text x="401" y="108" text-anchor="end" fill="var(--color-paper)" font-size="16">+173</text>
-<text x="10" y="155" text-anchor="start" fill="var(--color-paper)" font-size="16">Interest-bearing</text>
-<line x1="166" y1="150" x2="283.11" y2="150" stroke="var(--color-signal)" stroke-width="5"/>
-<text x="401" y="155" text-anchor="end" fill="var(--color-paper)" font-size="16">+239</text>
-<line x1="166" y1="37" x2="166" y2="166" stroke="var(--color-line-strong)" stroke-width="1"/>
-</svg>
-<figcaption>East West Bancorp and Federal Reserve. Each bar starts at zero. Divide each deposit rate change by the 334-basis-point benchmark move.</figcaption>
+<figure class="guide-figure gf-compact" aria-labelledby="bank-chart-title" aria-describedby="bank-chart-desc">
+  <div class="gf-title" id="bank-chart-title">Change in basis points · 2022 to 2023</div>
+  <span id="bank-chart-desc" hidden>Annual average rate changes from 2022 to 2023 in basis points.</span>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Fed funds</span><b>+334</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 334 / 334);--gf-fill:var(--color-muted)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>All deposits</span><b>+173</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 173 / 334);--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Interest-bearing</span><b>+239</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:calc(100% * 239 / 334);--gf-fill:var(--color-signal)"></span></span>
+    </li>
+  </ul>
+  <figcaption>East West Bancorp and Federal Reserve. Each bar starts at zero. Divide each deposit rate change by the 334-basis-point benchmark move.</figcaption>
 </figure>
 
 ## How the deposit mix changes the result

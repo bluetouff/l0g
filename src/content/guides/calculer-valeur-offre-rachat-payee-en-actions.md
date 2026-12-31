@@ -28,20 +28,21 @@ Dans le prospectus définitif, la rubrique *Merger Consideration* indique le nom
 
 À **90 dollars**, le résultat exact est **2,3234 × 90 = 209,106 dollars**. Chaque dollar perdu par Exxon retire **2,3234 dollars** à la valeur de l’offre pour une action Pioneer. Une baisse de 10 dollars la réduit donc de **23,234 dollars**, soit exactement **10 %** de sa valeur initiale de 232,34 dollars dans cet exemple. On conserve les décimales jusqu’au calcul de la position entière.
 
-<figure class="central-bank-figure" style="max-width:28rem;padding-bottom:1rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 187" role="img" aria-labelledby="offre-fr-title offre-fr-desc" style="display:block;width:100%;height:auto">
-<title id="offre-fr-title">Valeur offerte pour 100 actions Pioneer</title>
-<desc id="offre-fr-desc">Les deux barres représentent les mêmes 232,34 actions Exxon. Si Exxon passe de 100 à 90 dollars, le lot passe de 23 234 à 20 910,60 dollars.</desc>
-<g fill="var(--color-paper)" font-size="16">
-<text x="12" y="24">Valeur offerte pour 100 actions Pioneer</text>
-<text x="12" y="63">Exxon à 100 $</text><text x="402" y="63" text-anchor="end">23 234,00 $</text>
-<path d="M12 76H402" stroke="var(--color-muted)" stroke-width="6"/>
-<text x="12" y="110">Exxon à 90 $</text><text x="363" y="110" text-anchor="end">20 910,60 $</text>
-<path d="M12 123H363" stroke="var(--color-signal)" stroke-width="6"/><path d="M363 123H402" stroke="var(--color-line-strong)" stroke-width="2" stroke-dasharray="3 3"/>
-<path d="M363 137v8h39v-8" fill="none" stroke="var(--color-accent)" stroke-width="1.5"/>
-<text x="402" y="171" text-anchor="end">Baisse de 2 323,40 $</text>
-</g></svg>
-<figcaption>Scénarios en dollars américains, avant règlement de la fraction d’action. Les barres partent de zéro et appliquent la parité fixe de 2,3234 prévue dans le prospectus de fusion.</figcaption>
+<figure class="guide-figure gf-compact" aria-labelledby="offre-fr-title" aria-describedby="offre-fr-desc">
+  <div class="gf-title" id="offre-fr-title">Valeur offerte pour 100 actions Pioneer</div>
+  <span id="offre-fr-desc" hidden>Les deux barres représentent les mêmes 232,34 actions Exxon. Si Exxon passe de 100 à 90 dollars, le lot passe de 23 234 à 20 910,60 dollars.</span>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Exxon à 100 $</span><b>23 234,00 $</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-muted)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Exxon à 90 $</span><b>20 910,60 $</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:90%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes gf-end"><p>Baisse de 2 323,40 $</p></div>
+  <figcaption>Scénarios en dollars américains, avant règlement de la fraction d’action. Les barres partent de zéro et appliquent la parité fixe de 2,3234 prévue dans le prospectus de fusion.</figcaption>
 </figure>
 
 ## Passer de la valeur annoncée aux titres reçus
