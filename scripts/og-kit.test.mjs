@@ -157,7 +157,11 @@ test("short social-card titles keep the existing type size and placement", async
   const title = nodes.find(({ textContent }) => textContent === "Taiwan FX risk");
   assert.ok(title);
   assert.equal(title.props.style.fontSize, "54px");
-  assert.deepEqual([title.left, title.top, title.width, title.height], [120, 266, 920, 60]);
+  assert.deepEqual([title.left, title.width], [120, 920]);
+  // Satori 0.67 reports fractional line boxes. Keep the approved geometry
+  // within two pixels vertically and preserve the rounded line height.
+  assert.ok(Math.abs(title.top - 266) < 2, `unexpected title top: ${title.top}px`);
+  assert.equal(Math.round(title.height), 60);
 });
 
 test("home and catalogue social cards remain compact, distinct and retain their site address", async (t) => {
