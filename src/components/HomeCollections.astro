@@ -1,0 +1,195 @@
+---
+import { atlasGallery } from '../lib/atlas-gallery';
+import { guideSections } from '../lib/guide-overview';
+import type { Edition } from '../config/guide-library';
+
+interface Props {
+  language: Edition;
+  guides: { id: string; data: { category?: string; sourceGuide?: string } }[];
+}
+const { language, guides } = Astro.props;
+const en = language === 'en';
+const base = en ? '/en/guides/' : '/guides/';
+const sections = guideSections(guides.map(({ id, data }) => ({
+  id, source: data.sourceGuide ?? id, category: data.category,
+})), language);
+const shortNames = new Map([
+  ['macro', 'Macro'], ['fed', en ? 'Banks' : 'Banques'], ['marches', en ? 'Markets' : 'Marchés'],
+  ['crypto', 'Crypto'], ['identity', en ? 'Identity' : 'Identité'], ['other', en ? 'Other' : 'Autres'],
+]);
+const collections = [
+  {
+    id: 'atlases', title: en ? 'Financial atlases' : 'Les Atlas',
+    all: en ? 'All atlases' : 'Tous les Atlas', href: en ? '/en/atlas/' : '/atlas/',
+    icon: 'M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17',
+    cards: atlasGallery(language).map(({ theme, href, title, total }) => ({
+      theme, href, title, total, short: '', detail: '', art: `/atlas/covers-v1.svg#${theme}`,
+    })),
+  },
+  {
+    id: 'guides', title: en ? 'Guides' : 'Les Guides',
+    all: `${en ? 'All' : 'Les'} ${guides.length} guides`, href: base,
+    icon: 'M12 6.2C8 3.9 5 3.8 1.8 4.5v14C5 17.8 8 18 12 20.2 16 18 19 17.8 22.2 18.5v-14C19 3.8 16 3.9 12 6.2Zm0 0v14M16 5v8l1.8-1.6 1.8 1V4.2',
+    cards: sections.map(({ id, label, art, single, count }) => ({
+      theme: art, title: label, short: shortNames.get(art),
+      href: single ? base + single.id + '/' : base + '#guides-' + id,
+      total: count === 1 ? '1 guide' : count + ' guides',
+      detail: single ? (en ? 'Check a service against a public register' : 'Vérifier un service dans un registre public') : '',
+      art: art === 'other' ? '' : `/guides/covers-v1.svg#${art}`,
+    })),
+  },
+];
+---
+
+<div class="home-collections">
+  {collections.map(({ id, title, all, href, icon, cards }) => cards.length > 0 && (
+    <nav class={'home-' + id} aria-labelledby={`home-${id}-title`}>
+      <div class="hc-head">
+        <h2 id={`home-${id}-title`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icon} /></svg>{title}</h2>
+        {id === 'guides' && sections.some(section => section.paths.length) && (
+          <a class="hc-path" href={base + '#guides-paths'}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a3 3 0 1 1 0-6 3 3 0 1 1 0 6ZM18 22a3 3 0 1 1 0-6 3 3 0 1 1 0 6ZM9 5h8.5a3.5 3.5 0 0 1 0 7h-11a3.5 3.5 0 0 0 0 7H15" /></svg>
+            {en ? 'Reading paths' : 'Parcours'}
+          </a>
+        )}
+        <a href={href}>{all}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" /></svg></a>
+      </div>
+      <div class="hc-grid">
+        {cards.map(card => (
+          <a class:list={['hc-card', card.theme]} href={card.href}
+             aria-label={card.short ? `${card.title} · ${card.total}` : undefined}>
+            <span class="hc-art" aria-hidden="true">
+              {card.art ? <svg viewBox="0 0 440 310"><use href={card.art} /></svg>
+                : <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d={icon} /></svg>}
+            </span>
+            <span class="hc-label">
+              {card.short ? <><span>{card.title}</span><span class="hc-short">{card.short}</span></> : card.title}
+              <small>{card.total}</small>
+            </span>
+            {card.detail && <span class="hc-detail">{card.detail}</span>}
+            <svg class="hc-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" /></svg>
+          </a>
+        ))}
+      </div>
+    </nav>
+  ))}
+</div>
+
+<style is:global>
+  .home-collections {
+    display: grid; grid-template-columns: 43% 1fr; gap: 26px; margin: 13px auto 16px;
+    padding-bottom: 18px; border-bottom: 1px solid var(--color-line);
+    color: var(--color-bright); font-family: var(--font-read); --key: var(--color-signal);
+  }
+  .home-collections nav { min-width: 0; display: grid; grid-template-rows: auto 1fr; }
+  .hc-head, .hc-head h2, .hc-head a { display: flex; align-items: center; gap: 10px; }
+  .hc-head { gap: 18px; margin-bottom: 9px; }
+  .hc-head::before { content: ''; height: 1px; background: var(--color-line); flex: 1; }
+  .hc-head h2 { order: -1; margin: 0; font: 595 1.375rem/1.2 var(--font-read); letter-spacing: -.043em; }
+  .hc-head a { color: var(--key); font: 550 .875rem/1.3 var(--font-read); min-height: 32px; }
+  .hc-head .hc-path { color: var(--color-nav-idle); gap: 8px; }
+  .hc-path::after { content: ''; height: 15px; border-right: 1px solid var(--color-line-strong); margin-left: 10px; }
+  .home-collections a { text-decoration: none; }
+  .hc-head a:hover { color: var(--key); text-decoration: underline; text-underline-offset: .25em; }
+  .home-collections a:focus-visible { outline: 2px solid var(--key); outline-offset: 2px; }
+  .hc-head svg, .hc-arrow {
+    width: 20px; height: 20px; fill: none; stroke: currentColor;
+    stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.6; flex: none;
+  }
+  .hc-head h2 svg { width: 23px; height: 23px; color: var(--key); }
+  .hc-path svg, .hc-arrow { width: 16px; height: 16px; }
+  .hc-arrow { color: var(--key); margin-left: auto; }
+  .hc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .home-atlases .hc-grid { grid-auto-rows: 1fr; }
+  .hc-card.credit, .hc-card.fed { --key: var(--color-amber); }
+  .hc-card.petrole, .hc-card.crypto { --key: var(--color-accent); }
+  .hc-card.public, .hc-card.marches { --key: var(--color-topic-blue); }
+  .hc-card {
+    display: flex; align-items: center; gap: 5px; padding: 7px 12px 7px 0;
+    position: relative; overflow: hidden; color: inherit;
+    border: 1px solid var(--color-line-strong); border-radius: 13px;
+    background: linear-gradient(155deg, color-mix(in srgb, var(--key) 5%, var(--color-surface)), var(--color-surface) 80%);
+  }
+  .hc-card:is(:hover, :focus-visible) { border-color: var(--key); color: var(--key); }
+  .hc-label { font: 590 1.05rem/1.16 var(--font-read); letter-spacing: -.036em; text-wrap: balance; overflow-wrap: anywhere; }
+  .hc-label small { display: block; margin-top: 6px; color: var(--key); font: 470 .8125rem/1.3 var(--font-mono); letter-spacing: -.01em; }
+  .hc-art { color: var(--key); position: relative; isolation: isolate; width: 35%; height: 76px; flex: none; }
+  .hc-art::before, .hc-art::after { content: ''; position: absolute; inset: -12%; z-index: -1; }
+  .hc-art::before { background: radial-gradient(ellipse, color-mix(in srgb, currentColor 17%, transparent), transparent 66%); }
+  .hc-art::after {
+    --grid: color-mix(in srgb, currentColor 15%, transparent);
+    background:
+      repeating-linear-gradient(26deg, transparent 0 11px, var(--grid) 11.4px 12px, transparent 12.4px 13px),
+      repeating-linear-gradient(-26deg, transparent 0 11px, var(--grid) 11.4px 12px, transparent 12.4px 13px);
+    mask-image: radial-gradient(ellipse, #000 22%, transparent 73%);
+  }
+  .hc-art svg {
+    width: 100%; height: 100%; stroke-linecap: round; stroke-linejoin: round; stroke-width: 2.55;
+    filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--key) 11%, transparent));
+  }
+  [data-theme="light"] .hc-art svg { filter: saturate(1.05) contrast(1.1) brightness(.93); }
+  .home-atlases .hc-card { padding: 10px 9px 10px 1px; }
+  .home-atlases .hc-art { width: 40%; height: 100%; }
+  .home-atlases .hc-arrow { position: absolute; top: 8px; right: 8px; }
+  .hc-short { display: none; }
+  @media (prefers-reduced-motion: no-preference) {
+    .hc-art svg { transition: transform .23s ease; }
+    .hc-card:hover svg { transform: translateY(-2px) scale(1.04); }
+  }
+  @media (min-width: 781px) {
+    .home-guides .hc-card:last-child:nth-child(odd) { grid-column: 1/-1; gap: 10px; padding: 2px 13px 2px 8px; }
+    .hc-card.identity .hc-art { width: 71px; height: 48px; }
+    .hc-card.identity .hc-label { font-size: 1rem; }
+    .hc-card.identity small { display: none; }
+    .hc-detail { color: var(--color-nav-idle); padding-left: 12px; border-left: 1px solid var(--color-line-strong); font-size: .875rem; }
+  }
+  @media (max-width: 1110px) {
+    .home-collections { gap: 16px; }
+    .home-atlases .hc-card { flex-direction: column; justify-content: center; text-align: center; gap: 4px; padding: 6px 6px 9px; }
+    .home-atlases .hc-art { width: 74%; max-width: 155px; height: 73px; }
+    .hc-label { font-size: 1rem; }
+    .hc-head { gap: 12px; }
+    .hc-path::after { margin-left: 4px; }
+    .hc-detail { display: none; }
+  }
+  @media (min-width: 781px) and (max-width: 970px) {
+    .home-guides .hc-arrow { position: absolute; top: 8px; right: 8px; }
+    .home-guides .hc-card:not(.identity) { flex-direction: column; justify-content: center; text-align: center; padding: 6px; gap: 2px; }
+    .home-guides .hc-art { width: 85%; height: 67px; }
+    .hc-head h2 { font-size: 1.15rem; }
+    .hc-head a { font-size: .825rem; gap: 5px; }
+  }
+  @media (max-width: 780px) {
+    .home-collections { grid-template-columns: 1fr; margin: 12px auto 0; padding-bottom: 15px; gap: 13px; }
+    .hc-head { margin-bottom: 8px; }
+    .hc-head h2 { font-size: 1.25rem; gap: 8px; }
+    .hc-head h2 svg { width: 21px; height: 21px; }
+    .hc-head a { gap: 5px; }
+    .hc-label small, .hc-path svg, .home-guides .hc-arrow, .home-guides .hc-label > span:first-child { display: none; }
+    .hc-short { display: inline; }
+    .home-guides .hc-grid {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0;
+      border-radius: 13px; border: 1px solid var(--color-line-strong); background: var(--color-surface); overflow: hidden;
+    }
+    .home-guides .hc-card { flex-direction: column; justify-content: flex-end; gap: 1px; padding: 5px 0 9px; border: none; border-radius: 0; }
+    .home-guides .hc-card + .hc-card { border-left: 1px solid var(--color-line-strong); }
+    .home-guides .hc-card:focus-visible { outline-offset: -3px; }
+    .home-guides .hc-art { width: 100%; height: clamp(50px, 13vw, 73px); }
+    .home-guides .hc-art svg { stroke-width: 3.3; }
+    .home-guides .hc-label { font-size: clamp(.7rem, 3.2vw, .9rem); }
+  }
+  @media (max-width: 430px) {
+    .home-guides .hc-head { gap: 8px; }
+    .home-guides .hc-head h2 { font-size: 1.125rem; gap: 6px; }
+    .home-guides .hc-head a { font-size: .8rem; gap: 4px; }
+  }
+  @media (max-width: 365px) {
+    .hc-head .hc-path { display: none; }
+  }
+  @media (max-width: 380px) {
+    .hc-head, .hc-head h2 { gap: 5px; }
+    .hc-head h2 { font-size: 1.0625rem; }
+    .hc-head a { font-size: .8125rem; }
+    .hc-label { font-size: .9375rem; }
+  }
+</style>

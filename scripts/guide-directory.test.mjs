@@ -3,9 +3,22 @@ import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 import { load } from 'js-yaml';
 import { createGuideNavigation, examples, groupGuides, guidePaths, guideSubjects, variants } from '../src/config/guide-library.ts';
-import { guideOverview } from '../src/lib/guide-overview.ts';
+import { guideOverview, guideSections } from '../src/lib/guide-overview.ts';
+import { GET as getGuideCovers } from '../src/pages/guides/covers-v1.svg.ts';
 import { guideDrawings } from '../src/lib/guide-cover-art.ts';
 import { guideDocument, guideQuery, guideScore } from '../src/lib/guide-search.ts';
+
+test('home thumbnails share the gallery geometry and inherit the thumbnail stroke', async () => {
+  const response = await getGuideCovers();
+  assert.equal(response.headers.get('Content-Type'), 'image/svg+xml');
+  const svg = await response.text();
+  assert.deepEqual([...svg.matchAll(/<g id="([^"]+)"/g)].map(m => m[1]), guideDrawings.map(d => d.id));
+  assert.doesNotMatch(svg, /<script|<foreignObject|<image|href=|\son\w+=|stroke-width=|NaN|Infinity/i);
+  for (const { id, transform, shapes } of guideDrawings) {
+    const group = '<g id="' + id + '"' + (transform ? ' transform="' + transform + '"' : '') + '>';
+    assert.ok(svg.includes(group + shapes.replace(/ stroke-width="[^"]+"/g, '') + '</g>'));
+  }
+});
 
 function collection(lang) {
   const dir = new URL('../src/content/' + (lang === 'fr' ? 'guides/' : 'guides-en/'), import.meta.url);
@@ -62,6 +75,21 @@ for (const lang of ['fr', 'en']) {
     const [first, second, third] = guidePaths[0].steps;
     const reduced = createGuideNavigation(entries.filter(g => g.source !== second.id), lang);
     assert.equal(reduced(first.id).items[1].label, third[lang]);
+  });
+
+  test(lang + ' home links follow the published guide categories without reading times', () => {
+    const home = guideSections(entries, lang);
+    const gallery = guideOverview(entries.map(g => ({ ...g, minutes: 1 })), lang);
+    const keys = g => [g.id, g.art, g.label, g.count, g.single?.id, g.paths.map(p => p.id)];
+    assert.deepEqual(home.map(keys), gallery.map(keys));
+    const identity = home.find(g => g.art === 'identity');
+    assert.equal(identity.single.id, entries.find(g => g.source === 'verifier-un-service-d-identite-numerique').id);
+    assert.deepEqual(guideSections([identity.single], lang)[0].paths, []);
+    const other = guideSections([identity.single, { source: 'new-topic' }], lang)[0];
+    assert.equal(other.art, 'other');
+    assert.equal(other.single, undefined);
+    assert.equal(other.count, 2);
+    assert.deepEqual(guideSections([], lang), []);
   });
 
   test(lang + ' guide home uses published translations, counts and reading times', () => {

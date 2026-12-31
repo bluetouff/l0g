@@ -50,7 +50,7 @@ test('les pièces du dossier excluent les liens de contexte et conservent le sta
  assert.equal(result.rows.length,1);assert.equal(result.rows[0].claim.reviewStatus,'reviewed');
  const fallback=selectSourceFiles({claims:[{...auto,references:[]}],primary:[{links:[primary]}]});assert.equal(fallback.rows.length,0);assert.equal(fallback.fallback[0].href,primary.href);
 });
-import { homeCriticalCss } from './inline-home-styles.mjs';
+import { homeCriticalCss, trimHomeDefaults } from './inline-home-styles.mjs';
 
 test('home CSS omits only article and search selectors, preserving shared and interactive rules', () => {
   const css = '.prose p{color:red}.pagefind-ui__result{margin:1rem}.pf-search a{color:blue}.prose h2,main h2{font-size:2rem}@media(max-width:600px){.prose table{display:block}.nav-tab{display:flex}}.reading-discovery [hidden]{display:none}';
@@ -83,4 +83,15 @@ test('home retains static, interactive and compound utilities when trimming the 
   const css = '@layer utilities{.end-2026{right:1px}.p-4{padding:1rem}.hidden{display:none}.flex{display:flex}.a,.b{color:red}.md\\:grid{display:grid}.peer:hover{color:blue}}.p-8{padding:2rem}';
   assert.equal(homeCriticalCss(css, '<main class="p-4 other"></main>'), css.replace('.end-2026{right:1px}', ''));
   assert.equal(homeCriticalCss(css), css);
+});
+
+test('home defaults preserve shared, nested and inline variable references across stylesheets', () => {
+  const css = '@property --tw-shadow{syntax:"*";inherits:false}@property --tw-ring{syntax:"*";inherits:false}' +
+    '@layer properties{*{--tw-shadow:none;--tw-ring:none;--tw-blur:none;--tw-tracking:0;--local:0}}' +
+    '.card{--tw-shadow:custom}';
+  const component = '.card{box-shadow:var(--custom, var( --tw-ring ));filter:var(--tw-blur,none)}';
+  const styles = new Map([['shared', css], ['card', component]]);
+  trimHomeDefaults(styles, '<p style="letter-spacing:var(--tw-tracking)">');
+  assert.equal(styles.get('shared'), css.replace(/^@property --tw-shadow[^}]+}/, '').replace('--tw-shadow:none;', ''));
+  assert.equal(styles.get('card'), component);
 });

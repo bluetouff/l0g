@@ -14,7 +14,7 @@ import ReadingContinue from '../components/ReadingContinue.astro';
 import { buildDiscoveryCatalog } from '../lib/reading-discovery.ts';
 import { selectHomeFeaturedPost, sortPostsByPublicationDate } from '../lib/content-order.mjs';
 import PostHero from '../components/PostHero.astro';
-import HomeAtlases from '../components/HomeAtlases.astro';
+import HomeCollections from '../components/HomeCollections.astro';
 import RiskBand from '../components/RiskBand.astro';
 import SectionSignature from '../components/SectionSignature.astro';
 import { readingTime } from '../lib/reading-time.ts';
@@ -102,7 +102,7 @@ const needCards = [
 
   {isFirst && (
     <Fragment slot="front">
-      <HomeAtlases />
+      <HomeCollections language="fr" guides={await getCollection('guides', ({ data }) => !data.draft)} />
       <section class="home-risk" aria-label="Les signaux de risque">
         <RiskBand />
       </section>

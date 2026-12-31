@@ -368,7 +368,9 @@ const featuredPosition = homeText.indexOf('id="featured-title"');
 const atlasPosition = homeText.indexOf('id="home-atlases-title"');
 const riskPosition = homeText.indexOf('class="home-risk"');
 const needsPosition = homeText.indexOf('id="home-needs-title"');
-assert(atlasPosition > 0 && atlasPosition < riskPosition, 'home: les Atlas doivent précéder les indicateurs');
+const guidePosition = homeText.indexOf('id="home-guides-title"');
+assert(atlasPosition > 0 && atlasPosition < guidePosition && guidePosition < riskPosition,
+  'home: les Atlas puis les Guides doivent précéder les indicateurs');
 assert(riskPosition > 0 && riskPosition < featuredPosition, 'home: signaux absents ou placés après l’analyse vedette');
 const feedPosition = homeText.indexOf('id="dernieres-analyses"');
 assert(featuredPosition < needsPosition && needsPosition < feedPosition, 'home: ordre signaux, analyse, dossiers, journal incorrect');

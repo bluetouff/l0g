@@ -36,6 +36,27 @@ export function homeCriticalCss(css, html) {
   return root.toString();
 }
 
+// Tailwind emits initial values for every utility in the corpus. After pruning
+// the home utilities, retain registrations used by ANY sheet or inline style.
+export function trimHomeDefaults(styles, html) {
+  const sources = [html, ...styles.values()].join('\n');
+  const used = new Set(Array.from(sources.matchAll(/var\(\s*(--tw-[\w-]+)/g), match => match[1]));
+  const unused = name => /^--tw-[a-z0-9-]+$/.test(name) && !used.has(name);
+  for (const [href, css] of styles) {
+    if (!css.includes('--tw-')) continue;
+    const root = postcss.parse(css);
+    root.walkAtRules('property', rule => {
+      if (unused(rule.params)) rule.remove();
+    });
+    root.walkAtRules('layer', layer => {
+      if (layer.params === 'properties') layer.walkDecls(decl => {
+        if (unused(decl.prop)) decl.remove();
+      });
+    });
+    styles.set(href, root.toString());
+  }
+}
+
 export async function inlineHomeStylesheetLinks(dir) {
   const homeUrl = new URL('index.html', dir);
   const html = await readFile(homeUrl, 'utf8');
@@ -49,6 +70,7 @@ export async function inlineHomeStylesheetLinks(dir) {
     return [href, homeCriticalCss(css, html).replace(/<\/style/gi, '<\\/style')];
   })));
 
+  trimHomeDefaults(styles, html);
   let bytes = 0;
   const output = html.replace(stylesheetPattern, (_link, href) => {
     const css = styles.get(href);

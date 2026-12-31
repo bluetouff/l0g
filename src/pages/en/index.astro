@@ -7,7 +7,7 @@ import LatestEnglishEpub from '../../components/LatestEnglishEpub.astro';
 import EnglishDossierLinks from '../../components/EnglishDossierLinks.astro';
 import ReadingLibrary from '../../components/ReadingLibrary.astro';
 import ReadingContinue from '../../components/ReadingContinue.astro';
-import HomeAtlases from '../../components/HomeAtlases.astro';
+import HomeCollections from '../../components/HomeCollections.astro';
 import RiskBand from '../../components/RiskBand.astro';
 import PostHero from '../../components/PostHero.astro';
 import { selectHomeFeaturedPost } from '../../lib/content-order.mjs';
@@ -111,7 +111,7 @@ const jsonLd = {
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
 
-  <HomeAtlases language="en" />
+  <HomeCollections language="en" guides={englishGuides} />
   <RiskBand english />
   <section class="lead-story" aria-label="Top story" data-pagefind-body>
     {featuredInvestigation && (

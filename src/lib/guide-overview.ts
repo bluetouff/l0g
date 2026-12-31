@@ -34,7 +34,8 @@ const highlights = new Map<string, Highlight>([
   }],
 ]);
 
-export function guideOverview<T extends { source: string; category?: string; minutes: number }>(guides: T[], lang: Edition) {
+// The front page needs the same sections and published steps, without reading article bodies.
+export function guideSections<T extends { source: string; category?: string }>(guides: T[], lang: Edition) {
   const published = new Map(guides.map(g => [g.source, g]));
   // A path may cross categories. Its opening topic determines where it is offered.
   const paths = guidePaths.flatMap(path => {
@@ -46,16 +47,9 @@ export function guideOverview<T extends { source: string; category?: string; min
     if (!steps.length || !category) return [];
     return [{
       id: path.id, category, label: path[lang], steps,
-      minutes: steps.reduce((total, step) => total + step.guide.minutes, 0),
     }];
   });
   return groupGuides(guides).map(group => {
-    const highlight = highlights.get(group.id);
-    const links = (highlight?.links ?? []).flatMap(link => {
-      const subject = group.subjects.find(s => s.guides.includes(link.source));
-      const guide = published.get(link.source);
-      return guide && subject ? [{ guide, icon: subject.id, label: link[lang] }] : [];
-    });
     // The fallback category must still accommodate future uncategorised guides.
     const identity = group.id === 'other' && group.subjects.length === 1 && group.subjects[0].id === 'identity';
     return {
@@ -63,8 +57,25 @@ export function guideOverview<T extends { source: string; category?: string; min
       label: identity ? group.subjects[0][lang] : group[lang],
       art: identity ? 'identity' : group.id,
       single: identity && group.count === 1 ? group.subjects[0].items[0] : undefined,
-      links, question: highlight?.[lang],
       paths: paths.filter(path => path.category === group.id),
+    };
+  });
+}
+
+export function guideOverview<T extends { source: string; category?: string; minutes: number }>(guides: T[], lang: Edition) {
+  const published = new Map(guides.map(g => [g.source, g]));
+  return guideSections(guides, lang).map(group => {
+    const highlight = highlights.get(group.id);
+    const links = (highlight?.links ?? []).flatMap(link => {
+      const subject = group.subjects.find(s => s.guides.includes(link.source));
+      const guide = published.get(link.source);
+      return guide && subject ? [{ guide, icon: subject.id, label: link[lang] }] : [];
+    });
+    return {
+      ...group, links, question: highlight?.[lang],
+      paths: group.paths.map(path => ({
+        ...path, minutes: path.steps.reduce((total, step) => total + step.guide.minutes, 0),
+      })),
     };
   });
 }
