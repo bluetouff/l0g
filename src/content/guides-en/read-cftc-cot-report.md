@@ -1,41 +1,43 @@
 ---
 title: "How to Read the CFTC COT Report: Who Is Positioned, and How to Know"
-description: "A reference guide to the Commitments of Traders, the weekly CFTC release that reveals large-trader positioning on futures markets. Which reports to read, which categories carry the signal, how classification is done, and which blind spots to know before drawing conclusions."
+description: "Read net futures positions by trader group, choose the right CFTC report and line up observation dates under the twice-weekly schedule introduced in December 2026."
 pubDate: 2026-07-08T18:00:00+02:00
-updatedDate: 2026-07-08T18:00:00+02:00
+updatedDate: 2026-12-31T14:55:13+01:00
 sourceGuide: "lire-cot-cftc"
-sourceUpdatedDate: 2026-06-28T15:00:00+02:00
+sourceUpdatedDate: 2026-12-31T14:55:13+01:00
 tags: ["markets", "institutional flows", "commodities", "methodology"]
 category: marches
-summary: "The Commitments of Traders report is a weekly release published by the CFTC that details open positions by trader category on U.S. futures markets. It is released each Friday at 3:30 p.m. New York time, using positions as of the previous Tuesday. Read well, it shows where speculative money and hedgers stand; read badly, it misleads."
+summary: "The CFTC’s Commitments of Traders reports break down open interest by trader category. In a normal week, Wednesday’s release covers Monday’s positions and Friday’s covers Wednesday’s."
 draft: false
 ---
 
-*In futures markets, everyone eventually shows their cards once a week. The Commitments of Traders report, or [COT](/en/glossary/cot/), is that moment of transparency imposed by the U.S. regulator. Each Friday, the CFTC publishes open positions in futures contracts, broken down by trader type. It is one of the few public windows into the real positioning of funds, banks and industrial hedgers. But you need to read the right report, understand who sits in which bucket, and know the time lag that limits its use. This guide takes the mechanism apart.*
+*By the time a rise in net long yen positions shows up in the [COT](/en/glossary/cot/), funds may already have unwound some of those trades. Match a currency move to the date the positions were measured, then check when the market could first read the report.*
 
-The COT does not say where the market is going. It says who is positioned how, at a given date. It is structural data, not a buy or sell signal. Its value lies in revelation: the split between those hedging physical risk and those speculating on direction. Read methodically, it gives faces to [open interest](/en/glossary/open-interest/), the mass of outstanding contracts. Read carelessly, it gives false certainty.
+The Commitments of Traders report breaks down [open interest](/en/glossary/open-interest/) by type of trader. In yen futures, for example, you can compare the net position of leveraged funds with that of institutional asset managers.
 
 ## Positioning in the futures market
 
 The report decomposes, for each covered contract, total open interest: the number of contracts opened and not yet closed. This mass is split across trader categories, each shown in long positions, short positions and, when relevant, spreads, meaning offsetting long and short positions held by the same participant. By construction, total longs equal total shorts: every buyer has a seller. The common reading is to calculate a category’s net position, longs minus shorts. A positive number signals a long bias, a negative number a short bias.
 
-A market is included only if **20** or more traders hold positions above the CFTC reporting thresholds. Below that, trader anonymity would not be guaranteed. Positions below the reporting threshold are grouped in a residual nonreportable category.
+A market qualifies when [at least 20 traders](https://www.cftc.gov/MarketReports/CommitmentsofTraders/AbouttheCOTReports/index.htm) meet or exceed the reporting thresholds. Subtract reported long and short positions from total open interest on each side to obtain the residual positions of non-reportable traders.
 
-## The calendar, and the three-day lag
+<span id="the-calendar-and-the-three-day-lag"></span>
 
-COT follows a strict rhythm. Positions are recorded as of Tuesday evening. Reporting firms send them to the CFTC on Wednesday morning. The CFTC checks and publishes them on Friday at **3:30 p.m.** New York time. There is therefore a **three-day** lag between the snapshot and publication. The CFTC publishes no intra-week update.
+## Matching publication dates to trading sessions
 
-That lag has a direct consequence: in a fast market, real positioning may already have changed when the report comes out. COT is a background-reading tool, suited to swing and position horizons, never an intraday trigger. Confusing it with real-time data is the first mistake. Our [dated yen-positioning case study](/en/analysis/yen-163412-net-short-contracts-before-shock/) shows why the observation date must be separated from the publication date.
+The [CFTC switched to twice-weekly releases](https://www.cftc.gov/PressRoom/PressReleases/9336-26) on **December 16, 2026**, with a report covering December 14. Normally, **Monday’s** close appears on **Wednesday** and **Wednesday’s** close on **Friday**, both at 3:30 p.m. New York time. Check the [release schedule](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm) for holiday exceptions.
+
+Under the old schedule, Friday’s report normally covered Tuesday. Subtracting Wednesday’s release from Friday’s now measures the change from Monday to Wednesday. Compare two consecutive Wednesday observations for a weekly change. Our [yen case study](/en/analysis/yen-163412-net-short-contracts-before-shock/) illustrates the importance of the reporting lag.
 
 ## The four reports, and which one to read
 
-The CFTC publishes four families of reports, each in futures-only and futures-and-options-combined versions.
+The [CFTC publishes](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) futures-only and combined futures-and-options data for three report families. The agricultural supplement is available only on a combined basis.
 
-The historical report, Legacy, dates back to **1986**. It distinguishes only two classes of reportable traders, commercial and non-commercial, plus nonreportables. It is the oldest and most consulted, but also the most misleading, because market-making banks can appear among commercials, blurring the line between real hedging and speculative activity.
+Legacy divides reportable traders into commercial and non-commercial groups. The [historical series](https://www.cftc.gov/MarketReports/CommitmentsofTraders/AbouttheCOTReports/index.htm) start in **1986** for futures alone and **1995** for futures and options combined. An options hedge can make the two versions tell different stories.
 
-The Disaggregated report, available from **2006** and published from September 2009, fixes that problem for physical markets: agriculture, energy and metals. It splits participants into four clearer buckets. Traders in Financial Futures, or TFF, does the same for financial markets: rates, currencies and equity indexes. Finally, the Supplemental CIT report covers **13** agricultural contracts and isolates index funds.
+According to the [CFTC’s data guide](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm), the Disaggregated and Traders in Financial Futures (TFF) series both start on June 13, 2006. The Supplemental series dates back to January 3, 2006 and identifies index traders across 13 agricultural contracts.
 
-The practical rule is simple. For a commodity, read the Disaggregated report and the Managed Money category. For a currency or rate contract, read TFF and the Leveraged Funds category. These two buckets isolate speculative money, the one that carries the directional signal. Using Legacy for these markets means reading an outdated map.
+For oil, start with Managed Money in the Disaggregated report. For yen or interest rate futures, look at Leveraged Funds in TFF. Funds can hedge a portfolio or trade a price difference, so interpreting the net figure requires some understanding of how traders are classified.
 
 ## The categories that carry signal
 
@@ -64,9 +66,9 @@ This framework has real contextual value, but it is not a timing signal. An extr
 
 ## Blind spots
 
-Several limits frame the tool. The **three-day** lag prevents reactive use. Weekly frequency provides no finer granularity. Classification by predominant activity can misplace hybrid participants. Scope is also limited: COT covers listed futures and options, and ignores OTC markets, swaps and the underlying physical market. The **20-trader** threshold excludes some thin markets.
+A trade opened and closed between snapshots can still disappear from the data. A fund short futures could also hold the asset outright or take the opposite side through an over-the-counter swap. Only part of that hedge is visible.
 
-There is also a current-policy angle. In May 2026, the CFTC opened a public consultation on reforming its COT program, including whether to publish more recent data. The format described here may therefore evolve, and official CFTC announcements must be watched.
+The [May 5, 2026 notice](https://www.govinfo.gov/content/pkg/FR-2026-05-05/html/2026-08743.htm) set an initial comment deadline of June 4. For historical analysis, use the [December rollout](https://www.cftc.gov/PressRoom/PressReleases/9336-26) to mark the frequency change in your data.
 
 ## Reading COT from the primary source
 
@@ -80,4 +82,4 @@ This guide describes the public functioning of the Commitments of Traders progra
 
 ---
 
-**Main sources:** Commodity Futures Trading Commission, [Commitments of Traders page](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) and explanatory notes; CFTC release schedule, Friday at 3:30 p.m. Eastern time using Tuesday data; CFTC FAQ and histories, with Legacy since 1986 and Disaggregated, TFF and CIT series from 2006; Federal Register, “Review of the Commitments of Traders Reporting Program,” May 5, 2026; Office of Financial Research and CME Group for financial-category definitions. Dates, thresholds and categories checked against CFTC documents.
+**Sources.** CFTC [reports and definitions](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm), [historical files](https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm) and [release schedule](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm).

@@ -4,9 +4,9 @@ seoTitle: "How to read the NY Fed household debt report | l0g"
 description: "A reference guide to the New York Fed's Household Debt and Credit Report: what it measures and how (the Consumer Credit Panel, a 5% Equifax sample), the composition of US household debt, the three lenses on delinquency (stock, flow, severity), the transition rate as a leading signal, the trap of the aggregate that hides a K-shaped economy, the student-loan case after the forbearance reset, and the reading pitfalls. With the first quarter of 2026 as a worked example."
 summary: "The Household Debt and Credit Report is the quarterly X-ray of US household borrowing, published by the New York Fed from an anonymised sample of Equifax records. It gives the composition of debt (mortgage, auto, card, student) and, above all, the transition rates into delinquency, a signal earlier than the aggregate level. Reading it means separating stock, flow and severity, and never stopping at the average, which hides a K-shaped distribution. The first quarter of 2026 serves as illustration."
 pubDate: 2026-07-27T15:52:00+02:00
-updatedDate: 2026-12-31T13:58:00+01:00
+updatedDate: 2026-12-31T14:55:13+01:00
 sourceGuide: "lire-le-rapport-dette-et-credit-des-menages"
-sourceUpdatedDate: 2026-12-31T13:58:00+01:00
+sourceUpdatedDate: 2026-12-31T14:55:13+01:00
 tags: ["macro", "consumer", "credit"]
 category: macro
 draft: false
@@ -47,54 +47,54 @@ That structure has a direct consequence: when a headline says household debt hit
 
 The heart of the report is delinquency, and it must be read at three distinct levels too often confused.
 
-The first is the **stock**: the share of balances past due at a given moment. At the end of March 2026, 4.8% of debt was at least thirty days late, and 3.36% seriously delinquent at ninety days or more, about $631 billion. This is the snapshot, useful but slow to move.
+The **stock** is the share of debt past due on a particular date. At the end of March 2026, [the New York Fed](https://www.newyorkfed.org/newsevents/news/research/2026/20260512) reported that **4.8% of outstanding balances** were delinquent to some degree. That figure includes the **3.36%** of total balances at least 90 days past due.
 
-The second, and the most important, is the **flow**: the transition rate into delinquency, that is, the share of previously current balances that tip into arrears over the quarter. The report defines it precisely as the balances that newly became at least ninety days late in the reference quarter, divided by the balances that were current or less than ninety days past due in the previous quarter. This flow turns before the stock: it rises when deterioration begins, well before the total share of arrears shifts. It is the leading signal.
+To reproduce the dollar estimate, use row 97, labelled `26:Q1`, in the [first-quarter 2026 workbook](https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q1). Cell H97 in `Page 3 Data` gives $18.794 trillion, or $18,794 billion. Cell H97 in `Page 12 Data` gives the percentage at least 90 days late. Multiplying **18,794 × 3.36 ÷ 100 gives about $631.5 billion**. The reported rate is rounded.
 
-The third is **severity**. The report isolates serious delinquency, defined as having at least one account ninety days or more past due, in collections, or classified as severely derogatory. It is the mark of households unlikely to recover, and it comes with last-resort indicators: collections, home foreclosures and personal bankruptcies. Holding the distinction is vital: the stock tells where we are, the flow tells where we are going, severity tells who is already lost.
+The **severity** cutoff determines which balances count. The **flow** measures balances newly crossing that cutoff. For a 90-day transition, the denominator comprises balances that were current or less than 90 days past due in the previous quarter. The [Fed also reports a four-quarter moving sum](https://www.newyorkfed.org/newsevents/news/research/2026/20260512) of transition rates. A loan already in serious delinquency can remain in the stock without entering the flow again.
 
 ## The trap of the aggregate
 
-Here is the most common reading error. The aggregate delinquency rate, at 3.36% for serious arrears, looks benign, and the debt-to-disposable-income ratio, down to [79.9%, its lowest since 2003](https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/) outside pandemic-stimulus episodes, seems to confirm iron health. But the aggregate adds together products that have nothing to do with each other, and it hides a K-shaped economy where housing stays immaculate while other compartments catch fire.
+Compare columns B and F in the same row of `Page 12 Data`. Serious delinquencies account for 1.09% of mortgage balances and 10.34% of student loan balances. The much larger mortgage portfolio pulls the overall rate towards the lower figure. To see which households are struggling, look next at borrower characteristics.
 
 <GuideBars
   title="Balances at least 90 days past due"
   subtitle="End of March 2026 · Share of balances in each category"
   max={11}
   items={[
-    { label: "Student loans", value: 10.3, valueLabel: "10.3%", tone: "accent" },
+    { label: "Student loans", value: 10.34, valueLabel: "10.34%", tone: "accent" },
     { label: "All loans", value: 3.36, valueLabel: "3.36%", tone: "signal" },
     { label: "Mortgages", value: 1.09, valueLabel: "1.09%", tone: "muted" },
     { label: "Home equity lines (HELOCs)", value: 0.95, valueLabel: "0.95%", tone: "muted" },
   ]}
-  note="For every $100 in student loans, $10.30 was seriously delinquent, compared with $1.09 per $100 in mortgages."
-  source="Wolf Street, using New York Fed data"
-  href="https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/"
+  note="For every $100 in student loans, $10.34 was at least 90 days past due, compared with $1.09 for mortgages. See row 97."
+  source="New York Fed, Page 12 Data worksheet"
+  href="https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q1"
 />
 
-The rule is therefore always to go one level down: by product, then by credit-score tier, then by age. The report allows it, and that is where the K-shaped distribution becomes visible. The top of the distribution, homeowning and well-scored, pulls the average towards calm; the bottom, young and loaded with revolving debt, falls away without the aggregate flinching. Our piece on [the average consumer who does not exist](/en/analysis/the-average-consumer-does-not-exist/) unpacks that fracture beneath the reassuring aggregate.
+These rates measure dollars of debt by loan type. The same borrower may have several types of loans. Comparing households requires borrower-level evidence as well, as discussed in [our analysis of US consumers](/en/analysis/the-average-consumer-does-not-exist/).
 
 ## The student-loan worked example
 
-No compartment better illustrates the report's pitfalls than student loans in 2026. After the federal repayment freeze ended in 2025, previously suspended balances began being reported to the credit bureaus again, and delinquencies resurfaced all at once. The transition rate into serious delinquency, measured as a four-quarter moving sum, jumped then began to recede, going from [16.2% at the end of 2025 to 10.9% in the first quarter of 2026](https://goldrushcam.com/sierrasuntimes/index.php/news/local-news/78061-federal-reserve-bank-of-new-york-s-center-for-microeconomic-data-2026-quarter-one-report-on-household-debt-and-credit-finds-household-debt-balances-rise-slightly-as-delinquency-transition-rates-hold-steady), while the stock ninety days or more past due stayed elevated at 10.3%.
+Most federal student loan borrowers [had payments due again in October 2023](https://libertystreeteconomics.newyorkfed.org/2026/05/federal-student-loan-defaults-return-after-pandemic-pause/). During a twelve-month transition, missed payments went unreported to credit bureaus. Serious delinquencies began showing up in credit files again in 2025, well after payments resumed.
 
-When reporting resumes, previously unrecorded delinquencies can appear in the data all at once. Part of the spike may therefore reflect the reporting change. The transition rate can then fall even while a large share of outstanding balances remains overdue. That is the pattern here. Fewer loans are slipping into serious delinquency, but many borrowers have yet to catch up.
+From the fourth quarter of 2025 to the first quarter of 2026, the [four-quarter sum of transition rates](https://www.newyorkfed.org/newsevents/news/research/2026/20260512) fell from **16.2% to 10.9%**. The share of student balances already seriously delinquent rose from **9.6% to 10.3%**, rounded to one decimal place. The stock can grow even as new delinquencies slow if few existing cases are resolved.
 
 ## Reading pitfalls
 
 Beyond the misleading aggregate and the student artefact, a few reflexes avoid misreadings.
 
-The first is to distrust the nominal record. Household debt grows almost mechanically with prices and population; the dollar figure sets records nearly every quarter without meaning much. The relevant measure is the debt-to-income ratio, which at 79.9% tells the opposite story of relative deleveraging. The second is not to confuse the series: the HHDC, drawn from the Equifax panel, does not match the delinquency rates the Fed publishes on commercial-bank balance sheets, which have a different scope and definition. The third rests on a methodological subtlety: for mortgages, new delinquency is measured on the account balance at its entry into arrears, while for other loans it is measured on the net increase in the delinquent balance, which makes the compartments not strictly comparable. The fourth is the lag: the data is about six weeks old, and foreclosures and bankruptcies are late indicators, which confirm stress more than they announce it.
+A nominal record can reflect growing incomes or population. When scaling debt to income, specify the income measure, its annual basis and the date of the debt stock. When comparing delinquencies, keep the same cutoff across quarters.
 
 ## First quarter 2026: the deceptive calm
 
-The May 2026 report is a textbook case of dissonance between the aggregate and the tail. On the surface, total debt barely rises, by 0.1% on the quarter, to [$18.794 trillion](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), some 3.2% more year on year; card balances fall by $25 billion, auto gains $18 billion; the debt-to-income ratio drops to a two-decade low; the aggregate delinquency rate is stable. Nothing, at that level, to worry about.
+[Total balances grew 0.1%](https://www.newyorkfed.org/newsevents/news/research/2026/20260512) over the quarter to $18.794 trillion. Credit card balances declined by $25 billion while auto loans rose by $18 billion. To separate a shift in loan volume from a change in credit quality, compare delinquency rates by product over those same dates.
 
-Below the surface, the picture shades. Home foreclosures touch 59,160 consumers and bankruptcies 124,020, slightly higher; collections rise to 5% of consumers; student loans stay at 10.3% serious delinquency, and subprime auto credit, outside the HHDC's scope alone, sits at delinquency levels unseen since the 1990s. The aggregate says calm, the distribution says fracture. The report, read correctly, says both at once, and that is precisely its value.
+In the [same workbook](https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q1), `Page 12 Data` puts balances at least 90 days past due at 13.12% for credit cards and 5.60% for auto loans. That is a $7.52 gap per $100 outstanding in each category. Lender losses depend on how much borrowers subsequently repay.
 
 ## Reading the HHDC in practice
 
-To draw the right signal from the report, a few moves suffice. Look first at the transition rates, not the delinquency levels: the flow leads the stock. Systematically go below the aggregate, by product then by score and age, to spot the tail falling away. Scale debt to income rather than to the dollar, to ignore the false nominal record. Treat severity, foreclosures and bankruptcies as late confirmations, not as alerts. Finally, cross the HHDC with the [labor market](/en/guides/read-us-employment-report-nfp/), because employment remains the firewall of consumer credit: as long as it holds, delinquency stays manageable, and it is the labor market to watch to anticipate the next quarter. The risk does not vanish when it leaves the aggregate: it migrates towards [non-bank intermediation](/en/analysis/shadow-banking-nonbank-intermediation/) and the [securitisation](/en/guides/read-clos-and-leveraged-loans/) that buy up these receivables, and that is where it must be tracked next.
+For each product, compare the share already past due with the share newly crossing the cutoff. To examine labour market conditions, align the observation period with the [US employment report](/en/guides/read-us-employment-report-nfp/). To trace who bears the risk, look at [non-bank intermediaries](/en/analysis/shadow-banking-nonbank-intermediation/) and the [structure of securitised loans](/en/guides/read-clos-and-leveraged-loans/).
 
 ---
 
@@ -102,5 +102,5 @@ To draw the right signal from the report, a few moves suffice. Look first at the
 
 - [Federal Reserve Bank of New York, "Household Debt Balances Rise Slightly as Delinquency Transition Rates Hold Steady", 12 May 2026 (total debt $18.794tn, composition by category)](https://www.newyorkfed.org/newsevents/news/research/2026/20260512)
 - [Federal Reserve Bank of New York, "Household Debt and Credit, Background" (Consumer Credit Panel methodology, 5% Equifax sample, panel since 1999)](https://www.newyorkfed.org/microeconomics/hhdc/background.html)
-- [Wolf Street, "Household Debts, Debt-to-Income Ratio, Serious Delinquencies, Foreclosures, Collections & Bankruptcies in Q1 2026" (90-day delinquency by category, debt-to-income 79.9%, foreclosures and bankruptcies)](https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/)
-- [Center for Microeconomic Data, New York Fed, Q1 2026 (student-loan transition rate, 16.2% to 10.9% as a four-quarter moving sum)](https://goldrushcam.com/sierrasuntimes/index.php/news/local-news/78061-federal-reserve-bank-of-new-york-s-center-for-microeconomic-data-2026-quarter-one-report-on-household-debt-and-credit-finds-household-debt-balances-rise-slightly-as-delinquency-transition-rates-hold-steady)
+- [New York Fed, Federal Student Loan Defaults Return After Pandemic Pause, May 2026](https://libertystreeteconomics.newyorkfed.org/2026/05/federal-student-loan-defaults-return-after-pandemic-pause/)
+- [New York Fed, Q1 2026 data, Page 3 Data, Page 11 Data and Page 12 Data (XLSX)](https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q1)

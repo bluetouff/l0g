@@ -3,12 +3,12 @@ title: "How to read an IMF program: quota, SDRs, facilities and repayment schedu
 description: "Compare an IMF loan with a country’s quota, follow the payments and use the Fund’s tables to see how much the borrower owes and when it must pay."
 summary: "The IMF may approve a large loan long before a country receives the money. Using Argentina as an example, this guide shows where to find the amount drawn, how to check the conditions on the next payment and how to calculate the cost of borrowing."
 pubDate: 2026-07-22T01:54:00+02:00
-updatedDate: 2026-12-31T13:58:00+01:00
+updatedDate: 2026-12-31T14:55:13+01:00
 tags: ["imf", "debt", "macro"]
 category: macro
 draft: false
 sourceGuide: "lire-un-programme-du-fmi"
-sourceUpdatedDate: 2026-12-31T13:58:00+01:00
+sourceUpdatedDate: 2026-12-31T14:55:13+01:00
 ---
 
 *When a government seeks help from the International Monetary Fund, the size of the loan is only part of the story. The IMF compares it with the country’s quota. That comparison tells you when a borrower may need exceptional access to IMF resources. This guide explains where to find the figures, how the Fund uses special drawing rights (SDRs) and which lending facilities are available. Our analysis of [the IMF’s record exposure to Argentina](/en/analysis/argentina-the-imf-largest-ever-exposure/) shows how to apply the method.*
@@ -93,7 +93,7 @@ On [May 21, 2026](https://www.imf.org/en/news/articles/2026/05/21/pr26165-argent
 
 ## The borrower's bill
 
-The repayment schedule separates principal from charges. Principal repayments reduce the outstanding balance. Charges include interest and, for particularly large loans, surcharges that can also depend on how long the borrower has owed the money. The IMF reduced surcharges in late 2024. They can still account for a substantial part of a large borrower’s bill.
+On General Resources Account loans, the [IMF’s lending schedule](https://www.imf.org/en/about/factsheets/imf-lending) adds a surcharge of 200 basis points a year to the portion of credit above **300% of quota**. At 350% of quota, the surcharge applies to the excess 50 percentage points. For a quota of SDR 1 billion, that gives SDR 500 million × 2% = **SDR 10 million a year** at an unchanged balance. An additional 75 basis points applies to the portion above the threshold for more than 36 months, or 51 months under the Extended Fund Facility (EFF).
 
 On the lender’s side, **precautionary balances** help the IMF absorb financial losses. Comparing one borrower’s outstanding debt with that cushion gives a sense of how concentrated the risk is. The Fund also benefits from **preferred creditor status**. Governments generally give priority to IMF repayments when they run short of cash.
 

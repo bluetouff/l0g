@@ -3,7 +3,7 @@ title: "Lire le rapport dette et crédit des ménages de la Fed de New York"
 description: "Guide de référence sur le Household Debt and Credit Report de la Réserve fédérale de New York : ce qu'il mesure et comment (le Consumer Credit Panel, échantillon Equifax de 5 %), la composition de la dette des ménages américains, les trois lectures de l'impayé (stock, flux, sévérité), le taux de transition vers le défaut comme signal avancé, le piège de l'agrégat qui masque une économie en K, le cas des prêts étudiants après la fin du gel, et les pièges de lecture. Avec le rapport du premier trimestre 2026 comme cas d'école."
 summary: "Le Household Debt and Credit Report est la radiographie trimestrielle de l'endettement des ménages américains, publiée par la Fed de New York à partir d'un échantillon anonymisé de dossiers Equifax. Il donne la composition de la dette (hypothécaire, auto, carte, étudiant) et surtout les taux de transition vers l'impayé, signal plus précoce que le niveau agrégé. Le lire suppose de distinguer le stock, le flux et la sévérité, et de ne jamais s'arrêter à la moyenne, qui recouvre une distribution en K. Le rapport du premier trimestre 2026 sert d'illustration."
 pubDate: 2026-07-27T15:52:00+02:00
-updatedDate: 2026-12-31T13:58:00+01:00
+updatedDate: 2026-12-31T14:55:13+01:00
 tags: ["macro", "consommation", "crédit"]
 category: macro
 draft: false
@@ -44,54 +44,54 @@ Cette structure a une conséquence directe : quand un titre annonce que la dette
 
 Le cœur du rapport, ce sont les impayés, et il faut les lire à trois niveaux distincts qu'on confond trop souvent.
 
-Le premier est le **stock** : la part des encours en retard à un instant donné. À fin mars 2026, 4,8 % de la dette était en retard d'au moins trente jours, et 3,36 % en retard sérieux d'au moins quatre-vingt-dix jours, soit environ 631 milliards de dollars. C'est la photographie, utile mais lente à bouger.
+Le **stock** mesure les impayés à une date donnée. À fin mars 2026, [la Fed de New York](https://www.newyorkfed.org/newsevents/news/research/2026/20260512) signalait un retard de paiement sur **4,8 % des encours**, toutes durées confondues. Les retards d’au moins 90 jours sont inclus dans ce chiffre. Ils représentent **3,36 %** du total.
 
-Le deuxième, et le plus important, est le **flux** : le taux de transition vers l'impayé, c'est-à-dire la part des encours jusque-là à jour qui basculent dans le retard au cours du trimestre. Le rapport le définit précisément comme les soldes devenus récemment défaillants d'au moins quatre-vingt-dix jours, rapportés aux soldes qui étaient à jour ou en retard de moins de quatre-vingt-dix jours le trimestre précédent. Ce flux tourne avant le stock : il monte quand la dégradation commence, bien avant que la part totale d'impayés ne se déplace. C'est le signal avancé.
+Pour retrouver le montant dans le [classeur du premier trimestre 2026](https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q1), ouvrez la ligne 97, marquée `26:Q1`. Dans `Page 3 Data`, H97 donne l’encours total, soit 18 794 milliards de dollars après conversion. Dans `Page 12 Data`, H97 donne le pourcentage à 90 jours et plus. Le calcul est **18 794 × 3,36 ÷ 100 ≈ 631,5 milliards de dollars**. Le taux publié est arrondi.
 
-Le troisième est la **sévérité**. Le rapport isole la délinquance sévère, définie comme au moins un compte en retard de quatre-vingt-dix jours et plus, en recouvrement ou classé « severely derogatory ». C'est la marque des ménages qui ne se rattraperont probablement pas, et elle se double d'indicateurs de dernier recours : mises en recouvrement, saisies immobilières et faillites personnelles. Retenir la distinction est vital : le stock dit où on en est, le flux dit où on va, la sévérité dit qui est déjà perdu.
+La **sévérité** dépend du seuil de retard choisi. Le **flux** mesure les nouveaux franchissements de ce seuil. Pour les transitions à 90 jours, le dénominateur regroupe les encours qui, le trimestre précédent, étaient à jour ou en retard de moins de 90 jours. La [Fed publie aussi la somme mobile des taux trimestriels sur un an](https://www.newyorkfed.org/newsevents/news/research/2026/20260512). Une créance déjà en retard sérieux peut rester dans le stock sans alimenter le flux.
 
 ## Le piège de l'agrégat
 
-Voici l'erreur de lecture la plus commune. Le taux d'impayé agrégé, à 3,36 % pour le retard sérieux, paraît bénin, et le ratio dette rapportée au revenu disponible, tombé à [79,9 %, son plus bas depuis 2003](https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/) hors épisodes de relance pandémique, semble confirmer une santé de fer. Mais l'agrégat additionne des produits qui n'ont rien à voir entre eux, et il recouvre une [économie en K](/glossaire/economie-en-k/) où l'immobilier reste immaculé pendant que d'autres compartiments s'enflamment.
+Dans la même ligne de l’onglet `Page 12 Data`, comparez les colonnes B et F. Les retards sérieux touchent 1,09 % de l’encours des prêts hypothécaires et 10,34 % des prêts étudiants. Le poids de l’immobilier dans la dette totale rapproche la moyenne du premier taux. C’est une piste pour étudier une [économie en K](/glossaire/economie-en-k/) en examinant ensuite les profils des emprunteurs.
 
 <GuideBars
   title="Les retards de paiement de 90 jours et plus"
   subtitle="Fin mars 2026 · Part des encours de chaque catégorie"
   max={11}
   items={[
-    { label: "Prêts étudiants", value: 10.3, valueLabel: "10,3 %", tone: "accent" },
+    { label: "Prêts étudiants", value: 10.34, valueLabel: "10,34 %", tone: "accent" },
     { label: "Ensemble des crédits", value: 3.36, valueLabel: "3,36 %", tone: "signal" },
     { label: "Prêts hypothécaires", value: 1.09, valueLabel: "1,09 %", tone: "muted" },
     { label: "Lignes hypothécaires (HELOC)", value: 0.95, valueLabel: "0,95 %", tone: "muted" },
   ]}
-  note="Sur 100 dollars de prêts étudiants, 10,30 dollars sont en retard sérieux, contre 1,09 dollar sur 100 pour les prêts hypothécaires."
-  source="Wolf Street, données de la Fed de New York"
-  href="https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/"
+  note="Pour 100 dollars de prêts étudiants, 10,34 dollars sont en retard de 90 jours ou plus, contre 1,09 dollar pour les prêts hypothécaires. Référez-vous à la ligne 97."
+  source="Fed de New York, onglet Page 12 Data"
+  href="https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q1"
 />
 
-La règle est donc de toujours descendre d'un cran : par produit, puis par tranche de score de crédit, puis par âge. Le rapport le permet, et c'est là que la distribution en K devient visible. Le haut de la distribution, propriétaire et bien noté, tire la moyenne vers le calme ; le bas, jeune et endetté en revolving, décroche sans que l'agrégat ne bronche. Notre article sur [le consommateur moyen qui n'existe pas](/posts/fissure-consommateur-americain-economie-en-k/) déroule cette fracture sous l'agrégat rassurant.
+Les taux par produit décrivent des dollars de dette. Un même emprunteur peut détenir plusieurs types de prêts. Pour comparer des groupes de ménages, il faut aussi des données par emprunteur, comme dans notre analyse de [la consommation américaine](/posts/fissure-consommateur-americain-economie-en-k/).
 
 ## Le cas d'école des prêts étudiants
 
-Aucun compartiment n'illustre mieux les pièges du rapport que le prêt étudiant en 2026. Après la fin du gel fédéral des remboursements en 2025, les créances jusque-là suspendues ont recommencé à être déclarées aux bureaux de crédit, et les impayés ont resurgi d'un coup. Le taux de transition vers le retard sérieux, mesuré en somme mobile sur quatre trimestres, a bondi puis a commencé à refluer, passant de [16,2 % fin 2025 à 10,9 % au premier trimestre 2026](https://goldrushcam.com/sierrasuntimes/index.php/news/local-news/78061-federal-reserve-bank-of-new-york-s-center-for-microeconomic-data-2026-quarter-one-report-on-household-debt-and-credit-finds-household-debt-balances-rise-slightly-as-delinquency-transition-rates-hold-steady), tandis que le stock en retard de quatre-vingt-dix jours restait élevé à 10,3 %.
+Pour la plupart des emprunteurs fédéraux, les [mensualités ont repris en octobre 2023](https://libertystreeteconomics.newyorkfed.org/2026/05/federal-student-loan-defaults-return-after-pandemic-pause/). Pendant les douze mois de transition, les paiements manqués n’étaient pas signalés aux agences de crédit. Les retards sérieux sont donc réapparus dans les dossiers en 2025, bien après la reprise des échéances.
 
-La leçon de lecture est double. D'abord, un pic de transition peut être en partie un artefact de reporting : ce n'est pas seulement que davantage de ménages font défaut, c'est aussi que des défauts jusque-là invisibles réapparaissent dans les statistiques. Ensuite, le flux et le stock peuvent diverger : ici le flux reflue alors que le stock reste haut, signe d'une vague de reset qui passe son pic sans s'être résorbée. Prendre le flux en hausse pour une catastrophe, ou son reflux pour une guérison, serait deux fois une erreur.
+Entre le dernier trimestre 2025 et le premier trimestre 2026, la [somme mobile des taux de transition](https://www.newyorkfed.org/newsevents/news/research/2026/20260512) est passée de **16,2 % à 10,9 %**. Sur la même période, la part des encours étudiants déjà en retard sérieux a augmenté de **9,6 % à 10,3 %**, à une décimale. Moins de nouveaux retards peuvent coexister avec un stock qui grossit si peu d’anciens dossiers se régularisent.
 
 ## Les pièges de lecture
 
 Au-delà de l'agrégat trompeur et de l'artefact étudiant, quelques réflexes évitent les contresens.
 
-Le premier est de se méfier du record nominal. La dette des ménages croît presque mécaniquement avec les prix et la population ; le chiffre en dollars bat des records à peu près chaque trimestre sans que cela signifie grand-chose. La mesure pertinente est le ratio dette sur revenu, qui à 79,9 % raconte l'histoire inverse d'un désendettement relatif. Le deuxième est de ne pas confondre les séries : le HHDC, tiré du panel Equifax, ne coïncide pas avec les taux d'impayé publiés par la Fed sur les bilans des banques commerciales, qui ont un périmètre et une définition différents. Le troisième tient à une subtilité de méthode : pour le prêt hypothécaire, la nouvelle délinquance est mesurée sur le solde du compte à son entrée en retard, tandis que pour les autres crédits elle l'est sur la hausse nette du solde en retard, ce qui rend les compartiments non strictement comparables. Le quatrième est le décalage : la donnée a environ six semaines de retard et les saisies comme les faillites sont des indicateurs tardifs, qui confirment le stress plus qu'ils ne l'annoncent.
+Un record en dollars courants peut tenir à la croissance des revenus et de la population. Pour mesurer la dette par rapport au revenu, précisez le revenu retenu, son rythme annuel et la date du stock de dette. Pour étudier les impayés, conservez le même seuil de retard d’un trimestre à l’autre.
 
 ## Premier trimestre 2026 : le calme trompeur
 
-Le rapport de mai 2026 est un cas d'école de dissonance entre l'agrégat et la queue. Vue d'ensemble, la dette totale progresse à peine, de 0,1 % sur le trimestre, à [18 794 milliards de dollars](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), soit 3,2 % de plus sur un an ; le solde des cartes recule de 25 milliards, celui de l'auto gagne 18 milliards ; le ratio dette sur revenu tombe à un plus bas de deux décennies ; le taux d'impayé agrégé est stable. Rien, à ce niveau, qui inquiète.
+Sur le trimestre, [la dette totale a progressé de 0,1 %](https://www.newyorkfed.org/newsevents/news/research/2026/20260512) pour atteindre 18 794 milliards de dollars. Les encours de cartes ont reculé de 25 milliards et les prêts auto ont augmenté de 18 milliards. Pour distinguer un changement de volume d’une dégradation du crédit, comparez le taux de retard de chaque catégorie sur les mêmes dates.
 
-Sous la surface, le tableau se nuance. Les saisies immobilières touchent 59 160 consommateurs et les faillites 124 020, en légère hausse ; les mises en recouvrement remontent à 5 % des consommateurs ; le prêt étudiant reste à 10,3 % d'impayé sérieux, et le crédit auto subprime, hors périmètre du seul HHDC, campe à des niveaux d'impayé inédits depuis les années 1990. L'agrégat dit le calme, la distribution dit la fracture. Le rapport, correctement lu, dit les deux à la fois, et c'est précisément sa valeur.
+Dans le [même classeur](https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q1), l’onglet `Page 12 Data` donne pour les cartes de crédit 13,12 % d’encours à 90 jours et plus, contre 5,60 % pour les crédits auto. Sur 100 dollars de chaque catégorie, l’écart atteint 7,52 dollars. Il faudrait connaître les remboursements ultérieurs pour estimer les pertes des prêteurs.
 
 ## Lire le HHDC en pratique
 
-Pour tirer le bon signal du rapport, quelques gestes suffisent. Regarder d'abord les taux de transition, pas les niveaux d'impayé : le flux devance le stock. Descendre systématiquement sous l'agrégat, par produit puis par score et par âge, pour repérer la queue qui décroche. Rapporter la dette au revenu plutôt qu'au dollar, pour ignorer le faux record nominal. Traiter la sévérité, les saisies et les faillites comme des confirmations tardives, pas comme des alertes. Croiser enfin le HHDC avec le [marché du travail](/guides/lire-le-rapport-emploi-nfp/), car l'emploi reste le pare-feu du crédit à la consommation : tant qu'il tient, l'impayé reste gérable, et c'est lui qu'il faut surveiller pour anticiper le trimestre suivant. Le risque, lui, ne disparaît pas quand il quitte l'agrégat : il migre vers l'[intermédiation non bancaire](/posts/shadow-banking-intermediation-non-bancaire/) et la [titrisation](/glossaire/titrisation/) qui rachètent ces créances, et c'est là qu'il faudra le suivre ensuite.
+Comparez pour chaque produit la part des encours déjà en retard et la part qui vient de franchir le seuil. Pour examiner le rôle de l’emploi, rapprochez la période observée de celle du [rapport sur l’emploi américain](/guides/lire-le-rapport-emploi-nfp/). Pour identifier les porteurs du risque, il faut aussi suivre [l’intermédiation non bancaire](/posts/shadow-banking-intermediation-non-bancaire/) et la [titrisation](/glossaire/titrisation/).
 
 ---
 
@@ -99,5 +99,5 @@ Pour tirer le bon signal du rapport, quelques gestes suffisent. Regarder d'abord
 
 - [Federal Reserve Bank of New York, « Household Debt Balances Rise Slightly as Delinquency Transition Rates Hold Steady », 12 mai 2026 (dette totale 18 794 Md$, composition par catégorie)](https://www.newyorkfed.org/newsevents/news/research/2026/20260512)
 - [Federal Reserve Bank of New York, « Household Debt and Credit, Background » (méthodologie du Consumer Credit Panel, échantillon Equifax 5 %, panel depuis 1999)](https://www.newyorkfed.org/microeconomics/hhdc/background.html)
-- [Wolf Street, « Household Debts, Debt-to-Income Ratio, Serious Delinquencies, Foreclosures, Collections & Bankruptcies in Q1 2026 » (impayé 90 jours par catégorie, dette sur revenu 79,9 %, saisies et faillites)](https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/)
-- [Center for Microeconomic Data, Fed de New York, T1 2026 (taux de transition du prêt étudiant, 16,2 % à 10,9 % en somme mobile sur quatre trimestres)](https://goldrushcam.com/sierrasuntimes/index.php/news/local-news/78061-federal-reserve-bank-of-new-york-s-center-for-microeconomic-data-2026-quarter-one-report-on-household-debt-and-credit-finds-household-debt-balances-rise-slightly-as-delinquency-transition-rates-hold-steady)
+- [Fed de New York, reprise des paiements étudiants et des déclarations aux agences de crédit, mai 2026](https://libertystreeteconomics.newyorkfed.org/2026/05/federal-student-loan-defaults-return-after-pandemic-pause/)
+- [Fed de New York, données du T1 2026, onglets Page 3 Data, Page 11 Data et Page 12 Data (XLSX)](https://www.newyorkfed.org/medialibrary/interactives/householdcredit/data/xls/HHD_C_Report_2026Q1)

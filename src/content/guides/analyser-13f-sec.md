@@ -2,7 +2,7 @@
 title: "Comment analyser les formulaires 13F de la SEC"
 description: "Guide de référence sur le formulaire 13F : qui dépose, quand, son contenu, sa lecture sur EDGAR, et surtout ses angles morts. Un rétroviseur trimestriel en positions longues, puissant à condition d'en connaître les angles morts."
 pubDate: 2026-06-21T10:00:00+02:00
-updatedDate: 2026-12-31T13:24:00+01:00
+updatedDate: 2026-12-31T14:55:13+01:00
 tags: ["marchés", "régulation", "flux institutionnels", "méthodologie"]
 category: marches
 summary: "Le seuil du formulaire 13F est atteint dès 100 millions de dollars de titres éligibles sous gestion discrétionnaire à la clôture du dernier jour de bourse d’un mois de l’année civile."
@@ -23,7 +23,7 @@ Cinquante ans plus tard, le 13F est devenu une matière première pour toute une
 
 La première instruction du [formulaire 13F](https://www.sec.gov/about/forms/form13f.pdf) retient la valeur de marché totale des titres relevant de la section 13(f) à la clôture du dernier jour de bourse de **n’importe quel mois de l’année civile**. Un gérant qui atteint 100 millions de dollars en mars et retombe à 90 millions en décembre a satisfait au test pour cette année. Sur 150 millions gérés dont seulement 80 millions de titres éligibles, le test échoue si aucun autre mois ne permet d’atteindre le seuil.
 
-Le seuil de 100 millions de dollars a été fixé à la fin des années 1970 et n'a jamais été relevé depuis. Une proposition de la SEC, en 2020, de le porter à 3,5 milliards de dollars n'a pas abouti. Conséquence concrète : l'inflation et la hausse des marchés ont mécaniquement élargi le filet, et le 13F capture aujourd'hui un univers de déposants bien plus vaste que ne l'imaginait le législateur de 1975.
+Combien de gérants cette règle couvrait-elle ? Le [tableau 1 de la proposition de la SEC de 2020](https://www.sec.gov/files/rules/proposed/2020/34-89290.pdf#page=16) recense **5 089** gérants ayant déclaré des positions au **31 décembre 2018**. La SEC envisageait alors un seuil de 3,5 milliards de dollars. Pour vérifier l’obligation d’un gérant, utilisez le seuil de 100 millions indiqué dans le formulaire en vigueur.
 
 Pour le gérant de notre exemple, le premier dépôt porte sur la situation au 31 décembre. Il dispose de **45 jours** après la fin de l’année civile, puis de 45 jours après chacun des trois premiers trimestres de l’année suivante. Le [calendrier de la SEC](https://www.sec.gov/about/forms/form13f.pdf) s’applique même si le portefeuille a diminué entre-temps.
 
@@ -51,7 +51,7 @@ C'est ici que la plupart des analyses dérapent, et c'est ici que se trouve la v
 
 Le retard d'abord. Une position au 31 mars peut n'être publiée que le 15 mai. Le gérant a eu six semaines pour en sortir. Le 13F dit où était l'argent, pas où il est. C'est un rétroviseur, jamais un pare-brise.
 
-L'absence de ventes à découvert ensuite. Le 13F ne montre que les positions longues. Ni les shorts, ni la plupart des couvertures n'y figurent, ce qui interdit de déduire l'exposition nette d'un fonds. Un gérant peut afficher une grosse ligne longue tout en étant, au total, neutre ou vendeur via des instruments invisibles. La SEC avait adopté en octobre 2023 un régime de déclaration des positions courtes, la règle 13f-2 et le formulaire Form SHO, précisément pour combler cet angle mort. Mais après un renvoi de la Cour d'appel du cinquième circuit en août 2025, la SEC a, le **3 décembre 2025**, repoussé les premiers dépôts à **2028**. En pratique, à ce jour, le côté vendeur reste invisible.
+Pour mesurer l’exposition nette, il manque une donnée. La [SEC demande d’exclure les positions courtes](https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f). Un gérant qui détient 100 000 actions et en a vendu 40 000 à découvert déclare sa position longue de 100 000 actions. Son exposition nette sur cette ligne, avant tout autre instrument, est de 60 000 actions.
 
 L'instantané trimestriel ensuite. Tout aller-retour effectué à l'intérieur du trimestre est indétectable : un gérant peut acheter puis revendre une ligne entre deux photos sans laisser de trace. Le 13F ignore aussi le cash, la dette non convertible, les actions cotées hors des États-Unis, les matières premières et les positions privées. Il offre une vue partielle, centrée sur l'actif long en actions américaines.
 

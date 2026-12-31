@@ -3,7 +3,7 @@ title: "Lire un programme du FMI : quote-part, DTS, guichets et échéanciers"
 description: "Guide de référence sur le fonctionnement du Fonds monétaire international vu du prêteur et de l'emprunteur : la quote-part qui commande tout, le DTS comme unité de compte et actif de réserve, la différence entre guichet général (GRA) et guichet concessionnel (PRGT), les instruments (SBA, EFF, FCL, PLL, RFI), les limites d'accès et l'accès exceptionnel, la conditionnalité par tranches et revues, les surcommissions et le statut de créancier privilégié. Avec la méthode pour lire les tables de données officielles du Fonds."
 summary: "La quote-part sert à mesurer les montants qu’un pays peut emprunter au FMI. Pour lire un programme, comparez les tirages aux limites annuelle et cumulée, puis repérez les conditions et le calendrier des remboursements."
 pubDate: 2026-07-22T01:54:00+02:00
-updatedDate: 2026-12-31T13:58:00+01:00
+updatedDate: 2026-12-31T14:55:13+01:00
 tags: ["fmi", "dette", "macro"]
 category: macro
 draft: false
@@ -91,7 +91,7 @@ Le [21 mai 2026](https://www.imf.org/en/news/articles/2026/05/21/pr26165-argenti
 
 ## La facture de l'emprunteur
 
-Le crédit du Fonds n'est pas gratuit. À un taux de charge de base s'ajoutent, sur les encours élevés ou anciens, des [surcommissions](/glossaire/surcommissions-fmi/), c'est-à-dire des commissions supplémentaires au-delà d'un seuil de quote-part. Réformées à la baisse fin 2024, elles n'en restent pas moins une source de revenus importante du Fonds, et le premier emprunteur en est le premier contributeur. Un échéancier de remboursement se lit donc en deux composantes : le principal, qui rembourse le tirage, et les charges, intérêts et surcommissions compris, qui rémunèrent le prêteur. Sur les gros programmes, la seconde composante n'a rien d'anecdotique.
+Dans le compte des ressources générales, le FMI ajoute au taux de base des [surcommissions](/glossaire/surcommissions-fmi/). D’après son [barème des prêts](https://www.imf.org/en/about/factsheets/imf-lending), la part de l’encours qui dépasse **300 % de la quote-part** supporte 200 points de base par an. Avec un encours de 350 % de la quote-part, seule la fraction de 50 points est concernée. Sur une quote-part de 1 milliard de DTS, cela donne 500 millions × 2 % = **10 millions de DTS par an** si l’encours reste inchangé. Un supplément de 75 points de base s’applique sur la fraction qui reste au-dessus du seuil plus de 36 mois, ou 51 mois dans le cadre du mécanisme élargi de crédit (EFF).
 
 Du côté du Fonds, deux notions complètent la lecture. Les **soldes de précaution** sont le coussin de fonds propres qui absorbe un éventuel impayé ; quand l'exposition à un seul pays les dépasse, le risque de concentration devient explicite. Le **statut de créancier privilégié**, enfin, veut que le FMI soit remboursé avant les autres créanciers : c'est la raison pour laquelle, historiquement, les arriérés au Fonds se sont résolus sans perte définitive en principal, un point que tout jugement sur son exposition doit intégrer.
 

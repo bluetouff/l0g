@@ -1,39 +1,43 @@
 ---
 title: "Lire le COT de la CFTC : qui est positionné, et comment le savoir"
-description: "Guide de référence sur le Commitments of Traders, le relevé hebdomadaire de la CFTC qui dévoile le positionnement des grands intervenants sur les marchés à terme. Quels rapports lire, quelles catégories portent le signal, comment la classification est faite, et les angles morts à connaître avant d'en tirer la moindre conclusion."
+description: "Comment lire les positions nettes des fonds à partir des rapports COT de la CFTC, choisir la bonne série et comparer deux dates depuis décembre 2026."
 pubDate: 2026-06-28T15:00:00+02:00
-updatedDate: 2026-06-28T15:00:00+02:00
+updatedDate: 2026-12-31T14:55:13+01:00
 tags: ["marchés", "flux institutionnels", "matières premières", "méthodologie"]
 category: marches
-summary: "Le Commitments of Traders est un relevé hebdomadaire publié par la CFTC qui détaille, par catégorie d'intervenant, les positions ouvertes sur les marchés à terme américains. Il est publié chaque vendredi à 15 h 30, heure de New York, sur des données arrêtées au mardi précédent. Bien lu, il montre où se tient l'argent spéculatif et où se tiennent les couvreurs ; mal lu, il induit en erreur."
+summary: "Le Commitments of Traders répartit les positions ouvertes sur les marchés à terme par catégorie de participants. En semaine normale, la CFTC publie le mercredi les positions du lundi et le vendredi celles du mercredi."
 draft: false
 ---
 
-*Sur les marchés à terme, tout le monde finit par montrer ses cartes une fois par semaine. Le Commitments of Traders, ou COT, est ce moment de transparence imposé par le régulateur américain. Chaque vendredi, la CFTC publie le détail des positions ouvertes sur les contrats à terme, ventilées par type d'intervenant. C'est l'une des rares fenêtres publiques sur le positionnement réel des fonds, des banques et des industriels. Encore faut-il lire le bon rapport, comprendre qui est rangé dans quelle case, et connaître le décalage temporel qui en limite l'usage. Ce guide démonte le mécanisme.*
+*Des fonds peuvent avoir revendu leurs contrats sur le yen avant même que le public voie la trace de leurs achats. Pour rapprocher leur position d’un mouvement de change, commencez par relever deux dates, celle de la séance observée et celle où la CFTC publie les chiffres.*
 
-Le COT ne dit pas où va le marché. Il dit qui est positionné comment, à une date donnée. C'est une donnée de structure, pas un signal d'achat ou de vente. Sa valeur tient à sa révélation : la répartition des paris entre ceux qui couvrent un risque physique et ceux qui spéculent sur une direction. Lu avec méthode, il met des visages sur l'[open interest](/glossaire/open-interest/), la masse des contrats ouverts. Lu sans précaution, il donne des certitudes trompeuses.
+Le rapport Commitments of Traders (COT) ventile l’[open interest](/glossaire/open-interest/), le nombre de contrats encore ouverts, entre groupes d’intervenants. Sur le yen, on peut par exemple comparer les positions nettes des fonds à effet de levier à celles des gérants institutionnels.
 
-## La photographie hebdomadaire du COT
+<span id="la-photographie-hebdomadaire-du-cot"></span>
+
+## Calculer une position nette
 
 Le rapport décompose, pour chaque contrat suivi, l'open interest total, c'est-à-dire le nombre de contrats ouverts et non encore dénoués. Cette masse est répartie entre catégories de traders, chacune déclinée en positions longues, courtes et, le cas échéant, en spreads, c'est-à-dire des positions longues et courtes qui se compensent chez un même intervenant. Par construction, le total des positions longues égale le total des positions courtes : à chaque acheteur correspond un vendeur. La lecture la plus courante consiste à calculer la position nette d'une catégorie, ses longs moins ses courts. Un nombre positif signale un biais acheteur, un nombre négatif un biais vendeur.
 
-Un marché n'est inclus que s'il compte **20** traders ou plus détenant des positions au-dessus des seuils de déclaration fixés par la CFTC. En dessous, l'anonymat des intervenants ne serait plus garanti. Les positions des traders sous le seuil sont regroupées dans une catégorie résiduelle, dite non déclarante.
+La CFTC retient les marchés où [au moins 20 traders](https://www.cftc.gov/MarketReports/CommitmentsofTraders/AbouttheCOTReports/index.htm) atteignent ou dépassent les seuils de déclaration. Le solde correspond aux positions des non-déclarants. On le calcule en retirant de chaque côté du marché les contrats des déclarants.
 
-## Le calendrier, et le décalage de trois jours
+<span id="le-calendrier-et-le-décalage-de-trois-jours"></span>
 
-Le COT obéit à un rythme strict. Les données sont arrêtées au mardi soir. Les sociétés déclarantes les transmettent à la CFTC le mercredi matin, qui les vérifie et les publie le vendredi à **15 h 30**, heure de New York. Il existe donc un décalage de **3** jours entre l'instantané et sa publication. La CFTC ne publie aucune mise à jour en cours de semaine.
+## Deux publications par semaine depuis décembre 2026
 
-Cette latence a une conséquence directe : en marché rapide, le positionnement réel peut déjà avoir changé au moment où le rapport sort. Le COT est un outil de lecture de fond, adapté aux horizons de swing et de position, jamais un déclencheur intrajournalier. Le confondre avec une donnée temps réel est la première erreur à éviter.
+Le [nouveau calendrier de la CFTC](https://www.cftc.gov/PressRoom/PressReleases/9336-26) a débuté le **16 décembre 2026** avec les positions du 14 décembre. En semaine normale, les positions de clôture du **lundi** sont publiées le **mercredi**, celles du **mercredi** le **vendredi**, à 15 h 30, heure de New York. Le [calendrier officiel](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm) indique les décalages liés aux jours fériés.
+
+Dans les anciennes séries, le vendredi rendait généralement compte du mardi. Depuis le changement, soustraire la publication du mercredi de celle du vendredi mesure la variation du lundi au mercredi. Pour une variation hebdomadaire, comparez deux mercredis d’observation consécutifs sur le même contrat.
 
 ## Les quatre rapports, et lequel lire
 
-La CFTC publie quatre familles de rapports, chacune en version contrats à terme seuls et en version contrats à terme et options combinés.
+Les [fichiers de la CFTC](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) proposent trois familles en deux versions, contrats à terme seuls ou combinés avec les options. Le supplément agricole existe uniquement en version combinée.
 
-Le rapport historique, dit Legacy, remonte à **1986**. Il ne distingue que deux classes de traders déclarants, les commerciaux et les non-commerciaux, plus la catégorie non déclarante. C'est le plus ancien et le plus consulté, et c'est aussi le plus trompeur, car il range les banques teneuses de marché parmi les commerciaux, brouillant la frontière entre couverture réelle et activité spéculative.
+Le Legacy sépare les commerciaux des non-commerciaux. [L’historique](https://www.cftc.gov/MarketReports/CommitmentsofTraders/AbouttheCOTReports/index.htm) des contrats à terme seuls remonte à **1986**, celui des contrats et options combinés à **1995**. Les deux séries répondent à des questions différentes dès qu’un fonds utilise des options pour se couvrir.
 
-Le rapport désagrégé, disponible depuis **2006** et diffusé à partir de septembre 2009, corrige ce défaut pour les marchés physiques, agriculture, énergie et métaux. Il éclate les intervenants en quatre catégories nettes. Le rapport Traders in Financial Futures, ou TFF, fait de même pour les marchés financiers, taux, devises et indices actions. Enfin le rapport supplémentaire, dit CIT, couvre **13** contrats agricoles en isolant les fonds indiciels.
+La [FAQ de la CFTC](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) fait remonter les séries désagrégées sur matières premières et le rapport financier Traders in Financial Futures (TFF) au 13 juin 2006. Les données du supplément CIT commencent le 3 janvier 2006. Il isole les investisseurs indiciels sur 13 contrats agricoles.
 
-La règle pratique est simple. Pour une matière première, on lit le rapport désagrégé et sa catégorie Managed Money. Pour une devise ou un contrat de taux, on lit le TFF et sa catégorie Leveraged Funds. Ces deux catégories isolent l'argent des fonds spéculatifs, celui qui porte le signal directionnel. S'appuyer sur le Legacy pour ces marchés revient à lire une carte périmée.
+Pour le pétrole, commencez par la catégorie Managed Money du rapport désagrégé. Pour le yen ou les taux, ouvrez la rubrique Leveraged Funds du TFF. Un fonds peut aussi couvrir un portefeuille ou arbitrer un écart de prix. Pour interpréter sa position nette, il faut connaître la logique du classement.
 
 ## Les catégories qui portent le signal
 
@@ -62,9 +66,9 @@ Cette grille a une vraie valeur de contexte, mais elle n'est pas un signal de ti
 
 ## Les angles morts
 
-Plusieurs limites encadrent l'outil. Le décalage de **3** jours d'abord, qui interdit tout usage réactif. La fréquence hebdomadaire ensuite, sans granularité plus fine. La classification par activité prédominante, qui range parfois mal des intervenants hybrides. Le périmètre enfin : le COT ne couvre que les contrats à terme et options listés, et ignore les marchés de gré à gré, les swaps hors cote et le marché physique sous-jacent. Le seuil des **20** traders exclut par ailleurs certains marchés peu profonds.
+Même avec deux relevés par semaine, une position ouverte puis soldée entre deux dates peut passer inaperçue. Un fonds vendeur de contrats à terme peut aussi être acheteur sur le marché au comptant ou via un swap de gré à gré. Sa couverture reste alors en partie hors champ.
 
-À cela s'ajoute un élément d'actualité. En mai 2026, la CFTC a ouvert une consultation publique sur la réforme de son programme COT, interrogeant notamment l'opportunité de publier des données plus récentes. Le format décrit ici est donc susceptible d'évoluer, et il faut suivre les annonces officielles de la Commission.
+L’[avis du 5 mai 2026](https://www.govinfo.gov/content/pkg/FR-2026-05-05/html/2026-08743.htm) fixait au 4 juin la date limite initiale des commentaires sur la réforme. Pour reconstituer une série historique, retenez la [date de mise en œuvre](https://www.cftc.gov/PressRoom/PressReleases/9336-26) de décembre comme point de changement de fréquence.
 
 ## Lire le COT sur la source primaire
 
@@ -78,4 +82,4 @@ Ce guide décrit le fonctionnement public du Commitments of Traders à partir de
 
 ---
 
-**Sources principales :** Commodity Futures Trading Commission, [page Commitments of Traders](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm) et notes explicatives (quatre familles de rapports : Legacy, désagrégé, Traders in Financial Futures, supplémentaire CIT ; catégories de traders ; seuil de 20 traders) ; CFTC, Release Schedule (publication le vendredi à 15 h 30, heure de l'Est, sur données du mardi) ; CFTC, FAQ et historiques (Legacy depuis 1986, désagrégé et TFF depuis 2006, CIT depuis 2006) ; Federal Register, « Review of the Commitments of Traders Reporting Program » (5 mai 2026), sur la classification via le Form 40 et la consultation en cours ; Office of Financial Research et CME Group pour les définitions des catégories financières. Dates, seuils et catégories vérifiés sur les documents de la CFTC.
+**Sources.** [Rapports et définitions](https://www.cftc.gov/MarketReports/CommitmentsofTraders/index.htm), [archives téléchargeables](https://www.cftc.gov/MarketReports/CommitmentsofTraders/HistoricalCompressed/index.htm) et [calendrier des publications](https://www.cftc.gov/MarketReports/CommitmentsofTraders/ReleaseSchedule/index.htm) de la CFTC.

@@ -3,7 +3,7 @@ title: "Lire les CDS souverains"
 description: "Guide de référence sur les credit default swaps souverains : ce qu'est une assurance contre le défaut d'un État, la prime en points de base comme thermomètre du risque, l'événement de crédit et le rôle de l'ISDA et de son comité de détermination, le règlement par enchère, la base CDS-obligataire qui dit ce que le spread au comptant ne dit pas, et le cas particulier du risque de redénomination dans la zone euro. Avec l'Italie comme cas d'école."
 summary: "Un CDS souverain est un contrat d'assurance contre le défaut d'un État, dont la prime, exprimée en points de base, offre une seconde lecture du risque pays, parfois plus rapide que l'obligation. Le lire suppose de comprendre la prime, l'événement de crédit défini par l'ISDA, le règlement par enchère et la base CDS-obligataire. En zone euro s'ajoute la question du risque de redénomination. L'Italie, CDS souverain le plus traité d'Europe, sert d'illustration."
 pubDate: 2026-07-28T10:24:00+02:00
-updatedDate: 2026-12-31T13:58:00+01:00
+updatedDate: 2026-12-31T14:55:13+01:00
 tags: ["marches", "obligataire", "risque souverain"]
 category: marches
 draft: false
@@ -18,7 +18,7 @@ import GuideBars from '../../components/infographic/GuideBars.astro';
 
 Un [CDS](/glossaire/cds/) souverain est un contrat bilatéral d'assurance. L'acheteur de protection verse une prime périodique au vendeur ; en échange, si l'État de référence subit un événement de crédit, le vendeur l'indemnise de la perte. La prime, appelée spread du CDS, est exprimée en points de base du montant notionnel assuré, sur une base annuelle, et la maturité de référence est le cinq ans, la plus liquide. Cette prime est la traduction directe du risque de défaut perçu : elle monte quand le marché juge le défaut plus probable, baisse quand il se rassure.
 
-Le marché est concentré sur quelques signatures. L'Italie est le [CDS souverain le plus traité de l'Union européenne, avec un notionnel quotidien moyen d'environ 571 millions de dollars, et son CDS à cinq ans évoluait autour de 30 points de base à la mi-2026](https://en.macromicro.me/series/27135/italy-5year-cds). Trente points de base, c'est le prix annuel, 30 000 dollars, pour assurer dix millions de dette italienne contre le défaut : un niveau bas, cohérent avec le calme des spreads que nous décrivions dans notre analyse du [rachat italien](/posts/rachat-italien-btp-bund-trompe-l-oeil/).
+Prenons un **exemple fictif** sur une dette italienne. Pour un notionnel de 10 millions de dollars, un spread de 30 points de base correspond à **10 000 000 × 30 ÷ 10 000 = 30 000 dollars par an** en équivalent de prime. Le montant des paiements effectifs dépend du coupon contractuel et d’un éventuel règlement initial. Pour comparer avec le coût d’emprunt de l’État, voir notre analyse du [marché obligataire italien](/posts/rachat-italien-btp-bund-trompe-l-oeil/).
 
 <GuideBars
   title="Trois primes de CDS souverains à cinq ans"
@@ -46,7 +46,11 @@ Le CDS prend tout son sens quand on le confronte à l'obligation, et cet écart 
 
 ## Le cas de la zone euro : la redénomination
 
-Un CDS souverain de la zone euro cache une subtilité qu'aucun autre ne porte : le [risque de redénomination](/glossaire/risque-de-redenomination/), soit la probabilité qu'un État quitte l'euro et rembourse dans une monnaie nationale dévaluée. Les contrats récents intègrent des clauses qui traitent une redénomination hors des devises de référence comme un événement de crédit, si bien que le CDS italien ou français porte, en plus du risque de défaut classique, une prime d'assurance contre l'éclatement de la zone. C'est ce qui explique qu'en épisode de stress, ces CDS puissent bondir plus vite que la solvabilité seule ne le justifierait, et pourquoi le filet de la BCE, le TPI, pèse indirectement sur leur niveau, comme nous l'analysons dans notre guide sur [la dette souveraine européenne](/guides/lire-la-dette-souveraine-europeenne/).
+Le [risque de redénomination](/glossaire/risque-de-redenomination/) apparaît si un État convertit une dette en euros dans une autre monnaie. Supposons qu’après conversion le porteur reçoive l’équivalent de 80 euros pour 100 euros promis. Il subit une perte de 20 euros. Pour savoir si le CDS peut jouer, lisez la définition de la restructuration dans le contrat.
+
+Une [étude publiée par la BCE, page 6](https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2561~dfa7ba4756.en.pdf#page=6) compare les conventions ISDA de 2003 et de 2014. Les clauses de 2014 peuvent couvrir une redénomination préjudiciable au porteur. Les auteurs utilisent l’écart de prime entre les deux contrats pour estimer le prix de ce risque.
+
+Le [TPI de la BCE](https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220721~973e6e7273.en.html), annoncé en juillet 2022, permet des achats de titres sous conditions pour préserver la transmission de la politique monétaire. Pour lui attribuer une variation de prime, il faudrait isoler son effet parmi les autres nouvelles qui affectent la [dette souveraine européenne](/guides/lire-la-dette-souveraine-europeenne/).
 
 ## Les pièges de lecture
 
@@ -54,12 +58,12 @@ Quelques réflexes évitent les erreurs. Le premier est de ne pas confondre le C
 
 ## Lire un CDS souverain en pratique
 
-La méthode tient en quelques gestes. Lire la prime en points de base comme un thermomètre, en la convertissant mentalement en probabilité de défaut via le recouvrement. Comparer systématiquement le CDS au spread obligataire pour lire la base et repérer le marché qui bouge en premier. Vérifier la liquidité du nom avant d'interpréter un mouvement. Et, pour un souverain de la zone euro, isoler la part de redénomination du risque de défaut pur. Le CDS n'est pas une vérité supérieure au spread, c'est une seconde opinion, gouvernée par ses propres règles, et sa vraie utilité est dans l'écart qu'il entretient avec le comptant.
+Avant de comparer deux primes, relevez la date, la durée de protection et la convention ISDA de chaque contrat. Si la prime augmente, comparez le mouvement à celui des obligations de même échéance. Pour estimer le coût de la redénomination, il faut encore disposer de cotations comparables pour les deux conventions.
 
 ---
 
 ### Sources
 
-- [MacroMicro, « Italy 5-Year Credit Default Swaps » (Italie ~30 pb à 5 ans, CDS souverain le plus traité de l'UE, notionnel quotidien ~571 M$)](https://en.macromicro.me/series/27135/italy-5year-cds)
+- [BCE, document de travail 2561, comparaison des contrats ISDA, page 6](https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2561~dfa7ba4756.en.pdf#page=6)
 - [ISDA, « The Credit Event Process » (événements de crédit, comité de détermination, règlement par enchère)](https://www.isda.org/a/cKwEE/TheCreditEventProcess.pdf)
 - [ESRB, « Credit default swaps – analysis and policies » (marché des CDS souverains européens, notionnels et concentration)](https://www.esrb.europa.eu/pub/pdf/reports/esrb.report250411_creditdefaultswaps.en.pdf)

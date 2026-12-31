@@ -2,7 +2,7 @@
 title: "Lire la liquidité : réserves, TGA, RRP et le proxy de liquidité nette"
 description: "Guide de référence sur la liquidité du système financier : les trois robinets que sont les réserves bancaires, le compte du Trésor (TGA) et les prises en pension inversées (RRP), la formule de liquidité nette que suivent les marchés et ses limites, comment lire la plomberie sur les sources primaires, et le régime de 2026 après la fin du resserrement quantitatif."
 pubDate: 2026-06-21T14:00:00+02:00
-updatedDate: 2026-12-31T13:24:00+01:00
+updatedDate: 2026-12-31T14:55:13+01:00
 tags: ["macro", "banques centrales", "liquidité", "trésor", "méthodologie"]
 category: fed
 summary: "La liquidité nette est un indicateur que suivent les marchés, construit à partir du bilan de la Réserve fédérale diminué du compte du Trésor américain (TGA) et des prises en pension inversées (RRP). C'est un proxy utile de la liquidité disponible, à condition d'en connaître les limites."
@@ -31,7 +31,7 @@ L'honnêteté impose toutefois d'en marquer les limites, car c'est là que l'out
 
 Le grand avantage de ce sujet est que tout est public, gratuit et quotidien ou hebdomadaire. Trois sources suffisent à reconstruire la liquidité nette soi-même, sans intermédiaire.
 
-Le compte du Trésor se suit au jour le jour dans le Daily Treasury Statement, le DTS, publié par le Bureau of the Fiscal Service : il détaille les encaissements et décaissements de l'État et le solde de trésorerie opérationnel. Le bilan de la Fed, les réserves et le RRP se lisent dans le tableau hebdomadaire H.4.1, « Factors Affecting Reserve Balances ». Les taux directeurs et de marché monétaire, dont le taux des pensions inversées, le taux effectif des fed funds et les taux de pension comme le SOFR, sont publiés chaque jour par la Réserve fédérale de New York. Pour qui préfère les séries prêtes à l'emploi, la base FRED de la Fed de Saint-Louis agrège l'ensemble. Reconstruire l'indicateur à la main reste le meilleur moyen d'en comprendre les rouages, et d'éviter d'en être prisonnier.
+Pour suivre la trésorerie au jour le jour, lisez le solde de clôture dans le [Daily Treasury Statement](https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance). Pour calculer l’indicateur de liquidité nette à une même date, prenez les valeurs du mercredi dans FRED. [WALCL](https://fred.stlouisfed.org/series/WALCL) donne les actifs de la Fed et [WDTGAL](https://fred.stlouisfed.org/series/WDTGAL) le compte du Trésor, tous deux en millions de dollars. Les opérations de prise en pension inversée au jour le jour, [RRPONTSYD](https://fred.stlouisfed.org/series/RRPONTSYD), sont en milliards. La formule en milliards de dollars est donc **(WALCL − WDTGAL) ÷ 1 000 − RRPONTSYD**. Lisez la série quotidienne de l’ON RRP au même mercredi. Le total des prises en pension inversée du bilan inclut aussi d’autres contreparties.
 
 ## Du pic de l’ON RRP au niveau des réserves bancaires
 
@@ -43,9 +43,9 @@ Pour rapporter les réserves à la taille de l’économie, prenez la dernière 
 
 ## Quand la plomberie se bouche : les signaux de stress
 
-Quand les réserves se rapprochent de la rareté, la moindre secousse fait bouger les taux de financement, et c'est le signal à surveiller. L'épisode fondateur reste septembre 2019, quand les taux de pension ont bondi de quelque 2 % à près de 10 % en une nuit, après que des paiements d'impôts et des règlements de titres eurent vidé les réserves, forçant la Fed à intervenir en urgence. Plus récemment, le **31 octobre 2025**, la Fed a injecté environ **29,4 milliards** de dollars via sa facilité permanente de pension, la plus forte intervention en une journée depuis le début des années 2000, en plein stress de fin de mois sur des réserves au plus bas.
+En [septembre 2019](https://www.federalreserve.gov/econres/notes/feds-notes/what-happened-in-money-markets-in-september-2019-20200227.html), les paiements d’impôts et le règlement de titres du Trésor ont coïncidé avec une forte hausse du coût des emprunts garantis. Pour mesurer la réponse de la Fed, distinguez le taux payé du montant emprunté. Exemple dans la [série RPONTSYD](https://fred.stlouisfed.org/series/RPONTSYD) du **31 octobre 2025**. Les pensions au jour le jour garanties par des titres du Trésor ont porté sur **29,4 milliards de dollars**. Il s’agit du montant de cette catégorie de pensions pour la séance.
 
-Les indicateurs avancés sont connus : un taux effectif des fed funds qui remonte vers, ou au-dessus, du taux servi sur les réserves ; des taux de pension qui s'écartent ; des tensions de fin de trimestre. Une note de la Réserve fédérale de janvier 2026 sur le « trilemme du bilan » le formalise : plus les réserves baissent par rapport au stock de dette publique, plus les taux de pension deviennent sensibles aux mouvements du TGA, aux émissions du Trésor et aux fins de trimestre. La facilité permanente de pension joue désormais le rôle de plafond censé empêcher un nouveau 2019.
+Le [graphique 3 de la note de la Fed du 14 janvier 2026](https://www.federalreserve.gov/econres/notes/feds-notes/the-central-bank-balance-sheet-trilemma-20260114.html) relie les réserves à la sensibilité des taux de pension. Quand les réserves diminuent par rapport à la dette du Trésor, l’écart entre le taux des pensions tripartites (TGCR) et celui de l’ON RRP réagit davantage aux mouvements du TGA. Pour une même hausse du compte du Trésor, la tension observée peut donc varier selon le niveau initial des réserves.
 
 ## Pourquoi ça compte pour les marchés
 
@@ -61,4 +61,4 @@ Pour reproduire le calcul, gardez la même unité pour les deux séries et relev
 
 ---
 
-**Sources principales :** Federal Reserve, tableau H.4.1 *Factors Affecting Reserve Balances* et communiqués de politique monétaire ; Federal Reserve, FEDS Note *The Central Bank Balance-Sheet Trilemma* (14 janvier 2026) ; Congressional Research Service, *The Federal Reserve's Balance Sheet* ; Federal Reserve Bank of New York, taux de référence (taux des fed funds effectif, taux ON RRP, SOFR, TGCR) et opérations de la facilité permanente de pension ; U.S. Department of the Treasury, Bureau of the Fiscal Service, *Daily Treasury Statement* ; FRED (Federal Reserve Bank of St. Louis) pour les séries agrégées.
+**Sources.** [Bilan de la Fed](https://www.federalreserve.gov/releases/h41/20261001/), [solde de trésorerie du Trésor](https://fiscaldata.treasury.gov/datasets/daily-treasury-statement/operating-cash-balance) et [étude de la Fed sur les taux de pension](https://www.federalreserve.gov/econres/notes/feds-notes/the-central-bank-balance-sheet-trilemma-20260114.html).

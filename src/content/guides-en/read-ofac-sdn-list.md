@@ -1,33 +1,33 @@
 ---
 title: "OFAC and the SDN List: can sanctions target code?"
-description: "A reference guide to OFAC and the Specially Designated Nationals List: how the world's most powerful financial-sanctions tool works, the 50 percent rule, its reach into crypto, stablecoin freezes, and the legal limit drawn by U.S. courts in 2025 when Tornado Cash was delisted."
-summary: "OFAC is the U.S. Treasury office that administers economic sanctions. Its Specially Designated Nationals and Blocked Persons List identifies people and entities with whom U.S. persons are generally prohibited from dealing and whose property under U.S. jurisdiction is blocked."
+description: "Check an OFAC listing, apply the 50 Percent Rule to multiple owners and follow the decisions concerning Tornado Cash and its immutable smart contracts."
+summary: "OFAC administers US sanctions. An unlisted company can be blocked if one or more blocked persons own at least 50% in aggregate, directly or indirectly."
 pubDate: 2026-06-21T17:00:00+02:00
-updatedDate: 2026-06-21T17:00:00+02:00
+updatedDate: 2026-12-31T14:55:13+01:00
 sourceGuide: "ofac-sdn-list"
-sourceUpdatedDate: 2026-06-21T17:00:00+02:00
+sourceUpdatedDate: 2026-12-31T14:55:13+01:00
 tags: ["geopolitics", "sanctions", "crypto", "regulation", "methodology"]
 category: crypto
 draft: false
 ---
 
-*A name on the SDN List, and dollar access shuts down. It is the most powerful financial weapon in the world, administered by a U.S. Treasury office that few outside compliance teams know well. Crypto has tested its limits: in 2025, U.S. courts forced OFAC to remove Tornado Cash from the list, holding that immutable code cannot be sanctioned as property. This guide explains how the list works, how it reaches crypto, and where it stops.*
+*Two shareholders each own a quarter of a company. Both are blocked under US sanctions. A search for the company’s name returns no results. Can a bank clear the payment on that basis?*
 
-OFAC, the Office of Foreign Assets Control, is the U.S. Treasury office that administers and enforces economic sanctions in support of foreign-policy and national-security objectives. Its flagship tool is the Specially Designated Nationals and Blocked Persons List, or **SDN List**. U.S. persons are generally forbidden to deal with listed persons and entities, and their property under U.S. jurisdiction is blocked.
+The US Treasury’s Office of Foreign Assets Control (OFAC) maintains the Specially Designated Nationals and Blocked Persons List, or SDN List. Check the [official listing](https://sanctionssearch.ofac.treas.gov/), then examine the ownership structure and the relevant sanctions programme.
 
 ## How the SDN List works
 
-The mechanism is deliberately harsh. When a person or entity is added to the list, two things happen. First, all property and interests in property under U.S. jurisdiction are blocked. Second, U.S. persons are prohibited from transacting with them.
+Property and interests in property of a blocked person must be [frozen](https://ofac.treasury.gov/faqs/9) when in the United States or in the possession or control of a US person. Blocking restricts transfers while ownership stays with the original holder.
 
-Liability is strict. A violation can matter even without intent or knowledge, which is why the global financial system tends to over-comply.
+[US persons](https://ofac.treasury.gov/faqs/11) include US citizens and permanent residents wherever located, people in the United States and US-incorporated entities including their foreign branches. Transactions with a blocked person are generally prohibited. Check the [applicable exemptions and authorisations](https://ofac.treasury.gov/faqs/4) under the specific programme.
 
-The reach is far beyond U.S. borders. Because the dollar runs through global trade and international banks need access to the U.S. system, an SDN designation can effectively cut a target off from global finance. The legal basis is often the International Emergency Economic Powers Act of 1977, activated through executive orders targeting countries, groups or activities.
+A bank reviewing a payment needs to identify the parties, the owners and the jurisdiction of the transaction. A name match is only the first step.
 
 ## The trap: the 50 percent rule
 
-A compliance check cannot stop at the exact name on the list. Under OFAC's **50 percent rule**, an entity owned 50 percent or more, directly or indirectly, by one or more blocked persons is itself treated as blocked, even if its own name is not on the list.
+In [OFAC’s example in FAQ 399](https://ofac.treasury.gov/faqs/399), the two stakes count together even if the owners are blocked under different sanctions programmes. **25% + 25% = 50%**. The company is therefore blocked under the rule even if its own name is absent from the list.
 
-Ownership by several blocked persons is aggregated. The absence of a name from the SDN List is therefore not enough. You must trace beneficial ownership. This is one of the most common compliance failures.
+Stakes of 25% and 24% add up to 49%, below the threshold. Trace [indirect holdings](https://ofac.treasury.gov/faqs/401) as well. [Control alone](https://ofac.treasury.gov/faqs/398) does not automatically trigger the ownership rule.
 
 ## Beyond the SDN List
 
@@ -37,38 +37,36 @@ The SDN List remains the sharpest tool: full blocking.
 
 ## The SDN List in the crypto era
 
-Since 2018, OFAC has also listed cryptocurrency wallet addresses. The logic is the same: transacting with a listed address is prohibited.
+A wallet address can be an [identifier linked to a blocked person](https://ofac.treasury.gov/faqs/562). OFAC cautions that the addresses it lists are not exhaustive. [Sanctions obligations](https://ofac.treasury.gov/faqs/560) apply to digital and traditional currency transactions alike.
 
-North Korean laundering networks, including Lazarus-linked activity, have been a major driver of these designations. But crypto enforcement often moves through centralised [chokepoints](/en/glossary/chokepoint/). A centralised [stablecoin](/en/guides/read-stablecoins-genius-act/) issuer can freeze tokens held at sanctioned addresses. Tether, for example, has frozen [USDT](/en/glossary/usdt/) linked to addresses designated by OFAC, including in cases connected to Russian exchange activity.
-
-This is the paradox of centralised digital money: it can be moved like crypto but frozen like regulated finance.
+A centralised [stablecoin](/en/guides/read-stablecoins-genius-act/) issuer may have the technical ability to freeze tokens such as [USDT](/en/glossary/usdt/). These [chokepoints](/en/glossary/chokepoint/) matter for enforcement. The legal duty of each participant depends on the applicable rules and facts.
 
 ## Tornado Cash: can OFAC sanction code?
 
-Tornado Cash is the landmark case. In August 2022, OFAC listed Tornado Cash, an Ethereum mixing protocol accused of laundering billions of dollars, including funds linked to North Korea. For the first time, OFAC targeted not just persons or companies but a set of autonomous smart contracts.
+OFAC listed the Ethereum mixer Tornado Cash on [August 8, 2022](https://ofac.treasury.gov/recent-actions/20220808) and [revised the designation on November 8](https://ofac.treasury.gov/recent-actions/20221108). Users challenged Treasury’s power to block the protocol’s immutable smart contracts.
 
-The challenge came quickly. In *Van Loon v. Department of the Treasury*, users argued that immutable smart contracts were not “property” under IEEPA because no one could own, control or modify them, not even the developers. On **November 26, 2024**, the Fifth Circuit agreed. OFAC had exceeded its authority.
+On [November 26, 2024, in *Van Loon*](https://www.ca5.uscourts.gov/Opinions/pub/23/23-50669-CV0.pdf#page=2), the Fifth Circuit held that the immutable smart contracts at issue could not be owned. They fell outside the property that Treasury could block under the International Emergency Economic Powers Act (IEEPA). The court sent the case back to the district court.
 
-The result was confirmed in 2025. On **March 21, 2025**, OFAC removed Tornado Cash from the SDN List. In April 2025, a federal district court issued a permanent injunction preventing OFAC from reimposing sanctions on the immutable contracts. OFAC maintained sanctions on one developer under the North Korea programme, and criminal proceedings against founders continue separately.
+On **March 21, 2025**, OFAC [removed Tornado Cash from the list](https://ofac.treasury.gov/recent-actions/20250321). In its [announcement that day](https://home.treasury.gov/news/press-releases/sb0057), Treasury described the removal as an exercise of its discretion.
 
-The lesson is precise: OFAC's authority over truly immutable decentralised code is legally bounded. Enforcement must focus on persons and entities, not code itself.
+On [April 28, 2025](https://app.midpage.ai/document/joseph-van-loon-v-department-1000437791608), the district court held that the case remained live despite the removal and granted the plaintiffs partial summary judgment on their Administrative Procedure Act claim. The court addressed the challenged designation on the facts before it.
 
-## What this changes for compliance risk
+<span id="what-this-changes-for-compliance-risk"></span>
 
-Tornado Cash's delisting is not a green light. Mixers remain high-risk money-laundering infrastructure. Strict liability remains. The risk profile of a transaction does not disappear because one sanction designation is lifted.
+## Checking counterparties after a delisting
 
-The boundary drawn by courts separates code from persons. A developer, operator or entity can still be targeted. Immutable software is harder to treat as sanctionable property. Courts also suggested that Congress could update IEEPA to address these technologies directly. Until then, sanctions reach into DeFi remains uncertain.
+For a later payment, check the status of the counterparty and its owners on the transaction date. The ruling concerned contracts whose operation no one could change. A service run by a company or controlled through administrator keys raises a different question.
 
 ## How to verify, step by step
 
-Start with the official OFAC sanctions search, not a third-party aggregator. Do not stop at a name match: trace ownership for the 50 percent rule. For crypto, check listed addresses but separate sanctions status from broader laundering risk. Date the check, because listings and delistings change constantly.
+Open [OFAC’s search tool](https://sanctionssearch.ofac.treas.gov/). For a wallet address, use the *ID #* field. [FAQ 594](https://ofac.treasury.gov/faqs/594) explains that this field requires an exact match. Record the date, identifiers, ownership findings and programme before deciding how to handle the payment.
 
 A sanctions check reduces legal risk. It does not replace real risk analysis.
 
 ## Methodology
 
-This guide is based on primary sources: OFAC resources on the SDN List and the 50 percent rule, the International Emergency Economic Powers Act, the Treasury's Tornado Cash delisting release of March 21, 2025, the Fifth Circuit decision in *Van Loon v. Department of the Treasury*, and the April 2025 district-court injunction. Practical sanctions analysis on l0g starts from the official OFAC list, applies the 50 percent rule and separates legal sanctions status from money-laundering risk.
+For historical transactions, use the dated records of designations and removals. The current entry shows present status. Read the court decisions separately to establish the scope of a ruling.
 
 ---
 
-**Main sources:** U.S. Department of the Treasury, OFAC SDN List resources and 50 percent rule guidance; International Emergency Economic Powers Act; Treasury/OFAC Tornado Cash delisting release of March 21, 2025; U.S. Court of Appeals for the Fifth Circuit, *Van Loon v. Department of the Treasury*, 122 F.4th 549; U.S. District Court for the Western District of Texas, April 2025 injunction; CoinDesk and specialist legal coverage for timeline and stablecoin freezes.
+**Sources.** [OFAC’s 50 Percent Rule](https://ofac.treasury.gov/faqs/399), [Fifth Circuit opinion](https://www.ca5.uscourts.gov/Opinions/pub/23/23-50669-CV0.pdf#page=2), [March 21, 2025 removal](https://home.treasury.gov/news/press-releases/sb0057) and [April 28, 2025 district court order, reproduced text](https://app.midpage.ai/document/joseph-van-loon-v-department-1000437791608).
