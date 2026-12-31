@@ -1,0 +1,23 @@
+---
+interface Props { id: string; daily?: boolean }
+const { id, daily } = Astro.props;
+---
+<div class="graph" role="img">
+  <div class="axisY" aria-hidden="true"></div>
+  <div class="plot">
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" x2="0" y1="0" y2="1">
+          <stop stop-color="currentColor" stop-opacity=".23" />
+          <stop offset="1" stop-color="currentColor" stop-opacity=".012" />
+        </linearGradient>
+      </defs>
+      <path d="M0 18H100 M0 82H100" fill="none" stroke="var(--line)" stroke-dasharray="3 4" vector-effect="non-scaling-stroke" />
+      <path data-fill fill={'url(#' + id + ')'} />
+      <path data-line fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="points" aria-hidden="true"></div>
+    {daily && <span class="beam"></span>}
+  </div>
+  <span class="no-data" hidden></span>
+</div>

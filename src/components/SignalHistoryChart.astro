@@ -1,247 +1,203 @@
 ---
-import type { SignalSeriesMetadata } from '../lib/signal-history.ts';
-import {
-  buildSignalChartSnapshot, frenchChartSummary, englishChartSummary, englishChartPeriod,
-  SIGNAL_CHART_DAY_MS,
-  type SignalChartSeries,
-} from '../lib/signal-chart.ts';
+import type { SignalSurface, SignalSeriesMetadata } from '../lib/signal-history.ts';
+import { projectReading } from '../lib/history-view.ts';
+import { dashboardCards } from '../config/dashboard-copy.ts';
+import Art from './DashboardArt.astro';
+import Icon from './ToolIcon.astro';
+import Plot from './HistoryPlot.astro';
+import '../styles/history.css';
 
 interface Props {
-  series: SignalChartSeries[];
-  until: number;
+  history: SignalSurface;
   instruments: SignalSeriesMetadata[];
-  english?: boolean;
+  english: boolean;
 }
-
-const { series, instruments, until, english = false } = Astro.props;
+const { history, instruments, english } = Astro.props;
 const t = (fr: string, en: string) => english ? en : fr;
-const width = 920;
-const height = 360;
-const padX = 50;
-const padTop = 32;
-const padBottom = 48;
-const allTimes = series.flatMap((item) => item.points.map((point) => Date.parse(point.date))).filter(Number.isFinite);
-const absoluteEnd = Number.isFinite(until) ? until : allTimes.length ? Math.max(...allTimes) : 1;
-const start = absoluteEnd - 7 * SIGNAL_CHART_DAY_MS;
-const snapshot = buildSignalChartSnapshot(series, start, absoluteEnd);
-const xFor = (date: string) => padX + Math.max(0, Math.min(1, (Date.parse(date) - start) / Math.max(1, absoluteEnd - start))) * (width - padX * 2);
-const yFor = (value: number) => height - padBottom - (value / 100) * (height - padTop - padBottom);
-const payload = JSON.stringify(series);
-const formatDate = (value: number) => new Intl.DateTimeFormat(t('fr-FR', 'en-GB'), { day: 'numeric', month: 'short', timeZone: 'UTC' }).format(new Date(value));
-const summaryText = english ? englishChartSummary(snapshot) : frenchChartSummary(snapshot);
+const format = new Intl.NumberFormat(t('fr-FR', 'en-GB'));
+const cards = dashboardCards(english);
+const series = instruments.map(meta => {
+  const card = cards.find(c => c.key === meta.key)!;
+  const points = history.observations.filter(r => r.instrument === meta.key).map(projectReading);
+  return { ...card, meta, points };
+});
+const now = t('/maintenant/', '/en/now/');
+const modes = [
+  ['charts', 'trace', t('Courbes', 'Charts')],
+  ['calendar', 'cal', t('Calendrier', 'Calendar')],
+  ['readings', 'audit', t('Relevés', 'Readings')],
+] as const;
+const periods = [
+  ['24h', '24 h'], ['7d', t('7 j','7d')], ['1m', t('1 mois','1 mo')],
+  ['3m', t('3 mois','3 mo')], ['custom', t('Libre','Custom')],
+];
 ---
-
-<div class="signal-chart" data-signal-history-chart data-until={absoluteEnd}>
-  <span data-chart-data hidden>{payload}</span>
-
-  <div class="chart-toolbar">
-    <div class="window-buttons" aria-label={t('Période du graphique', 'Chart period')}>
-      <button type="button" data-window="1" aria-pressed="false">24 h</button>
-      <button type="button" class="is-active" data-window="7" aria-pressed="true">{t('7 j', '7 days')}</button>
-      <button type="button" data-window="30" aria-pressed="false">{t('30 j', '30 days')}</button>
-      <button type="button" data-window="free" aria-pressed="false">{t('libre', 'Custom')}</button>
+<div class="history-page" data-history>
+  <header class="intro">
+    <div class="headline">
+      <h1 id="history-chart-title">{t('Historique', 'History')}<span>.</span></h1>
+      <p><Icon name="cal" /><span data-dates>{t('Indicateurs de risque', 'Risk indicators')}</span>
+        <i>·</i>{t('Scores sur 100', 'Scores out of 100')}</p>
     </div>
-    <p class="chart-hint">{t('Sélectionnez une série pour isoler sa courbe', 'Select a series to view it on its own')}</p>
-  </div>
-
-  <div class="free-range" data-free-range hidden>
-    <label>{t('Du ', 'From ')}<input type="date" data-range-start /></label>
-    <label>{t('au ', 'To ')}<input type="date" data-range-end /></label>
-    <button type="button" data-range-apply>{t('Afficher', 'Apply')}</button>
-  </div>
-
-  <div class="series-buttons">
-    {series.map(item => (
-      <button type="button" data-series-toggle={item.key} aria-pressed="false">{item.name}</button>
-    ))}
-  </div>
-
-  <p class="chart-subtitle" data-chart-subtitle>
-    {allTimes.length > 0 && (english ? englishChartPeriod(start, absoluteEnd) : <>Fenêtre du {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(start))} au {new Intl.DateTimeFormat('fr-FR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'UTC' }).format(new Date(absoluteEnd))} UTC. La comparaison prend le dernier point publié au plus tard au début de la période.</>)}
-  </p>
-
-  <div class="chart-comparison">
-    <div class="chart-shell">
-      <svg data-chart-plot viewBox={`0 0 ${width} ${height}`} role="img" aria-label={t('Historique quotidien comparé des cinq signaux de risque l0g, de 0 à 100', 'Daily readings for the five l0g risk indicators on a scale of 0 to 100')}>
-        <defs>
-          <linearGradient id="series-chart-bg" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#ff4d87" stop-opacity=".08" />
-            <stop offset=".48" stop-color="#7aa2f7" stop-opacity=".025" />
-            <stop offset="1" stop-color="#5eead4" stop-opacity=".06" />
-          </linearGradient>
-        </defs>
-        <rect data-grid-background x={padX} y={padTop} width={width - padX * 2} height={height - padTop - padBottom} rx="8" fill="url(#series-chart-bg)" />
-        {[0, 25, 50, 75, 100].map((tick) => {
-          const y = yFor(tick);
-          return (
-            <g>
-              <line x1={padX} y1={y} x2={width - padX} y2={y} class="grid-line" />
-              <text x="8" y={y + 4} class="axis-label">{tick}</text>
-            </g>
-          );
-        })}
-        <g data-series-layer>
-          {snapshot.series.map((item) => {
-            const coordinates = item.visiblePoints.map((point) => ({ point, x: xFor(point.date), y: yFor(point.value) }));
-            const path = coordinates.map(({ x, y, point }, index) => `${index && !point.breakBefore ? 'L' : 'M'} ${x.toFixed(2)} ${y.toFixed(2)}`).join(' ');
-            return (
-              <g>
-                <path d={path} fill="none" stroke={item.color} stroke-width="2.8" stroke-dasharray={item.dashPattern} stroke-linejoin="round" stroke-linecap="round" />
-                {coordinates.map(({ point, x, y }) => point.evidence === 'current-snapshot' ? (
-                  <rect x={x - 4} y={y - 4} width="8" height="8" rx="1" fill={item.color} stroke="#f8fafc" stroke-width="1.2">
-                    <title>{`${item.name} · ${point.date.slice(0, 16).replace("T", " ")} UTC · ${point.value}/100`}</title>
-                  </rect>
-                ) : (
-                  <circle cx={x} cy={y} r="3.6" fill={point.evidence === 'attested-archive' ? item.color : 'var(--color-surface)'} stroke={item.color} stroke-width="1.4">
-                    <title>{`${item.name} · ${point.date.slice(0, 10)} · ${point.value}/100`}</title>
-                  </circle>
-                ))}
-              </g>
-            );
-          })}
-        </g>
-        <text data-axis-start x={padX} y={height - 13} class="axis-label">{allTimes.length ? formatDate(start) : ''}</text>
-        <text data-axis-end x={width - padX} y={height - 13} text-anchor="end" class="axis-label">{allTimes.length ? formatDate(absoluteEnd) : ''}</text>
-      </svg>
-
-      <div class="chart-tooltip" data-chart-tooltip hidden aria-live="polite">
-        <strong data-tooltip-name></strong>
-        <time data-tooltip-date></time>
-        <span class="tooltip-score" data-tooltip-value></span>
-        <span data-tooltip-evidence></span>
-        <span data-tooltip-method></span>
+    <nav class="extras">
+      <a href={now}><Icon name="pulse" />{t('Maintenant', 'Now')}</a>
+      <a href={t('/dashboards/', '/en/dashboards/')}><Icon name="all" />{t('Tableaux de bord','Dashboards')}</a>
+      <a class="other" href={t('/en/series/', '/series/')} hreflang={t('en','fr')} lang={t('en','fr')}>
+        <Icon name="world" />{t('English','Français')}
+      </a>
+    </nav>
+  </header>
+  <div data-ui hidden>
+    <div class="strip" data-pagefind-ignore>
+      <nav class="tabs" aria-label={t('Présentation','Layout')}>
+        {modes.map(([id, icon, name]) =>
+          <button type="button" data-tab={id} aria-controls="history-views" aria-pressed="false">
+            <Icon name={icon} />{name}
+          </button>)}
+      </nav>
+      <div class="windows" role="group" aria-label={t('Période','Period')}>
+        {periods.map(([id, name]) => <button type="button" data-period={id} aria-pressed="false">{name}</button>)}
+      </div>
+      <div class="dates" hidden>
+        <button type="button" data-shift="-1" aria-label={t('Période précédente','Previous period')}><Icon name="prev" /></button>
+        <label><Icon name="cal" /><span></span><input type="date" aria-label={t('Choisir la date','Choose date')} /></label>
+        <button type="button" data-shift="1" aria-label={t('Période suivante','Next period')}><Icon name="chev" /></button>
       </div>
     </div>
-
-    <div class="chart-legend" aria-label={t('Séries affichées', 'Visible series')}>
-      <div class="legend-heading"><span>{t('Série', 'Series')}</span><span>{t('Début → Fin', 'Start → End')}</span><span>{t('Écart', 'Change')}</span></div>
-      {snapshot.moves.map(({ key, name, baseline, latest, delta }, index) => (
-        <button type="button" data-series-toggle={key} aria-pressed="false" style={`--series-color: ${series[index].color}`}>
-          <svg viewBox="0 0 30 8" aria-hidden="true"><line x1="1" y1="4" x2="29" y2="4" stroke={series[index].color} stroke-width="2.8" stroke-dasharray={series[index].dashPattern} /></svg>
-          <span>{name}</span>
-          <strong data-series-score>{baseline?.value ?? t('n/d', 'n/a')} → {latest?.value ?? t('n/d', 'n/a')}</strong>
-          <span data-series-delta>{delta == null ? t('n/d', 'n/a') : (delta > 0 ? '+' : '') + delta}</span>
-        </button>
-      ))}
-      <p>{t('Écart en points. Comparaison indisponible (n/d) en cas de donnée manquante ou de changement de méthode.', 'Change in points. A missing reading or a method change prevents comparison (n/a).')}</p>
+    <div id="history-views">
+      <section data-view="charts" aria-label={modes[0][2]}>
+        <div class="custom" hidden>
+          <label>{t('Du','From')}<input type="date" name="from" /></label>
+          <label>{t('au','to')}<input type="date" name="to" /></label>
+          <span role="status"></span>
+        </div>
+        <div class="block stack">
+          <div class="rail mainrow">
+            <strong><Icon name="target" />{t('Curseur','Cursor')}</strong>
+            <div class="ruler">
+              <div class="ticks"></div><b data-tag></b>
+              <input type="range" min="0" step="1" aria-label={t('Date de lecture','Reading date')} />
+            </div>
+            <div class="value-title"><span>{t('Au curseur','Selected')}</span><span data-end></span></div>
+          </div>
+          {series.map(d => (
+            <div class="mainrow lane" data-key={d.key} data-accent={d.accent}>
+              <span hidden data-chart-data data-pagefind-ignore>{JSON.stringify(d.points)}</span>
+              <button type="button" class="who" data-inspect={d.key}>
+                <Art slug={d.slug} /><span><span data-name>{d.short}</span><small>{d.sub}</small></span>
+              </button>
+              <Plot id={'curve-' + d.key} daily />
+              <button type="button" class="compare" data-inspect={d.key}>
+                <strong class="picked"></strong><span></span><Icon name="chev" />
+              </button>
+            </div>
+          ))}
+          <div class="underlay">
+            <span><i class="ring"></i>{t('Couverture limitée','Limited coverage')}</span>
+            <span><i class="cut"></i>{t('Changement de version ou de suivi','Version or tracking change')}</span>
+            <button type="button" data-open="calendar">{t('Ouvrir le calendrier','Open calendar')}<Icon name="arrow" /></button>
+          </div>
+        </div>
+        <p class="caption"><Icon name="note" /><span data-legend></span></p>
+      </section>
+      <div class="inspect" hidden>
+        <nav class="block picker" aria-label={t('Indicateurs','Indicators')}>
+          {series.map(d =>
+            <button type="button" data-pick={d.key} data-accent={d.accent} aria-pressed="false">
+              <Art slug={d.slug} /><span>{d.short}<small>{format.format(d.points.length)} {t('relevés','readings')}</small></span>
+              <Icon name="chev" />
+            </button>)}
+        </nav>
+        <section data-view="calendar" aria-label={modes[1][2]} hidden>
+          <div class="monthview">
+            <div class="block calendar">
+              <div class="week">{t('Lun Mar Mer Jeu Ven Sam Dim', 'Mon Tue Wed Thu Fri Sat Sun').split(' ').map(d => <span>{d}</span>)}</div>
+              <div class="days"></div>
+              <div class="heatkey"><span data-min></span><i></i><span data-max></span>
+                <span>{t('Score du jour','Daily score')}</span><span><i class="ring"></i>{t('Couverture limitée','Limited coverage')}</span>
+              </div>
+            </div>
+            <aside class="block focus">
+              <div class="scene">
+                <div class="focusname" aria-live="polite">
+                  <h2></h2><p></p><strong><span data-score></span><small>/100</small></strong>
+                </div>
+                <div data-art></div>
+              </div>
+              <div class="today"><Icon name="time" /><span></span></div>
+              <p class="quality"></p>
+              <div class="extremes">
+                {(['high','low'] as const).map((kind, j) => (
+                  <button type="button" data-extreme={kind}>
+                    <span><Icon name={j ? 'fall' : 'rise'} />{j ? t('Bas du mois','Monthly low') : t('Haut du mois','Monthly high')}</span>
+                    <b></b><small></small>
+                  </button>
+                ))}
+              </div>
+              <button type="button" class="primary" data-open="readings">{t('Voir les relevés','View readings')}<Icon name="arrow" /></button>
+            </aside>
+          </div>
+          <p class="caption"><Icon name="note" />{t('Dernier score publié chaque jour UTC. En cas d’égalité, la première date du haut ou du bas est indiquée.',
+            'Last published score each UTC day. When several days share a high or low, the first date is shown.')}</p>
+        </section>
+        <section data-view="readings" class="block ledger" aria-label={modes[2][2]} hidden>
+          <div class="purview">
+            <div>
+              <div class="kicker"><Icon name="audit" /><span data-short></span><i></i><span data-count></span></div>
+              <h2></h2>
+              <div class="fact" aria-live="polite">
+                <strong><span data-score></span><small>/100</small></strong>
+                <span><Icon name="time" /><time></time></span><span data-status></span>
+              </div>
+            </div>
+            <div data-art></div>
+          </div>
+          <p data-empty hidden role="status">{t('Aucun relevé pour cette date.','No readings on this date.')}</p>
+          <div class="timeline">
+            <Plot id="intraday" />
+            <div class="times"></div>
+            <div class="keyline">
+              <span><i class="ring"></i>{t('Couverture limitée','Limited coverage')}</span>
+              <span data-revisions hidden><i class="cut"></i>{t('Changement de version ou de suivi','Version or tracking change')}</span>
+              <span>{t('Heures UTC','UTC time')}</span>
+            </div>
+          </div>
+          <div class="logs">
+            <div class="loghead">
+              <b>{t('Publications','Releases')}</b>
+              <div class="stepper">
+                <button type="button" data-step="-1" aria-label={t('Relevés plus récents','Newer readings')}><Icon name="prev" /></button>
+                <span></span>
+                <button type="button" data-step="1" aria-label={t('Relevés précédents','Older readings')}><Icon name="chev" /></button>
+              </div>
+            </div>
+            {Array.from({ length: 4 }, () =>
+              <button type="button" data-log aria-pressed="false">
+                <span><time></time><small></small></span>
+                <b><span></span><small>/100</small></b>
+                <span><Icon name="guard" /><Icon name="stack" /><span data-origin></span></span>
+                <span data-version></span><Icon name="target" />
+              </button>)}
+          </div>
+          {series.map(({ key, meta }) =>
+            <nav class="download" data-files={key} data-label={key === 'energie' ? t('Tension énergétique', 'Energy market stress') : meta.shortName} hidden>
+              <a href={meta.page}><Icon name="book" />{t('Fiche','Series')}</a>
+              <a href={meta.methodology}><Icon name="accounts" />{t('Méthode','Method')}</a>
+              <a href={meta.downloads.csv} download><Icon name="file" />CSV</a>
+              <a href={meta.downloads.json} download><Icon name="file" />JSON</a>
+              <a href={meta.downloads.svg} download><Icon name="trace" />SVG</a>
+            </nav>)}
+        </section>
+      </div>
+      <p data-issue role="status" hidden></p>
     </div>
   </div>
-
-  {instruments.map(item => (
-    <div class="series-actions" data-series-links={item.key} hidden>
-      <a href={item.page}>{item.shortName} →</a>
-      <a href={item.methodology}>{t('Méthode', 'Method')} →</a>
-      <a href={item.downloads.csv}>CSV ↓</a>
-    </div>
-  ))}
-  <p class="chart-answer" data-chart-summary aria-live="polite">{allTimes.length ? summaryText : t('Données indisponibles.', 'No data available.')}</p>
-  <div class="evidence-legend" aria-label={t('Niveaux de preuve', 'Data sources')}>
-    <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="var(--color-surface)" stroke="currentColor" stroke-width="1.5" /></svg>{t('historique opérationnel', 'operational log')}</span>
-    <span><svg viewBox="0 0 12 12" aria-hidden="true"><circle cx="6" cy="6" r="3" fill="currentColor" /></svg>{t('archive attestée', 'attested archive')}</span>
-    <span><svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2.5" width="7" height="7" rx="1" fill="currentColor" /></svg>{t('point courant', 'current snapshot')}</span>
-  </div>
+  <footer class="foot">
+    <a href={t('/black-box/', '/en/black-box/')}><Icon name="guard" />{t('Archives l0g','l0g archive')}</a>
+    <i>·</i>{format.format(history.coverage.observations)} {t('relevés','readings')}<i>·</i><span>CC BY 4.0</span>
+    <div><a href={t('/methodologie/','/en/methodology/')}><Icon name="book" />{t('Méthodes','Methods')}</a>
+      <a href={now}><Icon name="pulse" />{t('Maintenant','Now')}</a></div>
+  </footer>
 </div>
 
-<script>
-  import '../scripts/signal-history-chart.ts';
-</script>
-
-<style>
-  .signal-chart { position: relative; }
-  .chart-answer { margin-top: 1rem; border: 1px solid color-mix(in srgb, var(--color-signal) 48%, var(--color-line)); border-radius: 10px; padding: .9rem 1rem; background: linear-gradient(110deg, color-mix(in srgb, var(--color-signal) 10%, transparent), color-mix(in srgb, var(--color-surface) 72%, transparent)); color: var(--color-bright); font-family: var(--font-display); font-size: clamp(1rem, 2.4vw, 1.2rem); line-height: 1.5; box-shadow: inset 3px 0 0 var(--color-signal); }
-  .chart-toolbar { display: flex; align-items: center; justify-content: space-between; gap: .8rem; margin-top: .8rem; }
-  .window-buttons { display: inline-flex; gap: .25rem; border: 1px solid var(--color-line); border-radius: 9px; padding: .25rem; background: color-mix(in srgb, var(--color-surface) 72%, transparent); }
-  button { font: inherit; }
-  .window-buttons button, .free-range button { border: 1px solid transparent; border-radius: 6px; padding: .42rem .7rem; background: transparent; color: var(--color-muted); font-family: var(--font-mono); font-size: .72rem; cursor: pointer; }
-  .window-buttons button:hover, .window-buttons button:focus-visible, .window-buttons button.is-active { border-color: color-mix(in srgb, var(--color-signal) 56%, var(--color-line)); background: color-mix(in srgb, var(--color-signal) 12%, var(--color-surface)); color: var(--color-bright); }
-  .chart-hint { color: var(--color-muted); font-family: var(--font-mono); font-size: .68rem; }
-  .free-range { display: flex; flex-wrap: wrap; align-items: end; gap: .65rem; margin-top: .75rem; border: 1px solid var(--color-line); border-radius: 8px; padding: .75rem; }
-  .free-range[hidden] { display: none; }
-  .free-range label { display: grid; gap: .3rem; color: var(--color-muted); font-family: var(--font-mono); font-size: .68rem; text-transform: uppercase; }
-  .free-range input { border: 1px solid var(--color-line); border-radius: 6px; padding: .42rem .55rem; background: var(--color-surface); color: var(--color-paper); color-scheme: inherit; font-family: var(--font-mono); }
-  .free-range button { border-color: var(--color-signal); color: var(--color-bright); }
-  .chart-subtitle { margin-top: .75rem; color: var(--color-muted); font-family: var(--font-mono); font-size: .7rem; line-height: 1.55; }
-  .chart-comparison { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.1rem; align-items: start; }
-  .chart-shell { position: relative; border: 1px solid var(--color-line); border-radius: 12px; padding: .6rem; overflow: hidden; background: var(--color-surface); }
-  .chart-shell svg { position: relative; z-index: 1; display: block; width: 100%; height: auto; touch-action: manipulation; }
-  .chart-shell .grid-line { stroke: var(--color-line-strong); stroke-dasharray: 3 4; stroke-width: 1; }
-  .chart-shell .axis-label { fill: var(--color-nav-idle); font-family: var(--font-mono); font-size: 12px; }
-  :global(.chart-point:focus-within > :not(title):not(:last-child)) { filter: brightness(1.35); }
-  .chart-tooltip { position: absolute; z-index: 4; width: min(15rem, calc(100% - 16px)); border: 1px solid color-mix(in srgb, var(--color-signal) 55%, var(--color-line)); border-radius: 9px; padding: .72rem .8rem; background: var(--color-surface); color: var(--color-paper); font-family: var(--font-mono); font-size: .7rem; line-height: 1.45; box-shadow: 0 12px 35px rgba(0,0,0,.4); pointer-events: none; }
-  .chart-tooltip[hidden] { display: none; }
-  .chart-tooltip strong, .chart-tooltip span, .chart-tooltip time { display: block; }
-  .chart-tooltip strong { color: var(--color-bright); }
-  .chart-tooltip time { margin-top: .25rem; color: var(--color-muted); }
-  .chart-tooltip .tooltip-score { margin: .35rem 0; color: var(--color-signal); font-size: 1.25rem; font-weight: 700; }
-  .chart-legend { display: grid; min-width: 0; }
-  .series-buttons, .series-actions:not([hidden]) { display: flex; flex-wrap: wrap; margin-top: .8rem; gap: .45rem; }
-  .series-buttons button, .series-actions a {
-    padding: .6rem .72rem;
-    color: var(--color-nav-idle);
-    border: 1px solid var(--color-line);
-    border-radius: .4rem;
-    font: 500 .8rem/1.45 var(--font-mono);
-    min-height: 44px;
-    cursor: pointer;
-  }
-  .series-buttons button:is(:hover, .is-selected), .series-actions a { color: var(--color-signal); border-color: var(--color-signal); }
-  .signal-chart :is(button, a):focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
-  .signal-chart:not([data-ready]) :is(.series-buttons, .chart-toolbar) { display: none; }
-  .legend-heading { border-radius: .55rem .55rem 0 0; background: var(--color-surface); }
-  .chart-legend span { overflow-wrap: anywhere; }
-  .chart-legend button { width: 100%; }
-  .free-range input { max-width: 100%; }
-  .free-range label { min-width: 0; }
-  .chart-legend button, .legend-heading {
-    display: grid;
-    grid-template-columns: 1.35rem minmax(0, 1fr) 6.4rem 3.8rem;
-    align-items: center;
-    gap: .6rem;
-    min-height: 3.55rem;
-    padding: .55rem .65rem;
-    border-bottom: 1px solid var(--color-line);
-    text-align: left;
-    font: 480 .875rem/1.35 var(--font-read);
-    color: var(--color-paper);
-    cursor: pointer;
-  }
-  .legend-heading { min-height: 0; color: var(--color-nav-idle); font: .7rem var(--font-mono); text-transform: uppercase; cursor: auto; }
-  .legend-heading span:first-child { grid-column: span 2; }
-  .chart-legend button:is(:hover, :focus-visible, .is-selected) {
-    background: color-mix(in srgb, var(--series-color) 8%, transparent);
-    box-shadow: inset 2px 0 var(--series-color);
-  }
-  .chart-legend :is(strong, span:last-child, .legend-heading span) { text-align: right; font-family: var(--font-mono); }
-  .chart-legend .legend-heading span:first-child { text-align: left; }
-  .chart-legend strong { color: var(--series-color); font-size: .96rem; font-weight: 550; }
-  .chart-legend svg { width: 100%; height: auto; }
-  .chart-legend p { color: var(--color-nav-idle); font: .8rem/1.5 var(--font-read); margin-top: .75rem; }
-  .evidence-legend { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .65rem; color: var(--color-muted); font-family: var(--font-mono); font-size: .68rem; }
-  .evidence-legend span { display: inline-flex; align-items: center; gap: .35rem; }
-  .evidence-legend svg { width: .8rem; height: .8rem; color: var(--color-paper); }
-  .signal-chart { container-type: inline-size; }
-  @container (min-width: 54rem) {
-    .chart-comparison { grid-template-columns: minmax(0, 1.3fr) minmax(24rem, 1fr); gap: 1.75rem; }
-  }
-  .signal-chart .chart-answer { font: 450 1rem/1.5 var(--font-read); }
-  .signal-chart .window-buttons button, .free-range input { min-height: 2.75rem; font-size: .84rem; }
-  .chart-hint, .chart-subtitle, .evidence-legend { font-size: .78rem; color: var(--color-nav-idle); }
-  .window-buttons { flex-wrap: wrap; }
-  .chart-shell :global(.chart-point:focus-within) { outline: 1px solid var(--color-paper); }
-  @media (max-width: 560px) {
-    .chart-toolbar { align-items: flex-start; flex-direction: column; }
-    .chart-hint { order: -1; }
-    .series-buttons button { padding: .45rem .6rem; font-size: .75rem; }
-    .chart-legend button, .legend-heading { grid-template-columns: minmax(0, 1fr) 5.85rem 3.15rem; padding-inline: .35rem; gap: .35rem; }
-    .legend-heading span:first-child { grid-column: span 1; }
-    .chart-legend svg { display: none; }
-    .chart-legend strong { font-size: .79rem; }
-    .chart-legend button { font-size: .78rem; }
-    .legend-heading { font-size: .67rem; }
-    .window-buttons { width: 100%; }
-    .window-buttons button { flex: 1; padding-inline: .35rem; }
-    .chart-shell { padding: .25rem; }
-    .chart-legend { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) { .chart-legend button { transition: none; } }
-</style>
+<script>import '../scripts/signal-history-chart.ts';</script>

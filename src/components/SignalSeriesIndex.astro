@@ -1,12 +1,11 @@
 ---
-import ObserverHeading from './ObserverHeading.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import EnglishGuidesLayout from '../layouts/EnglishGuidesLayout.astro';
 import { englishSeries } from '../lib/signal-series-en.ts';
 import TrustBar from '../components/TrustBar.astro';
 import SignalHistoryChart from '../components/SignalHistoryChart.astro';
 import { buildSignalHistorySurface } from '../lib/signal-history.ts';
-import { compactChartPoints, type SignalChartSeries } from '../lib/signal-chart.ts';
+import { serializeInlineScriptData } from '../lib/security.ts';
 
 interface Props { english?: boolean; }
 const { english = false } = Astro.props;
@@ -15,34 +14,6 @@ const t = (fr: string, en: string) => english ? en : fr;
 const base = t('/series/', '/en/series/');
 const history = buildSignalHistorySurface();
 const instruments = english ? history.instruments.map(englishSeries) : history.instruments;
-const colors: Record<string, string> = {
-  us: 'var(--color-signal)',
-  eu: 'var(--color-topic-blue)',
-  yen: 'var(--color-amber)',
-  energie: 'var(--color-elevated)',
-  debt: 'var(--color-accent)',
-};
-const dashPatterns: Record<string, string | undefined> = {
-  us: undefined,
-  eu: '10 4',
-  yen: '2 4',
-  energie: '12 4 2 4',
-  debt: '6 3',
-};
-const end = Date.parse(history.coverage.lastSeriesDate ?? '');
-const chartSeries: SignalChartSeries[] = instruments.map((series) => ({
-  key: series.key,
-  name: series.shortName,
-  color: colors[series.key],
-  dashPattern: dashPatterns[series.key],
-  points: compactChartPoints(history.observations.flatMap((item) =>
-    item.instrument === series.key && item.value != null ? [{
-      date: item.seriesDate,
-      value: item.value,
-      evidence: item.evidenceTier,
-      methodologyVersion: item.methodologyVersion,
-    }] : []), end),
-}));
 const site = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const trustItems = english ? [
   { label: 'append-only archive', href: '/en/black-box/' },
@@ -84,103 +55,95 @@ const jsonLd = {
 <Layout
   title={t('Séries de risque l0g', 'l0g risk indicators')}
   description={t('Séries de risque l0g nommées, datées, téléchargeables et reliées à une méthodologie versionnée et une archive append-only.', 'Compare trends in US and euro area macroeconomic stress, the yen carry trade, energy markets and debt. Download each series and check its methodology.')}
-  alternateLinks={alternateLinks} {...(!english ? { sidebar: false } : {})}
+  alternateLinks={alternateLinks} sidebar={false}
 >
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
 
-  <article class="series-page rise" data-pagefind-body>
-    <ObserverHeading
-      section={t('Archives l0g · Risque', 'l0g archive · Risk')}
-      title={t('Historique des indicateurs', 'Indicator history')}
-      intro={t('Comparez deux publications datées du même instrument. Chaque score suit sa propre méthode.', 'Compare two releases of the same indicator. Each score uses its own methodology.')}
-    />
+  <article class="series-page" data-pagefind-body>
+    <SignalHistoryChart history={history} instruments={instruments} english={english} />
 
-    <section aria-labelledby="history-chart-title">
-      <h2 id="history-chart-title" class="sr-only">{t('Variations comparées', 'Changes over the selected period')}</h2>
-      <SignalHistoryChart until={end} series={chartSeries} english={english} instruments={instruments} />
-      <p class="chart-caption">
-        {english
-          ? 'Scores run from 0 to 100. The starting point is the last reading at or before the exact start time. The line then shows the last reading of each UTC day. Lines connect published readings. Gaps in the data can hide changes between observations.'
-          : 'Échelle de 0 à 100. La courbe part du dernier relevé disponible à l’heure de début de la période. Elle retient ensuite le dernier relevé de chaque jour UTC. Les traits relient les points disponibles. Des dates manquantes peuvent masquer des variations.'}
-      </p>
-    </section>
+    <details class="registry" id="series" open>
+      <summary>{t('Séries, téléchargements et provenance', 'Series, downloads and provenance')}</summary>
+      <section class="series-metrics" aria-label={t('Couverture des séries', 'Series coverage')}>
+        <div><span>{t('séries nommées', 'series')}</span><strong>{history.instruments.length}</strong></div>
+        <div><span>{t('points publiés', 'published readings')}</span><strong>{history.coverage.observations}</strong></div>
+        <div><span>{t('points append-only', 'append-only records')}</span><strong>{history.coverage.appendOnlyVerifiedObservations}</strong></div>
+        <div>
+          <span>{t('début disponible', 'earliest reading')}</span>
+          <strong class="date">
+            {history.coverage.firstSeriesDate
+              ? <time datetime={history.coverage.firstSeriesDate}>{history.coverage.firstSeriesDate.slice(0, 10)}</time>
+              : t('Indisponible', 'Unavailable')}
+          </strong>
+        </div>
+      </section>
 
-    <section class="series-metrics" aria-label={t('Couverture des séries', 'Series coverage')}>
-      <div><span>{t('séries nommées', 'series')}</span><strong>{history.instruments.length}</strong></div>
-      <div><span>{t('points publiés', 'published readings')}</span><strong>{history.coverage.observations}</strong></div>
-      <div><span>{t('points append-only', 'append-only records')}</span><strong>{history.coverage.appendOnlyVerifiedObservations}</strong></div>
-      <div>
-        <span>{t('début disponible', 'earliest reading')}</span>
-        <strong class="date">
-          {history.coverage.firstSeriesDate
-            ? <time datetime={history.coverage.firstSeriesDate}>{history.coverage.firstSeriesDate.slice(0, 10)}</time>
-            : t('Indisponible', 'Unavailable')}
-        </strong>
-      </div>
-    </section>
+      <TrustBar items={trustItems} ariaLabel={t('Garanties de lecture', 'Data and licensing')} />
+      <section class="series-section">
+        <p class="mono-label glow">{t('// registre', '// data and downloads')}</p>
+        <div class="series-grid">
+          {instruments.map((series) => {
+            const current = history.current[series.key];
+            return (
+              <article class="series-card">
+                <div class="series-card-head">
+                  <span>{series.seriesId}</span>
+                  <strong>{current?.value ?? 'n/a'}{current ? `/${current.scale}` : ''}</strong>
+                </div>
+                {current && <small>{t('Publication', 'Release')} · <time datetime={current.seriesDate}>{current.seriesDate.slice(0, 10)} UTC</time></small>}
+                <h2><a href={series.page}>{series.name}</a></h2>
+                <p>{series.description}</p>
+                <dl>
+                  <div><dt>{t('méthode', 'methodology')}</dt><dd>{series.methodologyVersion}</dd></div>
+                  <div><dt>{t('points', 'readings')}</dt><dd>{series.coverage.observations}</dd></div>
+                  <div><dt>append-only</dt><dd>{series.coverage.appendOnlyVerifiedObservations}</dd></div>
+                </dl>
+                <div class="series-links">
+                  <a href={series.page}>{t('fiche', 'series details')}</a>
+                  <a href={series.downloads.csv}>CSV</a>
+                  <a href={series.downloads.json}>JSON</a>
+                  <a href={series.downloads.svg}>SVG</a>
+                  <a href={series.methodology}>{t('méthode', 'methodology')}</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
 
-    <TrustBar items={trustItems} ariaLabel={t('Garanties de lecture', 'Data and licensing')} />
-    <section class="series-section" id="series">
-      <p class="mono-label glow">{t('// registre', '// data and downloads')}</p>
-      <div class="series-grid">
-        {instruments.map((series) => {
-          const current = history.current[series.key];
-          return (
-            <article class="series-card">
-              <div class="series-card-head">
-                <span>{series.seriesId}</span>
-                <strong>{current?.value ?? 'n/a'}{current ? `/${current.scale}` : ''}</strong>
-              </div>
-              {current && <small>{t('Publication', 'Release')} · <time datetime={current.seriesDate}>{current.seriesDate.slice(0, 10)} UTC</time></small>}
-              <h2><a href={`${base}${series.slug}/`}>{series.name}</a></h2>
-              <p>{series.description}</p>
-              <dl>
-                <div><dt>{t('méthode', 'methodology')}</dt><dd>{series.methodologyVersion}</dd></div>
-                <div><dt>{t('points', 'readings')}</dt><dd>{series.coverage.observations}</dd></div>
-                <div><dt>append-only</dt><dd>{series.coverage.appendOnlyVerifiedObservations}</dd></div>
-              </dl>
-              <div class="series-links">
-                <a href={`${base}${series.slug}/`}>{t('fiche', 'series details')}</a>
-                <a href={series.downloads.csv}>CSV</a>
-                <a href={series.downloads.json}>JSON</a>
-                <a href={series.downloads.svg}>SVG</a>
-                <a href={series.methodology}>{t('méthode', 'methodology')}</a>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-
-    <section class="series-section series-note">
-      <p class="mono-label glow">{t('// règle de continuité', '// reading the archive')}</p>
-      <p>
-        {english ? <>
-          <code>seriesDate</code> records when l0g published a reading. The <code>evidenceTier</code> field shows whether it comes from the operational log (<code>operational-archive</code>), the attested archive (<code>attested-archive</code>) or the latest release (<code>current-snapshot</code>).
-          The underlying observation date, <code>observedAt</code>, may be missing. A reading carries a method version only when the publisher’s revision matches the verified record. All other readings retain their <code>unversioned-legacy</code> label.
-        </> : <>
-        <code>seriesDate</code> est la date de publication l0g. <code>evidenceTier</code> distingue
-        <code>operational-archive</code>, <code>attested-archive</code> et <code>current-snapshot</code>.
-        <code>observedAt</code> décrit la date économique amont et peut rester vide. Un point ne reçoit
-        une version de méthode que si sa révision producteur correspond au manifeste vérifié. Les
-        autres restent <code>unversioned-legacy</code> : ils ne sont ni supprimés ni requalifiés.
-        </>}
-      </p>
-      <p>
-        {english ? <>
-          Import status <strong>{history.coverage.operationalImport.status}</strong>. The <a href="/api/v1/history.ndjson">raw log</a> contains {history.coverage.operationalImport.rows ?? 'an unknown number of'} snapshots. The <a href="/api/v1/signals/history.json">combined history</a> includes {history.coverage.operationalImport.dailyObservations} daily observations from that log.
-        </> : <>
-        Import opérationnel : <strong>{history.coverage.operationalImport.status}</strong>,
-        {` ${history.coverage.operationalImport.rows ?? 0} snapshots bruts → ${history.coverage.operationalImport.dailyObservations} observations quotidiennes.`}
-        Le flux brut reste public sur <a href="/api/v1/history.ndjson">/api/v1/history.ndjson</a> ;
-        la surface fusionnée et documentée est <a href="/api/v1/signals/history.json">signals/history</a>.
-        </>}
-      </p>
-    </section>
+      <section class="series-section series-note">
+        <p class="mono-label glow">{t('// règle de continuité', '// reading the archive')}</p>
+        <p>
+          {english ? <>
+            <code>seriesDate</code> records when l0g published a reading. The <code>evidenceTier</code> field shows whether it comes from the operational log (<code>operational-archive</code>), the attested archive (<code>attested-archive</code>) or the latest release (<code>current-snapshot</code>).
+            The underlying observation date, <code>observedAt</code>, may be missing. A reading carries a method version only when the publisher’s revision matches the verified record. All other readings retain their <code>unversioned-legacy</code> label.
+          </> : <>
+          <code>seriesDate</code> est la date de publication l0g. <code>evidenceTier</code> distingue
+          <code>operational-archive</code>, <code>attested-archive</code> et <code>current-snapshot</code>.
+          <code>observedAt</code> décrit la date économique amont et peut rester vide. Un point ne reçoit
+          une version de méthode que si sa révision producteur correspond au manifeste vérifié. Les
+          autres restent <code>unversioned-legacy</code> : ils ne sont ni supprimés ni requalifiés.
+          </>}
+        </p>
+        <p>
+          {english ? <>
+            Import status <strong>{history.coverage.operationalImport.status}</strong>. The <a href="/api/v1/history.ndjson">raw log</a> contains {history.coverage.operationalImport.rows ?? 'an unknown number of'} snapshots. The <a href="/api/v1/signals/history.json">combined history</a> includes {history.coverage.operationalImport.dailyObservations} daily observations from that log.
+          </> : <>
+          Import opérationnel : <strong>{history.coverage.operationalImport.status}</strong>,
+          {` ${history.coverage.operationalImport.rows ?? 0} snapshots bruts → ${history.coverage.operationalImport.dailyObservations} observations quotidiennes.`}
+          Le flux brut reste public sur <a href="/api/v1/history.ndjson">/api/v1/history.ndjson</a> ;
+          la surface fusionnée et documentée est <a href="/api/v1/signals/history.json">signals/history</a>.
+          </>}
+        </p>
+      </section>
+    </details>
   </article>
 
   <style>
-    .series-page { max-width: 68rem; }
+    .registry { margin: .5rem 0 2rem; }
+    .registry summary { color: var(--color-signal); padding: .8rem 0; cursor: pointer; font-size: .925rem; }
+    .registry[open] { border-top: 1px solid var(--color-line); }
+    .series-note p { max-width: 90ch; }
     .series-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: 2rem; }
     @media (min-width: 820px) { .series-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
     .series-metrics > div, .series-card, .series-note { border: 1px solid var(--color-line); border-radius: 8px; background: color-mix(in srgb, var(--color-surface) 45%, transparent); }

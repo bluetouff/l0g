@@ -1,3 +1,6 @@
+import {
+  bounds, closing, dailySeries, datesBetween, DAY, graphData, indexReadings, monthStart, parseDate, projectReading, trailingStart, utcDay,
+} from '../src/lib/history-view.ts';
 import test from 'node:test';
 import { deltaText, markerTime, sinceVisit, visitPoints } from '../src/lib/now-visit.ts';
 import { nowComparison } from '../src/lib/now-comparison.ts';
@@ -201,4 +204,58 @@ test('une rupture même transitoire, un repli ou une valeur invalide bloquent le
   for (const bad of [null, {}, [[10, 1, 'true']], [[10, 101, true]], [[11, 10, true], [10, 11, true]]]) {
     assert.equal(sinceVisit(bad, 12, 14, 42).delta, null);
   }
+});
+
+test('Historique conserve la date UTC de publication, la qualité, la source et les zéros', () => {
+  const row = { seriesDate: '2026-01-01T00:01:02.345+01:00', scale: 100, value: 0, qualityStatus: 'nominal',
+    sourceStatus: 'ok', methodologyVersion: '1.0', evidenceTier: 'attested-archive' };
+  const time = Date.parse('2025-12-31T23:01:02.345Z');
+  assert.deepEqual(projectReading(row), [time, 0, 'ok', '1.0', 'archive']);
+  assert.equal(utcDay(time), Date.UTC(2025, 11, 31));
+  for (const value of [-1, null, undefined, NaN, 100.01, '12']) assert.equal(projectReading({ ...row, value })[1], null);
+  assert.equal(projectReading({ ...row, scale: 10 })[1], null);
+  assert.equal(projectReading({ ...row, sourceStatus: 'fallback' })[2], 'fallback');
+  assert.equal(projectReading({ ...row, qualityStatus: 'official-delayed' })[2], 'delayed');
+  assert.equal(projectReading({ ...row, fallbackUsed: true })[2], 'partial');
+  assert.equal(projectReading({ ...row, evidenceTier: 'operational-archive' })[4], 'log');
+  assert.throws(() => projectReading({ ...row, seriesDate: 'x' }));
+});
+
+test('Les dates du calendrier respectent les années bissextiles et la limite de 366 jours', () => {
+  assert.equal(parseDate('2024-02-29'), Date.UTC(2024, 1, 29));
+  assert.equal(monthStart(parseDate('2026-12', true), 1), parseDate('2027-01-01'));
+  for (const bad of ['2025-02-29', '2026-04-31', '2026-12-31T00:00Z', '2026-12', 'x', '#']) assert.equal(parseDate(bad), null);
+  assert.equal(trailingStart(parseDate('2024-03-31'), 1), parseDate('2024-03-01'));
+  assert.equal(trailingStart(parseDate('2026-12-31'), 3), parseDate('2026-10-01'));
+  assert.equal(trailingStart(parseDate('2027-01-03'), 1), parseDate('2026-12-04'));
+  assert.deepEqual(datesBetween(0, 0), [0]);
+  assert.equal(datesBetween(0, 365 * DAY).length, 366);
+  for (const bad of [NaN, -DAY, 3, 366 * DAY, Infinity]) assert.deepEqual(datesBetween(0, bad), []);
+});
+
+test('Les relevés restent tous consultables en cas de conflit à la clôture ou de révision intrajournalière', () => {
+  const entry = (time, value, version = '1') => [time, value, 'ok', version, 'archive'];
+  const first = entry(1, 30), later = entry(DAY + 2, 30);
+  const archive = indexReadings([later, first, entry(DAY, 20, '2'), entry(DAY * 3, 15), entry(DAY * 3, 16)]);
+  const { readings, breaks } = dailySeries(archive, datesBetween(0, 3 * DAY));
+  assert.deepEqual(readings, [first, later, undefined, undefined]);
+  assert.deepEqual([...breaks], [1]);
+  assert.deepEqual(bounds(readings), { low: first, high: first });
+  assert.equal(archive.get(3 * DAY).length, 2);
+  const sparse = indexReadings([first, entry(DAY, 25, null), later]);
+  assert.equal(dailySeries(sparse, [0, DAY]).breaks.size, 0);
+  assert.equal(closing([first, entry(1, 20), later]), later);
+  assert.equal(closing([first, entry(1, 20)]), undefined);
+});
+
+test('Une lacune interrompt le tracé et le remplissage. Les abscisses suivent les heures réelles', () => {
+  const rows = [0, 1, 3, 4].map(t => [t, t, 'ok', '1', 'log']);
+  const graph = graphData([rows[0], rows[1], undefined, rows[2], rows[3]], [0, 1, 2, 3, 4], false);
+  assert.equal(graph.line.match(/M/g).length, 2);
+  assert.equal(graph.fill.match(/Z/g).length, 2);
+  assert.deepEqual(graph.dots.map(d => d.x), [0, 25, 75, 100]);
+  assert.ok(graph.dots.every(d => d.y >= 0 && d.y <= 100));
+  assert.equal(graphData([rows[0]], [0], true).line, 'M50 50');
+  assert.equal(graphData([undefined], [0], true).line, '');
+  assert.equal(graphData(rows, [0, 1, 3, 4], true).line, 'M0 82H25V66H75V34H100V18');
 });
