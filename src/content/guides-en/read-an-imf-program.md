@@ -3,12 +3,12 @@ title: "How to read an IMF program: quota, SDRs, facilities and repayment schedu
 description: "Compare an IMF loan with a country’s quota, follow the payments and use the Fund’s tables to see how much the borrower owes and when it must pay."
 summary: "The IMF may approve a large loan long before a country receives the money. Using Argentina as an example, this guide shows where to find the amount drawn, how to check the conditions on the next payment and how to calculate the cost of borrowing."
 pubDate: 2026-07-22T01:54:00+02:00
-updatedDate: 2026-12-31T13:24:00+01:00
+updatedDate: 2026-12-31T13:58:00+01:00
 tags: ["imf", "debt", "macro"]
 category: macro
 draft: false
 sourceGuide: "lire-un-programme-du-fmi"
-sourceUpdatedDate: 2026-12-31T13:24:00+01:00
+sourceUpdatedDate: 2026-12-31T13:58:00+01:00
 ---
 
 *When a government seeks help from the International Monetary Fund, the size of the loan is only part of the story. The IMF compares it with the country’s quota. That comparison tells you when a borrower may need exceptional access to IMF resources. This guide explains where to find the figures, how the Fund uses special drawing rights (SDRs) and which lending facilities are available. Our analysis of [the IMF’s record exposure to Argentina](/en/analysis/argentina-the-imf-largest-ever-exposure/) shows how to apply the method.*
@@ -45,27 +45,18 @@ The [Congressional Research Service](https://www.congress.gov/crs_external_produ
 - **Precautionary and Liquidity Line (PLL)**: for countries close to but not quite eligible for the FCL.
 - **Rapid Financing Instrument (RFI)** and its concessional counterpart, the **RCF**: emergency assistance without a full program, useful against a sudden shock such as a natural disaster.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="The IMF's two windows and their instruments" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"/>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Two windows, several doors</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12" textLength="682" lengthAdjust="spacingAndGlyphs">Where the Fund's credit comes from, by country profile. Sources: IMF; Congressional Research Service.</text>
-  <rect x="40" y="84" width="320" height="188" fill="none" stroke="#7aa2f7" stroke-width="1.5"/>
-  <text x="56" y="110" fill="#7aa2f7" font-size="14" font-weight="700">GRA (non-concessional)</text>
-  <text x="56" y="134" fill="#d6d9df" font-size="12">Market rates, all members</text>
-  <text x="56" y="164" fill="#d6d9df" font-size="12">• SBA: short term, 1 to 2 years</text>
-  <text x="56" y="188" fill="#d6d9df" font-size="12">• EFF: reforms, 3 years and more</text>
-  <text x="56" y="212" fill="#d6d9df" font-size="12">• FCL / PLL: precautionary lines</text>
-  <text x="56" y="236" fill="#d6d9df" font-size="12">• RFI: rapid emergency financing</text>
-  <rect x="384" y="84" width="296" height="188" fill="none" stroke="#5eead4" stroke-width="1.5"/>
-  <text x="400" y="110" fill="#5eead4" font-size="14" font-weight="700">PRGT (concessional)</text>
-  <text x="400" y="134" fill="#d6d9df" font-size="12">Subsidised rate, low-income countries</text>
-  <text x="400" y="164" fill="#d6d9df" font-size="12">• ECF: extended program</text>
-  <text x="400" y="188" fill="#d6d9df" font-size="12">• SCF: short-term need</text>
-  <text x="400" y="212" fill="#d6d9df" font-size="12">• RCF: emergency, no conditionality</text>
-  <text x="400" y="236" fill="#8b909b" font-size="11">Concentration is measured on the GRA.</text>
-</svg>
-<figcaption>The IMF lends at market rates through its General Resources Account (GRA) and offers cheaper loans to low-income countries through a separate fund. To calculate a borrower’s share of GRA lending, compare its debt with total loans outstanding from that account. Sources: IMF and Congressional Research Service (R42019 and IF10676).</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">IMF lending by financing need</div>
+  <div class="gf-unit">GRA for all members · PRGT for eligible low-income countries</div>
+  <table>
+    <thead><tr><th scope="col">Need</th><th scope="col">GRA</th><th scope="col">PRGT</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Short term</th><td>SBA</td><td>SCF</td></tr>
+    <tr><th scope="row">Protracted need</th><td>EFF</td><td>ECF</td></tr>
+    <tr><th scope="row">Emergency</th><td>RFI</td><td>RCF</td></tr>
+    </tbody>
+  </table>
+  <figcaption>For emergency financing, look for the RFI under the general account or the RCF under the concessional trust. The GRA also offers precautionary lines including the FCL and PLL. <a href="https://www.imf.org/en/About/Factsheets/IMF-Lending">IMF lending facilities</a></figcaption>
 </figure>
 
 ## Access limits and exceptional access
@@ -74,20 +65,24 @@ For a standard General Resources Account (GRA) arrangement, the [December 2024 d
 
 Now assume the country starts with no IMF debt and draws the entire SDR 2.5 billion in twelve months with no repayments. At 250% of quota it remains below the 600% cumulative limit, yet exceeds the annual limit by 50 percentage points. The timing alone triggers the review.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 172" role="img" aria-label="250% exceeds the 200% annual limit but stays below the 600% cumulative limit." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-  <text x="16" y="23" font-size="13" font-weight="550" fill="currentColor">Drawing 250% of quota</text>
-  <text x="16" y="50" font-size="11" fill="currentColor">Over twelve months</text>
-  <text x="344" y="50" text-anchor="end" font-size="11" fill="currentColor">250% / 200%</text>
-  <path d="M16 68H316 M16 125H316" stroke="currentColor" opacity=".12" stroke-width="10"/>
-  <path d="M16 68H141 M16 125H141" stroke="var(--color-signal)" stroke-width="10"/>
-  <path d="M116 68H141" stroke="currentColor" stroke-width="10"/>
-  <path d="M116 57V79 M316 114V136" stroke="currentColor" stroke-width="1.25"/>
-  <text x="16" y="107" font-size="11" fill="currentColor">Cumulative credit</text>
-  <text x="344" y="107" text-anchor="end" font-size="11" fill="currentColor">250% / 600%</text>
-  <g font-size="10.5" fill="currentColor"><text x="16" y="153">0</text><text x="116" y="153" text-anchor="middle">200%</text><text x="216" y="153" text-anchor="middle">400%</text><text x="316" y="153" text-anchor="middle">600%</text></g>
-</svg>
-<figcaption>Example with no opening balance or repayments. Vertical marks show the normal GRA limits in mid-2026. Calculations based on IMF access limits.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Drawing 250% of quota</div>
+  <div class="gf-unit">Twelve-month example · No opening debt or repayments</div>
+  <div class="gf-label"><span>Over twelve months</span><b>250% / 200%</b></div>
+  <svg viewBox="0 0 600 22" role="img" aria-label="50 points above the annual limit" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+    <rect y="6" width="600" height="10" fill="var(--color-line)"/>
+    <rect y="6" width="250" height="10" fill="var(--color-signal)"/>
+    <rect y="6" x="200" width="50" height="10" fill="var(--color-accent)"/>
+    <line x1="200" y1="0" x2="200" y2="22" stroke="currentColor" stroke-width="2"/>
+  </svg>
+  <div class="gf-label"><span>Cumulative credit</span><b>250% / 600%</b></div>
+  <svg viewBox="0 0 600 22" role="img" aria-label="350 points below the cumulative limit" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+    <rect y="6" width="600" height="10" fill="var(--color-line)"/>
+    <rect y="6" width="250" height="10" fill="var(--color-signal)"/>
+    <line x1="599" y1="0" x2="599" y2="22" stroke="currentColor" stroke-width="2"/>
+  </svg>
+  <div class="gf-scale"><span>0</span><span>200%</span><span>400%</span><span>600%</span></div>
+  <figcaption>The vertical marks show the normal limits. The draw exceeds the annual limit by 50 percentage points while staying below the cumulative limit of 600%. <a href="https://www.imf.org/en/news/articles/2024/12/23/pr24499-imf-exec-board-concludes-2024-comprehensive-rev-general-resources-account-access-limits">IMF, GRA limits in mid-2026</a></figcaption>
 </figure>
 
 ## When the next payment depends on a review

@@ -1,0 +1,84 @@
+/* Native text keeps labels, values and sources readable as the plot narrows. */
+.prose figure.guide-figure {
+  max-width: 37.5rem;
+  margin: 1.8rem auto 2.2rem;
+  border-block: 1px solid var(--color-line-strong);
+  padding: 1.1rem 0 1rem;
+  color: var(--color-prose);
+  font: .875rem/1.45 var(--font-read);
+  font-variant-numeric: tabular-nums;
+  overflow: visible;
+}
+.guide-figure .gf-title {
+  color: var(--color-bright);
+  font-size: 1.0625rem;
+  font-weight: 550;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.guide-figure .gf-unit {
+  margin: .25rem 0 1.1rem;
+  color: var(--color-nav-idle);
+  font-size: .8125rem;
+}
+.prose .guide-figure figcaption {
+  margin-top: 1rem;
+  color: var(--color-nav-idle);
+  font-size: .84375rem;
+  line-height: 1.55;
+}
+.guide-figure figcaption a { font-weight: 500; }
+.prose .guide-figure table {
+  width: 100%;
+  display: table;
+  table-layout: fixed;
+  font-size: inherit;
+}
+.prose .guide-figure :is(td, th) {
+  padding: .6rem .35rem;
+  overflow-wrap: anywhere;
+  font: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+  vertical-align: top;
+}
+.prose .guide-figure th { color: inherit; text-align: start; }
+.prose .guide-figure thead th { color: var(--color-signal); font-weight: 550; }
+.prose .guide-figure tr > :first-child { padding-left: 0; width: 40%; }
+.prose .guide-figure tr > :last-child { padding-right: 0; }
+.prose .guide-figure .gf-pair tr > :first-child { width: 60%; }
+.prose .guide-figure .gf-currency tr > :first-child { width: 49%; }
+.prose .guide-figure :is(.gf-pair, .gf-currency) tr > :last-child { text-align: end; }
+.guide-figure small { display: block; font-size: .8125rem; color: var(--color-nav-idle); }
+.guide-figure :is(.gf-pair, .gf-currency) td { font-weight: 500; }
+.guide-figure .gf-label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .15rem 1rem;
+}
+.guide-figure .gf-label b { color: var(--color-bright); font-weight: 550; }
+.guide-figure svg { width: 100%; height: auto; display: block; }
+.guide-figure .gf-scale {
+  display: flex;
+  justify-content: space-between;
+  color: var(--color-nav-idle);
+  font-size: .8125rem;
+}
+.guide-figure .gf-scale span { flex: 1; text-align: center; }
+.guide-figure .gf-scale :first-child { flex: .5; text-align: start; }
+.guide-figure .gf-scale :last-child { flex: .5; text-align: end; }
+.guide-figure .gf-dates {
+  display: flex;
+  justify-content: space-between;
+  /* Timeline endpoints are at 244 and 296 in a 540-unit plot. */
+  width: calc(100% * 244 / 540);
+  gap: .4rem;
+  margin-block: .2rem;
+  font-size: .8125rem;
+  color: var(--color-nav-idle);
+}
+.guide-figure svg + .gf-dates { margin-inline-start: auto; }
+.guide-figure svg + .gf-label { margin-top: .9rem; }
+.guide-figure .gf-end { text-align: end; }

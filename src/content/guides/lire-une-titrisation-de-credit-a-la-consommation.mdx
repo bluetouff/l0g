@@ -3,12 +3,12 @@ title: "Lire une titrisation de crédit à la consommation (ABS auto, cartes, BN
 description: "Guide de référence sur les ABS de crédit à la consommation : comment un panier de prêts auto, de soldes de cartes ou de paiements fractionnés devient une obligation notée, la cascade des tranches, les quatre coussins de rehaussement de crédit (subordination, surdimensionnement, excess spread, compte de réserve), la lecture du pool (FICO, perte cumulée attendue, concentration), les triggers d'amortissement anticipé, et ce qui sépare ces ABS des CDO qui ont sauté en 2008. Avec le marché 2026 comme cas d'école."
 summary: "Un ABS de crédit à la consommation transforme des milliers de petits prêts (auto, cartes, BNPL) en obligations vendues par tranches. Le lire suppose de regarder trois choses : le pool sous-jacent, l'épaisseur du rehaussement de crédit qui protège les tranches senior, et les triggers qui redirigent les flux en cas de stress. Une note AAA ne dit pas que le pool est sûr, elle dit qu'il est protégé par tout ce qui se trouve en dessous. Ce guide donne la grille, et rappelle pourquoi ces ABS ne sont pas les CDO de 2008."
 pubDate: 2026-07-27T23:25:00+02:00
-updatedDate: 2026-07-27T23:25:00+02:00
+updatedDate: 2026-12-31T13:58:00+01:00
 tags: ["marches", "crédit", "titrisation"]
 category: marches
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
+import GuideBars from '../../components/infographic/GuideBars.astro';
 
 *Un crédit auto, un solde de carte, un paiement en quatre fois : pris isolément, chacun est un pari minuscule sur un ménage. Regroupés par milliers dans un véhicule dédié, ils deviennent une obligation notée, achetée par des fonds du monde entier. C'est la titrisation du crédit à la consommation, le véhicule par lequel le risque de l'emprunteur quitte le bilan du prêteur pour se disperser, comme nous l'avons suivi dans notre analyse du voyage du risque, [de la carte à la rente](/posts/de-la-carte-a-la-rente-qui-detient-risque-consommateur/). Savoir lire cet ABS, c'est savoir répondre à trois questions : que contient le pool, qui absorbe les pertes en premier, et qu'est-ce qui se déclenche quand ça tourne mal. Ce guide déroule la grille, avec le marché de 2026 en toile de fond.*
 
@@ -30,18 +30,17 @@ Le premier est l'[excess spread](/glossaire/excess-spread/), l'écart entre les 
 
 Vient ensuite l'examen du collatéral, où se joue le vrai risque. Quelques métriques suffisent à situer un pool. Le score de crédit moyen d'abord : un pool prime affiche un FICO élevé, un [pool subprime tourne autour de 550 ou moins](https://www.autoremarketing.com/subprime/3-subprime-abs-pool-elements-pushing-losses-near-recessionary-peaks). La perte cumulée attendue ensuite, l'indicateur le plus parlant : elle mesure la part du pool que l'émetteur anticipe de perdre sur la durée de vie de l'opération, nette des recouvrements, et elle peut dépasser 20 % dans un pool subprime automobile contre quelques points en prime. S'y ajoutent la maturité des prêts, leur ancienneté, le ratio prêt sur valeur et la concentration, géographique ou par emprunteur. Un même produit, l'ABS auto, recouvre ainsi deux mondes que tout sépare.
 
-<InfographicBars
-  title="Prime contre subprime : le même produit, deux mondes"
-  subtitle="Impayés des prêts auto titrisés, en pourcentage."
+<GuideBars
+  title="Crédits auto titrisés aux États-Unis"
+  subtitle="Septembre 2025 · Taux d’impayés à 30 jours et plus"
   max={16}
   items={[
-    { label: "Prime, retard de plus de 30 jours", value: 1.9, valueLabel: "1,9 %", tone: "signal" },
-    { label: "Subprime, retard de plus de 60 jours", value: 6.9, valueLabel: "6,9 %", tone: "amber" },
-    { label: "Subprime, retard de plus de 30 jours", value: 16, valueLabel: "16 %", tone: "accent" },
+    { label: "Emprunteurs prime", value: 1.9, valueLabel: "1,9 %", tone: "signal" },
+    { label: "Emprunteurs subprime", value: 16, valueLabel: "16 %", tone: "accent" },
   ]}
-  note="À produit égal, la qualité du pool change tout : le subprime perd un ordre de grandeur de plus que le prime."
-  source="Sources : IMF US ABS Monitor, Auto Remarketing, données 2025-2026."
-  caption="Le mot ABS ne dit rien à lui seul : un pool prime et un pool subprime affichent des impayés séparés par un facteur proche de dix. La perte cumulée attendue d'un pool subprime auto peut dépasser 20 %, contre quelques points en prime. Lire le pool précède toujours la lecture de la note."
+  note="Au même seuil de retard, le taux subprime atteint 8,4 fois le taux prime. Une partie des échéances en retard pourra encore être recouvrée."
+  source="FMI, US ABS Monitor, octobre 2025"
+  href="https://www.imfconnect.org/content/dam/imf/News%20and%20Generic%20Content/GMM/Special%20Features/GMM%20US%20ABS%20Monitor%20October%202025%20.pdf"
 />
 
 ## Les triggers et l'amortissement anticipé

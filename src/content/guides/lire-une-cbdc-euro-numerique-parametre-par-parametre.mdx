@@ -3,12 +3,11 @@ title: "Lire une CBDC : l'euro numérique paramètre par paramètre"
 description: "Guide de référence sur les monnaies numériques de banque centrale, à travers l'exemple de l'euro numérique. Une CBDC n'est pas un objet mais un faisceau de choix de conception, chacun politique : détail ou gros, compte ou jeton, distribution directe ou à deux niveaux, plafond de détention, rémunération, confidentialité, cours légal et programmabilité. Chaque paramètre révèle la vraie priorité de l'émetteur, entre souveraineté des paiements, stabilité financière et surveillance. Avec le calendrier de l'euro numérique en 2026 comme fil conducteur."
 summary: "Une monnaie numérique de banque centrale se lit paramètre par paramètre : chaque choix de conception, du plafond de détention à la rémunération, de l'architecture compte ou jeton au degré de confidentialité, traduit un arbitrage entre souveraineté des paiements, stabilité bancaire et conformité. L'euro numérique sert de cas d'école : plafonné, non rémunéré, distribué par les banques, doté d'un cours légal et volontairement non programmable. Ce guide donne la grille de lecture applicable à toute CBDC."
 pubDate: 2026-07-27T20:13:00+02:00
-updatedDate: 2026-07-27T20:13:00+02:00
+updatedDate: 2026-12-31T13:58:00+01:00
 tags: ["crypto", "banques centrales", "paiements"]
 category: crypto
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
 *Une monnaie numérique de banque centrale n'est pas une chose, c'est une liste de décisions. Derrière le sigle CBDC se cache une dizaine de paramètres, et chacun est un arbitrage politique déguisé en choix technique : combien peut-on en détenir, rapporte-t-elle un intérêt, qui la distribue, que voit la banque centrale de vos paiements, peut-on programmer son usage. Lire une CBDC, ce n'est donc pas la juger en bloc, c'est décoder ces réglages un à un, car ils révèlent la vraie priorité de l'émetteur, quelque part entre la reconquête de sa souveraineté monétaire, la protection de ses banques et la tentation du contrôle. Ce guide déroule la grille, avec l'euro numérique comme cas d'école.*
 
@@ -26,21 +25,21 @@ Troisième paramètre, souvent sous-estimé : la banque centrale sert-elle direc
 
 ## Le plafond de détention : le verrou de stabilité
 
-Le paramètre le plus scruté est le plafond de détention, ce montant maximal qu'un particulier peut conserver. La BCE l'envisage [entre 500 et 3 000 euros](https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.deprp202510.en.html), un niveau volontairement bas comparé aux projets britannique et canadien, précisément pour empêcher une fuite massive des dépôts vers la monnaie de banque centrale. Il s'accompagne d'un mécanisme de cascade, qui reverse tout excédent sur le compte bancaire lié, et d'une cascade inverse qui recharge le portefeuille à la volée, plus l'interdiction de détention pour les entreprises. Nous détaillons l'enjeu de ce verrou dans notre analyse de [l'euro numérique et du plafond](/posts/euro-numerique-plafond-detention-depots-bancaires/) ; la comparaison internationale montre à quel point la borne de la zone euro est basse.
+Le plafond de détention limite la somme qu’un particulier peut conserver dans son portefeuille numérique. La BCE a [testé des hypothèses de 500 à 3 000 euros](https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.deprp202510.en.html) pour étudier le risque de retrait massif des dépôts bancaires. Le mécanisme de cascade reverserait l’excédent sur un compte bancaire lié. En sens inverse, un paiement supérieur au solde du portefeuille pourrait être complété à partir de ce compte. Nous détaillons le mécanisme dans notre analyse du [plafond de détention de l’euro numérique](/posts/euro-numerique-plafond-detention-depots-bancaires/).
 
-<InfographicBars
-  title="Le plafond de détention, un choix révélateur"
-  subtitle="Plafond envisagé par monnaie numérique de banque centrale, en euros."
-  max={20000}
-  items={[
-    { label: "Zone euro (haut de fourchette)", value: 3000, valueLabel: "3 000 €", tone: "signal" },
-    { label: "Canada (25 000 CAD)", value: 17000, valueLabel: "≈ 17 000 €", tone: "blue" },
-    { label: "Royaume-Uni (fourchette)", value: 20000, valueLabel: "10 000 à 20 000 £", tone: "amber" },
-  ]}
-  note="Plus le plafond est bas, plus l'émetteur privilégie la stabilité bancaire sur l'usage."
-  source="Sources : BCE, Banque d'Angleterre, Banque du Canada. Conversions indicatives."
-  caption="Le plafond est le paramètre qui trahit la priorité : la zone euro le fixe trois à cinq fois plus bas que ses pairs, signe qu'elle redoute avant tout la désintermédiation des banques. Lire une CBDC commence par lire ce chiffre. Sources : banques centrales citées."
-/>
+<figure class="guide-figure">
+  <div class="gf-title">Plafonds de détention étudiés par les banques centrales</div>
+  <div class="gf-unit">Montants par personne, dans la monnaie de chaque projet</div>
+  <table class="gf-currency">
+    <thead><tr><th scope="col">Étude</th><th scope="col">Montant étudié</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.deprp202510.en.html">Zone euro</a><small>Tests de la BCE, 2025</small></th><td>500 à 3 000 €</td></tr>
+    <tr><th scope="row"><a href="https://www.bankofengland.co.uk/speech/2023/february/jon-cunliffe-speech-at-uk-finance-update-on-central-bank-digital-currency">Royaume-Uni</a><small>Consultation, 2023</small></th><td>10 000 à 20 000 £</td></tr>
+    <tr><th scope="row"><a href="https://www.bankofcanada.ca/wp-content/uploads/2024/02/swp2024-4.pdf#page=32">Canada</a><small>Modèle de recherche, 2024</small></th><td>25 000 CAD<small>Scénario haut</small></td></tr>
+    </tbody>
+  </table>
+  <figcaption>Un plafond plus bas réduit le montant que chacun peut transférer d’un dépôt bancaire vers son portefeuille. Les trois études explorent des scénarios, sans fixer de plafond définitif.</figcaption>
+</figure>
 
 ## La rémunération : le paramètre le plus lourd
 

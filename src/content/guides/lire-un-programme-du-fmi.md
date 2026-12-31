@@ -3,7 +3,7 @@ title: "Lire un programme du FMI : quote-part, DTS, guichets et échéanciers"
 description: "Guide de référence sur le fonctionnement du Fonds monétaire international vu du prêteur et de l'emprunteur : la quote-part qui commande tout, le DTS comme unité de compte et actif de réserve, la différence entre guichet général (GRA) et guichet concessionnel (PRGT), les instruments (SBA, EFF, FCL, PLL, RFI), les limites d'accès et l'accès exceptionnel, la conditionnalité par tranches et revues, les surcommissions et le statut de créancier privilégié. Avec la méthode pour lire les tables de données officielles du Fonds."
 summary: "La quote-part sert à mesurer les montants qu’un pays peut emprunter au FMI. Pour lire un programme, comparez les tirages aux limites annuelle et cumulée, puis repérez les conditions et le calendrier des remboursements."
 pubDate: 2026-07-22T01:54:00+02:00
-updatedDate: 2026-12-31T13:24:00+01:00
+updatedDate: 2026-12-31T13:58:00+01:00
 tags: ["fmi", "dette", "macro"]
 category: macro
 draft: false
@@ -43,27 +43,18 @@ Le Fonds prête par deux grands guichets. Le **compte des ressources générales
 - **Ligne de précaution et de liquidité (PLL)** : pour les pays proches mais pas tout à fait éligibles à la FCL.
 - **Instrument de financement rapide (RFI)** et son équivalent concessionnel, le **RCF** : une aide d'urgence sans programme complet, utile face à un choc soudain comme une catastrophe naturelle.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Les deux guichets du FMI et leurs instruments" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"/>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Deux guichets, plusieurs portes</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12" textLength="682" lengthAdjust="spacingAndGlyphs">Où sort le crédit du Fonds selon le profil du pays. Sources : FMI ; Congressional Research Service.</text>
-  <rect x="40" y="84" width="320" height="188" fill="none" stroke="#7aa2f7" stroke-width="1.5"/>
-  <text x="56" y="110" fill="#7aa2f7" font-size="14" font-weight="700">GRA (non concessionnel)</text>
-  <text x="56" y="134" fill="#d6d9df" font-size="12">Taux de marché, tous les membres</text>
-  <text x="56" y="164" fill="#d6d9df" font-size="12">• SBA : court terme, 1 à 2 ans</text>
-  <text x="56" y="188" fill="#d6d9df" font-size="12">• EFF : réformes, 3 ans et plus</text>
-  <text x="56" y="212" fill="#d6d9df" font-size="12">• FCL / PLL : lignes de précaution</text>
-  <text x="56" y="236" fill="#d6d9df" font-size="12">• RFI : financement rapide d'urgence</text>
-  <rect x="384" y="84" width="296" height="188" fill="none" stroke="#5eead4" stroke-width="1.5"/>
-  <text x="400" y="110" fill="#5eead4" font-size="14" font-weight="700">PRGT (concessionnel)</text>
-  <text x="400" y="134" fill="#d6d9df" font-size="12">Taux bonifié, pays à faible revenu</text>
-  <text x="400" y="164" fill="#d6d9df" font-size="12">• ECF : programme prolongé</text>
-  <text x="400" y="188" fill="#d6d9df" font-size="12">• SCF : besoin de court terme</text>
-  <text x="400" y="212" fill="#d6d9df" font-size="12">• RCF : urgence, sans conditionnalité</text>
-  <text x="400" y="236" fill="#8b909b" font-size="11">La concentration se mesure sur le GRA.</text>
-</svg>
-<figcaption>Le crédit du Fonds sort du guichet général, à taux de marché, ou du guichet concessionnel réservé aux pays à faible revenu. Le poids des grands emprunteurs se lit sur le seul GRA. Sources : FMI ; Congressional Research Service, R42019 et IF10676.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Les guichets du FMI selon le besoin</div>
+  <div class="gf-unit">GRA pour tous les membres · PRGT pour les pays à faible revenu admissibles</div>
+  <table>
+    <thead><tr><th scope="col">Besoin</th><th scope="col">GRA</th><th scope="col">PRGT</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Court terme</th><td>SBA</td><td>SCF</td></tr>
+    <tr><th scope="row">Difficultés durables</th><td>EFF</td><td>ECF</td></tr>
+    <tr><th scope="row">Urgence</th><td>RFI</td><td>RCF</td></tr>
+    </tbody>
+  </table>
+  <figcaption>Pour obtenir une aide d’urgence, repérez le RFI au compte général ou la RCF au guichet concessionnel. Le GRA propose aussi des lignes de précaution, dont la FCL et la PLL. <a href="https://www.imf.org/en/About/Factsheets/IMF-Lending">Instruments du FMI</a></figcaption>
 </figure>
 
 ## Limites d'accès et accès exceptionnel
@@ -72,20 +63,24 @@ Pour un accord classique sur le compte des ressources générales (GRA), le [ré
 
 Reprenons notre pays. Il part sans dette envers le Fonds et tire les 2,5 milliards de DTS en douze mois, sans remboursement. Le cumul de 250 % reste inférieur à 600 %. En revanche, il dépasse la limite annuelle de 50 points de quote-part. Le calendrier suffit à déclencher l’examen renforcé.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 172" role="img" aria-label="250 % dépasse la limite annuelle de 200 % et reste sous les 600 % cumulés." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-  <text x="16" y="23" font-size="13" font-weight="550" fill="currentColor">Un tirage de 250 % de la quote-part</text>
-  <text x="16" y="50" font-size="11" fill="currentColor">Sur douze mois</text>
-  <text x="344" y="50" text-anchor="end" font-size="11" fill="currentColor">250 % / 200 %</text>
-  <path d="M16 68H316 M16 125H316" stroke="currentColor" opacity=".12" stroke-width="10"/>
-  <path d="M16 68H141 M16 125H141" stroke="var(--color-signal)" stroke-width="10"/>
-  <path d="M116 68H141" stroke="currentColor" stroke-width="10"/>
-  <path d="M116 57V79 M316 114V136" stroke="currentColor" stroke-width="1.25"/>
-  <text x="16" y="107" font-size="11" fill="currentColor">Encours cumulé</text>
-  <text x="344" y="107" text-anchor="end" font-size="11" fill="currentColor">250 % / 600 %</text>
-  <g font-size="10.5" fill="currentColor"><text x="16" y="153">0</text><text x="116" y="153" text-anchor="middle">200 %</text><text x="216" y="153" text-anchor="middle">400 %</text><text x="316" y="153" text-anchor="middle">600 %</text></g>
-</svg>
-<figcaption>Exemple sans dette initiale ni remboursement. Les traits verticaux marquent les limites normales du GRA à la mi-2026. Calcul à partir des seuils du FMI.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Un tirage de 250 % de la quote-part</div>
+  <div class="gf-unit">Exemple sur douze mois · Aucune dette initiale ni échéance à rembourser</div>
+  <div class="gf-label"><span>Sur douze mois</span><b>250 % / 200 %</b></div>
+  <svg viewBox="0 0 600 22" role="img" aria-label="Limite annuelle dépassée de 50 points" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+    <rect y="6" width="600" height="10" fill="var(--color-line)"/>
+    <rect y="6" width="250" height="10" fill="var(--color-signal)"/>
+    <rect y="6" x="200" width="50" height="10" fill="var(--color-accent)"/>
+    <line x1="200" y1="0" x2="200" y2="22" stroke="currentColor" stroke-width="2"/>
+  </svg>
+  <div class="gf-label"><span>Encours cumulé</span><b>250 % / 600 %</b></div>
+  <svg viewBox="0 0 600 22" role="img" aria-label="350 points sous la limite cumulée" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+    <rect y="6" width="600" height="10" fill="var(--color-line)"/>
+    <rect y="6" width="250" height="10" fill="var(--color-signal)"/>
+    <line x1="599" y1="0" x2="599" y2="22" stroke="currentColor" stroke-width="2"/>
+  </svg>
+  <div class="gf-scale"><span>0</span><span>200 %</span><span>400 %</span><span>600 %</span></div>
+  <figcaption>Le trait marque la limite normale de chaque période. Le tirage dépasse la limite annuelle de 50 points, même si le cumul reste inférieur à 600 %. <a href="https://www.imf.org/en/news/articles/2024/12/23/pr24499-imf-exec-board-concludes-2024-comprehensive-rev-general-resources-account-access-limits">FMI, limites du GRA à la mi-2026</a></figcaption>
 </figure>
 
 ## Le cycle : tranches, revues, dérogations

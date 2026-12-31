@@ -3,14 +3,14 @@ title: "How to Read a Consumer Credit Securitisation (Auto, Card, BNPL ABS)"
 description: "A reference guide to consumer credit ABS: how a pool of auto loans, card balances or instalment payments becomes a rated bond, the tranche waterfall, the four credit-enhancement cushions (subordination, overcollateralization, excess spread, reserve account), reading the pool (FICO, expected cumulative loss, concentration), the early-amortisation triggers, and what separates these ABS from the CDOs that blew up in 2008. With the 2026 market as the worked example."
 summary: "A consumer credit ABS turns thousands of small loans (auto, cards, BNPL) into bonds sold in tranches. Reading it means looking at three things: the underlying pool, the thickness of the credit enhancement protecting the senior tranches, and the triggers that redirect cash flows under stress. A AAA rating does not say the pool is safe, it says it is protected by everything beneath it. This guide gives the grid, and recalls why these ABS are not the CDOs of 2008."
 pubDate: 2026-07-27T23:25:00+02:00
-updatedDate: 2026-07-27T23:25:00+02:00
+updatedDate: 2026-12-31T13:58:00+01:00
 sourceGuide: "lire-une-titrisation-de-credit-a-la-consommation"
-sourceUpdatedDate: 2026-07-27T23:25:00+02:00
+sourceUpdatedDate: 2026-12-31T13:58:00+01:00
 tags: ["markets", "credit", "securitisation"]
 category: marches
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
+import GuideBars from '../../components/infographic/GuideBars.astro';
 
 *A car loan, a credit card balance or a purchase split into four instalments exposes the lender to one household. Pool thousands of these debts and a lender can sell bonds backed by the repayments. Our analysis [from the credit card to the annuity](/en/analysis/from-the-credit-card-to-the-annuity/) follows the risk as it moves from lenders to investors. This guide uses the 2026 market to explore which loans back a bond, who takes the first losses and how the payment rules change when borrowers fall behind.*
 
@@ -30,18 +30,17 @@ The first is excess spread, the gap between the interest collected on the pool, 
 
 Then comes the examination of the collateral, where the real risk lies. A few metrics place a pool. The average credit score first: a prime pool shows a high FICO, a [subprime pool runs around 550 or lower](https://www.autoremarketing.com/subprime/3-subprime-abs-pool-elements-pushing-losses-near-recessionary-peaks). Expected cumulative loss next, the most telling indicator: it measures the share of the pool the issuer expects to lose over the life of the deal, net of recoveries, and it can exceed 20% in a subprime auto pool against a few points in prime. Add loan maturity, seasoning, loan-to-value and concentration, geographic or by borrower. A single product, the auto ABS, thus covers two worlds that everything separates.
 
-<InfographicBars
-  title="Prime versus subprime: the same product, two worlds"
-  subtitle="Delinquencies of securitised auto loans, in percent."
+<GuideBars
+  title="US auto loans in securitised pools"
+  subtitle="September 2025 · Delinquency rates at 30 days or more"
   max={16}
   items={[
-    { label: "Prime, more than 30 days past due", value: 1.9, valueLabel: "1.9%", tone: "signal" },
-    { label: "Subprime, more than 60 days past due", value: 6.9, valueLabel: "6.9%", tone: "amber" },
-    { label: "Subprime, more than 30 days past due", value: 16, valueLabel: "16%", tone: "accent" },
+    { label: "Prime borrowers", value: 1.9, valueLabel: "1.9%", tone: "signal" },
+    { label: "Subprime borrowers", value: 16, valueLabel: "16%", tone: "accent" },
   ]}
-  note="For the same product, pool quality changes everything: subprime loses an order of magnitude more than prime."
-  source="Sources: IMF US ABS Monitor, Auto Remarketing, 2025-2026 data."
-  caption="The word ABS says nothing on its own: a prime pool and a subprime pool show delinquencies separated by close to a factor of ten. A subprime auto pool's expected cumulative loss can exceed 20%, against a few points in prime. Reading the pool always precedes reading the rating."
+  note="At the same delinquency threshold, the subprime rate was 8.4 times the prime rate. Lenders may still collect some of the overdue payments."
+  source="IMF, US ABS Monitor, October 2025"
+  href="https://www.imfconnect.org/content/dam/imf/News%20and%20Generic%20Content/GMM/Special%20Features/GMM%20US%20ABS%20Monitor%20October%202025%20.pdf"
 />
 
 ## Triggers and early amortisation

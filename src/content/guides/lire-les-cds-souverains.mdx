@@ -3,12 +3,12 @@ title: "Lire les CDS souverains"
 description: "Guide de référence sur les credit default swaps souverains : ce qu'est une assurance contre le défaut d'un État, la prime en points de base comme thermomètre du risque, l'événement de crédit et le rôle de l'ISDA et de son comité de détermination, le règlement par enchère, la base CDS-obligataire qui dit ce que le spread au comptant ne dit pas, et le cas particulier du risque de redénomination dans la zone euro. Avec l'Italie comme cas d'école."
 summary: "Un CDS souverain est un contrat d'assurance contre le défaut d'un État, dont la prime, exprimée en points de base, offre une seconde lecture du risque pays, parfois plus rapide que l'obligation. Le lire suppose de comprendre la prime, l'événement de crédit défini par l'ISDA, le règlement par enchère et la base CDS-obligataire. En zone euro s'ajoute la question du risque de redénomination. L'Italie, CDS souverain le plus traité d'Europe, sert d'illustration."
 pubDate: 2026-07-28T10:24:00+02:00
-updatedDate: 2026-07-28T10:24:00+02:00
+updatedDate: 2026-12-31T13:58:00+01:00
 tags: ["marches", "obligataire", "risque souverain"]
 category: marches
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
+import GuideBars from '../../components/infographic/GuideBars.astro';
 
 *Un spread obligataire dit combien un État paie pour emprunter ; un CDS dit combien le marché demande pour l'assurer contre le défaut. Ce sont deux mesures du même risque, et elles ne coïncident pas toujours, ce qui fait tout l'intérêt du second. Le credit default swap souverain est un thermomètre à part, plus liquide sur certains noms, parfois plus rapide à réagir, et gouverné par ses propres règles, celles de l'ISDA. Le lire, c'est disposer d'une seconde opinion sur la solvabilité d'un pays, à condition d'en connaître la mécanique. Ce guide la déroule, avec l'Italie comme cas d'école.*
 
@@ -20,18 +20,18 @@ Un [CDS](/glossaire/cds/) souverain est un contrat bilatéral d'assurance. L'ach
 
 Le marché est concentré sur quelques signatures. L'Italie est le [CDS souverain le plus traité de l'Union européenne, avec un notionnel quotidien moyen d'environ 571 millions de dollars, et son CDS à cinq ans évoluait autour de 30 points de base à la mi-2026](https://en.macromicro.me/series/27135/italy-5year-cds). Trente points de base, c'est le prix annuel, 30 000 dollars, pour assurer dix millions de dette italienne contre le défaut : un niveau bas, cohérent avec le calme des spreads que nous décrivions dans notre analyse du [rachat italien](/posts/rachat-italien-btp-bund-trompe-l-oeil/).
 
-<InfographicBars
-  title="Le CDS, thermomètre du risque souverain"
-  subtitle="Ordres de grandeur illustratifs du CDS à 5 ans, en points de base."
+<GuideBars
+  title="Trois primes de CDS souverains à cinq ans"
+  subtitle="Exemples fictifs · Prime annuelle en points de base"
   max={250}
   items={[
-    { label: "Souverain cœur, noté AAA", value: 12, valueLabel: "≈ 10-15 pb", tone: "signal" },
-    { label: "Périphérie euro (Italie ≈ 30 pb)", value: 35, valueLabel: "≈ 30-40 pb", tone: "blue" },
-    { label: "Souverain sous tension", value: 250, valueLabel: "200 pb et plus", tone: "accent" },
+    { label: "Prime faible", value: 12, valueLabel: "12 pb", tone: "signal" },
+    { label: "Prime intermédiaire", value: 30, valueLabel: "30 pb", tone: "blue" },
+    { label: "Prime élevée", value: 250, valueLabel: "250 pb", tone: "accent" },
   ]}
-  note="Le CDS traduit une probabilité de défaut : à recouvrement de 40 %, 30 pb impliquent environ 0,5 % de défaut par an."
-  source="Ordres de grandeur illustratifs ; Italie 5 ans ~30 pb (MacroMicro, mi-2026)."
-  caption="La prime du CDS se lit comme une probabilité de défaut : approximativement, la prime annuelle divisée par un moins le taux de recouvrement donne le risque de défaut annuel implicite. Les niveaux par tier sont illustratifs, l'Italie à environ 30 points de base est le repère réel."
+  note="Pour une prime de 30 pb et un recouvrement supposé de 40 %, l’intensité annuelle de défaut implicite vaut environ 0,30 % ÷ (1 − 0,40) = 0,50 %. Cette estimation dépend du modèle et du prix du risque."
+  source="Méthode de la BCE, p. 22"
+  href="https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op404.en.pdf#page=22"
 />
 
 ## L'événement de crédit et l'ISDA

@@ -3,12 +3,12 @@ title: "Lire le rapport dette et crédit des ménages de la Fed de New York"
 description: "Guide de référence sur le Household Debt and Credit Report de la Réserve fédérale de New York : ce qu'il mesure et comment (le Consumer Credit Panel, échantillon Equifax de 5 %), la composition de la dette des ménages américains, les trois lectures de l'impayé (stock, flux, sévérité), le taux de transition vers le défaut comme signal avancé, le piège de l'agrégat qui masque une économie en K, le cas des prêts étudiants après la fin du gel, et les pièges de lecture. Avec le rapport du premier trimestre 2026 comme cas d'école."
 summary: "Le Household Debt and Credit Report est la radiographie trimestrielle de l'endettement des ménages américains, publiée par la Fed de New York à partir d'un échantillon anonymisé de dossiers Equifax. Il donne la composition de la dette (hypothécaire, auto, carte, étudiant) et surtout les taux de transition vers l'impayé, signal plus précoce que le niveau agrégé. Le lire suppose de distinguer le stock, le flux et la sévérité, et de ne jamais s'arrêter à la moyenne, qui recouvre une distribution en K. Le rapport du premier trimestre 2026 sert d'illustration."
 pubDate: 2026-07-27T15:52:00+02:00
-updatedDate: 2026-07-27T15:52:00+02:00
+updatedDate: 2026-12-31T13:58:00+01:00
 tags: ["macro", "consommation", "crédit"]
 category: macro
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
+import GuideBars from '../../components/infographic/GuideBars.astro';
 
 *Le consommateur américain porte les deux tiers de la première économie mondiale, et sa santé se lit d'abord dans un document trimestriel : le Household Debt and Credit Report de la Réserve fédérale de New York. On y trouve combien les ménages doivent, sur quoi, et surtout combien d'entre eux commencent à ne plus payer. Le piège est de s'arrêter au chiffre agrégé, celui qui fait les titres, alors que toute l'information utile se cache dans la ventilation et dans les flux. Ce guide prend le rapport de bout en bout, de sa méthode à ses pièges, et se sert du premier trimestre 2026 comme cas d'école.*
 
@@ -20,22 +20,22 @@ La donnée est arrêtée à la fin du trimestre et publiée environ six semaines
 
 ## La composition de la dette
 
-Première règle de lecture : la dette des ménages américains est massivement immobilière. Sur les 18 790 milliards de dollars d'encours à fin mars 2026, le [prêt hypothécaire pèse à lui seul 13 190 milliards](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), soit environ 70 % du total. Le reste se répartit entre l'auto, l'étudiant, la carte et les marges hypothécaires.
+Première règle de lecture : la dette des ménages américains est massivement immobilière. Sur les 18 794 milliards de dollars d’encours à fin mars 2026, les [prêts hypothécaires pèsent à eux seuls 13 191 milliards](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), soit environ 70 % du total. Le reste se répartit entre l'auto, l'étudiant, la carte et les marges hypothécaires.
 
-<InfographicBars
-  title="La dette des ménages américains par catégorie (T1 2026)"
-  subtitle="Encours à fin mars 2026, en milliards de dollars."
-  max={13190}
+<GuideBars
+  title="La dette des ménages américains"
+  subtitle="Fin mars 2026 · Encours en milliards de dollars"
+  max={13191}
   items={[
-    { label: "Prêt hypothécaire", value: 13190, valueLabel: "13 190", tone: "signal" },
-    { label: "Prêt auto", value: 1690, valueLabel: "1 690", tone: "amber" },
-    { label: "Prêt étudiant", value: 1660, valueLabel: "1 660", tone: "blue" },
-    { label: "Carte de crédit", value: 1250, valueLabel: "1 250", tone: "accent" },
-    { label: "HELOC et autres crédits", value: 1000, valueLabel: "≈ 1 000", tone: "muted" },
+    { label: "Prêts hypothécaires", value: 13191, valueLabel: "13 191", tone: "signal" },
+    { label: "Crédit automobile", value: 1685, valueLabel: "1 685", tone: "amber" },
+    { label: "Prêts étudiants", value: 1658, valueLabel: "1 658", tone: "blue" },
+    { label: "Cartes de crédit", value: 1252, valueLabel: "1 252", tone: "accent" },
+    { label: "Lignes hypothécaires et autres crédits", value: 1008, valueLabel: "1 008", tone: "muted" },
   ]}
-  note="Le prêt hypothécaire représente environ 70 % de la dette totale : l'agrégat bouge d'abord au rythme du logement."
-  source="Source : Federal Reserve Bank of New York, Household Debt and Credit Report, T1 2026."
-  caption="Sur 18 790 milliards de dollars, l'immobilier domine. Conséquence de lecture : une variation de la dette totale reflète surtout le crédit hypothécaire, et masque les mouvements bien plus vifs des petits compartiments, carte et auto en tête. Source : Fed de New York."
+  note="Les prêts hypothécaires représentent 70,2 % des 18 794 milliards de dollars de dette. La dernière ligne réunit 446 milliards de lignes hypothécaires et 562 milliards d’autres crédits."
+  source="Fed de New York, T1 2026"
+  href="https://www.newyorkfed.org/newsevents/news/research/2026/20260512"
 />
 
 Cette structure a une conséquence directe : quand un titre annonce que la dette des ménages bat un record, il parle surtout d'immobilier et de démographie. Le vrai signal de stress ne vient jamais du niveau agrégé, il vient des compartiments à rotation rapide et des impayés.
@@ -54,19 +54,19 @@ Le troisième est la **sévérité**. Le rapport isole la délinquance sévère,
 
 Voici l'erreur de lecture la plus commune. Le taux d'impayé agrégé, à 3,36 % pour le retard sérieux, paraît bénin, et le ratio dette rapportée au revenu disponible, tombé à [79,9 %, son plus bas depuis 2003](https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/) hors épisodes de relance pandémique, semble confirmer une santé de fer. Mais l'agrégat additionne des produits qui n'ont rien à voir entre eux, et il recouvre une [économie en K](/glossaire/economie-en-k/) où l'immobilier reste immaculé pendant que d'autres compartiments s'enflamment.
 
-<InfographicBars
-  title="Le même trimestre, deux mondes (T1 2026)"
-  subtitle="Part des encours en retard sérieux de 90 jours et plus, en pourcentage."
+<GuideBars
+  title="Les retards de paiement de 90 jours et plus"
+  subtitle="Fin mars 2026 · Part des encours de chaque catégorie"
   max={11}
   items={[
-    { label: "Prêt étudiant", value: 10.3, valueLabel: "10,3 %", tone: "accent" },
-    { label: "Ensemble de la dette", value: 3.36, valueLabel: "3,36 %", tone: "signal" },
-    { label: "Prêt hypothécaire", value: 1.09, valueLabel: "1,09 %", tone: "muted" },
-    { label: "Marge hypothécaire (HELOC)", value: 0.95, valueLabel: "0,95 %", tone: "muted" },
+    { label: "Prêts étudiants", value: 10.3, valueLabel: "10,3 %", tone: "accent" },
+    { label: "Ensemble des crédits", value: 3.36, valueLabel: "3,36 %", tone: "signal" },
+    { label: "Prêts hypothécaires", value: 1.09, valueLabel: "1,09 %", tone: "muted" },
+    { label: "Lignes hypothécaires (HELOC)", value: 0.95, valueLabel: "0,95 %", tone: "muted" },
   ]}
-  note="L'immobilier autour de 1 %, l'étudiant à plus de 10 % : la moyenne à 3,36 % ne décrit aucun des deux."
-  source="Source : Fed de New York, T1 2026 ; calculs Wolf Street sur données HHDC."
-  caption="La moyenne agrégée est un mélange trompeur. Le crédit hypothécaire et les marges HELOC restent sous 1,1 % d'impayé sérieux, tandis que le prêt étudiant dépasse 10 %. Les cartes et le crédit auto se situent entre les deux, l'auto subprime au sommet du stress, comme le détaille notre analyse de la fissure du consommateur américain. Source : Fed de New York."
+  note="Sur 100 dollars de prêts étudiants, 10,30 dollars sont en retard sérieux, contre 1,09 dollar sur 100 pour les prêts hypothécaires."
+  source="Wolf Street, données de la Fed de New York"
+  href="https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/"
 />
 
 La règle est donc de toujours descendre d'un cran : par produit, puis par tranche de score de crédit, puis par âge. Le rapport le permet, et c'est là que la distribution en K devient visible. Le haut de la distribution, propriétaire et bien noté, tire la moyenne vers le calme ; le bas, jeune et endetté en revolving, décroche sans que l'agrégat ne bronche. Notre article sur [le consommateur moyen qui n'existe pas](/posts/fissure-consommateur-americain-economie-en-k/) déroule cette fracture sous l'agrégat rassurant.
@@ -85,7 +85,7 @@ Le premier est de se méfier du record nominal. La dette des ménages croît pre
 
 ## Premier trimestre 2026 : le calme trompeur
 
-Le rapport de mai 2026 est un cas d'école de dissonance entre l'agrégat et la queue. Vue d'ensemble, la dette totale progresse à peine, de 0,1 % sur le trimestre, à [18 790 milliards de dollars](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), soit 3,2 % de plus sur un an ; le solde des cartes recule de 25 milliards, celui de l'auto gagne 18 milliards ; le ratio dette sur revenu tombe à un plus bas de deux décennies ; le taux d'impayé agrégé est stable. Rien, à ce niveau, qui inquiète.
+Le rapport de mai 2026 est un cas d'école de dissonance entre l'agrégat et la queue. Vue d'ensemble, la dette totale progresse à peine, de 0,1 % sur le trimestre, à [18 794 milliards de dollars](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), soit 3,2 % de plus sur un an ; le solde des cartes recule de 25 milliards, celui de l'auto gagne 18 milliards ; le ratio dette sur revenu tombe à un plus bas de deux décennies ; le taux d'impayé agrégé est stable. Rien, à ce niveau, qui inquiète.
 
 Sous la surface, le tableau se nuance. Les saisies immobilières touchent 59 160 consommateurs et les faillites 124 020, en légère hausse ; les mises en recouvrement remontent à 5 % des consommateurs ; le prêt étudiant reste à 10,3 % d'impayé sérieux, et le crédit auto subprime, hors périmètre du seul HHDC, campe à des niveaux d'impayé inédits depuis les années 1990. L'agrégat dit le calme, la distribution dit la fracture. Le rapport, correctement lu, dit les deux à la fois, et c'est précisément sa valeur.
 
@@ -97,7 +97,7 @@ Pour tirer le bon signal du rapport, quelques gestes suffisent. Regarder d'abord
 
 ### Sources
 
-- [Federal Reserve Bank of New York, « Household Debt Balances Rise Slightly as Delinquency Transition Rates Hold Steady », 12 mai 2026 (dette totale 18 790 Md$, composition par catégorie)](https://www.newyorkfed.org/newsevents/news/research/2026/20260512)
+- [Federal Reserve Bank of New York, « Household Debt Balances Rise Slightly as Delinquency Transition Rates Hold Steady », 12 mai 2026 (dette totale 18 794 Md$, composition par catégorie)](https://www.newyorkfed.org/newsevents/news/research/2026/20260512)
 - [Federal Reserve Bank of New York, « Household Debt and Credit, Background » (méthodologie du Consumer Credit Panel, échantillon Equifax 5 %, panel depuis 1999)](https://www.newyorkfed.org/microeconomics/hhdc/background.html)
 - [Wolf Street, « Household Debts, Debt-to-Income Ratio, Serious Delinquencies, Foreclosures, Collections & Bankruptcies in Q1 2026 » (impayé 90 jours par catégorie, dette sur revenu 79,9 %, saisies et faillites)](https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/)
 - [Center for Microeconomic Data, Fed de New York, T1 2026 (taux de transition du prêt étudiant, 16,2 % à 10,9 % en somme mobile sur quatre trimestres)](https://goldrushcam.com/sierrasuntimes/index.php/news/local-news/78061-federal-reserve-bank-of-new-york-s-center-for-microeconomic-data-2026-quarter-one-report-on-household-debt-and-credit-finds-household-debt-balances-rise-slightly-as-delinquency-transition-rates-hold-steady)

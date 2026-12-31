@@ -3,14 +3,13 @@ title: "How the digital euro would work"
 description: "Explore the proposed digital euro, including who would distribute it, how much users could hold and how privacy would work online and offline. Follow the 2026 timetable."
 summary: "Who could hold digital euros, how much could they hold and who would see their payments? The proposed digital euro illustrates how central banks weigh privacy, financial stability and control over payments. The same questions apply to any central bank digital currency (CBDC), from the choice of accounts or tokens to interest payments and legal tender status."
 pubDate: 2026-07-27T20:13:00+02:00
-updatedDate: 2026-07-27T20:13:00+02:00
+updatedDate: 2026-12-31T13:58:00+01:00
 sourceGuide: "lire-une-cbdc-euro-numerique-parametre-par-parametre"
-sourceUpdatedDate: 2026-07-27T20:13:00+02:00
+sourceUpdatedDate: 2026-12-31T13:58:00+01:00
 tags: ["crypto", "central banks", "payments"]
 category: crypto
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
 *How much digital money could you hold at the central bank? Would it pay interest? Who would handle the payments, and how much could the central bank see or control? Behind each design choice for a central bank digital currency (CBDC) lies a political decision about payment sovereignty, the stability of banks or individual privacy. The digital euro gives us a practical way to explore those trade-offs.*
 
@@ -28,21 +27,21 @@ Would the central bank serve the public directly or rely on intermediaries? In a
 
 ## Why limit the amount people can hold?
 
-The holding limit caps the amount an individual can keep in digital euros. The ECB envisages it [between €500 and €3,000](https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.deprp202510.en.html), a deliberately low level compared with the British and Canadian projects, precisely to prevent a massive flight of deposits into central bank money. It comes with a waterfall mechanism, which sweeps any excess to the linked bank account, a reverse waterfall that reloads the wallet on the fly, plus a ban on holdings for companies. We detail the stakes of this lock in our analysis of [the digital euro and its cap](/en/analysis/three-thousand-euros-no-more/); the international comparison shows how low the euro-area bound is.
+A holding limit caps the balance an individual can keep in a digital wallet. The ECB [tested limits of €500 to €3,000](https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.deprp202510.en.html) to assess the risk of large withdrawals from bank deposits. A waterfall mechanism would sweep excess funds into a linked bank account. A reverse waterfall would draw on that account to cover any shortfall at checkout. Our analysis of [the digital euro holding limit](/en/analysis/three-thousand-euros-no-more/) explains how this would work.
 
-<InfographicBars
-  title="The holding limit, a revealing choice"
-  subtitle="Limit considered per central bank digital currency, in euros."
-  max={20000}
-  items={[
-    { label: "Euro area (top of range)", value: 3000, valueLabel: "€3,000", tone: "signal" },
-    { label: "Canada (25,000 CAD)", value: 17000, valueLabel: "≈ €17,000", tone: "blue" },
-    { label: "United Kingdom (range)", value: 20000, valueLabel: "£10,000 to 20,000", tone: "amber" },
-  ]}
-  note="The lower the cap, the more the issuer favours bank stability over use."
-  source="Sources: ECB, Bank of England, Bank of Canada. Indicative conversions."
-  caption="The cap is the parameter that betrays the priority: the euro area sets it three to five times lower than its peers, a sign that it fears bank disintermediation above all. Reading a CBDC begins with reading this number. Sources: central banks cited."
-/>
+<figure class="guide-figure">
+  <div class="gf-title">Holding limits studied by central banks</div>
+  <div class="gf-unit">Amounts per person, in each project’s own currency</div>
+  <table class="gf-currency">
+    <thead><tr><th scope="col">Study</th><th scope="col">Amount tested</th></tr></thead>
+    <tbody>
+    <tr><th scope="row"><a href="https://www.ecb.europa.eu/euro/digital_euro/progress/html/ecb.deprp202510.en.html">Euro area</a><small>ECB analysis, 2025</small></th><td>€500 to €3,000</td></tr>
+    <tr><th scope="row"><a href="https://www.bankofengland.co.uk/speech/2023/february/jon-cunliffe-speech-at-uk-finance-update-on-central-bank-digital-currency">United Kingdom</a><small>Consultation, 2023</small></th><td>£10,000 to £20,000</td></tr>
+    <tr><th scope="row"><a href="https://www.bankofcanada.ca/wp-content/uploads/2024/02/swp2024-4.pdf#page=32">Canada</a><small>Research model, 2024</small></th><td>C$25,000<small>Upper scenario</small></td></tr>
+    </tbody>
+  </table>
+  <figcaption>A lower cap limits how much a depositor can move into a digital wallet at one time. These figures describe scenarios under study.</figcaption>
+</figure>
 
 ## The case for paying interest
 

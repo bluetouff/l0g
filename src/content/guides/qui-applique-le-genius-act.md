@@ -2,7 +2,7 @@
 title: "GENIUS Act : qui applique quoi ? L'architecture d'application des stablecoins"
 description: "Identifier le régulateur d’un émetteur de stablecoins, appliquer le seuil de 10 milliards de dollars et distinguer les règles finales des consultations."
 pubDate: 2026-07-01T09:00:00+02:00
-updatedDate: 2026-12-31T13:24:00+01:00
+updatedDate: 2026-12-31T13:58:00+01:00
 tags: ["crypto", "stablecoins", "régulation", "sanctions", "macro"]
 summary: "Le statut de l’émetteur détermine son régulateur. Pour un émetteur agréé par un État, le montant en circulation, une éventuelle dérogation et le choix de poursuivre les émissions déterminent la suite."
 category: crypto
@@ -21,15 +21,23 @@ Le régulateur fédéral des banques nationales, l’Office of the Comptroller o
 
 ## Le régulateur selon le statut de l’émetteur
 
-| Émetteur ou structure | Autorité compétente |
-| --- | --- |
-| Émetteur non bancaire qualifié au niveau fédéral | OCC |
-| Filiale de banque nationale | OCC |
-| Filiale de banque d’État membre de la Fed | Réserve fédérale |
-| Filiale de banque d’État non membre de la Fed | FDIC |
-| Organisme de services d’une coopérative de crédit (CUSO) | NCUA |
-| Émetteur qualifié par un État dans le régime local | Régulateur de l’État |
-| Émetteur étranger soumis à enregistrement | OCC |
+<figure class="guide-figure">
+  <div class="gf-title">Autorité compétente par type d’émetteur</div>
+  <div class="gf-unit">États-Unis · Stablecoins de paiement</div>
+  <table class="gf-pair">
+    <thead><tr><th scope="col">Émetteur ou structure</th><th scope="col">Autorité compétente</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Émetteur non bancaire qualifié au niveau fédéral</th><td>OCC</td></tr>
+    <tr><th scope="row">Filiale de banque nationale</th><td>OCC</td></tr>
+    <tr><th scope="row">Filiale de banque d’État membre de la Fed</th><td>Réserve fédérale</td></tr>
+    <tr><th scope="row">Filiale de banque d’État non membre de la Fed</th><td>FDIC</td></tr>
+    <tr><th scope="row">Organisme de services d’une coopérative de crédit (CUSO)</th><td>NCUA</td></tr>
+    <tr><th scope="row">Émetteur qualifié par un État dans le régime local</th><td>Régulateur de l’État</td></tr>
+    <tr><th scope="row">Émetteur étranger soumis à enregistrement</th><td>OCC</td></tr>
+    </tbody>
+  </table>
+  <figcaption>Pour une filiale bancaire, partez de l’agrément de sa maison mère. Le régime local dépend du seuil de 10 milliards de dollars et des dérogations. <a href="https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm">GENIUS Act, sections 2 et 4</a></figcaption>
+</figure>
 
 ## Trois portes d'entrée pour émettre
 
@@ -68,19 +76,25 @@ La consultation sur le [projet de FinCEN et de l’OFAC du 10 avril 2026](https:
 
 La [section 13](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) donnait en principe un an après la promulgation du 18 juillet 2025 pour prendre les règles d’application. La section 20 retient pour l’entrée en vigueur générale la première de deux dates, 18 mois après la promulgation ou 120 jours après l’adoption des règles finales visées par ce texte. Le [21 octobre 2026, l’OCC](https://www.occ.treas.gov/news-issuances/news-releases/2026/nr-occ-2026-92.html) a annoncé sa règle finale et confirmé le **18 janvier 2027** pour son entrée en vigueur et celle de la loi. La [FDIC](https://www.govinfo.gov/content/pkg/FR-2026-12-14/html/2026-25361.htm) a publié sa règle finale le 14 décembre.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 160" role="img" aria-label="Deux consultations, deux échéances, 2026. Blanchiment et sanctions, 10 avr. - 9 juin. Identification des clients, 22 juin - 21 août." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-  <text x="15" y="23" font-size="13" font-weight="550" fill="currentColor">Deux consultations, deux échéances</text>
-  <g fill="currentColor" font-size="11">
-    <text x="15" y="49">Blanchiment et sanctions</text><text x="345" y="107" text-anchor="end">Identification des clients</text>
-    <text x="15" y="83">10 avr.</text><text x="166" y="83" text-anchor="end">9 juin</text>
-    <text x="194" y="141">22 juin</text><text x="345" y="141" text-anchor="end">21 août</text>
-  </g>
-  <path d="M164 62H180V120H196" fill="none" stroke="currentColor" stroke-dasharray="2 3" opacity=".58"/>
-  <path d="M20 62H164 M196 120H340" stroke="var(--color-signal)" stroke-width="3"/>
-  <g fill="var(--color-signal)"><circle cx="20" cy="62" r="4"/><circle cx="164" cy="62" r="4"/><circle cx="196" cy="120" r="4"/><circle cx="340" cy="120" r="4"/></g>
-</svg>
-<figcaption>En 2026, la consultation sur l’identification des clients a débuté treize jours après la clôture de la précédente. Source des dates, avis du Federal Register des 10 avril et 22 juin.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Deux consultations, deux échéances</div>
+  <div class="gf-unit">Federal Register · Dates d’ouverture et de clôture en 2026</div>
+  <div>Blanchiment et sanctions</div>
+  <div class="gf-dates"><span>10 avril</span><span>9 juin</span></div>
+  <svg viewBox="0 0 540 48" role="img" aria-label="Deux périodes de 60 jours séparées de 13 jours" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+    <line x1="244" x2="296" y1="9" y2="39" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <g fill="var(--color-signal)">
+      <rect x="4" y="6" width="240" height="6"/>
+      <circle cx="5" cy="9" r="5"/><circle cx="244" cy="9" r="5"/>
+    </g>
+    <g fill="var(--color-topic-blue)">
+      <rect x="296" y="36" width="240" height="6"/>
+      <circle cx="296" cy="39" r="5"/><circle cx="535" cy="39" r="5"/>
+    </g>
+  </svg>
+  <div class="gf-dates"><span>22 juin</span><span>21 août</span></div>
+  <div class="gf-end">Identification des clients</div>
+  <figcaption>La consultation sur <a href="https://www.govinfo.gov/content/pkg/FR-2026-06-22/html/2026-12460.htm">l’identification des clients</a> a débuté treize jours après la clôture de celle sur <a href="https://www.govinfo.gov/content/pkg/FR-2026-04-10/html/2026-06963.htm">le blanchiment et les sanctions</a>.</figcaption>
 </figure>
 
 ## Méthode de lecture de l’architecture

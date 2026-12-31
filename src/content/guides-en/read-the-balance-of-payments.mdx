@@ -3,14 +3,14 @@ title: "How to Read the Balance of Payments and the Current Account"
 description: "A reference guide to the balance of payments: the three accounts (current, capital, financial), the iron accounting identity that a current account deficit must be financed by capital inflows, the link with savings and investment, the net international investment position and America's eroding exorbitant privilege, and the reading pitfalls. With the US external accounts of 2026 as the worked example."
 summary: "The balance of payments is the accounting of a country's exchanges with the rest of the world. Its iron identity links the current account, the capital account and the financial account: a current account deficit, like America's, is necessarily financed by capital inflows, because a country that spends more than it produces borrows from the world. Reading it means separating trade flows from capital flows, and tracking the net international investment position. The US accounts of 2026 serve as illustration."
 pubDate: 2026-07-28T10:25:00+02:00
-updatedDate: 2026-07-28T10:25:00+02:00
+updatedDate: 2026-12-31T13:58:00+01:00
 sourceGuide: "lire-la-balance-des-paiements"
-sourceUpdatedDate: 2026-07-28T10:25:00+02:00
+sourceUpdatedDate: 2026-12-31T13:58:00+01:00
 tags: ["macro", "dollar", "debt"]
 category: macro
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
+import GuideBars from '../../components/infographic/GuideBars.astro';
 
 *When a country runs a current account deficit, how does it finance the gap? Follow the money through the balance of payments. One part of the accounts records trade in goods and services, income and transfers. Another tracks cross-border changes in assets and liabilities. Using the US accounts for 2026, this guide explains how the flows fit together and where to look for the sources of financing.*
 
@@ -18,29 +18,29 @@ import InfographicBars from '../../components/infographic/InfographicBars.astro'
 
 The current account records trade in goods and services, income from work and investments, and transfers. The much smaller capital account covers certain transfers of wealth. The financial account tracks cross-border investment, including purchases and sales of bonds, equities and real estate, as well as direct investment.
 
-The key is that these three accounts sum to zero, up to measurement error. It is not an economic law, it is an accounting identity: every unit spent abroad must be financed by something. Understanding the balance of payments means first internalising that balancing constraint.
+The [Bureau of Economic Analysis](https://www.bea.gov/news/us-international-transactions-and-investment-position-release-additional-information) records net financial transactions as net acquisitions of financial assets less net incurrence of liabilities, including financial derivatives.
 
 ## The iron identity
 
-From that identity flows the most counterintuitive truth of the subject. A current account deficit is not a hole opening into a void: it is necessarily offset by a financial account surplus, that is, by net capital inflows. A country that imports more than it exports borrows the difference from the rest of the world, by selling it assets. Current account deficit and capital import are the same reality seen from both sides.
+In principle, the current and capital account balances add up to the financial account balance. In the published figures, a statistical discrepancy reconciles the two measures. A negative financial balance indicates net borrowing from the rest of the world.
 
 That mechanism has a second face, on the savings side. The current account balance equals, by identity, the gap between national saving and national investment. A country that invests more than it saves must fill the gap with foreign saving, which shows up as a current account deficit. The United States is the canonical example: they consume and invest more than they produce and save, and the world lends them the difference by buying their Treasuries, a flow we track in our piece on [the marginal buyer of US debt](/en/analysis/who-buys-the-bill-deluge-us-treasury-marginal-buyer/).
 
 ## The US case
 
-The 2026 figures give the identity flesh. The US current account deficit [widened to $226.8 billion in the first quarter of 2026, or 2.9% of gross domestic product, from 2.8% the previous quarter](https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-1st-quarter-2026-and-annual-update). In mirror, the financial account recorded about $209 billion of net inflows, the exact reflection of that deficit: the world lent the United States roughly what they overspent.
+For the first quarter of 2026, the [BEA estimated a US current account deficit of $226.8 billion](https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-1st-quarter-2026-and-annual-update), or 2.9% of GDP. It reported net financial transactions of −$209.0 billion. The chart compares the absolute size of those two flows.
 
-<InfographicBars
-  title="The identity in mirror (Q1 2026)"
-  subtitle="US external accounts, in billions of dollars."
+<GuideBars
+  title="Financing the US current account deficit"
+  subtitle="Q1 2026 · USD billions, absolute values"
   max={230}
   items={[
-    { label: "Current account deficit", value: 227, valueLabel: "$227bn", tone: "accent" },
-    { label: "Net capital inflows (financial account)", value: 209, valueLabel: "$209bn", tone: "signal" },
+    { label: "Current account deficit", value: 226.8, valueLabel: "226.8", tone: "accent" },
+    { label: "Net borrowing from abroad", value: 209, valueLabel: "209.0", tone: "signal" },
   ]}
-  note="The two nearly match: the deficit is financed by borrowing from the world. The gap is measurement error."
-  source="Source: Bureau of Economic Analysis, international transactions, Q1 2026."
-  caption="The current account deficit and the capital inflows are two sides of the same coin. The United States spends about $227 billion more than it produces over the quarter, and the rest of the world lends roughly as much by buying its assets. Source: BEA."
+  note="The $17.8 billion difference reflects both the capital account and the statistical discrepancy."
+  source="BEA, June 2026 release"
+  href="https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-1st-quarter-2026-and-annual-update"
 />
 
 ## The external position and the exorbitant privilege

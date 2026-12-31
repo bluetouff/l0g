@@ -4,14 +4,14 @@ seoTitle: "How to read the NY Fed household debt report | l0g"
 description: "A reference guide to the New York Fed's Household Debt and Credit Report: what it measures and how (the Consumer Credit Panel, a 5% Equifax sample), the composition of US household debt, the three lenses on delinquency (stock, flow, severity), the transition rate as a leading signal, the trap of the aggregate that hides a K-shaped economy, the student-loan case after the forbearance reset, and the reading pitfalls. With the first quarter of 2026 as a worked example."
 summary: "The Household Debt and Credit Report is the quarterly X-ray of US household borrowing, published by the New York Fed from an anonymised sample of Equifax records. It gives the composition of debt (mortgage, auto, card, student) and, above all, the transition rates into delinquency, a signal earlier than the aggregate level. Reading it means separating stock, flow and severity, and never stopping at the average, which hides a K-shaped distribution. The first quarter of 2026 serves as illustration."
 pubDate: 2026-07-27T15:52:00+02:00
-updatedDate: 2026-07-27T15:52:00+02:00
+updatedDate: 2026-12-31T13:58:00+01:00
 sourceGuide: "lire-le-rapport-dette-et-credit-des-menages"
-sourceUpdatedDate: 2026-07-27T15:52:00+02:00
+sourceUpdatedDate: 2026-12-31T13:58:00+01:00
 tags: ["macro", "consumer", "credit"]
 category: macro
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
+import GuideBars from '../../components/infographic/GuideBars.astro';
 
 *Consumer spending accounts for two thirds of the world’s largest economy. How much of that spending can American households sustain? The New York Fed’s quarterly Household Debt and Credit Report gives us a way to check. It shows how much households owe, which types of loans they hold and how many borrowers are starting to fall behind. Using the first quarter of 2026 as an example, this guide shows where to look for early signs of strain.*
 
@@ -23,22 +23,22 @@ The data is cut off at quarter-end and published about six weeks later: the firs
 
 ## The composition of debt
 
-Mortgages account for the bulk of US household debt. Of the $18.79 trillion outstanding at the end of March 2026, [mortgages accounted for $13.19 trillion](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), about 70% of the total. The rest includes car loans, student debt, credit card balances and home equity lines of credit.
+Mortgages account for the bulk of US household debt. Of the $18.794 trillion outstanding at the end of March 2026, [mortgages accounted for $13.191 trillion](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), about 70% of the total. The rest includes car loans, student debt, credit card balances and home equity lines of credit.
 
-<InfographicBars
-  title="US household debt by category (Q1 2026)"
-  subtitle="Balances at end of March 2026, in billions of dollars."
-  max={13190}
+<GuideBars
+  title="US household debt by loan type"
+  subtitle="End of March 2026 · Outstanding balances in USD billions"
+  max={13191}
   items={[
-    { label: "Mortgage", value: 13190, valueLabel: "13,190", tone: "signal" },
-    { label: "Auto loan", value: 1690, valueLabel: "1,690", tone: "amber" },
-    { label: "Student loan", value: 1660, valueLabel: "1,660", tone: "blue" },
-    { label: "Credit card", value: 1250, valueLabel: "1,250", tone: "accent" },
-    { label: "HELOC and other", value: 1000, valueLabel: "≈ 1,000", tone: "muted" },
+    { label: "Mortgages", value: 13191, valueLabel: "13,191", tone: "signal" },
+    { label: "Auto loans", value: 1685, valueLabel: "1,685", tone: "amber" },
+    { label: "Student loans", value: 1658, valueLabel: "1,658", tone: "blue" },
+    { label: "Credit cards", value: 1252, valueLabel: "1,252", tone: "accent" },
+    { label: "Home equity lines and other loans", value: 1008, valueLabel: "1,008", tone: "muted" },
   ]}
-  note="The mortgage is about 70% of total debt: the aggregate moves first to the rhythm of housing."
-  source="Source: Federal Reserve Bank of New York, Household Debt and Credit Report, Q1 2026."
-  caption="Of $18.79 trillion, housing dominates. Reading consequence: a change in total debt reflects mostly the mortgage, and hides the far sharper moves of the small compartments, card and auto first. Source: New York Fed."
+  note="Mortgages account for 70.2% of the $18,794 billion total. The last row combines $446 billion in home equity lines and $562 billion in other loans."
+  source="New York Fed, Q1 2026"
+  href="https://www.newyorkfed.org/newsevents/news/research/2026/20260512"
 />
 
 That structure has a direct consequence: when a headline says household debt hits a record, it is mostly talking about housing and demographics. The real stress signal never comes from the aggregate level, it comes from the fast-turning compartments and from delinquencies.
@@ -57,19 +57,19 @@ The third is **severity**. The report isolates serious delinquency, defined as h
 
 Here is the most common reading error. The aggregate delinquency rate, at 3.36% for serious arrears, looks benign, and the debt-to-disposable-income ratio, down to [79.9%, its lowest since 2003](https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/) outside pandemic-stimulus episodes, seems to confirm iron health. But the aggregate adds together products that have nothing to do with each other, and it hides a K-shaped economy where housing stays immaculate while other compartments catch fire.
 
-<InfographicBars
-  title="The same quarter, two worlds (Q1 2026)"
-  subtitle="Share of balances seriously delinquent, 90 days or more, in percent."
+<GuideBars
+  title="Balances at least 90 days past due"
+  subtitle="End of March 2026 · Share of balances in each category"
   max={11}
   items={[
-    { label: "Student loan", value: 10.3, valueLabel: "10.3%", tone: "accent" },
-    { label: "All debt", value: 3.36, valueLabel: "3.36%", tone: "signal" },
-    { label: "Mortgage", value: 1.09, valueLabel: "1.09%", tone: "muted" },
-    { label: "Home equity line (HELOC)", value: 0.95, valueLabel: "0.95%", tone: "muted" },
+    { label: "Student loans", value: 10.3, valueLabel: "10.3%", tone: "accent" },
+    { label: "All loans", value: 3.36, valueLabel: "3.36%", tone: "signal" },
+    { label: "Mortgages", value: 1.09, valueLabel: "1.09%", tone: "muted" },
+    { label: "Home equity lines (HELOCs)", value: 0.95, valueLabel: "0.95%", tone: "muted" },
   ]}
-  note="Housing around 1%, student above 10%: the 3.36% average describes neither."
-  source="Source: New York Fed, Q1 2026; Wolf Street calculations on HHDC data."
-  caption="The aggregate average is a misleading blend. Mortgages and HELOCs stay below 1.1% serious delinquency, while student loans exceed 10%. Cards and auto sit in between, subprime auto at the top of the stress, as detailed in our analysis of the American consumer fracture. Source: New York Fed."
+  note="For every $100 in student loans, $10.30 was seriously delinquent, compared with $1.09 per $100 in mortgages."
+  source="Wolf Street, using New York Fed data"
+  href="https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/"
 />
 
 The rule is therefore always to go one level down: by product, then by credit-score tier, then by age. The report allows it, and that is where the K-shaped distribution becomes visible. The top of the distribution, homeowning and well-scored, pulls the average towards calm; the bottom, young and loaded with revolving debt, falls away without the aggregate flinching. Our piece on [the average consumer who does not exist](/en/analysis/the-average-consumer-does-not-exist/) unpacks that fracture beneath the reassuring aggregate.
@@ -88,7 +88,7 @@ The first is to distrust the nominal record. Household debt grows almost mechani
 
 ## First quarter 2026: the deceptive calm
 
-The May 2026 report is a textbook case of dissonance between the aggregate and the tail. On the surface, total debt barely rises, by 0.1% on the quarter, to [$18.79 trillion](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), some 3.2% more year on year; card balances fall by $25 billion, auto gains $18 billion; the debt-to-income ratio drops to a two-decade low; the aggregate delinquency rate is stable. Nothing, at that level, to worry about.
+The May 2026 report is a textbook case of dissonance between the aggregate and the tail. On the surface, total debt barely rises, by 0.1% on the quarter, to [$18.794 trillion](https://www.newyorkfed.org/newsevents/news/research/2026/20260512), some 3.2% more year on year; card balances fall by $25 billion, auto gains $18 billion; the debt-to-income ratio drops to a two-decade low; the aggregate delinquency rate is stable. Nothing, at that level, to worry about.
 
 Below the surface, the picture shades. Home foreclosures touch 59,160 consumers and bankruptcies 124,020, slightly higher; collections rise to 5% of consumers; student loans stay at 10.3% serious delinquency, and subprime auto credit, outside the HHDC's scope alone, sits at delinquency levels unseen since the 1990s. The aggregate says calm, the distribution says fracture. The report, read correctly, says both at once, and that is precisely its value.
 
@@ -100,7 +100,7 @@ To draw the right signal from the report, a few moves suffice. Look first at the
 
 ### Sources
 
-- [Federal Reserve Bank of New York, "Household Debt Balances Rise Slightly as Delinquency Transition Rates Hold Steady", 12 May 2026 (total debt $18.79tn, composition by category)](https://www.newyorkfed.org/newsevents/news/research/2026/20260512)
+- [Federal Reserve Bank of New York, "Household Debt Balances Rise Slightly as Delinquency Transition Rates Hold Steady", 12 May 2026 (total debt $18.794tn, composition by category)](https://www.newyorkfed.org/newsevents/news/research/2026/20260512)
 - [Federal Reserve Bank of New York, "Household Debt and Credit, Background" (Consumer Credit Panel methodology, 5% Equifax sample, panel since 1999)](https://www.newyorkfed.org/microeconomics/hhdc/background.html)
 - [Wolf Street, "Household Debts, Debt-to-Income Ratio, Serious Delinquencies, Foreclosures, Collections & Bankruptcies in Q1 2026" (90-day delinquency by category, debt-to-income 79.9%, foreclosures and bankruptcies)](https://wolfstreet.com/2026/05/12/household-debts-debt-to-income-ratio-serious-delinquencies-foreclosures-collections-bankruptcies-in-q1-2026/)
 - [Center for Microeconomic Data, New York Fed, Q1 2026 (student-loan transition rate, 16.2% to 10.9% as a four-quarter moving sum)](https://goldrushcam.com/sierrasuntimes/index.php/news/local-news/78061-federal-reserve-bank-of-new-york-s-center-for-microeconomic-data-2026-quarter-one-report-on-household-debt-and-credit-finds-household-debt-balances-rise-slightly-as-delinquency-transition-rates-hold-steady)

@@ -1,0 +1,64 @@
+---
+interface Props {
+  title: string;
+  subtitle: string;
+  max: number;
+  items: {
+    label: string;
+    value: number;
+    valueLabel: string;
+    tone?: 'signal' | 'amber' | 'accent' | 'blue' | 'muted';
+  }[];
+  note: string;
+  source: string;
+  href: string;
+}
+
+const { title, subtitle, items, max, note, source, href } = Astro.props;
+if (!Number.isFinite(max) || max <= 0 || !items.length ||
+    items.some(({ value }) => !Number.isFinite(value) || value < 0 || value > max)) {
+  throw new RangeError(`Invalid comparison scale for ${title}`);
+}
+if (new URL(href).protocol !== 'https:') throw new Error('Expected an HTTPS source');
+---
+<figure class="guide-figure">
+  <div class="gf-title">{title}</div>
+  <div class="gf-unit">{subtitle}</div>
+  <dl>
+    {items.map(({ label, value, valueLabel, tone = 'signal' }) => (
+      <div class="row">
+        <dt>{label}</dt>
+        <dd>
+          {valueLabel}
+          <span aria-hidden="true" class={tone} style={`width:${100 * value / max}%`}></span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+  <figcaption>{note} <a href={href}>{source}</a></figcaption>
+</figure>
+
+<style>
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: .75rem;
+    padding-bottom: .85rem;
+  }
+  .row + .row { margin-top: .8rem; }
+  .row::after, .row span {
+    position: absolute;
+    inset: auto auto 0 0;
+    height: .45rem;
+    border-radius: 2px;
+  }
+  .row::after { content: ''; width: 100%; background: var(--color-line); }
+  .row span { background: var(--color-signal); z-index: 1; }
+  .row .amber { background: var(--color-amber); }
+  .row .accent { background: var(--color-accent); }
+  .row .blue { background: var(--color-topic-blue); }
+  .row .muted { background: var(--color-nav-idle); }
+  dd { color: var(--color-bright); font-weight: 550; white-space: nowrap; }
+</style>
