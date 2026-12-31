@@ -200,6 +200,17 @@ function energyAggregate(overrides) {
   return snapshot;
 }
 
+test('a retained yen publication is never a new backtest point, including during rollout', async (t) => {
+  const aggregateValue = energyAggregate({});
+  Object.assign(aggregateValue.indices.find(item => item.key === 'yen'), {
+    sourceStatus: 'fallback', qualityStatus: 'degraded', fallbackUsed: true,
+    fallbackLayer: 'aggregator', fallbackReason: 'Actualisation BCE en attente.',
+  });
+  const { result, risk } = await runSnapshot(t, { aggregateValue, debt: institutionalDebt() });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(risk.indices.find(item => item.key === 'yen').backtestUsable, false);
+});
+
 test('official energy publication delays remain explicit without a technical fallback', async (t) => {
   for (const overrides of [
     { componentSources: { oil: ['eia'], energy: { brent: { status: 'official-delayed', date: '2026-09-09' } } } },

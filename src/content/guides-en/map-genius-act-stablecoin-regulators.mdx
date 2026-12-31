@@ -1,39 +1,47 @@
 ---
 title: "U.S. stablecoin oversight under the GENIUS Act"
-description: "A reference guide to GENIUS Act enforcement: which regulator supervises which kind of stablecoin issuer, how the federal and state entry points work, why a permitted issuer becomes a financial institution subject to sanctions law, and why the July 18, 2026 implementation deadline remains tight."
+description: "Identify the US supervisor for a stablecoin issuer, apply the $10 billion threshold and distinguish comment deadlines from final rules and effective dates."
 summary: "The GENIUS Act does not create one stablecoin regulator. It creates a supervisory map: the OCC, Federal Reserve, FDIC, NCUA, Treasury and state regulators divide the prudential regime, while FinCEN and OFAC impose anti-money laundering and sanctions obligations on all permitted payment stablecoin issuers."
 pubDate: 2026-07-01T09:00:00+02:00
-updatedDate: 2026-07-01T09:00:00+02:00
+updatedDate: 2026-12-31T13:58:00+01:00
 sourceGuide: "qui-applique-le-genius-act"
-sourceUpdatedDate: 2026-07-01T09:00:00+02:00
+sourceUpdatedDate: 2026-12-31T13:58:00+01:00
 tags: ["crypto", "stablecoins", "regulation", "sanctions", "macro"]
 category: crypto
 draft: false
 ---
 
-*The [GENIUS Act](/en/glossary/genius/) was signed on July 18, 2025. One year later, the question is no longer whether payment [stablecoins](/en/glossary/stablecoin/) will be regulated in the United States, but who regulates them and how. The law does not create a single authority. It divides supervision across several federal agencies and state regulators, depending on the issuer's legal form, and turns every permitted issuer into a financial institution subject to sanctions law.*
+*Two state-qualified issuers of payment [stablecoins](/en/glossary/stablecoin/) cross the $10 billion threshold under the [GENIUS Act](/en/glossary/genius/). One is a depository institution and the other a nonbank. Which regulator steps in if they keep issuing tokens?*
 
 This guide is the operational companion to [Stablecoins and the GENIUS Act](/en/guides/read-stablecoins-genius-act/). That guide explains how a stablecoin holds its peg and what a reserve must contain. This one maps the regulators, licensing routes and compliance obligations.
 
 ## One law, many regulators
 
-The natural assumption is that the GENIUS Act creates a single stablecoin regulator. It does not.
+[Sections 2 and 4 of the GENIUS Act](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) allocate responsibility by legal form. For a bank subsidiary, start with the parent’s supervisor. For a state-qualified issuer, check the state regime as well.
 
 Implementation is shared by the OCC, the Federal Reserve Board, the FDIC, the NCUA, the Treasury and state regulators. The key concept is the **primary federal payment stablecoin regulator**, assigned according to the issuer's legal structure.
 
-The OCC has the broadest perimeter. It supervises federally qualified non-bank issuers, national bank subsidiaries, uninsured national banks and trusts, federal branches of foreign banks, and registered foreign issuers. The other banking agencies generally supervise issuing subsidiaries of institutions they already regulate.
+The Office of the Comptroller of the Currency (OCC) supervises federally qualified nonbank issuers. Its [final rule](https://www.occ.treas.gov/news-issuances/news-releases/2026/nr-occ-2026-92.html) also covers foreign issuers under its jurisdiction.
 
 ## The map of supervision
 
-| Issuer type | Main supervisor |
-|---|---|
-| Federally qualified non-bank payment stablecoin issuer | OCC |
-| National bank or uninsured national trust subsidiary | OCC |
-| State member bank subsidiary | Federal Reserve |
-| State non-member bank or savings association subsidiary | FDIC |
-| Credit union service organisation | NCUA |
-| State-qualified issuer at or below $10 billion | State regulator |
-| Foreign payment stablecoin issuer | OCC registration |
+<figure class="guide-figure">
+  <div class="gf-title">Supervision by issuer type</div>
+  <div class="gf-unit">United States · Payment stablecoins</div>
+  <table class="gf-pair">
+    <thead><tr><th scope="col">Issuer type</th><th scope="col">Main supervisor</th></tr></thead>
+    <tbody>
+    <tr><th scope="row">Federally qualified non-bank payment stablecoin issuer</th><td>OCC</td></tr>
+    <tr><th scope="row">National bank or uninsured national trust subsidiary</th><td>OCC</td></tr>
+    <tr><th scope="row">State member bank subsidiary</th><td>Federal Reserve</td></tr>
+    <tr><th scope="row">State non-member bank or savings association subsidiary</th><td>FDIC</td></tr>
+    <tr><th scope="row">Credit union service organisation</th><td>NCUA</td></tr>
+    <tr><th scope="row">State-qualified issuer under the state regime</th><td>State regulator</td></tr>
+    <tr><th scope="row">Foreign payment stablecoin issuer</th><td>OCC registration</td></tr>
+    </tbody>
+  </table>
+  <figcaption>For a bank subsidiary, start with the parent’s charter. The state route depends on the $10 billion threshold and any waiver. <a href="https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm">GENIUS Act, sections 2 and 4</a></figcaption>
+</figure>
 
 On top of that prudential map, two Treasury arms apply across the whole sector: **FinCEN** for anti-money laundering and countering terrorist financing, and **OFAC** for sanctions.
 
@@ -43,48 +51,26 @@ To issue a payment stablecoin legally in the United States, an entity must be a 
 
 There are three main routes. The first is an insured depository institution subsidiary, supervised by the primary federal regulator of the parent institution. The second is a federally qualified non-bank issuer supervised by the OCC. The third is a state-qualified issuer supervised at state level, subject to federal constraints and size thresholds. Foreign issuers need registration to offer tokens into the U.S. market.
 
-The route matters. It decides who grants the licence, who examines the issuer, and which rulebook applies.
-
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="Three routes to US stablecoin issuance. Supervisory routes · guide dated 1 July 2026. The state route is subject to the statutory threshold and exceptions. The table above identifies each federal supervisor." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Three routes to US stablecoin issuance</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Supervisory routes · guide dated 1 July 2026</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="12" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Depository subsidiary</text>
-<path d="M149 76H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="149" cy="76" r="2" fill="var(--color-signal)"/>
-<text x="208" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Parent’s regulator</text>
-<text x="12" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Federal non-bank</text>
-<path d="M149 114H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="149" cy="114" r="2" fill="var(--color-signal)"/>
-<text x="208" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">OCC</text>
-<text x="12" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">State-qualified issuer</text>
-<path d="M149 152H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="149" cy="152" r="2" fill="var(--color-signal)"/>
-<text x="208" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">State regulator</text>
-</svg>
-<figcaption>The state route is subject to the statutory threshold and exceptions. The table above identifies each federal supervisor. Source · GENIUS Act, S. 1582.</figcaption>
-</figure>
+Under the [FDIC’s final rule](https://www.govinfo.gov/content/pkg/FR-2026-12-14/html/2026-25361.htm), the 120-day decision period for a subsidiary under its supervision runs from receipt of a substantially complete application. This clock applies to an individual application.
 
 ## Federal and state supervision
 
-The state route is real but capped. A state-qualified issuer can remain under a state regime while its stablecoin issuance stays at or below **$10 billion**. Above that threshold, the issuer must move into federal supervision unless the OCC grants an exception.
+[Section 4(d) of the GENIUS Act](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) applies when a state-qualified issuer’s consolidated outstanding issuance of the stablecoin **exceeds $10 billion**. Exactly $10 billion does not trigger the provision. At $10.1 billion, the relevant primary federal regulator may grant a waiver allowing state-only supervision. Without a waiver, the issuer has two options.
 
-There is another condition: the state regime must be found “substantially similar” to the federal framework. A Stablecoin Certification Review Committee must determine unanimously that the state framework meets or exceeds federal standards. Without that certification, the state path becomes much narrower.
+- Transition to the federal framework within **360 days** of crossing the threshold.
+- Stop issuing immediately and wait until outstanding issuance falls **below** $10 billion before resuming.
 
-This is designed to prevent state supervision from becoming a regulatory escape hatch.
+If a **state-chartered depository institution** transitions, its state regulator and its own primary federal payment stablecoin regulator administer the framework jointly. For **other state-qualified issuers**, the state regulator coordinates with the OCC.
+
+The [US Treasury](https://home.treasury.gov/news/press-releases/sb0721/) set out how to assess whether a state regime is substantially similar to the federal framework in its [final rule published on December 30, 2026](https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26548.pdf). Under Section 4(c), the Stablecoin Certification Review Committee approves the state’s certification if it unanimously finds that the regime meets or exceeds the federal requirements. That review concerns the regime as a whole. A threshold waiver applies to an individual issuer.
 
 ## Token holders remain outside deposit-insurance protection
 
-A subtle but important FDIC point breaks a common intuition. Dollars deposited at a bank as stablecoin reserves are not automatically insured for the final token holder. Deposit insurance protects the issuer's bank deposit as a corporate account; it does not transform a stablecoin into an insured bank deposit for the end user.
-
-Holding a stablecoin backed by bank deposits is therefore not the same as holding an insured deposit.
+The [FDIC’s final rule, section V.D](https://www.govinfo.gov/content/pkg/FR-2026-12-14/html/2026-25361.htm), distinguishes the issuer’s reserve deposits from the tokens held by customers. Any coverage on the issuer’s deposits is subject to the applicable limits and does not pass through to individual token holders.
 
 ## Stablecoin issuers become financial institutions
 
-This is the most consequential shift. The GENIUS Act requires permitted issuers to be treated as financial institutions under the Bank Secrecy Act. FinCEN and OFAC proposals translate that into two obligations.
-
-First, issuers need a bank-like AML/CFT programme. Second, they need an effective sanctions compliance programme. That is a major change for an instrument that often presented itself as technical infrastructure rather than regulated finance.
+The [GENIUS Act](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) treats permitted issuers as financial institutions under the Bank Secrecy Act. The [FinCEN and OFAC proposal](https://www.govinfo.gov/content/pkg/FR-2026-04-10/html/2026-06963.htm) sets out anti-money laundering, counter-terrorist financing and sanctions compliance programmes.
 
 Issuers must be able to freeze, seize or burn tokens under a lawful order. The law defines that order as a final action by a competent court or federal agency identifying the token or account with reasonable specificity. A stablecoin is therefore not simply code; it is a state-reachable payment instrument.
 
@@ -98,26 +84,29 @@ The trade-off is clear. Issuers get legal clarity and access to a dedicated regi
 
 ## The implementation calendar
 
-Most rules must be issued within one year of enactment, meaning by **July 18, 2026**. The law becomes fully effective no later than **January 18, 2027**, or earlier, 120 days after final rules are published by the primary federal regulators.
+Comments on the [April 10, 2026 FinCEN and OFAC proposal](https://www.govinfo.gov/content/pkg/FR-2026-04-10/html/2026-06963.htm) were due **June 9, 2026**. The [customer identification proposal](https://www.govinfo.gov/content/pkg/FR-2026-06-22/html/2026-12460.htm) appeared on **June 22** and accepted comments through **August 21, 2026**. Each Federal Register notice sets its own deadline.
 
-By mid-2026, the main agencies had published proposed rules and comment periods had largely closed. But timing remains uncertain. A later customer-identification proposal published on June 22, 2026 may not be finalised before 2027, and the statute does not contain an automatic fallback if an agency misses its rulemaking deadline.
+[Section 13](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm) generally allowed one year from enactment on July 18, 2025 for rulemaking. Under Section 20, the Act takes effect on the earlier of two dates, 18 months after enactment or 120 days after the primary federal regulators issue the implementing regulations specified there. On [October 21, 2026, the OCC](https://www.occ.treas.gov/news-issuances/news-releases/2026/nr-occ-2026-92.html) announced its final rule and confirmed **January 18, 2027** as the effective date for both its rule and the Act. The [FDIC](https://www.govinfo.gov/content/pkg/FR-2026-12-14/html/2026-25361.htm) published its final rule on December 14.
 
-The calendar should therefore be read as a likely path, not an ironclad promise.
-
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="Two paths to the effective date. Statutory timing as described on 1 July 2026. The guide distinguishes the 18 July 2026 rulemaking deadline from the date the law takes full effect." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Two paths to the effective date</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Statutory timing as described on 1 July 2026</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="12" y="77" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Final federal rules</text>
-<text x="12" y="143" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">18 January 2027</text>
-<path d="M113 73H155L210 105M113 139H155L210 105H236m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.4" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="122" y="66" text-anchor="start" font-size="10" font-weight="400" fill="var(--color-signal)">+120 days</text>
-<circle cx="210" cy="105" r="3" fill="var(--color-signal)"/>
-<text x="244" y="102" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Earlier of the</text>
-<text x="244" y="118" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">two dates</text>
-</svg>
-<figcaption>The guide distinguishes the 18 July 2026 rulemaking deadline from the date the law takes full effect. Source · GENIUS Act, S. 1582.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Two separate comment periods</div>
+  <div class="gf-unit">Federal Register · Opening and closing dates in 2026</div>
+  <div>Money laundering and sanctions</div>
+  <div class="gf-dates"><span>April 10</span><span>June 9</span></div>
+  <svg viewBox="0 0 540 48" role="img" aria-label="Two 60-day periods with a 13-day gap" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto">
+    <line x1="244" x2="296" y1="9" y2="39" stroke="currentColor" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <g fill="var(--color-signal)">
+      <rect x="4" y="6" width="240" height="6"/>
+      <circle cx="5" cy="9" r="5"/><circle cx="244" cy="9" r="5"/>
+    </g>
+    <g fill="var(--color-topic-blue)">
+      <rect x="296" y="36" width="240" height="6"/>
+      <circle cx="296" cy="39" r="5"/><circle cx="535" cy="39" r="5"/>
+    </g>
+  </svg>
+  <div class="gf-dates"><span>June 22</span><span>August 21</span></div>
+  <div class="gf-end">Customer identification</div>
+  <figcaption>The <a href="https://www.govinfo.gov/content/pkg/FR-2026-06-22/html/2026-12460.htm">customer identification</a> comment period opened 13 days after the one on <a href="https://www.govinfo.gov/content/pkg/FR-2026-04-10/html/2026-06963.htm">money laundering and sanctions</a> closed.</figcaption>
 </figure>
 
 ## How to read the architecture in practice
@@ -126,21 +115,15 @@ Use five checks. First, identify the issuer's legal form. Second, map it to the 
 
 ## Methodology
 
-This guide maps the regulatory architecture from the GENIUS Act and known federal implementation proposals as of July 1, 2026. It is not legal or investment advice. Proposed rules can change before finalisation, and implementation dates may shift. Thresholds and responsibilities are drawn from the statute and published Federal Register proposals.
+This guide distinguishes statutory requirements, proposals and final rules published through December 30, 2026.
 
 ---
 
 ## Sources
 
-- [US Congress, GENIUS Act (S. 1582, 119th Congress)](https://www.congress.gov/bill/119th-congress/senate-bill/1582/text)
-- [Federal Register, OCC proposal of 2 March 2026](https://www.federalregister.gov/documents/2026/03/02/2026-04089/implementing-the-guiding-and-establishing-national-innovation-for-us-stablecoins-act-for-the)
-- [Federal Register, FDIC proposal of 10 April 2026](https://www.federalregister.gov/documents/2026/04/10/2026-06974/genius-act-requirements-and-standards-for-fdic-supervised-permitted-payment-stablecoin-issuers-and)
-- [Federal Register, FinCEN and OFAC proposal of 10 April 2026](https://www.federalregister.gov/documents/2026/04/10/2026-06963/permitted-payment-stablecoin-issuer-anti-money-launderingcountering-the-financing-of-terrorism)
-- [US Treasury, implementation announcement](https://home.treasury.gov/news/press-releases/sb0435)
-- [OCC, issuer reporting bulletin 2026-24](https://www.occ.gov/news-issuances/bulletins/2026/bulletin-2026-24.html)
-- [Chapman and Cutler, GENIUS Act rulemaking tracker](https://www.chapman.com/publication-genius-act-rulemaking-tracker)
-- [Sullivan & Cromwell, OCC implementation proposal](https://www.sullcrom.com/insights/memo/2026/March/OCC-Proposes-Regulations-Implement-GENIUS-Act)
-- [Morgan Lewis, key implementation proposals](https://www.morganlewis.com/pubs/2026/04/genius-act-implementation-key-proposals-and-what-comes-next)
-- [Troutman Pepper Locke, stablecoin customer identification obligations](https://www.troutman.com/insights/from-crypto-to-compliance-how-the-genius-act-is-reshaping-stablecoin-kyc-obligations/)
-
-The original guide also cites Mayer Brown’s analysis of issuer eligibility.
+- [GENIUS Act, Public Law 119-27](https://www.govinfo.gov/content/pkg/PLAW-119publ27/html/PLAW-119publ27.htm)
+- [FinCEN and OFAC, April 10 proposal](https://www.govinfo.gov/content/pkg/FR-2026-04-10/html/2026-06963.htm)
+- [Customer identification, June 22 proposal](https://www.govinfo.gov/content/pkg/FR-2026-06-22/html/2026-12460.htm)
+- [OCC, final rule announced October 21](https://www.occ.treas.gov/news-issuances/news-releases/2026/nr-occ-2026-92.html)
+- [FDIC, December 14 final rule](https://www.govinfo.gov/content/pkg/FR-2026-12-14/html/2026-25361.htm)
+- [Treasury, December 30 final rule](https://www.govinfo.gov/content/pkg/FR-2026-12-30/pdf/2026-26548.pdf)

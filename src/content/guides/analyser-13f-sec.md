@@ -2,16 +2,16 @@
 title: "Comment analyser les formulaires 13F de la SEC"
 description: "Guide de référence sur le formulaire 13F : qui dépose, quand, son contenu, sa lecture sur EDGAR, et surtout ses angles morts. Un rétroviseur trimestriel en positions longues, puissant à condition d'en connaître les angles morts."
 pubDate: 2026-06-21T10:00:00+02:00
-updatedDate: 2026-06-21T10:00:00+02:00
+updatedDate: 2026-12-31T14:55:13+01:00
 tags: ["marchés", "régulation", "flux institutionnels", "méthodologie"]
 category: marches
-summary: "Le formulaire 13F est une déclaration trimestrielle que la SEC impose aux gérants institutionnels exerçant un pouvoir de décision sur plus de 100 millions de dollars de titres américains éligibles. Il liste leurs positions longues, dans les 45 jours suivant la fin du trimestre."
+summary: "Le seuil du formulaire 13F est atteint dès 100 millions de dollars de titres éligibles sous gestion discrétionnaire à la clôture du dernier jour de bourse d’un mois de l’année civile."
 draft: false
 ---
 
 *Le formulaire 13F est la fenêtre la plus citée sur les portefeuilles des grands gérants américains, et la plus mal lue. C'est un rétroviseur : une photo trimestrielle des positions longues, publiée jusqu'à 45 jours après la fin du trimestre, sans les ventes à découvert, sans les couvertures, sans le hors-bilan. Ce guide explique comment le déposant fonctionne, comment le lire sur EDGAR, et comment éviter les contresens qui transforment une donnée publique en piège.*
 
-En une phrase, pour fixer le vocabulaire : le formulaire 13F est une déclaration trimestrielle que la [SEC](/glossaire/#sec) impose aux gérants institutionnels exerçant un pouvoir de décision sur plus de **100 millions de dollars** de titres américains éligibles. Il liste leurs positions longues, dans les **45 jours** suivant la fin du trimestre. Tout le reste, ses usages comme ses pièges, découle de cette définition.
+Le formulaire 13F donne un aperçu trimestriel des positions longues déclarées à la [SEC](/glossaire/sec/). Pour déterminer si un gérant institutionnel doit le déposer, il faut isoler les titres éligibles sur lesquels il décide des investissements. Le [seuil du formulaire](https://www.sec.gov/about/forms/form13f.pdf) est atteint dès **100 millions de dollars**.
 
 ## D'où vient le 13F, et à quoi il sert
 
@@ -21,21 +21,21 @@ Cinquante ans plus tard, le 13F est devenu une matière première pour toute une
 
 ## Qui doit déposer, et selon quel calendrier
 
-Le déclencheur est un seuil de discrétion, pas de richesse. Doit déposer tout « institutional investment manager » qui exerce un pouvoir de décision d'investissement sur au moins **100 millions de dollars** de titres éligibles, mesuré le dernier jour de bourse d'un mois quelconque de l'année civile. La catégorie est large : conseillers en investissement, banques, assureurs, courtiers, fonds de pension, family offices, et même certaines entreprises. Elle vise aussi bien les gérants américains qu'étrangers, dès lors qu'ils utilisent les moyens de commerce inter-États américains.
+La première instruction du [formulaire 13F](https://www.sec.gov/about/forms/form13f.pdf) retient la valeur de marché totale des titres relevant de la section 13(f) à la clôture du dernier jour de bourse de **n’importe quel mois de l’année civile**. Un gérant qui atteint 100 millions de dollars en mars et retombe à 90 millions en décembre a satisfait au test pour cette année. Sur 150 millions gérés dont seulement 80 millions de titres éligibles, le test échoue si aucun autre mois ne permet d’atteindre le seuil.
 
-Le seuil de 100 millions de dollars a été fixé à la fin des années 1970 et n'a jamais été relevé depuis. Une proposition de la SEC, en 2020, de le porter à 3,5 milliards de dollars n'a pas abouti. Conséquence concrète : l'inflation et la hausse des marchés ont mécaniquement élargi le filet, et le 13F capture aujourd'hui un univers de déposants bien plus vaste que ne l'imaginait le législateur de 1975.
+Combien de gérants cette règle couvrait-elle ? Le [tableau 1 de la proposition de la SEC de 2020](https://www.sec.gov/files/rules/proposed/2020/34-89290.pdf#page=16) recense **5 089** gérants ayant déclaré des positions au **31 décembre 2018**. La SEC envisageait alors un seuil de 3,5 milliards de dollars. Pour vérifier l’obligation d’un gérant, utilisez le seuil de 100 millions indiqué dans le formulaire en vigueur.
 
-Le calendrier est strict. Une fois le seuil franchi, le gérant dépose dans les **45 jours** suivant la fin de l'année civile, puis dans les 45 jours suivant chacun des trois premiers trimestres de l'année suivante. En pratique, les échéances tombent autour du **14 février** (quatrième trimestre), du **15 mai**, du **14 août** et du **14 novembre**. L'obligation se poursuit tant que le seuil reste atteint, et une erreur découverte sur un dépôt passé impose un amendement immédiat.
+Pour le gérant de notre exemple, le premier dépôt porte sur la situation au 31 décembre. Il dispose de **45 jours** après la fin de l’année civile, puis de 45 jours après chacun des trois premiers trimestres de l’année suivante. Le [calendrier de la SEC](https://www.sec.gov/about/forms/form13f.pdf) s’applique même si le portefeuille a diminué entre-temps.
 
 ## Le contenu d'un 13F
 
 Un dépôt comporte trois blocs : une page de couverture, une page de synthèse, et surtout une table d'information au format **XML**, qui est le cœur exploitable. Chaque ligne décrit une position : nom de l'émetteur, classe de titre, identifiant **CUSIP**, valeur de marché en dollars à la fin du trimestre, nombre de titres ou montant principal, nature de la discrétion et de l'autorité de vote, et un champ décisif, `putCall`, qui indique si la ligne est une option de vente (PUT) ou d'achat (CALL).
 
-Le périmètre des titres dits « 13(f) » est défini par une liste officielle que la SEC met à jour chaque trimestre. Elle comprend les actions cotées sur les marchés américains, certaines options et bons de souscription, les parts de certains [ETF](/glossaire/#etf), et certains titres de dette convertible. Point souvent oublié : les parts de fonds ouverts, les fonds communs classiques, ne sont pas des titres 13(f) et n'apparaissent jamais. La liste officielle est le seul arbitre de l'éligibilité, et elle évolue d'un trimestre à l'autre.
+Le périmètre des titres dits « 13(f) » est défini par une liste officielle que la SEC met à jour chaque trimestre. Elle comprend les actions cotées sur les marchés américains, certaines options et bons de souscription, les parts de certains [ETF](/glossaire/etf/), et certains titres de dette convertible. Point souvent oublié : les parts de fonds ouverts, les fonds communs classiques, ne sont pas des titres 13(f) et n'apparaissent jamais. La liste officielle est le seul arbitre de l'éligibilité, et elle évolue d'un trimestre à l'autre.
 
 ## Méthode de lecture sur EDGAR
 
-Tout est public et gratuit sur [EDGAR](/glossaire/#edgar), la base de la SEC. La marche à suivre tient en quelques étapes.
+Tout est public et gratuit sur [EDGAR](/glossaire/edgar/), la base de la SEC. La marche à suivre tient en quelques étapes.
 
 D'abord, identifier le déposant. On recherche le gérant par son nom ou son identifiant CIK dans la recherche EDGAR, puis on filtre les dépôts par type. Le dépôt de détention porte le code `13F-HR` ; un `13F-NT` n'est qu'un avis indiquant qu'un autre gérant déclare les titres à sa place ; un suffixe `/A` signale un amendement.
 
@@ -51,7 +51,7 @@ C'est ici que la plupart des analyses dérapent, et c'est ici que se trouve la v
 
 Le retard d'abord. Une position au 31 mars peut n'être publiée que le 15 mai. Le gérant a eu six semaines pour en sortir. Le 13F dit où était l'argent, pas où il est. C'est un rétroviseur, jamais un pare-brise.
 
-L'absence de ventes à découvert ensuite. Le 13F ne montre que les positions longues. Ni les shorts, ni la plupart des couvertures n'y figurent, ce qui interdit de déduire l'exposition nette d'un fonds. Un gérant peut afficher une grosse ligne longue tout en étant, au total, neutre ou vendeur via des instruments invisibles. La SEC avait adopté en octobre 2023 un régime de déclaration des positions courtes, la règle 13f-2 et le formulaire Form SHO, précisément pour combler cet angle mort. Mais après un renvoi de la Cour d'appel du cinquième circuit en août 2025, la SEC a, le **3 décembre 2025**, repoussé les premiers dépôts à **2028**. En pratique, à ce jour, le côté vendeur reste invisible.
+Pour mesurer l’exposition nette, il manque une donnée. La [SEC demande d’exclure les positions courtes](https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f). Un gérant qui détient 100 000 actions et en a vendu 40 000 à découvert déclare sa position longue de 100 000 actions. Son exposition nette sur cette ligne, avant tout autre instrument, est de 60 000 actions.
 
 L'instantané trimestriel ensuite. Tout aller-retour effectué à l'intérieur du trimestre est indétectable : un gérant peut acheter puis revendre une ligne entre deux photos sans laisser de trace. Le 13F ignore aussi le cash, la dette non convertible, les actions cotées hors des États-Unis, les matières premières et les positions privées. Il offre une vue partielle, centrée sur l'actif long en actions américaines.
 
@@ -61,7 +61,7 @@ Le traitement confidentiel enfin. Un gérant peut demander à la SEC de différe
 
 Un rétroviseur reste précieux quand on le croise avec d'autres miroirs. La bonne pratique consiste à ne jamais lire un 13F seul, mais à le confronter à des signaux de natures différentes.
 
-Le [formulaire 4](/glossaire/#form-4) en est le complément naturel. Les transactions d'initiés y sont déclarées sous deux jours ouvrés, ce qui en fait une donnée bien plus fraîche et directionnelle que le 13F : un dirigeant qui achète ses propres actions engage son argent, en temps quasi réel. Là où le 13F est lent et long-only, le Form 4 est rapide et signé. Les déclarations de franchissement de seuil 13D et 13G, à partir de 5 % du capital, ajoutent une lecture d'intention, le 13D signalant souvent une visée activiste.
+Pour suivre les achats et ventes des dirigeants, consultez le [formulaire 4](/glossaire/form-4/). Pour un détenteur de plus de 5 % d’une catégorie couverte, vérifiez les [déclarations 13D et 13G](/guides/13d-vs-13g-sec/). La rubrique 4 du 13D décrit les projets de l’investisseur.
 
 La confluence entre gérants compte tout autant. Une position que plusieurs maisons respectées renforcent simultanément pèse davantage qu'un pari isolé, même de grande taille. Cette logique est celle que nous exploitons dans <a href="https://13flow.eu" rel="noopener">13FLOW</a>, qui croise les dépôts 13F et les formulaires 4 pour faire ressortir les zones de convergence entre flux institutionnels lents et signaux d'initiés rapides. Aucun de ces signaux ne vaut isolément ; leur recoupement, lui, réduit le bruit.
 

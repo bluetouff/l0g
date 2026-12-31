@@ -154,13 +154,16 @@ function treasurySourceFingerprint(source) {
 // the historical editorial dates therefore remain 2026-10-23.
 // 2026-12-27: both glossary routes inherit the indexable layout default.
 // The Treasury entry already used index,follow, and its editorial content is unchanged.
+// The shared entry header changes navigation only. Both dated examples,
+// figures and primary source links remain identical in French and English.
 const treasurySourceReview = {
   dates: { fr: '2026-10-23', en: '2026-10-23' },
   files: {
     'src/components/TreasuryBuybackMechanism.astro': '80be748b80b5e9f7d05919d711595dd4598774ac05a89ca86b408d0d1c11f7ec',
+    'src/components/GlossaryEntry.astro': '35479af03f9064434d715b2e7dfb15d30050032fb0019a70ec136a644adc8bec',
     'src/components/OperationalGlossaryReference.astro': 'bc5902ebdc42d824adba28d7a0ed69d46534d815fb176f0674466008c6b64a68',
-    'src/pages/glossaire/[slug].astro': 'a3101b451af85827326748365e7ae9286797de8a5793b69aa67eb9984d37937a',
-    'src/pages/en/glossary/[slug].astro': '6d7ee0237f45d0221b16fc7039c4cefe212abeb9ddfd1002e0d0093ad63c3460',
+    'src/pages/glossaire/[slug].astro': '4dca0e75c59165fcae323e91ff26c47f854b9bca1566b3a94442184de549fbd5',
+    'src/pages/en/glossary/[slug].astro': '3ccac3cef31456af5dc64304f5cd650fc91688c1775e41f2dc9a015d1f6dc1d5',
   },
 };
 

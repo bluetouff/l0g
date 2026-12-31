@@ -4,6 +4,7 @@ seoTitle: "Strategy, les rachats de STRC et la dilution de MSTR | l0g"
 ogTitle: "Strategy, moins de bitcoin par action"
 description: "Sur 319,7 millions de dollars levés en une semaine, Strategy en a consacré 292,7 au rachat de ses actions prioritaires. Qui gagne au change ?"
 pubDate: "2026-12-14T10:24:00+01:00"
+updatedDate: "2026-12-29T14:17:00+01:00"
 tags: ["Strategy", "Bitcoin", "MSTR", "STRC", "Marchés", "Dilution"]
 draft: false
 ogImage: "/illustrations/news/strategy-strc-bitcoin-2026-12-14.jpg"
@@ -11,7 +12,7 @@ ogLayout: "immersive"
 quickTake:
   fact: "Du 30 novembre au 6 décembre, Strategy a affecté 91,6 % de ses ventes nettes d’actions ordinaires au rachat de titres STRC."
   importance: "Les anciens actionnaires partagent la réserve de bitcoins avec davantage de monde. En contrepartie, moins de dividendes passent avant eux."
-  uncertainty: "Le taux de 12 % vaut pour décembre. Le montant des dividendes évités à l’avenir dépendra des taux et du nombre de titres en circulation."
+  uncertainty: "Le taux de 12 % vaut pour les dates de référence de décembre et janvier. Le montant des dividendes évités à l’avenir dépendra des taux et du nombre de titres en circulation."
 ---
 
 Le 7 décembre, Strategy annonce qu’elle vient d’acheter 500 bitcoins. Un actionnaire qui aurait passé la semaine sans toucher à son portefeuille pourrait en tirer une conclusion assez naturelle. Si l’entreprise en possède davantage, chacune de ses actions doit en représenter un peu plus. Or, à la fin de la semaine, **chaque action représente environ 1 639 satoshis de moins**, selon le décompte utilisé par la société de Michael Saylor. [S01](#source-S01) [S02](#source-S02) [S13](#source-S13) [S15](#source-S15)
@@ -57,6 +58,13 @@ Où est passé le reste ? Pour l’essentiel, chez des investisseurs qui vendaie
 <h2 id="strategy-update-2026-12-14" style="margin-top:0">14 décembre 2026 : Strategy relève le plafond de ses rachats</h2>
 <p>Du 7 au 13 décembre, les ventes d’actions ordinaires MSTR ont rapporté <strong>364,9 millions de dollars nets</strong>. Strategy en a consacré 307,2 millions au rachat de 3,34 millions de STRC. C’est davantage que les 292,7 millions de la semaine précédente, mais une part plus faible de la levée : <strong>84,2 %, contre 91,6 %</strong>. Sur le reste, 23,8 millions ont financé l’achat de 500 bitcoins, comme la semaine précédente, et 33,9 millions ont rejoint la trésorerie.</p>
 <p>Le conseil a relevé de 4 à 5 milliards de dollars le plafond cumulé du programme de rachat de titres préférentiels. Les rachats passés entrent dans ce total : au 13 décembre, la société pouvait encore y consacrer 1,29 milliard de dollars. <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm">Formulaire 8-K de Strategy, 14 décembre 2026</a>.</p>
+</aside>
+
+<aside aria-labelledby="strategy-update-2026-12-29" style="border:1px solid var(--color-line-strong);border-inline-start:3px solid var(--color-signal);border-radius:8px;padding:1rem 1.15rem;margin:1.75rem 0">
+<h2 id="strategy-update-2026-12-29" style="margin-top:0">29 décembre 2026 : 300 millions levés, aucun bitcoin acheté la dernière semaine</h2>
+<p>Du 7 au 27 décembre, Strategy déclare avoir vendu 21 352 600 actions ordinaires, pour <strong>1 294,4 millions de dollars nets de commissions</strong>. L’entreprise a consacré 878,1 millions (67,8 %) au rachat de 9 349 800 STRC, 92,1 millions (7,1 %) à l’achat de 2 000 bitcoins et affecté 324,2 millions (25,0 %) à sa trésorerie en dollars (USD Cash). La dernière semaine à elle seule, elle a levé 300 millions, dont 242,6 millions pour racheter des STRC et 57,4 millions pour la trésorerie. Aucun bitcoin acheté ni vendu : le stock reste à 855 000 BTC. <a href="#source-S23">S23</a> <a href="#source-S24">S24</a> <a href="#source-S25">S25</a></p>
+<p>Au 27 décembre, il reste 722,5 millions de dollars disponibles dans le cadre de l’autorisation cumulée de rachat de titres préférentiels de 5 milliards. Ce plafond ne correspond ni à une somme en caisse ni à une obligation de dépense. Les 13,6 millions de dividendes préférentiels versés la dernière semaine ont été financés séparément par la réserve en dollars (USD Reserve), destinée aux dividendes et intérêts. Les ventes d’actions déclarées incluent des transactions non encore réglées ; elles ne mesurent pas la variation du nombre dilué d’actions. Le cumul additionne les montants des trois relevés hebdomadaires, les pourcentages sont arrondis séparément. <a href="#source-S23">S23</a> <a href="#source-S24">S24</a> <a href="#source-S25">S25</a></p>
+<p><strong>Les dividendes en janvier :</strong> le 15 décembre, Strategy a maintenu le taux annualisé de STRC à 12 % pour les dates de référence de janvier et annoncé le passage aux dates de référence quotidiennes de STRF, STRK et STRD au 1er janvier. Les trois dividendes STRC déclarés pour les 8, 9 et 10 janvier représentent 0,10 dollar par titre, payables ensemble le 11 janvier. Dans l’exemple donné par Strategy pour une transaction au Nasdaq compensée par DTC et réglée à J+1, le vendeur du vendredi 8 devrait percevoir les trois dividendes, l’acheteur aucun. Le traitement peut différer selon le courtier, la plateforme de négociation et le système de compensation. <a href="#source-S26">S26</a></p>
 </aside>
 
 ## Le prix d’une place en tête de file
@@ -210,6 +218,8 @@ L’écart tient au point de départ. Le ratio tombe de 187 712 à 183 911 satos
 
 Relevé du 14 décembre 2026 au matin, heure de Paris. La série commence le 1er octobre et s’arrête au 6 décembre inclus, dernière semaine chiffrée dans les formulaires disponibles. Les dix périodes suivent les dates d’opération indiquées par Strategy, avec quatre jours seulement pour la première. Le communiqué du 12 octobre figure en annexe du formulaire signé le 13. Les déclarations sont celles de la société. [S01](#source-S01) [S10](#source-S10) [S09](#source-S09) [S22](#source-S22)
 
+Les encadrés datés ci-dessus complètent la série initiale d’octobre au 6 décembre sans modifier ses chiffres ni ses graphiques.
+
 **Un écart de 36,8 millions.** Du 1er au 25 octobre, les quatre premiers relevés totalisent 664,1 millions de dollars de rachats, contre 700,9 millions dans le rapport trimestriel. [La note 10](https://www.sec.gov/Archives/edgar/data/1050446/000105044626000060/mstr-20260930.htm) y signale précisément 36,8 millions d’achats engagés et encore à régler fin septembre. Le décalage entre une transaction et son règlement pourrait expliquer l’écart. Faute de rapprochement titre par titre, le cumul de cet article conserve la même série hebdomadaire du début à la fin. Le nominal de STRC affiché sur la fiche du 10 décembre sert de contrôle d’ordre de grandeur. [S07](#source-S07) [S08](#source-S08) [S09](#source-S09) [S10](#source-S10) [S11](#source-S11) [S21](#source-S21)
 
 **Les arrondis et les soldes.** Les achats hebdomadaires totalisent 5 335 BTC, pour une hausse du stock de 5 334. Nous retenons les soldes pour les ratios et les dépenses déclarées pour les flux. La note du 23 novembre détaille 176,6 millions de dollars d’emplois pour 176,7 millions levés. Nous laissons cet écart visible. L’augmentation de 4 367 000 actions théoriques sur la dernière semaine diffère des 4 371 371 ventes de MSTR, dont certaines restaient à régler au 4 décembre. Le seuil de 8 103 BTC utilise la variation du décompte théorique. [S01](#source-S01) [S03](#source-S03) [S13](#source-S13) [S14](#source-S14)
@@ -328,5 +338,25 @@ Relevé du 14 décembre 2026 au matin, heure de Paris. La série commence le 1er
 <span class="source-meta">S22 · Strategy · 8-K · Publication : 2026-10-13 · Consulté le : 2026-12-14</span>
 <a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526419726/mstr-20261012.htm" target="_blank" rel="noopener noreferrer">Dépôt du communiqué du 12 octobre</a>
 <details><summary>Passages et périmètre</summary><p>8.01, 9.01 · Exhibit 99.1, Signature. Date de signature distincte de celle du communiqué (S09).</p></details>
+</li>
+<li id="source-S23">
+<span class="source-meta">S23 · Strategy · 8-K · Publication : 2026-12-14 · Consulté le : 2026-12-29</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526495265/mstr-20261214.htm" target="_blank" rel="noopener noreferrer">Ventes MSTR et rachats de STRC, du 7 au 13 décembre</a>
+<details><summary>Passages et périmètre</summary><p>Item 8.01 · note 5 du tableau ATM, tableaux BTC et rachats ; plafond cumulé du programme.</p></details>
+</li>
+<li id="source-S24">
+<span class="source-meta">S24 · Strategy · 8-K · Publication : 2026-12-21 · Consulté le : 2026-12-29</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526504333/mstr-20261221.htm" target="_blank" rel="noopener noreferrer">Ventes MSTR et rachats de STRC, du 14 au 20 décembre</a>
+<details><summary>Passages et périmètre</summary><p>Item 8.01 · note 5 du tableau ATM, tableaux BTC et rachats ; soldes de réserve et trésorerie.</p></details>
+</li>
+<li id="source-S25">
+<span class="source-meta">S25 · Strategy · 8-K · Publication : 2026-12-28 · Consulté le : 2026-12-29</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526509243/mstr-20261228.htm" target="_blank" rel="noopener noreferrer">Ventes MSTR et rachats de STRC, du 21 au 27 décembre</a>
+<details><summary>Passages et périmètre</summary><p>Item 8.01 · note 5 du tableau ATM, tableaux BTC et rachats ; plafond restant et dividendes payés depuis la réserve.</p></details>
+</li>
+<li id="source-S26">
+<span class="source-meta">S26 · Strategy · 8-K · Publication : 2026-12-16 · Consulté le : 2026-12-29</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1050446/000119312526498519/mstr-20261215.htm" target="_blank" rel="noopener noreferrer">Calendrier des dividendes de janvier 2027</a>
+<details><summary>Passages et périmètre</summary><p>Rapport daté du 15 décembre, signé le 16 · Item 8.01, tableau January Daily Dividends et section Dividend Entitlement and Trading Mechanics.</p></details>
 </li>
 </ol>

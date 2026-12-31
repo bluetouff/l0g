@@ -1,0 +1,214 @@
+---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import PublicationProgress from './PublicationProgress.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EnglishGuidesLayout from '../layouts/EnglishGuidesLayout.astro';
+import { AUTHOR_ID, ORGANIZATION_ID, SITE_URL } from '../config/entities.ts';
+import { cubaGrabEditions } from '../config/cuba-grab-publication.mjs';
+import { cubaGrabBookText } from '../publication-text/cuba-grab-book.mjs';
+import { serializeInlineScriptData } from '../lib/security.ts';
+
+interface Props { lang: 'fr' | 'en'; }
+const { lang } = Astro.props;
+const isEn = lang === 'en';
+const Layout = isEn ? EnglishGuidesLayout : BaseLayout;
+const shellProps = isEn ? {} : { lang: 'fr' as const, ogLocale: 'fr_FR' as const, sidebar: false };
+const tr = (fr: string, en: string) => isEn ? en : fr;
+const book = cubaGrabEditions[lang];
+const copy = cubaGrabBookText[lang];
+const alternate = cubaGrabEditions[isEn ? 'fr' : 'en'];
+const catalogue = tr('/publications/', '/en/publications/');
+const license = 'https://creativecommons.org/licenses/by/4.0/';
+const archive = readFileSync(join(process.cwd(), 'public', book.epub));
+const sha256 = createHash('sha256').update(archive).digest('hex');
+const size = `${new Intl.NumberFormat(book.locale, { maximumFractionDigits: 1 }).format(archive.length / 1024 / 1024)} ${tr('Mo', 'MB')}`;
+const date = new Intl.DateTimeFormat(book.locale, { dateStyle: 'long', timeZone: 'Europe/Paris' }).format(new Date(book.date));
+const pageUrl = SITE_URL + book.path;
+const srcset = (path: string, widths: number[]) =>
+  widths.map(width => `${path.replace('.jpg', `-${width}.webp`)} ${width}w`).join(', ');
+const translation = { '@type': 'Book', '@id': `${SITE_URL}${alternate.path}#book`, inLanguage: alternate.lang };
+const jsonLd = {
+  '@context': 'https://schema.org', '@type': 'Book', '@id': `${pageUrl}#book`,
+  name: book.title, alternativeHeadline: book.subtitle, description: book.description,
+  author: { '@id': AUTHOR_ID }, publisher: { '@id': ORGANIZATION_ID },
+  datePublished: book.date, dateModified: book.modified, inLanguage: lang,
+  bookFormat: 'https://schema.org/EBook', isAccessibleForFree: true,
+  url: pageUrl, image: SITE_URL + book.cover, license,
+  ...(isEn ? { translationOfWork: translation } : { workTranslation: translation }),
+  hasPart: book.chapters.map(chapter => ({ '@type': 'Article', name: chapter.title, url: SITE_URL + chapter.route })),
+  associatedMedia: {
+    '@type': 'MediaObject', name: `${book.title} · EPUB`, contentUrl: SITE_URL + book.epub,
+    encodingFormat: 'application/epub+zip', contentSize: `${archive.length} bytes`, sha256,
+  },
+};
+---
+
+<Layout
+  {...shellProps}
+  inlinePublicationProgress={true}
+  title={book.title}
+  seoTitle={`${book.title} · ${tr('EPUB gratuit', 'Free EPUB')} | l0g`}
+  ogTitle={book.title}
+  description={book.description}
+  searchDate={book.date}
+  searchTags={isEn ? ['Cuba', 'Helms-Burton', 'Donald Trump', 'Bouygues', 'Havana', 'nickel'] : ['Cuba', 'Helms-Burton', 'Donald Trump', 'Bouygues', 'La Havane', 'nickel']}
+  ogImage={book.social}
+  ogImageAlt={`${book.title} · ${book.panoramaAlt}`}
+  alternateLinks={[
+    { hreflang: 'fr', href: SITE_URL + cubaGrabEditions.fr.path },
+    { hreflang: 'en', href: SITE_URL + cubaGrabEditions.en.path },
+    { hreflang: 'x-default', href: SITE_URL + cubaGrabEditions.fr.path },
+  ]}
+>
+  <script type="application/ld+json" is:inline set:html={serializeInlineScriptData(jsonLd)} />
+  <article class="cuba-grab-book rise" data-pagefind-body>
+    <header class="book-hero">
+      <div class="hero-copy">
+        <a class="quiet-link" href={catalogue}>← {tr('Publications l0g', 'l0g publications')}</a>
+        <h1>{book.titleLead} <span>{book.titleAccent}</span></h1>
+        <p class="subtitle">{book.subtitle}</p>
+        <p class="lede">{book.lede}</p>
+        <div class="hero-actions">
+          <a class="download" href={book.epub} download>
+            {tr('Télécharger le livre', 'Download the book')}
+            <small>EPUB 3 · {size} · {tr('gratuit', 'free')}</small>
+          </a>
+          <a class="quiet-link" href="#sommaire">{tr('Voir les huit chapitres', 'See all eight chapters')} <span aria-hidden="true">↓</span></a>
+        </div>
+        <p class="edition-meta">
+          <time datetime={book.date}>{date}</time>
+          <a class="quiet-link" href={alternate.path} lang={alternate.lang} hreflang={alternate.lang}>{tr('Read in English', 'Lire en français')}</a>
+        </p>
+      </div>
+      <figure class="cover">
+        <img src={book.cover} srcset={srcset(book.cover, [320, 640, 960])}
+          sizes="(max-width: 720px) 40vw, 332px" width={book.coverWidth} height={book.coverHeight}
+          alt={book.coverAlt} loading="eager" fetchpriority="high" decoding="async" />
+      </figure>
+    </header>
+
+    <figure class="panorama">
+      <img src={book.panorama} srcset={srcset(book.panorama, [640, 960, 1600])}
+        sizes="(max-width: 1120px) 100vw, 1120px" width="1600" height="800"
+        alt={book.panoramaAlt} loading="lazy" decoding="async" />
+    </figure>
+
+    <section class="contents" id="sommaire" aria-labelledby="contents-title">
+      <h2 id="contents-title">{tr('Huit enquêtes sur les biens confisqués à Cuba', 'Eight investigations into the scramble for Cuba’s assets')}</h2>
+      <PublicationProgress lang={lang} />
+      <ol class="chapters" role="list">
+        {book.chapters.map(chapter => (
+          <li>
+            <a href={chapter.route}>
+              <img src={chapter.thumbnail} width="640" height="336" alt="" loading="lazy" decoding="async" />
+              <div class="chapter-copy">
+                <p class="chapter-theme">{chapter.number} · {chapter.theme}</p>
+                <h3>{chapter.title}</h3>
+                <p>{chapter.summary}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="edition" aria-labelledby="excerpt-title">
+      <div>
+        <p class="section-label">{tr('Extrait de l’introduction', 'From the introduction')}</p>
+        <h2 id="excerpt-title">{copy.introTitle}</h2>
+      </div>
+      <blockquote>
+        <p class="prose">{copy.intro[0][0]}</p>
+        <p class="prose">{copy.intro[1][0]}</p>
+      </blockquote>
+    </section>
+
+    <section class="edition" aria-labelledby="epilogue-title">
+      <div>
+        <p class="section-label">{tr('Épilogue inédit', 'New epilogue')}</p>
+        <h2 id="epilogue-title">{copy.epilogueTitle}</h2>
+      </div>
+      <div>
+        <p class="prose">{tr(
+          'Pourquoi Cuba figure-t-elle dans un texte du Congrès américain sur les puces destinées à l’intelligence artificielle ? L’épilogue suit les pouvoirs de Washington jusque dans les salles de calcul. Il revient sur les questions des démocrates autour d’un don de NVIDIA à la salle de bal de Donald Trump et sur les risques financiers que prend le fabricant pour équiper les centres de données.',
+          'Why does Cuba appear in a US bill about advanced AI chips? The epilogue traces Washington’s reach into data centres, examines Democratic lawmakers’ questions about NVIDIA’s donation to Donald Trump’s ballroom and explores the financial risks the chipmaker takes to get its equipment into those buildings.',
+        )}</p>
+        <p class="reading-links">
+          <a class="quiet-link" href="https://www.govinfo.gov/content/pkg/BILLS-119s6088enr/html/BILLS-119s6088enr.htm">{tr('Lire le texte du Congrès, section 2', 'Read section 2 of the bill')}</a>
+          <a class="quiet-link" href={tr('/atlas/financement-ia/', '/en/atlas/ai-financing/')}>{tr('Atlas du financement de l’IA', 'AI financing atlas')}</a>
+        </p>
+      </div>
+    </section>
+
+    <section class="edition" aria-labelledby="edition-title">
+      <h2 id="edition-title">{tr('Lire hors ligne', 'Read offline')}</h2>
+      <div>
+        <p class="prose">{tr(
+          'Les huit enquêtes de l0g prolongent le travail de Maintenant Media. L’EPUB réunit les textes intégraux, dix-neuf infographies et les références commentées. Une introduction, une conclusion et un lexique accompagnent la lecture. Le livre se lit hors ligne. Une connexion permet de consulter les documents originaux.',
+          'These eight l0g investigations build on reporting by Maintenant Media. The EPUB includes the full articles, nineteen figures, annotated sources, an introduction, a conclusion and a glossary. The book works offline. You will need an internet connection to open the original documents.',
+        )}</p>
+        <p class="edition-note"><a href="https://www.youtube.com/watch?v=b382fprvK4A&amp;t=6988s">{tr('Voir l’enquête de Maintenant Media dans La Chute', 'Watch the Maintenant Media investigation on La Chute (in French)')}</a> · <a href={license}>CC BY 4.0</a></p>
+        <details class="integrity">
+          <summary>{tr('Vérifier l’intégrité du fichier', 'Check file integrity')}</summary>
+          <p>SHA-256 <code>{sha256}</code></p>
+        </details>
+        <a class="download final-download" href={book.epub} download>{tr('Télécharger l’EPUB', 'Download the EPUB')} <small>{size}</small></a>
+      </div>
+    </section>
+  </article>
+</Layout>
+
+<style>
+  .cuba-grab-book { max-width: 1120px; margin: 0 auto; min-width: 0; }
+  .book-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); align-items: center; gap: clamp(2.2rem, 6vw, 6rem); padding: clamp(1.6rem, 4vw, 3.2rem) 0 clamp(2.7rem, 6vw, 5rem); }
+  .quiet-link { color: var(--color-signal); font: .81rem/1.5 var(--font-mono); text-underline-offset: .22em; }
+  h1, h2 { font-family: var(--font-display); color: var(--color-bright); text-wrap: balance; }
+  h1 { font-size: clamp(2.6rem, 6vw, 5rem); letter-spacing: -.05em; line-height: 1.02; margin: 1.1rem 0 1.25rem; }
+  h1 span { display: block; color: var(--color-signal); }
+  h2 { font-size: var(--section-title-size); line-height: 1.18; letter-spacing: -.025em; margin: 0 0 .7rem; }
+  .subtitle { color: var(--color-bright); font: 1.18rem/1.5 var(--font-read); margin: 0 0 .65rem; }
+  .lede, .prose { color: var(--color-prose); font: 1.04rem/1.75 var(--font-read); max-width: 65ch; margin: 0; }
+  .hero-actions, .edition-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.35rem; }
+  .hero-actions { margin: 1.45rem 0 1rem; }
+  .download { display: inline-flex; flex-direction: column; gap: .22rem; padding: .8rem 1.05rem; border: 1px solid var(--color-signal); border-radius: 6px; background: color-mix(in srgb, var(--color-signal) 12%, var(--color-surface)); color: var(--color-bright); text-decoration: none; font: .92rem/1.4 var(--font-mono); }
+  .download:hover { background: color-mix(in srgb, var(--color-signal) 19%, var(--color-surface)); }
+  .download small, .edition-meta, .edition-note, .section-label { color: var(--color-muted); font: .76rem/1.6 var(--font-mono); }
+  .cover { width: min(94%, 332px); margin: 0 auto; }
+  .cover img { display: block; width: 100%; height: auto; border: 1px solid var(--color-line-strong); border-radius: 3px 8px 8px 3px; box-shadow: .9rem 1.3rem 2.4rem #080c1461; }
+  .panorama { margin: 0 0 clamp(2.5rem, 6vw, 4.25rem); }
+  .panorama img { display: block; width: 100%; height: auto; border-radius: 7px; border: 1px solid var(--color-line); }
+  blockquote { margin: 0; border-left: 2px solid var(--color-signal); padding-left: 1.15rem; }
+  .prose + .prose { margin-top: .9rem; }
+  .reading-links { display: flex; flex-wrap: wrap; gap: .6rem 1.2rem; margin-bottom: 0; }
+  .contents { scroll-margin-top: 2rem; }
+  .chapters { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.15rem; list-style: none; padding: 0; margin: 1.5rem 0 0; }
+  .chapters a { display: block; height: 100%; border: 1px solid var(--color-line); border-radius: 7px; overflow: hidden; background: var(--color-surface); text-decoration: none; }
+  .chapters a:hover { border-color: var(--color-signal); }
+  .chapters img { display: block; width: 100%; height: auto; aspect-ratio: 640/336; object-fit: cover; }
+  .chapter-copy { padding: .95rem 1rem 1.2rem; }
+  .chapter-copy h3 { font: 640 1.03rem/1.4 var(--font-read); color: var(--color-bright); margin: .35rem 0 .45rem; }
+  .chapter-copy p { margin: 0; font: .86rem/1.6 var(--font-read); color: var(--color-muted); }
+  .chapter-copy .chapter-theme { font: .73rem/1.5 var(--font-mono); color: var(--color-signal); }
+  .edition { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: .8rem 2rem; border-top: 1px solid var(--color-line); margin: 2.8rem 0 3rem; padding-top: 1.85rem; }
+  .section-label { color: var(--color-signal); margin: 0 0 .45rem; }
+  .edition-note a, .integrity summary { color: var(--color-signal); text-underline-offset: .2em; }
+  .integrity { padding: .75rem .9rem; border: 1px solid var(--color-line); border-radius: 6px; font: .76rem/1.5 var(--font-mono); }
+  .integrity summary { cursor: pointer; }
+  .integrity code { display: block; overflow-wrap: anywhere; }
+  .final-download { margin-top: 1.2rem; }
+  a:focus-visible, summary:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 4px; }
+  @media (max-width: 980px) { .chapters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 720px) {
+    .book-hero { grid-template-columns: minmax(0, 1fr) min(39%, 210px); gap: 1.15rem 1rem; padding-top: .6rem; }
+    .hero-copy { display: contents; }
+    .hero-copy > .quiet-link, .lede, .hero-actions, .edition-meta { grid-column: 1 / -1; }
+    .book-hero h1 { grid-column: 1; align-self: end; margin: 0; font-size: clamp(2rem, 6.7vw, 3.1rem); }
+    .subtitle { grid-column: 1; align-self: start; font-size: 1rem; margin: 0; }
+    .cover { grid-column: 2; grid-row: 2 / 4; width: 100%; }
+    .hero-actions, .edition-meta { margin: 0; }
+    .edition { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 505px) { .chapters { grid-template-columns: minmax(0, 1fr); } }
+</style>

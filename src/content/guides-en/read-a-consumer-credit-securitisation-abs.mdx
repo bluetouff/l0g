@@ -1,24 +1,24 @@
 ---
 title: "How to Read a Consumer Credit Securitisation (Auto, Card, BNPL ABS)"
-description: "A reference guide to consumer credit ABS: how a pool of auto loans, card balances or instalment payments becomes a rated bond, the tranche waterfall, the four credit-enhancement cushions (subordination, overcollateralization, excess spread, reserve account), reading the pool (FICO, expected cumulative loss, concentration), the early-amortisation triggers, and what separates these ABS from the CDOs that blew up in 2008. With the 2026 market as the worked example."
-summary: "A consumer credit ABS turns thousands of small loans (auto, cards, BNPL) into bonds sold in tranches. Reading it means looking at three things: the underlying pool, the thickness of the credit enhancement protecting the senior tranches, and the triggers that redirect cash flows under stress. A AAA rating does not say the pool is safe, it says it is protected by everything beneath it. This guide gives the grid, and recalls why these ABS are not the CDOs of 2008."
+description: "Read an auto or credit card ABS, compare delinquency rates and test an early amortisation clause using a Synchrony Card Issuance Trust prospectus."
+summary: "Consumer loan payments fund securities with different payment priorities. The prospectus sets out the conditions under which principal can be repaid early."
 pubDate: 2026-07-27T23:25:00+02:00
-updatedDate: 2026-07-27T23:25:00+02:00
+updatedDate: 2026-12-31T14:55:13+01:00
 sourceGuide: "lire-une-titrisation-de-credit-a-la-consommation"
-sourceUpdatedDate: 2026-07-27T23:25:00+02:00
+sourceUpdatedDate: 2026-12-31T14:55:13+01:00
 tags: ["markets", "credit", "securitisation"]
 category: marches
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
+import GuideBars from '../../components/infographic/GuideBars.astro';
 
-*A car loan, a credit card balance or a purchase split into four instalments exposes the lender to one household. Pool thousands of these debts and a lender can sell bonds backed by the repayments. Our analysis [from the credit card to the annuity](/en/analysis/from-the-credit-card-to-the-annuity/) follows the risk as it moves from lenders to investors. This guide uses the 2026 market to explore which loans back a bond, who takes the first losses and how the payment rules change when borrowers fall behind.*
+*When a cardholder pays down a balance, a trust can use that cash to buy new receivables or repay investors. To [trace the risk from cardholder to investor](/en/analysis/from-the-credit-card-to-the-annuity/), look for the clause that changes where the money goes.*
 
 ## How household loans become asset-backed securities
 
 An ABS, for asset-backed security, is a security backed by a pool of non-mortgage receivables: auto loans, credit card balances, point-of-sale loans and instalment payments (BNPL). The mechanism is always the same. An originator transfers its receivables to a trust bankruptcy-remote from itself; that trust issues bonds whose cash flows, the borrowers' interest and principal, pay the investors. The difference from a [CLO, which our guide details](/en/guides/read-clos-and-leveraged-loans/), lies in the collateral: the CLO is backed by corporate loans, the consumer ABS by household credit, smaller, more numerous and more granular.
 
-The market is huge and growing. US ABS outstanding is around [$1.6 trillion, and 2026 issuance is expected near $385 billion, a post-financial-crisis record](https://coinlaw.io/asset-backed-securities-industry-statistics/), with autos in the lead at more than a third of volumes. That is the scale of the channel through which consumer credit refinances itself.
+The [NAIC guide to auto ABS](https://content.naic.org/sites/default/files/capital-markets-primer-auto-abs.pdf#page=3) explains how monthly payments flow from a pool of loans. In a revolving structure, common in credit card deals, the trust can initially reinvest principal collections in new receivables. The [OCC handbook](https://occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/asset-securitization/pub-ch-asset-securitization.pdf#page=30) explains how that period can end.
 
 ## The waterfall and the four cushions
 
@@ -28,29 +28,32 @@ The first is excess spread, the gap between the interest collected on the pool, 
 
 ## Reading the pool
 
-Then comes the examination of the collateral, where the real risk lies. A few metrics place a pool. The average credit score first: a prime pool shows a high FICO, a [subprime pool runs around 550 or lower](https://www.autoremarketing.com/subprime/3-subprime-abs-pool-elements-pushing-losses-near-recessionary-peaks). Expected cumulative loss next, the most telling indicator: it measures the share of the pool the issuer expects to lose over the life of the deal, net of recoveries, and it can exceed 20% in a subprime auto pool against a few points in prime. Add loan maturity, seasoning, loan-to-value and concentration, geographic or by borrower. A single product, the auto ABS, thus covers two worlds that everything separates.
+Start with credit scores at origination. When comparing pools, match the observation date, loan age and delinquency cutoff. The [IMF’s US ABS Monitor](https://www.imfconnect.org/content/dam/imf/News%20and%20Generic%20Content/GMM/Special%20Features/GMM%20US%20ABS%20Monitor%20October%202025%20.pdf) lets you compare prime and subprime auto loans at the same 30-day threshold. To estimate losses, track which loans return to good standing and how much the lender recovers, including proceeds from vehicle sales.
 
-<InfographicBars
-  title="Prime versus subprime: the same product, two worlds"
-  subtitle="Delinquencies of securitised auto loans, in percent."
+<GuideBars
+  title="US auto loans in securitised pools"
+  subtitle="September 2025 · Delinquency rates at 30 days or more"
   max={16}
   items={[
-    { label: "Prime, more than 30 days past due", value: 1.9, valueLabel: "1.9%", tone: "signal" },
-    { label: "Subprime, more than 60 days past due", value: 6.9, valueLabel: "6.9%", tone: "amber" },
-    { label: "Subprime, more than 30 days past due", value: 16, valueLabel: "16%", tone: "accent" },
+    { label: "Prime borrowers", value: 1.9, valueLabel: "1.9%", tone: "signal" },
+    { label: "Subprime borrowers", value: 16, valueLabel: "16%", tone: "accent" },
   ]}
-  note="For the same product, pool quality changes everything: subprime loses an order of magnitude more than prime."
-  source="Sources: IMF US ABS Monitor, Auto Remarketing, 2025-2026 data."
-  caption="The word ABS says nothing on its own: a prime pool and a subprime pool show delinquencies separated by close to a factor of ten. A subprime auto pool's expected cumulative loss can exceed 20%, against a few points in prime. Reading the pool always precedes reading the rating."
+  note="At the same delinquency threshold, the subprime rate was 8.4 times the prime rate. Lenders may still collect some of the overdue payments."
+  source="IMF, US ABS Monitor, October 2025"
+  href="https://www.imfconnect.org/content/dam/imf/News%20and%20Generic%20Content/GMM/Special%20Features/GMM%20US%20ABS%20Monitor%20October%202025%20.pdf"
 />
 
 ## Triggers and early amortisation
 
-The order in which investors receive payments can change during the life of a bond. An ABS contract sets thresholds for missed payments or cumulative losses. Breaching a threshold can divert cash to repay senior investors faster, reduce payments to junior investors or trigger early amortisation of the whole deal. Those rules give senior investors extra protection just as the quality of the loans deteriorates. Junior investors bear the cost.
+In the [Synchrony Card Issuance Trust prospectus for Class A(2026-3)](https://www.sec.gov/Archives/edgar/data/1724789/000110465926126293/tm2628834d6_424b5.htm), find clause (e) under *Early Amortization Events* in the SynchronySeries provisions. The test uses excess spread, the margin after costs and losses specified in the deal. An average **strictly below 0% over three consecutive monthly periods** triggers early amortisation for outstanding SynchronySeries notes.
+
+For example, hypothetical readings of +1%, 0% and −1% average zero, so clause (e) does not apply. Change the last reading to −1.3% and the average falls to **−0.1%**, triggering the clause. [Principal can be repaid faster](https://occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/asset-securitization/pub-ch-asset-securitization.pdf#page=30) as collections arrive. An immediate sale of all receivables would require separate contractual authority.
 
 ## ABS and the CDO legacy of 2008
 
-Here is the misconception to avoid at all costs, because it conditions any risk judgement. These securitisations are readily conflated with the instruments that blew up the system in 2008. That is wrong, and the distinction is structural. The CDO that exploded then was not backed by loans, but by tranches of other securitisations, most often subordinated tranches of mortgage credit, a securitisation of securitisations. When house prices fell everywhere at once, correlation wiped out all the tranches at the same time, including the highest. A consumer ABS is of another nature: it is backed directly by thousands of small loans, granular and weakly correlated with each other, short-dated, amortising fast and offering real recoveries, repossessing the car for instance. That is why auto and card ABS came through 2008 without the mortgage CDOs' catastrophe. Confusing the two is getting the wrong crisis.
+Trace the first payment back to the asset that generated it. A typical auto ABS receives payments on vehicle loans. Some pre-crisis collateralised debt obligations (CDOs) held tranches of other securitisations. A [study published by the Federal Reserve, page 14](https://www.federalreserve.gov/pubs/ifdp/2013/1075/ifdp1075.pdf#page=14) finds heavier losses on ABS CDOs in its sample issued from the second half of 2005 through 2007 than on earlier vintages. The later deals had greater exposure to subprime securities and other ABS CDOs.
+
+In those structures, missed mortgage payments hurt the underlying tranches before losses passed through to the CDO holding them. In an auto ABS, examine defaults and resale proceeds. A broad fall in used car prices can depress recoveries across many loans at once.
 
 ## Reading pitfalls
 
@@ -58,13 +61,13 @@ A few reflexes avoid the classic errors. The first is never to confuse the ratin
 
 ## Reading a consumer ABS in practice
 
-The method fits in a few moves. Start with the pool, never with the rating: average score, expected cumulative loss, maturity, concentration. Then measure the thickness of the enhancement, the four cushions stacked beneath the tranche you are looking at, because that is the true measure of its protection. Spot the triggers, those circuit breakers that will redirect cash flows on deterioration. Place the pool in the cycle by crossing it with the [household delinquencies tracked by the New York Fed](/en/guides/read-the-ny-fed-household-debt-report/), which give the collateral's macro context. And remember the founding distinction: a consumer ABS disperses a granular, amortising risk, it does not stack correlated tranches the way the 2008 CDO did. The rating is read only last, once one has understood what it protects and against what.
+Identify the collateral, payment priorities and trigger conditions in the prospectus. Find the inputs in the monthly investor report and calculate the average over the specified window. For context, compare the pool with [household delinquencies tracked by the New York Fed](/en/guides/read-the-ny-fed-household-debt-report/), allowing for differences in coverage and delinquency thresholds.
 
 ---
 
 ### Sources
 
-- [Coinlaw, "Asset-Backed Securities in 2026: A $1.6 Trillion Market" (ABS outstanding ~$1.6tn, 2026 issuance ~$385bn, autos in the lead)](https://coinlaw.io/asset-backed-securities-industry-statistics/)
-- [Auto Remarketing, "3 subprime ABS pool elements pushing losses to near recessionary peaks" (subprime FICO ~550 or lower, expected cumulative loss 20%+)](https://www.autoremarketing.com/subprime/3-subprime-abs-pool-elements-pushing-losses-near-recessionary-peaks)
+- [Synchrony Card Issuance Trust, A(2026-3) prospectus, SynchronySeries provisions, clause (e)](https://www.sec.gov/Archives/edgar/data/1724789/000110465926126293/tm2628834d6_424b5.htm)
+- [OCC, Asset Securitization, Early Amortization Protection](https://occ.treas.gov/publications-and-resources/publications/comptrollers-handbook/files/asset-securitization/pub-ch-asset-securitization.pdf#page=30)
 - [IMF, "US Asset-Backed Securities Monitor", October 2025 (prime auto delinquencies ~1.9%, subprime ~16%)](https://www.imfconnect.org/content/dam/imf/News%20and%20Generic%20Content/GMM/Special%20Features/GMM%20US%20ABS%20Monitor%20October%202025%20.pdf)
 - [NAIC, "Auto Asset-Backed Securities Primer" (trust structure, subordination, overcollateralization, excess spread, reserve account)](https://content.naic.org/sites/default/files/capital-markets-primer-auto-abs.pdf)

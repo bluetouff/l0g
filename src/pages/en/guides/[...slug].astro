@@ -1,10 +1,14 @@
 ---
+import GuideGlossary from '../../../components/GuideGlossary.astro';
+import GuidePath from '../../../components/GuidePath.astro';
+import { createGuideNavigation } from '../../../config/guide-library.ts';
 import CitationBox from '../../../components/CitationBox.astro';
 import FreshnessBadge from '../../../components/FreshnessBadge.astro';
 import GuideOverview from '../../../components/GuideOverview.astro';
 import { getCollection, render } from 'astro:content';
 import '../../../styles/central-bank-figures.css';
 import '../../../styles/guide-signal.css';
+import '../../../styles/guide-figures.css';
 import { guideSocialCard } from '../../../lib/guide-social.mjs';
 import { createEditorialCacheKeys } from '../../../lib/editorial-cache-context.ts';
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
@@ -18,14 +22,18 @@ import { isTranslationStale } from '../../../lib/agent-surface.ts';
 export async function getStaticPaths() {
   const guides = await getCollection('guidesEn', ({ data }) => !data.draft);
   const cacheKey = await createEditorialCacheKeys();
-  return guides.map((guide) => ({
-    params: { slug: guide.id },
-    props: { guide },
-    cacheKey: cacheKey('guidesEn', guide),
-  }));
+  const navigation = createGuideNavigation(guides, 'en');
+  return guides.map((guide) => {
+    const trail = navigation(guide.data.sourceGuide);
+    return {
+      params: { slug: guide.id },
+      props: { guide, trail },
+      cacheKey: cacheKey('guidesEn', guide, trail),
+    };
+  });
 }
 
-const { guide } = Astro.props;
+const { guide, trail } = Astro.props;
 const sourceGuide = (await getCollection('guides')).find((entry) => entry.id === guide.data.sourceGuide);
 const { Content, headings } = await render(guide);
 
@@ -115,7 +123,10 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
   <div class="en-guide-shell">
   <article class="rise max-w-2xl" data-pagefind-body>
     <header class="post-head mb-6">
-      <p class="mono-label post-kicker">// <a href="/en/guides/" class="link-term">Guides</a></p>
+      <p class="mono-label post-kicker">// <a href="/en/guides/" class="link-term">Guides</a>
+        <span aria-hidden="true"> / </span><a class="link-term" href={trail.category.href}>{trail.category.label}</a>
+        {trail.subject && <><span aria-hidden="true"> / </span><a class="link-term" href={trail.subject.href}>{trail.subject.label}</a></>}
+      </p>
 
       <h1 class="post-title mt-3">
         {guide.data.title}
@@ -140,11 +151,15 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       )}
 
       <GuideOverview lang="en" guideId={guide.data.sourceGuide} headings={headings} />
+      <GuidePath lang="en" trail={trail} placement="compact" />
     </header>
 
+    <GuideGlossary lang="en" id={guide.id} source={guide.data.sourceGuide} body={guide.body ?? ''} />
     <div class="prose" id="guide-content">
       <Content />
     </div>
+
+    <GuidePath lang="en" trail={trail} placement="next" />
 
     <EnglishRelatedReading id={guide.id} collection="guidesEn" />
 
@@ -190,7 +205,8 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
     <a href="/en/guides/" class="mono-label link-term mt-6 inline-block">$ cd ../guides</a>
   </article>
 
-  <aside class="en-guide-sidebar" aria-label="Support l0g" data-pagefind-ignore>
+  <aside class="en-guide-sidebar" aria-label="Reading paths and support" data-pagefind-ignore>
+    <GuidePath lang="en" trail={trail} placement="rail" />
     <SupportCard lang="en" />
   </aside>
   </div>

@@ -10,7 +10,7 @@ import WeeklyCta from '../components/WeeklyCta.astro';
 import { sortGuides, sortPosts } from '../lib/agent-surface.ts';
 import { nowComparison } from '../lib/now-comparison.ts';
 import { buildRiskDiffSurface } from '../lib/risk-diff.ts';
-import { isRiskSignalUnavailable, riskSignalMeta } from '../config/risk-signals.ts';
+import { isRiskSignalUnavailable, retainedYen, riskSignalMeta } from '../config/risk-signals.ts';
 import { serializeInlineScriptData } from '../lib/security.ts';
 
 import EnglishGuidesLayout from '../layouts/EnglishGuidesLayout.astro';
@@ -302,13 +302,14 @@ const jsonLd = {
       />
       <div class="signal-grid">
         {signals.map((signal) => {
-          const unavailable = signal.value == null || isRiskSignalUnavailable(signal);
+          const retained = retainedYen(signal);
+          const unavailable = signal.value == null || (isRiskSignalUnavailable(signal) && !retained);
           return (
           <article class="signal-card instrument-plate" id={`signal-${signal.key}`}>
             <div class="signal-reading">
               <div>
                 <span>{english ? names[signal.key]?.shortName : riskSignalMeta[signal.key].identity.shortName}</span>
-                <small>{formatDate(signal.sourceUpdatedAt ?? signal.sourcePublishedAt, true)}</small>
+                <small>{retained && t('Dernier score vérifié · ', 'Last verified score · ')}{formatDate(signal.sourceUpdatedAt ?? signal.sourcePublishedAt, true)}</small>
               </div>
               <strong>
                 {english ? (unavailable ? 'UNAVAILABLE' : signal.value ?? 'n/a') : unavailable ? 'INDISPONIBLE' : signal.value ?? '—'}

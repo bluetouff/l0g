@@ -1,0 +1,91 @@
+---
+import { policy, type Edition } from '../lib/fieldwork';
+interface Props { language: Edition }
+const { language } = Astro.props;
+const en = language === 'en';
+const t = (fr: string, us: string) => en ? us : fr;
+const budget = 10000;
+const reference = 19490;
+const difference = reference - budget;
+const money = (x: number) => new Intl.NumberFormat(en ? 'en-GB' : 'fr-FR', {style:'currency',currency:'EUR',maximumFractionDigits:0}).format(x);
+const draft = 'https://www.consultations-publiques.developpement-durable.gouv.fr/IMG/pdf/arrete_cee_pv_livraison.pdf';
+const consultation = 'https://www.consultations-publiques.developpement-durable.gouv.fr/projet-d-arrete-supprimant-la-fiche-d-operation-a3543.html';
+const actual = 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000054885002/2026-10-22';
+const bonuses = 'https://www.legifrance.gouv.fr/loda/article_lc/LEGIARTI000055232060/2026-12-11';
+const tariff = 'https://media.renault.com/wp-content/uploads/2026/12/c4382265cf61a652976dfefcb9e4141c.pdf#page=1';
+const plant = 'https://www.renaultgroup.com/groupe/implantations/usine-novo-mesto-revoz/';
+const attal = 'https://attalpresident.fr/actualites/gabriel-attal-voiture-electrique-carburants';
+const attalProgramme = 'https://attalpresident.fr/programme/mesures/voiture-electrique-dix-mille-euros';
+const roussel = 'https://www.fabienroussel2027.fr/pages/5QZdgWF4QsPVbUoUlYAAls/production-d-un-million-de-vehicules-electriques-en-france-accessibles-a-100-euros-par-mois';
+---
+<section class="fw-spread" id={t('prix', 'price')}>
+  <figure class="fw-panel">
+    <p class="fw-label">{t('Repère industriel · Prix catalogue au 1er décembre', 'Market benchmark · 1 December list price')}</p>
+    <figcaption>{t('Une voiture neuve à 10 000 € ?', 'A new car for €10,000?')}</figcaption>
+    <div class="fw-bar">
+      <p>{t('Objectif de prix (campagnes)', 'Campaign price target')}<b>{money(budget)}</b></p>
+      <svg viewBox="0 0 19490 680" aria-hidden="true"><rect width={budget} height="680"/></svg>
+    </div>
+    <div class="fw-bar">
+      <p>{t('Twingo E-Tech Evolution · TTC', 'Twingo E-Tech Evolution · incl. VAT')}<b>{money(reference)}</b></p>
+      <svg viewBox="0 0 19490 680" aria-hidden="true">
+        <defs><pattern id="ev-gap" width="300" height="300" patternUnits="userSpaceOnUse"><path d="M0 300L300 0" stroke="var(--color-amber)" stroke-width="55"/></pattern></defs>
+        <rect width={budget} height="680"/><rect x={budget} width={difference} height="680" fill="url(#ev-gap)"/>
+      </svg>
+    </div>
+    <output>
+      <span>{t('Écart avec ce prix de référence', 'Difference from this benchmark')}</span>
+      <strong>{money(difference)}</strong>
+      <span>{money(reference)} − {money(budget)}</span>
+    </output>
+    <p>{t('Renault affiche 19 490 € TTC pour la Twingo Evolution 80 ch, autonomie urbaine, hors aides et options. Elle est assemblée à Novo Mesto, en Slovénie. L’écart mesure deux prix : il ne chiffre ni le coût de production française, ni la subvention nécessaire pour atteindre un objectif de campagne.', 'Renault lists the 80 hp urban-range Twingo Evolution at €19,490 including VAT before incentives and options. It is assembled in Novo Mesto, Slovenia. This is a price difference, not an estimate of French production costs or the subsidy needed to reach a campaign target.')}</p>
+    <div class="fw-docs"><a href={tariff}>{t('Tarif Renault n° 2231-02', 'Renault price list No. 2231-02')} · p. 1 ↗</a><a href={plant}>{t('Site de production', 'Manufacturing site')} ↗</a></div>
+  </figure>
+  <div class="fw-route">
+    <p class="fw-label">Polradar.fr · {t('Propositions de campagne', 'Campaign proposals')}</p>
+    <h2>{t('Deux prix, plusieurs dispositifs', 'Two prices, several mechanisms')}</h2>
+    <h3>Gabriel Attal</h3>
+    <p>{t('Le 25 décembre, il reprend son objectif d’une voiture électrique française à 10 000 €. Il propose séparément une aide à l’achat de véhicules électriques d’occasion et un leasing sur l’occasion. La question du financement et celle de l’accès au marché de seconde main restent distinctes.', 'On December 25, he reiterated his goal of a French electric car for €10,000. He separately proposes a used-EV purchase incentive and used-car leasing. Financing a new car and opening access to the second-hand market are distinct questions.')}</p>
+    <div class="fw-docs"><a href={policy.ev.attal}>{t('Fiche Polradar · bonus occasion', 'Polradar record · used EV bonus')} ↗</a><a href={attal}>{t('Programme du 25 décembre', 'December 25 campaign text')} ↗</a></div>
+    <h3>Fabien Roussel</h3>
+    <p>{t('À Avion le 6 décembre, il vise un million de petites voitures électriques fabriquées en France par an, à moins de 10 000 € à l’achat ou moins de 100 € par mois, avec des aides d’État réservées à la production française. Le montant mensuel ne dit rien du premier versement, de la durée ou du prix de rachat final.', 'In Avion on December 6, he called for one million small electric cars made in France each year, priced below €10,000 to buy or below €100 per month, with state support restricted to French production. The monthly price alone does not establish the initial payment, term or final purchase price.')}</p>
+    <div class="fw-docs"><a href={policy.ev.roussel}>{t('Fiche Polradar · production et prix', 'Polradar record · production and prices')} ↗</a><a href={roussel}>{t('Proposition officielle', 'Campaign proposal')} ↗</a></div>
+  </div>
+</section>
+<section class="fw-cross" id={t('aides', 'incentives')}>
+  <p class="fw-label">{t('28 décembre 2026 · Projet d’arrêté en consultation', '28 December 2026 · Draft order under consultation')}</p>
+  <h2>{t('L’aide à l’occasion dans le viseur', 'Used-car support under review')}</h2>
+  <p>{t('Les certificats d’économies d’énergie (CEE) obligent les fournisseurs d’énergie à financer des économies. Les fiches standardisées déterminent les opérations éligibles et le volume de certificats associé ; la prime versée dépend des offres et des conditions. Le gouvernement souhaite recentrer ce dispositif automobile sur le neuf : il invoque le faible recours à la fiche occasion, la faiblesse des primes et la difficulté de contrôler des demandes répétées sur un même véhicule. Aucun montant de fraude n’est établi par cette présentation. Le pari du ministère est qu’en subventionnant le neuf aujourd’hui, les voitures abordables arriveront demain sur le marché de l’occasion. Le délai et le prix de revente restent à mesurer.', 'France’s energy-saving certificates (CEEs) require energy suppliers to fund energy savings. Standardised operation sheets define eligibility and certificate volumes; the actual incentive depends on offers and conditions. The government wants to refocus this vehicle scheme on new cars, citing low uptake, modest incentives and the difficulty of checking repeat claims on the same vehicle. Its consultation notice does not quantify fraud. The ministry’s premise is that support for new cars today will ultimately create an affordable supply of used ones. The time lag and resale price remain to be measured.')}</p>
+  <div class="fw-comparison">
+    <div>
+      <p class="fw-label">TRA-EQ-133 · {t('Occasion', 'Used vehicles')}</p>
+      <h3>{t('Suppression proposée', 'Proposed removal')}</h3>
+      <p>{t('La fiche en vigueur prévoit des opérations engagées avant septembre 2030, avec des critères de première immatriculation, de batterie et de détention. Elle prévoit 42 200 kWh cumac par véhicule éligible : un volume de certificats, pas 42 200 € ni un montant de prime garanti. L’article 2 II du projet supprimerait la fiche.', 'The current sheet covers transactions initiated before September 2030, subject to registration, battery and holding-period criteria. It assigns 42,200 cumulative discounted kWh per eligible vehicle: a certificate volume, not €42,200 or a guaranteed incentive. Article 2 II of the draft would remove the sheet.')}</p>
+      <div class="fw-docs"><a href={actual}>{t('Fiche en vigueur', 'Current sheet')} ↗</a><a href={draft+'#page=3'}>{t('Projet · art. 2 II', 'Draft · Art. 2 II')} ↗</a></div>
+    </div>
+    <div>
+      <p class="fw-label">TRA-EQ-117 · {t('Neuf', 'New vehicles')}</p>
+      <h3>{t('Bonification prolongée ?', 'Enhanced support extended?')}</h3>
+      <p>{t('L’article 3 étendrait d’un an les bonifications existantes (coefficients 15 et 20) pour les ménages des déciles 6 à 8 parcourant plus de 12 000 km/an, sous conditions d’éligibilité. Les dates d’engagement et d’achèvement passeraient de janvier et juillet 2027 à janvier et juillet 2028. Ces coefficients multiplient le volume de certificats, pas le prix du véhicule.', 'Article 3 would extend existing enhancements (multipliers of 15 and 20) by one year for households in income deciles six to eight driving over 12,000 km/year, subject to eligibility conditions. Engagement and completion deadlines would move from January and July 2027 to January and July 2028. The multipliers apply to the certificate volume, not the vehicle’s price.')}</p>
+      <div class="fw-docs"><a href={bonuses}>Art. 3-7-3 · VIII ↗</a><a href={draft+'#page=3'}>{t('Projet · art. 3', 'Draft · Art. 3')} ↗</a></div>
+    </div>
+  </div>
+  <p class="fw-follow"><strong>{t('Statut : consultation jusqu’au 18 janvier 2027', 'Status: consultation until January 18, 2027')}</strong>{t('L’article 4 prévoit une entrée en vigueur le lendemain de la publication de l’arrêté. Le projet ne précise pas de disposition transitoire particulière pour les dossiers occasion déjà engagés. Il faut vérifier le texte finalement publié et les dispositions applicables avant de conclure sur leur sort. À distinguer de la fin des nouveaux engagements au 31 décembre 2026 pour la bonification spécifique destinée à certains services d’aide à domicile et professionnels des services à la personne (art. 3-7-3 XIII).', 'Article 4 provides for entry into force the day after the order is published. The draft does not contain a specific transition for used-EV transactions already initiated. The final published text and applicable rules need to be checked before determining their treatment. Separately, the enhanced used-car lane for eligible home-care and personal-service providers closes to new engagements on December 31, 2026 (Art. 3-7-3 XIII).')} <a href={consultation}>{t('Consultation officielle', 'Official consultation')} ↗</a></p>
+</section>
+<section class="fw-spread" id={t('cout-usage', 'running-cost')}>
+  <figure class="fw-panel">
+    <p class="fw-label">{t('Simulation · 10 000 km', 'Illustration · 10,000 km')}</p>
+    <figcaption>{t('Le prix de l’électricité change la facture', 'Charging prices change the bill')}</figcaption>
+    <div class="fw-bar"><p>{t('Hypothèse · 20 kWh facturés/100 km à 0,175 €/kWh', 'Assumption · 20 billed kWh/100 km at €0.175/kWh')}<b>{money(350)}</b></p><svg viewBox="0 0 1000 36" aria-hidden="true"><rect width="350" height="36"/></svg></div>
+    <div class="fw-bar"><p>{t('Même consommation à 0,50 €/kWh', 'Same consumption at €0.50/kWh')}<b>{money(1000)}</b></p><svg viewBox="0 0 1000 36" aria-hidden="true"><rect width="1000" height="36" class="fw-gold"/></svg></div>
+    <p>{t('La fiche de campagne d’Attal du 10 octobre compare environ 1 400 € d’essence à 350 € d’électricité rechargée à domicile pour 10 000 km. Avec 2 000 kWh facturés, cette somme correspond à 17,5 centimes/kWh. À 50 centimes, la facture passe à 1 000 €. Ces tarifs sont des hypothèses, pas des offres de recharge. Hors frais de session, abonnement, stationnement, assurance, entretien et coût du véhicule.', 'Attal’s October 10 campaign sheet compares around €1,400 of petrol with €350 of home electricity per 10,000 km. At 2,000 billed kWh, that amounts to 17.5 cents/kWh. At 50 cents, the bill is €1,000. These rates are assumptions, not charging offers. Session fees, subscriptions, parking, insurance, maintenance and vehicle costs are excluded.')}</p>
+    <div class="fw-docs"><a href={attalProgramme}>{t('Source de l’hypothèse de campagne', 'Source for campaign estimate')} ↗</a></div>
+  </figure>
+  <section class="fw-route">
+    <h2>{t('Les pièces qui permettraient de trancher', 'The records that would resolve the questions')}</h2>
+    <details open><summary>{t('Prix · un véhicule réellement achetable', 'Price · a vehicle actually available to buy')}</summary><p>{t('Un tarif daté pour une version fabriquée en France, avec son prix avant et après aides, son autonomie et les frais obligatoires. Pour une offre mensuelle : premier loyer, durée, kilométrage, valeur résiduelle et conditions de restitution.', 'A dated price list for a French-made version, with price before and after incentives, range and mandatory fees. For monthly offers: upfront payment, term, mileage, residual value and return conditions.')}</p></details>
+    <details><summary>{t('Financement · qui supporte la différence ?', 'Funding · who bears the gap?')}</summary><p>{t('Un chiffrage des coûts, les volumes attendus et les critères de distribution. Un CEE financé par les obligations des énergéticiens ne se confond pas avec une dépense budgétaire de l’État. Une promesse de prix ne fixe pas à elle seule le mécanisme de financement.', 'A cost estimate, expected volumes and distribution criteria. A certificate financed through energy suppliers’ obligations is not the same as a government budget expenditure. A promised price alone does not determine the funding mechanism.')}</p></details>
+    <details><summary>{t('Occasion · effet mesurable des aides', 'Used vehicles · measurable incentive effects')}</summary><p>{t('Rechercher les volumes réellement certifiés et les primes versées par catégorie, puis les données de transactions et les contrôles de doublons. L’argument d’un effet d’aubaine ne suffit pas à en mesurer l’ampleur.', 'Look for actual certified volumes and incentives paid by category, alongside transaction data and duplicate checks. The claim that a subsidy would fund purchases that would happen anyway does not measure the scale of that effect.')}</p></details>
+  </section>
+</section>
+<p class="fw-follow"><strong>{t('18 janvier 2027 · Fin de la consultation', '18 January 2027 · End of consultation')}</strong>{t('Vérifier la synthèse, le texte signé au Journal officiel et les règles transitoires éventuelles. Puis revenir aux dispositifs de campagne avec les coûts et critères effectivement publiés.', 'Check the consultation summary, the signed order in the Official Journal and any transitional rules. Then revisit the campaign policies using the actual published costs and criteria.')} <a href={consultation}>{t('Suivre la consultation', 'Follow the consultation')} ↗</a></p>

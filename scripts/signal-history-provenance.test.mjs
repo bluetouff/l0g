@@ -203,7 +203,6 @@ test('la méthode opérationnelle est attribuée uniquement à la révision prod
 
 test('la valeur native courante reste distincte de la normalisation 0-100', async () => {
   const temporary = await mkdtemp(resolve(tmpdir(), 'l0g-signal-history-'));
-  const previousCwd = process.cwd();
   await mkdir(resolve(temporary, 'public'), { recursive: true });
   await writeFile(resolve(temporary, 'public/risk.json'), JSON.stringify({
     updated: '2026-08-03T08:00:00Z',
@@ -219,22 +218,26 @@ test('la valeur native courante reste distincte de la normalisation 0-100', asyn
       fallbackUsed: false,
       sourceUpdatedAt: '2026-08-03T04:03:17Z',
       observedAt: '2026-08-01T00:00:00Z',
+    }, {
+      key: 'yen', value: 10, scale: 100, sourceStatus: 'fallback', fallbackUsed: true,
+      qualityStatus: 'degraded', sourceUpdatedAt: '2026-08-02T18:00:00Z',
+      observedAt: '2026-07-31T00:00:00Z',
     }],
   }));
 
   try {
-    process.chdir(temporary);
-    const { buildSignalHistorySurface } = await import(`../src/lib/signal-history.ts?raw=${process.pid}`);
-    const current = buildSignalHistorySurface().observations.find((item) => (
-      item.instrument === 'us' && item.evidenceTier === 'current-snapshot'
-    ));
+    const { current: { us: current, yen } } = surfaceAt(temporary, '2026-08-03T08:00:00Z');
 
+    assert.equal(current?.evidenceTier, 'current-snapshot');
     assert.equal(current?.value, 31);
     assert.equal(current?.rawValue, 0.04);
     assert.equal(current?.observedAt, '2026-08-01T00:00:00.000Z');
     assert.equal(current?.backtestUsable, true);
+    assert.equal(yen?.evidenceTier, 'current-snapshot');
+    assert.equal(yen?.value, 10);
+    assert.equal(yen?.fallbackUsed, true);
+    assert.equal(yen?.backtestUsable, false);
   } finally {
-    process.chdir(previousCwd);
     await rm(temporary, { force: true, recursive: true });
   }
 });

@@ -2,7 +2,7 @@
 title: "Lire un 10-K : le rapport annuel de la SEC"
 description: "Guide de référence pour lire un formulaire 10-K : la carte du document, par où commencer vraiment, comment distinguer un facteur de risque réel d'un passe-partout, lire la discussion de la direction et les notes aux comptes, repérer les faiblesses de contrôle. Le document le plus complet sur une société cotée, lu par priorités."
 pubDate: 2026-06-21T16:00:00+02:00
-updatedDate: 2026-06-21T16:00:00+02:00
+updatedDate: 2026-12-31T13:24:00+01:00
 tags: ["marchés", "régulation", "analyse fondamentale", "méthodologie"]
 category: marches
 summary: "Le formulaire 10-K est le rapport annuel qu'une société cotée américaine dépose auprès de la SEC. Document dense et normalisé, il se lit par priorités : discussion de la direction, facteurs de risque, notes aux comptes."
@@ -11,11 +11,13 @@ draft: false
 
 *Le 10-K est le document le plus complet qui existe sur une société cotée américaine, et le plus intimidant. Des dizaines de pages normalisées, dont une grande partie est du passe-partout juridique. La compétence n'est pas de tout lire, c'est de savoir où se cache le signal : les facteurs de risque qui ont changé d'une année sur l'autre, la discussion de la direction, les notes de bas de page des comptes. Ce guide donne la carte et l'ordre de lecture.*
 
-Posons la définition. Le formulaire 10-K est le rapport annuel qu'une société cotée dépose auprès de la [SEC](/glossaire/#sec) au titre du Securities Exchange Act. Il rassemble, dans un format standardisé, la description de l'activité, les risques, les comptes audités et l'analyse de la direction. Sa standardisation est sa force : elle permet de comparer une société à elle-même dans le temps, et à ses pairs.
+Posons la définition. Le formulaire 10-K est le rapport annuel qu'une société cotée dépose auprès de la [SEC](/glossaire/sec/) au titre du Securities Exchange Act. Il rassemble, dans un format standardisé, la description de l'activité, les risques, les comptes audités et l'analyse de la direction. Sa standardisation est sa force : elle permet de comparer une société à elle-même dans le temps, et à ses pairs.
 
 ## Quand il tombe, et pour qui
 
-Le 10-K se dépose sur [EDGAR](/glossaire/#edgar) dans un délai fonction de la taille de la société, mesurée par son flottant. Les grands déposants accélérés, au flottant d'au moins **700 millions** de dollars, disposent de **60 jours** après la clôture de l'exercice ; les déposants accélérés, entre **75 et 700 millions**, de **75 jours** ; les autres, de **90 jours**. Ce calendrier détermine quand l'information arrive, et donc quand la lire.
+Sur [EDGAR](/glossaire/edgar/), relevez la case cochée en couverture du [10-K, instruction A](https://www.sec.gov/files/form10-k.pdf). Après la clôture de l’exercice, le délai de dépôt est de **60 jours** pour un *large accelerated filer*, **75 jours** pour un *accelerated filer* et **90 jours** pour les autres.
+
+Pour entrer dans les deux premières catégories, le flottant doit atteindre respectivement 700 millions de dollars ou se situer entre 75 millions inclus et 700 millions exclus. La [SEC, section 1340](https://www.sec.gov/about/divisions-offices/division-corporation-finance/financial-reporting-manual/frm-topic-1) tient aussi compte de l’ancienneté des obligations déclaratives, du dépôt d’un rapport annuel et du régime des petites sociétés. À titre d’exemple, une société qui remplit pour la première fois le critère de revenus des *smaller reporting companies* avec 300 millions de flottant et 80 millions de revenus annuels peut relever du délai de 90 jours. Les règles de sortie de chaque catégorie sont distinctes.
 
 ## La carte du document
 
@@ -27,7 +29,9 @@ Surtout, ne pas lire de la première à la dernière page. L'ordre efficace comm
 
 ## Facteurs de risque : repérer les changements substantiels
 
-La rubrique 1A est un piège pour le lecteur naïf, car l'essentiel y est du boilerplate destiné à se protéger juridiquement. La technique consiste à comparer la rubrique d'une année sur l'autre : un risque nouvellement ajouté, ou retiré, ou reformulé, en dit plus que la liste entière. Méfiance, surtout, devant un risque présenté comme purement hypothétique alors qu'il s'est déjà matérialisé : la SEC a sanctionné des sociétés pour avoir décrit au conditionnel des dangers qu'elles savaient réalisés, du laboratoire Mylan, condamné à une pénalité de **30 millions** de dollars, à Yahoo et à SolarWinds sur le volet cybersécurité. Le signal n'est pas la longueur de la liste, c'est ce qui y est spécifique et ce qui a bougé.
+Comparez la rubrique 1A sur deux exercices. Si une entreprise dit qu’une intrusion « pourrait » survenir, vérifiez la chronologie des incidents. Selon la [SEC, en octobre 2024](https://www.sec.gov/newsroom/press-releases/2024-174), Unisys décrivait encore ce risque comme hypothétique alors qu’elle connaissait déjà deux intrusions liées à SolarWinds. Les quatre sociétés sanctionnées dans cette affaire sont **Unisys, Avaya, Check Point et Mimecast**.
+
+Le **20 novembre 2025**, la SEC, [SolarWinds et son responsable de la sécurité Timothy Brown](https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26423) ont déposé un accord mettant définitivement fin à l’action civile distincte de la SEC contre eux. Dans un autre dossier, le laboratoire [Mylan a payé une pénalité civile de 30 millions de dollars](https://www.sec.gov/enforcement-litigation/distributions-harmed-investors/sec-v-mylan-nv-119-cv-2904-rdm-ddc) en 2019.
 
 ## La discussion de la direction, l'entreprise vue d'en haut
 
@@ -51,4 +55,4 @@ Ce guide s'appuie sur des sources primaires : le formulaire 10-K et les règleme
 
 ---
 
-**Sources principales :** SEC, formulaire 10-K et instructions ; SEC, Regulation S-K (dont rubrique 303 pour la discussion de la direction et rubrique 106 pour la cybersécurité) et Regulation S-X ; définitions des catégories de déposants (large accelerated, accelerated, non-accelerated) de la règle 12b-2 de l'Exchange Act ; actions de la SEC relatives aux facteurs de risque trompeurs (Mylan, Yahoo, SolarWinds). Les délais et seuils cités proviennent de ces sources.
+**Textes de référence.** Le [formulaire 10-K](https://www.sec.gov/files/form10-k.pdf) renvoie aux rubriques de la Regulation S-K et aux exigences comptables de la Regulation S-X. Le [manuel de la SEC](https://www.sec.gov/about/divisions-offices/division-corporation-finance/financial-reporting-manual/frm-topic-1) détaille les catégories de déposants de la règle 12b-2 et les délais applicables.

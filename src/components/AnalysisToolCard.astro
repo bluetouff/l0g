@@ -1,123 +1,83 @@
 ---
+import ToolIcon from './ToolIcon.astro';
 import { toolPreviews } from '../config/tool-previews.ts';
+import { thumbnailUrl } from '../config/tool-topics.ts';
 import type { AnalysisTool } from '../config/analysis-tools.ts';
-interface Props { tool: AnalysisTool; lang?: 'fr' | 'en'; index: number; image?: string; }
-const { tool, lang = 'fr', index, image } = Astro.props;
+
+interface Props { tool: AnalysisTool; lang: 'fr' | 'en'; topic: string; format: string }
+const { tool, lang, topic, format } = Astro.props;
 const copy = tool[lang];
-const isFr = lang === 'fr';
-const preview = toolPreviews[tool.id]?.[lang];
-const placement = {
-  article: isFr ? 'Dans l’analyse' : 'Inside the analysis',
-  guide: isFr ? 'Dans le guide' : 'Inside the guide',
-  standalone: isFr ? 'Outil autonome' : 'Standalone tool',
-}[tool.placement ?? 'standalone'];
+const fr = lang === 'fr';
+const preview = toolPreviews[tool.id][lang];
+const shortTitles: Record<string, string> = {
+  'stablecoinrevenue-article': fr ? 'Le revenu des réserves de stablecoins' : 'Stablecoin reserve income',
+  'eudi-request-audit': fr ? 'Identité numérique et données demandées' : 'Digital identity and data requests',
+  'invoice-platform-cost': fr ? 'Le coût des plateformes de facturation' : 'E-invoicing platform costs',
+};
+const title = shortTitles[tool.id] ?? copy.title.replace(/^(L’angle mort|Blind spot) \d+ · /, '');
 ---
 
-<article class="analysis-tool-card" data-tool={tool.id} data-filter-card>
+<article data-tool={tool.id} data-topic={topic} data-keywords={[copy.title, copy.eyebrow, tool.category].join(' ')} data-placement={tool.placement ?? 'standalone'}>
   <h3>
-    <button type="button" class="tool-select" data-tool-select aria-controls={`preview-${tool.id}`} disabled>
-      {image
-        ? <img class="tool-thumbnail" src={image} alt="" width="96" height="72" loading="lazy" decoding="async" />
-        : <span class="tool-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>}
-      <span><span class="tool-label">{copy.title}</span><span class="analysis-tool-question">{copy.question}</span></span>
-      <span class="tool-arrow" aria-hidden="true"></span>
-    </button>
-    <a class="tool-direct" href={copy.href} aria-label={(isFr ? 'Ouvrir ' : 'Open ') + copy.title}>
-      <span aria-hidden="true">↗</span>
+    <a class="open" href={copy.href}>
+      <img src={thumbnailUrl(tool.id)} alt="" width="98" height="65" loading="lazy" decoding="async" />
+      <span><strong>{title}</strong><span class="question">{copy.question}</span></span>
+      <ToolIcon name="out" size={19} />
     </a>
   </h3>
-  <div data-tool-panel id={`preview-${tool.id}`}>
-    <div class="tool-sheet">
-      {image && <img src={image} alt="" width="1200" height="630" loading="lazy" decoding="async" />}
-      <div class="tool-copy">
-        <p class="analysis-tool-kind">{copy.eyebrow}<span>{placement}</span></p>
-        <p class="tool-panel-title">{copy.title}</p>
-        <p class="analysis-tool-description">{copy.description}</p>
-        {preview && <div class="tool-preview" aria-label={isFr ? 'Aperçu du parcours dans l’outil' : 'Preview of the tool workflow'}>
-          <div class="preview-inputs"><span class="preview-label">{isFr ? 'À explorer' : 'Explore'}</span><span>{preview[0]}</span><span>{preview[1]}</span></div>
-          <span class="preview-connector" aria-hidden="true">→</span>
-          <div class="preview-output"><span class="preview-label">{isFr ? 'À lire' : 'Read'}</span><span>{preview[2]}</span></div>
-        </div>}
-        <footer>
-          <a class="analysis-tool-open" href={copy.href}>{isFr ? 'Explorer l’outil' : 'Explore the tool'}<span aria-hidden="true">↗</span></a>
-          <a class="analysis-tool-article" href={copy.articleHref}>{tool.placement === 'guide' ? copy.articleLabel : (isFr ? 'L’enquête et ses sources' : 'The investigation and sources')}<span aria-hidden="true">→</span></a>
-        </footer>
-      </div>
+  <button type="button" class="bookmark" hidden aria-pressed="false"
+    aria-label={(fr ? 'Favori · ' : 'Favourite · ') + title}>
+    <ToolIcon name="tag" />
+  </button>
+  <details>
+    <summary aria-label={format + (fr ? ' · Aperçu et sources · ' : ' · Preview and sources · ') + title}>
+      {format}<ToolIcon name="down" size={14} />
+    </summary>
+    <div class="preview">
+      <p>{copy.description}</p>
+      <p>{preview[0]} · {preview[1]} → <strong>{preview[2]}</strong></p>
+      <a href={copy.articleHref}>{copy.articleLabel} <ToolIcon name="next" size={16} /></a>
     </div>
-  </div>
+  </details>
 </article>
 
 <style>
-  .analysis-tool-card { min-width: 0; border-bottom: 1px solid var(--color-line); }
-  h3 { display:flex; align-items:center; gap:.3rem; }
-  .tool-thumbnail { width:clamp(4rem,7vw,5.75rem); height:auto; aspect-ratio:1.35; object-fit:cover; border-radius:.4rem; }
-  .tool-direct { display:grid; place-items:center; flex:none; width:44px; height:44px; color:var(--color-signal); font:500 1.15rem/1 var(--font-mono); }
-  .tool-direct:hover { background:var(--color-surface); border-radius:.4rem; }
-  .tool-select {
-    min-width:0;
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: clamp(.65rem, 1.4vw, 1.25rem);
-    width: 100%;
-    align-items: center;
-    padding: .95rem .6rem;
-    color: var(--color-bright);
-    text-align: left;
-    font: 520 1.075rem/1.35 var(--font-read);
+  article { position:relative; border-bottom:1px solid var(--color-line); padding:1rem 0; overflow-wrap:anywhere; }
+  article[hidden], button[hidden] { display:none; }
+  h3 { margin:0; font:inherit; }
+  .open { display:grid; grid-template-columns:6.125rem minmax(0,1fr) auto; align-items:center; gap:1.2rem; margin-right:3rem; text-decoration:none; color:var(--color-bright); }
+  img { width:100%; height:4.0625rem; border-radius:7px; object-fit:cover; }
+  .open > span { padding-right:10.2rem; }
+  .open strong { display:block; font:595 1.055rem/1.32 var(--font-read); letter-spacing:-.025em; }
+  .question { display:block; margin-top:.26rem; font:400 .86rem/1.5 var(--font-read); color:var(--color-nav-idle); text-wrap:pretty; }
+  .open :global(svg), .open:hover strong, summary:hover, details[open] summary, button:hover, button[aria-pressed=true], .preview a { color:var(--color-signal); }
+  .bookmark { display:grid; place-items:center; position:absolute; top:1.65rem; right:-.4rem; width:44px; height:44px; cursor:pointer; color:var(--color-nav-idle); }
+  button[aria-pressed=true] :global(svg) { fill:currentColor; }
+  summary { display:flex; align-items:center; gap:.45rem; position:absolute; top:1.65rem; right:5.25rem; width:10.2rem; min-height:44px; cursor:pointer; color:var(--color-nav-idle); font:480 .65rem/1.45 var(--font-mono); text-transform:uppercase; letter-spacing:.035em; list-style:none; }
+  summary::-webkit-details-marker { display:none; }
+  summary::before { content:''; width:5px; height:5px; flex:none; border-radius:50%; background:var(--color-signal); }
+  details[open] summary :global(svg) { transform:rotate(180deg); }
+  .preview { margin:1rem 0 0 7.325rem; padding:1rem 1.2rem; border-radius:8px; background:var(--color-surface); color:var(--color-prose); font-size:.9rem; line-height:1.6; }
+  .preview p + p { margin:.6rem 0; }
+  .preview a { display:inline-flex; align-items:center; gap:.5rem; }
+  .preview a:hover { text-decoration:underline; }
+  :is(a,button,summary):focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
+  @media(max-width:1050px) {
+    .open { grid-template-columns:5rem minmax(0,1fr) auto; gap:.85rem; align-items:start; }
+    .open > span { padding:0; }
+    .open > :global(svg) { margin-top:.25rem; }
+    .bookmark { top:.4rem; }
+    summary { position:static; width:fit-content; margin:.1rem 0 -.5rem 5.85rem; min-height:32px; }
+    .preview { margin:.9rem 0 0; }
   }
-  .tool-select:enabled { cursor: pointer; }
-  .tool-number, .tool-arrow { color: var(--color-nav-idle); font: 400 .8rem var(--font-mono); }
-  .tool-select:enabled .tool-arrow::after { content:'+'; font-size:1.2rem; }
-  .tool-select[aria-expanded=true] .tool-arrow::after { content:'−'; }
-  .tool-select[aria-expanded=true] {
-    background: linear-gradient(90deg, color-mix(in srgb,var(--color-signal) 8%,transparent),transparent);
-    box-shadow: inset 2px 0 var(--color-signal);
+  @media(max-width:680px) {
+    article { padding:.95rem 0; }
+    .open { grid-template-columns:4.25rem minmax(0,1fr); gap:.75rem; margin-right:2.1rem; }
+    .open > :global(svg) { display:none; }
+    .open strong { font-size:.95rem; }
+    img { height:3.75rem; }
+    .question { font-size:.8rem; line-height:1.42; }
+    summary { margin-left:5rem; font-size:.625rem; }
+    .bookmark { right:-.65rem; }
   }
-  .tool-select[aria-expanded=true] :is(.tool-number,.tool-label,.tool-arrow), .tool-select:hover .tool-label { color: var(--color-signal); }
-  .analysis-tool-question { display: block; margin-top: .25rem; color: var(--color-nav-idle); font: 400 .91rem/1.5 var(--font-read); }
-  .tool-sheet { border-radius: var(--radius-panel); border: 1px solid var(--color-line); background: var(--color-surface); overflow: hidden; }
-  .tool-sheet img { display: block; width: 100%; height: auto; aspect-ratio: 40/21; object-fit: cover; }
-  .tool-copy { padding: clamp(1rem, 2vw, 1.5rem); }
-  .analysis-tool-kind { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .3rem .6rem; color: var(--color-signal); font: .72rem/1.5 var(--font-mono); }
-  .analysis-tool-kind span { color: var(--color-nav-idle); }
-  .tool-panel-title { margin: .8rem 0; font: 550 1.4rem/1.3 var(--font-mono); letter-spacing: -.03em; text-wrap: balance; }
-  .analysis-tool-description { margin: .55rem 0 1.1rem; color: var(--color-prose); font: 400 .965rem/1.6 var(--font-read); }
-  footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .4rem .8rem; }
-  footer a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; font: 500 .85rem/1.45 var(--font-read); }
-  .analysis-tool-open { color: var(--color-ink); background: var(--color-signal); border-radius: .5rem; padding: 0 .85rem; }
-  .analysis-tool-article { color: var(--color-paper); }
-  footer a:hover { text-decoration: underline; text-underline-offset: .25rem; }
-  footer a:focus-visible, .tool-direct:focus-visible, .tool-select:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 2px; }
-  @media(min-width:861px) {
-    :global([data-tool-list][data-enhanced]) .analysis-tool-card:not([hidden]) { display: contents; }
-    :global([data-tool-list][data-enhanced]) h3 { grid-column: 1; align-self: start; border-bottom: 1px solid var(--color-line); }
-    :global([data-tool-list][data-enhanced]) [data-tool-panel] { grid-column: 2; grid-row: 1 / -1; min-width: 0; }
-    :global([data-tool-list][data-enhanced]) .tool-sheet {
-      position: sticky;
-      top: 1rem;
-      max-height: calc(100dvh - 2rem);
-      overflow-y: auto;
-    }
-  }
-  @media(max-width:860px) {
-    .tool-sheet { margin-bottom: .85rem; }
-    .tool-select { padding: .9rem .25rem; font-size: 1rem; gap:.6rem; }
-    .tool-thumbnail { width:clamp(3.2rem,14vw,4.4rem); aspect-ratio:1; }
-    .tool-panel-title, .analysis-tool-kind { display: none; }
-    .tool-copy { display: flex; flex-direction: column; }
-    .tool-copy .analysis-tool-description { order: 1; margin: .6rem 0 0; }
-    .tool-copy .tool-preview { font-size: .79rem; margin-bottom: .7rem; }
-    .tool-copy footer { column-gap: .5rem; }
-    .tool-copy footer a { font-size: .8rem; }
-    .tool-copy .analysis-tool-open { padding-inline: .65rem; }
-    .analysis-tool-description { font-size: .9rem; margin-top: 0; }
-    .tool-sheet img { display:none; }
-  }
-  .tool-preview { display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,.9fr);gap:.7rem;align-items:center;border:1px solid var(--color-line);border-radius:10px;padding:.8rem;margin:0 0 1rem;background:linear-gradient(120deg,color-mix(in srgb,var(--color-signal) 3%,transparent),transparent 60%,color-mix(in srgb,var(--color-accent) 3%,transparent));font:400 .82rem/1.55 var(--font-read); }
-  .preview-inputs,.preview-output { display:grid;gap:.35rem; }
-  .preview-inputs>span:not(.preview-label) { border-bottom:1px solid var(--color-line);padding-bottom:.25rem;color:var(--color-paper); }
-  .preview-label { color:var(--color-muted);font:400 .67rem/1.5 var(--font-mono);text-transform:uppercase;letter-spacing:.05em; }
-  .preview-output>span:last-child { color:var(--color-signal); }
-  .preview-connector { color:var(--color-accent);font-size:1rem; }
-  @media(max-width:360px) { .tool-thumbnail { display:none; } .tool-select:has(.tool-thumbnail) { grid-template-columns:minmax(0,1fr) auto; } .tool-preview { gap:.5rem;padding:.65rem; } }
 </style>

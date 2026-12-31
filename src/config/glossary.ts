@@ -30,6 +30,9 @@ const rawGlossarySections: GlossarySourceSection[] = [
   titre: 'Banques & gestion du bilan',
   accent: 'var(--color-topic-blue)',
   entries: [
+    { sigle: 'H.8', nom: 'Bilan agrégé des banques commerciales aux États-Unis', def: 'Relevé hebdomadaire de la Réserve fédérale. Les encours de crédit y intègrent les prêts effectivement tirés, y compris sur des lignes accordées précédemment.', guide: '/guides/lire-credit-bancaire-americain-h8-sloos/' },
+    { sigle: 'SLOOS', nom: 'Enquête de la Fed sur les conditions de crédit', def: 'Enquête auprès des responsables du crédit sur les critères d’octroi, les conditions des prêts et la demande. Le solde net de durcissement soustrait la part des banques qui assouplissent leurs critères à celle des banques qui les durcissent.', guide: '/guides/lire-credit-bancaire-americain-h8-sloos/' },
+    { sigle: 'Bêta des dépôts', nom: 'Transmission des taux au coût des dépôts', def: 'Variation du taux moyen payé sur les dépôts divisée par celle du taux de référence sur la même période. Le résultat dépend notamment de l’inclusion des comptes non rémunérés.', guide: '/guides/calculer-beta-depots-banque/' },
     {
       sigle: 'Point de retrait privatif', nom: 'Retrait réservé aux clients du réseau',
       def: 'Lieu où un commerçant ou un guichet partenaire remet des espèces aux clients du réseau qui lui a confié ce service. Dans le décompte français de 2025, le retrait se fait aux heures d’ouverture, sans obligation d’achat.',
@@ -564,6 +567,12 @@ const rawGlossarySections: GlossarySourceSection[] = [
       {"sigle":"Rachat d’actions","nom":"Share buyback","def":"Opération par laquelle une entreprise rachète ses propres titres. Les achats peuvent réduire le nombre d’actions en circulation ou compenser des émissions, notamment pour des plans salariés. Le montant dépensé, le volume racheté et la variation nette des actions mesurent des effets différents. Le prix payé et les autres usages de la trésorerie comptent pour apprécier la création de valeur.","guide":"/posts/rachats-actions-anti-dilution-microsoft-airbus/"},
       {"sigle":"Actions propres","nom":"Treasury shares","def":"Titres de son propre capital détenus par une entreprise. Ils sont exclus du nombre d’actions en circulation pendant leur détention, sans être nécessairement annulés : ils peuvent être transférés ultérieurement. IAS 32 les porte en déduction des capitaux propres, et non comme un actif financier.","guide":"/posts/rachats-actions-anti-dilution-microsoft-airbus/"},
       {"sigle":"Rémunération en actions","nom":"Stock-based compensation","def":"Rémunération réglée ou fondée sur des titres de l’entreprise, dont les conditions d’acquisition des droits et d’évaluation dépendent du plan. Pour les attributions réglées en actions, la charge comptable et le décaissement éventuel de rachats sont distincts. Une charge non monétaire peut s’accompagner d’une dilution ou de trésorerie dépensée pour la compenser.","guide":"/posts/rachats-actions-anti-dilution-microsoft-airbus/"},
+      { sigle: 'Arbitrage de fusion', nom: 'Achat de la cible après l’annonce d’une offre', def: 'Stratégie visant à gagner l’écart entre le cours d’achat de la cible et la valeur offerte par l’acquéreur. Si une offre en numéraire échoue, le résultat dépend du prix auquel le porteur peut revendre les actions.', guide: '/guides/calculer-rendement-arbitrage-fusion/' },
+      { sigle: 'Rendement annualisé', nom: 'Rendement exprimé sur un an', def: 'Taux équivalent sur un an au rendement d’une période. Avec une annualisation composée sur 365 jours, on élève un plus le rendement de période à la puissance 365 divisée par le nombre de jours, puis on retranche un.', guide: '/guides/calculer-effet-report-fusion-rendement-annualise/' },
+      { sigle: 'Frais d’emprunt de titres', nom: 'Commission de prêt de titres', def: 'Montant facturé à l’emprunteur pour disposer de titres pendant une durée donnée. Il dépend notamment du taux et de la valeur de garantie retenus chaque jour. Les dividendes à compenser au prêteur et les intérêts sur un emprunt en espèces sont des flux distincts.', guide: '/guides/calculer-rendement-net-arbitrage-fusion/' },
+      { sigle: 'Vente à découvert', nom: 'Vente de titres empruntés', def: 'Vendre des titres empruntés oblige à rendre le même nombre de titres au prêteur. Le vendeur peut les racheter sur le marché ou, dans une fusion payée en actions, lui remettre les titres reçus si l’échange a lieu.', guide: '/guides/couvrir-arbitrage-fusion-paye-en-actions/' },
+      { sigle: 'Parité d’échange', nom: 'Nombre d’actions de l’acquéreur par action de la cible', def: 'Nombre de titres de l’acquéreur remis pour une action admissible de la société rachetée. À parité fixe, la valeur de la contrepartie en actions varie avec le cours de l’acquéreur.', guide: '/guides/calculer-valeur-offre-rachat-payee-en-actions/' },
+      { sigle: 'Autocall', nom: 'Remboursement anticipé automatique', def: 'Mécanisme qui met fin à un placement si le sous-jacent remplit une condition contractuelle à une date d’observation prévue. Le contrat précise séparément les conditions de versement des coupons et de remboursement du capital si le titre arrive à échéance.', guide: '/guides/calculer-remboursement-autocall-barriere-protection/' },
       { sigle: 'Indice à décrément', nom: 'Decrement index', def: 'Indice intégrant les dividendes réinvestis puis une déduction prédéfinie, exprimée en points ou en pourcentage selon sa méthode. Un montant fixe en points représente une proportion croissante lorsque le niveau de l’indice baisse. Dans un produit structuré, ce niveau peut déterminer les gains et la protection conditionnelle du capital. Le décrément ne constitue pas une commission directement débitée de l’épargne.', guide: '/posts/produits-structures-indices-decrement-risque-epargne/' },
       { sigle: 'DSCR', nom: 'Ratio de couverture du service de la dette', def: 'Rapport entre la trésorerie disponible pour la dette et les intérêts et remboursements de principal exigibles sur la même période. Sous 1, ces flux ne couvrent pas les paiements dus. Le calcul exact dépend du contrat ; ce ratio ne mesure ni la valeur du collatéral ni la solvabilité à lui seul.', guide: '/posts/crux-ai-google-blackstone-banques-puces-collateral/' },
       { sigle: 'Step-in rights', nom: 'Droits de substitution des prêteurs', def: 'Droits contractuels permettant aux prêteurs, sous certaines conditions, d’intervenir dans un projet en difficulté ou de faire remplacer son exploitant. Ils peuvent préserver des contrats essentiels à l’activité. Leur portée et leur opposabilité dépendent du droit applicable et des accords signés ; un nantissement de matériel ne les crée pas automatiquement.', guide: '/posts/crux-ai-google-blackstone-banques-puces-collateral/' },
@@ -1237,7 +1246,7 @@ export const slugifyGlossary = (s: string) =>
   s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-export const glossaryUpdatedIso = '2026-12-20';
+export const glossaryUpdatedIso = '2026-12-29';
 
 const seenSlugs = new Map<string, number>();
 const glossaryReferenceCandidateSet = new Set(glossaryReferenceCandidateSlugs);
@@ -2839,6 +2848,9 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   },
   "etf": {
     "intuition": "Le mode de négociation des parts et la stratégie de gestion décrivent des caractéristiques distinctes.",
+    "guides": [
+      { "label": "Calculer le rendement d’un ETF à levier x2", "href": "/guides/calculer-rendement-etf-levier-x2/", "kind": "guide" }
+    ],
     "articles": [
       {
         "label": "MSCI et l’Indonésie : le prix d’un flottant opaque",

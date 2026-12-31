@@ -396,6 +396,8 @@ function normalizeObservation(
   }
 
   const sourceStatus = parsed.sourceStatus === 'fallback' ? 'fallback' : parsed.sourceStatus === 'ok' ? 'ok' : 'unknown';
+  const heldYen = key === 'yen' && (sourceStatus === 'fallback' || parsed.fallbackUsed === true);
+  if (heldYen) limitations.push('Dernier score yen conservé : aucune nouvelle observation validée.');
   const qualityStatus = ['nominal', 'degraded', 'official-delayed'].includes(String(parsed.qualityStatus))
     ? String(parsed.qualityStatus) as SignalObservation['qualityStatus']
     : 'unknown';
@@ -457,7 +459,7 @@ function normalizeObservation(
     fallbackUsed: parsed.fallbackUsed === true,
     fallbackReason: parsed.fallbackReason ? publicDiagnosticText(String(parsed.fallbackReason)) : null,
     pointInTime: chronologyValid && parsed.pointInTime !== false,
-    backtestUsable: chronologyValid && Boolean(observedAt) && parsed.pointInTime !== false && parsed.backtestUsable !== false,
+    backtestUsable: !heldYen && chronologyValid && Boolean(observedAt) && parsed.pointInTime !== false && parsed.backtestUsable !== false,
     limitations: uniqueStrings(limitations),
   };
 }

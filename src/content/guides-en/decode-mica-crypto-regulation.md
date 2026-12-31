@@ -1,19 +1,19 @@
 ---
 title: "MiCA, acronym by acronym: decoding Europe's crypto rulebook"
-description: "A reference guide to MiCA: the three crypto-asset categories (EMT, ART and other crypto-assets), the CASP licence, who supervises what across national competent authorities, the EBA and ESMA, the caps on non-euro stablecoins designed to defend monetary sovereignty, and the end of the transition period on July 1, 2026."
-summary: "MiCA is the European Union's Markets in Crypto-Assets Regulation, the first comprehensive crypto framework of its scale. It classifies crypto-assets into three families, regulates stablecoins through EMTs and ARTs, licenses crypto-asset service providers (CASPs), and divides supervision between national competent authorities, the EBA and ESMA."
+description: "How MiCA classifies ARTs, EMTs and service providers, which authority supervises each and how to test the two thresholds for suspending issuance."
+summary: "MiCA uses different tests for the size of a service provider, the significance of a token and its use for payments. Each has its own measurement period and thresholds."
 pubDate: 2026-06-21T18:00:00+02:00
-updatedDate: 2026-06-21T18:00:00+02:00
+updatedDate: 2026-12-31T13:24:00+01:00
 sourceGuide: "mica-sigle-par-sigle"
-sourceUpdatedDate: 2026-06-21T18:00:00+02:00
+sourceUpdatedDate: 2026-12-31T13:24:00+01:00
 tags: ["crypto", "regulation", "stablecoins", "europe", "methodology"]
 category: crypto
 draft: false
 ---
 
-*MiCA is the world's first full-scale crypto rulebook, and it is also an alphabet soup: ART, EMT, CASP, NCA, EBA, ESMA. This guide decodes the acronyms, explains who supervises what, and highlights the provision that is less about finance than geopolitics: caps on dollar [stablecoins](/en/glossary/stablecoin/) designed to protect the euro's monetary sovereignty. The key deadline is the end of the transition period on July 1, 2026.*
+*Suppose a [stablecoin](/en/glossary/stablecoin/) is used for 1.2 million payments a day. Whether the issuer must pause issuance also depends on the value of those payments, the currency area and the period being measured.*
 
-MiCA, the Markets in Crypto-Assets Regulation, entered into force in 2023 and has been fully applicable since **December 30, 2024**. It classifies crypto-assets, strictly regulates stablecoins, licenses service providers, and splits supervision between national authorities and European agencies. Because of its scale, it has become the benchmark against which other crypto regimes are compared.
+The EU’s [Markets in Crypto-Assets Regulation](https://eur-lex.europa.eu/eli/reg/2023/1114/2024-01-09) classifies tokens and sets out requirements for firms providing services. Start by identifying the token, then the service provider.
 
 ## The three asset categories
 
@@ -25,19 +25,17 @@ One detail matters: the word “stablecoin” is not the legal category. In MiCA
 
 ## EMTs and ARTs: the two MiCA stablecoins
 
-The EMT/ART distinction is legal and practical. An **EMT** references a single currency and can only be issued by a credit institution or an e-money institution. Holders must be able to redeem it at par at any time.
+An **EMT** tracks a single official currency. Under [Article 49](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-49-issuance-and-redeemability-e), holders can redeem at par at any time.
 
-An **ART** references a basket or asset and can be issued by a wider range of authorised entities. Redemption depends on the market value of the reserve assets.
-
-Both regimes impose strict requirements: full reserves, segregation, custody with independent depositaries, own funds, an approved white paper, and no interest paid to holders. Algorithmic stablecoins are not explicitly banned by name, but the full-reserve logic makes a purely algorithmic payment stablecoin almost impossible to fit into MiCA.
+An **ART** can reference a basket of assets. [Article 39](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-39-right-redemption) provides for payment at the market value of the referenced assets or delivery of those assets. That distinction matters when the reserve portfolio differs from the reference basket.
 
 ## CASP: the licence to operate
 
-A company providing crypto-asset services in the Union needs a **CASP** licence: exchange, custody, trading, advice, transfers and related services. The authorisation is granted by a national competent authority and then passported across the Union.
+A **CASP** provides crypto-asset services such as trading or custody. [Articles 59 and 60 of MiCA](https://eur-lex.europa.eu/eli/reg/2023/1114/2024-01-09) distinguish authorisation from the notification procedure available to certain financial institutions for specific services.
 
-That passport is the core of the regime. MiCA replaces the previous mosaic of national crypto licences with a single European framework. A service provider with more than 15 million active users in the Union becomes a significant CASP and is subject to reinforced supervision.
+Under [Article 85](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-85-identification-significant-crypto), a provider is significant if it averages **at least 15 million active users in the EU**. Add the daily active user counts for the previous calendar year and divide by the number of days in that year. An average of exactly 15 million qualifies. A single day at that level tells you little about the annual average.
 
-## Who supervises what: NCA, EBA, ESMA
+## Responsibilities of national authorities, the EBA and ESMA
 
 Supervision is divided, which is a common source of confusion.
 
@@ -45,29 +43,21 @@ The national competent authority, or **NCA**, authorises CASPs and ART issuers i
 
 In practice, ESMA's register is the starting point for verification.
 
-## The political lever: monetary sovereignty
+## When payment volumes require a pause in issuance
 
-MiCA's most political provision is also its most under-discussed. To protect the euro's monetary sovereignty from dollar stablecoins, the regulation caps the use of EMTs and ARTs denominated in a non-European currency when they are used as a means of exchange.
+[Article 23](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-23-restrictions-issuance-asset) covers ARTs. [Article 58(3)](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-58-specific-additional-obligations) extends it to EMTs denominated in a currency that is not an official currency of any EU member state, such as the US dollar. For a given token, isolate transactions that use it as a means of exchange within a single currency area. Estimate the average daily transaction count and average daily aggregate value over the quarter.
 
-Above **one million transactions** or **€200 million** per day, the issuer must stop issuing the token concerned. Given that almost **99%** of global stablecoin supply is dollar-denominated, the point is obvious: MiCA is also a monetary defence instrument.
+The averages must exceed **both one million transactions and €200 million per day**. With daily averages of 1.2 million payments and €180 million in total value, only the count exceeds its threshold. At €220 million for the same daily count, both thresholds are exceeded. The issuer must stop issuing the token and submit a plan to the competent authority within **40 working days** of crossing the thresholds.
 
-The thresholds for a “significant” token follow the same size logic: around ten million holders, €5 billion in outstanding value, or large daily volumes can bring the issuer into direct EBA supervision.
+The ordinary [Article 43](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-43-classification-asset-referenced) procedure for classifying an ART as significant requires **at least three criteria** during the first reporting period after authorisation or white paper approval, or over at least two consecutive reporting periods. More than 10 million holders and a market capitalisation above €5 billion together meet just two criteria.
 
-## The calendar and the 2026 cliff
+## End of national transition periods
 
-MiCA was phased in by risk. Rules on stablecoins, EMTs and ARTs have applied since **June 30, 2024**. The rest of the regime, including CASP licensing and the Transfer of Funds Regulation travel rule, has applied since **December 30, 2024**.
-
-A transition clause allows firms already operating under national regimes to continue temporarily, but that transition expires no later than **July 1, 2026**, with national variations before that date. After the cliff, serving European crypto clients without MiCA authorisation is no longer a grey zone but a breach of EU law.
-
-More than seventy CASPs were authorised by the end of 2025. Mid-2026 is therefore the moment that separates compliant actors from the rest.
+The ART and EMT provisions have applied since June 30, 2024, and most other provisions since December 30, 2024. National transitional arrangements for existing providers ended [by July 1, 2026](https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710_Public_Statement_MiCA_transitional_period_ends.pdf). Check the [ESMA register](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica) for the firm and the services it can offer.
 
 ## MiCA and GENIUS: two regulatory philosophies
 
-Europe and the United States now have two very different stablecoin regimes. Both forbid issuers from paying interest to stablecoin holders. But the philosophy differs.
-
-The U.S. [GENIUS Act](/en/guides/read-stablecoins-genius-act/) builds a banking-style framework that supports the expansion of the digital dollar. MiCA inherits the logic of e-money, gives the EBA and ESMA major supervisory roles, and caps non-European stablecoins. One regime tries to export its currency; the other tries to protect itself from that currency.
-
-That asymmetry explains why Circle pursued MiCA authorisation while Tether did not, leading to restrictions on [USDT](/en/glossary/usdt/) in parts of Europe.
+The US [GENIUS Act](/en/guides/read-stablecoins-genius-act/) uses consolidated outstanding issuance to determine the supervisory regime for certain issuers. Article 23 of MiCA measures payments. The same tokens can change hands several times a day.
 
 ## Blind spots
 
@@ -77,7 +67,7 @@ Classification is not credit analysis. MiCA tells you where an asset sits in the
 
 ## How to read it in practice
 
-Start with the asset category: EMT, ART or other crypto-asset. Then check the ESMA register to verify whether the issuer or service provider is authorised and by which national authority. For a stablecoin, check whether EBA significance thresholds apply and whether non-euro caps matter. Finally, separate regulatory status from issuer risk: the quality of the reserve still needs its own analysis.
+Start with the asset category: EMT, ART or other crypto-asset. Then check the ESMA register to verify whether the issuer or service provider is authorised and by which national authority. For a stablecoin, check whether EBA significance thresholds apply and whether the Article 23 payment thresholds apply. Finally, separate regulatory status from issuer risk: the quality of the reserve still needs its own analysis.
 
 The European passport improves access. It does not replace due diligence.
 

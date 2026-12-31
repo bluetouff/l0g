@@ -1,17 +1,17 @@
 ---
 title: "How to Read Private Credit: the risk you cannot see"
-description: "A reference guide to private credit: what it is, why it grew, and how to read risk without a market price. Model valuations, PIK interest, NAV loans, gated redemptions: the four blind spots, the vehicle glossary, and the lessons from the 2025-2026 stress sequence."
-summary: "Private credit is direct lending by nonbank asset managers to companies, without public quotation or an active secondary market. It offers yield in exchange for less transparency and less liquidity. The core reading problem is that there is no daily market price."
+description: "Measure private loans to US businesses, spot interest booked without a cash payment and work out how much of a redemption request a fund can meet."
+summary: "A fund’s assets, investor commitments and loans outstanding measure different things. North Haven’s tender offer illustrates how a repurchase cap affects an investor."
 pubDate: 2026-06-21T12:00:00+02:00
-updatedDate: 2026-06-21T12:00:00+02:00
+updatedDate: 2026-12-31T14:55:13+01:00
 sourceGuide: "analyser-credit-prive"
-sourceUpdatedDate: 2026-06-21T12:00:00+02:00
+sourceUpdatedDate: 2026-12-31T14:55:13+01:00
 tags: ["private credit", "macro", "shadow banking", "regulation", "methodology"]
 category: marches
 draft: false
 ---
 
-*[Private credit](/en/glossary/credit-prive/) has become one of the largest blind spots in the financial system: roughly $1.3 trillion in the United States, more globally, lent outside public markets, without daily prices and with limited mandatory transparency. This guide does not predict a crash. It teaches how to read what the usual market data cannot show.*
+*A [private credit](/en/glossary/credit-prive/) fund offers to buy back 5% of its shares. An investor tenders 1,000. How many will the fund accept? That depends on how many shares other investors tender. North Haven’s offer illustrates why the distinction matters.*
 
 ## How private lending works
 
@@ -19,23 +19,25 @@ Private credit is lending made directly by nonbank asset managers to companies, 
 
 The structure explains both the appeal and the danger: an illiquid, less regulated asset class that exchanges transparency and liquidity for yield.
 
-## Why it exploded
+<span id="why-it-exploded"></span>
 
-The boom began after 2008. Bank regulation and capital requirements pushed banks away from some corporate lending. Nonbank financial institutions filled the gap. U.S. private credit grew from roughly **$500 billion** five years ago to nearly **$1.3 trillion**, comparable in scale to parts of the bank loan and corporate bond markets. Globally, the market exceeds **$2 trillion** in 2026, with Moody's expecting a path toward **$4 trillion** by 2030.
+## Measuring private loans to US businesses
 
-The vehicle mix matters. Direct lending dominates. Traditional investors, pensions and insurers, are now joined by retail channels: U.S. retirement savings and Europe's ELTIF 2.0 regime are opening the asset class to individuals. That democratization is the new fragility.
+Start with [Figure 1B in the Federal Reserve’s data](https://www.federalreserve.gov/econres/notes/feds-notes/introducing-private-credit-into-the-financial-accounts-of-the-united-states-accessible-20261016.htm). Outstanding private credit loans to US businesses rose from about **$120 billion at the end of 2012** to **$1,460 billion at the end of 2025**. Comparing the fourth quarter of both years gives roughly a twelvefold increase, using the Fed’s rounded figures.
 
-A first methodological warning: there is no harmonized definition of private credit. The Financial Stability Board highlighted this in May 2026. The first blind spot is the headline number itself.
+Panel A shows about **$2,600 billion** at year-end 2025. It measures the financial assets of private credit vehicles. The [Fed’s October 16, 2026 note](https://www.federalreserve.gov/econres/notes/feds-notes/introducing-private-credit-into-the-financial-accounts-of-the-united-states-20261016.html) breaks down their balance sheets. A loan to a US business can appear in both panels, so adding the totals would count some loans twice.
+
+Check how each source treats undrawn commitments. In [Figure 1 of an earlier Fed study](https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-characteristics-and-risks-20240223.html), assets under management include both invested capital and commitments still available to invest. If investors commit 100 and the fund has invested 70, the remaining 30 count towards this measure as dry powder. They could finance future loans.
 
 ## Data that no one really sees
 
 The defining feature is not the yield; it is the absence of a market price. A syndicated loan can trade and reprice daily. A private loan is valued by the lender using a fair-value model, often quarterly. The manager is grading its own homework.
 
-The Fed and the FSB both stress the same issue: limited transparency and poorly mapped interconnections make systemic risk hard to assess. In early 2026 large pension funds bought loans from stressed private-credit vehicles at discounts. If they were willing to buy only below marks, they were implicitly saying the marked values were too high.
+In its [May 6, 2026 report](https://www.fsb.org/2026/05/report-on-vulnerabilities-in-private-credit/), the Financial Stability Board discusses the difficulty of valuing these loans. Look for an actual sale of the same loan to test a reported valuation. If the seller needed cash quickly, the discount may also reflect how little time buyers had to bid.
 
 ## The four red flags
 
-First: **[PIK](/en/glossary/pik/) interest**, payment-in-kind. The borrower does not pay cash interest; it capitalizes the interest into more debt. For the fund, income exists on paper, not in the bank account. Rising PIK means borrowers cannot fully service debt in cash.
+First, [payment-in-kind interest](/en/glossary/pik/) increases the loan balance. A loan of 100 that capitalises 5 of interest over a year grows to 105 without putting cash in the fund’s account. Check whether the original contract allowed it or the borrower negotiated relief later.
 
 Second: **model valuation**. Without a market, the lender marks the asset. Marks are smoothed and delayed, especially when no forced sale occurs.
 
@@ -45,15 +47,19 @@ Fourth: **liquidity mismatch**. Semi-liquid vehicles promise periodic redemption
 
 ## Vehicles: from readable to dangerous
 
-The wrapper matters. A listed [BDC](/en/glossary/bdc/) trades on an exchange and files with the SEC: it is the most transparent form. A non-traded [BDC](/en/glossary/bdc/), whose assets have grown above **$200 billion**, offers periodic valuations and capped redemptions. Interval and evergreen funds operate similarly. A classic closed-end fund locks capital for years and does not pretend otherwise. The trap is the semi-liquid wrapper that sells illiquid credit as if it were nearly liquid.
+A listed [business development company](/en/glossary/bdc/) can trade below net asset value. In a non-traded BDC, check the timing, price and size of repurchase offers. A traditional closed-end fund may tie up investors’ capital until the manager sells the loans or borrowers repay them.
 
-## The 2025-2026 stress sequence
+<span id="the-2025-2026-stress-sequence"></span>
 
-The recent test was revealing. In September 2025, the failures of First Brands and Tricolor shook credit markets. Jamie Dimon's “cockroach” warning followed on October 15. Those cases involved fraud and were not pure senior private-credit defaults, but they exposed the system's sensitivity to hidden leverage and opaque collateral.
+## North Haven’s first-quarter 2026 repurchase limit
 
-Liquidity was the clearer test. In Q1 2026, redemption requests hit semi-liquid vehicles. Cliffwater reportedly faced requests around **14%** of its flagship fund and capped redemptions at **7%**. Morgan Stanley, Blue Owl and Blackstone vehicles also had to restrict or support exits. For the first time, the difference between perceived and actual liquidity became visible.
+First identify the share count the offer uses as its denominator. The cap applies to all shares outstanding on a specified date. The fraction each investor can sell then depends on the number tendered.
 
-The counterpoint matters. Losses remained contained, and Cliffwater's private debt index returned **9.33%** in 2025 with realized losses near **0.70%**. The episode looked less like a 2008-style collapse than an idiosyncratic fraud shock plus liquidity mismatch in retail-facing vehicles.
+In the first quarter of 2026, investors in [Morgan Stanley’s North Haven Private Income Fund](https://www.sec.gov/Archives/edgar/data/1851322/000119312526102385/d98569dex991.htm) asked to sell back **10.9%** of the shares outstanding on December 31, 2025. The fund offered to buy **5%** of that same share count. Dividing capacity by requests gives 5 ÷ 10.9, or **45.9%** to one decimal place using the rounded inputs.
+
+The fund reported an allocation of approximately **45.8% of each request**, about $169 million in total. An investor tendering 1,000 shares could expect to sell roughly 458. The investor would have to tender the remainder again in a later offer.
+
+The [investor letter](https://www.sec.gov/Archives/edgar/data/1851322/000119312526102385/d98569dex991.htm) says unfilled requests do not roll over automatically. An investor who still wants to sell the remaining 542 shares would have to tender them again. The calculation measures access to cash. Estimating loan losses calls for repayment and recovery data.
 
 ## How to read the risk
 
@@ -65,14 +71,12 @@ Private credit should also be read against public [credit spreads](/en/guides/re
 
 The location of supervision matters alongside the fund wrapper. Our analysis of [European fund risk under national supervision](/en/analysis/european-risk-national-fund-supervision/) follows that institutional boundary.
 
-Is private credit the next crisis? The honest answer is debated. The cautious camp points to opacity, NAV leverage, growing bank-fund interconnections and retail distribution. The reassuring camp notes long capital lock-ups, moderate fund-level leverage and generally stable borrower fundamentals.
-
-The l0g reading is more about slow repricing than sudden apocalypse: a gradual recognition of losses, plus liquidity stress where semi-liquid vehicles meet impatient investors. Regulators agree the topic matters; the ECB and Bank of England have both built exploratory private-market stress scenarios.
+Loan repayments may cover a wave of redemption requests. If the manager has to sell loans at a discount, other funds holding the same debt will need to consider that price in their valuations. The [Financial Stability Board](https://www.fsb.org/2026/05/report-on-vulnerabilities-in-private-credit/) also examines how stress can reach banks financing these vehicles.
 
 ## Methodology
 
-This guide uses primary institutional sources: the FSB's May 2026 report on private-credit vulnerabilities, Fed and IMF financial-stability materials, Fed research on bank lending to private credit, and SEC filings by BDCs. Practical l0g analysis begins with EDGAR filings, PIK share, interest coverage, non-accruals, fund-level leverage and valuation notes.
+Both market estimates come from the same Fed figure. The fund rounds the inputs to the tender calculation, so use its stated allocation rate when estimating how many shares it will accept.
 
 ---
 
-**Main sources:** Financial Stability Board, *Report on Vulnerabilities in Private Credit* (May 6, 2026); IMF *Global Financial Stability Report* chapters on private credit; Federal Reserve *Financial Stability Report* and FEDS Note *Bank Lending to Private Credit*; Moody's *Private Credit Outlook 2026*; BIS work on AI-related corporate financing; Cliffwater Direct Lending Index; Financial Times, Bloomberg and Reuters coverage of 2025-2026 private-credit stress.
+**Sources.** [US Financial Accounts](https://www.federalreserve.gov/econres/notes/feds-notes/introducing-private-credit-into-the-financial-accounts-of-the-united-states-20261016.html), [FSB report on private credit](https://www.fsb.org/2026/05/report-on-vulnerabilities-in-private-credit/) and [North Haven tender results](https://www.sec.gov/Archives/edgar/data/1851322/000119312526102385/d98569dex991.htm).

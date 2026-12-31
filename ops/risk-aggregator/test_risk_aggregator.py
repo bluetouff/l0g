@@ -264,10 +264,12 @@ class AggregatorContractTest(unittest.TestCase):
                     "2026-08-03T08:00:00Z",
                 )
 
-    def test_yen_freshness_uses_verified_check_without_republishing_unchanged_data(self):
+    def yen_fixture(self):
         data = {
             "generated": "2026-08-02T16:15:24Z",
             "cot": [{"d": "2026-07-28", "net": -100, "oi": 200}],
+            "tff": [{"d": "2026-07-28", "net": -50, "oi": 200}],
+            "data_as_of": {"cot": "2026-07-28", "tff": "2026-07-28", "fx": "2026-07-31"},
             "rates": {"fed": 3.625, "boj": 1.0},
             "fx": [
                 {"d": "2026-06-30", "v": 162.4},
@@ -286,9 +288,17 @@ class AggregatorContractTest(unittest.TestCase):
             },
         }
         source = {
+            "key": "yen", "type": "yct",
             "url": "https://yct.example/data.json",
             "status_url": "https://yct.example/status.json",
         }
+        status["last_successful_publication_at"] = data["generated"]
+        for key, day in data["data_as_of"].items():
+            status["sources"][key]["data_as_of"] = day
+        return source, data, status
+
+    def test_yen_freshness_uses_verified_check_without_republishing_unchanged_data(self):
+        source, data, status = self.yen_fixture()
         with patch.object(RISK, "fetch_json", side_effect=[data, status]):
             current = RISK.idx_yct(source, "2026-08-03T08:30:00Z")
 
@@ -296,6 +306,54 @@ class AggregatorContractTest(unittest.TestCase):
         self.assertEqual(current["sourceCheckedAt"], "2026-08-03T08:03:22Z")
         self.assertEqual(current["ageSeconds"], 1598)
         self.assertEqual(current["timelinessStatus"], "fresh")
+
+    def test_yen_delay_retains_one_verified_reading_without_renewing_its_deadline(self):
+        source, data, status = self.yen_fixture()
+
+        def collect(previous, when, response):
+            with patch.object(RISK, "fetch_json", side_effect=[data, response]):
+                aggregate = RISK.collect_indices({"yen": previous}, [source], attempt_at=when)
+            return API_BUILD.build_api_json(aggregate, {})["indices"]["yen"]
+
+        good = collect(None, "2026-08-03T08:30:00Z", status)
+        delay = {**status, "status": "degraded", "error_code": "required-source-failed",
+                 "sources": {**status["sources"], "fx": {"status": "failed", "error_code": "fx-stale"}}}
+        held = collect(good, "2026-08-03T10:00:00Z", delay)
+        self.assertIn("BCE", held["fallbackReason"])
+        self.assertTrue(held["fallbackUsed"])
+        self.assertFalse(held["backtestUsable"])
+        self.assertEqual(held["qualityStatus"], "degraded")
+        for key in ("sourcePublishedAt", "sourceCheckedAt", "observedAt", "lastSuccessAt", "value"):
+            self.assertEqual(held[key], good[key])
+        self.assertEqual(held["validUntil"], "2026-08-03T20:03:22Z")
+        again = collect(held, "2026-08-03T19:00:00Z", TimeoutError())
+        self.assertEqual(again["validUntil"], held["validUntil"])
+        self.assertEqual(again["timelinessStatus"], "fresh")
+        expired = collect(again, "2026-08-03T20:03:23Z", delay)
+        self.assertEqual(expired["timelinessStatus"], "stale")
+        recovered = collect(expired, "2026-08-03T20:15:00Z", {**status, "checked_at": "2026-08-03T20:14:00Z"})
+        self.assertFalse(recovered["fallbackUsed"])
+        self.assertNotIn("validUntil", recovered)
+        self.assertEqual(recovered["qualityStatus"], "nominal")
+        for invalid in (
+            {**delay, "sources": {**delay["sources"], "boj": {"status": "failed"}}},
+            {**delay, "error_code": "historical-revision"},
+            {**status, "last_successful_publication_at": "2026-08-01T10:00:00Z"},
+            {**status, "sources": {**status["sources"], "fx": {"status": "fresh", "data_as_of": "2026-07-30"}}},
+        ):
+            blocked = collect(held, "2026-08-03T11:00:00Z", invalid)
+            self.assertNotIn("validUntil", blocked)
+            self.assertNotIn("validUntil", collect(blocked, "2026-08-03T11:15:00Z", delay))
+        with patch.object(RISK, "fetch_json", side_effect=[data, delay]):
+            self.assertFalse(RISK.collect_indices({}, [source], attempt_at="2026-08-03T10:00:00Z")["indices"])
+
+    def test_yen_does_not_replace_missing_inputs_with_zero_risk(self):
+        source, data, status = self.yen_fixture()
+        for change in ({"rates": {"fed": 4}}, {"rates": {"fed": 4, "boj": float("nan")}},
+                       {"fx": data["fx"][-1:]}, {"tff": [{"d": "2026-07-21"}]}):
+            with patch.object(RISK, "fetch_json", side_effect=[{**data, **change}, status]):
+                with self.assertRaises(ValueError):
+                    RISK.idx_yct(source, "2026-08-03T08:30:00Z")
 
     def test_producer_timestamp_keeps_subsecond_precision_across_utc_conversion(self):
         for field in ("generated", "generated_at", "generatedAt"):

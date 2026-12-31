@@ -1,7 +1,6 @@
 ---
-import LibraryHeading from '../../../components/LibraryHeading.astro';
+import GlossaryDirectory from '../../../components/GlossaryDirectory.astro';
 import GlossaryFocus from '../../../components/GlossaryFocus.astro';
-import CollectionFilter from '../../../components/CollectionFilter.astro';
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import { glossaryEntriesEn } from '../../../config/glossary-atlas-en.ts';
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
@@ -86,27 +85,14 @@ const legacyFragments = new Map([
     { hreflang: 'x-default', href: `${SITE}/glossaire/` },
   ]}
 >
-  <article class="gloss-page rise" data-pagefind-body data-filter-collection>
-    <LibraryHeading title="Glossary" kicker={extra.length ? `${terms.length} definitions · ${extra.length} reading links` : `${terms.length} definitions`}>
-      <a class="gloss-jump" href="#definitions">All definitions ↓</a>
-    </LibraryHeading>
-    <CollectionFilter lang="en" label="Find a definition" placeholder="Inflation, repo, Treasury…" />
-    <GlossaryFocus lang="en" />
-    <section data-filter-group id="definitions"><h2 class="gloss-section mono-label">// A to Z</h2>
-    <div class="term-grid">
-      {terms.map((entry) => (
-        <article class="term-card" data-filter-card id={entry.slug}>
-          <a id={legacyFragments.get(entry.slug)} href={`/en/glossary/${entry.slug}/`}>{entry.sigle}</a>
-          {entry.sigle !== entry.nom && <span class="term-name">{entry.nom}</span>}
-          <p>{entry.def}</p>
-        </article>
-      ))}
-    </div></section>
-
-    {extra.length > 0 && <section data-filter-group><h2 class="gloss-section mono-label">// Further reading · {extra.length}</h2>
+  <article class="gloss-page rise" data-pagefind-body>
+    <GlossaryDirectory lang="en" legacy={legacyFragments}>
+      <GlossaryFocus lang="en" />
+    </GlossaryDirectory>
+    {extra.length > 0 && <section><h2 class="gloss-section mono-label">// Further reading · {extra.length}</h2>
     <div class="term-grid">
       {extra.map(([sigle, def, href]) => (
-        <article class="term-card" data-filter-card id={String(sigle).toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
+        <article class="term-card" id={String(sigle).toLowerCase().replace(/[^a-z0-9]+/g, '-')}>
           <a href={href}>{sigle}</a>
           <p>{def}</p>
         </article>
@@ -116,15 +102,12 @@ const legacyFragments = new Map([
 </EnglishLayout>
 
 <style>
-  .term-name {display:block; color:var(--color-paper); font-size:.94rem; line-height:1.45; margin-top:.3rem;}
   .term-card { min-width:0; overflow-wrap:anywhere; }
-  .gloss-jump { display:inline-flex; min-height:44px; align-items:center; color:var(--color-signal); font:500 .84rem var(--font-mono); }
-  .gloss-jump:focus-visible, .term-card a:focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
-  #definitions, .term-card { scroll-margin-top:2rem; }
+  .term-card a:focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
+  .term-card { scroll-margin-top:2rem; }
   .gloss-section { margin-top: 2.4rem; color: var(--color-signal); }
   .term-grid { display: grid; gap: .8rem 2.4rem; margin-top: 1rem; }
   .term-card { border-top:1px solid var(--color-line); padding:.95rem 0; }
-  .term-card a[id] { scroll-margin-block-start: 7rem; }
   .term-card a { color: var(--color-signal); font-family: var(--font-mono); font-weight: 450; text-decoration: none; }
   .term-card p { margin-top:.4rem; color:var(--color-prose); font:400 .93rem/1.65 var(--font-read); }
   @media (min-width: 760px) { .term-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

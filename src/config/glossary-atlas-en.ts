@@ -2223,6 +2223,9 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
     "accent": "var(--color-accent)",
     "atlas": {
       "intuition": "The trading structure and investment strategy describe separate features of a fund.",
+      "guides": [
+        { "label": "Calculating a daily 2x leveraged ETF’s return", "href": "/en/guides/calculate-daily-2x-leveraged-etf-returns/", "kind": "guide" }
+      ],
       "articles": [
         {
           "label": "MSCI and Indonesia: the cost of opaque ownership",

@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { grid, scenario } from '../src/lib/grid-contribution.ts';
-import { policy, languageLinks, locations, caseForArticle, pathFor } from '../src/lib/fieldwork.ts';
+import { policy, languageLinks, locations, caseForArticle, pathFor, nameFor } from '../src/lib/fieldwork.ts';
 
 test('Initial contribution applies to the remaining capacity, including both endpoints', () => {
   assert.deepEqual(scenario(380), { mw: 380, remaining: 170, euros: 15725000 });
@@ -33,4 +33,13 @@ test('Fieldwork links are explicit, language-paired and never resolved by keywor
   assert.equal(new URL(policy.queue).hostname, 'polradar.fr');
   assert.equal(new URL(policy.statute.fr).pathname, '/fr/tracker/federal-permitting-reform/');
   assert.equal(new URL(policy.statute.en).pathname, '/tracker/federal-permitting-reform/');
+});
+
+test('The EV field report is linked in both languages and has explicit policy sources', () => {
+  assert.ok(locations.includes('voiture-electrique'));
+  assert.equal(pathFor('fr', 'voiture-electrique'), '/terrain/voiture-electrique/');
+  assert.equal(pathFor('en', 'voiture-electrique'), '/en/fieldwork/voiture-electrique/');
+  assert.equal(nameFor('en','voiture-electrique'), 'Electric cars');
+  assert.equal(new URL(policy.ev.attal).pathname, '/mesures/attal-bonus-voiture-electrique-occasion/');
+  assert.equal(new URL(policy.ev.roussel).pathname, '/mesures/roussel-voitures-electriques-abordables/');
 });

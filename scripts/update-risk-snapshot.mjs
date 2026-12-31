@@ -281,7 +281,8 @@ function freshnessDefaults(item, key) {
     observationStatus: observationComplete ? 'known' : 'missing',
     coverageStatus: observationComplete ? 'complete' : 'partial',
     missing: observationComplete ? [] : ['observedAt'],
-    backtestUsable: observationComplete && item.backtestUsable !== false,
+    backtestUsable: observationComplete && item.backtestUsable !== false
+      && !(key === 'yen' && (item.sourceStatus === 'fallback' || item.fallbackUsed)),
   };
 }
 
@@ -289,6 +290,7 @@ function markFallback(item, key, reason, layer = 'site-build') {
   const current = freshnessDefaults(item, key);
   return {
     ...current,
+    ...(key === 'yen' && { backtestUsable: false, validUntil: null }),
     sourceStatus: 'fallback',
     qualityStatus: 'degraded',
     fallbackUsed: true,

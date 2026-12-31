@@ -1,5 +1,6 @@
 ---
-import { articles, locations, names, pathFor, policy, questions, type Edition, type LocationId } from '../lib/fieldwork';
+import { articles, locations, nameFor, pathFor, policy, questions, type Edition, type LocationId } from '../lib/fieldwork';
+import ElectricVehicleFieldwork from './ElectricVehicleFieldwork.astro';
 import { grid, scenario } from '../lib/grid-contribution';
 import { sources, project } from '../lib/beneficiary-atlas';
 import snapshot from '../data/beneficiary-atlas.json';
@@ -17,19 +18,24 @@ const fr = project(snapshot).fr;
 const cre = 'https://www.cre.fr/fileadmin/Documents/Deliberations/2025/251217_2025-274_Anticipation_Mutualisation_raccordements.pdf';
 const oz = 'https://www.debatpublic.fr/sites/default/files/2026-11/dc-ozans-dossier-de-concertation-vf-14-oct_.pdf';
 const law = 'https://www.govinfo.gov/content/pkg/BILLS-119hr2347enr/html/BILLS-119hr2347enr.htm';
+const datasudAnnex = 'https://citoyen-ne-s-de-marseille.fr/wp-files/eg-transparency/REGION/DELIBERATIONS/Assembl%C3%A9e%20pl%C3%A9ni%C3%A8re/2025-04-23/AP-25-0059%20-%20D%C3%A9l%C3%A9gation%20d%27attributions%20au%20Pr%C3%A9sident%20du%20Conseil%20r%C3%A9gional%20-%20Compte-rendu/AP-25-0059_TABLEAU%20MARCHES%20PUBLICS-%20AP%20DU%2023.04.25%20.pdf';
+const datasudBudget = 'https://citoyen-ne-s-de-marseille.fr/wp-files/eg-transparency/REGION/DELIBERATIONS/Assembl%C3%A9e%20pl%C3%A9ni%C3%A8re/2026-12-11/AP-26-0598%20-%20Budget%20principal%20-%20Budget%20primitif%202027/AP-26-0598_RAPPORT%20DE%20PRESENTATION%20DU%20BP%202027%2024%2011%202026%20.pdf';
 const places = {
   ozans: t('Étrechet · Indre', 'Étrechet · Central France'),
   'plan-de-campagne': t('Réseau électrique · Bouches-du-Rhône', 'Power grid · Southern France'),
+  'voiture-electrique': t('Mobilité · France', 'Mobility · France'),
   datasud: t('Marché régional · Provence-Alpes-Côte d’Azur', 'Regional contract · Provence-Alpes-Côte d’Azur'),
 };
 const context = {
   ozans: t('Une serre pourrait utiliser la chaleur du futur campus de Google. Entre cette piste et une première livraison, quelles pièces peut-on déjà consulter ?', 'A greenhouse could use heat from Google’s proposed campus. How far has the project progressed from a possible use to a first delivery?'),
   'plan-de-campagne': t('Près de Marseille, RTE envisage une deuxième tranche de travaux. Si les demandes se confirment, il manquerait 60 MW à la première. La seconde en ajouterait 230.', 'Near Marseille, projected demand would exceed the first stage of a grid expansion by 60 MW. The second stage would add 230 MW.'),
+  'voiture-electrique': t('Deux candidats visent une voiture électrique française autour de 10 000 €. Le gouvernement, lui, propose de supprimer une aide à l’occasion. Suivons les mécanismes de financement et les prix réels.', 'Two candidates target a French-made electric car at around €10,000. The government is proposing to remove a used-car incentive. Follow the financing mechanisms and actual prices.'),
   datasud: t('Le marché régional couvre l’hébergement, la maintenance, la sécurité et la sauvegarde. Le site et l’avis d’attribution permettent de remonter deux pistes distinctes.', 'The regional contract covers hosting, maintenance, security and backups. The website credits and the award notice provide two separate leads.'),
 };
 const next = {
   ozans: t('10 janvier 2027 · Fin annoncée de la concertation', '10 January 2027 · Scheduled end of consultation'),
   'plan-de-campagne': t('À suivre · Contrats de raccordement et paliers de travaux', 'Watch for connection agreements and construction milestones'),
+  'voiture-electrique': t('18 janvier 2027 · Fin de la consultation CEE', '18 January 2027 · End of certificate consultation'),
   datasud: t('1ᵉʳ janvier 2027 · Reconduction à vérifier', '1 January 2027 · Check for a renewal'),
 };
 const q = questions[language];
@@ -43,29 +49,31 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
   <nav aria-label={t('Navigation de terrain', 'Fieldwork navigation')} class="fw-nav">
     <a href={atlas}>← {t('Atlas des bénéficiaires', 'Public contracts')}</a>
     <a href={page()} aria-current={!site?'page':undefined}>{t('Terrain', 'Fieldwork')}</a>
-    {locations.map(s => <a href={page(s)} aria-current={site===s?'page':undefined}>{names[s]}</a>)}
+    {locations.map(s => <a href={page(s)} aria-current={site===s?'page':undefined}>{nameFor(language, s)}</a>)}
     <a lang={en?'fr':'en'} hreflang={en?'fr':'en'} href={pathFor(en?'fr':'en', site)}>{en?'Français':'English'}</a>
   </nav>
 
   <header class="fw-head">
-    <p class="fw-label">{site ? places[site] : t('L’épreuve du terrain', 'Public policy in practice')} · {t('Relevé du 27 déc. 2026', '27 Dec 2026 snapshot')}</p>
-    <h1>{site ? <>{names[site]} · <em>{q[site]}</em></> : <>{t('Une décision publique', 'Public decisions')} <em>{t('à l’épreuve du terrain', 'on the ground')}</em></>}</h1>
+    <p class="fw-label">{site ? places[site] : t('L’épreuve du terrain', 'Public policy in practice')} · {!site || site === 'voiture-electrique' ? t('Relevé du 29 déc. 2026', '29 Dec 2026 snapshot') : (site === 'ozans' || site === 'datasud') ? t('Relevé du 28 déc. 2026', '28 Dec 2026 snapshot') : t('Relevé du 27 déc. 2026', '27 Dec 2026 snapshot')}</p>
+    <h1>{site ? <>{nameFor(language, site)} · <em>{q[site]}</em></> : <>{t('Une décision publique', 'Public decisions')} <em>{t('à l’épreuve du terrain', 'on the ground')}</em></>}</h1>
     <p>{site ? context[site] : t('Partez d’une proposition, d’une loi ou d’un contrat. Sur chaque site, une pièce précise permettrait de faire avancer l’enquête.', 'Start with a proposal, a law or a contract. Each field report identifies the next record that could answer an open question.')}</p>
   </header>
 
   {!site && <>
     <div class="fw-directory">
       {locations.map((s,i) => <a href={page(s)}>
-        <span class="fw-label">0{i+1} / {names[s]}</span>
+        <span class="fw-label">0{i+1} / {nameFor(language, s)}</span>
         <span><b>{q[s]}</b><small>{next[s]}</small></span><i aria-hidden="true">↗</i>
       </a>)}
     </div>
     <section class="fw-index">
       <h2>{t('Retrouver les décisions et les propositions', 'Trace each decision and proposal')}</h2>
-      <p>{t('Les deux propositions françaises sont des pistes de comparaison. Les projets locaux ont leur propre calendrier. La loi américaine concerne les sites relevant de son champ aux États-Unis.', 'The French proposals provide questions to test on projects with their own timelines. The US law applies to qualifying sites in the United States.')}</p>
+      <p>{t('Les propositions françaises sont des pistes de comparaison. Les projets locaux ont leur propre calendrier. La loi américaine concerne les sites relevant de son champ aux États-Unis.', 'The French proposals provide questions to test on projects with their own timelines. The US law applies to qualifying sites in the United States.')}</p>
       <div class="fw-docs">
         <a href={policy.heat} rel="noreferrer">PolRadar.fr · {t('Chaleur locale', 'Heat reuse (FR)')} ↗</a>
         <a href={policy.queue} rel="noreferrer">PolRadar.fr · {t('Priorités réseau', 'Grid priorities (FR)')} ↗</a>
+        <a href={policy.ev.attal} rel="noreferrer">PolRadar.fr · {t('Bonus occasion', 'Used EV bonus (FR)')} ↗</a>
+        <a href={policy.ev.roussel} rel="noreferrer">PolRadar.fr · {t('Production automobile', 'Car production (FR)')} ↗</a>
         <a href={policy.statute[language]} rel="noreferrer">PolRadar.com · H.R. 2347 ↗</a>
         <a href={atlas+'#datasud'}>{t('Atlas · Marché DataSud', 'Atlas · DataSud award')} →</a>
       </div>
@@ -95,8 +103,13 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
           </g>
         </svg>
         <div class="fw-key"><span>{t('Récupération prévue', 'Planned recovery')}</span><span>{t('Accord recherché', 'Agreement needed')}</span><span>{t('Usage possible', 'Possible use')}</span></div>
-        <p>{t('Google et RTE évoquent des serres et le séchage de produits agricoles. Le 6 novembre 2026, l0g n’avait trouvé aucun volume contractualisé dans les pièces examinées. La question à poser au prochain relevé porte sur le nom du client et la quantité qu’il s’engagerait à prendre.', 'Google and RTE discuss greenhouses and crop drying. The November 6, 2026 investigation found no contracted volume in the records reviewed. The next check is for a named buyer and a commitment to take a specific amount of heat.')}</p>
+        <p>{t('Google et RTE évoquent des serres et le séchage de produits agricoles. Le 6 novembre 2026, l0g n’avait trouvé aucun volume contractualisé dans les pièces examinées.', 'Google and RTE discuss greenhouses and crop drying. The November 6, 2026 investigation found no contracted volume in the records reviewed.')}</p>
         <div class="fw-docs"><a href={oz+'#page=92'}>{t('Dossier Google et RTE', 'Google and RTE filing')} · p. 92 ↗</a><a href={article('ozans')}>{t('Enquête l0g du 6 novembre', 'November 6 investigation')} →</a></div>
+        <h3>{t('17 décembre 2026 · Qui financerait le trajet jusqu’au preneur ?', '17 December 2026 · Who would fund delivery to the heat user?')}</h3>
+        <p>{t('La fiche thématique publiée le 17 décembre précise que Google a sollicité Engie pour évaluer la faisabilité technique et économique des usages locaux. L’étude reste inachevée à la date du document. Elle dépend des besoins du territoire et des décisions de Châteauroux Métropole.', 'The factsheet published on 17 December says Google has asked Engie to assess the technical and economic feasibility of local heat uses. The study was unfinished as of the document date. It depends on local demand and decisions by Châteauroux Métropole.')}</p>
+        <p>{t('Si un projet se confirme et qu’une convention est conclue avec un preneur, Google financerait en principe la récupération et l’export de chaleur à l’intérieur du campus, jusqu’au point de livraison en limite de site. Au-delà, le raccordement, le transport et l’éventuel relèvement de température par pompe à chaleur seraient en principe à la charge des preneurs ou des opérateurs. Google reste ouvert à un accompagnement des infrastructures extérieures.', 'If a project is confirmed and an agreement is signed with a heat user, Google would in principle fund heat recovery and export equipment inside the campus up to the delivery point at its boundary. Beyond that point, connection, transport and any heat-pump temperature lift would in principle fall to users or operators. Google remains open to supporting external infrastructure.')}</p>
+        <p>{t('Ce partage envisagé doit encore se traduire en conventions. La fiche ne confirme ni preneur engagé, ni volume contracté, ni livraison effective.', 'This proposed allocation still needs to be formalised in agreements. The factsheet confirms neither a committed heat user nor a contracted volume or actual delivery.')}</p>
+        <div class="fw-docs"><a href="https://www.concertation-centrededonnees-ozans.fr/api/documents/1300/download#page=1">{t('Fiche chaleur fatale du 17 décembre', '17 December waste heat factsheet')} · pp. 1–3 ↗</a></div>
       </div>
       <div class="fw-route">
         <p class="fw-label">PolRadar.fr · {t('Proposition', 'Proposal')} · v1</p>
@@ -122,7 +135,7 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
       <section class="fw-route">
         <h2>{t('Trois pièces décisives', 'Three records to look for')}</h2>
         <details open><summary>{t('Chaleur · convention et livraisons', 'Heat supply and deliveries')}</summary>
-          <p>{t('Identifier le preneur, la puissance thermique et le calendrier. Puis comparer le volume contracté aux relevés datés du compteur de livraison.', 'Identify the buyer, thermal capacity and schedule. Compare the contracted volume with dated meter readings at the delivery point.')}</p></details>
+          <p>{t('Identifier le preneur, la puissance thermique, les volumes, le calendrier et le financement des ouvrages hors campus. Puis comparer le volume contracté aux relevés datés du compteur de livraison.', 'Identify the buyer, thermal capacity, volumes, schedule and funding for off-site infrastructure. Compare the contracted volume with dated meter readings at the delivery point.')}</p></details>
         <details><summary>{t('Financement · coût par ouvrage', 'Funding by asset')}</summary>
           <p>{t('Selon le dossier, Google financerait 70 % des postes publics et des premières liaisons et 100 % des secondes liaisons. Une ventilation des coûts permettrait de calculer sa part totale.', 'The filing assigns Google 70% of the public substations and primary connections, and 100% of the backup lines. A cost breakdown is needed to calculate its overall share.')}</p>
           <a href={oz+'#page=117'}>Google / RTE · pp. 116–117 ↗</a></details>
@@ -241,10 +254,32 @@ const back = t('Revenir à la mesure', 'Read the proposal in French');
           <p>{t('Rapprocher la pièce de paiement du prestataire, du bon de commande et de la période. Le montant attribué reste distinct de la somme versée.', 'Match payment records to the provider, order and service period. Keep the award value separate from the amount paid.')}</p></details>
       </div>
     </section>
+    <section class="fw-cross" id={t('montants', 'amounts')}>
+      <p class="fw-label">{t('28 décembre 2026 · Nouvelle pièce documentaire', '28 December 2026 · New documentary evidence')}</p>
+      <h2>{t('Deux montants pour le même marché', 'Two amounts for one contract')}</h2>
+      <p>{t('L’annexe présentée en assemblée plénière le 23 avril 2025 (ligne 244) distingue deux chiffres pour le marché DataSud de NeoGeo Technologie, notifié le 2 décembre 2024, avec une fin prévue au 1er janvier 2028.', 'The annex presented to the regional assembly on April 23, 2025 (row 244) distinguishes two figures for NeoGeo Technologie’s DataSud contract, notified on December 2, 2024, with a planned end date of January 1, 2028.')}</p>
+      <div class="fw-comparison">
+        <div>
+          <p class="fw-label">{t('Montant prévisionnel HT', 'Estimated value excluding VAT')}</p>
+          <h3>{money(685200)}</h3>
+          <p>{t('Le montant prévisionnel indiqué dans le tableau régional correspond arithmétiquement à trois fois le maximum annuel.', 'The estimated value in the regional table equals three times the annual maximum.')}</p>
+        </div>
+        <div>
+          <p class="fw-label">{t('Maximum annuel HT', 'Annual maximum excluding VAT')}</p>
+          <h3>{money(228400)}</h3>
+          <p>{t('L’avis d’attribution affiche également 228 400 € : 98 400 € au forfait et un plafond de commandes de 130 000 €.', 'The award notice also reports €228,400: €98,400 at a fixed price and a €130,000 purchase-order ceiling.')}</p>
+        </div>
+      </div>
+      <p>{t('L’avis présente toutefois le plafond de 130 000 € pour toute la durée de la partie à bons de commande. Pour établir ce qui se renouvelle et à quel prix, il faut les clauses signées ; pour connaître la dépense effective, les pièces de règlement. Les deux montants du tableau ne sont pas des sommes versées.', 'The notice describes the €130,000 ceiling as covering the full duration of the purchase-order component. The signed terms are needed to establish what is renewed and at what price; actual expenditure requires payment records. Neither figure in the regional table is an amount paid.')}</p>
+      <div class="fw-docs"><a href={datasudAnnex+'#page=1'}>{t('Annexe régionale · En-têtes', 'Regional annex · Column headings')} ↗</a><a href={datasudAnnex+'#page=22'}>{t('Ligne 244 · p. 22', 'Row 244 · p. 22')} ↗</a><a href="https://www.boamp.fr/telechargements/FILES/PDF/2024/12/24-138487.pdf#page=2">BOAMP · § 2.1.4 ↗</a></div>
+      <p>{t('Le rapport de présentation du budget 2027 prévoit par ailleurs un renouvellement du marché couvrant le développement, l’hébergement, la maintenance et la sécurité de DataSud. Ce document budgétaire renseigne sur l’intention de la Région ; il ne prouve ni une reconduction effective ni une nouvelle attribution.', 'The 2027 budget presentation also plans renewal of the contract covering DataSud development, hosting, maintenance and security. This budget document establishes the Region’s intention, not that an extension or a new award has already occurred.')}</p>
+      <div class="fw-docs"><a href={datasudBudget+'#page=63'}>{t('Budget primitif 2027 · Rapport régional · p. 63', '2027 initial budget · Regional report · p. 63')} ↗</a></div>
+    </section>
     <p class="fw-follow"><strong>{next.datasud}</strong> {t('Contrôler la période effective et les éventuelles modifications avant de prolonger le suivi du titulaire.', 'Check the actual term and any amendments before extending the recorded role.')} <a href={atlas+'#datasud'}>{t('Retour au marché','Back to the award')} →</a></p>
   </>}
+  {site==='voiture-electrique' && <ElectricVehicleFieldwork language={language} />}
   {site && <nav class="fw-next" aria-label={t('Autres terrains', 'Other projects')}>
-    {locations.filter(s => s!==site).map(s => <a href={page(s)}><span class="fw-label">{names[s]} ↗</span><b>{q[s]}</b></a>)}
+    {locations.filter(s => s!==site).map(s => <a href={page(s)}><span class="fw-label">{nameFor(language, s)} ↗</span><b>{q[s]}</b></a>)}
   </nav>}
 </article>
 <script>

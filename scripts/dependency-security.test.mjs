@@ -13,10 +13,32 @@ const sanitize = (body) => optimize(
   { plugins: ['removeScripts'] },
 ).data;
 
-test('security floors cover vulnerable parsers and network dependencies in both trees', () => {
-  const minimums = { 'js-yaml': [4, 3, 2], svgo: [4, 1, 0], 'css-what': [8, 1, 0], domutils: [4, 1, 0], parse5: [8, 1, 1], hono: [4, 13, 28], 'smol-toml': [1, 7, 1], devalue: [5, 9, 3], 'fast-uri': [3, 1, 9], undici: [8, 10, 2], 'ip-address': [10, 7, 4], 'http-cache-semantics': [4, 3, 0], 'source-map-js': [1, 2, 2], 'proxy-addr': [2, 0, 8], sharp: [0, 35, 5], '@modelcontextprotocol/sdk': [1, 31, 0], '@hono/node-server': [2, 1, 3] };
+test('security floors cover vulnerable parsers and network dependencies in all three trees', () => {
+  const minimums = {
+    'js-yaml': [4, 3, 2],
+    svgo: [4, 1, 0],
+    'css-what': [8, 1, 0],
+    domutils: [4, 1, 0],
+    parse5: [8, 1, 1],
+    hono: [4, 13, 28],
+    'smol-toml': [1, 7, 1],
+    devalue: [5, 9, 3],
+    'fast-uri': [3, 1, 9],
+    undici: [8, 10, 2],
+    'ip-address': [10, 7, 4],
+    'http-cache-semantics': [4, 3, 0],
+    'source-map-js': [1, 2, 2],
+    'proxy-addr': [2, 0, 8],
+    sharp: [0, 35, 5],
+    '@modelcontextprotocol/sdk': [1, 31, 0],
+    '@hono/node-server': [2, 1, 6],
+    vite: [8, 3, 7],
+    'fast-xml-parser': [5, 12, 1],
+    semver: [7, 8, 6],
+    'cross-spawn': [7, 1, 1],
+  };
   const seen = new Set();
-  for (const path of ['../package-lock.json', '../mcp-server/package-lock.json']) {
+  for (const path of ['../package-lock.json', '../mcp-server/package-lock.json', './treasury-perspective/package-lock.json']) {
     const lock = JSON.parse(readFileSync(new URL(path, import.meta.url), 'utf8'));
     for (const [packagePath, metadata] of Object.entries(lock.packages)) {
       for (const [name, minimum] of Object.entries(minimums)) {

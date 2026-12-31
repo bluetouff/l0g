@@ -2,18 +2,18 @@
 title: "How to Analyze SEC Form 13F Filings"
 description: "A reference guide to Form 13F: who files, when, what it contains, how to read it on EDGAR, and above all its blind spots. A quarterly rear-view mirror of long positions, powerful only if its limits are understood."
 pubDate: 2026-07-08T16:30:00+02:00
-updatedDate: 2026-07-08T16:30:00+02:00
+updatedDate: 2026-12-31T14:55:13+01:00
 sourceGuide: "analyser-13f-sec"
-sourceUpdatedDate: 2026-06-21T10:00:00+02:00
+sourceUpdatedDate: 2026-12-31T14:55:13+01:00
 tags: ["markets", "regulation", "institutional flows", "methodology"]
 category: marches
-summary: "Form 13F is a quarterly filing required by the SEC from institutional investment managers exercising investment discretion over more than $100 million in eligible U.S. securities. It lists their long positions within 45 days after quarter-end."
+summary: "Form 13F applies when eligible securities under an institutional manager’s investment discretion are worth at least $100 million at the close of the last trading day of any month in a calendar year."
 draft: false
 ---
 
 *Form 13F is the most cited window into the portfolios of major U.S. managers, and one of the most misread. It is a rear-view mirror: a quarterly snapshot of long positions, published up to 45 days after quarter-end, with no shorts, no hedges, no off-balance-sheet exposure. This guide explains how the filing works, how to read it on EDGAR, and how to avoid the misreadings that turn public data into a trap.*
 
-In one sentence, to fix the vocabulary: Form 13F is a quarterly filing the [SEC](/en/glossary/sec/) requires from institutional investment managers exercising investment discretion over more than **$100 million** in eligible U.S. securities. It lists their long positions within **45 days** after quarter-end. Everything else, both its uses and its traps, follows from that definition.
+Form 13F gives investors a quarterly view of long positions reported to the [SEC](/en/glossary/sec/). To see whether an institutional manager meets the filing threshold, isolate the eligible securities over which the manager exercises investment discretion. A manager with **exactly $100 million** meets the [SEC threshold](https://www.sec.gov/about/forms/form13f.pdf).
 
 ## Why Congress introduced Form 13F
 
@@ -23,11 +23,11 @@ Fifty years later, 13F has become raw material for an entire industry: “superi
 
 ## Filing requirements and deadlines
 
-The trigger is discretion, not wealth. Any “institutional investment manager” exercising investment discretion over at least **$100 million** of eligible securities, measured on the last trading day of any month during the calendar year, must file. The category is broad: investment advisers, banks, insurers, brokers, pension funds, family offices and even some companies. It covers both U.S. and foreign managers, as long as they use the means of U.S. interstate commerce.
+Under [Form 13F, General Instruction 1](https://www.sec.gov/about/forms/form13f.pdf), add up the fair market value of Section 13(f) securities at the close of the last trading day of **any month in the calendar year**. A manager who reaches $100 million in March and falls back to $90 million in December has met the test for the year. A $150 million portfolio with only $80 million in eligible securities at every month-end falls short.
 
-The $100 million threshold was set in the late 1970s and has never been raised. A 2020 SEC proposal to lift it to $3.5 billion did not go through. The practical consequence is that inflation and higher market values have mechanically widened the net, and 13F now captures a much larger universe of filers than the 1975 legislator likely imagined.
+How many managers did the rule capture? [Table 1 of the SEC’s 2020 proposal](https://www.sec.gov/files/rules/proposed/2020/34-89290.pdf#page=16) counted **5,089** managers reporting holdings as of **December 31, 2018**. The SEC proposed raising the threshold to $3.5 billion. The filing test in the current form still uses $100 million.
 
-The calendar is strict. Once the threshold is crossed, the manager files within **45 days** after the end of the calendar year, then within 45 days after each of the first three quarters of the following year. In practice, deadlines fall around **February 14** for Q4, **May 15**, **August 14** and **November 14**. The obligation continues as long as the threshold is met, and an error found in a past filing requires an immediate amendment.
+The first report in the March example covers holdings on December 31. The [SEC filing instructions](https://www.sec.gov/about/forms/form13f.pdf) allow **45 days** after calendar year-end, then 45 days after each of the first three quarters of the following year. The drop to $90 million leaves that reporting schedule in place.
 
 ## Inside a 13F holdings report
 
@@ -53,7 +53,7 @@ This is where most analysis goes wrong, and where an honest reading adds value. 
 
 First, the lag. A position held on March 31 may not be published until May 15. The manager has had six weeks to exit. 13F tells you where the money was, not where it is. It is a rear-view mirror, never a windshield.
 
-Second, the absence of short sales. 13F shows only long positions. Shorts and most hedges are not visible, making it impossible to infer a fund’s net exposure. A manager can show a large long position while being neutral or short overall through instruments you cannot see. In October 2023, the SEC adopted a short-position reporting regime, Rule 13f-2 and Form SHO, precisely to fill that blind spot. But after a remand by the Fifth Circuit Court of Appeals in August 2025, the SEC, on **December 3, 2025**, pushed first filings back to **2028**. In practice, for now, the short side remains invisible.
+Net exposure requires an extra piece of information. The [SEC instructs managers to omit short positions](https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f). A manager who owns 100,000 shares and is short 40,000 of the same stock reports the 100,000 shares held long. Before any other hedges, the net position is 60,000 shares.
 
 Third, the quarterly snapshot. Any round trip inside the quarter is undetectable: a manager can buy and sell a position between two snapshots without leaving a trace. 13F also ignores cash, non-convertible debt, stocks listed outside the United States, commodities and private positions. It offers a partial view centered on long U.S. equity exposure.
 
@@ -63,7 +63,7 @@ Finally, confidential treatment. A manager can ask the SEC to delay publication 
 
 A rear-view mirror is still useful when crossed with other mirrors. The right practice is never to read a 13F alone, but to compare it with signals of a different nature.
 
-[Form 4](/en/glossary/form-4/) is its natural complement. Insider transactions are reported within two business days, making them much fresher and more directional than 13F: an executive buying their own shares commits personal capital almost in real time. Where 13F is slow and long-only, Form 4 is fast and signed. 13D and 13G beneficial ownership filings, triggered from 5% of capital, add an intent layer, with 13D often signaling activist purpose.
+Check [Form 4](/en/glossary/form-4/) for insider transactions. For beneficial owners of more than 5% of a covered class, look for [Schedules 13D and 13G](/en/guides/read-schedule-13d-13g-sec/). Item 4 of Schedule 13D describes the investor’s plans.
 
 Confluence between managers matters just as much. A position simultaneously increased by several respected firms weighs more than an isolated bet, however large. That is exactly the logic used in <a href="https://13flow.eu" rel="noopener">13FLOW</a>, which cross-checks 13F filings and Form 4 insider filings to surface convergence between slow institutional flows and fast insider signals. None of these signals is sufficient on its own. Their overlap reduces noise.
 

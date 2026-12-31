@@ -1,17 +1,17 @@
 ---
 title: "MiCA sigle par sigle : décoder le règlement crypto européen"
-description: "Guide de référence sur MiCA : les trois catégories d'actifs (EMT, ART, autres), la licence CASP, qui supervise quoi entre NCA, EBA et ESMA, les plafonds sur les stablecoins non libellés en euro pour défendre la souveraineté monétaire, et la fin de la période de transition au 1er juillet 2026. L'alphabet du règlement, décodé."
+description: "MiCA en pratique. Distinguer ART, EMT et CASP, identifier le superviseur et calculer les deux seuils qui imposent de suspendre l’émission d’un jeton."
 pubDate: 2026-06-21T18:00:00+02:00
-updatedDate: 2026-06-21T18:00:00+02:00
+updatedDate: 2026-12-31T13:24:00+01:00
 tags: ["crypto", "régulation", "stablecoins", "europe", "méthodologie"]
 category: crypto
-summary: "MiCA est le règlement européen sur les marchés de crypto-actifs, premier cadre complet au monde. Il classe les crypto-actifs en trois catégories, encadre les stablecoins (EMT et ART), impose une licence aux prestataires de services (CASP) et répartit la supervision entre autorités nationales, EBA et ESMA."
+summary: "MiCA distingue le statut du prestataire, la taille du jeton et son usage comme moyen d’échange. Chaque test a son propre seuil et sa période de calcul."
 draft: false
 ---
 
-*MiCA est le premier cadre réglementaire complet au monde pour la crypto, et c'est une soupe d'acronymes : ART, EMT, CASP, NCA, EBA, ESMA. Ce guide décode l'alphabet, sigle par sigle, dit qui supervise quoi, et signale la disposition qui relève moins de la finance que de la géopolitique : les plafonds imposés aux stablecoins en dollars pour défendre la souveraineté de l'euro. Avec une échéance qui change tout, la fin de la transition au 1er juillet 2026.*
+*Un jeton sert à régler 1,2 million de transactions par jour. Pour déterminer si son émetteur doit suspendre les émissions, il manque encore le montant de ces paiements, leur zone monétaire et la période de calcul.*
 
-Posons la définition. MiCA, le règlement sur les marchés de crypto-actifs, est le cadre européen entré en vigueur en 2023 et pleinement applicable depuis le **30 décembre 2024**. Il classe les crypto-actifs, encadre strictement les stablecoins, impose une licence aux prestataires de services et répartit la supervision entre autorités nationales et agences européennes. Premier du genre à cette échelle, il sert désormais de référence mondiale.
+Le [règlement européen MiCA](https://eur-lex.europa.eu/eli/reg/2023/1114/2024-01-09) classe les crypto-actifs et encadre les services qui leur sont associés. Le premier sigle à chercher décrit le jeton, le suivant désigne l’entreprise qui fournit le service.
 
 ## Les trois catégories d'actifs
 
@@ -19,27 +19,33 @@ Tout part d'une classification. MiCA range les crypto-actifs en trois familles. 
 
 ## EMT et ART, les deux stablecoins de MiCA
 
-La distinction est juridique autant que pratique. Un [EMT](/glossaire/#emt) se réfère à une seule devise, et ne peut être émis que par un établissement de crédit, c'est-à-dire une banque, ou un établissement de monnaie électronique. Son détenteur a le droit de le rembourser à tout moment, au pair. Un [ART](/glossaire/#art), lui, se réfère à un panier ou à un actif, peut être émis par un éventail plus large d'entités agréées, et son remboursement se fait à la valeur de marché des réserves. Dans les deux cas, des exigences strictes s'appliquent : réserves intégrales, ségrégées et auditées chez un dépositaire indépendant, capital propre, livre blanc approuvé, et surtout interdiction de verser un intérêt aux porteurs. Les stablecoins algorithmiques ne sont pas bannis nommément, mais l'obligation de réserve pleine rend leur conformité quasi impossible.
+Un [EMT](/glossaire/emt/) se réfère à une seule monnaie officielle. Son porteur peut en demander le [remboursement au pair à tout moment, selon l’article 49](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-49-issuance-and-redeemability-e). Pour un [ART](/glossaire/art/), le contrat peut prendre pour référence plusieurs actifs. L’[article 39](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-39-right-redemption) prévoit un remboursement en fonds à la valeur de marché des actifs de référence ou la livraison de ces actifs. Cette distinction compte si le portefeuille de réserve diffère du panier de référence.
 
 ## CASP : la licence pour opérer
 
-Toute entreprise qui fournit un service sur crypto-actifs dans l'Union doit obtenir le statut de [CASP](/glossaire/#casp), prestataire de services sur crypto-actifs : plateformes d'échange, conservation, négociation, conseil, transfert. L'agrément, délivré au niveau national, ouvre un passeport valable dans toute l'Union, ce qui met fin à la mosaïque de licences nationales d'avant MiCA. Le terme remplace l'ancien « VASP » du vocabulaire de la lutte anti-blanchiment. Un prestataire dépassant quinze millions d'utilisateurs actifs dans l'Union devient un CASP significatif, soumis à une surveillance renforcée.
+Un [CASP](/glossaire/casp/) fournit des services sur crypto-actifs, par exemple la conservation ou l’échange. Les [articles 59 et 60 de MiCA](https://eur-lex.europa.eu/eli/reg/2023/1114/2024-01-09) distinguent l’agrément et le régime de notification ouvert à certains établissements financiers pour des services déterminés.
 
-## Qui supervise quoi : NCA, EBA, ESMA
+L’[article 85](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-85-identification-significant-crypto) qualifie un prestataire de significatif dès **15 millions d’utilisateurs actifs dans l’Union**, seuil inclus. Additionnez les nombres quotidiens d’utilisateurs actifs de l’année civile précédente et divisez par le nombre de jours de cette année. Un pic à 15 millions sur une journée laisse la moyenne annuelle à calculer.
 
-La supervision est répartie, et c'est une source classique de confusion. L'autorité nationale compétente, la [NCA](/glossaire/#nca), agrée les CASP et les émetteurs d'ART dans son pays, et délivre le passeport. L'Autorité bancaire européenne, l'EBA, supervise directement les émetteurs de stablecoins jugés significatifs et fixe les normes prudentielles de réserves et de fonds propres. L'Autorité européenne des marchés financiers, l'[ESMA](/glossaire/#esma), s'occupe de la conduite de marché, des CASP, des jetons non stables et des abus de marché ; elle tient surtout le registre central des livres blancs, des prestataires agréés et des entités non conformes, l'outil de vérification de référence.
+## Les rôles des autorités nationales, de l’EBA et de l’ESMA
 
-## Le levier qui compte : la souveraineté monétaire
+La supervision est répartie, et c'est une source classique de confusion. L'autorité nationale compétente, la [NCA](/glossaire/nca/), agrée les CASP et les émetteurs d'ART dans son pays, et délivre le passeport. L'Autorité bancaire européenne, l'EBA, supervise directement les émetteurs de stablecoins jugés significatifs et fixe les normes prudentielles de réserves et de fonds propres. L'Autorité européenne des marchés financiers, l'[ESMA](/glossaire/esma/), s'occupe de la conduite de marché, des CASP, des jetons non stables et des abus de marché ; elle tient surtout le registre central des livres blancs, des prestataires agréés et des entités non conformes, l'outil de vérification de référence.
 
-C'est la disposition la plus politique de MiCA, et la plus négligée. Pour protéger la souveraineté monétaire de l'euro face à la domination des stablecoins en dollars, le règlement plafonne l'usage des EMT et ART libellés dans une devise non européenne lorsqu'ils servent de moyen d'échange. Au-delà d'**un million** de transactions ou de **200 millions d'euros** par jour, l'émetteur doit cesser d'émettre le jeton concerné. Quand on sait que près de **99 %** de l'offre mondiale de stablecoins est libellée en dollars, on comprend l'enjeu : MiCA est aussi un instrument de défense monétaire. Les seuils de jeton « significatif », qui déclenchent la supervision de l'EBA, suivent la même logique de taille, autour de dix millions de porteurs, cinq milliards d'euros d'encours ou des volumes quotidiens élevés.
+## Paiements, les deux seuils à tester ensemble
 
-## Le calendrier et la falaise de 2026
+L’[article 23](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-23-restrictions-issuance-asset) vise les ART. L’[article 58, paragraphe 3](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-58-specific-additional-obligations) étend cette règle aux EMT libellés dans une devise qui n’est la monnaie officielle d’aucun État membre, comme le dollar américain. Pour un même jeton, isolez les transactions servant de moyen d’échange dans une même zone monétaire. Sur le trimestre, calculez deux moyennes quotidiennes estimées, le nombre des transactions et leur valeur totale.
 
-L'application a été échelonnée par ordre de risque. Les règles sur les stablecoins, EMT et ART, s'appliquent depuis le **30 juin 2024** ; le reste, dont la licence CASP et le règlement sur les transferts de fonds qui porte la « travel rule », depuis le **30 décembre 2024**. Une clause de transition permet aux prestataires déjà actifs sous droit national de continuer, mais elle s'éteint au plus tard le **1er juillet 2026**, avec des échéances variables d'un État à l'autre. Après cette date, fournir un service crypto à des clients européens sans licence MiCA est une infraction au droit de l'Union. Plus de soixante-dix CASP étaient agréés fin 2025 ; la falaise de la mi-2026 va trancher entre les conformes et les autres.
+Il faut dépasser **à la fois un million de transactions et 200 millions d’euros par jour**. Avec 1,2 million de paiements et 180 millions d’euros en moyenne, seule la première limite est franchie. À 220 millions d’euros pour le même nombre de paiements, les deux le sont. L’émetteur doit alors cesser d’émettre le jeton et présenter un plan à l’autorité compétente dans les **40 jours ouvrables** suivant le franchissement.
+
+La classification d’un ART comme significatif suit une autre procédure. L’[article 43](https://www.esma.europa.eu/publications-and-data/interactive-single-rulebook/mica/article-43-classification-asset-referenced) exige normalement **au moins trois critères**, pendant la période du premier rapport après autorisation ou approbation du livre blanc, ou sur au moins deux rapports consécutifs. Plus de 10 millions de détenteurs et une capitalisation supérieure à 5 milliards d’euros ne représentent ensemble que deux critères.
+
+## Fin des régimes transitoires nationaux
+
+Les règles sur les ART et EMT s’appliquent depuis le 30 juin 2024, l’essentiel des autres dispositions depuis le 30 décembre 2024. Les régimes transitoires nationaux des prestataires déjà en activité ont pris fin [au plus tard le 1er juillet 2026](https://www.esma.europa.eu/sites/default/files/2026-06/ESMA75-113276571-1710_Public_Statement_MiCA_transitional_period_ends.pdf). Le [registre de l’ESMA](https://www.esma.europa.eu/esmas-activities/digital-finance-and-innovation/markets-crypto-assets-regulation-mica) permet de retrouver l’entreprise et les services autorisés.
 
 ## MiCA et GENIUS : deux philosophies
 
-Les deux grands blocs ont désormais leur cadre, et leur comparaison éclaire. Tous deux interdisent de rémunérer les porteurs de stablecoins. Mais là où le [GENIUS Act américain](/guides/stablecoins-genius-act/) bâtit un régime bancaire favorable à l'expansion du dollar numérique, MiCA hérite de la logique de la monnaie électronique, confie la supervision à l'EBA et à l'ESMA, et surtout plafonne les stablecoins non européens. L'un veut diffuser sa monnaie, l'autre veut se protéger de celle de l'autre. C'est cette asymétrie qui a conduit Circle à obtenir un agrément MiCA pour ses jetons quand Tether ne l'a pas recherché, entraînant des restrictions sur l'USDT en Europe, un épisode que nous avons relié à la question de souveraineté dans notre article sur [MiCA et l'affaire Binance](/posts/binance-mica-lagarde/).
+Le [GENIUS Act américain](/guides/stablecoins-genius-act/) tient compte de l’encours consolidé pour déterminer le régime de supervision de certains émetteurs. En Europe, l’article 23 de MiCA mesure les paiements. Un même stock de jetons peut circuler plusieurs fois dans la journée. Pour le débat européen sur la souveraineté monétaire, voir [MiCA et l’affaire Binance](/posts/binance-mica-lagarde/).
 
 ## Les angles morts
 
@@ -47,7 +53,7 @@ MiCA n'est pas sans limites. La finance véritablement décentralisée, sans int
 
 ## Méthode de lecture des sigles
 
-La méthode tient en quelques gestes. Identifier d'abord la catégorie de l'actif : EMT, ART ou autre, car tout en découle. Vérifier ensuite, dans le registre de l'ESMA, que l'émetteur ou le prestataire est bien agréé, et auprès de quelle autorité nationale. Pour un stablecoin, regarder s'il relève de la supervision de l'EBA au titre des jetons significatifs, et s'il respecte les plafonds sur les devises non européennes. Distinguer enfin le statut d'agrément MiCA du risque réel de l'émetteur, que seule l'analyse des réserves révèle, comme pour tout [stablecoin](/glossaire/#stablecoin). Le passeport européen facilite l'accès, il ne remplace pas l'examen au fond.
+La méthode tient en quelques gestes. Identifier d'abord la catégorie de l'actif : EMT, ART ou autre, car tout en découle. Vérifier ensuite, dans le registre de l'ESMA, que l'émetteur ou le prestataire est bien agréé, et auprès de quelle autorité nationale. Pour un stablecoin, regarder s'il relève de la supervision de l'EBA au titre des jetons significatifs, et si les seuils de paiement de l’article 23 sont applicables. Distinguer enfin le statut d'agrément MiCA du risque réel de l'émetteur, que seule l'analyse des réserves révèle, comme pour tout [stablecoin](/glossaire/stablecoin/). Le passeport européen facilite l'accès, il ne remplace pas l'examen au fond.
 
 ## Méthodologie
 

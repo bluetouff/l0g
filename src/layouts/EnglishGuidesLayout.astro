@@ -18,6 +18,7 @@ import { defaultEnglishPageSocial, getEnglishPageSocial } from '../config/englis
 type AlternateLink = { hreflang: string; href: string };
 
 interface Props {
+  inlinePublicationProgress?: boolean;
   title?: string;
   description?: string;
   seoTitle?: string;
@@ -138,7 +139,7 @@ const siteJsonLd = {
       <EnglishNavigation path={Astro.url.pathname} compact={compactNavigation} frenchPath={editionPath(alternateLinks, 'fr', Astro.site)} />
 
       <main id="main-content" tabindex="-1" class="min-w-0 pt-4 pb-8 sm:pt-8">
-        {/^\/en\/publications\/[a-z0-9-]+\/$/.test(Astro.url.pathname) && <PublicationProgress lang="en" />}
+        {!Astro.props.inlinePublicationProgress && /^\/en\/publications\/[a-z0-9-]+\/$/.test(Astro.url.pathname) && <PublicationProgress lang="en" />}
         <slot />
       </main>
       {Astro.url.pathname.startsWith('/en/search') && <script src={pagefindInitUrl} defer is:inline></script>}

@@ -22,6 +22,11 @@ const harness = `
   } else if (mode === 'main-report') {
     let calls = 0;
     globalThis.fetch = async () => new Response(calls++ === 0 ? payload : '{}');
+  } else if (mode === 'treasury-report') {
+    globalThis.fetch = async (_url, options) => {
+      const versions = JSON.parse(options.body);
+      return new Response(Object.hasOwn(versions, '@perspective-dev/client') ? payload : '{}');
+    };
   } else if (mode === 'report') {
     globalThis.fetch = async () => new Response(payload);
   } else {
@@ -161,12 +166,24 @@ test('malformed reports and unrelated advisories remain blocking', () => {
   }
 });
 
-test('an available empty advisory report completes both dependency-tree audits', () => {
+test('empty advisory reports complete all three dependency-tree audits', () => {
   const result = audit('report', '{}');
   assert.ifError(result.error);
   assert.equal(result.status, 0, result.stderr);
   assert.match(result.stdout, /main: no unmitigated/);
   assert.match(result.stdout, /mcp-server: no unmitigated/);
+  assert.match(result.stdout, /treasury-perspective: no unmitigated/);
+});
+
+test('a Treasury-only advisory blocks publication even when site and MCP are clean', () => {
+  const result = audit('treasury-report', JSON.stringify({
+    '@perspective-dev/client': [{ severity: 'moderate', title: 'Test advisory' }],
+  }));
+  assert.ifError(result.error);
+  assert.equal(result.status, 1, result.stdout + result.stderr);
+  assert.match(result.stdout, /main: no unmitigated/);
+  assert.match(result.stdout, /mcp-server: no unmitigated/);
+  assert.match(result.stderr, /treasury-perspective: audit failed/);
 });
 
 test('the previously excepted cache advisory is now blocking', () => {

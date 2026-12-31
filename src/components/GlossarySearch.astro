@@ -1,0 +1,38 @@
+---
+import ToolIcon from './ToolIcon.astro';
+import { glossaryBase, type Edition } from '../lib/glossary-library.ts';
+interface Props { lang: Edition; fromEntry?: boolean }
+const { lang, fromEntry } = Astro.props;
+const fr = lang === 'fr';
+const label = fr ? 'Rechercher dans le glossaire' : 'Search the glossary';
+---
+<form class="lex-search" role="search" aria-label={label} autocomplete="off" method="dialog" data-target={fromEntry ? glossaryBase(lang) : undefined} hidden>
+  <ToolIcon name="search" size={20} />
+  <input id="gloss-filter" type="search" inputmode="search" maxlength="160" spellcheck="false"
+    aria-label={label} aria-controls={fromEntry ? undefined : 'gloss-root'} placeholder={fr ? 'Terme, sigle ou question…' : 'Term, acronym or question…'} />
+  <button type="submit" aria-label={label}><ToolIcon name="next" /></button>
+</form>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.lex-search[data-target]');
+  if (form) {
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const query = form.querySelector('input')!.value.trim().slice(0, 160);
+      // A fragment stays in the browser. The index consumes it on arrival.
+      const hash = new URLSearchParams({ find: query });
+      location.assign(form.dataset.target! + (query ? '#' + hash : '#definitions'));
+    });
+    form.hidden = false;
+  }
+</script>
+
+<style>
+  .lex-search:not([hidden]) { display:flex; }
+  .lex-search { color:var(--color-nav-idle); padding:.48rem .55rem .48rem 1rem; border-radius:11px; border:1px solid var(--color-line); background:var(--color-surface); align-items:center; gap:.75rem; }
+  .lex-search:focus-within { outline:2px solid var(--color-signal); outline-offset:2px; }
+  .lex-search input { font:440 1rem/1.35 var(--font-read); color:var(--color-bright); min-width:0; width:100%; outline:none; }
+  .lex-search input::placeholder { opacity:1; color:var(--color-nav-idle); }
+  .lex-search button { background:var(--color-signal); color:var(--color-ink); padding:.65rem; border-radius:7px; cursor:pointer; }
+  .lex-search :global(svg) { flex:none; }
+  @media(max-width:640px){.lex-search{gap:.55rem; padding:.4rem .45rem .4rem .8rem}.lex-search input::placeholder{font-size:.875rem}}
+</style>

@@ -2,9 +2,9 @@
 title: "How to Read a 10-K: the SEC Annual Report"
 description: "A reference guide to reading a Form 10-K: the map of the document, where to start, how to separate a real risk factor from boilerplate, how to read MD&A and the financial statement notes, and how to spot control weaknesses. The most complete document on a listed U.S. company, read by priority."
 pubDate: 2026-07-08T16:30:00+02:00
-updatedDate: 2026-07-08T16:30:00+02:00
+updatedDate: 2026-12-31T13:24:00+01:00
 sourceGuide: "lire-le-10-k-sec"
-sourceUpdatedDate: 2026-06-21T16:00:00+02:00
+sourceUpdatedDate: 2026-12-31T13:24:00+01:00
 tags: ["markets", "regulation", "fundamental analysis", "methodology"]
 category: marches
 summary: "Form 10-K is the annual report a U.S.-listed company files with the SEC. Dense and standardized, it is best read by priority: management discussion, risk factors, and financial statement notes."
@@ -17,7 +17,9 @@ Start with the definition. Form 10-K is the annual report a listed company files
 
 ## When it lands, and for whom
 
-The 10-K is filed on [EDGAR](/en/glossary/edgar/) within a deadline that depends on company size, measured by public float. Large accelerated filers, with a public float of at least **$700 million**, have **60 days** after fiscal year-end. Accelerated filers, between **$75 million and $700 million**, have **75 days**. Others have **90 days**. That calendar determines when information arrives, and therefore when to read it.
+On [EDGAR](/en/glossary/edgar/), check the filer status box on the cover of [Form 10-K](https://www.sec.gov/files/form10-k.pdf). General Instruction A gives large accelerated filers **60 days** after fiscal year-end, accelerated filers **75 days** and all others **90 days**.
+
+The initial public float thresholds are $700 million or more for large accelerated filers and at least $75 million but less than $700 million for accelerated filers. The [SEC’s classification tables in section 1340](https://www.sec.gov/about/divisions-offices/division-corporation-finance/financial-reporting-manual/frm-topic-1) also take reporting history, prior annual filings and the smaller reporting company revenue test into account. For example, a company first qualifying under that test with $300 million in public float and $80 million in annual revenue can have 90 days to file. Separate rules govern a change in status.
 
 ## The map of the document
 
@@ -29,7 +31,9 @@ Do not read from page one to the end. The effective order starts with management
 
 ## Risk factors: identifying substantive changes
 
-Item 1A is a trap for naive readers, because much of it is boilerplate designed for legal protection. The technique is to compare the section year over year: a newly added, removed or rewritten risk says more than the entire list. Be especially wary of a risk described as purely hypothetical when it has already materialized. The SEC has sanctioned companies for presenting known problems as conditional risks, from Mylan, hit with a **$30 million** penalty, to Yahoo and SolarWinds in cybersecurity. The signal is not the length of the list. It is what is specific and what moved.
+Compare Item 1A across two reporting years. If a company says an intrusion might occur, check the incident timeline. In [October 2024, the SEC found](https://www.sec.gov/newsroom/press-releases/2024-174) that Unisys had described cyber risks as hypothetical despite knowing of two intrusions related to SolarWinds. The four companies penalized were **Unisys, Avaya, Check Point and Mimecast**.
+
+On **November 20, 2025**, the SEC filed a [joint stipulation to dismiss with prejudice](https://www.sec.gov/enforcement-litigation/litigation-releases/lr-26423) its separate civil action against SolarWinds and its chief information security officer, Timothy Brown. In an unrelated case, [Mylan paid a $30 million civil penalty](https://www.sec.gov/enforcement-litigation/distributions-harmed-investors/sec-v-mylan-nv-119-cv-2904-rdm-ddc) in 2019.
 
 ## MD&A: the company seen from above
 
@@ -53,4 +57,4 @@ This guide relies on primary sources: Form 10-K and SEC Regulations S-K and S-X,
 
 ---
 
-**Main sources:** SEC, Form 10-K and instructions; SEC Regulation S-K, including Item 303 for management’s discussion and Item 106 for cybersecurity, and Regulation S-X; definitions of filer categories, large accelerated, accelerated and non-accelerated, under Exchange Act Rule 12b-2; SEC actions relating to misleading risk factors, including Mylan, Yahoo and SolarWinds. The deadlines and thresholds cited above come from those sources.
+**Reference documents.** [Form 10-K](https://www.sec.gov/files/form10-k.pdf) identifies the relevant Regulation S-K items and Regulation S-X financial statements. The [SEC Financial Reporting Manual](https://www.sec.gov/about/divisions-offices/division-corporation-finance/financial-reporting-manual/frm-topic-1) explains Rule 12b-2 filer status and deadlines.

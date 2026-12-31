@@ -3,6 +3,7 @@ import '../styles/publication-library.css';
 import PublicationSpotlight from './PublicationSpotlight.astro';
 import { publicationEntries, PUBLICATIONS_PER_PAGE } from '../config/publication-catalog.mjs';
 import { publicationTopics, publicationTopicKeys } from '../config/publication-topics.ts';
+import { cubaGrabEditions } from '../config/cuba-grab-publication.mjs';
 import { dependenceEditions } from '../config/dependence-publication.mjs';
 import { aiHeirsEditions } from '../config/ai-heirs-publication.mjs';
 import { trumpWarChestEditions } from '../config/trump-war-chest-publication.mjs';
@@ -34,6 +35,7 @@ for(const entry of entries)if(!publicationTopicKeys[entry.id])throw new Error(`M
 // The catalogue includes the original chapter written for the SCPI book.
 // Older volumes without separate chapter manifests use their published contents.
 const chapters = {
+  'cuba-grab': cubaGrabEditions[lang].chapters.length,
   dependence: dependenceEditions[lang].chapters.length,
   'ai-heirs': aiHeirsEditions[lang].chapters.length,
   'trump-war-chest': trumpWarChestEditions[lang].chapters.length,

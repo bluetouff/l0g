@@ -15,6 +15,7 @@ const severityRank = new Map([
 const audits = [
   { label: 'main', lockfile: new URL('../package-lock.json', import.meta.url), omitDev: false },
   { label: 'mcp-server', lockfile: new URL('../mcp-server/package-lock.json', import.meta.url), omitDev: true },
+  { label: 'treasury-perspective', lockfile: new URL('./treasury-perspective/package-lock.json', import.meta.url), omitDev: false },
 ];
 
 const infraSignatures = [

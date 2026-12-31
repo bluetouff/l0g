@@ -3,35 +3,37 @@ title: "How to Read Sovereign CDS"
 description: "A reference guide to sovereign credit default swaps: what insurance against a state's default is, the premium in basis points as a risk thermometer, the credit event and the role of ISDA and its Determinations Committee, auction settlement, the CDS-bond basis that says what the cash spread does not, and the special case of redenomination risk in the euro area. With Italy as the worked example."
 summary: "A sovereign CDS is a contract insuring against a state's default, whose premium, in basis points, offers a second reading of country risk, sometimes faster than the bond. Reading it means understanding the premium, the ISDA-defined credit event, auction settlement and the CDS-bond basis. In the euro area, redenomination risk is added. Italy, Europe's most traded sovereign CDS, serves as illustration."
 pubDate: 2026-07-28T10:24:00+02:00
-updatedDate: 2026-07-28T10:24:00+02:00
+updatedDate: 2026-12-31T14:55:13+01:00
 sourceGuide: "lire-les-cds-souverains"
-sourceUpdatedDate: 2026-07-28T10:24:00+02:00
+sourceUpdatedDate: 2026-12-31T14:55:13+01:00
 tags: ["markets", "bonds", "sovereign risk"]
 category: marches
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
+import GuideBars from '../../components/infographic/GuideBars.astro';
 
 *A bond spread tells how much a state pays to borrow; a CDS tells how much the market charges to insure it against default. These are two measures of the same risk, and they do not always coincide, which is what makes the second one interesting. The sovereign credit default swap is a thermometer of its own, more liquid on some names, sometimes faster to react, and governed by its own rules, those of ISDA. Reading it means having a second opinion on a country's solvency, provided one knows its mechanics. This guide runs through them, with Italy as the worked example.*
 
-## What a sovereign CDS is
+<span id="what-a-sovereign-cds-is" aria-hidden="true"></span>
+
+## How a sovereign CDS works
 
 A sovereign CDS is a bilateral insurance contract. The protection buyer pays a periodic premium to the seller; in exchange, if the reference state suffers a credit event, the seller compensates the loss. The premium, called the CDS spread, is expressed in basis points of the insured notional, on an annual basis, and the reference maturity is five years, the most liquid. This premium is the direct translation of perceived default risk: it rises when the market judges default more likely, falls when it is reassured.
 
-The market is concentrated on a few names. Italy is the [most traded sovereign CDS in the European Union, with an average daily notional of about $571 million, and its five-year CDS traded around 30 basis points in mid-2026](https://en.macromicro.me/series/27135/italy-5year-cds). Thirty basis points is the annual price, $30,000, to insure ten million of Italian debt against default: a low level, consistent with the calm in spreads we described in our analysis of [Italy's borrowed calm](/en/analysis/italys-borrowed-calm/).
+Consider a **hypothetical** CDS on Italian debt. For $10 million of notional, a 30 basis point spread implies an annual premium equivalent of **$10,000,000 × 30 ÷ 10,000 = $30,000**. Actual payments depend on the contractual coupon and any upfront settlement. For the government’s borrowing costs, see our [analysis of Italian bonds](/en/analysis/italys-borrowed-calm/).
 
-<InfographicBars
-  title="The CDS, a sovereign risk thermometer"
-  subtitle="Illustrative orders of magnitude for the 5-year CDS, in basis points."
+<GuideBars
+  title="Three five-year sovereign CDS spreads"
+  subtitle="Illustrative scenarios · Annual premium in basis points"
   max={250}
   items={[
-    { label: "Core sovereign, AAA-rated", value: 12, valueLabel: "≈ 10-15 bp", tone: "signal" },
-    { label: "Euro periphery (Italy ≈ 30 bp)", value: 35, valueLabel: "≈ 30-40 bp", tone: "blue" },
-    { label: "Sovereign under stress", value: 250, valueLabel: "200 bp and up", tone: "accent" },
+    { label: "Low spread", value: 12, valueLabel: "12 bp", tone: "signal" },
+    { label: "Intermediate spread", value: 30, valueLabel: "30 bp", tone: "blue" },
+    { label: "High spread", value: 250, valueLabel: "250 bp", tone: "accent" },
   ]}
-  note="The CDS translates a default probability: at 40% recovery, 30 bp imply about 0.5% default per year."
-  source="Illustrative orders of magnitude; Italy 5-year ~30 bp (MacroMicro, mid-2026)."
-  caption="The CDS premium reads as a default probability: roughly, the annual premium divided by one minus the recovery rate gives the implied annual default risk. The per-tier levels are illustrative; Italy at about 30 basis points is the real benchmark."
+  note="At a 30 bp spread and an assumed 40% recovery rate, the implied annual default intensity is about 0.30% ÷ (1 − 0.40) = 0.50%. The estimate depends on the model and the price of risk."
+  source="ECB methodology, p. 22"
+  href="https://www.ecb.europa.eu/pub/pdf/scpops/ecb.op404.en.pdf#page=22"
 />
 
 ## The credit event and ISDA
@@ -46,7 +48,11 @@ The CDS comes into its own when set against the bond, and that gap has a name: t
 
 ## The euro-area case: redenomination
 
-A euro-area sovereign CDS hides a subtlety no other carries: redenomination risk, the probability that a state leaves the euro and repays in a devalued national currency. Recent contracts include clauses treating a redenomination outside the reference currencies as a credit event, so the Italian or French CDS carries, on top of the classic default risk, an insurance premium against the bloc's break-up. That is why, in a stress episode, these CDS can jump faster than solvency alone would justify, and why the ECB's backstop, the TPI, weighs indirectly on their level, as we analyse in our guide on [European sovereign debt](/en/guides/read-european-sovereign-debt/).
+Redenomination risk arises when a government converts euro debt into another currency. Suppose the converted amount is worth €80 against a promise of €100. That leaves a €20 loss. Whether protection can pay out depends on the contract’s restructuring clause.
+
+An [ECB working paper, page 6](https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2561~dfa7ba4756.en.pdf#page=6) compares the 2003 and 2014 ISDA terms. The 2014 terms can cover a redenomination that harms bondholders. The researchers use the difference between spreads on the two contracts to estimate the premium investors pay for that risk.
+
+The ECB announced its [Transmission Protection Instrument (TPI)](https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220721~973e6e7273.en.html) in July 2022. It allows purchases of securities under specified conditions to protect monetary policy transmission. Attributing a CDS move to the TPI would require separating its effect from other news affecting [European sovereign debt](/en/guides/read-european-sovereign-debt/).
 
 ## Reading pitfalls
 
@@ -54,12 +60,12 @@ A few reflexes avoid errors. The first is not to confuse the CDS with an exact d
 
 ## Reading a sovereign CDS in practice
 
-The method fits in a few moves. Read the premium in basis points as a thermometer, converting it mentally into a default probability via recovery. Systematically compare the CDS with the bond spread to read the basis and spot the market that moves first. Check the name's liquidity before interpreting a move. And, for a euro-area sovereign, isolate the redenomination component from pure default risk. The CDS is not a truth superior to the spread, it is a second opinion, governed by its own rules, and its true usefulness is in the gap it keeps with the cash market.
+Before comparing two quotes, record the observation date, tenor and ISDA terms. If the spread rises, check bonds of similar maturity. Estimating the price of redenomination risk also requires comparable quotes under both sets of contract terms.
 
 ---
 
 ### Sources
 
-- [MacroMicro, "Italy 5-Year Credit Default Swaps" (Italy ~30 bp at 5 years, most traded EU sovereign CDS, daily notional ~$571m)](https://en.macromicro.me/series/27135/italy-5year-cds)
+- [ECB Working Paper 2561, comparison of ISDA contract terms, page 6](https://www.ecb.europa.eu/pub/pdf/scpwps/ecb.wp2561~dfa7ba4756.en.pdf#page=6)
 - [ISDA, "The Credit Event Process" (credit events, Determinations Committee, auction settlement)](https://www.isda.org/a/cKwEE/TheCreditEventProcess.pdf)
 - [ESRB, "Credit default swaps – analysis and policies" (European sovereign CDS market, notionals and concentration)](https://www.esrb.europa.eu/pub/pdf/reports/esrb.report250411_creditdefaultswaps.en.pdf)

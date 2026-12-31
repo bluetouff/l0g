@@ -1,12 +1,12 @@
 ---
-title: "Schedule 13D and 13G: activism or passive ownership"
+title: "Schedule 13D and 13G filing rules for stakes above 5%"
 seoTitle: "SEC Schedule 13D and 13G: ownership, intent and deadlines | l0g"
 description: "Compare SEC Schedule 13D and 13G: beneficial ownership, investment intent, filing deadlines, groups and the documents to check on EDGAR."
 summary: "Schedules 13D and 13G concern beneficial ownership of more than 5% of a covered equity class. Schedule 13D is the default detailed report; Schedule 13G is available to eligible qualified institutions, passive investors and exempt investors. Intent, eligibility and the reporting category determine the form and deadlines."
 pubDate: 2026-06-21T15:00:00+02:00
-updatedDate: 2026-10-15T18:26:00+02:00
+updatedDate: 2026-12-31T13:24:00+01:00
 sourceGuide: "13d-vs-13g-sec"
-sourceUpdatedDate: 2026-06-21T15:00:00+02:00
+sourceUpdatedDate: 2026-12-31T13:24:00+01:00
 tags: ["markets", "regulation", "institutional flows", "activism", "methodology"]
 category: marches
 draft: false
@@ -18,7 +18,7 @@ Beneficial ownership above **5%** of a covered equity class generally triggers a
 
 Schedules 13D and 13G concern beneficial ownership of a covered class of equity securities, generally a class registered under Section 12 of the Exchange Act. The threshold is ownership of **more than 5%**, subject to the applicable rules and exemptions. Eligibility for 13G must be checked before choosing the shorter form. [SEC rules](https://www.sec.gov/files/rules/final/2023/33-11253.pdf).
 
-For a hypothetical **5.2%** holding, the filing category, certification, acquisition circumstances and stated plans must be read together. The percentage alone does not establish control intent. A 13G can reflect an institutional or exempt category rather than the passive-investor category. [SEC guidance](https://www.sec.gov/files/rules/final/2023/33-11253.pdf).
+A holder with 520,000 of the 10 million shares outstanding in a given class owns **5.2%**. With 500,000 shares, the same investor would own exactly 5%, without exceeding the threshold. The percentage alone does not establish control intent. A 13G can reflect an institutional or exempt category rather than the passive-investor category. [SEC guidance](https://www.sec.gov/files/rules/final/2023/33-11253.pdf).
 
 ## Where the forms come from
 
@@ -26,17 +26,17 @@ The legal framework is set out in Sections 13(d) and 13(g) of the Securities Exc
 
 This is why these filings matter in takeover fights, activist campaigns and slow accumulations. They are not just position reports; they are early warnings about possible governance pressure.
 
-## The dividing line: intent
+## Who can file Schedule 13G?
 
-Intent is one dividing line; category eligibility and ownership thresholds also matter. A Schedule 13D can disclose plans involving management, board seats, asset sales or control, but it is also the default form when a holder does not qualify for 13G. The passive-investor and qualified-institutional categories carry control-intent conditions; exempt investors are a separate category. [SEC rules](https://www.sec.gov/files/rules/final/2023/33-11253.pdf).
+[Rule 13d-1](https://www.sec.gov/files/rules/final/2023/33-11253.pdf) provides separate routes for qualified institutions buying in the ordinary course of business under (b), passive investors under (c) and exempt investors under (d). The first two exclude acquisitions with the purpose or effect of changing or influencing control. The passive route under (c) also requires a stake **below 20%**.
 
-The important signal can be the switch. A passive holder that develops an intent to influence must move from 13G to 13D within **five business days**. Check the triggering event and the amended filing rather than inferring a campaign from the form alone. [SEC rules, including Rules 13d-1(e), (f) and (g)](https://www.sec.gov/files/rules/final/2023/33-11253.pdf).
+A passive investor filing under (c) who moves from 19.9% to **20%** must file Schedule 13D within **five business days**, even if the investor’s plans are unchanged. A new intention to influence control can also trigger a switch. Check the stake and Item 4 before concluding that an activist campaign is under way. [Rules 13d-1(e) and (f)](https://www.sec.gov/files/rules/final/2023/33-11253.pdf).
 
 ## Deadlines changed in 2024
 
 A lot of old pages are now stale. The SEC accelerated beneficial-ownership reporting. Since **February 5, 2024**, an initial 13D must be filed within **five business days** after crossing 5%, down from ten calendar days. Material 13D amendments are due within **two business days**, replacing the older, vaguer “promptly” standard.
 
-Since **September 30, 2024**, 13G deadlines have also tightened: five business days for passive investors, forty-five days after quarter-end for qualified institutional investors, and quarterly rather than annual amendments when material changes occur. Since **December 18, 2024**, these reports use structured data. The filing cut-off has also been extended to 10 p.m. Eastern time. Additional accelerated deadlines apply to some larger holdings and changes. Check the filer category and triggering event in the [final-rule tables and compliance dates](https://www.sec.gov/files/rules/final/2023/33-11253.pdf); there is no single 13G deadline covering every situation.
+Since **September 30, 2024**, 13G deadlines have also tightened: five business days for passive investors, 45 days after quarter-end for qualified institutional investors, and quarterly rather than annual amendments when material changes occur. Since **December 18, 2024**, these reports use structured data. The filing cut-off has also been extended to 10 p.m. Eastern time. Additional accelerated deadlines apply to some larger holdings and changes. Check the filer category and triggering event in the [final-rule tables and compliance dates](https://www.sec.gov/files/rules/final/2023/33-11253.pdf); there is no single 13G deadline covering every situation.
 
 ## Item 4: the activist signal
 
@@ -72,4 +72,4 @@ This guide is based on primary sources: Sections 13(d) and 13(g) of the Securiti
 
 ---
 
-**Primary sources:** [SEC final rules, Release 33-11253](https://www.sec.gov/files/rules/final/2023/33-11253.pdf), including reporting categories, deadlines, Item 4 and group guidance; [SEC Regulation 13D-G interpretations](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/exchange-act-sections-13d-13g-regulation-13d-g-beneficial-ownership-reporting). The October 15 revision adds direct sources and clarifies that 13D is the default report and that 13G has several eligibility categories.
+**Primary sources:** [SEC final rules, Release 33-11253](https://www.sec.gov/files/rules/final/2023/33-11253.pdf), including reporting categories, deadlines, Item 4 and group guidance; [SEC Regulation 13D-G interpretations](https://www.sec.gov/rules-regulations/staff-guidance/corporation-finance-interpretations/exchange-act-sections-13d-13g-regulation-13d-g-beneficial-ownership-reporting).

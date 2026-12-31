@@ -1,161 +1,118 @@
 ---
-import { getCollection } from 'astro:content';
-import LibraryHeading from './LibraryHeading.astro';
-import CollectionFilter from './CollectionFilter.astro';
+import '../styles/tool-catalogue.css';
 import AnalysisToolCard from './AnalysisToolCard.astro';
+import ToolIcon from './ToolIcon.astro';
 import { analysisTools } from '../config/analysis-tools.ts';
-interface Props { language?: 'fr' | 'en'; }
+import { coverUrl, quickTools, thumbnailUrl, toolById, toolTopics } from '../config/tool-topics.ts';
+
+interface Props { language?: 'fr' | 'en' }
 const { language = 'fr' } = Astro.props;
 const fr = language === 'fr';
-const articles = fr ? await getCollection('posts') : await getCollection('postsEn');
-const artwork = new Map(articles.filter(post => !post.data.draft).map(post => [
-  (fr ? '/posts/' : '/en/analysis/') + post.id + '/', post.data.ogImage,
-]));
-const groups = [
-  { id: 'economics', title: fr ? 'Économie et coûts' : 'Economics and costs', description: fr ? 'Factures, consommation, échanges et services.' : 'Bills, spending, trade and services.' },
-  { id: 'markets', title: fr ? 'Financement et marchés' : 'Financing and markets', description: fr ? 'Trésorerie, dette, garanties et risques.' : 'Cash flow, debt, collateral and risk.' },
-  { id: 'macro', title: fr ? 'Macroéconomie' : 'Macroeconomics', description: fr ? 'Inflation, taux et finances publiques.' : 'Inflation, yields and public finances.' },
-  { id: 'crypto', title: 'Crypto', description: fr ? 'Réserves et revenus des dollars numériques.' : 'Digital-dollar reserves and income.' },
-].map(group => ({ ...group, tools: analysisTools.filter(tool => tool.category === group.id) }));
+const total = analysisTools.length;
+const all = fr ? 'Tous les outils' : 'All tools';
+const topics = fr ? 'Thèmes' : 'Topics';
+const formats = {
+  standalone: fr ? 'Outil autonome' : 'Standalone tool',
+  article: fr ? 'Dans l’analyse' : 'In an analysis',
+  guide: fr ? 'Dans le guide' : 'In a guide',
+};
 ---
 
-<LibraryHeading
-  title={fr ? 'Outils d’analyse' : 'Analysis tools'}
-  kicker={fr ? 'Laboratoire · ' + analysisTools.length + ' outils' : 'Lab · ' + analysisTools.length + ' tools'}
->
-  <a class="tools-radar" href={fr ? '/radar/' : '/en/radar/'}>{fr ? 'Explorer le Radar' : 'Explore the Radar'} →</a>
-</LibraryHeading>
+<div class="catalogue" data-catalogue>
+  <header class="intro">
+    <div>
+      <p class="kicker">// {fr ? 'Laboratoire' : 'Lab'}</p>
+      <h1>{fr ? 'Outils d’analyse' : 'Analysis tools'}</h1>
+    </div>
+    <label class="lookup" data-interactive>
+      <ToolIcon name="search" size={21} />
+      <input type="search" maxlength="160" autocomplete="off" spellcheck="false"
+        aria-label={fr ? 'Rechercher dans les outils' : 'Search tools'}
+        placeholder={fr ? 'Dette, inflation, yen…' : 'Debt, inflation, yen…'} />
+    </label>
+  </header>
 
-<div data-filter-collection>
-  <div class="catalogue-search">
-    <CollectionFilter lang={language} label={fr ? 'Trouver un outil' : 'Find a tool'} placeholder={fr ? 'Dette, facture, énergie…' : 'Debt, invoice, energy…'} />
-    <button type="button" class="category-switch" aria-controls="tool-categories" aria-expanded="false" hidden>
-      {fr ? 'Rubriques' : 'Categories'} <span aria-hidden="true">+</span>
-    </button>
-    <nav id="tool-categories" class="tools-categories" aria-label={fr ? 'Choisir un sujet' : 'Choose a subject'}>
-      {groups.filter(group => group.tools.length).map(group => <a href={`#tools-${group.id}`} data-filter-target={`tools-${group.id}`}>{group.title}<span>{group.tools.length}</span></a>)}
+  <nav class="tabs" aria-label={fr ? 'Parcourir les outils' : 'Browse tools'} data-pagefind-ignore>
+    <a href="#tools-atlas" data-view="atlas"><ToolIcon name="all" size={16} />{fr ? 'Par thème' : 'By topic'}</a>
+    <a href="#tools-all" data-view="all"><ToolIcon name="list" size={17} />{all} <small>{total}</small></a>
+    <a id="tools-saved" href="#tools-saved" data-view="saved" data-interactive><ToolIcon name="tag" size={16} />{fr ? 'Favoris' : 'Favourites'}<small data-saved-count></small></a>
+  </nav>
+
+  <div id="tools-atlas" data-pagefind-ignore>
+    <div class="mosaic">
+      {toolTopics.map(({ id, ids, [language]: title }) => (
+        <a class="topic" href={'#tools-' + id} data-view={id}>
+          <img width="720" height="405" src={coverUrl(id)} alt="" loading="lazy" decoding="async" />
+          <span class="arrow"><ToolIcon name="next" size={20} /></span>
+          <span class="caption"><span class="kicker">{ids.length} {fr ? 'outils' : 'tools'}</span><strong>{title}</strong></span>
+        </a>
+      ))}
+    </div>
+    <div class="quick-title">
+      <h2>{fr ? 'Accès rapide' : 'Quick access'}</h2>
+      <a href="#tools-all" data-view="all">{fr ? 'Tout voir' : 'View all'} <ToolIcon name="next" size={16} /></a>
+    </div>
+    <div class="quick">
+      {quickTools.map(toolById).map(tool => (
+        <a href={tool[language].href}>
+          <img width="72" height="57" src={thumbnailUrl(tool.id)} alt="" loading="lazy" decoding="async" />
+          <span><span class="kicker">{formats[tool.placement ?? 'standalone']}</span><strong>{tool[language].title}</strong></span>
+          <ToolIcon name="out" size={17} />
+        </a>
+      ))}
+    </div>
+  </div>
+
+  <div class="directory" id="tools-all">
+    <nav class="sidebar" aria-label={topics} data-interactive data-pagefind-ignore>
+      <p class="kicker">{topics}</p>
+      {toolTopics.map(topic => (
+        <a data-view={topic.id} href={'#tools-' + topic.id}>
+          <ToolIcon name={topic.icon} />{topic[language]}<small>{topic.ids.length}</small>
+        </a>
+      ))}
     </nav>
-  </div>
-
-  <div data-pagefind-body>
-    {groups.filter(group => group.tools.length).map(group => (
-      <section class="tools-section" data-filter-group id={`tools-${group.id}`} aria-labelledby={`tools-title-${group.id}`}>
-        <header class="tools-section-head"><h2 id={`tools-title-${group.id}`}>{group.title}</h2><p>{group.description}</p></header>
-        <div class="tools-grid" data-tool-list>
-          {group.tools.map((tool, index) => (
-            <AnalysisToolCard tool={tool} lang={language} index={index} image={tool.artwork ?? artwork.get(tool[language].articleHref)} />
-          ))}
+    <div class="results">
+      <div class="bar" data-interactive data-pagefind-ignore>
+        <div class="count" aria-live="polite" aria-atomic="true">
+          <h2 tabindex="-1">{all}</h2>
+          <small>{total}</small>
         </div>
-      </section>
-    ))}
+        <div class="filters">
+          <select aria-label={topics} data-topic-select>
+            <option value="all">{fr ? 'Tous les thèmes' : 'All topics'}</option>
+            {toolTopics.map(topic => <option value={topic.id}>{topic[language]}</option>)}
+          </select>
+          <select aria-label={fr ? 'Format de l’outil' : 'Tool format'} data-format>
+            <option value="all">{fr ? 'Tous les formats' : 'All formats'}</option>
+            {Object.entries(formats).map(([key, title]) => <option value={key}>{title}</option>)}
+          </select>
+          <button type="button" class="sort" aria-pressed="false" aria-label={fr ? 'Tri alphabétique' : 'Sort alphabetically'}>A → Z</button>
+        </div>
+      </div>
+      <p class="saved-note" hidden>{fr ? 'Ces favoris restent dans cet onglet jusqu’à sa fermeture.' : 'Favourites are kept in this tab until you close it.'}</p>
+      <div class="rows" data-pagefind-body>
+        {toolTopics.map(topic => (
+          <Fragment>
+            <h2 id={'tools-' + topic.id} class="fallback">{topic[language]}</h2>
+            {topic.ids.map(toolById).map(tool => (
+              <AnalysisToolCard tool={tool} lang={language} topic={topic.id} format={formats[tool.placement ?? 'standalone']} />
+            ))}
+          </Fragment>
+        ))}
+      </div>
+      <div class="empty" hidden>
+        <p role="status"></p>
+        <a href="#tools-all" data-view="all">{fr ? 'Voir tous les outils' : 'View all tools'} <ToolIcon name="next" size={17} /></a>
+      </div>
+    </div>
   </div>
 
+  <aside class="contract" data-pagefind-ignore>
+    <h2>{fr ? 'Lire un résultat avec ses hypothèses' : 'Making sense of the results'}</h2>
+    <p>{fr ? 'Les calculs s’effectuent dans votre navigateur. Les données observées restent distinctes des paramètres illustratifs. La portée de chaque scénario dépend des unités, des formules et du périmètre exposés dans l’outil. L’analyse ou le guide associé replace le calcul dans son contexte.' : 'Calculations run in your browser. Check which figures come from published data and which are examples. Before comparing two scenarios, make sure the units and time periods match. The formulas show how your assumptions affect the result.'}</p>
+    <a href={fr ? '/radar/' : '/en/radar/'}>{fr ? 'Explorer le Radar' : 'Explore the Radar'} <ToolIcon name="next" size={16} /></a>
+  </aside>
 </div>
-<aside class="tools-contract" data-pagefind-ignore>
-  <h2>{fr ? 'Lire un résultat avec ses hypothèses' : 'Making sense of the results'}</h2>
-  <p>{fr ? 'Les calculs s’effectuent dans votre navigateur. Les données observées restent distinctes des paramètres illustratifs. La portée de chaque scénario dépend des unités, des formules et du périmètre exposés dans l’outil. L’analyse ou le guide associé replace le calcul dans son contexte.' : 'Calculations run in your browser. Check which figures come from published data and which are examples. Before comparing two scenarios, make sure the units and time periods match. The formulas show how your assumptions affect the result.'}</p>
-</aside>
 
-<script>
-  const categories = document.querySelector<HTMLButtonElement>('.category-switch');
-  if (categories) {
-    categories.hidden = false;
-    categories.addEventListener('click', () => {
-      categories.setAttribute('aria-expanded', String(categories.getAttribute('aria-expanded') !== 'true'));
-    });
-    document.getElementById('tool-categories')?.addEventListener('click', event => {
-      if (event.target instanceof Element && event.target.closest('a')) categories.setAttribute('aria-expanded', 'false');
-    });
-  }
-
-  for (const list of document.querySelectorAll<HTMLElement>('[data-tool-list]')) {
-    const cards = Array.from(list.querySelectorAll<HTMLElement>('[data-filter-card]'));
-    const controls = cards.map(card => ({
-      card,
-      button: card.querySelector<HTMLButtonElement>('[data-tool-select]')!,
-      panel: card.querySelector<HTMLElement>('[data-tool-panel]')!,
-    }));
-    function select(active?: HTMLElement) {
-      for (const { card, button, panel } of controls) {
-        const selected = card === active;
-        button.setAttribute('aria-expanded', String(selected));
-        panel.hidden = !selected;
-      }
-    }
-    const desktop = matchMedia('(min-width: 861px)');
-    function syncSelection() {
-      const visible = controls.filter(({ card }) => !card.hidden);
-      list.style.setProperty('--rows', String(visible.length || 1));
-      if (!visible.some(({ panel }) => !panel.hidden)) select(desktop.matches ? visible[0]?.card : undefined);
-    }
-    for (const { card, button, panel } of controls) {
-      button.disabled = false;
-      button.addEventListener('click', () => {
-        const compact = !desktop.matches;
-        select(compact && !panel.hidden ? undefined : card);
-        if (compact && button.getBoundingClientRect().top < 0) button.scrollIntoView({ block: 'start' });
-      });
-    }
-    list.dataset.enhanced = '';
-    select();
-    syncSelection();
-    desktop.addEventListener('change', syncSelection);
-    list.closest('[data-filter-collection]')?.addEventListener('collection-filtered', syncSelection);
-  }
-</script>
-
-<style>
-  .tools-radar { display:inline-flex; align-items:center; min-height:44px; color:var(--color-signal); font:500 .84rem var(--font-mono); }
-  .category-switch { display: none; }
-  .tools-categories { display:flex; flex-wrap:wrap; gap:.4rem 1.4rem; padding:.25rem 0; border-bottom:1px solid var(--color-line); }
-  .tools-categories a { display:inline-flex; align-items:center; gap:.55rem; min-height:44px; color:var(--color-paper); font:450 .9rem/1.5 var(--font-read); text-decoration:none; }
-  .tools-categories a:is(:hover, :focus-visible) { color:var(--color-signal); box-shadow:inset 0 -2px var(--color-signal); }
-  .tools-categories span { color:var(--color-muted); font:400 .7rem/1 var(--font-mono); }
-  .tools-section { margin-top:1.55rem; scroll-margin-top:1.5rem; }
-  .tools-section-head { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:.4rem 1.5rem; margin-bottom:1rem; }
-  .tools-section-head h2 { margin:0; color:var(--color-bright); font:450 1.2rem/1.4 var(--font-mono); letter-spacing:-.02em; }
-  .tools-section-head p { margin:0; color:var(--color-muted); font:400 .8rem/1.6 var(--font-read); }
-  .tools-grid { display:grid; overflow-wrap:anywhere; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 1.5rem; }
-  .tools-contract { margin-top:3rem; padding:1.5rem 0; border-top:1px solid var(--color-line); }
-  .tools-contract h2 { color:var(--color-bright); font:500 1.1rem/1.5 var(--font-read); }
-  .tools-contract p { max-width:80ch; margin:.7rem 0 0; color:var(--color-muted); font:400 .87rem/1.8 var(--font-read); }
-  a:focus-visible { outline:2px solid var(--color-signal); outline-offset:5px; }
-  .tools-grid[data-enhanced] {
-    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
-    grid-template-rows: repeat(var(--rows), auto);
-    gap: 0 clamp(1.5rem, 3.5vw, 2.75rem);
-    border-top: 1px solid var(--color-line);
-  }
-  [data-filter-collection] :global(.collection-filter) { margin: 0 0 .45rem; }
-  [data-filter-collection] :global(.collection-filter input) { font-size: 1rem; }
-  @media(max-width:860px) {
-    .tools-grid, .tools-grid[data-enhanced] { display: block; }
-    .tools-section-head p { display: none; }
-    .tools-section { margin-top: 1.4rem; }
-    .tools-categories { gap: .15rem 1rem; }
-  }
-  @media(max-width:680px) {
-    .catalogue-search { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .3rem .6rem; align-items: center; margin-top: 1.1rem; }
-    .tools-categories { grid-column: 1 / -1; }
-    .catalogue-search :global(.collection-filter:not([hidden])) { display: contents; }
-    [data-filter-collection] :global(.collection-filter label > span) { position: absolute; clip-path: inset(50%); }
-    [data-filter-collection] :global(.collection-filter input) { padding-inline: .65rem; }
-    [data-filter-collection] :global(.collection-filter button) { padding: .3rem; }
-    [data-filter-collection] :global(.collection-filter p) { font: .78rem/1.5 var(--font-read); }
-    .category-switch:not([hidden]) {
-      display: flex;
-      gap: .45rem;
-      align-items: center;
-      min-height: 2.75rem;
-      justify-self: end;
-      color: var(--color-signal);
-      font: 500 .875rem var(--font-read);
-      cursor: pointer;
-    }
-    .category-switch[aria-expanded=true] span { transform: rotate(45deg); }
-    .category-switch[aria-expanded=false]:not([hidden]) + .tools-categories { display: none; }
-    .tools-section { margin-top: .65rem; }
-    .tools-section-head { margin: 0 0 .65rem; }
-    .tools-section-head h2 { font-size: 1rem; }
-  }
-</style>
+<script>import '../scripts/tool-catalogue.ts';</script>

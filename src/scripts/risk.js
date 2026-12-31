@@ -36,6 +36,9 @@
   }
 
   function statusText(item) {
+    if (retainedYen(item)) {
+      return (english ? 'Last verified score · ' : 'Dernier score vérifié · ') + formatDate(item.sourcePublishedAt, true);
+    }
     var sourceDate = formatDate(item.sourceUpdatedAt || item.sourcePublishedAt, true);
     var brentDate = item.componentDates && item.componentDates.brent;
     var wtiDate = item.componentDates && item.componentDates.wti;
@@ -108,6 +111,21 @@
     ));
   }
 
+  // Display only; keep in sync with retainedYen in config/risk-signals.ts.
+  function retainedYen(item) {
+    if (item.key !== 'yen') return false;
+    const checked = Date.parse(item.sourceCheckedAt || '');
+    const published = Date.parse(item.sourcePublishedAt || '');
+    const until = Date.parse(item.validUntil || '');
+    const now = Date.now();
+    return item.sourceStatus === 'fallback' && item.fallbackLayer === 'aggregator'
+      && item.qualityStatus === 'degraded' && item.fallbackUsed === true
+      && item.timelinessStatus === 'fresh' && item.scale === 100
+      && Number.isInteger(item.value) && item.value >= 0 && item.value <= 100
+      && Date.parse(item.observedAt || '') <= published && published <= checked
+      && checked <= now && now < until && until <= checked + 12 * 3600_000;
+  }
+
   function isUnavailable(item) {
     return Boolean(item && (
       signalExpired(item)
@@ -125,6 +143,22 @@
 
   var lastRendered = null;
 
+  function expireRetainedYen() {
+    // Also cover the HTML snapshot and debt-only responses when risk.json fails.
+    const tile = document.querySelector('[data-risk="yen"]');
+    const deadline = tile?.dataset?.retainedUntil;
+    if (!deadline || Date.parse(deadline) > Date.now()) return;
+    delete tile.dataset.retainedUntil;
+    const value = tile.querySelector('[data-value]');
+    const level = tile.querySelector('[data-level]');
+    const fill = tile.querySelector('[data-fill]');
+    const status = tile.querySelector('[data-status]');
+    if (value) value.textContent = '—';
+    if (level) level.textContent = english ? 'UNAVAILABLE' : 'INDISPONIBLE';
+    if (fill) fill.style.width = '0%';
+    if (status) status.textContent = english ? 'Reading expired' : 'Dernier score expiré';
+  }
+
   function render(data) {
     if (!data || !Array.isArray(data.indices)) return;
     lastRendered = data;
@@ -138,14 +172,17 @@
       var fillEl = tile.querySelector('[data-fill]');
       var statusEl = tile.querySelector('[data-status]');
       var degraded = isDegraded(it);
-      var unavailable = it.value == null || isUnavailable(it);
+      var retained = retainedYen(it);
+      var unavailable = it.value == null || (!retained && isUnavailable(it));
+      if (retained) tile.dataset.retainedUntil = it.validUntil;
+      else delete tile.dataset.retainedUntil;
       tile.dataset.degraded = degraded ? 'true' : 'false';
       if (valEl) {
         valEl.textContent = !unavailable && it.value != null ? it.value : '—';
         valEl.style.color = unavailable ? 'var(--color-muted)' : color;
       }
       if (lvlEl) {
-        lvlEl.textContent = english
+        lvlEl.textContent = retained ? (english ? 'Update pending' : 'En attente') : english
           ? (unavailable ? 'UNAVAILABLE' : levels.get(it.level) || it.level || '')
           : unavailable ? 'INDISPONIBLE' : it.level || '';
         lvlEl.style.color = unavailable ? 'var(--color-muted)' : color;
@@ -245,6 +282,7 @@
     }
   }
 
+  expireRetainedYen();
   if (document.readyState === 'complete') scheduleRefresh();
   else window.addEventListener('load', scheduleRefresh, { once: true });
   // Read only public static snapshots. Never call providers from the browser.
@@ -253,9 +291,11 @@
   }, 15 * 60 * 1000);
   window.setInterval(function () {
     if (!document.hidden && lastRendered) render(lastRendered);
+    if (!document.hidden) expireRetainedYen();
   }, 60 * 1000);
   document.addEventListener('visibilitychange', function () {
     if (!document.hidden) {
+      expireRetainedYen();
       if (lastRendered) render(lastRendered);
       refresh();
     }

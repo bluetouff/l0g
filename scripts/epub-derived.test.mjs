@@ -138,7 +138,12 @@ test('the production catalogue accounts for every raw generator and every source
  const pkg=JSON.parse(fs.readFileSync(path.join(ROOT,'package.json'),'utf8'));
  const raw=[...pkg.scripts['build:epub:generate'].matchAll(/node (scripts\/[^ &]+\.mjs)/gu)].map(match=>match[1]).filter(file=>file!=='scripts/build-epub.mjs');
  assert.deepEqual(groups.flatMap(group=>group.generators).sort(),raw.sort());
- assert.equal(groups.length, 28);
+ assert.equal(groups.length, 29);
+ const cuba = groups.find(group => group.name === 'epub-cuba-grab');
+ assert.deepEqual(cuba.books, ['braquer-cuba', 'the-cuba-grab']);
+ assert.equal(cuba.inputs.filter(file => file.startsWith('src/content/')).length, 16);
+ assert.ok(cuba.inputs.includes('public/publications/cuba-grab-publication-panorama.jpg'));
+ assert.ok(cuba.inputs.includes('src/publication-text/cuba-grab-book.mjs'));
  const dependence = groups.find(group => group.name === 'epub-dependence');
  assert.deepEqual(dependence.books, ['le-prix-de-nos-dependances', 'the-price-of-dependence']);
  assert.equal(dependence.inputs.filter(file => /src\/content\/posts(?:-en)?\/(?:le-prix-de-nos-dependances|the-price-of-dependence)-/u.test(file)).length, 12);

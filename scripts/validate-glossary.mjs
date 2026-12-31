@@ -1877,7 +1877,21 @@ for (const [entry, route] of [
 
 const sigles = glossaryEntries.map((entry) => entry.sigle.trim().toLocaleLowerCase('fr'));
 assert.equal(new Set(sigles).size, sigles.length, 'Le glossaire contient encore un sigle dupliqué');
-assert.equal(glossaryEntries.length, 876, 'Taille du corpus français');
+for (const [slug, frGuide, enGuide] of [
+  ['h-8', 'lire-credit-bancaire-americain-h8-sloos', 'read-us-bank-lending-h8-sloos'],
+  ['sloos', 'lire-credit-bancaire-americain-h8-sloos', 'read-us-bank-lending-h8-sloos'],
+  ['beta-des-depots', 'calculer-beta-depots-banque', 'calculate-bank-deposit-beta'],
+  ['autocall', 'calculer-remboursement-autocall-barriere-protection', 'calculate-autocall-payoff-at-the-protection-barrier'],
+  ['rendement-annualise', 'calculer-effet-report-fusion-rendement-annualise', 'calculate-merger-delay-annualized-return'],
+  ['frais-d-emprunt-de-titres', 'calculer-rendement-net-arbitrage-fusion', 'calculate-net-merger-arbitrage-return'],
+  ['vente-a-decouvert', 'couvrir-arbitrage-fusion-paye-en-actions', 'hedge-stock-for-stock-merger-arbitrage'],
+  ['arbitrage-de-fusion', 'calculer-rendement-arbitrage-fusion', 'calculate-merger-arbitrage-return'],
+  ['parite-d-echange', 'calculer-valeur-offre-rachat-payee-en-actions', 'calculate-value-of-an-all-stock-takeover-offer'],
+]) {
+  assert.equal(glossaryEntries.find(entry => entry.slug === slug)?.guide, `/guides/${frGuide}/`);
+  assert.equal(glossaryAtlasEnBySlug.get(slug)?.guide, `/en/guides/${enGuide}/`);
+}
+assert.equal(glossaryEntries.length, 885, 'Taille du corpus français');
 assert.equal(glossaryAtlasEntries.length, 490, 'Les nouvelles notions disposent de définitions courtes sourcées');
 for (const [slug, related] of [
   ['responsable-du-traitement', 'sous-traitant-rgpd'],

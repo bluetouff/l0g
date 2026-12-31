@@ -1,5 +1,6 @@
 import { execFile } from 'node:child_process';
-import { open, readdir, stat } from 'node:fs/promises';
+import { constants } from 'node:fs';
+import { lstat, open, readdir } from 'node:fs/promises';
 import { basename, extname, join, relative } from 'node:path';
 import { promisify } from 'node:util';
 import { fileURLToPath } from 'node:url';
@@ -24,10 +25,18 @@ function lineNumber(source, index) {
 }
 
 async function scanFile(path, displayName) {
-  const handle = await open(path, 'r');
+  const file = basename(displayName).toLowerCase();
+  if ((file === '.env' || (file.startsWith('.env.') && file !== '.env.example'))
+      || ['.key', '.pem', '.p12', '.pfx', '.keystore'].includes(extname(file))
+      || /^id_(?:rsa|ed25519)$/.test(file)) {
+    findings.push(`${displayName} (sensitive-filename)`);
+  }
+  // Never follow a local link or wait on a pipe when scanning untracked files.
+  const handle = await open(path, constants.O_RDONLY | constants.O_NOFOLLOW | constants.O_NONBLOCK);
   try {
     const metadata = await handle.stat();
-    if (!metadata.isFile() || metadata.size > MAX_TEXT_BYTES) return;
+    if (!metadata.isFile()) throw new Error(`Fichier non ordinaire : ${displayName}`);
+    if (metadata.size > MAX_TEXT_BYTES) return;
     const buffer = await handle.readFile();
     if (buffer.length > MAX_TEXT_BYTES || buffer.includes(0)) return;
     const source = buffer.toString('utf8');
@@ -48,38 +57,38 @@ async function filesUnder(path) {
     const child = join(path, entry.name);
     if (entry.isDirectory()) files.push(...await filesUnder(child));
     else if (entry.isFile()) files.push(child);
+    else throw new Error(`Entrée non ordinaire dans dist : ${relative(ROOT, child)}`);
   }
   return files;
 }
 
-const { stdout } = await execFileAsync('git', ['ls-files', '-z'], {
-  cwd: ROOT,
-  encoding: 'utf8',
-  maxBuffer: 20 * 1024 * 1024,
-});
-const trackedFiles = stdout.split('\0').filter(Boolean);
-for (const name of trackedFiles) {
-  const file = basename(name);
-  const extension = extname(file).toLowerCase();
-  if ((file === '.env' || (file.startsWith('.env.') && file !== '.env.example'))
-      || ['.key', '.pem', '.p12', '.pfx', '.keystore'].includes(extension)
-      || /^id_(?:rsa|ed25519)$/.test(file)) {
-    findings.push(`${name} (sensitive-filename)`);
-  }
-  await scanFile(join(ROOT, name), name);
+async function gitFiles(...options) {
+  const { stdout } = await execFileAsync('git', ['ls-files', '-z', ...options], {
+    cwd: ROOT,
+    encoding: 'utf8',
+    maxBuffer: 20 * 1024 * 1024,
+  });
+  return new Set(stdout.split('\0').filter(Boolean));
 }
 
+// Only subtract paths Git identifies as deleted. Unexpected read failures must still block.
+const files = await gitFiles('--cached', '--others', '--exclude-standard');
+for (const name of await gitFiles('--deleted')) files.delete(name);
+for (const name of files) await scanFile(join(ROOT, name), name);
+
 const distRoot = join(ROOT, 'dist');
-try {
+const dist = await lstat(distRoot).catch(error => {
+  if (error.code !== 'ENOENT') throw error;
+});
+if (dist) {
+  if (!dist.isDirectory()) throw new Error('dist doit être un répertoire local');
   for (const path of await filesUnder(distRoot)) {
     await scanFile(path, relative(ROOT, path));
   }
-} catch (error) {
-  if (error?.code !== 'ENOENT') throw error;
 }
 
 if (findings.length) {
   throw new Error(`Secrets potentiels détectés sans afficher leur valeur :\n${findings.join('\n')}`);
 }
 
-process.stdout.write(`Secret scan OK: ${trackedFiles.length} fichiers suivis, artefact dist ${await stat(distRoot).then(() => 'inclus').catch(() => 'absent')}.\n`);
+process.stdout.write(`Secret scan OK: ${files.size} fichiers de travail, artefact dist ${dist ? 'inclus' : 'absent'}.\n`);

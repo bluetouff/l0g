@@ -48,11 +48,13 @@ function fixture() {
     eu: { generated_at: generated.eu, global_score: 41.2 },
     yen: {
       generated: generated.yen, cot: [{ d: cftc.data_as_of }], tff: [{ d: cftc.data_as_of }],
-      data_as_of: { cot: cftc.data_as_of, tff: cftc.data_as_of },
+      data_as_of: { cot: cftc.data_as_of, tff: cftc.data_as_of, fx: '2026-07-17' },
+      fx: [{ d: '2026-07-17' }],
     },
     yenStatus: {
       status: 'ok', checked_at: now, last_successful_publication_at: generated.yen,
-      sources: { cot: { ...cftc }, tff: { ...cftc }, boj: { status: 'verified-config', next_review_due: '2026-07-31' } },
+      sources: { cot: { ...cftc }, tff: { ...cftc }, boj: { status: 'verified-config', next_review_due: '2026-07-31' },
+        fx: { status: 'fresh', data_as_of: '2026-07-17' } },
     },
     energy: { generated: generated.energie, composite: { score: 42.1 }, series: {
       brent: { label: 'Brent', date: '2026-07-13', tip_source: 'eia', source_data_policy: 'official-unfiltered-v1' },
@@ -383,6 +385,12 @@ test('YCT : le dernier bon fichier ne masque ni panne, ni décalage entre les de
     change(input);
     assert.ok(auditRiskFlow(input, now).errors.some(error => error.startsWith('yen:')));
   }
+});
+
+test('YCT : expliquer un retard BCE même si le dernier bon fichier est conservé', () => {
+  const input = fixture();
+  input.yenStatus.sources.fx = { status: 'failed', observed_as_of: '2026-07-16', expected_as_of: '2026-07-17' };
+  assert.ok(auditRiskFlow(input, now).errors.some(error => /BCE.*2026-07-16.*2026-07-17/.test(error)));
 });
 
 test('YCT : avertir avant expiration du calendrier et déclencher une alerte à deux semaines', () => {

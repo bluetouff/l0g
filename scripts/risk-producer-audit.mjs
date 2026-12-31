@@ -138,6 +138,13 @@ function auditYen(data, status, now, errors, warnings) {
   const day = (value) => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
     && iso(value + 'T00:00:00Z')?.slice(0, 10) === value;
   const boj = status?.sources?.boj;
+  const fx = status?.sources?.fx;
+  const fixing = Array.isArray(data?.fx) ? data.fx.at(-1)?.d : null;
+  if (fx?.status !== 'fresh' || !day(fixing) || fixing !== fx.data_as_of || fixing !== data?.data_as_of?.fx) {
+    const dates = day(fx?.observed_as_of) && day(fx?.expected_as_of)
+      ? ` (reçue : ${fx.observed_as_of}, attendue : ${fx.expected_as_of})` : '';
+    errors.push('yen: référence BCE absente, en retard ou désynchronisée' + dates);
+  }
   if (boj?.status !== 'verified-config') {
     if (boj?.error_code === 'boj-source-hash') {
       errors.push('yen: document officiel BoJ modifié, revue requise');

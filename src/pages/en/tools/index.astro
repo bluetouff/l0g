@@ -1,14 +1,14 @@
 ---
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import AnalysisToolsCatalogue from '../../../components/AnalysisToolsCatalogue.astro';
-import { analysisTools } from '../../../config/analysis-tools.ts';
+import { catalogueTools } from '../../../config/tool-topics.ts';
 import { serializeInlineScriptData } from '../../../lib/security.ts';
 
 const SITE = (Astro.site?.toString() ?? 'https://l0g.fr/').replace(/\/$/, '');
 const jsonLd = {
   '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'l0g analysis tools',
   description: 'Free economic calculators with links to the data and reporting behind each one.', url: `${SITE}/en/tools/`, inLanguage: 'en',
-  mainEntity: { '@type': 'ItemList', numberOfItems: analysisTools.length, itemListElement: analysisTools.map((tool, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'WebApplication', name: tool.en.title, url: `${SITE}${tool.en.href}`, description: tool.en.description, applicationCategory: 'EducationalApplication', isAccessibleForFree: true } })) },
+  mainEntity: { '@type': 'ItemList', numberOfItems: catalogueTools.length, itemListElement: catalogueTools.map((tool, index) => ({ '@type': 'ListItem', position: index + 1, item: { '@type': 'WebApplication', name: tool.en.title, url: `${SITE}${tool.en.href}`, description: tool.en.description, applicationCategory: 'EducationalApplication', isAccessibleForFree: true } })) },
 };
 ---
 

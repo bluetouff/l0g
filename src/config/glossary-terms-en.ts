@@ -3,6 +3,60 @@ import type { GlossaryAtlasEnEntry } from './glossary-atlas-en.ts';
 // The slug also identifies the French entry. Each reading link points to its English edition.
 export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
   {
+    slug: 'arbitrage-de-fusion', sigle: 'Merger arbitrage', nom: 'Trading the spread on an announced deal',
+    def: 'A strategy that seeks to earn the difference between the purchase price of target shares and the value offered by the bidder. If a cash bid fails, the result depends on the price at which the holder can sell the shares.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-merger-arbitrage-return/',
+  },
+  {
+    slug: 'rendement-annualise', sigle: 'Annualized return', nom: 'Return expressed on a yearly basis',
+    def: 'A holding-period return expressed as an equivalent one-year rate. On a 365-day compound basis, raise one plus the holding-period return to the power of 365 divided by the number of days, then subtract one.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-merger-delay-annualized-return/',
+  },
+  {
+    slug: 'frais-d-emprunt-de-titres', sigle: 'Stock borrow fee', nom: 'Fee for borrowing securities',
+    def: 'The charge for borrowing securities over time, typically based on a daily fee rate and a collateral value. Payments in lieu of dividends and interest on cash borrowing are separate cash flows.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-net-merger-arbitrage-return/',
+  },
+  {
+    slug: 'vente-a-decouvert', sigle: 'Short selling', nom: 'Selling borrowed shares',
+    def: 'Selling borrowed shares creates an obligation to return the same number of shares to the lender. The short seller can buy them back in the market or deliver shares received in a completed stock-for-stock merger.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/hedge-stock-for-stock-merger-arbitrage/',
+  },
+  {
+    slug: 'parite-d-echange', sigle: 'Exchange ratio', nom: 'Buyer shares per target share',
+    def: 'Number of buyer shares offered in exchange for one eligible target share. With a fixed ratio, the implied stock consideration moves with the buyer’s share price.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-value-of-an-all-stock-takeover-offer/',
+  },
+  {
+    slug: 'autocall', sigle: 'Autocall', nom: 'Automatic early redemption',
+    def: 'A feature that ends an investment early when the underlying meets a contractual condition on a specified observation date. Separate terms govern coupon eligibility and repayment if the note reaches maturity.',
+    sectionTitle: 'Private credit & markets', accent: 'var(--color-accent)', atlas: {},
+    guide: '/en/guides/calculate-autocall-payoff-at-the-protection-barrier/',
+  },
+  {
+    slug: 'h-8', sigle: 'H.8', nom: 'US commercial bank balance sheets',
+    def: 'The Federal Reserve’s weekly release on commercial bank assets and liabilities. Outstanding loan balances include amounts drawn on previously approved lines.',
+    sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', atlas: {},
+    guide: '/en/guides/read-us-bank-lending-h8-sloos/',
+  },
+  {
+    slug: 'sloos', sigle: 'SLOOS', nom: 'Senior Loan Officer Opinion Survey',
+    def: 'A Federal Reserve survey on bank lending standards, loan terms and demand. Net tightening is the share of banks tightening standards less the share easing them.',
+    sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', atlas: {},
+    guide: '/en/guides/read-us-bank-lending-h8-sloos/',
+  },
+  {
+    slug: 'beta-des-depots', sigle: 'Deposit beta', nom: 'Pass-through to deposit costs',
+    def: 'The change in the average rate paid on deposits divided by the change in a benchmark rate over the same period. Including zero-interest accounts changes the deposit base.',
+    sectionTitle: 'Banking & balance-sheet management', accent: 'var(--color-topic-blue)', atlas: {},
+    guide: '/en/guides/calculate-bank-deposit-beta/',
+  },
+  {
     "slug": "cpi",
     "sigle": "CPI",
     "nom": "Consumer Price Index",
