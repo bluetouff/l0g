@@ -33,25 +33,18 @@ Les séries corrigées des variations saisonnières peuvent être révisées lor
 
 Le CPI total inclut tous les postes. Le CPI sous-jacent exclut l'alimentation et l'énergie, dont les variations peuvent masquer celles d'autres composantes. Il conserve le logement. Il s'agit d'un sous-ensemble analytique, et non du budget complet des ménages. Ces [définitions viennent du BLS](https://www.bls.gov/cpi/questions-and-answers.htm).
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360" role="img" aria-label="Périmètre du CPI total et sous-jacent, sans proportion de poids." style="width:100%;height:auto;font-family:ui-sans-serif,system-ui,sans-serif">
-  <rect width="600" height="360" rx="16" fill="var(--color-ink, #0c0d10)" />
-  <rect x="22" y="22" width="556" height="296" rx="12" fill="none" stroke="var(--color-muted, #8b909b)" stroke-width="2" />
-  <text x="44" y="56" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">CPI total · tous les postes</text>
-  <rect x="44" y="78" width="245" height="56" rx="8" fill="var(--color-amber, #f5b13d)" fill-opacity="0.14" />
-  <text x="166" y="114" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="23">Alimentation</text>
-  <rect x="307" y="78" width="249" height="56" rx="8" fill="var(--color-amber, #f5b13d)" fill-opacity="0.14" />
-  <text x="431" y="114" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="23">Énergie</text>
-  <rect x="44" y="152" width="512" height="144" rx="8" fill="var(--color-signal, #5eead4)" fill-opacity="0.07" stroke="var(--color-signal, #5eead4)" stroke-width="2" />
-  <text x="64" y="185" fill="var(--color-bright, #f5f6f8)" font-size="24" font-weight="700">CPI sous-jacent</text>
-  <text x="64" y="217" fill="var(--color-bright, #f5f6f8)" font-size="20">Logement + autres services</text>
-  <text x="64" y="246" fill="var(--color-bright, #f5f6f8)" font-size="20">+ biens hors alimentation et énergie</text>
-  <text x="64" y="279" fill="var(--color-muted, #8b909b)" font-size="17">Le logement reste dans le sous-jacent.</text>
-  <text x="24" y="343" fill="var(--color-muted, #8b909b)" font-size="17">Définitions BLS · surfaces sans proportion de poids</text>
-</svg>
-
-<figcaption>Les surfaces représentent les périmètres, sans reproduire les pondérations. Le sous-jacent exclut alimentation et énergie, et conserve le logement. Source : <a href="https://www.bls.gov/cpi/questions-and-answers.htm">définitions du BLS</a>.</figcaption>
-
+<figure class="guide-figure">
+  <div class="gf-title">Le logement reste dans le CPI sous-jacent</div>
+  <div class="gf-unit">États-Unis · périmètre des indices du BLS</div>
+  <div class="gf-basket">
+    <div class="gf-em">CPI total · tous les postes</div>
+    <div class="gf-excluded"><span>Alimentation</span><span>Énergie</span></div>
+    <div class="gf-core">
+      <div class="gf-em">CPI sous-jacent</div>
+      Logement, autres services et biens hors alimentation et énergie
+    </div>
+  </div>
+  <figcaption>Le sous-jacent exclut l’alimentation et l’énergie. Les surfaces indiquent les périmètres, sans pondération. <a href="https://www.bls.gov/cpi/questions-and-answers.htm">Définitions du BLS</a>.</figcaption>
 </figure>
 
 Le terme « supercore » demande une définition explicite. Plusieurs paniers peuvent être désignés ainsi. Exclure le logement n'exclut pas automatiquement tous les services énergétiques ; une mesure de services issue du CPI ne se confond pas non plus avec celle du PCE. Il faut citer la série ou le calcul effectivement utilisé.

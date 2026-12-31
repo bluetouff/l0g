@@ -27,29 +27,18 @@ The same care applies across agencies. [Moody's description of its long-term rat
 
 On the main long-term scales, **BBB-** at S&P and Fitch and **Baa3** at Moody's are the lowest investment-grade ratings. The next steps down are **BB+** and **Ba1**, respectively. The correspondence is shown in the [UK government's reference table](https://www.gov.uk/hmrc-internal-manuals/international-manual/intm524040); the agencies' definitions remain the authority for the meaning of an individual rating.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 600 380" role="img" aria-label="Selected long-term rating notches around the investment-grade boundary: BBB- and Baa3 are investment grade; BB+ and Ba1 are speculative grade. A downgrade across this boundary is called a fallen angel." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-sans-serif,system-ui,sans-serif">
-  <rect width="600" height="380" rx="16" fill="var(--color-ink, #0c0d10)"></rect>
-  <text x="26" y="41" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">Where the rating boundary sits</text>
-  <text x="26" y="73" fill="var(--color-muted, #8b909b)" font-size="18">Selected notches · long-term global scales</text>
-  <text x="138" y="114" text-anchor="middle" fill="var(--color-muted, #8b909b)" font-size="19">S&amp;P / Fitch</text>
-  <text x="329" y="114" text-anchor="middle" fill="var(--color-muted, #8b909b)" font-size="19">Moody's</text>
-  <rect x="26" y="128" width="548" height="91" rx="8" fill="var(--color-signal, #5eead4)" fill-opacity="0.12"></rect>
-  <text x="138" y="166" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">BBB</text>
-  <text x="329" y="166" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">Baa2</text>
-  <text x="138" y="202" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">BBB-</text>
-  <text x="329" y="202" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">Baa3</text>
-  <text x="438" y="166" fill="var(--color-bright, #f5f6f8)" font-size="18">Investment</text>
-  <text x="438" y="193" fill="var(--color-bright, #f5f6f8)" font-size="18">grade</text>
-  <path d="M 40 233 H 560" stroke="var(--color-accent, #ff4d87)" stroke-width="2" stroke-dasharray="7 5"></path>
-  <rect x="26" y="247" width="548" height="76" rx="8" fill="var(--color-accent, #ff4d87)" fill-opacity="0.10"></rect>
-  <text x="138" y="292" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">BB+</text>
-  <text x="329" y="292" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">Ba1</text>
-  <text x="438" y="276" fill="var(--color-bright, #f5f6f8)" font-size="18">Speculative</text>
-  <text x="438" y="303" fill="var(--color-bright, #f5f6f8)" font-size="18">grade</text>
-  <text x="26" y="355" fill="var(--color-muted, #8b909b)" font-size="17">Source: HMRC scale comparison and agency definitions.</text>
-</svg>
-<figcaption>The illustration maps selected rating symbols. It does not assign default probabilities or imply that every investor must sell after a downgrade. Sources: <a href="https://www.gov.uk/hmrc-internal-manuals/international-manual/intm524040">HMRC scale comparison</a> and <a href="https://www.moodys.com/web/en/us/solutions/ratings/understanding-ratings.html">Moody's definitions</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">The boundary between investment and speculative grade</div>
+  <div class="gf-unit">Three selected notches on long-term rating scales</div>
+  <table class="gf-ledger gf-rating">
+    <thead><tr><th scope="col">Category</th><th scope="col">S&amp;P / Fitch</th><th scope="col">Moody’s</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Investment grade</th><td>BBB</td><td>Baa2</td></tr>
+      <tr><th scope="row">Investment grade</th><td>BBB-</td><td>Baa3</td></tr>
+      <tr><th scope="row">Speculative grade</th><td>BB+</td><td>Ba1</td></tr>
+    </tbody>
+  </table>
+  <figcaption>The line marks the cut-off between BBB- and BB+ (Baa3 and Ba1 at Moody’s). These symbols imply neither a specific default probability nor a universal duty to sell. <a href="https://www.gov.uk/hmrc-internal-manuals/international-manual/intm524040">HMRC scale comparison</a> and <a href="https://www.moodys.com/web/en/us/solutions/ratings/understanding-ratings.html">Moody's definitions</a>.</figcaption>
 </figure>
 
 A borrower downgraded across this boundary is commonly called a fallen angel. The downgrade can affect a portfolio mandate, index eligibility or contractual condition. Its consequences depend on the actual rule and any transition period. A rating action does not create a universal obligation for every holder to sell.

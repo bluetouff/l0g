@@ -36,49 +36,46 @@ La prime de risque d’inflation rémunère l’exposition du titre nominal aux 
 
 Prenons un point de départ hypothétique : anticipation **2,0 %**, prime de risque **0,3 point**, prime de liquidité **0,4 point**. Le point mort vaut **1,9 %**. Il atteint **2,2 %** si l’anticipation passe à 2,3 %, les primes restant constantes. Il atteint aussi **2,2 %** si l’anticipation reste à 2,0 % et que la prime de liquidité baisse à 0,1 point. La hausse observée est identique ; les mécanismes diffèrent.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 416" role="img" aria-labelledby="premium-tips-fr-title premium-tips-fr-desc" style="display:block;width:100%;max-width:560px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-tips-fr-title">Un même point mort, deux causes</title>
-<desc id="premium-tips-fr-desc">Deux scénarios hypothétiques pour un même horizon : le point mort passe de 1,9 % à 2,2 %. En A, l’anticipation monte ; en B, la prime de liquidité baisse. Anticipation et point mort en %, contributions des primes en points. Même échelle verticale ; calculs l0g, sans estimation de marché.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">Un même point mort, deux causes</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">Exemples pédagogiques · % et points</text>
-<text x="24" y="90" fill="var(--color-bright)" font-size="18" text-anchor="start" font-weight="600">A · anticipations en hausse</text>
-<line x1="24" y1="185" x2="456" y2="185" stroke="var(--color-line)" stroke-width="1"/>
-<rect x="36" y="132.1" width="65" height="52.9" rx="2" fill="var(--color-signal)"/>
-<text x="68.5" y="122.1" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">2,3</text>
-<text x="68.5" y="207" fill="var(--color-paper)" font-size="15" text-anchor="middle">Attente</text>
-<line x1="101" y1="132.1" x2="141" y2="132.1" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="141" y="125.2" width="65" height="6.9" rx="2" fill="var(--color-amber)"/>
-<text x="173.5" y="115.2" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">+0,3</text>
-<text x="173.5" y="207" fill="var(--color-paper)" font-size="15" text-anchor="middle">Risque</text>
-<line x1="206" y1="125.2" x2="246" y2="125.2" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="246" y="125.2" width="65" height="9.2" rx="2" fill="var(--color-accent)"/>
-<text x="278.5" y="115.2" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">−0,4</text>
-<text x="278.5" y="207" fill="var(--color-paper)" font-size="15" text-anchor="middle">Liquidité</text>
-<line x1="311" y1="134.4" x2="351" y2="134.4" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="351" y="134.4" width="65" height="50.6" rx="2" fill="var(--color-paper)"/>
-<text x="383.5" y="124.4" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">2,2</text>
-<text x="383.5" y="207" fill="var(--color-paper)" font-size="15" text-anchor="middle">Point mort</text>
-<text x="24" y="246" fill="var(--color-bright)" font-size="18" text-anchor="start" font-weight="600">B · liquidité améliorée</text>
-<line x1="24" y1="341" x2="456" y2="341" stroke="var(--color-line)" stroke-width="1"/>
-<rect x="36" y="295" width="65" height="46" rx="2" fill="var(--color-signal)"/>
-<text x="68.5" y="285" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">2,0</text>
-<text x="68.5" y="363" fill="var(--color-paper)" font-size="15" text-anchor="middle">Attente</text>
-<line x1="101" y1="295" x2="141" y2="295" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="141" y="288.1" width="65" height="6.9" rx="2" fill="var(--color-amber)"/>
-<text x="173.5" y="278.1" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">+0,3</text>
-<text x="173.5" y="363" fill="var(--color-paper)" font-size="15" text-anchor="middle">Risque</text>
-<line x1="206" y1="288.1" x2="246" y2="288.1" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="246" y="288.1" width="65" height="2.3" rx="2" fill="var(--color-accent)"/>
-<text x="278.5" y="278.1" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">−0,1</text>
-<text x="278.5" y="363" fill="var(--color-paper)" font-size="15" text-anchor="middle">Liquidité</text>
-<line x1="311" y1="290.4" x2="351" y2="290.4" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="351" y="290.4" width="65" height="50.6" rx="2" fill="var(--color-paper)"/>
-<text x="383.5" y="280.4" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">2,2</text>
-<text x="383.5" y="363" fill="var(--color-paper)" font-size="15" text-anchor="middle">Point mort</text>
-<text x="24" y="393" fill="var(--color-muted)" font-size="14" text-anchor="start">Départ commun : 2,0 + 0,3 − 0,4 = 1,9 %</text>
-</svg>
-<figcaption>Deux scénarios hypothétiques pour un même horizon : le point mort passe de 1,9 % à 2,2 %. En A, l’anticipation monte ; en B, la prime de liquidité baisse. Anticipation et point mort en %, contributions des primes en points. Même échelle verticale ; calculs l0g, sans estimation de marché. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/tips-from-tips-update-and-discussions-20190521.html">Décomposition : Réserve fédérale</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Deux chemins vers un point mort de 2,2 %</div>
+  <div class="gf-unit">Départ commun · 2,0 + 0,3 − 0,4 = 1,9 %</div>
+  <div class="gf-scenarios">
+    <div>
+      <div class="gf-em">A · L’inflation attendue augmente</div>
+      <div class="gf-waterfall">
+        <div style="--gf-low:0%;--gf-high:88.4615%;--gf-end:88.4615%;--gf-fill:var(--color-signal)">
+          <span>Attente</span><b>2,3</b>
+        </div>
+        <div style="--gf-low:88.4615%;--gf-high:100%;--gf-end:100%;--gf-fill:var(--color-amber)">
+          <span>Risque</span><b>+0,3</b>
+        </div>
+        <div style="--gf-low:84.6154%;--gf-high:100%;--gf-end:84.6154%;--gf-fill:var(--color-accent)">
+          <span>Liquidité</span><b>−0,4</b>
+        </div>
+        <div style="--gf-low:0%;--gf-high:84.6154%;--gf-end:84.6154%;--gf-fill:var(--color-nav-idle)">
+          <span>Point mort</span><b>2,2</b>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="gf-em">B · La prime de liquidité baisse</div>
+      <div class="gf-waterfall">
+        <div style="--gf-low:0%;--gf-high:76.9231%;--gf-end:76.9231%;--gf-fill:var(--color-signal)">
+          <span>Attente</span><b>2,0</b>
+        </div>
+        <div style="--gf-low:76.9231%;--gf-high:88.4615%;--gf-end:88.4615%;--gf-fill:var(--color-amber)">
+          <span>Risque</span><b>+0,3</b>
+        </div>
+        <div style="--gf-low:84.6154%;--gf-high:88.4615%;--gf-end:84.6154%;--gf-fill:var(--color-accent)">
+          <span>Liquidité</span><b>−0,1</b>
+        </div>
+        <div style="--gf-low:0%;--gf-high:84.6154%;--gf-end:84.6154%;--gf-fill:var(--color-nav-idle)">
+          <span>Point mort</span><b>2,2</b>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>Scénarios fictifs à même horizon et même échelle. Inflation attendue et point mort en pourcentage, contributions des primes de risque et de liquidité en points. Calculs l0g. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/tips-from-tips-update-and-discussions-20190521.html">Décomposition : Réserve fédérale</a>.</figcaption>
 </figure>
 
 Ces composantes sont choisies pour expliquer les signes, sans estimation empirique. Une lecture de marché doit chercher les données permettant de départager les scénarios : enquêtes d’anticipations, écarts entre instruments, conditions de négociation et estimations de modèles. Le modèle lui-même doit rester visible dans le diagnostic, avec son échantillon et ses hypothèses.

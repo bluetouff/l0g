@@ -202,3 +202,157 @@
 @media (max-width: 490px) {
   .guide-figure .gf-roster.gf-explainer > div { grid-template-columns: minmax(0, 1fr); gap: .13rem; }
 }
+
+/* Balance sheets and exchanges. Keep the two sides together on narrow screens. */
+.guide-figure .gf-result {
+  margin-top: .75rem;
+  padding-top: .55rem;
+  border-top: 1px solid var(--color-line-strong);
+  color: var(--color-bright);
+  font-weight: 550;
+  text-wrap: balance;
+}
+.prose .guide-figure .gf-books {
+  margin: .85rem 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 2px solid var(--color-signal);
+}
+.guide-figure .gf-books > div { padding: .5rem .75rem 0 0; }
+.guide-figure .gf-books > div + div {
+  padding-inline: .75rem 0;
+  border-inline-start: 1px solid var(--color-line-strong);
+}
+.guide-figure .gf-books dt { color: var(--color-signal); font-weight: 550; }
+.guide-figure .gf-books dd { margin-top: .3rem; }
+.prose .guide-figure .gf-ledger { margin: .6rem 0 0; }
+.prose .guide-figure .gf-ledger :is(td, th) { vertical-align: middle; padding-block: .45rem; }
+.prose .guide-figure .gf-ledger tr > :not(:first-child) { text-align: center; }
+.prose .guide-figure .gf-ledger td { color: var(--color-bright); font-weight: 550; }
+.prose .guide-figure .gf-target tr > :first-child { width: 52%; }
+.prose .guide-figure .gf-total tbody tr:last-child > * { border-top: 1px solid var(--color-signal); }
+.prose .guide-figure .gf-rating tbody tr:last-child > * { border-top: 2px solid var(--color-accent); }
+.guide-figure :is(.gf-transfer, .gf-offset) {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 2.4fr) 1fr;
+  align-items: center;
+  gap: .45rem;
+  text-align: center;
+  font-size: .8125rem;
+  color: var(--color-bright);
+}
+.guide-figure .gf-transfer + .gf-transfer { margin-top: .6rem; }
+.guide-figure .gf-wire {
+  position: relative;
+  padding-bottom: .2rem;
+  border-bottom: 1px solid var(--color-signal);
+}
+.guide-figure .gf-wire::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: -3.5px;
+  border-block: 3px solid transparent;
+  border-left: 6px solid var(--color-signal);
+}
+.guide-figure .gf-offset > :nth-child(2) {
+  padding: .25rem;
+  border-inline: 1px solid var(--color-line-strong);
+}
+.guide-figure .gf-offset b { display: block; font-size: 1rem; color: var(--color-signal); }
+.guide-figure .gf-offset :first-child b { color: var(--color-accent); }
+
+/* Basket coverage, without encoding weights. */
+.guide-figure .gf-basket { border: 1px solid var(--color-line-strong); padding: .85rem; }
+.guide-figure .gf-excluded { display: flex; gap: .5rem; margin-block: .6rem; }
+.guide-figure .gf-excluded > span {
+  flex: 1;
+  text-align: center;
+  padding: .35rem;
+  background: var(--color-surface-2);
+}
+.guide-figure .gf-core {
+  border-inline-start: 3px solid var(--color-signal);
+  padding: .55rem .75rem;
+  background: color-mix(in srgb, var(--color-signal) 6%, transparent);
+}
+.guide-figure .gf-core .gf-em { color: var(--color-signal); margin-bottom: .2rem; }
+
+/* Bars share a zero baseline. Values and dates keep their native text size. */
+.guide-figure :is(.gf-waterfall, .gf-payments) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  margin: 1.65rem auto 2.35rem;
+  height: 7rem;
+  border-bottom: 1px solid var(--color-line-strong);
+  font-size: .8125rem;
+  text-align: center;
+}
+.guide-figure .gf-scenarios {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: .75rem 1.25rem;
+}
+.guide-figure .gf-scenarios .gf-waterfall { height: 4.5rem; margin-bottom: 1.65rem; }
+.guide-figure :is(.gf-waterfall, .gf-payments) > div { position: relative; }
+.guide-figure :is(.gf-waterfall, .gf-payments) > div > :first-child {
+  position: absolute;
+  inset: calc(100% + .25rem) 0 auto;
+}
+.guide-figure .gf-waterfall b {
+  position: absolute;
+  inset: auto 0 calc(var(--gf-high) + .1rem);
+  font-weight: 550;
+  color: var(--color-bright);
+}
+.guide-figure .gf-waterfall > div::before {
+  content: '';
+  position: absolute;
+  inset: calc(100% - var(--gf-high)) 20% var(--gf-low);
+  background: var(--gf-fill);
+}
+.guide-figure .gf-waterfall > div:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  inset: auto -20% var(--gf-end) 80%;
+  border-bottom: 1px dashed var(--color-muted);
+}
+.guide-figure .gf-payments > div {
+  display: flex;
+  justify-content: center;
+  align-items: end;
+  gap: 10%;
+}
+.guide-figure .gf-payments > div > :not(:first-child) {
+  position: relative;
+  width: 31%;
+  height: var(--gf-height, 25%);
+  color: var(--color-bright);
+  line-height: 1.25rem;
+  transform: translateY(-1.25rem);
+}
+.guide-figure .gf-payments > div > :not(:first-child)::after {
+  content: '';
+  position: absolute;
+  inset: 1.25rem 0 -1.25rem;
+  background: var(--color-nav-idle);
+}
+.guide-figure .gf-payments > div > :last-child::after { background: var(--color-signal); }
+
+/* Ticks are centred on the original plot coordinates. */
+.prose figure.guide-figure:has(.gf-curve) { max-width: 30rem; }
+.guide-figure .gf-axis { margin-block: .75rem .85rem; }
+.guide-figure .gf-curve { position: relative; margin: 0 .9rem 1.65rem 2rem; }
+.guide-figure .gf-ticks {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: absolute;
+  color: var(--color-nav-idle);
+  font-size: .8125rem;
+}
+.guide-figure .gf-ticks:first-child { flex-direction: column; inset: 0 100% 0 auto; margin-right: .4rem; }
+.guide-figure .gf-ticks:first-child span { line-height: 0; }
+.guide-figure .gf-ticks:last-child { inset: 100% 0 auto; margin-top: .2rem; }
+.guide-figure .gf-ticks:last-child span { width: 0; display: flex; justify-content: center; }

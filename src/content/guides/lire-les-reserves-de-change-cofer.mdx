@@ -8,7 +8,6 @@ tags: ["macro", "banques centrales", "dollar"]
 category: macro
 draft: false
 ---
-import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
 La part du dollar dans les réserves peut baisser sans qu'une banque centrale ait vendu de dollars. Une appréciation des autres devises suffit à modifier leur poids dans un portefeuille exprimé en monnaie américaine. Une révision de méthode peut aussi déplacer la série que l'on compare. Lire le COFER consiste à identifier ces effets avant d'attribuer une intention aux détenteurs de réserves.
 
@@ -30,20 +29,21 @@ Pour construire un historique, il faut utiliser une même version de la série. 
 
 Dans sa [publication du 2 octobre 2025](https://data.imf.org/en/news/october-1-2025-cofer), le FMI indiquait que la part du dollar dans les réserves **allouées** était passée de **57,79 % à 56,32 %** entre les deux premiers trimestres de 2025, soit une baisse de **1,47 point de pourcentage**. À taux de change inchangés, il estimait cette baisse à seulement **0,12 point**.
 
-<InfographicBars
-  title="Un trimestre, deux mesures"
-  subtitle="Baisse du dollar · T2 2025 · points"
-  compact={true}
-  fontScale={1.3}
-  max={1.5}
-  items={[
-    { label: "Baisse publiée", value: 1.47, valueLabel: "1,47 point", tone: "signal" },
-    { label: "À change inchangé", value: 0.12, valueLabel: "0,12 point", tone: "muted" },
-  ]}
-  note="Publication 2025 · réserves allouées"
-  source="FMI · 2 octobre 2025."
-  caption="La baisse publiée est calculée par 57,79 moins 56,32. L'estimation de 0,12 point vient de l'ajustement du FMI. Les deux valeurs concernent le même trimestre et le même millésime, antérieur à la réforme des imputations."
-/>
+<figure class="guide-figure">
+  <div class="gf-title">Baisse de la part du dollar au T2 2025</div>
+  <div class="gf-unit">Réserves allouées · en points de pourcentage</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Baisse publiée</span><b>1,47 point</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:98%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>À change constant</span><b>0,12 point</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:8%;--gf-fill:var(--color-muted)"></span></span>
+    </li>
+  </ul>
+  <figcaption>La part publiée passe de 57,79 % à 56,32 %. Le FMI estime la baisse à change constant sur le même trimestre, avant la réforme des imputations. <a href="https://data.imf.org/en/news/october-1-2025-cofer">FMI, 2 octobre 2025</a>.</figcaption>
+</figure>
 
 À quantité d'euros inchangée, une appréciation de l'euro augmente leur valeur exprimée en dollars. Leur part progresse et celle du dollar peut diminuer sans vente de dollars. Le FMI détaille ce mécanisme dans sa [note technique](https://www.imf.org/-/media/files/publications/tnm/2025/english/tnmea2025014.pdf).
 

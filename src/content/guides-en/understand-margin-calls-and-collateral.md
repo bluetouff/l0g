@@ -28,34 +28,25 @@ The initial position holds **100 CU million of collateral**, funded by **90 of d
 
 With debt still at 90, the holder must reduce financing by **14 CU million**, or provide enough additional eligible collateral under the lender’s terms. The position’s net value before costs and transactions remains **5**: 95 − 90. The funding shortfall of 14 and value loss of 5 answer different questions.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 370" role="img" aria-labelledby="premium-margin-en-title premium-margin-en-desc" style="display:block;width:100%;max-width:600px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-margin-en-title">Borrowing capacity contracts</title>
-<desc id="premium-margin-en-desc">Hypothetical before/after shock, CU million. Capacity = (1 − haircut) × collateral. Price falls 5%, the haircut rises from 10% to 20%, and debt remains 90 before adjustment. Common scale: the rose segment is the funding shortfall of 14. l0g calculations.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">Borrowing capacity contracts</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">Fictional position · currency units, millions</text>
-<text x="24" y="94" fill="var(--color-bright)" font-size="18" text-anchor="start" font-weight="600">Collateral: 100</text>
-<text x="456" y="94" fill="var(--color-muted)" font-size="16" text-anchor="end">Haircut 10%</text>
-<rect x="24" y="112" width="388.8" height="32" rx="3" fill="var(--color-signal)"/>
-<rect x="412.8" y="112" width="43.2" height="32" rx="3" fill="var(--color-amber)"/>
-<text x="36" y="134" fill="var(--color-surface)" font-size="16" text-anchor="start" font-weight="700">Capacity 90</text>
-<text x="434.4" y="134" fill="var(--color-surface)" font-size="16" text-anchor="middle" font-weight="700">10</text>
-<text x="24" y="199" fill="var(--color-bright)" font-size="18" text-anchor="start" font-weight="600">Collateral: 95</text>
-<text x="456" y="199" fill="var(--color-muted)" font-size="16" text-anchor="end">Haircut 20%</text>
-<rect x="24" y="217" width="328.32" height="32" rx="3" fill="var(--color-signal)"/>
-<rect x="352.32" y="217" width="82.08" height="32" rx="3" fill="var(--color-amber)"/>
-<text x="36" y="239" fill="var(--color-surface)" font-size="16" text-anchor="start" font-weight="700">Capacity 76</text>
-<text x="393.36" y="239" fill="var(--color-surface)" font-size="16" text-anchor="middle" font-weight="700">19</text>
-<line x1="175" y1="154" x2="175" y2="186" stroke="var(--color-muted)" stroke-width="2"/><polygon points="175,186 179,179 171,179" fill="var(--color-muted)"/>
-<text x="190" y="177" fill="var(--color-paper)" font-size="15" text-anchor="start">Price −5% · haircut +10 pp</text>
-<rect x="24" y="276" width="388.8" height="32" rx="3" fill="none" stroke="var(--color-muted)"/>
-<rect x="352.32" y="276" width="60.48" height="32" rx="2" fill="var(--color-accent)"/>
-<text x="36" y="298" fill="var(--color-paper)" font-size="16" text-anchor="start">Outstanding debt: 90</text>
-<text x="382.56" y="298" fill="var(--color-surface)" font-size="17" text-anchor="middle" font-weight="700">14</text>
-<line x1="352.32" y1="249" x2="352.32" y2="312" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<text x="24" y="343" fill="var(--color-bright)" font-size="18" text-anchor="start" font-weight="600">Repayment due: 90 − 0.80 × 95 = 14</text>
-</svg>
-<figcaption>Hypothetical before/after shock, CU million. Capacity = (1 − haircut) × collateral. Price falls 5%, the haircut rises from 10% to 20%, and debt remains 90 before adjustment. Common scale: the rose segment is the funding shortfall of 14. l0g calculations. <a href="https://www.fsb.org/uploads/P101224-1.pdf">Liquidity framework: FSB</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Borrowing capacity falls from 90 to 76</div>
+  <div class="gf-unit">Hypothetical collateral · millions of currency units</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>100 · 10% haircut</span><b>Capacity 90</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:90%;--gf-fill:var(--color-signal)"></span><span style="--gf-width:10%;--gf-fill:var(--color-muted)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>95 · 20% haircut</span><b>Capacity 76</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:76%;--gf-fill:var(--color-signal)"></span><span style="--gf-width:19%;--gf-fill:var(--color-muted)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Initial debt of 90</span><b>Shortfall 14</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:76%;--gf-fill:var(--color-signal)"></span><span style="--gf-width:14%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-result">Repayment due · 90 − 0.80 × 95 = 14</div>
+  <figcaption>After a 5% price drop, the amount deducted from collateral rises from 10 to 19 (grey). Pink marks the portion of debt above the new borrowing limit. l0g calculations. <a href="https://www.fsb.org/uploads/P101224-1.pdf">Liquidity framework: FSB</a>.</figcaption>
 </figure>
 
 Decompose the funding reduction in a specified order. Keeping the original 10% haircut, the lower price would permit debt of 85.5, a **4.5** reduction. Raising the haircut to 20% on collateral worth 95 removes another **9.5** of capacity. Together they explain the **14** shortfall. Reversing the sequence would allocate the interaction differently while reaching the same final borrowing limit.

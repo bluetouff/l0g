@@ -50,27 +50,24 @@ Imports are subtracted to isolate domestic production: consumption, investment a
 
 The BEA normally releases advance, second and third quarterly estimates, followed by broader updates. The source information becomes more complete over time. **The third estimate can still be revised.** A change between releases can be a new estimate of the same quarter, rather than extra growth occurring between the publication dates. [BEA revision procedures](https://www.bea.gov/news/gdp-release-additional-information).
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" role="img" aria-labelledby="gdp-vintages-title gdp-vintages-desc" style="display:block;width:100%;max-width:600px;height:auto;margin-inline:auto;font-family:var(--font-mono);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="gdp-vintages-title">One quarter, revised estimates</title>
-<desc id="gdp-vintages-desc">The same quarter, not three successive quarters. Bars share a zero baseline. Source: BEA, September 30, 2026 release, real GDP row.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="20" font-weight="700">One quarter, revised estimates</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14">Q2 2026 · real annualised growth (%)</text>
-<text x="24" y="90" fill="var(--color-paper)" font-size="17">July 30 · advance</text>
-<text x="456" y="90" text-anchor="end" fill="var(--color-amber)" font-size="19" font-weight="700">1.5%</text>
-<rect x="24" y="100" width="432" height="22" rx="4" fill="var(--color-surface-2)"/>
-<rect x="24" y="100" width="259.2" height="22" rx="4" fill="var(--color-amber)"/>
-<text x="24" y="156" fill="var(--color-paper)" font-size="17">August 26 · second</text>
-<text x="456" y="156" text-anchor="end" fill="var(--color-amber)" font-size="19" font-weight="700">1.5%</text>
-<rect x="24" y="166" width="432" height="22" rx="4" fill="var(--color-surface-2)"/>
-<rect x="24" y="166" width="259.2" height="22" rx="4" fill="var(--color-amber)"/>
-<text x="24" y="222" fill="var(--color-paper)" font-size="17">September 30 · third</text>
-<text x="456" y="222" text-anchor="end" fill="var(--color-signal)" font-size="19" font-weight="700">2.2%</text>
-<rect x="24" y="232" width="432" height="22" rx="4" fill="var(--color-surface-2)"/>
-<rect x="24" y="232" width="380.16" height="22" rx="4" fill="var(--color-signal)"/>
-<text x="24" y="286" fill="var(--color-muted)" font-size="14">BEA · 30/09/2026 · zero baseline</text>
-</svg>
-<figcaption>The same quarter, not three successive quarters. Bars share a zero baseline. Source: BEA, September 30, 2026 release, real GDP row.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Three estimates for the same quarter</div>
+  <div class="gf-unit">US real GDP · Q2 2026 · annualised growth</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>July 30 · advance</span><b>1.5%</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:60%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>August 26 · second</span><b>1.5%</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:60%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>September 30 · third</span><b>2.2%</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:88%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+  </ul>
+  <figcaption>Each bar uses a scale of 0 to 2.5%. The BEA revised its estimate up by 0.7 percentage points from July to September. <a href="https://www.bea.gov/sites/default/files/2026-09/gdp2q26-3rd.pdf">BEA, September 30, 2026, real GDP row</a>.</figcaption>
 </figure>
 
 Here, the move from **1.5% to 2.2%** is a **0.7 percentage-point revision** to the annualised growth rate. The September release also revises earlier quarters. Combining the revised quarter with a previous quarter copied from an older release would create an inconsistent series. Use one vintage to analyse the economy with currently available information; retain the contemporary vintage when studying reactions to a past announcement. [BEA, September 30, 2026 release](https://www.bea.gov/sites/default/files/2026-09/gdp2q26-3rd.pdf).

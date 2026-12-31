@@ -48,27 +48,24 @@ La soustraction des importations sert à isoler la production intérieure : les 
 
 Le BEA publie normalement une estimation avancée, une deuxième et une troisième estimation trimestrielle, puis des mises à jour plus larges. Les informations sources deviennent progressivement plus complètes. **La troisième estimation reste révisable.** Une différence entre deux publications ne constitue pas une croissance supplémentaire entre leurs dates : elle peut être une nouvelle estimation du même trimestre. [BEA, révisions et calendrier](https://www.bea.gov/news/gdp-release-additional-information).
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 310" role="img" aria-labelledby="gdp-vintages-title gdp-vintages-desc" style="display:block;width:100%;max-width:600px;height:auto;margin-inline:auto;font-family:var(--font-mono);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="gdp-vintages-title">Un trimestre, plusieurs estimations</title>
-<desc id="gdp-vintages-desc">Le même trimestre, pas trois trimestres successifs. Les barres partent de zéro. Source : BEA, publication du 30 septembre 2026, ligne PIB réel.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="20" font-weight="700">Un trimestre, plusieurs estimations</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14">T2 2026 · croissance réelle annualisée (%)</text>
-<text x="24" y="90" fill="var(--color-paper)" font-size="17">30 juillet · avancée</text>
-<text x="456" y="90" text-anchor="end" fill="var(--color-amber)" font-size="19" font-weight="700">1,5 %</text>
-<rect x="24" y="100" width="432" height="22" rx="4" fill="var(--color-surface-2)"/>
-<rect x="24" y="100" width="259.2" height="22" rx="4" fill="var(--color-amber)"/>
-<text x="24" y="156" fill="var(--color-paper)" font-size="17">26 août · deuxième</text>
-<text x="456" y="156" text-anchor="end" fill="var(--color-amber)" font-size="19" font-weight="700">1,5 %</text>
-<rect x="24" y="166" width="432" height="22" rx="4" fill="var(--color-surface-2)"/>
-<rect x="24" y="166" width="259.2" height="22" rx="4" fill="var(--color-amber)"/>
-<text x="24" y="222" fill="var(--color-paper)" font-size="17">30 septembre · troisième</text>
-<text x="456" y="222" text-anchor="end" fill="var(--color-signal)" font-size="19" font-weight="700">2,2 %</text>
-<rect x="24" y="232" width="432" height="22" rx="4" fill="var(--color-surface-2)"/>
-<rect x="24" y="232" width="380.16" height="22" rx="4" fill="var(--color-signal)"/>
-<text x="24" y="286" fill="var(--color-muted)" font-size="14">BEA · 30/09/2026 · origine à zéro</text>
-</svg>
-<figcaption>Le même trimestre, pas trois trimestres successifs. Les barres partent de zéro. Source : BEA, publication du 30 septembre 2026, ligne PIB réel.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Trois estimations du même trimestre</div>
+  <div class="gf-unit">PIB réel américain · T2 2026 · croissance annualisée</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>30 juillet · avancée</span><b>1,5 %</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:60%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>26 août · deuxième</span><b>1,5 %</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:60%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>30 septembre · troisième</span><b>2,2 %</b></div>
+      <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:88%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+  </ul>
+  <figcaption>Échelle commune de 0 à 2,5 %. Le BEA a relevé son estimation de 0,7 point entre juillet et septembre. <a href="https://www.bea.gov/sites/default/files/2026-09/gdp2q26-3rd.pdf">BEA, 30 septembre 2026, ligne PIB réel</a>.</figcaption>
 </figure>
 
 Dans cet exemple, le passage de **1,5 % à 2,2 %** représente **+0,7 point** de révision du taux annualisé. La publication de septembre révise également les trimestres antérieurs. Comparer un trimestre révisé avec un trimestre précédent repris d’un vieux communiqué produirait une série incohérente. Pour analyser l’économie telle qu’on la connaît aujourd’hui, utilisez un même millésime ; pour étudier la réaction à une annonce passée, conservez le millésime disponible à cette date. [BEA, publication du 30 septembre 2026](https://www.bea.gov/sites/default/files/2026-09/gdp2q26-3rd.pdf).

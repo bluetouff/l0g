@@ -26,30 +26,23 @@ Supposons un panier valorisé et achetable pour **100 000 u.m.**, donnant droit 
 
 L’AP achète le panier, le livre au fonds et reçoit les parts qu’il vend pour 101 000 u.m. Avec **400 u.m. de coûts totaux supposés**, le résultat est de **600 u.m.** : 101 000 − 100 000 − 400. Ces coûts regroupent ici exécution, financement, couverture et création. L’exemple suppose des prix exécutables, des volumes disponibles et un règlement sans incident. Les opérations réelles peuvent commencer par une vente à découvert, couverte ensuite par la livraison des nouvelles parts.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 365" role="img" aria-labelledby="premium-etf-fr-title premium-etf-fr-desc" style="display:block;width:100%;max-width:600px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-etf-fr-title">Créer des parts contre un panier</title>
-<desc id="premium-etf-fr-desc">Exemple hypothétique : création puis vente de 1 000 parts. Les flèches indiquent les livraisons, sans échelle de volume. Panier 100 000, vente 101 000 et coûts 400 u.m. Calculs l0g ; séquence simplifiée, hors variation des prix.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">Créer des parts contre un panier</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">Exemple pédagogique · unités monétaires</text>
-<text x="70" y="96" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">Fonds</text>
-<line x1="70" y1="108" x2="70" y2="300" stroke="var(--color-line)" stroke-width="1" stroke-dasharray="4 5"/>
-<text x="240" y="96" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">AP</text>
-<line x1="240" y1="108" x2="240" y2="300" stroke="var(--color-line)" stroke-width="1" stroke-dasharray="4 5"/>
-<text x="410" y="96" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">Bourse</text>
-<line x1="410" y1="108" x2="410" y2="300" stroke="var(--color-line)" stroke-width="1" stroke-dasharray="4 5"/>
-<line x1="240" y1="145" x2="70" y2="145" stroke="var(--color-amber)" stroke-width="2"/><polygon points="70,145 77,149 77,141" fill="var(--color-amber)"/>
-<text x="155" y="135" fill="var(--color-paper)" font-size="15" text-anchor="middle">Panier : 100 000</text>
-<line x1="70" y1="192" x2="240" y2="192" stroke="var(--color-signal)" stroke-width="2"/><polygon points="240,192 233,188 233,196" fill="var(--color-signal)"/>
-<text x="155" y="182" fill="var(--color-paper)" font-size="15" text-anchor="middle">1 000 parts</text>
-<line x1="240" y1="240" x2="410" y2="240" stroke="var(--color-signal)" stroke-width="2"/><polygon points="410,240 403,236 403,244" fill="var(--color-signal)"/>
-<text x="325" y="230" fill="var(--color-paper)" font-size="15" text-anchor="middle">1 000 parts</text>
-<line x1="410" y1="287" x2="240" y2="287" stroke="var(--color-amber)" stroke-width="2"/><polygon points="240,287 247,291 247,283" fill="var(--color-amber)"/>
-<text x="325" y="277" fill="var(--color-paper)" font-size="15" text-anchor="middle">101 000 u.m.</text>
-<line x1="24" y1="315" x2="456" y2="315" stroke="var(--color-line)" stroke-width="1"/>
-<text x="24" y="341" fill="var(--color-bright)" font-size="17" text-anchor="start" font-weight="600">Écart 1 000 − coûts 400 = gain 600</text>
-</svg>
-<figcaption>Exemple hypothétique : création puis vente de 1 000 parts. Les flèches indiquent les livraisons, sans échelle de volume. Panier 100 000, vente 101 000 et coûts 400 u.m. Calculs l0g ; séquence simplifiée, hors variation des prix. <a href="https://www.sec.gov/investment/exchange-traded-funds-small-entity-compliance-guide">Mécanisme : SEC</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Créer des parts d’ETF puis les vendre</div>
+  <div class="gf-unit">Exemple fictif · AP = participant autorisé · unités monétaires</div>
+  <div class="gf-transfer" role="img" aria-label="Le participant autorisé livre au fonds un panier de 100 000 unités monétaires.">
+    <span>AP</span><span class="gf-wire">Panier de 100 000</span><span>Fonds</span>
+  </div>
+  <div class="gf-transfer" role="img" aria-label="Le fonds remet 1 000 parts au participant autorisé.">
+    <span>Fonds</span><span class="gf-wire">1 000 parts</span><span>AP</span>
+  </div>
+  <div class="gf-transfer" role="img" aria-label="Le participant autorisé vend les 1 000 parts en Bourse.">
+    <span>AP</span><span class="gf-wire">1 000 parts</span><span>Bourse</span>
+  </div>
+  <div class="gf-transfer" role="img" aria-label="Le participant autorisé encaisse 101 000 unités monétaires.">
+    <span>Bourse</span><span class="gf-wire">101 000</span><span>AP</span>
+  </div>
+  <div class="gf-result">Écart 1 000 − coûts 400 = gain 600</div>
+  <figcaption>Les flèches suivent les livraisons puis le règlement, à prix constants et sans échelle de volume. Calculs l0g. <a href="https://www.sec.gov/investment/exchange-traded-funds-small-entity-compliance-guide">Mécanisme : SEC</a>.</figcaption>
 </figure>
 
 La vente de parts augmente leur offre, tandis que l’achat du panier soutient la demande de titres sous-jacents. Ces transactions tendent à rapprocher les prix. Si la prime tombe à 0,2 %, les recettes deviennent 100 200 u.m. et le même circuit perd 200 u.m. après coûts. L’incitation dépend donc d’un écart **net des frictions**, et non de la seule présence d’une prime affichée. Le mécanisme général et les contraintes des intermédiaires sont analysés par [Todorov pour la BRI](https://www.bis.org/publications/anatomy-bond-etf-arbitrage).

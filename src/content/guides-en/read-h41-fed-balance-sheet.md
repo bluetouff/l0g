@@ -58,98 +58,15 @@ For **November 4, 2026**, Table 5 reconciles as follows. The residual groups oth
 
 Source: [November 5 H.4.1, Table 5, Wednesday column](https://www.federalreserve.gov/releases/h41/20261105/). Net premiums and discounts are **206.934 − 26.479 = 180.455 billion dollars**. Other assets equal the total less the preceding five blocks.
 
-<figure class="central-bank-figure" style="padding-bottom:1rem">
-<div class="cb-wide">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 574" role="img" lang="en" aria-labelledby="cb-fed-ledger-en-d-title cb-fed-ledger-en-d-desc" style="width:100%;height:auto;display:block;font-family:var(--font-read, Arial, sans-serif)">
-<title id="cb-fed-ledger-en-d-title">The two sides of the ledger</title><desc id="cb-fed-ledger-en-d-desc">Simplified Fed balance sheet. Assets include securities, loans and other claims. Liabilities include bank reserves, notes, the Treasury account and reverse repos. Capital completes the accounting identity. Areas do not represent amounts.</desc>
-<rect x="0" y="0" width="800" height="574" rx="0" fill="var(--color-ink, #0c0d10)"/>
-<line x1="32" y1="12" x2="768" y2="12" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="32" y="37" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="32" dy="0">l0g / CENTRAL-BANK ACCOUNTS</tspan></text>
-<text x="768" y="37" fill="var(--color-signal, #5eead4)" font-size="14" font-weight="400" text-anchor="end"><tspan x="768" dy="0">01</tspan></text>
-<text x="32" y="78" fill="var(--color-paper, #e7e9ee)" font-size="29" font-weight="500" text-anchor="start"><tspan x="32" dy="0">The two sides of the ledger</tspan></text>
-<text x="32" y="111" fill="var(--color-muted, #8b909b)" font-size="16" font-weight="400" text-anchor="start"><tspan x="32" dy="0">Fed · schematic, not to scale</tspan></text>
-<path d="M40 163 Q215 143 392 163 L392 451 Q215 431 40 451 Z" fill="var(--color-surface, #121419)" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M408 163 Q585 143 760 163 L760 451 Q585 431 408 451 Z" fill="var(--color-surface, #121419)" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="400" y1="165" x2="400" y2="452" stroke="var(--color-muted, #8b909b)" stroke-width="1"/>
-<text x="63" y="194" fill="var(--color-signal, #5eead4)" font-size="15" font-weight="400" text-anchor="start"><tspan x="63" dy="0">ASSETS</tspan></text>
-<text x="431" y="194" fill="var(--color-amber, #f5b13d)" font-size="15" font-weight="400" text-anchor="start"><tspan x="431" dy="0">LIABILITIES + CAPITAL</tspan></text>
-<line x1="64" y1="214" x2="366" y2="214" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="64" y1="288" x2="366" y2="288" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="64" y1="362" x2="366" y2="362" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="432" y1="214" x2="735" y2="214" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="432" y1="258" x2="735" y2="258" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="432" y1="302" x2="735" y2="302" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="432" y1="346" x2="735" y2="346" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="432" y1="390" x2="735" y2="390" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<rect x="75" y="230" width="26" height="35" rx="0" fill="var(--color-ink, #0c0d10)" stroke="var(--color-signal, #5eead4)" stroke-width="1"/><rect x="69" y="235" width="26" height="35" rx="0" fill="var(--color-ink, #0c0d10)" stroke="var(--color-signal, #5eead4)" stroke-width="1"/><line x1="75" y1="247" x2="89" y2="247" stroke="var(--color-signal, #5eead4)" stroke-width="1"/><line x1="75" y1="254" x2="89" y2="254" stroke="var(--color-signal, #5eead4)" stroke-width="1"/>
-<text x="120" y="246" fill="var(--color-paper, #e7e9ee)" font-size="20" font-weight="400" text-anchor="start"><tspan x="120" dy="0">Securities held</tspan></text>
-<text x="120" y="271" fill="var(--color-muted, #8b909b)" font-size="16" font-weight="400" text-anchor="start"><tspan x="120" dy="0">Treasuries, MBS</tspan></text>
-<path d="M70 314 L97 314 L97 338 L70 338 Z M76 308 L91 308" fill="none" stroke="var(--color-signal, #5eead4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="120" y="321" fill="var(--color-paper, #e7e9ee)" font-size="20" font-weight="400" text-anchor="start"><tspan x="120" dy="0">Repos and loans</tspan></text>
-<text x="120" y="346" fill="var(--color-muted, #8b909b)" font-size="16" font-weight="400" text-anchor="start"><tspan x="120" dy="0">Claims on borrowers</tspan></text>
-<path d="M70 394 L100 394 M94 388 L100 394 L94 400 M100 410 L70 410 M76 404 L70 410 L76 416" fill="none" stroke="var(--color-signal, #5eead4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="120" y="396" fill="var(--color-paper, #e7e9ee)" font-size="20" font-weight="400" text-anchor="start"><tspan x="120" dy="0">Swaps, other assets</tspan></text>
-<text x="120" y="421" fill="var(--color-muted, #8b909b)" font-size="16" font-weight="400" text-anchor="start"><tspan x="120" dy="0">Selected grouped entries</tspan></text>
-<circle cx="440" cy="237" r="3" fill="var(--color-signal, #5eead4)" stroke="var(--color-signal, #5eead4)" stroke-width="1"/>
-<text x="454" y="243" fill="var(--color-signal, #5eead4)" font-size="18" font-weight="400" text-anchor="start"><tspan x="454" dy="0">Bank reserves</tspan></text>
-<circle cx="440" cy="281" r="3" fill="var(--color-paper, #e7e9ee)" stroke="var(--color-paper, #e7e9ee)" stroke-width="1"/>
-<text x="454" y="287" fill="var(--color-paper, #e7e9ee)" font-size="18" font-weight="400" text-anchor="start"><tspan x="454" dy="0">Notes in circulation</tspan></text>
-<circle cx="440" cy="325" r="3" fill="var(--color-amber, #f5b13d)" stroke="var(--color-amber, #f5b13d)" stroke-width="1"/>
-<text x="454" y="331" fill="var(--color-amber, #f5b13d)" font-size="18" font-weight="400" text-anchor="start"><tspan x="454" dy="0">Treasury account · TGA</tspan></text>
-<circle cx="440" cy="369" r="3" fill="var(--color-paper, #e7e9ee)" stroke="var(--color-paper, #e7e9ee)" stroke-width="1"/>
-<text x="454" y="375" fill="var(--color-paper, #e7e9ee)" font-size="18" font-weight="400" text-anchor="start"><tspan x="454" dy="0">Reverse repos, other deposits</tspan></text>
-<circle cx="440" cy="413" r="3" fill="var(--color-muted, #8b909b)" stroke="var(--color-muted, #8b909b)" stroke-width="1"/>
-<text x="454" y="419" fill="var(--color-muted, #8b909b)" font-size="18" font-weight="400" text-anchor="start"><tspan x="454" dy="0">Capital</tspan></text>
-<path d="M64 470 L64 483 L366 483 L366 470" fill="none" stroke="var(--color-signal, #5eead4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M432 470 L432 483 L734 483 L734 470" fill="none" stroke="var(--color-amber, #f5b13d)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="215" y="514" fill="var(--color-signal, #5eead4)" font-size="19" font-weight="400" text-anchor="middle"><tspan x="215" dy="0">Total assets</tspan></text>
-<text x="400" y="514" fill="var(--color-muted, #8b909b)" font-size="24" font-weight="400" text-anchor="middle"><tspan x="400" dy="0">=</tspan></text>
-<text x="584" y="514" fill="var(--color-amber, #f5b13d)" font-size="19" font-weight="400" text-anchor="middle"><tspan x="584" dy="0">Liabilities + capital</tspan></text>
-<text x="32" y="552" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="32" dy="0">Source: Fed, H.4.1, Table 5 · simplified structure.</tspan></text>
-</svg>
-</div>
-<div class="cb-mobile">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 678" role="img" lang="en" aria-labelledby="cb-fed-ledger-en-m-title cb-fed-ledger-en-m-desc" style="width:100%;height:auto;display:block;font-family:var(--font-read, Arial, sans-serif)">
-<title id="cb-fed-ledger-en-m-title">The two sides of the ledger</title><desc id="cb-fed-ledger-en-m-desc">Simplified Fed balance sheet. Assets include securities, loans and other claims. Liabilities include bank reserves, notes, the Treasury account and reverse repos. Capital completes the accounting identity. Areas do not represent amounts.</desc>
-<rect x="0" y="0" width="400" height="678" rx="0" fill="var(--color-ink, #0c0d10)"/>
-<line x1="24" y1="12" x2="376" y2="12" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="24" y="37" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="24" dy="0">l0g / CENTRAL-BANK ACCOUNTS</tspan></text>
-<text x="376" y="37" fill="var(--color-signal, #5eead4)" font-size="14" font-weight="400" text-anchor="end"><tspan x="376" dy="0">01</tspan></text>
-<text x="24" y="78" fill="var(--color-paper, #e7e9ee)" font-size="24" font-weight="500" text-anchor="start"><tspan x="24" dy="0">The two sides</tspan><tspan x="24" dy="30">of the ledger</tspan></text>
-<text x="24" y="149" fill="var(--color-muted, #8b909b)" font-size="15" font-weight="400" text-anchor="start"><tspan x="24" dy="0">Fed · schematic, not to scale</tspan></text>
-<path d="M24 196 Q105 185 192 196 L192 526 Q105 515 24 526 Z" fill="var(--color-surface, #121419)" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M208 196 Q295 185 376 196 L376 526 Q295 515 208 526 Z" fill="var(--color-surface, #121419)" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<line x1="200" y1="200" x2="200" y2="526" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="40" y="224" fill="var(--color-signal, #5eead4)" font-size="15" font-weight="400" text-anchor="start"><tspan x="40" dy="0">ASSETS</tspan></text>
-<text x="224" y="218" fill="var(--color-amber, #f5b13d)" font-size="14" font-weight="400" text-anchor="start"><tspan x="224" dy="0">LIABILITIES</tspan><tspan x="224" dy="20">+ CAPITAL</tspan></text>
-<line x1="40" y1="245" x2="176" y2="245" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="40" y1="329" x2="176" y2="329" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="40" y1="413" x2="176" y2="413" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="224" y1="245" x2="360" y2="245" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="224" y1="297" x2="360" y2="297" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="224" y1="349" x2="360" y2="349" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="224" y1="401" x2="360" y2="401" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<line x1="224" y1="453" x2="360" y2="453" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<rect x="46.72" y="263" width="16.12" height="21.7" rx="0" fill="var(--color-ink, #0c0d10)" stroke="var(--color-signal, #5eead4)" stroke-width="1"/><rect x="43" y="266.1" width="16.12" height="21.7" rx="0" fill="var(--color-ink, #0c0d10)" stroke="var(--color-signal, #5eead4)" stroke-width="1"/><line x1="46.72" y1="273.54" x2="55.4" y2="273.54" stroke="var(--color-signal, #5eead4)" stroke-width="1"/><line x1="46.72" y1="277.88" x2="55.4" y2="277.88" stroke="var(--color-signal, #5eead4)" stroke-width="1"/>
-<text x="73" y="280" fill="var(--color-paper, #e7e9ee)" font-size="18" font-weight="400" text-anchor="start"><tspan x="73" dy="0">Securities</tspan></text>
-<text x="42" y="309" fill="var(--color-muted, #8b909b)" font-size="15" font-weight="400" text-anchor="start"><tspan x="42" dy="0">Treasuries, MBS</tspan></text>
-<text x="42" y="361" fill="var(--color-paper, #e7e9ee)" font-size="17" font-weight="400" text-anchor="start"><tspan x="42" dy="0">Repos and loans</tspan></text>
-<text x="42" y="390" fill="var(--color-muted, #8b909b)" font-size="15" font-weight="400" text-anchor="start"><tspan x="42" dy="0">Claims</tspan></text>
-<text x="42" y="448" fill="var(--color-paper, #e7e9ee)" font-size="17" font-weight="400" text-anchor="start"><tspan x="42" dy="0">Swaps, other</tspan><tspan x="42" dy="22.950000000000003">assets</tspan></text>
-<text x="224" y="267" fill="var(--color-signal, #5eead4)" font-size="16" font-weight="400" text-anchor="start"><tspan x="224" dy="0">Bank</tspan><tspan x="224" dy="19">reserves</tspan></text>
-<text x="224" y="319" fill="var(--color-paper, #e7e9ee)" font-size="16" font-weight="400" text-anchor="start"><tspan x="224" dy="0">Banknotes</tspan></text>
-<text x="224" y="371" fill="var(--color-amber, #f5b13d)" font-size="16" font-weight="400" text-anchor="start"><tspan x="224" dy="0">Treasury · TGA</tspan></text>
-<text x="224" y="423" fill="var(--color-paper, #e7e9ee)" font-size="16" font-weight="400" text-anchor="start"><tspan x="224" dy="0">Reverse repos,</tspan><tspan x="224" dy="19">other deposits</tspan></text>
-<text x="224" y="475" fill="var(--color-muted, #8b909b)" font-size="16" font-weight="400" text-anchor="start"><tspan x="224" dy="0">Capital</tspan></text>
-<path d="M40 545 L40 555 L176 555 L176 545" fill="none" stroke="var(--color-signal, #5eead4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M224 545 L224 555 L360 555 L360 545" fill="none" stroke="var(--color-amber, #f5b13d)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="108" y="587" fill="var(--color-signal, #5eead4)" font-size="18" font-weight="400" text-anchor="middle"><tspan x="108" dy="0">Assets</tspan></text>
-<text x="200" y="587" fill="var(--color-muted, #8b909b)" font-size="22" font-weight="400" text-anchor="middle"><tspan x="200" dy="0">=</tspan></text>
-<text x="292" y="580" fill="var(--color-amber, #f5b13d)" font-size="16" font-weight="400" text-anchor="middle"><tspan x="292" dy="0">Liabilities</tspan><tspan x="292" dy="22">+ capital</tspan></text>
-<text x="24" y="635" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="24" dy="0">Source: Fed, H.4.1, Table 5.</tspan><tspan x="24" dy="20">Grouped entries, no amounts shown.</tspan></text>
-</svg>
-</div>
-<figcaption>Qualitative structure with no size scale or amounts. Categories are grouped; the complete statement contains additional entries. The identity covers all assets, liabilities and capital. Source: <a href="https://www.federalreserve.gov/releases/h41/">Fed, H.4.1, Table 5 and notes</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">The two sides of the Fed’s balance sheet</div>
+  <div class="gf-unit">H.4.1 · Table 5 · selected entries, not to scale</div>
+  <dl class="gf-books">
+    <div><dt>Assets</dt><dd>Securities (Treasuries, MBS)</dd><dd>Repos and loans</dd><dd>Swaps and other assets</dd></div>
+    <div><dt>Liabilities and capital</dt><dd>Bank reserves</dd><dd>Notes in circulation</dd><dd>Treasury account (TGA)</dd><dd>Reverse repos and other deposits</dd><dd>Capital</dd></div>
+  </dl>
+  <div class="gf-result">Total assets = liabilities + capital</div>
+  <figcaption>The identity includes all entries, even those omitted here. <a href="https://www.federalreserve.gov/releases/h41/">Fed, H.4.1, Table 5 and notes</a>.</figcaption>
 </figure>
 
 ## Liabilities: reserves, banknotes and accounts at the Fed
@@ -183,74 +100,19 @@ The week from **October 28 to November 4, 2026** provides a real reconciliation.
 
 Source and convention: [November 5 H.4.1, Table 5, changes between Wednesday observations](https://www.federalreserve.gov/releases/h41/20261105/). This reconciliation establishes an accounting identity; it cannot by itself establish the motivation behind each transaction.
 
-<figure class="central-bank-figure" style="padding-bottom:1rem">
-<div class="cb-wide">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 624" role="img" lang="en" aria-labelledby="cb-fed-flows-en-d-title cb-fed-flows-en-d-desc" style="width:100%;height:auto;display:block;font-family:var(--font-read, Arial, sans-serif)">
-<title id="cb-fed-flows-en-d-title">Reserves move with their counterpart</title><desc id="cb-fed-flows-en-d-desc">Two isolated operations, all else equal. A tax payment to the Treasury transfers an amount x from bank reserves to the TGA, leaving Fed assets unchanged. A Fed outright securities purchase increases both its securities and reserve balances by x. The seller and its bank account are not detailed.</desc>
-<rect x="0" y="0" width="800" height="624" rx="0" fill="var(--color-ink, #0c0d10)"/>
-<line x1="32" y1="12" x2="768" y2="12" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="32" y="37" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="32" dy="0">l0g / BALANCE-SHEET MOVEMENTS</tspan></text>
-<text x="768" y="37" fill="var(--color-signal, #5eead4)" font-size="14" font-weight="400" text-anchor="end"><tspan x="768" dy="0">02</tspan></text>
-<text x="32" y="78" fill="var(--color-paper, #e7e9ee)" font-size="29" font-weight="500" text-anchor="start"><tspan x="32" dy="0">Reserves move with their counterpart</tspan></text>
-<text x="32" y="111" fill="var(--color-muted, #8b909b)" font-size="16" font-weight="400" text-anchor="start"><tspan x="32" dy="0">Isolated transactions · x = the same dollar amount</tspan></text>
-<text x="32" y="166" fill="var(--color-muted, #8b909b)" font-size="15" font-weight="400" text-anchor="start"><tspan x="32" dy="0">A / A TAX PAYMENT REACHES THE TREASURY</tspan></text>
-<text x="32" y="215" fill="var(--color-paper, #e7e9ee)" font-size="19" font-weight="400" text-anchor="start"><tspan x="32" dy="0">Fed assets</tspan><tspan x="32" dy="25">unchanged</tspan></text>
-<line x1="180" y1="184" x2="180" y2="297" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="214" y="213" fill="var(--color-signal, #5eead4)" font-size="20" font-weight="400" text-anchor="start"><tspan x="214" dy="0">Bank reserves</tspan></text>
-<text x="214" y="250" fill="var(--color-signal, #5eead4)" font-size="33" font-weight="500" text-anchor="start"><tspan x="214" dy="0">−x</tspan></text>
-<line x1="427" y1="239" x2="565" y2="239" stroke="var(--color-amber, #f5b13d)" stroke-width="1.5"/><path d="M558.70 242.04 L565 239 L558.70 235.96" fill="none" stroke="var(--color-amber, #f5b13d)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="496" y="218" fill="var(--color-muted, #8b909b)" font-size="15" font-weight="400" text-anchor="middle"><tspan x="496" dy="0">transfer</tspan></text>
-<text x="598" y="213" fill="var(--color-amber, #f5b13d)" font-size="20" font-weight="400" text-anchor="start"><tspan x="598" dy="0">TGA</tspan></text>
-<text x="598" y="250" fill="var(--color-amber, #f5b13d)" font-size="33" font-weight="500" text-anchor="start"><tspan x="598" dy="0">+x</tspan></text>
-<path d="M214 273 L214 286 L731 286 L731 273" fill="none" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="473" y="313" fill="var(--color-muted, #8b909b)" font-size="16" font-weight="400" text-anchor="middle"><tspan x="473" dy="0">Total liabilities remain unchanged.</tspan></text>
-<line x1="32" y1="345" x2="768" y2="345" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="32" y="384" fill="var(--color-muted, #8b909b)" font-size="15" font-weight="400" text-anchor="start"><tspan x="32" dy="0">B / THE FED PURCHASES A SECURITY</tspan></text>
-<rect x="49.8" y="418" width="33.800000000000004" height="45.5" rx="0" fill="var(--color-ink, #0c0d10)" stroke="var(--color-signal, #5eead4)" stroke-width="1"/><rect x="42" y="424.5" width="33.800000000000004" height="45.5" rx="0" fill="var(--color-ink, #0c0d10)" stroke="var(--color-signal, #5eead4)" stroke-width="1"/><line x1="49.8" y1="440.1" x2="68.0" y2="440.1" stroke="var(--color-signal, #5eead4)" stroke-width="1"/><line x1="49.8" y1="449.2" x2="68.0" y2="449.2" stroke="var(--color-signal, #5eead4)" stroke-width="1"/>
-<text x="110" y="436" fill="var(--color-signal, #5eead4)" font-size="20" font-weight="400" text-anchor="start"><tspan x="110" dy="0">Securities as assets</tspan></text>
-<text x="110" y="476" fill="var(--color-signal, #5eead4)" font-size="33" font-weight="500" text-anchor="start"><tspan x="110" dy="0">+x</tspan></text>
-<line x1="400" y1="409" x2="400" y2="493" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="443" y="436" fill="var(--color-signal, #5eead4)" font-size="20" font-weight="400" text-anchor="start"><tspan x="443" dy="0">Reserves as liabilities</tspan></text>
-<text x="443" y="476" fill="var(--color-signal, #5eead4)" font-size="33" font-weight="500" text-anchor="start"><tspan x="443" dy="0">+x</tspan></text>
-<path d="M110 497 L110 510 L731 510 L731 497" fill="none" stroke="var(--color-signal, #5eead4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="421" y="538" fill="var(--color-signal, #5eead4)" font-size="18" font-weight="400" text-anchor="middle"><tspan x="421" dy="0">Assets and liabilities expand together.</tspan></text>
-<text x="32" y="579" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="32" dy="0">All else equal · simplified entries on the Fed balance sheet.</tspan></text>
-<text x="32" y="601" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="32" dy="0">Sources: Fed, balance-sheet explanation; New York Fed, market operations.</tspan></text>
-</svg>
-</div>
-<div class="cb-mobile">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 771" role="img" lang="en" aria-labelledby="cb-fed-flows-en-m-title cb-fed-flows-en-m-desc" style="width:100%;height:auto;display:block;font-family:var(--font-read, Arial, sans-serif)">
-<title id="cb-fed-flows-en-m-title">Reserves move with their counterpart</title><desc id="cb-fed-flows-en-m-desc">Two isolated operations, all else equal. A tax payment to the Treasury transfers an amount x from bank reserves to the TGA, leaving Fed assets unchanged. A Fed outright securities purchase increases both its securities and reserve balances by x. The seller and its bank account are not detailed.</desc>
-<rect x="0" y="0" width="400" height="771" rx="0" fill="var(--color-ink, #0c0d10)"/>
-<line x1="24" y1="12" x2="376" y2="12" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="24" y="37" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="24" dy="0">l0g / BALANCE-SHEET MOVEMENTS</tspan></text>
-<text x="376" y="37" fill="var(--color-signal, #5eead4)" font-size="14" font-weight="400" text-anchor="end"><tspan x="376" dy="0">02</tspan></text>
-<text x="24" y="78" fill="var(--color-paper, #e7e9ee)" font-size="24" font-weight="500" text-anchor="start"><tspan x="24" dy="0">Reserves follow</tspan><tspan x="24" dy="30">their counterpart</tspan></text>
-<text x="24" y="149" fill="var(--color-muted, #8b909b)" font-size="15" font-weight="400" text-anchor="start"><tspan x="24" dy="0">Isolated transactions · x in dollars</tspan></text>
-<text x="24" y="204" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="24" dy="0">A / TAX PAID TO THE TREASURY</tspan></text>
-<text x="24" y="236" fill="var(--color-paper, #e7e9ee)" font-size="17" font-weight="400" text-anchor="start"><tspan x="24" dy="0">Fed assets unchanged</tspan></text>
-<line x1="24" y1="252" x2="376" y2="252" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="24" y="285" fill="var(--color-signal, #5eead4)" font-size="17" font-weight="400" text-anchor="start"><tspan x="24" dy="0">Bank</tspan><tspan x="24" dy="22">reserves</tspan></text>
-<text x="24" y="353" fill="var(--color-signal, #5eead4)" font-size="36" font-weight="500" text-anchor="start"><tspan x="24" dy="0">−x</tspan></text>
-<line x1="155" y1="326" x2="258" y2="326" stroke="var(--color-amber, #f5b13d)" stroke-width="1.5"/><path d="M251.70 329.04 L258 326 L251.70 322.96" fill="none" stroke="var(--color-amber, #f5b13d)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="207" y="302" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="middle"><tspan x="207" dy="0">transfer</tspan></text>
-<text x="296" y="285" fill="var(--color-amber, #f5b13d)" font-size="18" font-weight="400" text-anchor="start"><tspan x="296" dy="0">TGA</tspan></text>
-<text x="296" y="353" fill="var(--color-amber, #f5b13d)" font-size="36" font-weight="500" text-anchor="start"><tspan x="296" dy="0">+x</tspan></text>
-<path d="M24 377 L24 388 L376 388 L376 377" fill="none" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="200" y="418" fill="var(--color-muted, #8b909b)" font-size="16" font-weight="400" text-anchor="middle"><tspan x="200" dy="0">Total liabilities unchanged</tspan></text>
-<line x1="24" y1="445" x2="376" y2="445" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="24" y="480" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="24" dy="0">B / FED OUTRIGHT PURCHASE</tspan></text>
-<text x="24" y="522" fill="var(--color-signal, #5eead4)" font-size="17" font-weight="400" text-anchor="start"><tspan x="24" dy="0">Securities</tspan><tspan x="24" dy="23">as assets</tspan></text>
-<text x="24" y="592" fill="var(--color-signal, #5eead4)" font-size="36" font-weight="500" text-anchor="start"><tspan x="24" dy="0">+x</tspan></text>
-<line x1="200" y1="506" x2="200" y2="610" stroke="var(--color-line-strong, rgba(255, 255, 255, 0.20))" stroke-width="1"/>
-<text x="228" y="522" fill="var(--color-signal, #5eead4)" font-size="17" font-weight="400" text-anchor="start"><tspan x="228" dy="0">Reserves</tspan><tspan x="228" dy="23">as liabilities</tspan></text>
-<text x="228" y="592" fill="var(--color-signal, #5eead4)" font-size="36" font-weight="500" text-anchor="start"><tspan x="228" dy="0">+x</tspan></text>
-<path d="M24 620 L24 632 L376 632 L376 620" fill="none" stroke="var(--color-signal, #5eead4)" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="200" y="662" fill="var(--color-signal, #5eead4)" font-size="17" font-weight="400" text-anchor="middle"><tspan x="200" dy="0">Assets and liabilities expand</tspan><tspan x="200" dy="23">by the same amount.</tspan></text>
-<text x="24" y="726" fill="var(--color-muted, #8b909b)" font-size="14" font-weight="400" text-anchor="start"><tspan x="24" dy="0">All else equal.</tspan><tspan x="24" dy="20">Sources: Fed; New York Fed.</tspan></text>
-</svg>
-</div>
-<figcaption>Two isolated transactions on the Fed balance sheet, all else equal. Within each transaction, x denotes the same dollar amount; no observed balance is plotted. A tax payment shifts liabilities; an outright purchase expands assets and reserves. Sources: <a href="https://www.federalreserve.gov/monetarypolicy/bst_fedsbalancesheet.htm">Fed, balance-sheet explanation</a> and <a href="https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements">New York Fed, market operations</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Tax payments and securities purchases at the Fed</div>
+  <div class="gf-unit">Changes in dollars · x is the size of each transaction</div>
+  <table class="gf-ledger gf-total">
+    <thead><tr><th scope="col">Fed account</th><th scope="col">Tax payment</th><th scope="col">Fed purchase</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Securities held</th><td>0</td><td>+x</td></tr>
+      <tr><th scope="row">Bank reserves</th><td>−x</td><td>+x</td></tr>
+      <tr><th scope="row">Treasury account</th><td>+x</td><td>0</td></tr>
+      <tr><th scope="row">Balance sheet total</th><td>0</td><td>+x</td></tr>
+    </tbody>
+  </table>
+  <figcaption>All else equal, a tax payment shifts reserves to the Treasury account. An outright purchase increases both securities and reserves. <a href="https://www.federalreserve.gov/monetarypolicy/bst_fedsbalancesheet.htm">Fed, balance-sheet explanation</a> and <a href="https://www.newyorkfed.org/markets/domestic-market-operations/monetary-policy-implementation/repo-reverse-repo-agreements">New York Fed, market operations</a>.</figcaption>
 </figure>
 
 Table 1 reports a different change under a different convention. Reserve balances average **2,930.088 billion dollars** over the week ending November 4, versus **2,962.804 billion on Wednesday**. The **36.318 billion increase** printed beside the average compares two weekly averages. It therefore differs from the **67.568 billion** increase between Wednesdays. All four values come from the [same release](https://www.federalreserve.gov/releases/h41/20261105/); mixing their conventions breaks the reconciliation.

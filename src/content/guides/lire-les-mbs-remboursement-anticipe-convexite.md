@@ -32,58 +32,31 @@ Pour suivre les flux sans mélanger les détails d’un prêt réel, utilisons u
 
 Si l’emprunteur rembourse tout le solde à la fin de l’année 2, le principal distribué devient 20 puis 80. Les paiements totaux sont alors 25 puis 84, et le contrat s’éteint. Le capital de 100 revient intégralement dans les deux scénarios ; les intérêts cumulés passent de **15 à 9 u.m.**, parce que l’argent reste prêté moins longtemps.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" role="img" aria-labelledby="premium-mbs-fr-title premium-mbs-fr-desc" style="display:block;width:100%;max-width:560px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-mbs-fr-title">Le capital revient plus tôt</title>
-<desc id="premium-mbs-fr-desc">Contrat fictif : principal 100, amortissement annuel prévu de 20 sur cinq ans. Le remboursement du solde en année 2 déplace 60 u.m. des années suivantes vers cette date. Barres de principal, à échelle identique ; intérêts exclus. WAL = moyenne des dates pondérée par le principal. Calculs l0g.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">Le capital revient plus tôt</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">Principal remboursé · u.m. · exemple fictif</text>
-<text x="24" y="82" fill="var(--color-bright)" font-size="17" text-anchor="start" font-weight="600">Échéancier prévu</text>
-<text x="456" y="82" fill="var(--color-muted)" font-size="16" text-anchor="end">WAL : 3 ans</text>
-<line x1="48" y1="188" x2="448" y2="188" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="193" fill="var(--color-muted)" font-size="14" text-anchor="end">0</text>
-<line x1="48" y1="154" x2="448" y2="154" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="159" fill="var(--color-muted)" font-size="14" text-anchor="end">40</text>
-<line x1="48" y1="120" x2="448" y2="120" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="125" fill="var(--color-muted)" font-size="14" text-anchor="end">80</text>
-<rect x="64" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="85" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="85" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">1</text>
-<rect x="142" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="163" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="163" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">2</text>
-<rect x="220" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="241" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="241" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">3</text>
-<rect x="298" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="319" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="319" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">4</text>
-<rect x="376" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="397" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="397" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">5</text>
-<text x="24" y="236" fill="var(--color-bright)" font-size="17" text-anchor="start" font-weight="600">Remboursement en année 2</text>
-<text x="456" y="236" fill="var(--color-muted)" font-size="16" text-anchor="end">WAL : 1,8 an</text>
-<line x1="48" y1="342" x2="448" y2="342" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="347" fill="var(--color-muted)" font-size="14" text-anchor="end">0</text>
-<line x1="48" y1="308" x2="448" y2="308" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="313" fill="var(--color-muted)" font-size="14" text-anchor="end">40</text>
-<line x1="48" y1="274" x2="448" y2="274" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="279" fill="var(--color-muted)" font-size="14" text-anchor="end">80</text>
-<rect x="64" y="325" width="42" height="17" rx="3" fill="var(--color-signal)"/>
-<text x="85" y="315" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="85" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">1</text>
-<rect x="142" y="274" width="42" height="68" rx="3" fill="var(--color-signal)"/>
-<text x="163" y="264" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">80</text>
-<text x="163" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">2</text>
-<text x="241" y="332" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">0</text>
-<text x="241" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">3</text>
-<text x="319" y="332" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">0</text>
-<text x="319" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">4</text>
-<text x="397" y="332" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">0</text>
-<text x="397" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">5</text>
-<text x="240" y="397" fill="var(--color-paper)" font-size="15" text-anchor="middle">Années · même capital total de 100 u.m.</text>
-</svg>
-<figcaption>Contrat fictif : principal 100, amortissement annuel prévu de 20 sur cinq ans. Le remboursement du solde en année 2 déplace 60 u.m. des années suivantes vers cette date. Barres de principal, à échelle identique ; intérêts exclus. WAL = moyenne des dates pondérée par le principal. Calculs l0g. <a href="https://libertystreeteconomics.newyorkfed.org/2014/03/convexity-event-risks-in-a-rising-interest-rate-environment/">Mécanisme : Fed de New York</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Un remboursement anticipé en année 2</div>
+  <div class="gf-unit">Contrat fictif · principal de 100 unités monétaires, hors intérêts</div>
+  <div class="gf-series">
+    <span style="--gf-series-color:var(--color-nav-idle)">Prévu · WAL de 3 ans</span>
+    <span>Anticipé · WAL de 1,8 an</span>
+  </div>
+  <div class="gf-payments" role="img" aria-label="Années 1 à 5. Prévu, 20 chaque année. Avec remboursement anticipé, 20 puis 80 puis zéro pendant trois ans.">
+    <div><span>An 1</span>
+      <span>20</span><span style="--gf-height:25%">20</span>
+    </div>
+    <div><span>An 2</span>
+      <span>20</span><span style="--gf-height:100%">80</span>
+    </div>
+    <div><span>An 3</span>
+      <span>20</span><span style="--gf-height:0%">0</span>
+    </div>
+    <div><span>An 4</span>
+      <span>20</span><span style="--gf-height:0%">0</span>
+    </div>
+    <div><span>An 5</span>
+      <span>20</span><span style="--gf-height:0%">0</span>
+    </div>
+  </div>
+  <figcaption>En année 2, l’emprunteur verse 80 au lieu de 20 en avançant les 60 prévus pour les années 3 à 5. La durée de vie moyenne (WAL) pondère chaque date par le capital remboursé. Calculs l0g. <a href="https://libertystreeteconomics.newyorkfed.org/2014/03/convexity-event-risks-in-a-rising-interest-rate-environment/">Mécanisme : Fed de New York</a>.</figcaption>
 </figure>
 
 La **durée de vie moyenne du principal**, ou WAL, pondère chaque date par le principal remboursé. Elle vaut ici **3 ans** dans le calendrier prévu : (20 × 1 + 20 × 2 + 20 × 3 + 20 × 4 + 20 × 5) / 100. Elle tombe à **1,8 an** après remboursement anticipé : (20 × 1 + 80 × 2) / 100. La WAL mesure le calendrier du capital ; la duration mesure une sensibilité de prix aux taux, avec d’autres pondérations et hypothèses.

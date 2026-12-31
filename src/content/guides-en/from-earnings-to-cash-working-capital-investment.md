@@ -28,41 +28,31 @@ For this example, **operating working capital** means inventory + trade receivab
 
 Assume **60 CU million of net income** and **20 CU million of depreciation**, the only non-cash adjustment in the example. Receivables rise by 25, inventory by 15 and payables by 10. The working-capital requirement increases by **30**, calculated as 25 + 15 − 10. Operating cash flow is **50**: 60 + 20 − 30. All balance movements are assumed to arise from operations, with no acquisition, disposal, currency translation or reclassification.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" role="img" aria-labelledby="premium-cash-en-title premium-cash-en-desc" style="display:block;width:100%;max-width:600px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-cash-en-title">From net income to free cash</title>
-<desc id="premium-cash-en-desc">l0g calculations, hypothetical annual case in CU million: net income 60, depreciation 20, working-capital increase 30, operating cash 50 and cash capex 30. Bar heights and starting levels reproduce the reconciliation; FCF = operating cash − capex.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">From net income to free cash</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">A reconciliation preserving cash-flow signs</text>
-<line x1="24" y1="245" x2="456" y2="245" stroke="var(--color-muted)" stroke-width="1"/>
-<text x="24" y="80" fill="var(--color-muted)" font-size="15" text-anchor="start">CU million · one fictional year</text>
-<rect x="24" y="149" width="56" height="96" rx="3" fill="var(--color-paper)"/>
-<text x="52" y="137" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">60</text>
-<text x="52" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">Income</text>
-<line x1="80" y1="149" x2="96" y2="149" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="96" y="117" width="56" height="32" rx="3" fill="var(--color-amber)"/>
-<text x="124" y="105" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">+20</text>
-<text x="124" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">Deprec.</text>
-<line x1="152" y1="117" x2="168" y2="117" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="168" y="117" width="56" height="48" rx="3" fill="var(--color-accent)"/>
-<text x="196" y="105" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">−30</text>
-<text x="196" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">WC</text>
-<line x1="224" y1="165" x2="240" y2="165" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="240" y="165" width="56" height="80" rx="3" fill="var(--color-paper)"/>
-<text x="268" y="153" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">50</text>
-<text x="268" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">CFO</text>
-<line x1="296" y1="165" x2="312" y2="165" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="312" y="165" width="56" height="48" rx="3" fill="var(--color-accent)"/>
-<text x="340" y="153" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">−30</text>
-<text x="340" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">Capex</text>
-<line x1="368" y1="213" x2="384" y2="213" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="384" y="213" width="56" height="32" rx="3" fill="var(--color-signal)"/>
-<text x="412" y="201" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">20</text>
-<text x="412" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">FCF</text>
-<text x="24" y="307" fill="var(--color-muted)" font-size="16" text-anchor="start">60 + 20 − 30 = 50</text>
-<text x="456" y="307" fill="var(--color-signal)" font-size="16" text-anchor="end" font-weight="700">50 − 30 = 20</text>
-</svg>
-<figcaption>l0g calculations, hypothetical annual case in CU million: net income 60, depreciation 20, working-capital increase 30, operating cash 50 and cash capex 30. Bar heights and starting levels reproduce the reconciliation; FCF = operating cash − capex. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements">Method: SEC</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">From net income to free cash flow</div>
+  <div class="gf-unit">Hypothetical year · millions of currency units</div>
+  <div class="gf-waterfall">
+    <div style="--gf-low:0%;--gf-high:75%;--gf-end:75%;--gf-fill:var(--color-nav-idle)">
+      <span>Net</span><b>60</b>
+    </div>
+    <div style="--gf-low:75%;--gf-high:100%;--gf-end:100%;--gf-fill:var(--color-amber)">
+      <span>Depr.</span><b>+20</b>
+    </div>
+    <div style="--gf-low:62.5%;--gf-high:100%;--gf-end:62.5%;--gf-fill:var(--color-accent)">
+      <span>WC</span><b>−30</b>
+    </div>
+    <div style="--gf-low:0%;--gf-high:62.5%;--gf-end:62.5%;--gf-fill:var(--color-nav-idle)">
+      <span>CFO</span><b>50</b>
+    </div>
+    <div style="--gf-low:25%;--gf-high:62.5%;--gf-end:25%;--gf-fill:var(--color-accent)">
+      <span>Capex</span><b>−30</b>
+    </div>
+    <div style="--gf-low:0%;--gf-high:25%;--gf-end:25%;--gf-fill:var(--color-signal)">
+      <span>FCF</span><b>20</b>
+    </div>
+  </div>
+  <div class="gf-result">60 + 20 − 30 = 50 &nbsp; · &nbsp; 50 − 30 = 20</div>
+  <figcaption>Add depreciation back to net income. The increase in working capital absorbs 30, leaving 50 in operating cash flow. Capital spending of 30 leaves 20 in free cash flow. l0g calculations. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements">Method: SEC</a>.</figcaption>
 </figure>
 
 After **30 CU million of cash capital expenditure**, the free cash flow measure used here is **20**: 50 − 30. The waterfall preserves the direction of each movement. Adding back depreciation creates no additional wealth; customers and inventory absorb funding, while suppliers temporarily provide part of it.

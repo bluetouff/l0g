@@ -34,58 +34,31 @@ A second example isolates the investment’s payment schedule: **100 CU of princ
 
 If the borrower repays the entire remaining balance at the end of year 2, principal distributions become 20 followed by 80. Total payments are then 25 and 84, after which the contract ends. Investors receive all 100 CU of principal in both cases, while total interest falls from **15 to 9 CU** because the money remains lent for a shorter period.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 420" role="img" aria-labelledby="premium-mbs-en-title premium-mbs-en-desc" style="display:block;width:100%;max-width:560px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-mbs-en-title">Principal returns earlier</title>
-<desc id="premium-mbs-en-desc">Fictional contract: principal 100, scheduled amortisation of 20 per year over five years. Paying the balance in year 2 moves 60 CU from later years to that date. Principal bars use identical scales and exclude interest. WAL weights dates by principal repaid. l0g calculations.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">Principal returns earlier</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">Principal repaid · CU · fictional example</text>
-<text x="24" y="82" fill="var(--color-bright)" font-size="17" text-anchor="start" font-weight="600">Scheduled principal</text>
-<text x="456" y="82" fill="var(--color-muted)" font-size="16" text-anchor="end">WAL: 3 years</text>
-<line x1="48" y1="188" x2="448" y2="188" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="193" fill="var(--color-muted)" font-size="14" text-anchor="end">0</text>
-<line x1="48" y1="154" x2="448" y2="154" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="159" fill="var(--color-muted)" font-size="14" text-anchor="end">40</text>
-<line x1="48" y1="120" x2="448" y2="120" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="125" fill="var(--color-muted)" font-size="14" text-anchor="end">80</text>
-<rect x="64" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="85" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="85" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">1</text>
-<rect x="142" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="163" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="163" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">2</text>
-<rect x="220" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="241" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="241" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">3</text>
-<rect x="298" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="319" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="319" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">4</text>
-<rect x="376" y="171" width="42" height="17" rx="3" fill="var(--color-amber)"/>
-<text x="397" y="161" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="397" y="212" fill="var(--color-muted)" font-size="15" text-anchor="middle">5</text>
-<text x="24" y="236" fill="var(--color-bright)" font-size="17" text-anchor="start" font-weight="600">Prepayment in year 2</text>
-<text x="456" y="236" fill="var(--color-muted)" font-size="16" text-anchor="end">WAL: 1.8 years</text>
-<line x1="48" y1="342" x2="448" y2="342" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="347" fill="var(--color-muted)" font-size="14" text-anchor="end">0</text>
-<line x1="48" y1="308" x2="448" y2="308" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="313" fill="var(--color-muted)" font-size="14" text-anchor="end">40</text>
-<line x1="48" y1="274" x2="448" y2="274" stroke="var(--color-line)" stroke-width="1"/>
-<text x="39" y="279" fill="var(--color-muted)" font-size="14" text-anchor="end">80</text>
-<rect x="64" y="325" width="42" height="17" rx="3" fill="var(--color-signal)"/>
-<text x="85" y="315" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">20</text>
-<text x="85" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">1</text>
-<rect x="142" y="274" width="42" height="68" rx="3" fill="var(--color-signal)"/>
-<text x="163" y="264" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">80</text>
-<text x="163" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">2</text>
-<text x="241" y="332" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">0</text>
-<text x="241" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">3</text>
-<text x="319" y="332" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">0</text>
-<text x="319" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">4</text>
-<text x="397" y="332" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">0</text>
-<text x="397" y="366" fill="var(--color-muted)" font-size="15" text-anchor="middle">5</text>
-<text x="240" y="397" fill="var(--color-paper)" font-size="15" text-anchor="middle">Years · same total principal of 100 CU</text>
-</svg>
-<figcaption>Fictional contract: principal 100, scheduled amortisation of 20 per year over five years. Paying the balance in year 2 moves 60 CU from later years to that date. Principal bars use identical scales and exclude interest. WAL weights dates by principal repaid. l0g calculations. <a href="https://libertystreeteconomics.newyorkfed.org/2014/03/convexity-event-risks-in-a-rising-interest-rate-environment/">Mechanism: New York Fed</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Prepayment in year 2</div>
+  <div class="gf-unit">Hypothetical loan · 100 currency units of principal, excluding interest</div>
+  <div class="gf-series">
+    <span style="--gf-series-color:var(--color-nav-idle)">Scheduled · 3-year WAL</span>
+    <span>Prepaid · 1.8-year WAL</span>
+  </div>
+  <div class="gf-payments" role="img" aria-label="Years 1 to 5. Scheduled principal of 20 each year. With prepayment, 20 then 80, followed by three years at zero.">
+    <div><span>Yr 1</span>
+      <span>20</span><span style="--gf-height:25%">20</span>
+    </div>
+    <div><span>Yr 2</span>
+      <span>20</span><span style="--gf-height:100%">80</span>
+    </div>
+    <div><span>Yr 3</span>
+      <span>20</span><span style="--gf-height:0%">0</span>
+    </div>
+    <div><span>Yr 4</span>
+      <span>20</span><span style="--gf-height:0%">0</span>
+    </div>
+    <div><span>Yr 5</span>
+      <span>20</span><span style="--gf-height:0%">0</span>
+    </div>
+  </div>
+  <figcaption>The borrower pays 80 instead of 20 in year 2, bringing forward the 60 due in years 3 to 5. Weighted average life (WAL) weights each payment date by principal repaid. l0g calculations. <a href="https://libertystreeteconomics.newyorkfed.org/2014/03/convexity-event-risks-in-a-rising-interest-rate-environment/">Mechanism: New York Fed</a>.</figcaption>
 </figure>
 
 **Weighted-average life**, or WAL, weights each date by the principal repaid. Scheduled WAL is **3 years**: (20 × 1 + 20 × 2 + 20 × 3 + 20 × 4 + 20 × 5) / 100. With prepayment it becomes **1.8 years**: (20 × 1 + 80 × 2) / 100. WAL describes the timing of principal. Duration measures price sensitivity to yields and uses different weights and assumptions.

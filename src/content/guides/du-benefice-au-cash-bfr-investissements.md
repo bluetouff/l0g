@@ -26,41 +26,31 @@ Pour notre cas, le **besoin en fonds de roulement d’exploitation**, ou BFR, es
 
 Imaginons **60 M u.m. de résultat net** et **20 M u.m. d’amortissements**, seuls ajustements non monétaires du cas. Les créances clients augmentent de 25, les stocks de 15 et les dettes fournisseurs de 10. Le BFR augmente donc de **30**, soit 25 + 15 − 10. Le flux d’exploitation atteint **50** : 60 + 20 − 30. Ces variations sont supposées provenir entièrement de l’activité, sans acquisition, cession, change ni reclassement.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 330" role="img" aria-labelledby="premium-cash-fr-title premium-cash-fr-desc" style="display:block;width:100%;max-width:600px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-cash-fr-title">Du résultat au cash disponible</title>
-<desc id="premium-cash-fr-desc">Calculs l0g, cas hypothétique annuel en M u.m. : résultat 60, amortissements 20, hausse du BFR 30, flux d’exploitation 50 et investissements payés 30. La hauteur et le point de départ des barres reproduisent la réconciliation ; FCF = exploitation − investissements.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">Du résultat au cash disponible</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">Une réconciliation, avec les signes des flux</text>
-<line x1="24" y1="245" x2="456" y2="245" stroke="var(--color-muted)" stroke-width="1"/>
-<text x="24" y="80" fill="var(--color-muted)" font-size="15" text-anchor="start">M u.m. · une année fictive</text>
-<rect x="24" y="149" width="56" height="96" rx="3" fill="var(--color-paper)"/>
-<text x="52" y="137" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">60</text>
-<text x="52" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">Résultat</text>
-<line x1="80" y1="149" x2="96" y2="149" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="96" y="117" width="56" height="32" rx="3" fill="var(--color-amber)"/>
-<text x="124" y="105" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">+20</text>
-<text x="124" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">Amort.</text>
-<line x1="152" y1="117" x2="168" y2="117" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="168" y="117" width="56" height="48" rx="3" fill="var(--color-accent)"/>
-<text x="196" y="105" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">−30</text>
-<text x="196" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">BFR</text>
-<line x1="224" y1="165" x2="240" y2="165" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="240" y="165" width="56" height="80" rx="3" fill="var(--color-paper)"/>
-<text x="268" y="153" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">50</text>
-<text x="268" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">Explo.</text>
-<line x1="296" y1="165" x2="312" y2="165" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="312" y="165" width="56" height="48" rx="3" fill="var(--color-accent)"/>
-<text x="340" y="153" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">−30</text>
-<text x="340" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">Capex</text>
-<line x1="368" y1="213" x2="384" y2="213" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="384" y="213" width="56" height="32" rx="3" fill="var(--color-signal)"/>
-<text x="412" y="201" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">20</text>
-<text x="412" y="272" fill="var(--color-paper)" font-size="16" text-anchor="middle">FCF</text>
-<text x="24" y="307" fill="var(--color-muted)" font-size="16" text-anchor="start">60 + 20 − 30 = 50</text>
-<text x="456" y="307" fill="var(--color-signal)" font-size="16" text-anchor="end" font-weight="700">50 − 30 = 20</text>
-</svg>
-<figcaption>Calculs l0g, cas hypothétique annuel en M u.m. : résultat 60, amortissements 20, hausse du BFR 30, flux d’exploitation 50 et investissements payés 30. La hauteur et le point de départ des barres reproduisent la réconciliation ; FCF = exploitation − investissements. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements">Méthode : SEC</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Du bénéfice au flux de trésorerie disponible</div>
+  <div class="gf-unit">Exercice fictif · millions d’unités monétaires</div>
+  <div class="gf-waterfall">
+    <div style="--gf-low:0%;--gf-high:75%;--gf-end:75%;--gf-fill:var(--color-nav-idle)">
+      <span>Net</span><b>60</b>
+    </div>
+    <div style="--gf-low:75%;--gf-high:100%;--gf-end:100%;--gf-fill:var(--color-amber)">
+      <span>Amort.</span><b>+20</b>
+    </div>
+    <div style="--gf-low:62.5%;--gf-high:100%;--gf-end:62.5%;--gf-fill:var(--color-accent)">
+      <span>BFR</span><b>−30</b>
+    </div>
+    <div style="--gf-low:0%;--gf-high:62.5%;--gf-end:62.5%;--gf-fill:var(--color-nav-idle)">
+      <span>Explo.</span><b>50</b>
+    </div>
+    <div style="--gf-low:25%;--gf-high:62.5%;--gf-end:25%;--gf-fill:var(--color-accent)">
+      <span>Capex</span><b>−30</b>
+    </div>
+    <div style="--gf-low:0%;--gf-high:25%;--gf-end:25%;--gf-fill:var(--color-signal)">
+      <span>FCF</span><b>20</b>
+    </div>
+  </div>
+  <div class="gf-result">60 + 20 − 30 = 50 &nbsp; · &nbsp; 50 − 30 = 20</div>
+  <figcaption>Les amortissements s’ajoutent au résultat net. La hausse du BFR absorbe 30, laissant 50 de trésorerie d’exploitation. Après 30 d’investissements payés, il reste 20. Calculs l0g. <a href="https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements">Méthode : SEC</a>.</figcaption>
 </figure>
 
 Avec **30 M u.m. de dépenses d’investissement payées**, le flux disponible retenu ici vaut **20** : 50 − 30. La cascade conserve les signes économiques des mouvements. Les amortissements réintégrés ne créent aucune richesse supplémentaire ; les clients et les stocks mobilisent des ressources, tandis que les fournisseurs en financent temporairement une partie.

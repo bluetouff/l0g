@@ -36,43 +36,36 @@ Dans notre activité, une rémunération horaire totale de **20 u.m.** représen
 
 Le calcul exact de sa variation est **1,05 / 1,10 − 1 = −4,55 %**, après arrondi. Soustraire 10 % à 5 % donnerait une approximation de −5 %. La figure montre successivement l’effet de la rémunération, à productivité inchangée, puis celui de la production par heure, à rémunération horaire fixée.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 365" role="img" aria-labelledby="premium-productivity-fr-title premium-productivity-fr-desc" style="display:block;width:100%;max-width:600px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-productivity-fr-title">Rémunération et productivité</title>
-<desc id="premium-productivity-fr-desc">Exemple hypothétique, périodes de même durée. Courbe grise : rémunération horaire d’indice 100 ; verte : 105. CSU = rémunération horaire / productivité × 100. Le trajet A→B→C sépare les deux effets ; axes en indices, agrandis autour de 100. Calculs l0g.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">Rémunération et productivité</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">Le coût par unité dépend du rapport des deux</text>
-<line x1="60" y1="270" x2="420" y2="270" stroke="var(--color-line)" stroke-width="1"/>
-<text x="49" y="275" fill="var(--color-muted)" font-size="14" text-anchor="end">80</text>
-<line x1="60" y1="226.25" x2="420" y2="226.25" stroke="var(--color-line)" stroke-width="1"/>
-<text x="49" y="231.25" fill="var(--color-muted)" font-size="14" text-anchor="end">90</text>
-<line x1="60" y1="182.5" x2="420" y2="182.5" stroke="var(--color-line)" stroke-width="1"/>
-<text x="49" y="187.5" fill="var(--color-muted)" font-size="14" text-anchor="end">100</text>
-<line x1="60" y1="138.75" x2="420" y2="138.75" stroke="var(--color-line)" stroke-width="1"/>
-<text x="49" y="143.75" fill="var(--color-muted)" font-size="14" text-anchor="end">110</text>
-<line x1="60" y1="95" x2="420" y2="95" stroke="var(--color-line)" stroke-width="1"/>
-<text x="49" y="100" fill="var(--color-muted)" font-size="14" text-anchor="end">120</text>
-<text x="60" y="291" fill="var(--color-muted)" font-size="14" text-anchor="middle">90</text>
-<text x="180" y="291" fill="var(--color-muted)" font-size="14" text-anchor="middle">100</text>
-<text x="300" y="291" fill="var(--color-muted)" font-size="14" text-anchor="middle">110</text>
-<text x="420" y="291" fill="var(--color-muted)" font-size="14" text-anchor="middle">120</text>
-<line x1="60" y1="90" x2="60" y2="270" stroke="var(--color-muted)" stroke-width="1"/>
-<line x1="60" y1="270" x2="420" y2="270" stroke="var(--color-muted)" stroke-width="1"/>
-<path d="M 60 133.889 L 66 136.575 L 72 139.231 L 78 141.858 L 84 144.457 L 90 147.027 L 96 149.57 L 102 152.086 L 108 154.574 L 114 157.037 L 120 159.474 L 126 161.885 L 132 164.271 L 138 166.632 L 144 168.969 L 150 171.282 L 156 173.571 L 162 175.838 L 168 178.081 L 174 180.302 L 180 182.5 L 186 184.677 L 192 186.832 L 198 188.966 L 204 191.078 L 210 193.171 L 216 195.243 L 222 197.295 L 228 199.327 L 234 201.34 L 240 203.333 L 246 205.308 L 252 207.264 L 258 209.202 L 264 211.121 L 270 213.023 L 276 214.907 L 282 216.774 L 288 218.624 L 294 220.457 L 300 222.273 L 306 224.072 L 312 225.856 L 318 227.623 L 324 229.375 L 330 231.111 L 336 232.832 L 342 234.537 L 348 236.228 L 354 237.904 L 360 239.565 L 366 241.212 L 372 242.845 L 378 244.464 L 384 246.068 L 390 247.66 L 396 249.237 L 402 250.802 L 408 252.353 L 414 253.891 L 420 255.417" fill="none" stroke="var(--color-muted)" stroke-width="2.5"/>
-<path d="M 60 109.583 L 66 112.403 L 72 115.192 L 78 117.951 L 84 120.679 L 90 123.378 L 96 126.048 L 102 128.69 L 108 131.303 L 114 133.889 L 120 136.447 L 126 138.979 L 132 141.484 L 138 143.964 L 144 146.418 L 150 148.846 L 156 151.25 L 162 153.629 L 168 155.985 L 174 158.317 L 180 160.625 L 186 162.91 L 192 165.173 L 198 167.414 L 204 169.632 L 210 171.829 L 216 174.005 L 222 176.159 L 228 178.293 L 234 180.407 L 240 182.5 L 246 184.573 L 252 186.627 L 258 188.662 L 264 190.678 L 270 192.674 L 276 194.653 L 282 196.613 L 288 198.555 L 294 200.479 L 300 202.386 L 306 204.276 L 312 206.149 L 318 208.004 L 324 209.844 L 330 211.667 L 336 213.473 L 342 215.264 L 348 217.039 L 354 218.799 L 360 220.543 L 366 222.273 L 372 223.987 L 378 225.687 L 384 227.372 L 390 229.043 L 396 230.699 L 402 232.342 L 408 233.971 L 414 235.586 L 420 237.188" fill="none" stroke="var(--color-signal)" stroke-width="2.5"/>
-<line x1="180" y1="182.5" x2="180" y2="160.625" stroke="var(--color-accent)" stroke-width="2"/><polygon points="180,160.625 176,167.625 184,167.625" fill="var(--color-accent)"/>
-<line x1="180" y1="160.625" x2="300" y2="202.386" stroke="var(--color-signal)" stroke-width="2"/><polygon points="300,202.386 294.704,196.308 292.074,203.863" fill="var(--color-signal)"/>
-<circle cx="180" cy="182.5" r="4" fill="var(--color-muted)"/>
-<text x="168" y="202.5" fill="var(--color-muted)" font-size="15" text-anchor="end" font-weight="700">A · 100</text>
-<circle cx="180" cy="160.625" r="4" fill="var(--color-accent)"/>
-<text x="180" y="145.625" fill="var(--color-accent)" font-size="15" text-anchor="start" font-weight="700">B · 105</text>
-<circle cx="300" cy="202.386" r="4" fill="var(--color-signal)"/>
-<text x="315" y="184.386" fill="var(--color-signal)" font-size="15" text-anchor="start" font-weight="700">C · 95,45</text>
-<text x="24" y="79" fill="var(--color-paper)" font-size="15" text-anchor="start">CSU · base 100</text>
-<text x="240" y="316" fill="var(--color-paper)" font-size="16" text-anchor="middle">Productivité · base 100</text>
-<text x="24" y="344" fill="var(--color-muted)" font-size="14" text-anchor="start">A→B : rémun. +5 %   B→C : productivité +10 %</text>
-</svg>
-<figcaption>Exemple hypothétique, périodes de même durée. Courbe grise : rémunération horaire d’indice 100 ; verte : 105. CSU = rémunération horaire / productivité × 100. Le trajet A→B→C sépare les deux effets ; axes en indices, agrandis autour de 100. Calculs l0g. <a href="https://www.bls.gov/opub/hom/opt/calculation.htm">Formule : BLS</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Rémunération horaire et productivité</div>
+  <div class="gf-unit">Exemple fictif · indices base 100 · périodes de même durée</div>
+  <div class="gf-series">
+    <span style="--gf-series-color:var(--color-muted)">Rémunération 100</span>
+    <span>Rémunération 105</span>
+  </div>
+  <div class="gf-axis">Coût salarial unitaire · base 100</div>
+  <div class="gf-curve">
+    <div class="gf-ticks" aria-hidden="true"><span>120</span><span>110</span><span>100</span><span>90</span><span>80</span></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="60 95 360 175" role="img" aria-label="Le coût unitaire passe de 100 à 105, puis à 95,45 quand la productivité atteint 110." style="width:100%;height:auto;display:block">
+      <line x1="60" x2="420" y1="95" y2="95" stroke="var(--color-line-strong)" stroke-width="1"/>
+      <line x1="60" x2="420" y1="138.75" y2="138.75" stroke="var(--color-line-strong)" stroke-width="1"/>
+      <line x1="60" x2="420" y1="182.5" y2="182.5" stroke="var(--color-line-strong)" stroke-width="1"/>
+      <line x1="60" x2="420" y1="226.25" y2="226.25" stroke="var(--color-line-strong)" stroke-width="1"/>
+      <line x1="60" x2="420" y1="270" y2="270" stroke="var(--color-line-strong)" stroke-width="1"/>
+      <path d="M 60 133.889 L 66 136.575 L 72 139.231 L 78 141.858 L 84 144.457 L 90 147.027 L 96 149.57 L 102 152.086 L 108 154.574 L 114 157.037 L 120 159.474 L 126 161.885 L 132 164.271 L 138 166.632 L 144 168.969 L 150 171.282 L 156 173.571 L 162 175.838 L 168 178.081 L 174 180.302 L 180 182.5 L 186 184.677 L 192 186.832 L 198 188.966 L 204 191.078 L 210 193.171 L 216 195.243 L 222 197.295 L 228 199.327 L 234 201.34 L 240 203.333 L 246 205.308 L 252 207.264 L 258 209.202 L 264 211.121 L 270 213.023 L 276 214.907 L 282 216.774 L 288 218.624 L 294 220.457 L 300 222.273 L 306 224.072 L 312 225.856 L 318 227.623 L 324 229.375 L 330 231.111 L 336 232.832 L 342 234.537 L 348 236.228 L 354 237.904 L 360 239.565 L 366 241.212 L 372 242.845 L 378 244.464 L 384 246.068 L 390 247.66 L 396 249.237 L 402 250.802 L 408 252.353 L 414 253.891 L 420 255.417" fill="none" stroke="var(--color-muted)" stroke-width="2.5"/>
+      <path d="M 60 109.583 L 66 112.403 L 72 115.192 L 78 117.951 L 84 120.679 L 90 123.378 L 96 126.048 L 102 128.69 L 108 131.303 L 114 133.889 L 120 136.447 L 126 138.979 L 132 141.484 L 138 143.964 L 144 146.418 L 150 148.846 L 156 151.25 L 162 153.629 L 168 155.985 L 174 158.317 L 180 160.625 L 186 162.91 L 192 165.173 L 198 167.414 L 204 169.632 L 210 171.829 L 216 174.005 L 222 176.159 L 228 178.293 L 234 180.407 L 240 182.5 L 246 184.573 L 252 186.627 L 258 188.662 L 264 190.678 L 270 192.674 L 276 194.653 L 282 196.613 L 288 198.555 L 294 200.479 L 300 202.386 L 306 204.276 L 312 206.149 L 318 208.004 L 324 209.844 L 330 211.667 L 336 213.473 L 342 215.264 L 348 217.039 L 354 218.799 L 360 220.543 L 366 222.273 L 372 223.987 L 378 225.687 L 384 227.372 L 390 229.043 L 396 230.699 L 402 232.342 L 408 233.971 L 414 235.586 L 420 237.188" fill="none" stroke="var(--color-signal)" stroke-width="2.5"/>
+      <line x1="180" y1="182.5" x2="180" y2="160.625" stroke="var(--color-accent)" stroke-width="2"/>
+      <polygon points="180,160.625 176,167.625 184,167.625" fill="var(--color-accent)"/>
+      <line x1="180" y1="160.625" x2="300" y2="202.386" stroke="var(--color-signal)" stroke-width="2"/>
+      <polygon points="300,202.386 294.704,196.308 292.074,203.863" fill="var(--color-signal)"/>
+      <circle cx="180" cy="182.5" r="4" fill="var(--color-muted)"/>
+      <circle cx="180" cy="160.625" r="4" fill="var(--color-accent)"/>
+      <circle cx="300" cy="202.386" r="4" fill="var(--color-signal)"/>
+    </svg>
+    <div class="gf-ticks" aria-hidden="true"><span>90</span><span>100</span><span>110</span><span>120</span></div>
+  </div>
+  <div class="gf-end">Productivité · base 100</div>
+  <figcaption>À productivité constante, la hausse de 5 % de la rémunération porte le coût unitaire de 100 à 105. Avec 10 % de productivité en plus, il revient à 105 ÷ 110 × 100 = 95,45. Calculs l0g. <a href="https://www.bls.gov/opub/hom/opt/calculation.htm">Formule : BLS</a>.</figcaption>
 </figure>
 
 Ce résultat laisse ouvertes plusieurs décisions : préserver les marges, réduire certains prix, augmenter d’autres dépenses ou investir. Le CSU isole le coût du travail par unité ; énergie, matières premières, financement, concurrence et politique de marge interviennent également dans la formation des prix. Pour relier cette mesure à l’inflation observée, confrontez-la aux [prix à la consommation](/guides/lire-le-cpi-inflation-us/) et au [PCE](/guides/lire-le-pce-inflation-fed/) en respectant leurs périmètres.

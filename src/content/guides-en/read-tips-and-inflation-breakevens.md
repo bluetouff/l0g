@@ -38,49 +38,46 @@ The inflation risk premium reflects the nominal bond’s exposure to future econ
 
 Start with hypothetical expected inflation of **2.0%**, a **0.3 percentage-point** risk premium and a **0.4 percentage-point** liquidity premium. Breakeven is **1.9%**. It reaches **2.2%** if expected inflation rises to 2.3% with unchanged premia. It also reaches **2.2%** if expectations stay at 2.0% while the liquidity premium falls to 0.1 percentage point. The observed increase is identical, despite different mechanisms.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 416" role="img" aria-labelledby="premium-tips-en-title premium-tips-en-desc" style="display:block;width:100%;max-width:560px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-tips-en-title">One breakeven, two mechanisms</title>
-<desc id="premium-tips-en-desc">Two hypothetical scenarios at the same horizon raise breakeven from 1.9% to 2.2%. A raises expected inflation; B lowers the liquidity premium. Expectations and breakevens are in %, premium contributions in percentage points. Identical vertical scales; l0g calculations, not market estimates.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">One breakeven, two mechanisms</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">Teaching examples · % and percentage points</text>
-<text x="24" y="90" fill="var(--color-bright)" font-size="18" text-anchor="start" font-weight="600">A · higher expected inflation</text>
-<line x1="24" y1="185" x2="456" y2="185" stroke="var(--color-line)" stroke-width="1"/>
-<rect x="36" y="132.1" width="65" height="52.9" rx="2" fill="var(--color-signal)"/>
-<text x="68.5" y="122.1" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">2.3</text>
-<text x="68.5" y="207" fill="var(--color-paper)" font-size="15" text-anchor="middle">Expected</text>
-<line x1="101" y1="132.1" x2="141" y2="132.1" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="141" y="125.2" width="65" height="6.9" rx="2" fill="var(--color-amber)"/>
-<text x="173.5" y="115.2" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">+0.3</text>
-<text x="173.5" y="207" fill="var(--color-paper)" font-size="15" text-anchor="middle">Risk</text>
-<line x1="206" y1="125.2" x2="246" y2="125.2" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="246" y="125.2" width="65" height="9.2" rx="2" fill="var(--color-accent)"/>
-<text x="278.5" y="115.2" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">−0.4</text>
-<text x="278.5" y="207" fill="var(--color-paper)" font-size="15" text-anchor="middle">Liquidity</text>
-<line x1="311" y1="134.4" x2="351" y2="134.4" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="351" y="134.4" width="65" height="50.6" rx="2" fill="var(--color-paper)"/>
-<text x="383.5" y="124.4" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">2.2</text>
-<text x="383.5" y="207" fill="var(--color-paper)" font-size="15" text-anchor="middle">Breakeven</text>
-<text x="24" y="246" fill="var(--color-bright)" font-size="18" text-anchor="start" font-weight="600">B · improved liquidity</text>
-<line x1="24" y1="341" x2="456" y2="341" stroke="var(--color-line)" stroke-width="1"/>
-<rect x="36" y="295" width="65" height="46" rx="2" fill="var(--color-signal)"/>
-<text x="68.5" y="285" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">2.0</text>
-<text x="68.5" y="363" fill="var(--color-paper)" font-size="15" text-anchor="middle">Expected</text>
-<line x1="101" y1="295" x2="141" y2="295" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="141" y="288.1" width="65" height="6.9" rx="2" fill="var(--color-amber)"/>
-<text x="173.5" y="278.1" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">+0.3</text>
-<text x="173.5" y="363" fill="var(--color-paper)" font-size="15" text-anchor="middle">Risk</text>
-<line x1="206" y1="288.1" x2="246" y2="288.1" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="246" y="288.1" width="65" height="2.3" rx="2" fill="var(--color-accent)"/>
-<text x="278.5" y="278.1" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">−0.1</text>
-<text x="278.5" y="363" fill="var(--color-paper)" font-size="15" text-anchor="middle">Liquidity</text>
-<line x1="311" y1="290.4" x2="351" y2="290.4" stroke="var(--color-muted)" stroke-width="1" stroke-dasharray="4 5"/>
-<rect x="351" y="290.4" width="65" height="50.6" rx="2" fill="var(--color-paper)"/>
-<text x="383.5" y="280.4" fill="var(--color-bright)" font-size="17" text-anchor="middle" font-weight="700">2.2</text>
-<text x="383.5" y="363" fill="var(--color-paper)" font-size="15" text-anchor="middle">Breakeven</text>
-<text x="24" y="393" fill="var(--color-muted)" font-size="14" text-anchor="start">Common starting point: 2.0 + 0.3 − 0.4 = 1.9%</text>
-</svg>
-<figcaption>Two hypothetical scenarios at the same horizon raise breakeven from 1.9% to 2.2%. A raises expected inflation; B lowers the liquidity premium. Expectations and breakevens are in %, premium contributions in percentage points. Identical vertical scales; l0g calculations, not market estimates. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/tips-from-tips-update-and-discussions-20190521.html">Decomposition: Federal Reserve</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Two paths to a 2.2% breakeven</div>
+  <div class="gf-unit">Starting point · 2.0 + 0.3 − 0.4 = 1.9%</div>
+  <div class="gf-scenarios">
+    <div>
+      <div class="gf-em">A · Expected inflation rises</div>
+      <div class="gf-waterfall">
+        <div style="--gf-low:0%;--gf-high:88.4615%;--gf-end:88.4615%;--gf-fill:var(--color-signal)">
+          <span>Expected</span><b>2.3</b>
+        </div>
+        <div style="--gf-low:88.4615%;--gf-high:100%;--gf-end:100%;--gf-fill:var(--color-amber)">
+          <span>Risk</span><b>+0.3</b>
+        </div>
+        <div style="--gf-low:84.6154%;--gf-high:100%;--gf-end:84.6154%;--gf-fill:var(--color-accent)">
+          <span>Liquidity</span><b>−0.4</b>
+        </div>
+        <div style="--gf-low:0%;--gf-high:84.6154%;--gf-end:84.6154%;--gf-fill:var(--color-nav-idle)">
+          <span>Breakeven</span><b>2.2</b>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="gf-em">B · The liquidity premium falls</div>
+      <div class="gf-waterfall">
+        <div style="--gf-low:0%;--gf-high:76.9231%;--gf-end:76.9231%;--gf-fill:var(--color-signal)">
+          <span>Expected</span><b>2.0</b>
+        </div>
+        <div style="--gf-low:76.9231%;--gf-high:88.4615%;--gf-end:88.4615%;--gf-fill:var(--color-amber)">
+          <span>Risk</span><b>+0.3</b>
+        </div>
+        <div style="--gf-low:84.6154%;--gf-high:88.4615%;--gf-end:84.6154%;--gf-fill:var(--color-accent)">
+          <span>Liquidity</span><b>−0.1</b>
+        </div>
+        <div style="--gf-low:0%;--gf-high:84.6154%;--gf-end:84.6154%;--gf-fill:var(--color-nav-idle)">
+          <span>Breakeven</span><b>2.2</b>
+        </div>
+      </div>
+    </div>
+  </div>
+  <figcaption>Hypothetical scenarios with the same horizon and scale. Expected inflation and breakeven in percent, risk and liquidity contributions in percentage points. l0g calculations. <a href="https://www.federalreserve.gov/econres/notes/feds-notes/tips-from-tips-update-and-discussions-20190521.html">Decomposition: Federal Reserve</a>.</figcaption>
 </figure>
 
 These component values illustrate signs and arithmetic; they are not empirical estimates. A market diagnosis needs evidence that could distinguish the scenarios: surveys, spreads between instruments, trading conditions and model estimates. The model, sample and assumptions should remain explicit in the resulting interpretation.

@@ -28,30 +28,23 @@ Assume an eligible basket can be bought for **100,000 CU** and exchanged for **1
 
 The AP buys and delivers the basket, receives the shares and sells them for 101,000 CU. With **400 CU of assumed total costs**, the operation earns **600 CU**: 101,000 − 100,000 − 400. Costs here combine execution, financing, hedging and creation charges. The calculation assumes executable prices, sufficient size and successful settlement. In practice, an intermediary may sell the ETF short first and deliver newly created shares to close the position.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 365" role="img" aria-labelledby="premium-etf-en-title premium-etf-en-desc" style="display:block;width:100%;max-width:600px;height:auto;margin-inline:auto;font-family:var(--font-read);background:var(--color-surface);border:1px solid var(--color-line);border-radius:12px">
-<title id="premium-etf-en-title">Create shares against a basket</title>
-<desc id="premium-etf-en-desc">Hypothetical creation and sale of 1,000 shares. Arrows show deliveries, not volumes to scale. Basket 100,000, sale 101,000 and costs 400 CU. l0g calculations; simplified sequence with unchanged prices.</desc>
-<text x="24" y="32" fill="var(--color-bright)" font-size="22" text-anchor="start" font-weight="700">Create shares against a basket</text>
-<text x="24" y="56" fill="var(--color-muted)" font-size="14" text-anchor="start">Teaching example · currency units</text>
-<text x="70" y="96" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">Fund</text>
-<line x1="70" y1="108" x2="70" y2="300" stroke="var(--color-line)" stroke-width="1" stroke-dasharray="4 5"/>
-<text x="240" y="96" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">AP</text>
-<line x1="240" y1="108" x2="240" y2="300" stroke="var(--color-line)" stroke-width="1" stroke-dasharray="4 5"/>
-<text x="410" y="96" fill="var(--color-bright)" font-size="18" text-anchor="middle" font-weight="700">Exchange</text>
-<line x1="410" y1="108" x2="410" y2="300" stroke="var(--color-line)" stroke-width="1" stroke-dasharray="4 5"/>
-<line x1="240" y1="145" x2="70" y2="145" stroke="var(--color-amber)" stroke-width="2"/><polygon points="70,145 77,149 77,141" fill="var(--color-amber)"/>
-<text x="155" y="135" fill="var(--color-paper)" font-size="15" text-anchor="middle">Basket: 100,000</text>
-<line x1="70" y1="192" x2="240" y2="192" stroke="var(--color-signal)" stroke-width="2"/><polygon points="240,192 233,188 233,196" fill="var(--color-signal)"/>
-<text x="155" y="182" fill="var(--color-paper)" font-size="15" text-anchor="middle">1,000 shares</text>
-<line x1="240" y1="240" x2="410" y2="240" stroke="var(--color-signal)" stroke-width="2"/><polygon points="410,240 403,236 403,244" fill="var(--color-signal)"/>
-<text x="325" y="230" fill="var(--color-paper)" font-size="15" text-anchor="middle">1,000 shares</text>
-<line x1="410" y1="287" x2="240" y2="287" stroke="var(--color-amber)" stroke-width="2"/><polygon points="240,287 247,291 247,283" fill="var(--color-amber)"/>
-<text x="325" y="277" fill="var(--color-paper)" font-size="15" text-anchor="middle">101,000 CU</text>
-<line x1="24" y1="315" x2="456" y2="315" stroke="var(--color-line)" stroke-width="1"/>
-<text x="24" y="341" fill="var(--color-bright)" font-size="17" text-anchor="start" font-weight="600">Gap 1,000 − costs 400 = gain 600</text>
-</svg>
-<figcaption>Hypothetical creation and sale of 1,000 shares. Arrows show deliveries, not volumes to scale. Basket 100,000, sale 101,000 and costs 400 CU. l0g calculations; simplified sequence with unchanged prices. <a href="https://www.sec.gov/investment/exchange-traded-funds-small-entity-compliance-guide">Mechanism: SEC</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Creating and selling ETF shares</div>
+  <div class="gf-unit">Hypothetical example · AP = authorised participant · currency units</div>
+  <div class="gf-transfer" role="img" aria-label="The authorised participant delivers a basket worth 100,000 currency units to the fund.">
+    <span>AP</span><span class="gf-wire">Basket worth 100,000</span><span>Fund</span>
+  </div>
+  <div class="gf-transfer" role="img" aria-label="The fund issues 1,000 shares to the authorised participant.">
+    <span>Fund</span><span class="gf-wire">1,000 shares</span><span>AP</span>
+  </div>
+  <div class="gf-transfer" role="img" aria-label="The authorised participant sells the 1,000 shares on the exchange.">
+    <span>AP</span><span class="gf-wire">1,000 shares</span><span>Exchange</span>
+  </div>
+  <div class="gf-transfer" role="img" aria-label="The authorised participant receives 101,000 currency units.">
+    <span>Exchange</span><span class="gf-wire">101,000</span><span>AP</span>
+  </div>
+  <div class="gf-result">Spread 1,000 − costs 400 = profit 600</div>
+  <figcaption>Arrows trace deliveries and settlement at unchanged prices. Arrow lengths carry no volume information. l0g calculations. <a href="https://www.sec.gov/investment/exchange-traded-funds-small-entity-compliance-guide">Mechanism: SEC</a>.</figcaption>
 </figure>
 
 Selling the ETF adds share supply, while buying the basket adds demand for its underlying securities. Those trades tend to narrow the gap. If the premium falls to 0.2%, proceeds become 100,200 CU and the same operation loses 200 CU after costs. The relevant incentive is the spread **after frictions**. [Todorov’s BIS analysis](https://www.bis.org/publications/anatomy-bond-etf-arbitrage) examines this mechanism and the constraints faced by intermediaries.

@@ -36,23 +36,18 @@ Seasonally adjusted history can also be revised when seasonal factors are recalc
 
 Headline CPI includes all items. Core CPI excludes food and energy, whose movements can obscure developments elsewhere. Core still includes shelter. It is an analytical subset, not a description of all the expenses households must pay. These definitions are set out in the [BLS CPI FAQ](https://www.bls.gov/cpi/questions-and-answers.htm).
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 600 360" role="img" aria-label="Headline CPI contains food, energy and core CPI. Core contains shelter, other services and goods excluding food and energy. Boxes are not proportional to weights." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-sans-serif,system-ui,sans-serif">
-  <rect width="600" height="360" rx="16" fill="var(--color-ink, #0c0d10)"></rect>
-  <rect x="22" y="22" width="556" height="296" rx="12" fill="none" stroke="var(--color-muted, #8b909b)" stroke-width="2"></rect>
-  <text x="44" y="56" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">Headline CPI · all items</text>
-  <rect x="44" y="78" width="245" height="56" rx="8" fill="var(--color-amber, #f5b13d)" fill-opacity="0.14"></rect>
-  <text x="166" y="114" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="23">Food</text>
-  <rect x="307" y="78" width="249" height="56" rx="8" fill="var(--color-amber, #f5b13d)" fill-opacity="0.14"></rect>
-  <text x="431" y="114" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="23">Energy</text>
-  <rect x="44" y="152" width="512" height="144" rx="8" fill="var(--color-signal, #5eead4)" fill-opacity="0.07" stroke="var(--color-signal, #5eead4)" stroke-width="2"></rect>
-  <text x="64" y="185" fill="var(--color-bright, #f5f6f8)" font-size="24" font-weight="700">Core CPI</text>
-  <text x="64" y="217" fill="var(--color-bright, #f5f6f8)" font-size="20">Shelter + other services</text>
-  <text x="64" y="246" fill="var(--color-bright, #f5f6f8)" font-size="20">+ goods excluding food and energy</text>
-  <text x="64" y="279" fill="var(--color-muted, #8b909b)" font-size="17">Shelter remains inside core.</text>
-  <text x="24" y="343" fill="var(--color-muted, #8b909b)" font-size="17">BLS definitions · areas do not represent weights</text>
-</svg>
-<figcaption>This is a map of basket coverage, not a chart of expenditure shares. Core excludes food and energy; it retains shelter. Source: <a href="https://www.bls.gov/cpi/questions-and-answers.htm">BLS CPI definitions</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Shelter stays in core CPI</div>
+  <div class="gf-unit">United States · BLS index coverage</div>
+  <div class="gf-basket">
+    <div class="gf-em">Headline CPI · all items</div>
+    <div class="gf-excluded"><span>Food</span><span>Energy</span></div>
+    <div class="gf-core">
+      <div class="gf-em">Core CPI</div>
+      Shelter, other services and goods excluding food and energy
+    </div>
+  </div>
+  <figcaption>The BLS excludes food and energy from core CPI. The areas show coverage and carry no expenditure weights. <a href="https://www.bls.gov/cpi/questions-and-answers.htm">BLS CPI definitions</a>.</figcaption>
 </figure>
 
 “Supercore” needs a definition whenever it appears. Analysts can use different baskets under that label. A series excluding shelter does not automatically exclude every energy service, and a CPI-based services measure is not interchangeable with its PCE counterpart. Cite the actual series or calculation before comparing two claims about supercore.

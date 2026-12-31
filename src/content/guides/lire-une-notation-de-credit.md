@@ -25,31 +25,18 @@ Les définitions varient aussi selon l'agence. [Moody's précise](https://www.mo
 
 Sur les principales échelles de long terme, **BBB-** chez S&P et Fitch et **Baa3** chez Moody's sont les dernières notes de la catégorie [investissement](/glossaire/investment-grade/). Les crans suivants, **BB+** et **Ba1**, appartiennent à la catégorie spéculative. Le [tableau de correspondance du gouvernement britannique](https://www.gov.uk/hmrc-internal-manuals/international-manual/intm524040) permet de comparer les symboles.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" role="img" aria-label="Frontière entre catégorie investissement et spéculative : BBB- et Baa3 restent en catégorie investissement." style="width:100%;height:auto;font-family:ui-sans-serif,system-ui,sans-serif">
-  <rect width="600" height="380" rx="16" fill="var(--color-ink, #0c0d10)" />
-  <text x="26" y="41" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">La frontière de la notation</text>
-  <text x="26" y="73" fill="var(--color-muted, #8b909b)" font-size="18">Crans sélectionnés · échelles de long terme</text>
-  <text x="138" y="114" text-anchor="middle" fill="var(--color-muted, #8b909b)" font-size="19">S&amp;P / Fitch</text>
-  <text x="329" y="114" text-anchor="middle" fill="var(--color-muted, #8b909b)" font-size="19">Moody's</text>
-  <rect x="26" y="128" width="548" height="91" rx="8" fill="var(--color-signal, #5eead4)" fill-opacity="0.12" />
-  <text x="138" y="166" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">BBB</text>
-  <text x="329" y="166" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">Baa2</text>
-  <text x="138" y="202" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">BBB-</text>
-  <text x="329" y="202" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">Baa3</text>
-  <text x="438" y="166" fill="var(--color-bright, #f5f6f8)" font-size="18">Catégorie</text>
-  <text x="438" y="193" fill="var(--color-bright, #f5f6f8)" font-size="18">investissement</text>
-  <path d="M 40 233 H 560" stroke="var(--color-accent, #ff4d87)" stroke-width="2" stroke-dasharray="7 5" />
-  <rect x="26" y="247" width="548" height="76" rx="8" fill="var(--color-accent, #ff4d87)" fill-opacity="0.10" />
-  <text x="138" y="292" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">BB+</text>
-  <text x="329" y="292" text-anchor="middle" fill="var(--color-bright, #f5f6f8)" font-size="25" font-weight="700">Ba1</text>
-  <text x="438" y="286" fill="var(--color-bright, #f5f6f8)" font-size="18">Spéculative</text>
-  <text x="438" y="303" fill="var(--color-bright, #f5f6f8)" font-size="18" />
-  <text x="26" y="355" fill="var(--color-muted, #8b909b)" font-size="17">Sources : HMRC et définitions des agences.</text>
-</svg>
-
-<figcaption>Ces correspondances ne donnent pas une probabilité de défaut et ne créent pas une obligation universelle de vendre. Sources : <a href="https://www.gov.uk/hmrc-internal-manuals/international-manual/intm524040">tableau du HMRC</a> et <a href="https://www.moodys.com/web/en/us/solutions/ratings/understanding-ratings.html">définitions de Moody's</a>.</figcaption>
-
+<figure class="guide-figure">
+  <div class="gf-title">Le seuil de la catégorie spéculative</div>
+  <div class="gf-unit">Trois crans des échelles de long terme</div>
+  <table class="gf-ledger gf-rating">
+    <thead><tr><th scope="col">Catégorie</th><th scope="col">S&amp;P / Fitch</th><th scope="col">Moody’s</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Investissement</th><td>BBB</td><td>Baa2</td></tr>
+      <tr><th scope="row">Investissement</th><td>BBB-</td><td>Baa3</td></tr>
+      <tr><th scope="row">Spéculative</th><td>BB+</td><td>Ba1</td></tr>
+    </tbody>
+  </table>
+  <figcaption>Le trait marque le seuil entre BBB- et BB+ (Baa3 et Ba1 chez Moody’s). Ces symboles ne fixent ni probabilité de défaut ni obligation universelle de vendre. <a href="https://www.gov.uk/hmrc-internal-manuals/international-manual/intm524040">Tableau du HMRC</a> et <a href="https://www.moodys.com/web/en/us/solutions/ratings/understanding-ratings.html">définitions de Moody's</a>.</figcaption>
 </figure>
 
 Un émetteur qui franchit cette frontière à la baisse est souvent appelé « ange déchu ». Le déclassement peut affecter un mandat de gestion, l'éligibilité à un indice ou une clause contractuelle. Ses conséquences dépendent de la règle applicable et d'éventuels délais de transition. Il ne crée pas une obligation universelle de vendre pour tous les détenteurs.
