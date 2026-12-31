@@ -11,6 +11,7 @@ import { insurancePromiseEditions } from '../config/insurance-promise-publicatio
 import { cumcumEditions } from '../config/cumcum-publication.mjs';
 import { ordinaryMachinesEditions } from '../config/ordinary-machines-publication.mjs';
 import { shadowFleetEditions } from '../config/shadow-fleet-publication.mjs';
+import { cubaGrabEditions } from '../config/cuba-grab-publication.mjs';
 import { dependenceEditions } from '../config/dependence-publication.mjs';
 import { aiHeirsEditions } from '../config/ai-heirs-publication.mjs';
 import { trumpWarChestEditions } from '../config/trump-war-chest-publication.mjs';
@@ -38,9 +39,10 @@ const isEnglish = lang === 'en';
 const displayText = (text: string) => isEnglish ? text : keepFrenchPunctuation(text);
 const isAiHeirs = publication === 'ai-heirs';
 const isTrumpWarChest = publication === 'trump-war-chest';
+const isCuba = publication === 'cuba-grab';
 const isDependence = publication === 'dependence';
-const investigation = isAiHeirs || isTrumpWarChest || isDependence;
-const edition = (isDependence ? dependenceEditions : isAiHeirs ? aiHeirsEditions : trumpWarChestEditions)[lang];
+const investigation = isCuba || isAiHeirs || isTrumpWarChest || isDependence;
+const edition = (isCuba ? cubaGrabEditions : isDependence ? dependenceEditions : isAiHeirs ? aiHeirsEditions : trumpWarChestEditions)[lang];
 const dependence = dependenceEditions[lang];
 const isShadowFleet = publication === 'shadow-fleet';
 const shadowFleet = shadowFleetEditions[lang];
@@ -140,11 +142,11 @@ const copy = collected ? {
   discover: 'Explore the book', downloadLabel: 'EPUB 3', fileName: epubFile,
 } : investigation ? {
   coverLabel: `${isEnglish ? 'Explore' : 'Découvrir'} ${edition.title}`, coverAlt: edition.coverAlt,
-  meta: isDependence || isAiHeirs
+  meta: isCuba || isDependence || isAiHeirs
     ? (isEnglish ? '// complete investigation · December 2026' : '// enquête intégrale · décembre 2026')
     : isEnglish ? '// complete investigation · November 2026' : '// enquête intégrale · novembre 2026',
-  titleLead: isDependence ? dependence.titleLead : isAiHeirs ? (isEnglish ? 'The Heirs' : 'Les héritiers') : (isEnglish ? 'The Trump Clan’s' : 'Le trésor de guerre'),
-  titleAccent: isDependence ? dependence.titleAccent : isAiHeirs ? (isEnglish ? 'to AI' : 'de l’IA') : (isEnglish ? 'War Chest' : 'du clan Trump'),
+  titleLead: isCuba ? cubaGrabEditions[lang].titleLead : isDependence ? dependence.titleLead : isAiHeirs ? (isEnglish ? 'The Heirs' : 'Les héritiers') : (isEnglish ? 'The Trump Clan’s' : 'Le trésor de guerre'),
+  titleAccent: isCuba ? cubaGrabEditions[lang].titleAccent : isDependence ? dependence.titleAccent : isAiHeirs ? (isEnglish ? 'to AI' : 'de l’IA') : (isEnglish ? 'War Chest' : 'du clan Trump'),
   deck: edition.subtitle, description: edition.description,
   factsLabel: isEnglish ? 'Edition contents' : 'Contenu de l’édition',
   facts: [

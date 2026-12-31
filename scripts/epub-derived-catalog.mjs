@@ -19,6 +19,7 @@ import { ordinaryMachinesEditions } from '../src/config/ordinary-machines-public
 import { nvidiaEditions } from '../src/config/nvidia-publication.mjs';
 import { englishCollectedEditions } from '../src/config/english-collected-editions.mjs';
 import { nvidiaVolumeTwoEditions } from '../src/config/nvidia-volume-two-publication.mjs';
+import { cubaGrabEditions } from '../src/config/cuba-grab-publication.mjs';
 import { dependenceEditions } from '../src/config/dependence-publication.mjs';
 import { shadowFleetEditions } from '../src/config/shadow-fleet-publication.mjs';
 import { aiHeirsEditions } from '../src/config/ai-heirs-publication.mjs';
@@ -207,6 +208,7 @@ export function epubDerivedTasks(root) {
   });
   modern('trump-war-chest','scripts/generate-trump-war-chest-epub.mjs',trumpWarChestEditions,{coverInput:true});
   modern('dependence','scripts/generate-dependence-epub.mjs',dependenceEditions,{coverInput:true,panoramaInput:true});
+  modern('cuba-grab','scripts/generate-cuba-grab-epub.mjs',cubaGrabEditions,{coverInput:true,panoramaInput:true});
   const owners = new Set();
   for (const group of groups) for (const output of group.outputs) {
     if (owners.has(output)) throw new Error(`EPUB output has multiple owners: ${output}`);

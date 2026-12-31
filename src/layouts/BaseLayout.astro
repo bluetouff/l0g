@@ -24,6 +24,7 @@ import jetBrainsMonoLatinUrl from '@fontsource-variable/jetbrains-mono/files/jet
 type AlternateLink = { hreflang: string; href: string };
 
 interface Props {
+  inlinePublicationProgress?: boolean;
   title?: string;
   description?: string;
   seoTitle?: string;
@@ -217,7 +218,7 @@ const siteJsonLd = {
       {sidebar ? (
         <div data-reading-layout class="pt-4 pb-8 sm:pt-8 lg:grid lg:grid-cols-[minmax(0,1fr)_290px] lg:gap-12">
           <main id={lang === 'en' ? 'main-content' : undefined} tabindex={lang === 'en' ? -1 : undefined} class="min-w-0">
-            {/^\/(?:en\/)?publications\/[a-z0-9-]+\/$/.test(path) && <PublicationProgress lang={lang} />}
+            {!Astro.props.inlinePublicationProgress && /^\/(?:en\/)?publications\/[a-z0-9-]+\/$/.test(path) && <PublicationProgress lang={lang} />}
             <slot />
           </main>
           <aside data-site-aside class="hidden lg:block" aria-label={hasContextSidebar ? 'Navigation contextuelle' : 'À découvrir'}>
@@ -228,7 +229,7 @@ const siteJsonLd = {
         </div>
       ) : (
         <main id={lang === 'en' ? 'main-content' : undefined} tabindex={lang === 'en' ? -1 : undefined} class="min-w-0 pt-4 pb-8 sm:pt-8">
-          {/^\/(?:en\/)?publications\/[a-z0-9-]+\/$/.test(path) && <PublicationProgress lang={lang} />}
+          {!Astro.props.inlinePublicationProgress && /^\/(?:en\/)?publications\/[a-z0-9-]+\/$/.test(path) && <PublicationProgress lang={lang} />}
           <slot />
         </main>
       )}

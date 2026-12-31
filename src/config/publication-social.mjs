@@ -1,5 +1,7 @@
 // Dedicated landscape cards. Portrait covers remain the book and catalogue artwork.
 const entries = [
+  ['cuba-grab', 'fr', 'braquer-cuba', ['Braquer', 'Cuba'], ['De la mine de Moa', 'aux tribunaux de Floride'], 'Un train de canne à sucre longe la côte cubaine sur fond de papier timbré'],
+  ['cuba-grab', 'en', 'the-cuba-grab', ['The Cuba', 'Grab'], ['From the Moa mine', 'to the courts of Florida'], 'A cane train on the coast of Cuba and a document bearing a seal'],
   ['dependence', 'fr', 'le-prix-de-nos-dependances', ['Le prix de nos', 'dépendances'], ['Six enquêtes sur les infrastructures du quotidien'], 'Une rue, sa galerie technique et un poste électrique'],
   ['dependence', 'en', 'the-price-of-dependence', ['The Price of', 'Dependence'], ['Six investigations into the infrastructure of everyday life'], 'A street, a utility passage and an electricity substation'],
   ['ai-heirs', 'fr', 'les-heritiers-de-l-ia', ['Les héritiers', 'de l’IA'], ['Qui profiterait de la chute d’OpenAI ou d’Anthropic ?'], 'Deux silhouettes se passent une clé dans un centre de données'],

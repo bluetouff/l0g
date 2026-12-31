@@ -13,6 +13,8 @@ const failures = [];
 const metadataOverFormerCutoffs = [];
 const pages = new Map();
 const publicationCovers = new Map([
+  ['publications/braquer-cuba/index.html', 'braquer-cuba'],
+  ['en/publications/the-cuba-grab/index.html', 'the-cuba-grab'],
   ['publications/le-prix-de-nos-dependances/index.html', 'le-prix-de-nos-dependances'],
   ['en/publications/the-price-of-dependence/index.html', 'the-price-of-dependence'],
   ['en/auditing-the-unseen/index.html', 'auditing-the-unseen'],
