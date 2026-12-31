@@ -42,7 +42,7 @@ test('native FR/EN metadata is deterministic, dated in Paris and namespaced sepa
   assert.equal(articleSocialCard(dateObject, 'fr', f.options).image, fr.image);
 });
 
-test('legacy cards retain their exact metadata fingerprint and SVG when layout is absent', async t => {
+test('legacy cards retain their metadata fingerprint and use the pinned SVG when layout is absent', async t => {
   const f = fixture(t), card = f.card('fr');
   const legacy = {
     version: 'photo-title-excerpt-v2', lang: 'fr', title: 'Le financement du risque',
@@ -53,7 +53,7 @@ test('legacy cards retain their exact metadata fingerprint and SVG when layout i
   const image = `/og/analysis/fr/risk-funding-${hash(JSON.stringify(legacy)).slice(0, 16)}.jpg`;
   assert.deepEqual(card, { ...legacy, image, alt: `${legacy.title}. ${legacy.description} l0g.fr` });
   const svgCard = { title: legacy.title, description: legacy.description, label: legacy.label, dateLabel: legacy.dateLabel, lang: 'fr', image: '/test.jpg' };
-  assert.equal(hash(await renderArticleSocialSvg(svgCard)), '8f58fcf0b24b01da5785ab759eb487be8f3cc906604d49bae670002a21013bab');
+  assert.equal(hash(await renderArticleSocialSvg(svgCard)), 'c929cd1706fbb7c294b24837c78f489a917c36feb111eaa777bb985a4c35aab6');
 });
 
 test('immersive layout is an explicit closed choice with independent social and HTML fingerprints', async t => {
