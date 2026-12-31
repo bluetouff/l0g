@@ -99,7 +99,7 @@ const cards = comparison?.terms.map((id, i) => ({ ...glossaryTerm(id, lang), pho
   .exercise ol { padding:0 1.65rem; display:grid; grid-template-rows:repeat(3,1fr); }
   .exercise li+li { border-top:1px solid var(--color-line); }
   .exercise a { height:100%; min-height:4rem; padding:.75rem 0; font-weight:540; }
-  .exercise a span { font:500 .78rem var(--font-mono); color:var(--color-signal); border:1px solid var(--color-line); padding:.55rem; border-radius:50%; }
+  .exercise a span { flex:none; white-space:nowrap; font:500 .78rem var(--font-mono); color:var(--color-signal); border:1px solid var(--color-line); padding:.55rem; border-radius:50%; }
   .exercise a :global(svg) { margin-left:auto; color:var(--color-signal); }
   .case,.paired a { position:relative; isolation:isolate; color:white; background:#0b141a; padding:1.7rem; }
   .case { display:flex; flex-direction:column; justify-content:end; min-height:13rem; }
