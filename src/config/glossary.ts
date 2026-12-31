@@ -945,7 +945,7 @@ const rawGlossarySections: GlossarySourceSection[] = [
       { sigle: 'U3O8', nom: 'Octoxyde de triuranium (yellowcake)', def: "Forme concentrée de l'uranium issue de la mine, le « yellowcake », unité de référence du marché. Le prix de l'uranium se cote en dollars par livre d'U3O8, au comptant et surtout à long terme (contrats des exploitants de réacteurs).", guide: '/guides/lire-le-marche-de-l-uranium/' },
       { sigle: 'UF6', nom: 'Hexafluorure d\'uranium', def: "Composé obtenu en convertissant l'oxyde d'uranium, gazeux une fois chauffé, seule forme exploitable par les usines d'enrichissement. La conversion est une étape distincte du cycle du combustible, avec son propre marché et ses propres goulots.", guide: '/guides/lire-le-marche-de-l-uranium/' },
       { sigle: 'SWU', nom: 'Separative Work Unit', def: "Unité de travail de séparation, mesurant l'effort d'enrichissement nécessaire pour augmenter la teneur en uranium 235. Le marché de l'enrichissement se compte en SWU ; la Russie en concentre une large part de la capacité mondiale.", guide: '/guides/lire-le-marche-de-l-uranium/' },
-      { sigle: 'HALEU', nom: 'High-Assay Low-Enriched Uranium', def: "Uranium faiblement enrichi à haute teneur, entre 5 et 20 % d'uranium 235, combustible requis par la plupart des petits réacteurs modulaires et réacteurs avancés. Longtemps fourni commercialement par la seule Russie, il constitue le principal goulot de la relance nucléaire occidentale.", guide: '/guides/lire-le-marche-de-l-uranium/' },
+      { sigle: 'HALEU', nom: 'High-Assay Low-Enriched Uranium', def: "Uranium faiblement enrichi à teneur en uranium 235 supérieure à celle du combustible standard. Certains réacteurs avancés en ont besoin. Le choix du combustible dépend du modèle de réacteur.", guide: '/guides/lire-le-marche-de-l-uranium/' },
       { sigle: 'SMR', nom: 'Small Modular Reactor', def: "Petit réacteur modulaire de faible puissance, conçu pour être fabriqué en série et déployé plus vite qu'une grande centrale. Au cœur des projets d'alimentation des centres de données d'IA, mais dont les premiers exemplaires commerciaux ne sont pas attendus avant le début des années 2030.", guide: '/guides/lire-le-marche-de-l-uranium/' },
       { sigle: 'OPEP', nom: 'Organisation des pays exportateurs de pétrole', def: "Cartel de producteurs (Arabie saoudite, etc.) qui coordonne les quotas de production pour influencer le prix du baril.", guide: '/guides/lire-le-marche-petrolier/' },
       { sigle: 'OPEP+', nom: 'OPEP élargie', def: "OPEP augmentée d'une dizaine de producteurs non membres, dont la Russie, coordonnant leurs quotas depuis fin 2016. Ses décisions pèsent aujourd'hui autant que celles de l'OPEP seule : le groupe a relevé sa production de près de 600 000 barils par jour entre avril et juin 2026, puis de 188 000 supplémentaires en juillet.", guide: '/guides/lire-le-marche-petrolier/' },
@@ -5523,7 +5523,7 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   },
   haleu: {
     intuition: "HALEU est le carburant avancé qui concentre promesse nucléaire et dépendance de chaîne industrielle.",
-    whyNow: "Les petits réacteurs et projets avancés se heurtent à une offre commerciale encore trop étroite.",
+    whyNow: "Les projets dont le réacteur exige du HALEU doivent sécuriser leurs livraisons auprès de capacités encore limitées.",
     articles: [uraniumArticles[0]],
     guides: [uraniumGuides[0]],
     datasets: energyDatasets,

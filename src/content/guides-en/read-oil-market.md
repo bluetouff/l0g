@@ -3,9 +3,9 @@ title: "Reading the oil market: price, curve, supply and data"
 description: "A reference guide to the oil market: Brent versus WTI and why two benchmark prices coexist, how price is formed between paper and physical markets, what contango and backwardation say about the balance, the role of OPEC+ and spare capacity, strategic stocks, and the data calendar to follow."
 summary: "The oil market is read through benchmark prices such as Brent and WTI, futures curves, physical differentials, OPEC+ supply, U.S. shale, spare capacity and inventories. The key data calendar includes API estimates on Tuesday, EIA inventories on Wednesday, Baker Hughes rigs on Friday, and monthly reports from the IEA, OPEC and EIA."
 pubDate: 2026-07-04T21:00:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 sourceGuide: "lire-le-marche-petrolier"
-sourceUpdatedDate: 2026-12-31
+sourceUpdatedDate: 2027-01-01
 tags: ["oil", "commodities", "macro"]
 category: marches
 draft: false
@@ -19,7 +19,9 @@ There is no single oil price. There are benchmark prices tied to qualities of cr
 
 Two dominate global discussion. **Brent**, from the North Sea, is a light sweet crude delivered by sea. It is the global maritime benchmark and directly or indirectly anchors a large share of internationally traded crude. **WTI**, West Texas Intermediate, is also light and sweet but delivered at Cushing, Oklahoma, an inland pipeline hub. It is the U.S. marker.
 
-This geography explains why the two prices differ. The **Brent-WTI spread** reflects transport costs, quality differences and regional imbalances. Since 2015, Brent has usually traded **$2 to $8** above WTI. During the March 2026 Hormuz stress, the spread was around **$4.70**; by late June, after the risk premium faded, it had fallen below **$3**. A spread often says more than the outright price.
+The **Brent–WTI spread** is the Brent price minus the WTI price. It moves with transport costs, crude quality and the availability of cargoes in each market. To track the spread during the 2026 Hormuz shock, use the EIA’s monthly spot price averages for [Brent in Europe](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE) and [WTI at Cushing](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RWTC). In March, the difference was **$103.13 − $91.38 = $11.75 per barrel**. In June, it was **$85.40 − $84.81 = $0.59 per barrel**.
+
+Both observations are monthly averages. A comparison of futures prices needs matching delivery months. The [EIA’s account of the shock](https://www.eia.gov/TODAYinenergy/detail.php?id=67544) explains why prices for prompt delivery could pull away from futures.
 
 Asia has another reference: **Dubai/Oman**, a heavier, sourer crude used for Gulf cargoes to the East. [OPEC](/en/glossary/opep/) also publishes its own reference basket. Reading a quote means first asking which benchmark you are looking at.
 
@@ -33,7 +35,7 @@ Access to buyers and payment channels is another part of physical availability. 
     <div><dt>WTI</dt><dd>Cushing delivery</dd></div>
     <div><dt>Benchmark ± differential</dt><dd>Cargo price</dd></div>
   </dl>
-  <figcaption>Quality, transport and local supply can move a cargo price away from its benchmark. Source · EIA and Schwab.</figcaption>
+  <figcaption>Quality, transport and local supply can move a cargo price away from its benchmark. The monthly spot spread narrowed from <strong>$11.75 in March to $0.59 in June 2026</strong> per barrel. Sources · EIA, <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE">Brent</a> and <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RWTC">WTI</a>.</figcaption>
 </figure>
 
 ## Paper price and physical barrels
@@ -130,7 +132,8 @@ Oil is one of macroeconomics' main transmission belts.
 - [US EIA, Weekly Petroleum Status Report](https://www.eia.gov/petroleum/supply/weekly/)
 - [US EIA, Short-Term Energy Outlook](https://www.eia.gov/outlooks/steo/report/global_oil.php)
 - [IEA, June 2026 Oil Market Report](https://www.iea.org/reports/oil-market-report-june-2026), OPEC+ crude production table, effective spare capacity in May, demand forecast and inventory changes.
-- [RBN Energy, Brent and WTI spread](https://rbnenergy.com/market-data/brent-vs-wti-spread)
+- EIA monthly spot prices in dollars per barrel for [Brent in Europe](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE) and [WTI at Cushing](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RWTC).
+- [EIA, the gap between Brent spot and futures prices in 2026](https://www.eia.gov/TODAYinenergy/detail.php?id=67544).
 - [Charles Schwab, WTI and Brent benchmarks](https://www.schwab.com/learn/story/energy-investing-basics-wti-vs-brent-crude-oil)
 - [OPEC, March 1 decision for April 2026](https://www.opec.org/pr-detail/593-1-march-2026.html) and [EIA, definitions of production capacity](https://www.eia.gov/TodayinEnergy/detail.php?id=66904).
 - IEA, [stockholding minimum and exemptions](https://www.iea.org/data-and-statistics/data-tools/oil-stocks-of-iea-countries) and [eligible stockholders](https://www.iea.org/reports/oil-security-policy).

@@ -3,7 +3,7 @@ title: "Lire le marché pétrolier : prix, courbe, offre et données"
 description: "Guide de référence sur le marché du pétrole : la différence entre Brent et WTI et pourquoi deux prix coexistent, comment le prix se forme entre papier et physique, ce que la forme de la courbe à terme (contango, backwardation) raconte de l'équilibre offre-demande, le rôle de l'OPEP+ et de sa capacité de réserve, la mécanique des stocks stratégiques, et le calendrier des données à suivre : EIA le mercredi, API le mardi, Baker Hughes le vendredi. Avec le marché de 2026, déformé par le choc d'Ormuz, comme cas d'école."
 summary: "Le marché pétrolier se lit à travers deux prix de référence, le Brent (mer du Nord, mondial) et le WTI (Cushing, américain) ; un prix qui se forme d'abord sur les marchés à terme puis se décline en différentiels physiques ; une courbe dont la pente signale la tension ou l'abondance ; et un équilibre offre-demande piloté par l'OPEP+, le schiste américain et les stocks. Le suivre suppose de connaître le calendrier des données : inventaires EIA le mercredi, capacité de réserve, rapports mensuels de l'IEA et de l'OPEP."
 pubDate: 2026-07-04T21:00:00+02:00
-updatedDate: 2026-12-31
+updatedDate: 2027-01-01
 tags: ["pétrole", "matières premières", "macro"]
 category: marches
 draft: false
@@ -15,22 +15,20 @@ draft: false
 
 Il n'existe pas un prix du pétrole, mais une famille de prix de référence, ou benchmarks, chacun rattaché à une qualité de brut et à un lieu de livraison. Deux dominent la conversation mondiale. Le **Brent**, issu de gisements de la mer du Nord, est un brut léger et peu soufré, livré par voie maritime : c'est le prix maritime, exportable partout, qui sert de référence à environ **deux tiers** du brut échangé internationalement, et l'ensemble du complexe Brent encadre le prix de **75 à 80 %** du pétrole mondial. Le **WTI**, ou West Texas Intermediate, est lui aussi léger et doux, mais livré à terre, à Cushing dans l'Oklahoma, un nœud de pipelines sans accès direct à la mer. C'est le marqueur du marché américain.
 
-Cette différence de géographie explique que les deux prix ne soient jamais tout à fait égaux. L'écart entre eux, le **spread Brent-WTI**, reflète les coûts de transport, les différences de qualité et les déséquilibres régionaux d'offre et de demande. Depuis 2015, le Brent cote le plus souvent **2 à 8 dollars** au-dessus du WTI, le brut de Cushing souffrant de son enclavement. En mars 2026, au plus fort des tensions d'Ormuz, le spread s'établissait autour de **4,70 dollars** ; fin juin, une fois la prime de risque retombée, il était redescendu sous **3 dollars**. Un spread qui se creuse ou se resserre en dit souvent plus long qu'un mouvement du niveau lui-même.
+Le **spread Brent–WTI** se calcule en soustrayant le prix du WTI de celui du Brent. Il évolue avec les coûts de transport, la qualité des bruts et la disponibilité des cargaisons sur chaque marché. Pour mesurer son évolution pendant le choc d’Ormuz en 2026, prenons les moyennes mensuelles au comptant du [Brent en Europe](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE) et du [WTI à Cushing](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RWTC), publiées par l’EIA. En mars, **103,13 − 91,38 = 11,75 dollars par baril**. En juin, **85,40 − 84,81 = 0,59 dollar par baril**.
+
+Ce sont deux moyennes mensuelles. Pour comparer des contrats à terme, il faut choisir des échéances comparables. L’[EIA documente](https://www.eia.gov/TODAYinenergy/detail.php?id=67544) comment, pendant le choc, les prix sur les livraisons immédiates ont pu s’écarter des cours à terme.
 
 À côté de ces deux marqueurs occidentaux, un troisième compte pour l'Asie : le **Dubai/Oman**, brut plus lourd et plus soufré, référence des cargaisons du Golfe vers l'Est. L'OPEP publie par ailleurs son propre panier, l'OPEC Reference Basket, moyenne pondérée des bruts de ses membres. Lire une cotation, c'est donc toujours se demander lequel de ces prix on regarde, car ils ne racontent pas la même géographie.
 
 <figure class="guide-figure">
   <div class="gf-title">Deux marqueurs, une seule matière</div>
-  <div class="gf-unit">Le Brent est maritime et mondial, le WTI terrestre et américain. L&#x27;écart raconte la géographie.</div>
+  <div class="gf-unit">Deux références de prix pour des bruts légers.</div>
   <dl class="gf-grid">
-    <div><dt>Brent</dt><dd>Mer du Nord · léger, doux Livré par bateau, exportable Référence de ~2/3 du brut mondial Coté sur ICE (Londres)</dd></div>
+    <div><dt>Brent</dt><dd>Mer du Nord · léger, doux Livré par bateau, exportable Référence des cargaisons maritimes Coté sur ICE (Londres)</dd></div>
     <div><dt>WTI</dt><dd>Cushing, Oklahoma · léger, doux Livré à terre, enclavé Marqueur du marché américain Coté sur NYMEX / CME</dd></div>
   </dl>
-  <div class="gf-notes">
-    <p>Le spread Brent-WTI Fourchette habituelle depuis 2015 : Brent 2 à 8 $ au-dessus du WTI. Mars 2026 : ≈ 4,70 $. Fin juin 2026, prime de risque retombée : &lt; 3 $.</p>
-    <p>Sources : RBN Energy, YCharts, Schwab.</p>
-  </div>
-  <figcaption>Le Brent, maritime, sert de référence à environ deux tiers du brut échangé dans le monde ; le WTI, livré à Cushing, marque le marché américain. Leur écart, le spread Brent-WTI, oscille le plus souvent entre <strong>2 et 8 dollars</strong>. Sources : RBN Energy, YCharts, Charles Schwab.</figcaption>
+  <figcaption>L’écart entre les moyennes au comptant s’est resserré de <strong>11,75 $ en mars à 0,59 $ en juin 2026</strong>, par baril. Sources · EIA, <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE">Brent</a> et <a href="https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RWTC">WTI</a>.</figcaption>
 </figure>
 
 ## Comment se forme le prix : papier et physique
@@ -127,7 +125,8 @@ En mai 2026, l’[AIE](https://www.iea.org/reports/oil-market-report-june-2026) 
 - [U.S. Energy Information Administration, *Weekly Petroleum Status Report* (calendrier et contenu)](https://www.eia.gov/petroleum/supply/weekly/) : publication le mercredi à 10 h 30, stocks de brut et de produits, niveau de Cushing, taux d'utilisation des raffineries.
 - [U.S. Energy Information Administration, *Short-Term Energy Outlook*, marché mondial du pétrole](https://www.eia.gov/outlooks/steo/report/global_oil.php) : équilibre offre-demande, prévisions de prix, effet du choc d'Ormuz sur 2026.
 - [AIE, rapport pétrolier de juin 2026](https://www.iea.org/reports/oil-market-report-june-2026), tableau de production de brut de l’OPEP+, colonne de capacité effective en mai, prévision de demande et variations de stocks.
-- [RBN Energy, *Brent vs. WTI Spread*](https://rbnenergy.com/market-data/brent-vs-wti-spread) : nature des deux marqueurs, points de livraison, fourchette du spread depuis 2015.
+- EIA, prix spot mensuels en dollars par baril pour le [Brent en Europe](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RBRTE) et le [WTI à Cushing](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=M&n=PET&s=RWTC).
+- [EIA, écarts entre le Brent au comptant et à terme en 2026](https://www.eia.gov/TODAYinenergy/detail.php?id=67544).
 - [Charles Schwab, *Energy Investing: WTI vs. Brent Crude Oil*](https://www.schwab.com/learn/story/energy-investing-basics-wti-vs-brent-crude-oil) : Brent maritime et mondial, WTI livré à Cushing, part du Brent dans le brut échangé.
 - [OPEP, décision du 1er mars pour avril 2026](https://www.opec.org/pr-detail/593-1-march-2026.html) et [EIA, définitions de la capacité de production](https://www.eia.gov/TodayinEnergy/detail.php?id=66904).
 - AIE, [minimum de stocks et exemptions](https://www.iea.org/data-and-statistics/data-tools/oil-stocks-of-iea-countries) et [modalités de détention](https://www.iea.org/reports/oil-security-policy).
