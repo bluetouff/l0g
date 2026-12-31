@@ -3,7 +3,7 @@ title: "Lire un stress test bancaire : DFAST, CCAR et le coussin de stress"
 description: "Guide de référence pour lire le test de résistance annuel de la Fed : la différence entre DFAST et CCAR, le scénario d'apocalypse conçu sur mesure, la mécanique qui projette pertes, revenus et ratio de fonds propres sur neuf trimestres, le Stress Capital Buffer qui en découle et fixe la marge de rachats d'actions, et les limites de l'exercice, à commencer par son angle mort sur les ruées de liquidité. Avec le test de 2026 comme fil conducteur."
 summary: "Chaque année, la Réserve fédérale soumet les plus grandes banques américaines à une récession hypothétique sévère et publie si elles y survivent. Le test comporte deux volets : le DFAST, quantitatif, qui mesure la solvabilité sous stress, et le CCAR, qui juge la capacité à distribuer du capital. Son résultat le plus important est le Stress Capital Buffer, une exigence de fonds propres propre à chaque banque qui détermine sa marge de dividendes et de rachats. Le lire suppose de comprendre le scénario, la ponction de CET1, la composition des pertes et les limites de l'exercice, dont son silence sur le risque de liquidité qui a pourtant tué Silicon Valley Bank."
 pubDate: 2026-07-13T04:50:00+02:00
-updatedDate: 2026-07-13T04:50:00+02:00
+updatedDate: 2026-12-31T16:24:00+01:00
 tags: ["banques", "régulation", "risque", "fed", "capital"]
 category: fed
 draft: false
@@ -79,9 +79,11 @@ Le résultat de 2026 est rassurant sur le papier, et c'est le cas presque chaque
 
 ## Le vrai enjeu : le Stress Capital Buffer
 
-Le produit le plus important du test n'est pas le verdict binaire, c'est le [Stress Capital Buffer](/glossaire/scb/), le coussin de fonds propres de stress. Son calcul est simple dans son principe : on prend le ratio CET1 de départ, on lui soustrait le point le plus bas atteint pendant les neuf trimestres de stress, et on ajoute les dividendes prévus sur un an, avec un plancher de 2,5 %. Le résultat devient une exigence de capital propre à chaque banque, ajoutée à ses minimums.
+Le [Stress Capital Buffer](/glossaire/scb/), ou SCB, est une exigence de capital propre à chaque banque. La première composante mesure la baisse du ratio CET1 entre son niveau de départ et son point bas projeté sous stress. On y ajoute les dividendes prévus sur les actions ordinaires, rapportés aux actifs pondérés en fonction des risques au trimestre du point bas. La [règle définitive, en vigueur depuis le 1er décembre 2026](https://www.govinfo.gov/content/pkg/FR-2026-10-02/html/2026-20246.htm) retient les dividendes prévus du cinquième au huitième trimestre de l’horizon de planification. Le coussin est soumis à un plancher de **2,5 %**.
 
-L'enjeu est considérable, car ce coussin détermine la marge de manœuvre de la banque. Plus une banque souffre dans le scénario, plus son coussin est élevé, et moins il lui reste de capital à distribuer en dividendes et en rachats d'actions. Le stress test n'est donc pas un examen sans conséquence : il fixe, banque par banque, combien de capital chacune doit retenir plutôt que rendre. C'est le canal par lequel un mauvais résultat se paie en moindres rachats, ce qui explique l'attention que les investisseurs y portent. En 2026, fait notable, la Fed a gelé les exigences de coussin le temps de finaliser une révision de son cadre, un point sur lequel il faut s'arrêter.
+Exemple fictif avec deux tests éligibles : les baisses de CET1 sont de **3,0 et 4,0 points**. Les dividendes prévus de **600 millions de dollars** rapportés à **200 milliards** d’actifs pondérés ajoutent **0,3 point**. Quand la moyenne des deux tests s’applique, le SCB vaut **(3,0 + 4,0) ÷ 2 + 0,3 = 3,8 %**.
+
+La Fed a [maintenu les coussins existants en 2026](https://www.federalreserve.gov/publications/files/large-bank-capital-requirements-20260624.pdf). Durant la transition, les exigences au **1er janvier 2028** utilisent la nouvelle période de calcul des dividendes, sans moyenne des baisses. Pour les banques soumises à la moyenne, les exigences au **1er janvier 2029** combinent pour la première fois les baisses projetées aux tests de 2027 et de 2028. Les banques de catégorie IV qui ne passent pas le test de 2027 font l’objet d’un ajustement distinct au titre des dividendes.
 
 ## Les limites de l'exercice
 
@@ -91,7 +93,7 @@ La quatrième limite est la plus grave, et elle touche au cœur du sujet. Le tes
 
 ## Lire le stress test en pratique
 
-Concrètement, quelques réflexes permettent de tirer le vrai signal d'un stress test. La date d'abord : les scénarios paraissent en février, les résultats en juin, et le coussin qui en découle s'applique ensuite. Le chiffre à isoler n'est pas le « réussi ou échoué » collectif, mais la ponction de CET1 banque par banque, car une ponction forte trahit une exposition élevée aux pertes du scénario. Le coussin de stress qui en résulte dit combien de capital la banque devra retenir, donc sa capacité à racheter ses actions. La composition des pertes révèle où le bilan est fragile, immobilier commercial, cartes de crédit, trading. Et le revenu avant provisions mesure le matelas qui absorbe le choc avant le capital.
+Concrètement, quelques réflexes permettent de tirer le vrai signal d'un stress test. La date d'abord : les scénarios paraissent en février, les résultats en juin. Vérifiez le coussin applicable et sa date d’effet dans les exigences publiées par la Fed. Le chiffre à isoler n'est pas le « réussi ou échoué » collectif, mais la ponction de CET1 banque par banque, car une ponction forte trahit une exposition élevée aux pertes du scénario. Le coussin de stress qui en résulte dit combien de capital la banque devra retenir, donc sa capacité à racheter ses actions. La composition des pertes révèle où le bilan est fragile, immobilier commercial, cartes de crédit, trading. Et le revenu avant provisions mesure le matelas qui absorbe le choc avant le capital.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 330" role="img" aria-label="La grille de lecture d'un résultat de test de résistance bancaire" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -116,7 +118,7 @@ Concrètement, quelques réflexes permettent de tirer le vrai signal d'un stress
   <text x="64" y="287" fill="#8b909b" font-size="11.5">la ruée des déposants, que le test ne capte pas. Le cas SVB de 2023.</text>
   <text x="32" y="318" fill="#8b909b" font-size="11">Lecture l0g, d'après le guide de la solidité bancaire.</text>
 </svg>
-<figcaption>Cinq points priment sur le verdict binaire : la ponction de capital, le coussin de stress qui en résulte, l'origine des pertes, le coussin de revenus, et surtout ce que le test ne voit pas, <strong>la ruée de liquidité</strong>. Lecture l0g.</figcaption>
+<figcaption>Cinq points priment sur le verdict binaire : la ponction de capital, le coussin de stress applicable, l'origine des pertes, le coussin de revenus, et surtout ce que le test ne voit pas, <strong>la ruée de liquidité</strong>. Lecture l0g.</figcaption>
 </figure>
 
 Surtout, il faut lire le test pour ce qu'il est, un examen de solvabilité sous un scénario connu, non une garantie de survie. Il se complète de la grille de notre [guide de la solidité bancaire](/guides/lire-la-solidite-d-une-banque/), qui ajoute ce que le test néglige, la liquidité, les pertes latentes et la structure des dépôts. Le stress test dit qu'une banque encaisserait une récession modélisée. Il ne dit pas qu'elle survivrait à la panique de ses propres déposants, et c'est cette seconde question qui, dans l'histoire, s'est révélée la plus mortelle.

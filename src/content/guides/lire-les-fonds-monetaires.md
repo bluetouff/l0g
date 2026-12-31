@@ -3,7 +3,7 @@ title: "Lire les fonds monétaires : 2a-7, valeur liquidative stable et risque d
 description: "Guide de référence sur les fonds monétaires : à quoi ils servent, les trois familles (gouvernemental, prime, municipal), le corset de la règle 2a-7 de la SEC, la valeur liquidative stable à un dollar et la hantise de « rompre le pair », la réforme de 2023 qui a supprimé les gates, et leur rôle systémique de robinet de bons du Trésor et de repo. Avec le record de 8 000 milliards de dollars d'encours en 2026."
 summary: "Un fonds monétaire est un placement collectif en titres courts et sûrs, bons du Trésor, repo, billets de trésorerie, qui promet une sécurité et une liquidité proches du cash avec un rendement. On distingue les fonds gouvernementaux, les plus sûrs, des fonds prime, plus rémunérateurs mais plus risqués. La règle 2a-7 de la SEC encadre leur qualité, leur maturité et leurs coussins de liquidité, et leur permet de viser une valeur liquidative stable à un dollar. Le lire suppose de comprendre le risque de ruée, la réforme de 2023 et leur rôle de premier acheteur de dette d'État courte, alors que leurs encours atteignent un record de 8 000 milliards de dollars."
 pubDate: 2026-07-11T11:00:00+02:00
-updatedDate: 2026-07-11T11:00:00+02:00
+updatedDate: 2026-12-31T16:24:00+01:00
 tags: ["liquidité", "fonds monétaires", "régulation", "marchés"]
 category: fed
 draft: false
@@ -88,7 +88,9 @@ L'histoire a deux dates. En septembre 2008, le Reserve Primary Fund, le plus anc
 
 Ces épisodes ont nourri deux vagues de réforme. Celle de 2016 avait imposé la valeur liquidative flottante aux fonds prime institutionnels et introduit des barrières de sortie, les gates, ainsi que des frais de liquidité, que les fonds pouvaient activer en cas de stress. Le problème est que ces gates, loin de calmer les porteurs, les incitaient à fuir plus tôt encore, avant que la barrière ne tombe. Le remède aggravait le mal.
 
-La réforme de 2023 a tiré la leçon. Elle a supprimé les gates, relevé les coussins de liquidité, et imposé aux fonds prime institutionnels des frais de liquidité obligatoires dès que les retraits nets d'une journée dépassent 5 % de l'actif, pour faire payer aux partants le coût qu'ils infligent aux autres. L'effet a été radical : plutôt que de s'y plier, la plupart des gérants ont préféré fermer ou convertir leurs fonds prime institutionnels, dont le nombre est tombé d'environ vingt-cinq à neuf. Le régulateur a rendu les fonds prime plus sûrs surtout en les faisant presque disparaître, ce que l'industrie lui a reproché.
+La [règle de 2023 de la SEC, § 270.2a-7(c)(2)(ii)–(iii)](https://www.govinfo.gov/content/pkg/FR-2023-08-03/html/2023-15124.htm) a supprimé les suspensions temporaires de rachat prévues par l’ancien dispositif et relevé les réserves minimales de liquidité. Pour les fonds prime et les fonds exonérés d’impôt réservés aux institutionnels, des rachats nets quotidiens supérieurs à **5 % de l’actif net**, ou à un seuil inférieur fixé par le conseil, déclenchent un calcul. Le taux de frais reflète le coût estimé de la vente d’une part proportionnelle du portefeuille. Les frais obligatoires ne s’appliquent pas si le coût estimé est inférieur à **0,01 % de la valeur des parts rachetées**. Si le fonds ne peut établir une estimation de bonne foi étayée par des données, la règle fixe le taux à **1 %**.
+
+Prenons 100 millions de dollars d’actif net et 6 millions de rachats bruts sans souscription dans la journée. Les rachats nets atteignent 6 % de l’actif. Avec un coût de liquidation estimé à 480 dollars, le taux serait de 480 ÷ 6 millions = **0,008 %**. L’exception s’applique.
 
 ## Le rôle systémique : robinet de T-bills et de repo
 

@@ -3460,7 +3460,7 @@ export const shortDefinitionsEn: GlossaryAtlasEnEntry[] = [
     "slug": "scb",
     "sigle": "SCB",
     "nom": "Stress capital buffer",
-    "def": "A US bank capital requirement based on the projected decline in its common equity Tier 1 ratio under stress and planned dividends. The minimum buffer is 2.5%.",
+    "def": "A US bank capital requirement based on the projected decline in its common equity Tier 1 ratio under stress, plus an add-on for planned dividends relative to risk-weighted assets. The minimum buffer is 2.5%.",
     "sectionTitle": "US institutions & regulation",
     "accent": "var(--color-topic-blue)",
     "atlas": {},

@@ -1,17 +1,17 @@
 ---
-title: "Reading the copper market: Dr. Copper, LME, tariffs and deficit"
+title: "Reading the copper market: Dr. Copper, LME, tariffs and supply balance"
 description: "A reference guide to the copper market: why it is called Dr. Copper, where its price is set between London, New York and Shanghai, the COMEX-LME split caused by the US tariff, concentrated mine supply and the smelter-charge signal (TC/RCs), electrification-driven demand, and the deficit expected in 2026. With a metal around $13,000 a tonne as the thread."
-summary: "Copper is nicknamed Dr. Copper because its price tracks the health of global industry, but it has also become the metal of electrification, from power grids to electric vehicles. Its price is set across three exchanges, the London Metal Exchange (LME), New York's COMEX and Shanghai's SHFE, whose gap widened in 2025-2026 under the US tariff. Reading it requires following inventories, the curve, smelter charges (TC/RCs) as a supply-tightness signal, and Chinese demand, as the market tips toward deficit and the metal trades around $13,000 a tonne."
+summary: "Copper prices reflect industrial demand, mine supply, refining and the movement of metal between exchanges. Read the spreads between the LME, COMEX and Shanghai, compare smelter charges and check the date of each global balance forecast."
 pubDate: 2026-07-11T16:00:00+02:00
-updatedDate: 2026-07-11T16:00:00+02:00
+updatedDate: 2026-12-31T16:24:00+01:00
 sourceGuide: "lire-le-marche-du-cuivre"
-sourceUpdatedDate: 2026-07-11T16:00:00+02:00
+sourceUpdatedDate: 2026-12-31T16:24:00+01:00
 tags: ["copper", "commodities", "macro", "markets"]
 category: marches
 draft: false
 ---
 
-*Copper is said to hold a PhD in economics. Present in almost everything industry makes, from electrical cable to motors, from buildings to smartphones, its price long served as a bulletin on the world's health. But the red metal has changed status: it has become the raw material of electrification, without which there is no grid, no electric car, no data center. In 2026 it trades around $13,000 a tonne, a record level, torn between a structural supply deficit and a US tariff that has split its price in two depending on whether you buy it in London or New York. This guide explains how to read this market that has turned strategic.*
+*Copper prices respond to construction and manufacturing, and the metal is used in power grids and electric vehicles. To interpret a price move, start with the exchange, the delivery date and the part of the supply chain where the bottleneck occurs.*
 
 ## Dr. Copper, barometer of the economy
 
@@ -24,25 +24,16 @@ Copper still responds to the business cycle. Electrification also creates demand
 The world price of copper is set first at the [London Metal Exchange](/en/glossary/london-metal-exchange/), the LME, the base-metals exchange. It quotes a cash price and a three-month price, and runs a network of approved warehouses whose stocks are watched as a tightness barometer: dwindling stocks signal a tight physical market. Alongside the LME, two other venues matter: New York's [COMEX](/en/glossary/comex/), the US benchmark, and Shanghai's SHFE, a mirror of Chinese demand. In normal times, these three prices move together, give or take gaps that reflect transport and taxes.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 290" role="img" aria-label="The refined copper deficit expected in 2026 by institution" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="290" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">A market tipping into deficit</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Expected refined copper market deficit in 2026, in thousands of tonnes.</text>
-  <text x="40" y="96" fill="#d6d9df" font-size="12">ICSG (international study group)</text>
-  <rect x="40" y="106" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="106" width="150" height="22" fill="#5eead4" opacity="0.9"></rect>
-  <text x="198" y="123" fill="#5eead4" font-size="12" font-weight="700">150 kt</text>
-  <text x="40" y="158" fill="#d6d9df" font-size="12">J.P. Morgan</text>
-  <rect x="40" y="168" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="168" width="330" height="22" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="378" y="185" fill="#f5b13d" font-size="12" font-weight="700">330 kt</text>
-  <text x="40" y="220" fill="#d6d9df" font-size="12">Morgan Stanley</text>
-  <rect x="40" y="230" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="230" width="600" height="22" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="632" y="247" fill="#0c0d10" font-size="12" font-weight="700" text-anchor="end">600 kt</text>
-  <text x="32" y="280" fill="#8b909b" font-size="11">Sources: ICSG, J.P. Morgan, Morgan Stanley. Price around $13,000/tonne in 2026.</text>
-</svg>
-<figcaption>Depending on the institution, the refined copper market is expected to fall short by <strong>150,000 to 600,000 tonnes</strong> in 2026, on mine disruptions and sustained demand. A deficit that supports a price already near records, around <strong>$13,000 a tonne</strong>. Sources: ICSG, J.P. Morgan, Morgan Stanley.</figcaption>
+<table>
+<caption>ICSG forecasts for the 2026 refined copper balance</caption>
+<thead><tr><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Forecast published</th><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Balance</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">October 2025</th><td>−150,000 t</td></tr>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">April 2026</th><td>+96,000 t</td></tr>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">October 2026</th><td>+104,000 t</td></tr>
+</tbody>
+</table>
+<figcaption>Negative values indicate a deficit. The <a href="https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/">April release</a> gives the October 2025 comparison. The <a href="https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/">October 2026 release</a> gives the next revision.</figcaption>
 </figure>
 
 This neat three-price balance shattered in 2025. The reason is not geological, it is a tariff, and it is worth pausing on, because it shows how a political decision can fracture a global market.
@@ -77,7 +68,7 @@ This split is instructive. It reminds us that copper is not a single price but a
 
 Beneath the price turbulence, the underlying constraint is geological and slow. Copper mine production is concentrated in a few countries, Chile, Peru, the Democratic Republic of Congo, Indonesia, exposed to political, social and climatic hazards. Opening a new mine takes ten to twenty years from discovery to first production, which leaves supply unable to respond quickly to a demand shock. And the grade of the ore mined is trending down: more and more rock must be moved for the same amount of metal, raising costs and energy and water use.
 
-In 2026, these fragilities materialized as disruptions across several major producers, feeding the expected deficit. We described these tensions, worsened by cyclical factors such as the Strait of Hormuz and El Niño, in our article on [the copper shortage](/en/analysis/copper-shortage-hormuz-el-nino/). Copper supply cannot be decreed; it is built over a decade, and the world did not invest enough in the last one.
+The balance is refined production minus refined use. In April 2026, the ICSG cited lower expected usage and higher secondary refined production as reasons its forecast moved into surplus. These are three forecasts for the same year. None of the three figures is a final outturn.
 
 ## The smelters' signal: TC/RCs
 
@@ -126,7 +117,7 @@ One last caution about the famous Dr. Copper signal. Copper remains a valuable b
 - [International Copper Study Group (ICSG)](https://icsg.org/): global data on copper production, consumption and market balance.
 - [London Metal Exchange, copper price and stocks](https://www.lme.com/en/metals/non-ferrous/lme-copper): the world reference for price and warehouses.
 - Goldman Sachs Research and ING, analyses of the US tariff (Section 232) impact on the COMEX-LME gap, 2026.
-- Morgan Stanley, J.P. Morgan and ICSG, estimates of the refined copper market deficit in 2026 (150,000 to 600,000 tonnes).
+- [ICSG, April 2026 forecast](https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/) and [October 2026 forecast](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/). Successive estimates for the global refined copper balance.
 - l0g, [Copper: the shortage arriving via Hormuz and El Niño](/en/analysis/copper-shortage-hormuz-el-nino/).
 - Related guides: [Reading the gold market](/en/guides/read-gold-market/), [Reading the uranium market](/en/guides/read-uranium-market/) and [Reading the oil market](/en/guides/read-oil-market/).
 </content>

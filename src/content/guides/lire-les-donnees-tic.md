@@ -3,7 +3,7 @@ title: "Lire les données TIC : qui finance vraiment la dette américaine"
 description: "Ouvrir les tableaux TIC du Trésor américain, distinguer les encours des achats nets de Treasuries et interpréter les chiffres par pays malgré le biais de conservation."
 summary: "Le Trésor américain publie les encours de Treasuries détenus par des non-résidents et les flux de capitaux transfrontaliers. Il faut distinguer les deux séries et tenir compte des circuits de garde pour interpréter le classement par pays."
 pubDate: 2026-06-30T11:00:00+02:00
-updatedDate: 2026-12-10
+updatedDate: 2026-12-31T16:24:00+01:00
 tags: ["macro", "dette", "dédollarisation"]
 category: fed
 draft: false
@@ -17,7 +17,7 @@ Le Treasury International Capital est l'ensemble de relevés tenus par le Tréso
 
 Fin 2025, ces non-résidents détenaient environ **9 270 milliards** de dollars de Treasuries, un record battu début 2026 au-delà de **9 400 milliards**. C'est considérable, mais à relativiser : cela représente de l'ordre de **30 %** de la dette négociable, une part qui décline lentement depuis quinze ans à mesure que la détention domestique, Fed comprise, monte. Lire le TIC, c'est donc d'abord garder en tête que l'étranger est un financeur majeur mais minoritaire, et de moins en moins dominant.
 
-Le trio de tête est stable et instructif. Dans la [table MFH de décembre 2025](https://ticdata.treasury.gov/Publish/mfhhis01.txt), le Japon figure en tête, autour de **1 185 milliards** de dollars. Vient ensuite le Royaume-Uni, à **866 milliards**, qui a dépassé la Chine. Celle-ci, troisième, est tombée à **684 milliards**. Le reste du classement est dominé par des noms qui devraient alerter : Belgique, Luxembourg, Îles Caïmans, Irlande. Ce ne sont pas des puissances financières souveraines, ce sont des centres de garde et de domiciliation de fonds. C'est le premier signe que la table ne dit pas ce qu'elle semble dire.
+Dans la [table historique MFH du Trésor](https://ticdata.treasury.gov/Publish/mfhhis01.txt), la colonne de décembre 2025 donne **1 185,5 milliards de dollars** pour le Japon, **863,2 milliards** pour le Royaume-Uni et **684,4 milliards** pour la Chine continentale. La Belgique, le Luxembourg, les Îles Caïmans et l’Irlande figurent aussi parmi les principaux détenteurs. Le pays déclaré peut correspondre au lieu de conservation ou de domiciliation du fonds.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 380" role="img" aria-label="Principaux détenteurs étrangers de Treasuries fin 2025, avec distinction des centres de conservation" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -28,8 +28,8 @@ Le trio de tête est stable et instructif. Dans la [table MFH de décembre 2025]
   <rect x="160" y="80" width="430" height="16" fill="#5eead4" opacity="0.9"></rect>
   <text x="598" y="93" fill="#5eead4" font-size="11" font-weight="700">1 186</text>
   <text x="150" y="116" fill="#d6d9df" font-size="12" text-anchor="end">Royaume-Uni</text>
-  <rect x="160" y="104" width="314" height="16" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="482" y="117" fill="#f5b13d" font-size="11" font-weight="700">866</text>
+  <rect x="160" y="104" width="313" height="16" fill="#f5b13d" opacity="0.9"></rect>
+  <text x="481" y="117" fill="#f5b13d" font-size="11" font-weight="700">863</text>
   <text x="150" y="140" fill="#d6d9df" font-size="12" text-anchor="end">Chine</text>
   <rect x="160" y="128" width="248" height="16" fill="#5eead4" opacity="0.9"></rect>
   <text x="416" y="141" fill="#5eead4" font-size="11" font-weight="700">684</text>
@@ -101,14 +101,14 @@ Lue dans la durée, et corrigée mentalement du biais de conservation, la donné
   <rect x="372" y="192" width="32" height="48" fill="#5eead4" opacity="0.9"></rect>
   <text x="388" y="186" fill="#5eead4" font-size="10" text-anchor="middle">392</text>
   <rect x="612" y="134" width="32" height="106" fill="#5eead4" opacity="0.9"></rect>
-  <text x="628" y="128" fill="#5eead4" font-size="10" text-anchor="middle">866</text>
+  <text x="628" y="128" fill="#5eead4" font-size="10" text-anchor="middle">863</text>
   <rect x="60" y="276" width="12" height="12" fill="#ff4d87"></rect>
   <text x="78" y="286" fill="#d6d9df" font-size="11">Chine</text>
   <rect x="180" y="276" width="12" height="12" fill="#5eead4"></rect>
   <text x="198" y="286" fill="#d6d9df" font-size="11">Royaume-Uni (place de garde)</text>
   <text x="470" y="286" fill="#8b909b" font-size="11">Source : Trésor américain (MFH).</text>
 </svg>
-<figcaption>En une décennie, la Chine est passée d'environ <strong>1 270 milliards</strong> de dollars de Treasuries à moins de <strong>700 milliards</strong>, pendant que le Royaume-Uni, place de conservation, montait de <strong>152</strong> à <strong>866 milliards</strong>. La bascule mêle vrai désengagement chinois et simple déplacement de la garde vers Londres. Source : Trésor américain, table MFH.</figcaption>
+<figcaption>En une décennie, la Chine est passée d'environ <strong>1 270 milliards</strong> de dollars de Treasuries à moins de <strong>700 milliards</strong>, pendant que les titres attribués au Royaume-Uni passaient de <strong>152</strong> à environ <strong>863 milliards</strong>. Une partie de ces titres peut être conservée au Royaume-Uni pour des investisseurs d’autres pays. <a href="https://ticdata.treasury.gov/Publish/mfhhis01.txt">Trésor américain, table MFH</a>.</figcaption>
 </figure>
 
 Le troisième mouvement est le plus discret et le plus important. Au sein des détentions étrangères, la part des institutions officielles, banques centrales et fonds souverains, recule. Elle dépassait **53 %** du total fin 2021 ; elle est tombée autour de **42 %** fin 2025, alors même que le total atteignait un record. Mécaniquement, ce sont les investisseurs privés, gérants de fonds, assureurs, fonds spéculatifs, qui ont porté la hausse. L'acheteur marginal de la dette américaine n'est plus la banque centrale étrangère arrimée au dollar, mais un investisseur privé sensible au rendement, donc plus volatil. C'est un changement de nature du financement extérieur, que la seule lecture du total masque.
@@ -128,9 +128,9 @@ Le troisième mouvement est le plus discret et le plus important. Au sein des d�
   <rect x="308" y="186" width="372" height="26" fill="#5eead4" opacity="0.9"></rect>
   <text x="46" y="204" fill="#0c0d10" font-size="12" font-weight="700">officiel 42 %</text>
   <text x="314" y="204" fill="#0c0d10" font-size="12" font-weight="700">privé 58 %</text>
-  <text x="40" y="248" fill="#8b909b" font-size="11">Détenteurs officiels : env. 4 118 Md$ (2021) puis 3 887 Md$ (2025). Source : Trésor américain (MFH).</text>
+  <text x="40" y="248" fill="#8b909b" font-size="11">Détenteurs officiels : env. 4 118 Md$ (2021) puis 3 878 Md$ (2025). Source : Trésor américain (MFH).</text>
 </svg>
-<figcaption>La part des détenteurs officiels étrangers, banques centrales et fonds souverains, est passée d'environ <strong>53 %</strong> fin 2021 à <strong>42 %</strong> fin 2025, leur encours reculant de <strong>4 118</strong> à <strong>3 887 milliards</strong> de dollars pendant que le total grimpait. Le financement extérieur de la dette américaine repose désormais davantage sur des investisseurs privés sensibles au rendement. Source : Trésor américain, table MFH.</figcaption>
+<figcaption>La part des détenteurs officiels étrangers, banques centrales et fonds souverains, est passée d'environ <strong>53 %</strong> fin 2021 à <strong>42 %</strong> fin 2025, leur encours reculant de <strong>4 118</strong> à <strong>3 878 milliards</strong> de dollars pendant que le total grimpait. Le financement extérieur de la dette américaine repose désormais davantage sur des investisseurs privés sensibles au rendement. Source : Trésor américain, table MFH.</figcaption>
 </figure>
 
 ## Lire le TIC en pratique
@@ -146,7 +146,7 @@ Au fond, le TIC illustre parfaitement une règle qui vaut pour toute donnée pub
 **Sources principales :**
 
 - [Trésor américain, système TIC, page de présentation](https://home.treasury.gov/data/treasury-international-capital-tic-system) : architecture des relevés, base de conservation, enquêtes annuelles de référence, enquête obligatoire au 30 juin 2026.
-- [Trésor américain, table des grands détenteurs étrangers de Treasuries (MFH)](https://ticdata.treasury.gov/Publish/mfhhis01.txt) : encours par pays (Japon 1 185,5 ; Royaume-Uni 866 ; Chine 683,5 ; total 9 270,9 ; officiels 3 887 milliards de dollars, décembre 2025) et historique mensuel.
+- [Trésor américain, table historique des grands détenteurs étrangers de Treasuries (MFH)](https://ticdata.treasury.gov/Publish/mfhhis01.txt). En décembre 2025, le total atteint 9 270,5 milliards de dollars, dont 3 877,7 milliards pour les institutions officielles étrangères.
 - [Trésor américain, communiqué TIC de mars 2026](https://home.treasury.gov/news/press-releases/sb0499) : lignes 5, 10, 23 et 30 du tableau des flux transfrontaliers, en milliards de dollars non corrigés des variations saisonnières.
 - [Congressional Research Service, « Foreign Holdings of Federal Debt » (RS22331)](https://www.congress.gov/crs-product/RS22331) : environ 9 200 milliards de dollars détenus par l'étranger fin 2025, soit près de 31 % de la dette, parts du Japon, du Royaume-Uni et de la Chine, attribution par lieu et non par nationalité.
 - [Wolf Street, « The Largest Foreign Holders of US Treasury Securities and the Basis Trade », avril 2026](https://wolfstreet.com/2026/04/15/the-largest-foreign-holders-of-us-treasury-securities-and-the-basis-trade-april-2026-update/) : record d'environ 9 490 milliards début 2026, et sous-comptage d'environ 1 400 milliards des Treasuries des hedge funds des Caïmans relevé par la Réserve fédérale.

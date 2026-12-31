@@ -1,12 +1,12 @@
 ---
-title: "Reading dealer gamma: when options hedging drives the market"
+title: "Reading dealer gamma and options hedging"
 seoTitle: "Dealer gamma: options hedging and market volatility | l0g"
 description: "Read delta, gamma and dealer hedging, compare long and short gamma, and identify the limits of positioning estimates and 0DTE narratives."
 summary: "Dealer gamma describes how an options portfolio’s delta changes with the underlying. In a delta-hedging model, long gamma produces trades against price changes and short gamma produces trades in the same direction. The market effect depends on net exposure, hedge execution and available liquidity; gross options volume does not establish it."
 pubDate: 2026-07-10T16:00:00+02:00
-updatedDate: 2026-10-15T18:26:00+02:00
+updatedDate: 2026-12-31T16:24:00+01:00
 sourceGuide: "lire-le-gamma-des-dealers"
-sourceUpdatedDate: 2026-07-10T16:00:00+02:00
+sourceUpdatedDate: 2026-12-31T16:24:00+01:00
 tags: ["options", "volatility", "markets", "gamma"]
 category: marches
 draft: false
@@ -16,9 +16,9 @@ An options dealer can buy or sell the underlying as its exposure changes. Those 
 
 ## Delta and gamma describe different changes
 
-Delta measures an option value’s local sensitivity to the underlying price. Gamma measures how delta changes as that price moves. As a hypothetical first-order example, a delta of **0.5** means an underlying move of one price unit implies an option-value change of about half a unit, holding other inputs fixed. Delta itself will change as the underlying moves. These are model sensitivities, not guaranteed realised returns. The [Options Industry Council’s guide to the Greeks](https://prd-web.optionseducation.org/advancedconcepts/understanding-options-greeks) explains the definitions and their limitations.
+Delta measures an option value’s local sensitivity to the underlying price. Gamma measures how delta changes as that price moves. As a hypothetical first-order example, a delta of **0.5** means an underlying move of one price unit implies an option-value change of about half a unit, holding other inputs fixed. Delta itself will change as the underlying moves. These are model sensitivities, not guaranteed realised returns. The [Options Industry Council’s guide to the Greeks](https://www.optionseducation.org/advancedconcepts/understanding-options-greeks) explains the definitions and their limitations.
 
-Short-dated, near-the-money options can have high gamma. That describes sensitivity, not the size or direction of a dealer’s net exposure. A portfolio may contain offsetting options, other maturities and existing hedges. The [OIC gamma explanation](https://prd-web.optionseducation.org/advancedconcepts/gamma) discusses the effect of strike and time to expiry.
+Short-dated, near-the-money options can have high gamma. That describes sensitivity, not the size or direction of a dealer’s net exposure. A portfolio may contain offsetting options, other maturities and existing hedges. The [OIC gamma explanation](https://www.optionseducation.org/advancedconcepts/gamma) discusses the effect of strike and time to expiry.
 
 ## Net exposure determines the hedge direction
 
@@ -77,7 +77,7 @@ A zero-days-to-expiry option expires during the trading day. A high share of suc
 
 ## Volatility and time also change delta
 
-Vanna describes how delta changes with implied volatility; charm describes its change with time. The hedge direction depends on the portfolio and option characteristics. Falling implied volatility cannot, by itself, establish that dealers must buy the market. The [OIC discussion of second-order Greeks](https://prd-web.optionseducation.org/news/may-office-hours-faqs) provides the definitions.
+Vanna describes how delta changes with implied volatility; charm describes its change with time. The hedge direction depends on the portfolio and option characteristics. Falling implied volatility cannot, by itself, establish that dealers must buy the market. The [OIC discussion of second-order Greeks](https://www.optionseducation.org/news/may-office-hours-faqs) provides the definitions.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 360 176" role="img" aria-label="Three ways an option’s delta can change. Local sensitivities · other inputs held constant. A delta hedge may need adjusting even when the underlying price stays flat. The sign depends on the position." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
@@ -104,7 +104,7 @@ Vanna describes how delta changes with implied volatility; charm describes its c
 
 A theoretical gamma squeeze is a feedback mechanism: buying calls can leave intermediaries with short gamma, and their subsequent hedge purchases may reinforce a rise. Whether that mechanism dominated a particular episode is an empirical question.
 
-For GameStop in January **2021**, [SEC staff reported that they did not find evidence of a gamma squeeze in the available data](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf#page=30). This is a staff finding, not a Commission rule or a universal rejection of the mechanism. Presenting GameStop as a proven textbook case would overstate that evidence.
+In January 2021, individual investors’ options volume in GameStop surged. The [SEC staff report](https://www.sec.gov/files/staff-report-equity-options-market-struction-conditions-early-2021.pdf#page=30) attributes most of that increase to put buying. It also found that market makers were buying calls, the opposite side of the trade required by the proposed squeeze mechanism. The staff found no evidence of a gamma squeeze in the January data.
 
 ## Read positioning estimates as conditional scenarios
 
@@ -114,4 +114,4 @@ Compare the possible hedge size with the liquidity available when execution woul
 
 ## Sources and revision
 
-The links above provide the OIC definitions, Cboe’s dated analyses and the SEC staff’s GameStop finding. The diagrams are schematic and the delta example is hypothetical. The October 15 revision removes unsupported trading-share figures and causal claims, corrects the GameStop example and qualifies the interpretation of gamma-flip estimates.
+The diagrams show hedge direction under stated assumptions. The GameStop section draws on the October 2021 SEC staff report, which compared the side of options trades with the flows a gamma squeeze would require.

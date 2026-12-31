@@ -3,9 +3,9 @@ title: "Reading money market funds: Rule 2a-7, stable NAV and run risk"
 description: "A reference guide to money market funds: what they are for, the three families (government, prime, municipal), the corset of the SEC's Rule 2a-7, the stable one-dollar NAV and the dread of 'breaking the buck', the 2023 reform that scrapped gates, and their systemic role as a tap of Treasury bills and repo. With the record $8 trillion of assets in 2026."
 summary: "A money market fund is a pooled vehicle holding short, safe instruments, Treasury bills, repo, commercial paper, that promises cash-like safety and liquidity with a yield. Government funds are the safest; prime funds pay more but carry more risk. The SEC's Rule 2a-7 governs their quality, maturity and liquidity buffers, and lets them target a stable one-dollar NAV. Reading them requires understanding run risk, the 2023 reform, and their role as a leading buyer of short government debt, as assets hit a record $8 trillion."
 pubDate: 2026-07-11T11:00:00+02:00
-updatedDate: 2026-07-11T11:00:00+02:00
+updatedDate: 2026-12-31T16:24:00+01:00
 sourceGuide: "lire-les-fonds-monetaires"
-sourceUpdatedDate: 2026-07-11T11:00:00+02:00
+sourceUpdatedDate: 2026-12-31T16:24:00+01:00
 tags: ["liquidity", "money-market-funds", "regulation", "markets"]
 category: fed
 draft: false
@@ -90,7 +90,9 @@ History has two dates. In September 2008, the Reserve Primary Fund, the oldest U
 
 These episodes fed two waves of reform. The 2016 one had imposed the floating NAV on institutional prime funds and introduced redemption gates, along with liquidity fees, which funds could trigger under stress. The problem is that these gates, far from calming holders, encouraged them to flee even earlier, before the barrier fell. The remedy worsened the ill.
 
-The 2023 reform learned the lesson. It removed the gates, raised the liquidity buffers, and imposed mandatory liquidity fees on institutional prime funds as soon as one day's net redemptions exceed 5% of assets, to make leavers pay the cost they impose on others. The effect was radical: rather than comply, most managers preferred to close or convert their institutional prime funds, whose number fell from about twenty-five to nine. The regulator made prime funds safer mainly by making them nearly disappear, which the industry held against it.
+The [SEC’s 2023 rule, § 270.2a-7(c)(2)(ii)–(iii)](https://www.govinfo.gov/content/pkg/FR-2023-08-03/html/2023-15124.htm) removed the former rule’s redemption gates and raised minimum liquidity buffers. For institutional prime and institutional tax-exempt funds, daily net redemptions above **5% of net assets**, or a lower threshold set by the board, trigger a calculation. The fee reflects the estimated cost of selling a proportionate slice of the portfolio. If the estimate is below **0.01% of the value of the shares redeemed**, the mandatory fee is waived. If the fund cannot make a good-faith estimate supported by data, the rule sets a **1%** default fee.
+
+Take a fund with $100 million in net assets and $6 million of gross redemptions, with no subscriptions that day. Net redemptions are 6% of assets. If estimated liquidation costs are $480, the fee rate would be $480 ÷ $6 million = **0.008%**. The rule’s exception applies.
 
 ## The systemic role: a tap of T-bills and repo
 

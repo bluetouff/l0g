@@ -3,9 +3,9 @@ title: "How the Fed’s bank stress tests affect dividends and buybacks"
 description: "The Fed projects nine quarters of losses and revenues to assess how much capital banks could lose in a crisis. Follow the 2026 test from recession scenario to dividends and buybacks."
 summary: "The Federal Reserve uses a hypothetical recession to test the solvency of large U.S. banks. Learn how DFAST and CCAR fit together, how a fall in the CET1 capital ratio affects the Stress Capital Buffer and why a bank that passes can still face a run on deposits."
 pubDate: 2026-07-13T04:50:00+02:00
-updatedDate: 2026-07-13T04:50:00+02:00
+updatedDate: 2026-12-31T16:24:00+01:00
 sourceGuide: "lire-un-stress-test-bancaire"
-sourceUpdatedDate: 2026-07-13T04:50:00+02:00
+sourceUpdatedDate: 2026-12-31T16:24:00+01:00
 tags: ["banks", "regulation", "risk", "fed", "capital"]
 category: fed
 draft: false
@@ -81,9 +81,11 @@ All thirty-two banks passed in 2026. Their aggregate capital ratio fell 1.6 perc
 
 ## How the Stress Capital Buffer works
 
-The projected decline in capital helps determine each bank’s [Stress Capital Buffer](/en/glossary/scb/). Its calculation is simple in principle: take the starting CET1 ratio, subtract the lowest point reached during the nine quarters of stress, and add the dividends planned over a year, with a 2.5% floor. The result becomes a firm-specific capital requirement, added to the bank's minimums.
+The [Stress Capital Buffer](/en/glossary/scb/), or SCB, is a capital requirement specific to each bank. Start with the fall from the initial CET1 ratio to its lowest projected level under stress. Then add planned common-stock dividends as a share of risk-weighted assets at that low point. The [final rule, effective December 1, 2026](https://www.govinfo.gov/content/pkg/FR-2026-10-02/html/2026-20246.htm), uses dividends planned for quarters five through eight of the current planning horizon. The buffer has a **2.5%** floor.
 
-The stakes are large, because this buffer sets the bank's room to manoeuvre. The more a bank suffers in the scenario, the higher its buffer, and the less capital it has left to distribute in dividends and buybacks. The stress test is therefore no consequence-free exam: it fixes, bank by bank, how much capital each must retain rather than return. It is the channel through which a poor result is paid for in fewer buybacks, which explains the attention investors give it. In 2026, notably, the Fed froze the buffer requirements while finalizing a revision of its framework, a point worth dwelling on.
+In a hypothetical example, two eligible tests show CET1 declines of **3.0 and 4.0 percentage points**. Planned dividends of **$600 million** against **$200 billion** of risk-weighted assets add **0.3 percentage point**. Once averaging applies, the SCB is **(3.0 + 4.0) ÷ 2 + 0.3 = 3.8%**.
+
+The [Fed left existing SCBs in place in 2026](https://www.federalreserve.gov/publications/files/large-bank-capital-requirements-20260624.pdf). Under the final rule’s transition, requirements taking effect on **January 1, 2028** use the new dividend window without averaging. For firms subject to averaging, the requirements effective **January 1, 2029** first average the 2027 and 2028 stress declines. Category IV firms that skip the 2027 test have a separate dividend adjustment.
 
 ## The limits of the exercise
 
@@ -93,7 +95,7 @@ The fourth limitation matters most during a bank run. The test focuses on whethe
 
 ## Reading the stress test in practice
 
-The Fed publishes scenarios in February and results in June. The new buffer applies later. Compare the decline in each bank’s CET1 ratio to see which balance sheets are most exposed. Look for the largest losses in commercial real estate, credit cards or trading. Revenue before provisions helps absorb those losses before they eat into capital. The resulting buffer determines how much capital the bank must retain and how much it can use for share buybacks.
+The Fed publishes scenarios in February and results in June. Check the applicable buffer and its effective date in the Fed’s published capital requirements. Compare the decline in each bank’s CET1 ratio to see which balance sheets are most exposed. Look for the largest losses in commercial real estate, credit cards or trading. Revenue before provisions helps absorb those losses before they eat into capital. The resulting buffer determines how much capital the bank must retain and how much it can use for share buybacks.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
 <svg viewBox="0 0 720 330" role="img" aria-label="How to read a bank stress test result" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
@@ -118,7 +120,7 @@ The Fed publishes scenarios in February and results in June. The new buffer appl
   <text x="64" y="287" fill="#8b909b" font-size="11.5">the deposit run the test does not capture. The 2023 SVB case.</text>
   <text x="32" y="318" fill="#8b909b" font-size="11">l0g reading, from the guide to bank soundness.</text>
 </svg>
-<figcaption>Five things outrank the binary verdict: the capital drawdown, the stress buffer it produces, the source of losses, the revenue cushion, and above all what the test does not see, <strong>the liquidity run</strong>. l0g reading.</figcaption>
+<figcaption>Five things outrank the binary verdict: the capital drawdown, the applicable stress buffer, the source of losses, the revenue cushion, and above all what the test does not see, <strong>the liquidity run</strong>. l0g reading.</figcaption>
 </figure>
 
 A stress test tells you how a bank might weather the recession the Fed modelled. Our [guide to bank soundness](/en/guides/read-bank-health/) takes up the next question. If depositors rushed to withdraw their money, how much cash could the bank raise, and what losses would it incur selling assets?

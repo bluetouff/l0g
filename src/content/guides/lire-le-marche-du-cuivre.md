@@ -1,15 +1,15 @@
 ---
-title: "Lire le marché du cuivre : Dr. Copper, LME, tarifs et déficit"
+title: "Lire le marché du cuivre : Dr. Copper, LME, tarifs et bilan de l’offre"
 description: "Guide de référence sur le marché du cuivre : pourquoi on l'appelle Dr. Copper, où se forme son prix entre Londres, New York et Shanghai, le grand écart COMEX-LME provoqué par le tarif américain, l'offre minière concentrée et le signal des frais de fonderie (TC/RC), la demande tirée par l'électrification, et le déficit attendu en 2026. Avec un métal autour de 13 000 dollars la tonne comme fil conducteur."
-summary: "Le cuivre est surnommé Dr. Copper parce que son prix suit la santé de l'industrie mondiale, mais il est devenu aussi le métal de l'électrification, des réseaux électriques aux véhicules électriques. Son prix se forme entre trois bourses, le London Metal Exchange (LME), le COMEX de New York et le SHFE de Shanghai, dont l'écart s'est creusé en 2025-2026 sous l'effet du tarif douanier américain. Le lire suppose de suivre les stocks, la courbe, les frais de fonderie (TC/RC) comme signal de tension sur l'offre, et la demande chinoise, alors que le marché s'oriente vers un déficit et que le métal cote autour de 13 000 dollars la tonne."
+summary: "Le cours du cuivre reflète le cycle industriel, l’offre des mines, le raffinage et les déplacements de métal entre places. Suivez les écarts entre le LME, le COMEX et Shanghai, les frais facturés par les fondeurs et les révisions du bilan mondial de cuivre raffiné."
 pubDate: 2026-07-11T16:00:00+02:00
-updatedDate: 2026-07-11T16:00:00+02:00
+updatedDate: 2026-12-31T16:24:00+01:00
 tags: ["cuivre", "matières premières", "macro", "marchés"]
 category: marches
 draft: false
 ---
 
-*On dit du cuivre qu'il a un doctorat en économie. Présent dans presque tout ce que l'industrie fabrique, du câble électrique au moteur, du bâtiment au smartphone, son prix a longtemps servi de bulletin de santé du monde. Mais le métal rouge a changé de statut : il est devenu la matière première de l'électrification, celle sans laquelle il n'y a ni réseau, ni voiture électrique, ni centre de données. En 2026, il cote autour de 13 000 dollars la tonne, un niveau record, tiraillé entre un déficit d'offre structurel et un tarif américain qui a coupé son prix en deux selon qu'on l'achète à Londres ou à New York. Ce guide explique comment lire ce marché devenu stratégique.*
+*Le prix du cuivre réagit à l’activité des usines et du bâtiment. Le métal est aussi utilisé dans les réseaux électriques et les véhicules électriques. Pour interpréter une variation de cours, commencez par relever la bourse, l’échéance et le stade de production où apparaît la tension.*
 
 ## Dr. Copper, baromètre de l'économie
 
@@ -22,25 +22,16 @@ Cette lecture reste valable, mais elle est désormais brouillée par une seconde
 Le prix mondial du cuivre se fixe d'abord au [London Metal Exchange](/glossaire/london-metal-exchange/), le LME, la bourse des métaux de base. Elle cote un prix comptant et un prix à trois mois, et gère un réseau d'entrepôts agréés dont les stocks sont scrutés comme un baromètre de tension : des stocks qui fondent signalent un marché physique tendu. À côté du LME, deux autres places comptent : le [COMEX](/glossaire/comex/) de New York, référence du marché américain, et le SHFE de Shanghai, miroir de la demande chinoise. En temps normal, ces trois prix évoluent de concert, à des écarts près qui reflètent le transport et les taxes.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 290" role="img" aria-label="Le déficit de cuivre raffiné attendu en 2026 selon les institutions" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="290" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Un marché qui bascule en déficit</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Déficit du marché du cuivre raffiné attendu en 2026, en milliers de tonnes.</text>
-  <text x="40" y="96" fill="#d6d9df" font-size="12">ICSG (groupe d'étude international)</text>
-  <rect x="40" y="106" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="106" width="150" height="22" fill="#5eead4" opacity="0.9"></rect>
-  <text x="198" y="123" fill="#5eead4" font-size="12" font-weight="700">150 kt</text>
-  <text x="40" y="158" fill="#d6d9df" font-size="12">J.P. Morgan</text>
-  <rect x="40" y="168" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="168" width="330" height="22" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="378" y="185" fill="#f5b13d" font-size="12" font-weight="700">330 kt</text>
-  <text x="40" y="220" fill="#d6d9df" font-size="12">Morgan Stanley</text>
-  <rect x="40" y="230" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="230" width="600" height="22" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="632" y="247" fill="#0c0d10" font-size="12" font-weight="700" text-anchor="end">600 kt</text>
-  <text x="32" y="280" fill="#8b909b" font-size="11">Sources : ICSG, J.P. Morgan, Morgan Stanley. Prix autour de 13 000 $/tonne en 2026.</text>
-</svg>
-<figcaption>Selon les institutions, le marché du cuivre raffiné devrait manquer de <strong>150 000 à 600 000 tonnes</strong> en 2026, à cause de ruptures minières et d'une demande soutenue. Un déficit qui soutient un prix déjà proche de ses records, autour de <strong>13 000 dollars la tonne</strong>. Sources : ICSG, J.P. Morgan, Morgan Stanley.</figcaption>
+<table>
+<caption>Prévisions de l’ICSG pour le bilan 2026 du cuivre raffiné</caption>
+<thead><tr><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Prévision publiée</th><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Solde</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Octobre 2025</th><td>−150 000 t</td></tr>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Avril 2026</th><td>+96 000 t</td></tr>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Octobre 2026</th><td>+104 000 t</td></tr>
+</tbody>
+</table>
+<figcaption>Un solde négatif indique un déficit. La <a href="https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/">prévision d’avril</a> rappelle celle d’octobre 2025. La <a href="https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/">publication d’octobre 2026</a> donne la révision suivante.</figcaption>
 </figure>
 
 Ce bel équilibre à trois prix a volé en éclats en 2025. La raison n'est pas géologique, elle est douanière, et elle mérite qu'on s'y arrête, car elle illustre comment une décision politique peut fracturer un marché mondial.
@@ -75,7 +66,7 @@ Ce grand écart est riche d'enseignements. Il rappelle que le cuivre n'est pas u
 
 Sous l'agitation des prix, la contrainte de fond est géologique et lente. La production minière de cuivre est concentrée dans quelques pays, Chili, Pérou, République démocratique du Congo, Indonésie, exposés aux aléas politiques, sociaux et climatiques. Ouvrir une nouvelle mine prend de dix à vingt ans entre la découverte et la première production : l'offre est donc incapable de répondre vite à un choc de demande. Et la teneur du minerai extrait baisse tendanciellement, obligeant à remuer toujours plus de roche pour la même quantité de métal, ce qui alourdit les coûts et la consommation d'énergie et d'eau.
 
-En 2026, ces fragilités se sont matérialisées par des ruptures dans plusieurs grands pays producteurs, nourrissant le déficit attendu. Nous avions décrit ces tensions, aggravées par des facteurs conjoncturels comme le détroit d'Ormuz et El Niño, dans notre article sur [le shortage de cuivre](/posts/cuivre-shortage-ormuz-el-nino-2026/). L'offre de cuivre ne se décrète pas ; elle se construit sur une décennie, et le monde n'a pas assez investi dans la précédente.
+Le bilan soustrait la consommation de cuivre raffiné de la production de cuivre raffiné. En avril 2026, l’ICSG a expliqué son passage à un excédent prévu par une demande revue à la baisse et une production de cuivre raffiné secondaire revue à la hausse. Les trois estimations portent sur la même année. Le bilan définitif peut encore différer.
 
 ## Le signal des fondeurs : les TC/RC
 
@@ -122,7 +113,7 @@ Une dernière précaution s'impose sur le fameux signal Dr. Copper. Le cuivre re
 - [International Copper Study Group (ICSG)](https://icsg.org/) : données mondiales de production, consommation et équilibre du marché du cuivre.
 - [London Metal Exchange, prix et stocks du cuivre](https://www.lme.com/en/metals/non-ferrous/lme-copper) : référence mondiale du prix et des entrepôts.
 - Goldman Sachs Research et ING, analyses de l'impact du tarif américain (Section 232) sur l'écart COMEX-LME, 2026.
-- Morgan Stanley, J.P. Morgan et ICSG, estimations du déficit du marché du cuivre raffiné en 2026 (150 000 à 600 000 tonnes).
+- [ICSG, prévision d’avril 2026](https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/) et [prévision d’octobre 2026](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/). Estimations successives du bilan mondial de cuivre raffiné.
 - l0g, [Cuivre : le shortage qui arrive par Ormuz et El Niño](/posts/cuivre-shortage-ormuz-el-nino-2026/).
 - Guides liés : [Lire le marché de l'or](/guides/lire-le-marche-de-l-or/), [Lire le marché de l'uranium](/guides/lire-le-marche-de-l-uranium/) et [Lire le marché pétrolier](/guides/lire-le-marche-petrolier/).
 </content>

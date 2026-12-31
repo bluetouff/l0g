@@ -3,7 +3,7 @@ title: "Lire le JOLTS : sous le capot du marché du travail américain"
 description: "Guide de référence sur le Job Openings and Labor Turnover Survey : ce que le JOLTS mesure que le NFP ne voit pas, les cinq chiffres clés (postes vacants, embauches, démissions, licenciements, séparations totales), le taux de démission comme thermomètre de la confiance des salariés, le ratio postes vacants sur chômeurs suivi par la Fed, la courbe de Beveridge et le débat sur l'atterrissage en douceur, les pièges de mesure, et le régime de 2026 d'un marché gelé à faible rotation. Avec le rapport de mai 2026 comme cas d'école."
 summary: "Le JOLTS (Job Openings and Labor Turnover Survey) est la radiographie des flux du marché du travail américain, là où le NFP n'en donne que le solde net. Il mesure les postes vacants, les embauches, les démissions et les licenciements. Le lire suppose de suivre le taux de démission, thermomètre de la confiance des salariés, et le ratio postes vacants sur chômeurs, jauge de tension privilégiée de la Fed. En 2026, ces indicateurs décrivent un marché gelé : peu d'embauches, peu de licenciements, peu de rotation."
 pubDate: 2026-07-08T08:00:00+02:00
-updatedDate: 2026-07-08T08:00:00+02:00
+updatedDate: 2026-12-31T16:24:00+01:00
 tags: ["macro", "emploi", "banques centrales"]
 category: macro
 draft: false
@@ -20,7 +20,7 @@ Cette distinction entre stock et flux est la clé. Un marché peut afficher un s
 
 ## Les cinq chiffres clés
 
-Le JOLTS se lit à travers cinq grandeurs. Les **postes vacants** mesurent la demande de travail non satisfaite : les emplois ouverts, activement pourvus, qu'une entreprise pourrait combler sous trente jours. Les **embauches** comptent les recrutements du mois. Les **séparations totales** regroupent tous les départs, eux-mêmes scindés en trois : les **démissions**, départs volontaires, les **licenciements et renvois**, départs subis, et un reliquat (retraites, transferts, décès). En mai 2026, l'économie américaine comptait [7,6 millions de postes vacants, 5,2 millions d'embauches, 3,1 millions de démissions et 1,7 million de licenciements](https://www.bls.gov/news.release/jolts.nr0.htm), pour 5,1 millions de séparations totales.
+Le JOLTS se lit à travers cinq grandeurs. Les **postes vacants** mesurent la demande de travail non satisfaite : les postes ouverts au recrutement externe pour lesquels le travail pourrait commencer dans les trente jours. Les **embauches** comptent les recrutements du mois. Les **séparations totales** regroupent tous les départs, eux-mêmes scindés en trois : les **démissions**, départs volontaires, les **licenciements et renvois**, départs subis, et un reliquat (retraites, transferts, décès). En mai 2026, l'économie américaine comptait [7,6 millions de postes vacants, 5,2 millions d'embauches, 3,1 millions de démissions et 1,7 million de licenciements](https://www.bls.gov/news.release/jolts.nr0.htm), pour 5,1 millions de séparations totales.
 
 <InfographicBars
   title="Les flux du marché du travail (mai 2026)"
@@ -33,7 +33,7 @@ Le JOLTS se lit à travers cinq grandeurs. Les **postes vacants** mesurent la de
     { label: "Démissions (départs volontaires)", value: 3.1, valueLabel: "3,1 M", tone: "amber" },
     { label: "Licenciements et renvois", value: 1.7, valueLabel: "1,7 M", tone: "muted" },
   ]}
-  note="Les postes vacants dépassent nettement les embauches : de la demande non pourvue subsiste."
+  note="Postes vacants en fin de mois. Les autres barres cumulent les mouvements du mois."
   source="Source : BLS, Job Openings and Labor Turnover Survey (mai 2026)."
   caption="Sous le solde net du NFP, des millions de mouvements : le JOLTS distingue la demande (postes vacants), le recrutement (embauches) et la nature des départs (démissions volontaires contre licenciements subis). Source : BLS."
 />
@@ -42,41 +42,13 @@ Le JOLTS se lit à travers cinq grandeurs. Les **postes vacants** mesurent la de
 
 De ces cinq chiffres, le plus riche en signal est le taux de démission, soit les démissions rapportées à l'emploi total. Un salarié ne démissionne que s'il est confiant de retrouver mieux ailleurs : le taux de démission mesure donc la confiance des travailleurs, et par ricochet la pression sur les salaires, puisqu'un marché où l'on quitte facilement son poste force les employeurs à payer davantage pour retenir.
 
-Sa trajectoire raconte le cycle. Au plus fort de la « Grande Démission » de 2021-2022, le taux avait culminé autour de 3 %, signe d'un marché brûlant. En 2026, il est retombé à **2,0 %**, en deçà même de son niveau d'avant-pandémie, proche de 2,3 %. Concrètement, les salariés sont devenus prudents : ils restent en poste, hésitent à changer, la pression salariale se desserre et confirme un marché qui refroidit. Un taux de démission qui baisse est un signal avancé de ralentissement, souvent avant que le chômage ne bouge.
-
-<InfographicBars
-  title="Le taux de démission, baromètre de la confiance"
-  subtitle="Démissions en part de l'emploi, en %."
-  max={3}
-  items={[
-    { label: "Pic de la « Grande Démission » (2022)", value: 3.0, valueLabel: "~3,0 %", tone: "muted" },
-    { label: "Avant-pandémie (2019)", value: 2.3, valueLabel: "~2,3 %", tone: "amber" },
-    { label: "Aujourd'hui (2026)", value: 2.0, valueLabel: "2,0 %", tone: "signal" },
-  ]}
-  note="Sous son niveau d'avant-pandémie : les salariés hésitent à changer d'emploi."
-  source="Sources : BLS (JOLTS), Federal Reserve Bank of St. Louis (FRED)."
-  caption="Retombé à 2,0 %, sous sa norme d'avant-Covid, le taux de démission dit des salariés devenus prudents et une pression salariale qui reflue. Sources : BLS, FRED."
-/>
+Le [BLS, tableau 4](https://www.bls.gov/news.release/archives/jolts_06302026.htm) publie un taux de démission de **1,9 % en mai 2026**, corrigé des variations saisonnières. Ce taux rapporte les départs volontaires du mois à l’emploi. Les démissions réagissent notamment aux occasions de changer d’employeur. Pour les comparer dans le temps, gardez le même périmètre et utilisez les taux publiés, qui peuvent différer d’un calcul sur les effectifs arrondis.
 
 ## Le ratio postes vacants sur chômeurs, la jauge de la Fed
 
 L'indicateur que la Réserve fédérale a le plus suivi ces dernières années est un rapport : le nombre de postes vacants divisé par le nombre de chômeurs. Il mesure la tension du marché, combien d'emplois ouverts s'offrent à chaque demandeur. À l'équilibre d'avant-pandémie, il tournait autour de 1,2 poste par chômeur. La surchauffe de 2022 l'avait propulsé à près de 2,0, un déséquilibre inédit qui nourrissait l'inflation salariale. Son reflux était précisément l'objectif implicite de la Fed : faire baisser la demande de travail sans provoquer de vague de licenciements.
 
-En 2026, ce ratio est retombé autour de **0,95**, sous même sa norme d'avant-pandémie. La tension s'est entièrement résorbée. C'est un point d'inflexion délicat, car tant que le ratio baissait depuis 2,0, il le faisait en réduisant les postes vacants, sans détruire d'emplois. Passé sous 1,0, la marge de refroidissement indolore s'amenuise : une baisse supplémentaire de la demande risque désormais de se traduire en hausse du chômage plutôt qu'en simple recul des offres.
-
-<InfographicBars
-  title="Postes vacants par chômeur : la tension évacuée"
-  subtitle="Ratio du nombre de postes vacants au nombre de chômeurs."
-  max={2}
-  items={[
-    { label: "Surchauffe (2022)", value: 2.0, valueLabel: "~2,0", tone: "muted" },
-    { label: "Avant-pandémie (2019)", value: 1.2, valueLabel: "~1,2", tone: "amber" },
-    { label: "Aujourd'hui (2026)", value: 0.95, valueLabel: "~0,95", tone: "signal" },
-  ]}
-  note="Sous 1,0 : moins d'un poste vacant par chômeur, la marge de refroidissement indolore se réduit."
-  source="Sources : BLS (JOLTS, chômage), MacroMicro."
-  caption="De près de 2 postes par chômeur en 2022 à environ 0,95 en 2026 : la tension du marché s'est entièrement résorbée. Le prochain cran de refroidissement pèsera davantage sur l'emploi. Sources : BLS, MacroMicro."
-/>
+En mai 2026, le [JOLTS, tableau 1](https://www.bls.gov/news.release/archives/jolts_06302026.htm) compte **7 594 000 postes vacants**. L’[enquête auprès des ménages, tableau A-1](https://www.bls.gov/news.release/archives/empsit_06052026.htm) recense **7 307 000 chômeurs**. Les deux séries sont corrigées des variations saisonnières. La division **7 594 000 ÷ 7 307 000 ≈ 1,04** donne un peu plus d’un poste vacant par chômeur. Ce rapport agrège des métiers et des territoires différents. Son passage sous 1 ne constitue pas un seuil mécanique de baisse de l’emploi.
 
 ## La courbe de Beveridge et l'atterrissage en douceur
 
@@ -90,11 +62,13 @@ Le JOLTS partage les faiblesses des enquêtes du BLS, en plus marqué. Son écha
 
 Deux précautions supplémentaires. D'abord, la définition des postes vacants est stricte, un poste ouvert, activement pourvu, à combler sous trente jours, mais elle repose sur le déclaratif des entreprises, sensible aux annonces d'emploi en ligne parfois fantômes ou jamais retirées. Ensuite, le décalage temporel : le JOLTS retarde d'un mois sur le rapport emploi : un indicateur de confirmation plus que de surprise. On l'utilise pour valider ou nuancer une tendance, pas pour trader la seconde.
 
-## 2026 : un marché gelé
+<span id="2026--un-marché-gelé"></span>
 
-Le régime de 2026 se lit d'un mot : la glaciation. Les postes vacants se sont stabilisés autour de 7,6 millions, les embauches à 5,2 millions, mais démissions et licenciements sont tous deux bas. C'est la configuration du « peu d'embauches, peu de licenciements » : les entreprises ne recrutent plus guère mais ne débauchent pas encore, et les salariés, faute de confiance, restent en place. Un marché qui n'est ni en expansion ni en contraction franche, mais figé.
+## Le marché du travail en mai 2026
 
-Cette lecture éclaire la prudence de la Fed. Un marché gelé peut basculer vite, car le faible niveau de licenciements est un plancher fragile : si les entreprises passent du gel des embauches aux coupes d'effectifs, le chômage grimpe d'un coup. La banque centrale le surveille à travers ses [projections du dot plot](/guides/lire-le-dot-plot-sep/), et la question de fond du moment le recoupe, l'effet réel de l'automatisation sur l'emploi, traitée dans notre article sur l'[IA et la productivité](/posts/ia-et-productivite-entre-gains-mesures-et-effets-supposes/). Le JOLTS ne tranche pas ce débat, mais il en donne le premier thermomètre.
+En mai 2026, le BLS comptait environ 7,6 millions de postes vacants et 5,2 millions d’embauches. Les postes vacants sont un stock mesuré le dernier jour ouvrable du mois. Les embauches et les départs cumulent les mouvements pendant le mois. Il faut suivre plusieurs relevés pour juger si le ralentissement des recrutements s’accompagne d’une hausse des licenciements.
+
+Le [calendrier du BLS](https://www.bls.gov/schedule/2026/home.htm) aide à retrouver la période de référence. Pour refaire l’exemple de mai, reprenez le [communiqué daté du 30 juin](https://www.bls.gov/news.release/archives/jolts_06302026.htm).
 
 ## Lire le JOLTS en pratique
 
@@ -109,5 +83,5 @@ Ce rapport se croise avec l'inflation salariale, dont le guide sur le [CPI](/gui
 - [BLS, « Job Openings and Labor Turnover Summary » (mai 2026)](https://www.bls.gov/news.release/jolts.nr0.htm) : 7,6 millions de postes vacants, 5,2 millions d'embauches, 3,1 millions de démissions, 1,7 million de licenciements, 5,1 millions de séparations totales.
 - [BLS, page d'accueil et méthodologie du JOLTS](https://www.bls.gov/jlt/) : définition des postes vacants, des embauches et des séparations, taille de l'échantillon, calendrier de publication.
 - [Federal Reserve Bank of St. Louis (FRED), Job Openings: Total Nonfarm (JTSJOL)](https://fred.stlouisfed.org/series/JTSJOL) : séries historiques des postes vacants et du taux de démission, comparaison avec l'avant-pandémie et le pic de 2022.
-- [MacroMicro, Job Openings and Labor Turnover Survey (JOLTS)](https://en.macromicro.me/charts/87/jolts) : ratio postes vacants sur chômeurs (environ 0,95 en 2026, près de 2,0 en 2022), taux de démission à 2,0 %.
+- [BLS, situation de l’emploi en mai 2026](https://www.bls.gov/news.release/archives/empsit_06052026.htm). Le tableau A-1 fournit le nombre de chômeurs corrigé des variations saisonnières.
 - [Economic Policy Institute, analyse mensuelle du JOLTS](https://www.epi.org/indicators/jolts/) : lecture du taux de démission comme baromètre de la confiance des salariés, dynamique du marché à faible rotation.
