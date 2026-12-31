@@ -23,20 +23,7 @@ Copper still responds to the business cycle. Electrification also creates demand
 
 The world price of copper is set first at the [London Metal Exchange](/en/glossary/london-metal-exchange/), the LME, the base-metals exchange. It quotes a cash price and a three-month price, and runs a network of approved warehouses whose stocks are watched as a tightness barometer: dwindling stocks signal a tight physical market. Alongside the LME, two other venues matter: New York's [COMEX](/en/glossary/comex/), the US benchmark, and Shanghai's SHFE, a mirror of Chinese demand. In normal times, these three prices move together, give or take gaps that reflect transport and taxes.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<table>
-<caption>ICSG forecasts for the 2026 refined copper balance</caption>
-<thead><tr><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Forecast published</th><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Balance</th></tr></thead>
-<tbody>
-<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">October 2025</th><td>−150,000 t</td></tr>
-<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">April 2026</th><td>+96,000 t</td></tr>
-<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">October 2026</th><td>+104,000 t</td></tr>
-</tbody>
-</table>
-<figcaption>Negative values indicate a deficit. The <a href="https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/">April release</a> gives the October 2025 comparison. The <a href="https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/">October 2026 release</a> gives the next revision.</figcaption>
-</figure>
-
-This neat three-price balance shattered in 2025. The reason is not geological, it is a tariff, and it is worth pausing on, because it shows how a political decision can fracture a global market.
+A tariff can change the economics of shipping copper to the United States. The first step is to identify which form of copper the measure covers.
 
 <span id="the-2026-split-the-tariff-that-cuts-the-price-in-two"></span>
 
@@ -55,13 +42,30 @@ The example applies the duty to the same customs value, before the freight and o
 
 Beneath the price turbulence, the underlying constraint is geological and slow. Copper mine production is concentrated in a few countries, Chile, Peru, the Democratic Republic of Congo, Indonesia, exposed to political, social and climatic hazards. Opening a new mine takes ten to twenty years from discovery to first production, which leaves supply unable to respond quickly to a demand shock. And the grade of the ore mined is trending down: more and more rock must be moved for the same amount of metal, raising costs and energy and water use.
 
-The balance is refined production minus refined use. In April 2026, the ICSG cited lower expected usage and higher secondary refined production as reasons its forecast moved into surplus. These are three forecasts for the same year. None of the three figures is a final outturn.
+The global **refined copper balance** is refined output minus refined usage. In its [October 14, 2026 forecast](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/), the International Copper Study Group (ICSG) projected surpluses of about **104,000 tonnes in 2026** and **368,000 tonnes in 2027**. The calculation uses apparent consumption for China.
+
+<figure class="infographic" style="padding-bottom:1.75rem">
+<table>
+<caption>ICSG forecasts for the 2026 refined copper balance</caption>
+<thead><tr><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Forecast published</th><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Balance</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">October 2025</th><td>−150,000 t</td></tr>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">April 2026</th><td>+96,000 t</td></tr>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">October 2026</th><td>+104,000 t</td></tr>
+</tbody>
+</table>
+<figcaption>Three forecasts for the same year. In <a href="https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/">April 2026</a>, ICSG cut its estimate of usage and raised its forecast for output from scrap. In <a href="https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/">October</a>, it raised the projected surplus by another 8,000 tonnes.</figcaption>
+</figure>
+
+To check the figures, use the “World adjusted” row on page 2 of the [October release](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/). The figures are in thousands of tonnes. For 2027, refined output minus usage gives **29,673 − 29,305 = 368**, or 368,000 tonnes. For 2026, the displayed figures give 28,693 − 28,590 = 103. The published balance is 104. Rounding the components could account for the difference of 1,000 tonnes. The table above uses ICSG’s published balance.
 
 ## The smelters' signal: TC/RCs
 
-There is a leading tightness indicator that insiders watch closely, invisible to the public: [TC/RCs](/en/glossary/tc-rc/), treatment and refining charges. These are the sums smelters charge mines to turn copper concentrate, the crushed and enriched rock that leaves the mine, into usable refined metal. Their level tells the balance of power between mines and smelters.
+[Treatment and refining charges](/en/glossary/tc-rc/) (TC/RCs) are deducted from the value of the concentrate a mine sells. When smelters compete for a limited number of cargoes, they can cut their charges to secure feedstock.
 
-When concentrate is plentiful, smelters hold the upper hand and charge dearly: TC/RCs are high. When concentrate grows scarce, smelters fight to secure supply and cut their charges, sometimes to the point of working at a loss. In 2025-2026, TC/RCs fell into negative territory, an unheard-of sustained event: a sign of concentrate scarcity at the source, coupled with smelter overcapacity, notably Chinese. It is one of the most reliable signals that copper tightness truly comes from deep in the mine, not just from trading floors.
+The [International Energy Agency (IEA)](https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary) distinguishes the annual benchmark treatment charge, settled at **$0 per tonne in 2026**, from spot charges, which had turned negative. Those terms reflect the availability of **concentrate** relative to smelters’ needs.
+
+In [ICSG’s 2026 forecast](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/), limited concentrate supplies constrained primary electrolytic production. ICSG also projected growth in copper output from scrap and from solvent extraction and electrowinning. Both routes add to the supply of refined copper without drawing on the same shipments of concentrate.
 
 ## Demand: China and electrification
 
@@ -91,11 +95,11 @@ Beyond China, global electrification sets a floor of structural demand. Grids to
 
 The economics of secondary metal deserve their own reading: our analysis of [European aluminium scrap and export restrictions](/en/analysis/eu-aluminium-scrap-export-restrictions-recycling/) examines alloy quality and the interests of collectors and remelters.
 
-One analyst's caveat, so as not to slip into the tale of the inevitable super-cycle. A high price calls forth responses: substitution of copper by aluminium in some uses, more recycling, efficiency. And a severe global recession would sink cyclical demand far faster than electrification supports it. The deficit is likely, it is not guaranteed, and shortage forecasts have often been wrong in the past.
+For **2035**, the [IEA’s 2026 outlook](https://www.iea.org/reports/global-critical-minerals-outlook-2026/outlook) compares expected output from existing mines and announced projects with primary copper requirements. It deducts secondary supply from demand and accounts for refining losses. In the Stated Policies Scenario (STEPS), base-case mine supply would cover about 75% of those requirements, leaving a **25% gap**. New projects or more recycling could narrow it. ICSG’s 2027 surplus measures refined copper output against usage in that year.
 
 ## Reading the copper market in practice
 
-Reading copper means combining several dials. The LME price and curve give the world reference, and the slope, [contango](/en/glossary/contango/) or [backwardation](/en/glossary/backwardation/), says whether the market is abundant or tight in the near term. Warehouse stocks at the LME, COMEX and SHFE measure physical availability. The COMEX-LME gap, now, reveals the effect of the US tariff more than the fundamental balance, a trap to avoid. TC/RCs signal tightness at the source, at the concentrate level. And Chinese demand data, imports and activity, remain the leading cyclical driver.
+Start with the delivery date. LME [contango](/en/glossary/contango/) or [backwardation](/en/glossary/backwardation/) and deliverable stocks help gauge near-term availability. Then compare concentrate treatment charges with the annual refined balance. For a longer horizon, check when mines are due to start production and how much copper is expected to come from scrap.
 
 One last caution about the famous Dr. Copper signal. Copper remains a valuable barometer of industry, but its message is now distorted: by tariff-related flows, by electrification demand that partly disconnects it from the short cycle, and by financial positions on COMEX. Rising copper no longer necessarily means the economy is accelerating; it may reflect a mine shortage, tariff stockpiling or a bet on the transition. The doctor still examines the world economy, but its diagnosis must now be read with more caution than before.
 
@@ -105,6 +109,7 @@ One last caution about the famous Dr. Copper signal. Copper remains a valuable b
 - [London Metal Exchange, copper price and stocks](https://www.lme.com/en/metals/non-ferrous/lme-copper): the world reference for price and warehouses.
 - [White House, December 30, 2026 proclamation on copper imports](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/).
 - [ICSG, April 2026 forecast](https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/) and [October 2026 forecast](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/). Successive estimates for the global refined copper balance.
+- IEA, *Global Critical Minerals Outlook 2026*. [Smelter charges](https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary) and [mine supply versus primary requirements in 2035](https://www.iea.org/reports/global-critical-minerals-outlook-2026/outlook).
 - l0g, [Copper: the shortage arriving via Hormuz and El Niño](/en/analysis/copper-shortage-hormuz-el-nino/).
 - Related guides: [Reading the gold market](/en/guides/read-gold-market/), [Reading the uranium market](/en/guides/read-uranium-market/) and [Reading the oil market](/en/guides/read-oil-market/).
 </content>

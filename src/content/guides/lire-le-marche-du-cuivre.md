@@ -21,20 +21,7 @@ Cette lecture reste valable, mais elle est désormais brouillée par une seconde
 
 Le prix mondial du cuivre se fixe d'abord au [London Metal Exchange](/glossaire/london-metal-exchange/), le LME, la bourse des métaux de base. Elle cote un prix comptant et un prix à trois mois, et gère un réseau d'entrepôts agréés dont les stocks sont scrutés comme un baromètre de tension : des stocks qui fondent signalent un marché physique tendu. À côté du LME, deux autres places comptent : le [COMEX](/glossaire/comex/) de New York, référence du marché américain, et le SHFE de Shanghai, miroir de la demande chinoise. En temps normal, ces trois prix évoluent de concert, à des écarts près qui reflètent le transport et les taxes.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<table>
-<caption>Prévisions de l’ICSG pour le bilan 2026 du cuivre raffiné</caption>
-<thead><tr><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Prévision publiée</th><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Solde</th></tr></thead>
-<tbody>
-<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Octobre 2025</th><td>−150 000 t</td></tr>
-<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Avril 2026</th><td>+96 000 t</td></tr>
-<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Octobre 2026</th><td>+104 000 t</td></tr>
-</tbody>
-</table>
-<figcaption>Un solde négatif indique un déficit. La <a href="https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/">prévision d’avril</a> rappelle celle d’octobre 2025. La <a href="https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/">publication d’octobre 2026</a> donne la révision suivante.</figcaption>
-</figure>
-
-Ce bel équilibre à trois prix a volé en éclats en 2025. La raison n'est pas géologique, elle est douanière, et elle mérite qu'on s'y arrête, car elle illustre comment une décision politique peut fracturer un marché mondial.
+Une modification des droits de douane peut rendre la livraison aux États-Unis plus ou moins intéressante pour un négociant. Le calcul part de la forme du cuivre visée par le texte.
 
 <span id="le-grand-écart-de-2026--le-tarif-qui-coupe-le-prix-en-deux"></span>
 
@@ -53,13 +40,30 @@ Dans cet exemple, on applique le droit à la même valeur en douane, avant le fr
 
 Sous l'agitation des prix, la contrainte de fond est géologique et lente. La production minière de cuivre est concentrée dans quelques pays, Chili, Pérou, République démocratique du Congo, Indonésie, exposés aux aléas politiques, sociaux et climatiques. Ouvrir une nouvelle mine prend de dix à vingt ans entre la découverte et la première production : l'offre est donc incapable de répondre vite à un choc de demande. Et la teneur du minerai extrait baisse tendanciellement, obligeant à remuer toujours plus de roche pour la même quantité de métal, ce qui alourdit les coûts et la consommation d'énergie et d'eau.
 
-Le bilan soustrait la consommation de cuivre raffiné de la production de cuivre raffiné. En avril 2026, l’ICSG a expliqué son passage à un excédent prévu par une demande revue à la baisse et une production de cuivre raffiné secondaire revue à la hausse. Les trois estimations portent sur la même année. Le bilan définitif peut encore différer.
+Le bilan mondial du **cuivre raffiné** se calcule en retranchant l’utilisation du métal raffiné de sa production. Dans sa [prévision du 14 octobre 2026](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/), l’International Copper Study Group (ICSG) anticipait un excédent d’environ **104 000 tonnes en 2026** et **368 000 tonnes en 2027**. Pour la Chine, l’ICSG retient la consommation apparente.
+
+<figure class="infographic" style="padding-bottom:1.75rem">
+<table>
+<caption>Prévisions de l’ICSG pour le bilan 2026 du cuivre raffiné</caption>
+<thead><tr><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Prévision publiée</th><th scope="col" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Solde</th></tr></thead>
+<tbody>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Octobre 2025</th><td>−150 000 t</td></tr>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Avril 2026</th><td>+96 000 t</td></tr>
+<tr><th scope="row" style="font-size:0.8125rem;letter-spacing:normal;text-transform:none">Octobre 2026</th><td>+104 000 t</td></tr>
+</tbody>
+</table>
+<figcaption>Une seule année, trois prévisions. En <a href="https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/">avril 2026</a>, l’ICSG a revu la demande à la baisse et la production issue du recyclage à la hausse. En <a href="https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/">octobre</a>, il a relevé l’excédent prévu de 8 000 tonnes.</figcaption>
+</figure>
+
+Pour refaire le calcul, prenez la ligne « World adjusted » du tableau en page 2 du [communiqué d’octobre](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/). Les chiffres sont en milliers de tonnes. Pour 2027, la production de raffiné moins son utilisation donne **29 673 − 29 305 = 368**, soit 368 000 tonnes. Pour 2026, les valeurs affichées donnent 28 693 − 28 590 = 103. La ligne de solde publiée indique 104. L’écart de 1 000 tonnes peut tenir à l’arrondi des deux composantes. Le tableau ci-dessus reprend le solde de l’ICSG.
 
 ## Le signal des fondeurs : les TC/RC
 
-Il existe un indicateur avancé de tension que les initiés surveillent de près, invisible au grand public : les [TC/RC](/glossaire/tc-rc/), les frais de traitement et de raffinage. Ce sont les sommes que les fonderies facturent aux mines pour transformer le concentré de cuivre, la roche broyée et enrichie qui sort de la mine, en métal raffiné utilisable. Leur niveau raconte le rapport de force entre mines et fonderies.
+Les [TC/RC](/glossaire/tc-rc/) sont les frais de traitement et de raffinage déduits de la valeur du concentré que vend la mine. Quand plusieurs fonderies se disputent les mêmes cargaisons, elles peuvent réduire leurs frais pour obtenir la matière première.
 
-Quand le concentré abonde, les fonderies sont en position de force et facturent cher : les TC/RC sont élevés. Quand le concentré se raréfie, les fonderies se battent pour s'approvisionner et rabaissent leurs frais, parfois jusqu'à travailler à perte. En 2025-2026, les TC/RC sont tombés en territoire négatif, du jamais-vu durable : signe d'une pénurie de concentré à la source, doublée d'une surcapacité de fonderies, notamment chinoises. C'est l'un des signaux les plus fiables que la tension sur le cuivre vient bien du fond de la mine, et pas seulement des salles de marché.
+L’[Agence internationale de l’énergie (AIE)](https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary) distingue le tarif annuel de référence du traitement du cuivre, fixé à **0 dollar par tonne en 2026**, des frais au comptant, devenus négatifs. Le signal porte sur l’approvisionnement des fonderies en **concentré**.
+
+Le [scénario de l’ICSG pour 2026](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/) illustre la différence. La rareté du concentré freine la production primaire par voie électrolytique. L’ICSG prévoit en parallèle une hausse de la production issue du recyclage et de celle obtenue par extraction au solvant puis électroextraction. Ces deux filières alimentent le marché du raffiné sans passer par les mêmes cargaisons de concentré.
 
 ## La demande : Chine et électrification
 
@@ -87,11 +91,11 @@ Au-delà de la Chine, l'électrification mondiale installe un plancher de demand
   <figcaption>Une voiture électrique contient environ <strong>trois à quatre fois</strong> plus de cuivre qu'un modèle thermique, et les réseaux comme les renouvelables en réclament davantage encore. L'électrification installe une demande structurelle que la seule conjoncture ne dicte plus. Sources : AIE, Copper Alliance.</figcaption>
 </figure>
 
-Reste une nuance d'analyste, pour ne pas verser dans le récit du super-cycle inévitable. Un prix élevé appelle des réponses : substitution du cuivre par l'aluminium dans certains usages, recyclage accru, efficacité. Et une récession mondiale sévère ferait chuter la demande cyclique bien plus vite que l'électrification ne la soutient. Le déficit est probable, il n'est pas garanti, et les prévisions de pénurie se sont souvent trompées par le passé.
+Pour **2035**, le [rapport 2026 de l’AIE](https://www.iea.org/reports/global-critical-minerals-outlook-2026/outlook) compare la production attendue des mines existantes et des projets annoncés aux besoins en cuivre primaire. L’AIE déduit de la demande les apports du recyclage et tient compte des pertes au raffinage. Dans son scénario des politiques déclarées (STEPS), la production minière retenue comme référence couvrirait environ 75 % de ces besoins, laissant un **écart de 25 %**. De nouveaux projets ou un recours accru au recyclage peuvent réduire cet écart. L’excédent de raffiné prévu par l’ICSG pour 2027 concerne une autre année et un autre stade de production.
 
 ## Lire le marché du cuivre en pratique
 
-Lire le cuivre, c'est croiser plusieurs cadrans. Le prix et la courbe du LME donnent la référence mondiale, et le sens de la pente, [contango](/glossaire/contango/) ou [backwardation](/glossaire/backwardation/), dit si le marché est abondant ou tendu à court terme. Les stocks des entrepôts LME, COMEX et SHFE mesurent la disponibilité physique. L'écart COMEX-LME, désormais, révèle l'effet du tarif américain plus que l'équilibre fondamental, un piège à éviter. Les TC/RC signalent la tension à la source, au niveau du concentré. Et les données de demande chinoise, importations et activité, restent le premier moteur cyclique.
+Commencez par l’échéance. Le [contango](/glossaire/contango/) ou la [backwardation](/glossaire/backwardation/) sur le LME et les stocks livrables renseignent sur la disponibilité immédiate du métal. Comparez ensuite les frais de traitement du concentré au bilan annuel du raffiné. Pour juger du risque à plus long terme, examinez les dates de mise en service des mines et les hypothèses de recyclage.
 
 Une dernière précaution s'impose sur le fameux signal Dr. Copper. Le cuivre reste un baromètre précieux de l'industrie, mais son message est aujourd'hui parasité : par les flux liés aux tarifs, par la demande d'électrification qui le déconnecte en partie du cycle court, et par les positions financières sur le COMEX. Un cuivre qui monte ne dit plus forcément que l'économie accélère ; il peut refléter une pénurie minière, un stockage douanier ou un pari sur la transition. Le docteur ausculte toujours l'économie mondiale, mais il faut désormais interpréter son diagnostic avec plus de précaution qu'avant.
 
@@ -101,6 +105,7 @@ Une dernière précaution s'impose sur le fameux signal Dr. Copper. Le cuivre re
 - [London Metal Exchange, prix et stocks du cuivre](https://www.lme.com/en/metals/non-ferrous/lme-copper) : référence mondiale du prix et des entrepôts.
 - [Maison-Blanche, proclamation du 30 décembre 2026 sur les importations de cuivre](https://www.whitehouse.gov/presidential-actions/2026/12/further-strengthening-actions-taken-to-adjust-imports-of-copper-into-the-united-states/).
 - [ICSG, prévision d’avril 2026](https://icsg.org/download/2026-04-23-press-release-icsg-copper-market-forecast-2026-2027/) et [prévision d’octobre 2026](https://icsg.org/download/2026-10-14-press-release-icsg-copper-market-forecast-2026-2027/). Estimations successives du bilan mondial de cuivre raffiné.
+- AIE, *Global Critical Minerals Outlook 2026*. [Conditions de traitement du concentré](https://www.iea.org/reports/global-critical-minerals-outlook-2026/executive-summary) et [offre minière face aux besoins primaires en 2035](https://www.iea.org/reports/global-critical-minerals-outlook-2026/outlook).
 - l0g, [Cuivre : le shortage qui arrive par Ormuz et El Niño](/posts/cuivre-shortage-ormuz-el-nino-2026/).
 - Guides liés : [Lire le marché de l'or](/guides/lire-le-marche-de-l-or/), [Lire le marché de l'uranium](/guides/lire-le-marche-de-l-uranium/) et [Lire le marché pétrolier](/guides/lire-le-marche-petrolier/).
 </content>

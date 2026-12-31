@@ -3,9 +3,9 @@ title: "How to Read CBO Forecasts: the Budget Baseline and Its Traps"
 description: "A reference guide to the Congressional Budget Office: what this independent budget referee is, what it publishes, how to read a baseline through deficits, debt-to-GDP and net interest, the misunderstood current-law convention that makes it a benchmark rather than a forecast, the difference between static and dynamic scoring, and how sensitive long-term projections are to interest-rate and productivity assumptions. With 2026 figures as illustration."
 summary: "The Congressional Budget Office is the independent, nonpartisan budget agency of the U.S. Congress. Its baseline projects deficits, debt and the economy over ten years under the assumption that current law does not change. It is a benchmark, not a forecast. Reading it well requires understanding its conventions, scoring methods and sensitivity to rates and productivity."
 pubDate: 2026-07-08T18:00:00+02:00
-updatedDate: 2026-07-08T18:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-les-previsions-du-cbo"
-sourceUpdatedDate: 2026-07-07T06:35:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["macro", "debt", "us budget"]
 category: macro
 draft: false
@@ -16,7 +16,7 @@ import InfographicBars from '../../components/infographic/InfographicBars.astro'
 
 ## An independent budget referee
 
-The Congressional Budget Office was created in 1974 to give Congress an independent budget-analysis capacity separate from the executive branch. It is nonpartisan by design. It recommends no policy; it estimates the consequences of policy. That neutrality is why its numbers become the common reference for both parties, even when they attack the assumptions. Understanding the CBO starts with this: it does not say what will happen. It says what would happen under specified conditions.
+[Congress created CBO in 1974](https://www.cbo.gov/about/history) to give lawmakers a source of budget analysis independent of the executive branch. It is nonpartisan by design. It recommends no policy; it estimates the consequences of policy. That neutrality is why its numbers become the common reference for both parties, even when they attack the assumptions. Understanding the CBO starts with this: it does not say what will happen. It says what would happen under specified conditions.
 
 ## The CBO’s budget and economic projections
 
@@ -24,22 +24,20 @@ The CBO produces several documents that should not be confused. The most followe
 
 ## Reading a baseline: the numbers that matter
 
-A baseline is read through a few magnitudes, preferably as a share of GDP so they are comparable over time. First, the annual deficit: for fiscal year 2026, the CBO expects **$1.9 trillion**, or **5.8%** of GDP, unusually high outside recession or war. Second, debt held by the public, the relevant measure of the burden, projected to rise from **101%** of GDP in 2026 to **120%** in 2036. Third, net interest, now the fastest-growing line: **$1.0 trillion** in 2026, rising to **$2.1 trillion** in 2036, already above the defense budget.
+In its [February 2026 outlook](https://www.cbo.gov/publication/62105), CBO projected a federal deficit of **$1.9 trillion** for fiscal year 2026, equivalent to **5.8% of GDP**. The deficit measures the shortfall over the year. Debt held by the public measures the amount outstanding at fiscal year-end.
 
-One number deserves special attention: the primary deficit, meaning the deficit excluding interest. It separates what the state spends beyond current revenue from what it pays for past debt. When the deficit widens mostly because of interest, the problem is the stock of debt. When it comes from the primary balance, current fiscal policy is the issue.
+To see why the deficit can widen, separate net interest from the rest of the shortfall. In that projection, the primary deficit, which excludes net interest, narrowed from **2.6% of GDP in 2026 to 2.1% in 2036**. Net interest rose from **3.3% to 4.6% of GDP**, or from about $1.0 trillion to $2.1 trillion. That increase more than offset the improvement in the primary balance, pushing the total deficit to **6.7% of GDP** in 2036. CBO rounds each ratio separately.
 
 <InfographicBars
   responsive
-  title="Debt over thirty years"
-  subtitle="Federal debt held by the public, percent of GDP, CBO current-law projection."
+  title="Federal debt from 2026 to 2036"
+  subtitle="Debt held by the public at fiscal year-end, as a share of GDP"
   items={[
     { label: "2026", value: 101, valueLabel: "101%", tone: "signal" },
     { label: "2036", value: 120, valueLabel: "120%", tone: "amber" },
-    { label: "2055", value: 156, valueLabel: "156%", tone: "accent" },
   ]}
-  note="Up to roughly 172% after accounting for laws enacted since."
-  source="Sources: CBO, Budget and Economic Outlook; Long-Term Budget Outlook."
-  caption="Under current law, debt would rise from 101% of GDP in 2026 to 156% in 2055. Source: CBO."
+  caption="The February 2026 projection shows a rise of 19 percentage points of GDP over ten years."
+  source="CBO, The Budget and Economic Outlook: 2026 to 2036, Chapter 1."
 />
 
 ## The misunderstood rule: the current-law baseline
@@ -54,23 +52,26 @@ When the CBO evaluates a bill, the method matters as much as the result. A conve
 
 ## Fragile assumptions
 
-The longer the horizon, the more the baseline depends on economic assumptions whose small changes create huge gaps. The CBO projects only **1.7%** average growth over thirty years and the weakest demographic growth in U.S. history. Under current law, debt held by the public would rise from around 100% of GDP in 2025 to **156%** in 2055, or roughly 172% in projections incorporating laws enacted since.
+The 30-year exercise uses an earlier baseline. In [March 2025](https://www.cbo.gov/publication/61270), CBO projected that debt held by the public would rise from 100% of GDP in 2025 to **156% in 2055**. That projection was the starting point for the [alternative scenarios published on May 28, 2025](https://www.cbo.gov/publication/61332).
 
-But those figures are only the center of a fan. If the average interest rate on the debt diverged from the assumption by only 5 basis points per year, debt in 2055 would be **204%** of GDP in one case and **121%** in the other. Likewise, productivity higher or lower by 0.5 point per year would bring debt to 113% or push it to 203%. In other words, the gap between a manageable and explosive path rests on tiny assumptions. A single thirty-year debt number should always be read as the middle of a range, not destiny.
+CBO varied the **average interest rate on federal debt**. In 2025, the rate starts 5 basis points above or below that year’s baseline rate. The gap widens by another 5 basis points each year in the same direction. It reaches 10 basis points in 2026 and 15 in 2027.
+
+Counting both endpoints gives **(2055 − 2025 + 1) × 5 = 155 basis points**, or 1.55 percentage points on either side of the baseline rate in 2055. In the higher-rate scenario, the Treasury borrows more to cover interest payments. The additional debt then carries interest of its own.
 
 <InfographicBars
   responsive
-  title="Debt paths under the CBO scenarios"
-  subtitle="Debt held by the public in 2055, percent of GDP, under interest-rate deviations of plus or minus 5 basis points per year."
+  title="Debt in 2055 under different borrowing costs"
+  subtitle="Debt held by the public as a share of GDP · May 2025 scenarios"
   items={[
-    { label: "Rates 5 bp/year lower", value: 121, valueLabel: "121%", tone: "signal" },
-    { label: "Central baseline", value: 156, valueLabel: "156%", tone: "amber" },
-    { label: "Rates 5 bp/year higher", value: 204, valueLabel: "204%", tone: "accent" },
+    { label: "155 bp below baseline in 2055", value: 121, valueLabel: "121%", tone: "signal" },
+    { label: "March 2025 baseline", value: 156, valueLabel: "156%", tone: "amber" },
+    { label: "155 bp above baseline in 2055", value: 204, valueLabel: "204%", tone: "accent" },
   ]}
-  note="A tiny rate difference changes the trajectory completely."
-  source="Source: CBO, Long-Term Budget Outlook Under Alternative Scenarios."
-  caption="A difference of only 5 basis points per year in the average rate moves 2055 debt from 121% to 204% of GDP. Source: CBO."
+  caption="The rate gap starts at ±5 basis points (bp) in 2025 and widens by 5 bp each year. The debt ratios reflect the entire path."
+  source="CBO, long-term scenarios published May 28, 2025."
 />
+
+In a [separate test](https://www.cbo.gov/publication/61332), CBO varied total factor productivity growth in the nonfarm business sector. With annual growth 0.5 percentage points above baseline, debt reaches **113% of GDP** in 2055. With growth 0.5 percentage points below baseline, it reaches **203%**.
 
 ## Reading the CBO in practice
 
@@ -82,9 +83,8 @@ This framework applies to concrete debates. The debt and interest path documente
 
 ## Sources
 
-- [Congressional Budget Office, “The Budget and Economic Outlook: 2026 to 2036”](https://www.cbo.gov/topics/budget/outlook-budget-and-economy)
-- [CBO, “The Long-Term Budget Outlook: 2025 to 2055”](https://www.cbo.gov/publication/61270)
-- [CBO, “The Long-Term Budget Outlook Under Alternative Scenarios for the Economy and the Budget”](https://www.cbo.gov/publication/61332)
+- [CBO, February 2026 budget outlook](https://www.cbo.gov/publication/62105). Chapters 1 and 3 cover debt, deficits and net interest for fiscal years 2026 through 2036.
+- [CBO, March 2025 long-term outlook](https://www.cbo.gov/publication/61270). Table 1-1 reports federal debt held by the public through 2055.
+- [CBO, May 28, 2025 alternative scenarios](https://www.cbo.gov/publication/61332). Interest rate and productivity assumptions and the resulting debt ratios in 2055.
 - [CBO, “CBO Explains How It Develops the Budget Baseline”](https://www.cbo.gov/publication/59085)
 - [CBO, “CBO Explains the Statutory Foundations of Its Budget Baseline”](https://www.cbo.gov/publication/59208)
-- [Committee for a Responsible Federal Budget on CBO’s long-term outlook](https://www.crfb.org/blogs/debt-rises-175-gdp-under-cbos-long-term-outlook)
