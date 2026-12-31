@@ -1,16 +1,16 @@
 ---
 title: "Lire le dollar : DXY, cross-currency basis et la dette dollar offshore"
-description: "Guide de référence sur le dollar comme monnaie de financement mondiale : ce que mesure vraiment le DXY et pourquoi son panier est biaisé, l'indice large de la Fed comme meilleure boussole, la parité couverte des taux et sa rupture depuis 2008, le cross-currency basis comme prix caché du dollar et thermomètre du stress de financement, le FX swap comme repo hors bilan, la dette dollar « manquante » estimée par la BIS, les lignes de swap de la Fed comme filet offshore, et la distinction décisive entre dollar de réserve et dollar de financement. Avec le régime de 2026 en illustration."
-summary: "Le dollar ne se lit pas à un seul chiffre. Le DXY donne un cours, mais son panier suragrège l'euro et ignore la Chine ; l'indice large de la Fed corrige ce biais. Surtout, l'essentiel du dollar est ailleurs : dans une couche offshore où les non-Américains empruntent en dollars via des FX swaps, un financement hors bilan dont la BIS estime la dette « manquante » à des dizaines de milliers de milliards. Le cross-currency basis en est le thermomètre, les lignes de swap de la Fed le filet. Le lire suppose de séparer le dollar de réserve du dollar de financement."
+description: "Comment lire le DXY et le cross-currency basis, mesurer la dette en dollars hors bilan et distinguer réserves de change, transactions et coût du financement."
+summary: "Le DXY suit un panier de devises. Pour une banque qui se procure des dollars par swap de change, deux autres données comptent davantage. Combien devra-t-elle livrer à l’échéance et à quel coût pourra-t-elle renouveler le financement ? Les chiffres de la BRI et les lignes de swap de la Fed permettent de suivre ces deux risques."
 pubDate: 2026-07-08T08:00:00+02:00
-updatedDate: 2026-07-08T08:00:00+02:00
+updatedDate: 2026-12-31
 tags: ["macro", "dollar", "liquidité", "banques centrales"]
 category: marches
 draft: false
 ---
 import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
-*On parle du dollar comme d'un cours, celui du DXY, alors qu'il est d'abord une plomberie. Des milliers de milliards de dollars sont empruntés hors des États-Unis, par des acteurs qui n'en gagnent pas, via des instruments qui n'apparaissent sur aucun bilan. Ce guide reprend le dollar de bout en bout : ce que le DXY mesure et ce qu'il masque, pourquoi la parité des taux ne tient plus, comment lire le cross-currency basis, et où se cache la vraie dette dollar. L'année 2026, où un dollar mou au comptant coexiste avec un financement sous tension, sert d'illustration.*
+*Un fonds européen achète des obligations américaines. Il peut obtenir des dollars contre des euros aujourd’hui et s’engager à rendre les dollars dans trois mois. Si les obligations arrivent à échéance dans cinq ans, il devra trouver les dollars bien avant leur remboursement. Où lire cet engagement et comment mesurer le prix de son renouvellement ?*
 
 ## Le DXY, un thermomètre biaisé
 
@@ -38,76 +38,80 @@ Ce qu'il ignore compte autant que ce qu'il contient. Aucune place pour le yuan c
 
 Sous le cours de change se joue une mécanique plus profonde, celle du financement. En théorie, se procurer des dollars directement ou en synthétique, via un emprunt dans sa devise puis un échange contre dollars, devrait coûter exactement la même chose : c'est la [parité couverte des taux](/glossaire/cip/), un arbitrage qui devrait effacer tout écart. Si un investisseur japonais couvre un placement en dollars, la couverture devrait lui coûter précisément le différentiel de taux entre le yen et le dollar, ni plus ni moins.
 
-Depuis 2008, cette parité ne tient plus. Le coût réel de la couverture s'écarte du différentiel de taux, et ce résidu, qui ne devrait pas exister, est le [cross-currency basis](/glossaire/cross-currency-basis/). Deux raisons à cette rupture. D'une part, la réglementation d'après-crise a rendu coûteux pour les banques d'immobiliser du bilan pour arbitrer, ce sont les limites à l'arbitrage. D'autre part, la demande structurelle de dollars, de la part d'investisseurs japonais et européens qui achètent des actifs américains et couvrent leur risque de change, pousse dans un seul sens. L'arbitrage ne compense plus, l'écart persiste.
+L’écart à la parité couverte des taux se lit dans le [cross-currency basis](/glossaire/cross-currency-basis/). La [Banque des règlements internationaux (BRI)](https://www.bis.org/publications/qr-201609/covered-interest-parity-lost-understanding-cross-currency-basis) explique comment cet écart a pu persister après 2008. Les investisseurs cherchent à couvrir le risque de change sur leurs actifs en dollars. Les banques qui pourraient arbitrer l’écart doivent engager une partie de leur bilan et en supporter le coût.
 
 ## Le cross-currency basis, prix caché du dollar
 
-Le basis est devenu le meilleur thermomètre du stress de financement en dollar. Il est négatif et persistant depuis 2008 : se procurer des dollars en synthétique coûte une prime : le dollar est structurellement « cher » à financer hors des États-Unis. Quand cette prime se creuse, c'est que la ruée sur le dollar s'intensifie ; quand elle se détend, que la tension reflue. Comme pour le [repo onshore](/guides/lire-le-marche-du-repo-sofr/), le basis se dégrade aux dates de bilan, fin de trimestre et surtout fin d'année, quand les banques réduisent leur offre de dollars.
+Pour interpréter le signe du basis, repérez la devise sur laquelle la marge est cotée. Quand elle s’applique à la jambe en euros d’un swap euro-dollar, une marge plus négative réduit les intérêts en euros reçus par l’emprunteur de dollars. À taux de référence inchangés, son financement lui coûte davantage. Comparez toujours la même paire et la même échéance, y compris aux dates de clôture où les contraintes de bilan peuvent aussi peser sur le [repo](/guides/lire-le-marche-du-repo-sofr/).
 
-L'ampleur du marché sous-jacent a explosé. Au premier trimestre 2026, les volumes de cross-currency swaps ont atteint un [record de 3 600 milliards de dollars de notionnel](https://www.clarusft.com/q1-2026-cross-currency-swap-volumes-and-market-shares/), en hausse de 36 % sur un an, avec un mois de mars à 1 560 milliards, le plus fort jamais mesuré. Ce n'est pas un marché de niche : c'est l'artère par laquelle le monde se finance en dollars, et son basis dit à chaque instant si le sang circule ou se coagule.
+<span id="le-fx-swap-un-repo-hors-bilan"></span>
 
-## Le FX swap, un repo hors bilan
+## Le remboursement en dollars d’un swap de change
 
-Pour comprendre le risque, il faut voir ce qu'est vraiment un [FX swap](/glossaire/swap-de-change/) : un échange de devises au comptant assorti de l'opération inverse à terme. Économiquement, c'est un prêt garanti, l'équivalent d'un [repo](/guides/lire-le-marche-du-repo-sofr/) avec une devise en collatéral. Mais à une différence comptable décisive : le repo apparaît au bilan comme une dette, le FX swap non. L'obligation de rembourser des dollars à terme est un engagement bien réel, mais elle est logée hors bilan, dans les annexes, invisible aux statistiques de dette classiques.
+Dans un [swap de change](/glossaire/swap-de-change/), le fonds échange ses euros contre des dollars au comptant. Le contrat fixe dès le départ le cours de l’échange inverse. Comme dans une pension livrée, le fonds reçoit des liquidités et remet un actif en contrepartie. Ici, cet actif est une autre devise.
 
-C'est cette invisibilité qui en fait un danger. Un acteur qui se finance en dollars par FX swap doit renouveler son financement à échéance, souvent très courte. Tant que le marché fonctionne, le rouleau tourne sans heurt. Le jour où la liquidité dollar se raréfie, comme en mars 2020, tous doivent renouveler en même temps une dette qu'aucun bilan ne montrait, et la ruée sur le dollar s'auto-alimente.
+La [BRI détaille le traitement comptable](https://www.bis.org/publications/qr-201709/fx-swaps-and-forwards-missing-global-debt). Au bilan figure la juste valeur nette du dérivé. Les statistiques usuelles de dette omettent le montant total des dollars à livrer à terme. Si le fonds a encore besoin de dollars à l’échéance, il doit renouveler le swap ou trouver une autre source de financement.
 
 ## La dette dollar « manquante »
 
-La Banque des règlements internationaux a chiffré ce trou. Les obligations de payer des dollars nichées dans les FX swaps, forwards et currency swaps [dépassent 80 000 milliards de dollars de notionnel](https://www.bis.org/publ/qtrpdf/r_qt2212h.htm), un montant qui excède à lui seul les encours combinés de bons du Trésor, de repo et de billets de trésorerie en dollars. L'essentiel est très court terme, et les besoins de renouvellement s'en trouvent démultipliés. La BIS estime que les non-banques hors des États-Unis portent à elles seules près de **25 000 milliards** de cette dette cachée, contre 17 000 milliards en 2016, et les banques non américaines davantage encore.
+Le [graphique 2 de la BRI](https://www.bis.org/publications/qr-202212/dollar-debt-fx-swaps-and-forwards-huge-missing-and-growing) estime les dollars à livrer au titre des swaps de change, des contrats de change à terme et des swaps de devises. À **fin juin 2022**, les engagements hors bilan atteignent 39 000 milliards de dollars pour les banques dont le siège est hors des États-Unis et 26 000 milliards pour les acteurs non bancaires établis hors des États-Unis.
 
 <InfographicBars
   responsive
-  title="La plus grosse dette dollar est celle qu'on ne voit pas"
-  subtitle="Dette dollar hors des États-Unis, on-bilan et hors bilan, en milliers de milliards de dollars."
-  max={35}
+  title="Les engagements en dollars hors des États-Unis"
+  subtitle="Fin juin 2022 · milliards de dollars"
+  max={39000}
   items={[
-    { label: "Obligations FX swap des banques non-US (hors bilan)", value: 35, valueLabel: "~35 000 Md$", tone: "signal" },
-    { label: "Obligations FX swap des non-banques hors US (hors bilan)", value: 25, valueLabel: "~25 000 Md$", tone: "amber" },
-    { label: "Crédit dollar on-bilan aux non-banques hors US", value: 14.3, valueLabel: "14 300 Md$", tone: "muted" },
+    { label: "Banques · hors bilan", value: 39000, valueLabel: "39 000", tone: "signal" },
+    { label: "Non-banques · hors bilan", value: 26000, valueLabel: "26 000", tone: "amber" },
+    { label: "Non-banques · au bilan", value: 13000, valueLabel: "13 000", tone: "muted" },
   ]}
-  note="Total des obligations FX swap à payer en dollars : plus de 80 000 milliards de notionnel."
-  source="Sources : BIS (dette dollar dans les FX swaps et forwards), statistiques bancaires BIS."
-  caption="La dette dollar visible au bilan est dépassée, et de loin, par les engagements hors bilan des FX swaps. C'est la partie immergée qui alimente les ruées sur le dollar. Source : BIS."
+  caption="Pour les seuls acteurs non bancaires, 26 000 ÷ 13 000 = 2. Les engagements hors bilan représentent le double de la dette au bilan."
+  source="BRI, décembre 2022, graphique 2."
 />
+
+Ces montants mesurent des obligations de paiement. Le fonds reçoit des euros en retour. Pour évaluer le risque de liquidité, il faut connaître les dates de règlement et les dollars dont il disposera à chacune d’elles.
 
 ## Les lignes de swap de la Fed, le filet offshore
 
-Face à ce risque, la Réserve fédérale dispose d'un filet, symétrique de la [facilité permanente de pension](/guides/lire-le-marche-du-repo-sofr/) qui plafonne le stress onshore. Ce sont les [lignes de swap de banque centrale](/glossaire/ligne-de-swap/) : la Fed prête des dollars à un réseau de banques centrales étrangères, la BCE, la Banque du Japon, la Banque d'Angleterre et d'autres, qui les reprêtent à leurs propres banques. Le dollar irrigue ainsi l'offshore sans que la Fed traite avec des contreparties étrangères directes.
+Avec les [lignes de swap](/glossaire/ligne-de-swap/), la [Fed](https://www.federalreserve.gov/monetarypolicy/central-bank-liquidity-swaps.htm) échange des dollars contre la devise d’une banque centrale partenaire. Cette dernière prête ensuite les dollars à des établissements de sa juridiction et porte le risque de ces prêts. La Fed a pour contrepartie la banque centrale partenaire.
 
-Ces lignes ont été activées massivement en 2008 puis en mars 2020, où elles ont dépassé 400 milliards de dollars et cassé net la ruée sur le billet vert. Leur usage, visible chaque semaine à l'actif du [bilan de la Fed](/guides/lire-h41-bilan-fed/), est un signal de dernier recours : quand il grimpe, c'est que le financement offshore s'est grippé au point de nécessiter l'intervention de la banque centrale émettrice. Le suivre, c'est guetter le moment où la plomberie casse.
+Les encours figurent chaque semaine à l’actif du [bilan de la Fed](/guides/lire-h41-bilan-fed/). Pour suivre les tensions sur le marché américain, on peut rapprocher ces encours du recours à la [facilité permanente de pension](/guides/lire-le-marche-du-repo-sofr/).
 
 ## Réserve ou financement : lire la dé-dollarisation
 
-De tout cela découle la distinction la plus mal comprise du débat sur le dollar. Le dollar est à la fois une monnaie de réserve, celle que les banques centrales stockent, et une monnaie de financement, celle dans laquelle le monde emprunte et facture. Or ces deux rôles ne déclinent pas au même rythme. La part du dollar dans les réserves de change, mesurée par le [COFER](/glossaire/cofer/) du FMI, s'érode lentement, autour de 58 % en 2025 contre près de 70 % en 2000. Mais sa domination comme monnaie de financement, elle, ne bouge quasiment pas : le dollar reste présent dans près de 88 % des transactions de change mondiales.
+Selon l’[enquête triennale de la BRI publiée en septembre 2025](https://www.bis.org/publications/202509-commentary-otc-derivatives), le dollar intervient dans 89,2 % du volume mondial des transactions de change en avril 2025, contre 88,4 % en avril 2022. Chaque opération porte sur deux monnaies. Les parts de toutes les devises totalisent donc 200 %.
 
 <InfographicBars
   responsive
-  title="Deux dollars, deux vitesses de déclin"
-  subtitle="Part du dollar selon la fonction considérée, ordres de grandeur récents, en %."
-  max={90}
+  title="Part des transactions de change impliquant le dollar"
+  subtitle="Volume mondial des échanges · en %"
+  max={100}
   items={[
-    { label: "Transactions de change (une jambe sur deux)", value: 88, valueLabel: "~88 %", tone: "signal" },
-    { label: "Réserves de change officielles (COFER)", value: 58, valueLabel: "~58 %", tone: "amber" },
+    { label: "Avril 2022", value: 88.4, valueLabel: "88,4 %", tone: "signal" },
+    { label: "Avril 2025", value: 89.2, valueLabel: "89,2 %", tone: "amber" },
   ]}
-  note="La dé-dollarisation touche surtout la réserve, très peu le financement."
-  source="Sources : BIS (enquête triennale sur les changes), FMI (COFER)."
-  caption="Le dollar recule comme monnaie de réserve, pas comme monnaie de financement, où il reste incontournable. Confondre les deux, c'est surestimer la dé-dollarisation. Sources : BIS, FMI."
+  caption="La part du dollar progresse de 0,8 point entre les deux enquêtes."
+  source="BRI, septembre 2025, tableau 4."
 />
 
-C'est pourquoi la [dé-dollarisation](/glossaire/dedollarisation/) est réelle mais partielle, un point que nous détaillons dans notre analyse du [récit face aux chiffres](/posts/dedollarisation-recit-vs-chiffres/). Les banques centrales diversifient leurs réserves, notamment vers l'[or](/posts/or-banques-centrales-dedollarisation-tonnes/), mais tant que la dette mondiale se libelle en dollars, la demande de financement en dollars demeure, et avec elle la vulnérabilité aux ruées que le basis mesure.
+Le [COFER](/glossaire/cofer/) du FMI mesure un stock de réserves de change à la fin du trimestre. Dans sa [publication du 1er juillet 2026](https://data.imf.org/en/news/imf%20data%20brief%20july%20), le FMI attribue au dollar **57,13 %** du total à fin mars 2026. L’[or monétaire](/posts/or-banques-centrales-dedollarisation-tonnes/) est exclu de ce total. Soustraire cette part aux 89,2 % de la BRI mélangerait des réserves et des transactions.
 
-## 2026 : dollar mou au comptant, financement sous tension
+Pour évaluer la [dé-dollarisation](/glossaire/dedollarisation/), suivez chaque série dans le temps, comme dans notre [comparaison des indicateurs](/posts/dedollarisation-recit-vs-chiffres/). Pour mesurer le poids du dollar dans les emprunts, il faut des données de dette par devise.
 
-Le régime de 2026 illustre parfaitement pourquoi il faut lire plusieurs cadrans. Au comptant, le dollar est plutôt faible : le [DXY évolue autour de 101](https://tradingeconomics.com/united-states/currency), près d'un plus bas de trois semaines après sa plus forte baisse hebdomadaire depuis avril. Un observateur qui ne regarde que ce chiffre conclut à un dollar sur le reflux. Pourtant, au même moment, les volumes de financement en dollars battent des records et le basis subit des pressions d'écartement, signe que la demande de dollars synthétiques reste vive. Un dollar peut baisser en cours tout en restant tendu à financer : le niveau et le stress sont deux dimensions distinctes, et les confondre, c'est manquer l'essentiel.
+<span id="2026--dollar-mou-au-comptant-financement-sous-tension"></span>
 
-Ce découplage est le même que celui qui joue dans le [carry trade sur le yen](/glossaire/yen-carry/), où un yen faible et une volatilité basse entretiennent l'emprunt en yen jusqu'au retournement, sujet traité dans notre analyse du [risque d'intervention sur le dollar-yen](/posts/dollar-yen-intervention-risque-carry-2026/). Là encore, la surface calme masque une plomberie tendue.
+## Le coût d’un renouvellement à trois mois
+
+Reprenons le fonds européen. Supposons que le surcoût annuel de financement augmente de 0,20 point. Sur 10 millions de dollars pendant 90 jours, le supplément vaut **10 000 000 × 0,002 × 90 ÷ 360 = 5 000 dollars**, avec une base de calcul de 360 jours. Le DXY peut baisser pendant cette période. Il mesure le cours du dollar face à un panier de devises.
+
+Le [carry trade sur le yen](/glossaire/yen-carry/) expose aussi l’emprunteur aux variations du cours de change quand il laisse sa position ouverte. Notre analyse du [risque d’intervention sur le dollar-yen](/posts/dollar-yen-intervention-risque-carry-2026/) détaille ce risque.
 
 ## Lire le dollar en pratique
 
 Pour séparer les mécanismes, notre [stress test des portefeuilles asiatiques en dollars](/posts/asie-dollar-stress-test-trois-risques/) suit distinctement valeur, liquidité et fonds propres. La [composition des actifs américains détenus en Asie](/posts/asie-actifs-americains-treasuries-mbs-credit/) fournit le point de départ de cette lecture.
 
-Bien lu, le dollar n'est pas un cours mais un système à plusieurs étages. Le DXY donne l'humeur du marché face à l'Europe, à lire avec ses biais ; l'indice large de la Fed donne le dollar contre le monde réel. Le cross-currency basis donne le prix caché du financement en dollar et son degré de tension. La dette dollar hors bilan estimée par la BIS donne la taille du risque de renouvellement. Les lignes de swap de la Fed disent quand le filet se déploie. Et la distinction entre part de réserve et part de financement dit ce que la dé-dollarisation change vraiment, et ce qu'elle ne change pas.
+Pour lire les comptes du fonds, partez du calendrier des dollars à livrer. Comparez les ressources disponibles à chaque échéance, puis chiffrez le coût d’un renouvellement avec les taux et le basis de même durée. La BRI fournit une estimation du marché dans son ensemble. Le risque du fonds dépend de ses propres échéances.
 
 Ce cadre est le pendant offshore de la plomberie onshore décrite dans nos guides sur le [repo et le SOFR](/guides/lire-le-marche-du-repo-sofr/) et sur la [liquidité du système](/guides/liquidite-tresor-dts-tga-rrp/), et il éclaire la couche internationale du billet vert analysée dans notre article sur les [eurodollars](/posts/eurodollars-dollar-offshore-dette-cachee/) et le [prix caché du dollar](/posts/cross-currency-basis-prix-cache-dollar/). Pour les sigles employés ici, le [glossaire](/glossaire/) reprend les définitions. Les rendez-vous macro doivent être vérifiés auprès des organismes répertoriés dans nos [sites de référence](/sites-reference/).
 
@@ -115,11 +119,11 @@ Ce cadre est le pendant offshore de la plomberie onshore décrite dans nos guide
 
 **Sources principales :**
 
-- [BIS, « Dollar debt in FX swaps and forwards: huge, missing and growing »](https://www.bis.org/publ/qtrpdf/r_qt2212h.htm) : obligations FX swap dépassant 80 000 milliards de dollars de notionnel, dette « manquante » d'environ 25 000 milliards pour les non-banques hors US (17 000 en 2016), risque de renouvellement.
-- [ClarusFT, « Q1 2026 cross-currency swap volumes and market shares »](https://www.clarusft.com/q1-2026-cross-currency-swap-volumes-and-market-shares/) : record de 3 600 milliards de dollars de notionnel au T1 2026 (+36 % sur un an), mars 2026 à 1 560 milliards.
+- [BRI, traitement comptable des swaps et des contrats à terme, septembre 2017](https://www.bis.org/publications/qr-201709/fx-swaps-and-forwards-missing-global-debt).
+- [BRI, engagements en dollars hors bilan, décembre 2022, graphique 2](https://www.bis.org/publications/qr-202212/dollar-debt-fx-swaps-and-forwards-huge-missing-and-growing).
+- [BRI, parité couverte des taux et cross-currency basis, septembre 2016](https://www.bis.org/publications/qr-201609/covered-interest-parity-lost-understanding-cross-currency-basis).
 - [ICE, U.S. Dollar Index](https://www.ice.com/products/13/US-Dollar-Index-Futures) : composition et pondérations du panier DXY (euro 57,6 %, yen 13,6 %, livre 11,9 %), panier inchangé depuis 1999.
 - [Federal Reserve, indices du dollar pondérés par les échanges](https://www.federalreserve.gov/releases/h10/summary/) : indice large incluant la Chine, le Mexique et les partenaires commerciaux, boussole plus fidèle que le DXY.
-- [Federal Reserve, lignes de swap de liquidité en dollars des banques centrales](https://www.federalreserve.gov/monetarypolicy/central-bank-liquidity-swaps.htm) : mécanique du filet offshore, activations de 2008 et mars 2020.
-- [FMI, base COFER sur la composition des réserves de change](https://data.imf.org/regular.aspx?key=41175) : part du dollar dans les réserves officielles, environ 58 % en 2025.
-- [BIS, enquête triennale sur les marchés des changes](https://www.bis.org/statistics/rpfx22.htm) : présence du dollar dans près de 88 % des transactions de change mondiales, domination comme monnaie de financement.
-- [TradingEconomics, U.S. Dollar Index (DXY)](https://tradingeconomics.com/united-states/currency) : niveau du DXY autour de 101 début juillet 2026.
+- [Federal Reserve, lignes de swap de liquidité en dollars des banques centrales](https://www.federalreserve.gov/monetarypolicy/central-bank-liquidity-swaps.htm).
+- [FMI, réserves de change COFER du premier trimestre 2026, publication du 1er juillet](https://data.imf.org/en/news/imf%20data%20brief%20july%20).
+- [BRI, enquête triennale sur les changes, septembre 2025, tableau 4](https://www.bis.org/publications/202509-commentary-otc-derivatives).

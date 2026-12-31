@@ -1,7 +1,7 @@
 ---
-title: "Lire la solidité d'une banque : capital, liquidité et pertes cachées"
-description: "Guide de référence pour juger la solidité d'une banque : la différence entre solvabilité et liquidité, les ratios de fonds propres (CET1, ratio de levier) et de liquidité (LCR, NSFR), le piège des pertes latentes dissimulées en portefeuille détenu jusqu'à l'échéance, la fragilité du passif et des dépôts non assurés, et pourquoi une banque rentable peut disparaître en 48 heures. Avec la chute de Silicon Valley Bank comme cas d'école."
-summary: "Juger la solidité d'une banque revient à lire deux choses distinctes : sa solvabilité, c'est-à-dire le capital dont elle dispose pour absorber des pertes (ratio CET1, ratio de levier), et sa liquidité, c'est-à-dire sa capacité à honorer des retraits (LCR, NSFR). Une banque peut mourir de l'une ou de l'autre. Le cas de SVB en 2023 montre le piège : des pertes latentes cachées dans un portefeuille détenu jusqu'à l'échéance, un passif concentré en dépôts non assurés, et une ruée numérique fatale en 48 heures. Lire une banque suppose donc de croiser capital, liquidité, pertes latentes et structure des dépôts."
+title: "Lire la solidité d’une banque, du capital aux pertes latentes"
+description: "Comment lire les ratios CET1, LCR et NSFR, retrouver les pertes latentes dans les comptes et mesurer le risque de retrait des dépôts avec le cas de Silicon Valley Bank."
+summary: "Les fonds propres absorbent les pertes. Pour rembourser ses déposants, une banque a aussi besoin de liquidités. Le bilan de SVB indiquait la juste valeur de ses obligations détenues jusqu’à l’échéance. L’écart avec leur valeur comptable permet d’estimer le coût d’une vente forcée. Reste à déterminer si la banque peut faire face aux retraits sans vendre."
 pubDate: 2026-07-10T14:00:00+02:00
 updatedDate: 2026-12-31
 tags: ["banques", "régulation", "liquidité", "risque", "marchés"]
@@ -9,7 +9,7 @@ category: fed
 draft: false
 ---
 
-*Une banque n'est pas une entreprise comme les autres. Elle peut afficher des profits records le trimestre précédant sa disparition, parce que sa matière première n'est pas un produit mais la confiance, et que la confiance s'évapore en heures, pas en années. En mars 2023, Silicon Valley Bank est passée de « bien capitalisée » à placée sous administration en deux jours. Comprendre comment on en arrive là suppose de savoir lire quatre choses : le capital, la liquidité, les pertes que le bilan ne montre pas, et la nature des dépôts. Ce guide les prend une à une, avec SVB comme fil rouge.*
+*En mars 2023, [Silicon Valley Bank a manqué de liquidités en deux jours](https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm). Son groupe avait déjà publié la baisse de valeur de son portefeuille obligataire. Pour comprendre pourquoi les retraits ont été décisifs, il faut rapprocher la valeur des titres, les moyens de les mobiliser et la part des dépôts que leurs titulaires pouvaient déplacer en quelques heures.*
 
 ## Solvabilité et liquidité, deux morts possibles
 
@@ -54,75 +54,74 @@ Un second garde-fou complète le dispositif, le [ratio de levier](/glossaire/rat
 
 ## La liquidité : tenir le choc d'une ruée
 
-Le capital ne sert à rien si la banque ne peut pas payer ses déposants demain matin. C'est l'objet des ratios de liquidité, eux aussi issus de Bâle III. Le [LCR](/glossaire/lcr/), ou Liquidity Coverage Ratio, exige qu'une banque détienne assez d'[actifs liquides de haute qualité](/glossaire/hqla/), réserves à la banque centrale et Treasuries en tête, pour couvrir ses sorties nettes de trésorerie dans un scénario de stress de trente jours. Il doit rester au-dessus de 100 %. Le [NSFR](/glossaire/nsfr/) prolonge la logique sur un an : il vérifie que les actifs peu liquides sont adossés à des ressources stables, et non à des financements de gros qui peuvent s'évaporer.
+Le [LCR](/glossaire/lcr/) rapporte les [actifs liquides de haute qualité](/glossaire/hqla/) aux sorties nettes de trésorerie prévues sur **30 jours calendaires** de tension. Avec 100 millions d’actifs liquides pour 100 millions de sorties nettes, le ratio atteint exactement **100 %**. Le [minimum de Bâle](https://www.bis.org/committees/bcbs/basel-framework/standard/lcr/20/inforce/2019-12-15/published/2022-12-08) est respecté en temps normal. En période de tension, la banque peut puiser dans ce coussin et passer sous le seuil. Le superviseur évalue alors la situation.
 
-Ces ratios ont une limite, révélée par 2023 : ils raisonnent sur un stress de trente jours et sur des hypothèses de fuite calibrées avant l'ère des applications bancaires. Une ruée numérique, où des milliards partent en quelques heures d'un simple glissement de doigt, va plus vite que ce que le LCR anticipait. Le régulateur en a tiré les leçons, comme nous l'avons détaillé dans notre article sur [la réforme de la liquidité des banques régionales](/posts/banques-regionales-us-liquidite-lcr/).
+Sur **un an**, le [NSFR](/glossaire/nsfr/) compare le financement stable disponible à celui que requièrent les actifs et les engagements hors bilan. Le [minimum est également de 100 %](https://www.bis.org/publications/fsi-summary-net-stable-funding-ratio-nsfr-executive-summary). Les deux ratios répondent à des questions différentes. Une banque peut disposer de ressources stables à un an et manquer de trésorerie dès demain.
+
+Les règles varient selon les établissements. En mars 2023, SVB Financial Group (SVBFG) n’était encore soumis à aucun de ces deux ratios réglementaires américains. La [Fed situe au quatrième trimestre 2023](https://www.federalreserve.gov/publications/2023-April-SVB-Federal-Reserve-Regulation.htm) l’entrée en application prévue des exigences réduites pour le groupe. Voir aussi la [réforme de la liquidité des banques régionales](/posts/banques-regionales-us-liquidite-lcr/).
 
 ## Le piège des pertes latentes : HTM, AFS et AOCI
 
-Voici le mécanisme le plus subtil, et le plus dangereux. Quand une banque achète des obligations et que les taux d'intérêt montent, la valeur de marché de ces obligations baisse. Mais que cette baisse apparaisse ou non dans ses comptes dépend d'un choix comptable. Les titres classés « disponibles à la vente » ([AFS](/glossaire/htm-afs/)) sont réévalués au prix de marché, et leurs moins-values transitent par un poste des fonds propres appelé [AOCI](/glossaire/aoci/). Les titres classés « détenus jusqu'à l'échéance » ([HTM](/glossaire/htm-afs/)) restent inscrits au coût d'achat : leur perte latente n'apparaît nulle part au bilan, tant que la banque ne les vend pas.
+Quand les taux montent, le prix des obligations à taux fixe baisse, toutes choses égales par ailleurs. Dans les [comptes américains de SVBFG](https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm), les obligations disponibles à la vente ([AFS](/glossaire/htm-afs/)) figurent à leur juste valeur. La moins-value latente liée aux taux réduit les capitaux propres via le cumul des autres éléments du résultat global ([AOCI](/glossaire/aoci/)).
+
+Pour les titres détenus jusqu’à l’échéance ([HTM](/glossaire/htm-afs/)), le bilan retient le **coût amorti**, net de la provision pour pertes de crédit. Le groupe publie aussi la juste valeur. À fin 2022, la ligne HTM permet donc de calculer la décote de marché sans la confondre avec une charge enregistrée dans le résultat.
 
 <figure class="guide-figure">
-  <div class="gf-title">Valeur comptable et valeur de marché chez SVB</div>
-  <div class="gf-unit">Titres obligataires d&#x27;une banque après une hausse des taux. Le cas SVB, fin 2022.</div>
-  <svg class="gf-plot" viewBox="0 0 360 88" role="img" aria-label="Valeur comptable et valeur de marché chez SVB" style="width:100%;height:auto">
-    <rect x="14" y="62" width="93" height="10" rx="2" fill="var(--color-signal)"/>
-    <rect x="14" y="22" width="93" height="50" rx="2" fill="var(--color-signal)" opacity=".8"/>
-    <rect x="253" y="38" width="93" height="34" rx="2" fill="var(--color-amber)" opacity=".8"/>
-    <path d="M114 22H246M114 38H246" fill="none" stroke="var(--color-accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
-  </svg>
-  <dl class="gf-grid">
-    <div><dt>Valeur comptable</dt><dd>(HTM, au coût)</dd></div>
-    <div><dt>Valeur de marché</dt><dd>(prix réel des titres)</dd></div>
-  </dl>
-  <div class="gf-notes">
-    <p>pertes latentes: ~15 Md$ proches des fonds propres</p>
-    <p>En HTM, l&#x27;écart reste invisible au bilan, jusqu&#x27;à ce qu&#x27;une vente forcée le révèle. Source : Réserve fédérale.</p>
-  </div>
-  <figcaption>Le portefeuille reste inscrit à sa <strong>valeur comptable</strong>, bien au-dessus de sa <strong>valeur de marché</strong>. L'écart, les pertes latentes, ne pèse sur les fonds propres qu'au moment d'une vente. Chez SVB, il avoisinait <strong>15 milliards de dollars</strong>, l'ordre de grandeur de ses fonds propres. Source : Réserve fédérale.</figcaption>
+  <div class="gf-title">Les titres HTM de SVB Financial Group</div>
+  <div class="gf-unit">31 décembre 2022 · millions de dollars</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Coût amorti net</span><b>91 321</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Juste valeur</span><b>76 169</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:83.408%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <figcaption>91 321 − 76 169 = <strong>15 152 millions de dollars</strong> d’écart à la clôture. Les deux valeurs figurent au <a href="https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm">bilan consolidé du rapport annuel 2022</a>.</figcaption>
 </figure>
 
-Ce traitement crée une bombe à retardement. Une banque peut afficher un CET1 confortable tout en portant des pertes latentes qui, une fois matérialisées, effaceraient une bonne part de ses fonds propres. Une dérogation américaine permettait de surcroît aux banques de taille moyenne d'exclure l'AOCI de leur CET1, gonflant leur solvabilité apparente. La réforme dite « Bâle III endgame », re-proposée en mars 2026, corrige précisément ce point en imposant à un plus grand nombre de banques d'intégrer l'AOCI, avec une transition de cinq ans. Quand vous lisez une banque, la question à poser n'est pas seulement « quel est son CET1 », mais « quel serait son CET1 si ses titres étaient tous valorisés au marché ».
+Pour passer des capitaux propres comptables au capital réglementaire (CET1), vérifiez le traitement de l’AOCI. Après le [projet de mars 2026](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/board-memo-basel-gsib-standardized-approach-20260319.pdf#page=10), les autorités américaines ont [adopté le 10 décembre 2026](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm) une règle qui étend aux établissements des catégories III et IV la prise en compte de certains éléments de l’AOCI. Elle entre en vigueur le **1er janvier 2028**.
+
+Les établissements concernés qui excluaient ces éléments peuvent opter pour une [transition de cinq ans, tableau 1](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf#page=56). En 2028, ils peuvent encore neutraliser 100 % de l’ajustement visé. Cette part tombe à 80 % en 2029, puis diminue de 20 points par an jusqu’à zéro le 1er janvier 2033. La décote des titres HTM conservés au coût amorti reste distincte de cet ajustement.
 
 ## Le passif : d'où vient l'argent, et à quelle vitesse il part
 
-On regarde souvent l'actif d'une banque, ses prêts et ses titres. Sa vulnérabilité se loge pourtant à droite du bilan, dans son passif, c'est-à-dire dans la nature de son financement. Tous les dépôts ne se valent pas. Un dépôt garanti par l'assurance fédérale, sous le plafond de 250 000 dollars, est stable : son titulaire n'a aucune raison de fuir, puisqu'il est protégé même en cas de faillite. Un dépôt non assuré, au-dessus de ce plafond, est volatil : au premier doute, son titulaire a tout intérêt à partir le premier.
+Aux États-Unis, le [plafond standard de la FDIC](https://www.fdic.gov/system/files/2024-07/deposit-insurance-at-a-glance-english.pdf#page=2) est de **250 000 dollars par déposant, par banque assurée et par catégorie de détention**. Répartir 400 000 dollars entre deux comptes individuels ordinaires au même nom dans la même banque laisse donc 150 000 dollars hors garantie. En cas de doute sur la banque, le titulaire a une raison de transférer cette somme rapidement.
 
 La proportion de dépôts non assurés est donc un indicateur de fragilité de premier ordre, tout comme leur concentration. Une banque dont les déposants sont peu nombreux, connectés et semblables, comme l'étaient les start-up et fonds de capital-risque de SVB, subit un risque de ruée grégaire : ils entendent la même rumeur, tirent la même conclusion et fuient au même instant. À l'inverse, une banque de détail aux millions de petits déposants garantis dispose d'un financement bien plus collant. Lire le passif, c'est mesurer non seulement combien la banque doit, mais à quelle vitesse cet argent peut partir.
 
 ## Le cas d'école : Silicon Valley Bank
 
-Silicon Valley Bank réunissait toutes les fragilités en même temps, ce qui en fait le cas d'école parfait. Sur le papier, elle était « bien capitalisée » au sens réglementaire. En réalité, trois failles se cumulaient : un portefeuille obligataire massif porteur d'environ 15 milliards de dollars de pertes latentes en HTM, proches de ses fonds propres ; un passif composé à environ 94 % de dépôts non assurés ; et une base de déposants ultra-concentrée dans l'écosystème technologique, connectée en temps réel.
+À la fin de 2022, environ **94 % des dépôts** de SVBFG étaient dépourvus de garantie, selon la [Fed, figure 7](https://www.federalreserve.gov/publications/2023-April-SVB-Evolution-of-Silicon-Valley-Bank.htm). Beaucoup de clients finançaient leur activité en puisant dans leur trésorerie. La baisse de valeur des obligations devenait coûteuse si la banque devait les vendre pour honorer ces retraits.
 
 <figure class="guide-figure">
-  <div class="gf-title">Les indicateurs de bilan de Silicon Valley Bank</div>
-  <div class="gf-unit">Une banque « bien capitalisée » sur le papier, morte en 48 heures. Mars 2023.</div>
+  <div class="gf-title">La ruée sur Silicon Valley Bank</div>
+  <div class="gf-unit">Mars 2023 · milliards de dollars</div>
   <dl class="gf-roster">
-    <div><dt>Dépôts non assurés</dt><dd><b>~94 %</b> <span class="gf-detail">un passif prêt à fuir</span></dd></div>
-    <div><dt>Pertes latentes (HTM)</dt><dd><b>~15 Md$</b> <span class="gf-detail">l&#x27;ordre de ses fonds propres</span></dd></div>
-    <div><dt>Sorties de dépôts le 9 mars</dt><dd><b>&gt; 40 Md$</b> <span class="gf-detail">~100 Md$ supplémentaires attendus le 10 mars</span></dd></div>
-    <div><dt>Capital réglementaire</dt><dd><b>conforme</b> <span class="gf-detail">« bien capitalisée » sur le papier</span></dd></div>
+    <div><dt>9 mars · sorties observées</dt><dd><b>&gt; 40</b></dd></div>
+    <div><dt>10 mars · sorties supplémentaires anticipées</dt><dd><b>≈ 100</b></dd></div>
   </dl>
-  <div class="gf-notes">
-    <p>Source : Réserve fédérale, rapport de supervision (Barr), 28 avril 2023.</p>
-  </div>
-  <figcaption>Un capital réglementaire conforme n'a rien empêché : <strong>94 %</strong> de dépôts non assurés, <strong>15 milliards</strong> de pertes cachées et <strong>plus de 40 milliards</strong> de retraits en une journée ont suffi. La solvabilité n'a pas sauvé la liquidité. Source : Réserve fédérale.</figcaption>
+  <figcaption>La banque a fermé le 10 mars. La <a href="https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm">revue de la Fed</a> distingue les retraits de la veille de la prévision de la direction.</figcaption>
 </figure>
 
-Le 8 mars, SVB a annoncé la vente de titres et une levée de capital. Selon le [rapport de supervision de la Fed](https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm), plus de **40 milliards de dollars** sont sortis le 9 mars. La direction s’attendait à **100 milliards supplémentaires** le lendemain. Il s’agit d’une anticipation de retraits au moment où la banque a été fermée le 10 mars. Après les faillites, la Fed a créé le [BTFP](/glossaire/btfp/), une facilité qui prêtait contre certains titres valorisés au pair.
+Le 8 mars, SVB a annoncé la vente de titres et une levée de capital. Dès le lendemain, les retraits ont dépassé **40 milliards de dollars**. Après les faillites, la Fed a créé le [BTFP](/glossaire/btfp/), une facilité qui prêtait contre certains titres valorisés au pair.
 
 ## Lire une banque en pratique
 
-Juger la solidité d'une banque, c'est donc croiser plusieurs cadrans plutôt que se fier à un seul. Le CET1 dit combien de pertes elle peut absorber, mais il faut le lire net des pertes latentes cachées en HTM, pas seulement tel qu'affiché. Le ratio de levier corrige l'illusion d'un bilan gonflé d'actifs prétendument sans risque. Le LCR et le NSFR disent si elle tient un choc de financement, en gardant à l'esprit qu'une ruée numérique va plus vite que leurs hypothèses. Et la structure du passif, part de dépôts non assurés et concentration de la clientèle, dit à quelle vitesse l'argent peut fuir.
+Relevez le CET1 et le ratio de levier. Estimez ensuite les retraits possibles compte tenu de la concentration des dépôts. Quelles sommes la banque peut-elle réunir avec sa trésorerie et en donnant des titres en garantie ?
 
-Les titres HTM figurent au bilan au coût amorti. L’écart avec leur valeur de marché devient important si les retraits obligent la banque à vendre. Lisez donc les pertes latentes avec les actifs mobilisables pour se financer et la concentration des dépôts.
+Si un besoin subsiste, identifiez les titres à vendre et comparez leur prix de vente probable à leur valeur comptable. C’est la perte sur ces ventes qui importe pour le scénario. Déduire d’office du CET1 la décote de tout le portefeuille HTM reviendrait à supposer sa liquidation intégrale.
 
 ## Sources et pour aller plus loin
 
 - [Réserve fédérale, « Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank », 28 avril 2023](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf) : le rapport Barr, chiffres de dépôts non assurés (~94 %) et de retraits.
 - [Comité de Bâle sur le contrôle bancaire, cadre de Bâle III](https://www.bis.org/bcbs/basel3.htm) : minimums de fonds propres, LCR et NSFR.
 - [Comité de Bâle, rapport sur les turbulences bancaires de 2023](https://www.bis.org/bcbs/publ/d555.pdf) : leçons des faillites de 2023.
-- Réserve fédérale, OCC et FDIC, re-proposition du « Bâle III endgame », mars 2026 : intégration élargie de l'AOCI dans le CET1.
+- Comité de Bâle, [LCR 20](https://www.bis.org/committees/bcbs/basel-framework/standard/lcr/20/inforce/2019-12-15/published/2022-12-08) et [NSFR](https://www.bis.org/publications/fsi-summary-net-stable-funding-ratio-nsfr-executive-summary). [Fed, périmètre applicable à SVBFG](https://www.federalreserve.gov/publications/2023-April-SVB-Federal-Reserve-Regulation.htm).
+- SVBFG, [rapport annuel 2022, bilan consolidé et note sur les titres](https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm). [FDIC, assurance des dépôts](https://www.fdic.gov/system/files/2024-07/deposit-insurance-at-a-glance-english.pdf#page=2).
+- Fed, OCC et FDIC, [projet de mars](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/board-memo-basel-gsib-standardized-approach-20260319.pdf#page=10), [décision du 10 décembre 2026](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm) et [règle définitive, pages 56 et 57](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf#page=56).
 - l0g, [Banques régionales américaines : de la panique de 2023 à la réforme de la liquidité](/posts/banques-regionales-us-liquidite-lcr/).
 - Guides liés : [Lire la liquidité : réserves, TGA, RRP](/guides/liquidite-tresor-dts-tga-rrp/) et [Lire le H.4.1 : le bilan de la Fed](/guides/lire-h41-bilan-fed/).
 </content>

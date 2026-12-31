@@ -1,18 +1,18 @@
 ---
 title: "How to Read the Dollar: DXY, Cross-Currency Basis and Offshore Dollar Debt"
-description: "A reference guide to the dollar as the world’s funding currency: what DXY really measures and why its basket is biased, why the Fed’s broad dollar index is a better compass, covered interest parity and its post-2008 break, cross-currency basis as the hidden price of dollars and a funding-stress thermometer, FX swaps as off-balance-sheet repo, the missing dollar debt estimated by the BIS, Fed swap lines as the offshore backstop, and the crucial distinction between the reserve dollar and the funding dollar. With the 2026 regime as illustration."
-summary: "The dollar cannot be read through one number. DXY gives a spot index, but its basket overweights the euro and ignores China; the Fed’s broad index corrects the bias. More importantly, the real dollar system sits offshore, where non-U.S. actors borrow dollars through FX swaps. Cross-currency basis is the thermometer, Fed swap lines the backstop."
+description: "Read DXY and the cross-currency basis, estimate off-balance-sheet dollar obligations and distinguish FX reserves and market turnover from funding costs."
+summary: "DXY tracks the dollar against a basket of currencies. A bank borrowing dollars through an FX swap faces two other questions. How many dollars must it deliver at maturity, and how much will it cost to roll the swap? BIS estimates and Fed swap lines help put these funding needs in context."
 pubDate: 2026-07-08T18:00:00+02:00
-updatedDate: 2026-07-08T18:00:00+02:00
+updatedDate: 2026-12-31
 sourceGuide: "lire-le-dollar-dxy-cross-currency-basis"
-sourceUpdatedDate: 2026-07-08T08:00:00+02:00
+sourceUpdatedDate: 2026-12-31
 tags: ["macro", "dollar", "liquidity", "central banks"]
 category: marches
 draft: false
 ---
 import InfographicBars from '../../components/infographic/InfographicBars.astro';
 
-*People talk about the dollar as a spot price, usually DXY, when it is first a funding system. Trillions of dollars are borrowed outside the United States by actors that do not earn dollars, through instruments that show up on no balance sheet. This guide reads the dollar end to end: what DXY measures and hides, why covered interest parity broke, how to read cross-currency basis, and where the real dollar debt is hidden. The 2026 regime, where a soft spot dollar coexists with tight funding, is the illustration.*
+*A European fund buys U.S. bonds with dollars it obtains by swapping euros today. It agrees to return the dollars in three months. Its bonds mature in five years. Where does the obligation show up in the accounts, and how much will it cost to roll the swap?*
 
 ## DXY, a biased thermometer
 
@@ -40,76 +40,80 @@ What it ignores matters as much as what it includes. There is no Chinese yuan, M
 
 Below the exchange rate lies a deeper mechanism: funding. In theory, obtaining dollars directly or synthetically (borrowing in another currency, then swapping into dollars) should cost exactly the same. That is [covered interest parity](/en/glossary/cip/), an arbitrage that should eliminate any gap. If a Japanese investor hedges a dollar investment, the hedge should cost exactly the interest-rate differential between yen and dollars, no more.
 
-Since 2008, that parity has not held. The actual cost of hedging deviates from the rate differential, and the residual, which should not exist, is the [cross-currency basis](/en/glossary/cross-currency-basis/). Two forces explain the break. Post-crisis regulation made it costly for banks to use balance sheet for arbitrage. At the same time, structural demand for dollars, from Japanese and European investors buying U.S. assets and hedging FX risk, pushes in one direction. Arbitrage no longer closes the gap. The gap persists.
+The [cross-currency basis](/en/glossary/cross-currency-basis/) measures the deviation from covered interest parity. The [Bank for International Settlements (BIS)](https://www.bis.org/publications/qr-201609/covered-interest-parity-lost-understanding-cross-currency-basis) explains how that gap could persist after 2008. Investors seek to hedge dollar assets. Banks that could arbitrage away the gap have to commit balance sheet capacity, which comes at a cost.
 
 ## Cross-currency basis, the hidden dollar price
 
-Basis has become the best thermometer of dollar funding stress. It has been negative and persistent since 2008, meaning obtaining synthetic dollars carries a premium: the dollar is structurally expensive to fund outside the United States. When that premium widens, the dash for dollars intensifies. When it narrows, pressure eases. As with [onshore repo](/en/guides/read-repo-market-sofr/), basis deteriorates around balance-sheet dates, quarter-end and especially year-end, when banks cut back their supply of dollars.
+Check which currency leg carries the spread. When it is quoted on the euro leg of a euro-dollar swap, a more negative basis reduces the interest the dollar borrower receives in euros. Holding benchmark rates constant, dollar funding becomes more expensive. Compare the same currency pair and tenor, including at reporting dates when balance sheet constraints can also affect [onshore repo](/en/guides/read-repo-market-sofr/).
 
-The underlying market has exploded. In the first quarter of 2026, cross-currency swap volumes hit a **$3.6 trillion** notional record, up 36% year over year, with March alone at **$1.56 trillion**, the highest ever measured. This is not a niche market. It is the artery through which the world funds itself in dollars, and the basis says whether the blood is flowing or clotting.
+<span id="the-fx-swap-an-off-balance-sheet-repo"></span>
 
-## The FX swap, an off-balance-sheet repo
+## Dollar payments due on an FX swap
 
-To understand the risk, see what an [FX swap](/en/glossary/swap-de-change/) really is: a spot currency exchange paired with the reverse exchange forward. Economically, it is a collateralized loan, the equivalent of a [repo](/en/guides/read-repo-market-sofr/) with a currency as collateral. But there is a decisive accounting difference: [repo](/en/glossary/repo/) appears on the balance sheet as debt; an FX swap does not. The obligation to repay dollars at maturity is real, but it sits off balance sheet, in notes, invisible to standard debt statistics.
+In an [FX swap](/en/glossary/swap-de-change/), the fund exchanges euros for dollars at the spot rate. The parties agree up front on the rate for the reverse exchange. As in a [repo](/en/glossary/repo/), the fund receives cash against another asset. Here that asset is a different currency.
 
-That invisibility is the danger. An actor funding itself in dollars through FX swaps must roll the funding at maturity, often very short. While the market works, the roll is smooth. When dollar liquidity becomes scarce, as in March 2020, everyone must roll at the same time a debt no balance sheet showed, and the dash for dollars feeds on itself.
+The [BIS explains the accounting treatment](https://www.bis.org/publications/qr-201709/fx-swaps-and-forwards-missing-global-debt). The balance sheet records the derivative’s net fair value. Conventional debt statistics omit the full dollar principal due at maturity. If the fund still needs dollars then, it must roll the swap or arrange other funding.
 
 ## The “missing” dollar debt
 
-The Bank for International Settlements has measured the hole. Obligations to pay dollars embedded in FX swaps, forwards and currency swaps exceed **$80 trillion** in notional value, a sum larger than combined dollar Treasury bills, repo and commercial paper. Most is very short term, multiplying rollover needs. The BIS estimates that non-U.S. non-banks alone carry nearly **$25 trillion** of this hidden debt, up from $17 trillion in 2016, with non-U.S. banks carrying even more.
+[Graph 2 of the BIS study](https://www.bis.org/publications/qr-202212/dollar-debt-fx-swaps-and-forwards-huge-missing-and-growing) estimates dollar payments due under FX swaps, outright forwards and currency swaps. At **end-June 2022**, banks headquartered outside the United States owed $39 trillion off balance sheet. Non-banks outside the United States owed $26 trillion off balance sheet.
 
 <InfographicBars
   responsive
-  title="The largest dollar debt is the one you do not see"
-  subtitle="Dollar debt outside the United States, on-balance-sheet and off-balance-sheet, in trillions of dollars."
-  max={35}
+  title="Dollar obligations outside the United States"
+  subtitle="End-June 2022 · USD billions"
+  max={39000}
   items={[
-    { label: "Non-U.S. banks’ FX swap obligations, off balance sheet", value: 35, valueLabel: "~$35tn", tone: "signal" },
-    { label: "Non-U.S. non-banks’ FX swap obligations, off balance sheet", value: 25, valueLabel: "~$25tn", tone: "amber" },
-    { label: "On-balance-sheet dollar credit to non-U.S. non-banks", value: 14.3, valueLabel: "$14.3tn", tone: "muted" },
+    { label: "Banks · off balance sheet", value: 39000, valueLabel: "39,000", tone: "signal" },
+    { label: "Non-banks · off balance sheet", value: 26000, valueLabel: "26,000", tone: "amber" },
+    { label: "Non-banks · on balance sheet", value: 13000, valueLabel: "13,000", tone: "muted" },
   ]}
-  note="Total FX-swap dollar payment obligations: more than $80tn notional."
-  source="Sources: BIS, dollar debt in FX swaps and forwards; BIS banking statistics."
-  caption="Visible balance-sheet dollar debt is dwarfed by off-balance-sheet FX swap obligations. This submerged layer fuels dollar dashes. Source: BIS."
+  caption="For non-banks alone, 26,000 ÷ 13,000 = 2. Off-balance-sheet obligations were twice their on-balance-sheet debt."
+  source="BIS, December 2022, Graph 2."
 />
+
+These amounts measure payment obligations. The fund receives euros in return. Assessing liquidity risk requires a schedule of settlement dates and the dollars the fund will have available on each date.
 
 ## Fed swap lines, the offshore backstop
 
-Against this risk, the Federal Reserve has a backstop, symmetrical to the [standing repo facility](/en/guides/read-repo-market-sofr/) that caps onshore stress: central-bank [swap lines](/en/glossary/ligne-de-swap/). The Fed lends dollars to a network of foreign central banks (the ECB, Bank of Japan, Bank of England and others) which then lend them to their own banks. Dollars reach the offshore system without the Fed dealing directly with foreign private counterparties.
+Through its [swap lines](/en/glossary/ligne-de-swap/), the [Fed](https://www.federalreserve.gov/monetarypolicy/central-bank-liquidity-swaps.htm) exchanges dollars for a partner central bank’s currency. The partner lends the dollars to institutions in its jurisdiction and bears the credit risk on those loans. The Fed’s counterparty is the partner central bank.
 
-These lines were activated massively in 2008 and again in March 2020, when usage exceeded **$400 billion** and broke the dash for cash. Their usage, visible weekly on the asset side of the [Fed balance sheet](/en/guides/read-h41-fed-balance-sheet/), is a last-resort signal: when it rises, offshore funding has seized up badly enough to require the issuer central bank. Watching it means watching the moment when the plumbing breaks.
+Outstanding swaps appear weekly on the asset side of the [Fed’s balance sheet](/en/guides/read-h41-fed-balance-sheet/). For a view of conditions in the U.S. market, compare those balances with use of the [standing repo facility](/en/guides/read-repo-market-sofr/).
 
 Funding costs and legal access to the currency are different constraints. Our [audit of the dollar levers in US sanctions on Iran](/en/analysis/iran-how-far-can-bessent-close-the-dollar/) examines the latter through bank access, counterparties and sanctions powers.
 
 ## Reserve or funding: reading de-dollarization
 
-Everything above leads to the most misunderstood distinction in the dollar debate. The dollar is both a reserve currency, the one central banks hold, and a funding currency, the one the world borrows and invoices in. Those two roles do not decline at the same speed. The dollar’s share of FX reserves, measured by the IMF’s [COFER](/en/glossary/cofer/), is slowly eroding, around **58%** in 2025 versus close to 70% in 2000. But its dominance as a funding currency is barely moving: the dollar remains on one side of nearly **88%** of global FX transactions.
+The [September 2025 release of the BIS Triennial Survey](https://www.bis.org/publications/202509-commentary-otc-derivatives) put the dollar on one side of 89.2% of global FX turnover in April 2025, up from 88.4% in April 2022. Each trade involves two currencies, so the shares across all currencies add up to 200%.
 
 <InfographicBars
   responsive
-  title="Two dollars, two speeds of decline"
-  subtitle="Dollar share by function, recent orders of magnitude, %."
-  max={90}
+  title="The dollar’s share of global FX turnover"
+  subtitle="Share of trading volume · percent"
+  max={100}
   items={[
-    { label: "FX transactions, one leg", value: 88, valueLabel: "~88%", tone: "signal" },
-    { label: "Official FX reserves, COFER", value: 58, valueLabel: "~58%", tone: "amber" },
+    { label: "April 2022", value: 88.4, valueLabel: "88.4%", tone: "signal" },
+    { label: "April 2025", value: 89.2, valueLabel: "89.2%", tone: "amber" },
   ]}
-  note="De-dollarization affects reserves much more than funding."
-  source="Sources: BIS triennial FX survey; IMF COFER."
-  caption="The dollar is declining as a reserve currency, not as a funding currency, where it remains unavoidable. Confusing the two overstates de-dollarization. Sources: BIS, IMF."
+  caption="The dollar’s share rose by 0.8 percentage points between surveys."
+  source="BIS, September 2025, Table 4."
 />
 
-That is why [de-dollarization](/en/glossary/dedollarisation/) is real but partial. Central banks diversify reserves, including toward [gold](/en/analysis/central-banks-gold-de-dollarisation/), but as long as global debt is denominated in dollars, the demand for dollar funding remains, and with it the vulnerability to dashes measured by basis.
+The IMF’s [COFER](/en/glossary/cofer/) data measure foreign exchange reserves at quarter-end. The [July 1, 2026 release](https://data.imf.org/en/news/imf%20data%20brief%20july%20) put the dollar’s share at **57.13%** at end-March 2026. The denominator excludes [monetary gold](/en/analysis/central-banks-gold-de-dollarisation/). Subtracting that share from the BIS figure of 89.2% would mix reserve holdings with trading volumes.
 
-## 2026: soft spot dollar, tight funding
+To assess [de-dollarization](/en/glossary/dedollarisation/), follow each series over time. FX turnover alone tells us little about the share of borrowing in dollars or its cost.
 
-The 2026 regime shows why multiple gauges are necessary. In spot terms, the dollar is soft: DXY trades around **101**, near a three-week low after its largest weekly fall since April. An observer looking only at that number sees a dollar in retreat. Yet at the same time, dollar-funding volumes are hitting records and basis pressure is widening, a sign that demand for synthetic dollars remains strong. A dollar can fall in price while remaining expensive to fund. Level and stress are separate dimensions. Confusing them is how you miss the point.
+<span id="2026-soft-spot-dollar-tight-funding"></span>
 
-The same decoupling appears in the [yen carry trade](/en/glossary/yen-carry/), where a weak yen and low volatility support yen borrowing until the reversal. Once again, the calm surface hides tense plumbing.
+## The cost of rolling a three-month swap
+
+Return to the European fund. Suppose its annualized funding premium rises by 0.20 percentage points. For $10 million over 90 days on a 360-day basis, the extra cost is **10,000,000 × 0.002 × 90 ÷ 360 = $5,000**. DXY could fall over the same period. It tracks the dollar’s exchange rate against a currency basket.
+
+In a [yen carry trade](/en/glossary/yen-carry/), a borrower who leaves the currency exposure unhedged also faces the risk that the yen will appreciate before the loan comes due.
 
 ## Reading the dollar in practice
 
-Read properly, the dollar is not a price but a multi-layered system. DXY gives market mood against Europe, with major biases. The Fed’s broad index gives the dollar against the real trading world. Cross-currency basis gives the hidden price of dollar funding and its stress level. BIS-estimated off-balance-sheet dollar debt gives the size of the rollover risk. Fed swap lines show when the backstop is deployed. And the distinction between reserve share and funding share tells what de-dollarization changes, and what it does not.
+Start with the fund’s schedule of dollar payments. Check the dollars available at each maturity and price any rollover using rates and basis quotes for the same tenor. The BIS estimate gives the scale of the market. The fund’s own payment dates determine when it needs cash.
 
 This framework is the offshore counterpart to the onshore plumbing described in our guides to [repo and SOFR](/en/guides/read-repo-market-sofr/) and [system liquidity](/en/guides/read-net-liquidity-tga-rrp/). It also illuminates the international dollar layer discussed in our pieces on [eurodollars](/en/analysis/eurodollars-the-offshore-dollar/) and the [hidden price of the dollar](/en/analysis/the-cross-currency-basis/). The [glossary](/en/glossary/) defines the acronyms. Release dates should be checked directly with the institutions listed on our [reference sites](/en/reference-sites/) page.
 
@@ -117,11 +121,11 @@ This framework is the offshore counterpart to the onshore plumbing described in 
 
 ## Sources
 
-- [BIS, “Dollar debt in FX swaps and forwards: huge, missing and growing”](https://www.bis.org/publ/qtrpdf/r_qt2212h.htm)
-- [ClarusFT, Q1 2026 cross-currency swap volumes](https://www.clarusft.com/q1-2026-cross-currency-swap-volumes-and-market-shares/)
+- [BIS, accounting for FX swaps and forwards, September 2017](https://www.bis.org/publications/qr-201709/fx-swaps-and-forwards-missing-global-debt).
+- [BIS, off-balance-sheet dollar obligations, December 2022, Graph 2](https://www.bis.org/publications/qr-202212/dollar-debt-fx-swaps-and-forwards-huge-missing-and-growing).
+- [BIS, covered interest parity and the cross-currency basis, September 2016](https://www.bis.org/publications/qr-201609/covered-interest-parity-lost-understanding-cross-currency-basis).
 - [ICE, U.S. Dollar Index](https://www.ice.com/products/13/US-Dollar-Index-Futures)
 - [Federal Reserve, trade-weighted dollar indexes](https://www.federalreserve.gov/releases/h10/summary/)
 - [Federal Reserve, central-bank dollar liquidity swap lines](https://www.federalreserve.gov/monetarypolicy/central-bank-liquidity-swaps.htm)
-- [IMF COFER database](https://data.imf.org/regular.aspx?key=41175)
-- [BIS triennial FX survey](https://www.bis.org/statistics/rpfx22.htm)
-- [TradingEconomics, U.S. Dollar Index](https://tradingeconomics.com/united-states/currency)
+- [IMF, COFER foreign exchange reserves for Q1 2026, July 1 release](https://data.imf.org/en/news/imf%20data%20brief%20july%20).
+- [BIS, Triennial Central Bank Survey, September 2025, Table 4](https://www.bis.org/publications/202509-commentary-otc-derivatives).

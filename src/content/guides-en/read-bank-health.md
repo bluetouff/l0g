@@ -11,7 +11,7 @@ category: fed
 draft: false
 ---
 
-*In March 2023, Silicon Valley Bank went from “well capitalized” under regulatory rules to receivership in two days. How could a bank with apparently ample capital run short of cash so quickly? The answer lies in the losses on its bond portfolio and the speed at which its depositors could move their money.*
+*In March 2023, [Silicon Valley Bank ran out of cash in two days](https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm). How could a bank with apparently ample capital run short of cash so quickly? The answer lies in the losses on its bond portfolio and the speed at which its depositors could move their money.*
 
 ## Solvency and liquidity
 
@@ -56,75 +56,74 @@ A second safeguard is the [leverage ratio](/en/glossary/ratio-de-levier/). It di
 
 ## Liquidity: surviving a run
 
-Capital is useless if the bank cannot pay its depositors tomorrow morning. That is the purpose of the liquidity ratios, also from Basel III. The [LCR](/en/glossary/lcr/), or Liquidity Coverage Ratio, requires a bank to hold enough [high-quality liquid assets](/en/glossary/hqla/), central-bank reserves and Treasuries first, to cover its net cash outflows in a 30-day stress scenario. It must stay above 100%. The [NSFR](/en/glossary/nsfr/) extends the logic over a year: it checks that illiquid assets are backed by stable resources, not by wholesale funding that can evaporate.
+The [Liquidity Coverage Ratio (LCR)](/en/glossary/lcr/) divides [high-quality liquid assets](/en/glossary/hqla/) by projected net cash outflows over **30 calendar days** of stress. A bank with $100 million in liquid assets against $100 million in net outflows has an LCR of **100%**. That meets the [Basel minimum](https://www.bis.org/committees/bcbs/basel-framework/standard/lcr/20/inforce/2019-12-15/published/2022-12-08) in normal times. During a crisis the bank can draw on the buffer and fall below 100%, subject to supervisory oversight.
 
-These ratios have a limit, exposed in 2023: they assume a 30-day stress and outflow rates calibrated before the age of banking apps. A digital run, where billions leave in a few hours at the swipe of a finger, moves faster than the LCR anticipated. Regulators drew the lessons, as we detailed in our article on [the regional-bank liquidity reform](/en/analysis/us-regional-banks-liquidity-lcr/).
+The [Net Stable Funding Ratio (NSFR)](/en/glossary/nsfr/) looks **one year** ahead. It divides available stable funding by the stable funding required for assets and off-balance-sheet exposures. The [minimum is also 100%](https://www.bis.org/publications/fsi-summary-net-stable-funding-ratio-nsfr-executive-summary). A bank can have ample long-term funding and still struggle to meet withdrawals tomorrow.
+
+Check which rules applied at the time. When Silicon Valley Bank failed in March 2023, its parent, SVB Financial Group (SVBFG), was not yet subject to either standardized U.S. ratio. The [Fed’s review](https://www.federalreserve.gov/publications/2023-April-SVB-Federal-Reserve-Regulation.htm) says reduced requirements would have applied from the fourth quarter of 2023. See our analysis of [liquidity rules for regional banks](/en/analysis/us-regional-banks-liquidity-lcr/).
 
 ## The trap of unrealized losses: HTM, AFS and AOCI
 
-When a bank buys bonds and interest rates rise, the market value of those bonds falls. But whether that fall appears in its accounts depends on an accounting choice. Securities classified "available-for-sale" ([AFS](/en/glossary/htm-afs/)) are marked to market, and their losses flow through an equity line called [AOCI](/en/glossary/aoci/). Securities classified "held-to-maturity" ([HTM](/en/glossary/htm-afs/)) stay recorded at purchase cost: their unrealized loss appears nowhere on the balance sheet, as long as the bank does not sell them.
+A rise in rates lowers the market price of a fixed-rate bond, all else equal. In [SVBFG’s U.S. financial statements](https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm), available-for-sale debt securities ([AFS](/en/glossary/htm-afs/)) appear at fair value. Unrealized losses due to higher rates reduce equity through accumulated other comprehensive income ([AOCI](/en/glossary/aoci/)).
+
+The balance sheet carries held-to-maturity securities ([HTM](/en/glossary/htm-afs/)) at **amortized cost**, net of the allowance for credit losses. SVBFG also disclosed fair value. The difference measures the market discount at year-end even though the bank had yet to realize it in earnings.
 
 <figure class="guide-figure">
-  <div class="gf-title">Book and market value at SVB</div>
-  <div class="gf-unit">A bank&#x27;s bond holdings after rates rise. The SVB case, end-2022.</div>
-  <svg class="gf-plot" viewBox="0 0 360 88" role="img" aria-label="Book and market value at SVB" style="width:100%;height:auto">
-    <rect x="14" y="62" width="93" height="10" rx="2" fill="var(--color-signal)"/>
-    <rect x="14" y="22" width="93" height="50" rx="2" fill="var(--color-signal)" opacity=".8"/>
-    <rect x="253" y="38" width="93" height="34" rx="2" fill="var(--color-amber)" opacity=".8"/>
-    <path d="M114 22H246M114 38H246" fill="none" stroke="var(--color-accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
-  </svg>
-  <dl class="gf-grid">
-    <div><dt>Book value</dt><dd>(HTM, at cost)</dd></div>
-    <div><dt>Market value</dt><dd>(real price of the bonds)</dd></div>
-  </dl>
-  <div class="gf-notes">
-    <p>unrealized loss: ~$15bn close to its equity</p>
-    <p>In HTM, the gap stays invisible on the balance sheet, until a forced sale reveals it. Source: Federal Reserve.</p>
-  </div>
-  <figcaption>The portfolio stays recorded at its <strong>book value</strong>, well above its <strong>market value</strong>. The gap, the unrealized loss, hits equity only when the bank sells. At SVB it was around <strong>$15 billion</strong>, roughly the size of its equity. Source: Federal Reserve.</figcaption>
+  <div class="gf-title">SVB Financial Group’s HTM securities</div>
+  <div class="gf-unit">December 31, 2022 · USD millions</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Net amortized cost</span><b>91,321</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Fair value</span><b>76,169</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:83.408%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <figcaption>91,321 − 76,169 = <strong>$15,152 million</strong>. Both values appear on the <a href="https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm">consolidated balance sheet in the 2022 Form 10-K</a>.</figcaption>
 </figure>
 
-A bank can report a comfortable CET1 ratio while carrying unrealized losses that, once realized, would wipe out much of its equity. A U.S. exemption also let mid-sized banks exclude AOCI from their CET1, inflating their apparent solvency. The "Basel III endgame" reform, re-proposed in March 2026, corrects exactly this by requiring more banks to include AOCI, with a five-year transition. When you read a bank, the question is not only "what is its CET1," but "what would its CET1 be if all its securities were marked to market."
+To reconcile book equity with regulatory capital (CET1), check how the bank treats AOCI. Following their [March 2026 proposal](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/board-memo-basel-gsib-standardized-approach-20260319.pdf#page=10), U.S. regulators [adopted a final rule on December 10, 2026](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm) requiring Category III and IV banking organizations to include certain components of AOCI in CET1. The rule takes effect on **January 1, 2028**.
+
+Eligible banks that previously excluded those items can elect a [five-year transition, Table 1](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf#page=56). They can still offset 100% of the relevant adjustment in 2028. That share drops to 80% in 2029 and falls by 20 percentage points each year until it reaches zero on January 1, 2033. The market discount on HTM securities carried at amortized cost is separate from this AOCI calculation.
 
 ## The liability side: where the money comes from, and how fast it leaves
 
-After reviewing the loans and securities a bank owns, look at how it funds them. Not all deposits are equal. A deposit covered by federal insurance, under the $250,000 cap, is stable: its holder has no reason to flee, since they are protected even in a failure. An uninsured deposit, above that cap, is volatile: at the first doubt, its holder has every incentive to be first out.
+The [FDIC’s standard insurance limit](https://www.fdic.gov/system/files/2024-07/deposit-insurance-at-a-glance-english.pdf#page=2) is **$250,000 per depositor, per insured bank, per ownership category**. A customer who splits $400,000 between two individual accounts in their own name at the same bank still has $150,000 at risk. Concerns about the bank give that customer an incentive to move the uninsured balance quickly.
 
 The share of uninsured deposits is therefore a first-order fragility indicator, as is their concentration. A bank whose depositors are few, connected and alike, as SVB's start-ups and venture funds were, faces a herd-run risk: they hear the same rumour, draw the same conclusion and flee at the same instant. A retail bank with millions of small insured depositors, by contrast, has far stickier funding. Reading the liability side means measuring not only how much the bank owes, but how fast that money can leave.
 
 ## The textbook case: Silicon Valley Bank
 
-Silicon Valley Bank met the regulatory definition of “well capitalized”. Yet unrealized losses on bonds held to maturity amounted to about $15 billion, nearly as much as its equity. Roughly 94% of deposits were uninsured. Many depositors were technology start-ups or venture capital funds that shared information in real time.
+At year-end 2022, about **94% of SVBFG’s deposits** were uninsured, according to the [Fed’s review, Figure 7](https://www.federalreserve.gov/publications/2023-April-SVB-Evolution-of-Silicon-Valley-Bank.htm). Many clients were drawing down cash to fund their operations. If withdrawals forced the bank to sell bonds, it would have to realize losses on the securities it sold.
 
 <figure class="guide-figure">
-  <div class="gf-title">Silicon Valley Bank’s balance-sheet indicators</div>
-  <div class="gf-unit">A bank &quot;well capitalized&quot; on paper, dead in 48 hours. March 2023.</div>
+  <div class="gf-title">The run on Silicon Valley Bank</div>
+  <div class="gf-unit">March 2023 · USD billions</div>
   <dl class="gf-roster">
-    <div><dt>Uninsured deposits</dt><dd><b>~94%</b> <span class="gf-detail">a liability base ready to flee</span></dd></div>
-    <div><dt>Unrealized losses (HTM)</dt><dd><b>~$15bn</b> <span class="gf-detail">the size of its equity</span></dd></div>
-    <div><dt>Deposit outflows on 9 March</dt><dd><b>&gt; $40bn</b> <span class="gf-detail">~$100bn more expected on 10 March</span></dd></div>
-    <div><dt>Regulatory capital</dt><dd><b>compliant</b> <span class="gf-detail">&quot;well capitalized&quot; on paper</span></dd></div>
+    <div><dt>March 9 · recorded outflows</dt><dd><b>&gt; 40</b></dd></div>
+    <div><dt>March 10 · expected additional outflows</dt><dd><b>≈ 100</b></dd></div>
   </dl>
-  <div class="gf-notes">
-    <p>Source: Federal Reserve, supervision review (Barr), 28 April 2023.</p>
-  </div>
-  <figcaption>Compliant regulatory capital stopped nothing: <strong>94%</strong> uninsured deposits, <strong>$15 billion</strong> of hidden losses and <strong>over $40 billion</strong> of withdrawals in one day were enough. Solvency did not save liquidity. Source: Federal Reserve.</figcaption>
+  <figcaption>The bank closed on March 10. The <a href="https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm">Fed’s review</a> distinguishes the previous day’s withdrawals from management’s forecast.</figcaption>
 </figure>
 
-On March 8, SVB announced securities sales and a capital raise. The [Fed’s supervisory review](https://www.federalreserve.gov/publications/2023-April-SVB-Key-Takeaways.htm) records more than **$40 billion** in outflows on March 9. Management expected **another $100 billion** the following day. That was the anticipated outflow when the bank was closed on March 10. After the failures, the Fed set up the [BTFP](/en/glossary/btfp/), a facility that lent against eligible securities valued at par.
+On March 8, SVB announced securities sales and a capital raise. Withdrawals exceeded **$40 billion** the very next day. After the failures, the Fed set up the [BTFP](/en/glossary/btfp/), a facility that lent against eligible securities valued at par.
 
 ## Checking a bank’s accounts
 
-Compare the reported CET1 ratio with the losses the bank might face if it had to sell bonds held to maturity. The leverage ratio gives a second perspective because it ignores the risk weights assigned to assets. Use the LCR and NSFR to assess funding pressures, bearing in mind how quickly customers can move money online. A high share of uninsured deposits from a small group of connected customers can leave even a well-capitalized bank vulnerable to sudden withdrawals.
+Start with the reported CET1 and leverage ratios. Estimate potential withdrawals based on how concentrated deposits are. How much cash can the bank raise from its reserves and by borrowing against available collateral?
 
-Held-to-maturity securities remain on the balance sheet at amortized cost. The gap to market value matters when withdrawals force the bank to sell. Read unrealized losses alongside usable collateral and the concentration of deposits.
+If a shortfall remains, identify the bonds the bank would need to sell. Compare likely sale proceeds with their carrying amount to estimate the loss. Deducting the full HTM discount from CET1 would assume that the bank sells the entire portfolio.
 
 ## Sources and further reading
 
 - [Federal Reserve, "Review of the Federal Reserve's Supervision and Regulation of Silicon Valley Bank," 28 April 2023](https://www.federalreserve.gov/publications/files/svb-review-20230428.pdf): the Barr report, uninsured-deposit share (~94%) and withdrawal figures.
 - [Basel Committee on Banking Supervision, the Basel III framework](https://www.bis.org/bcbs/basel3.htm): capital minimums, LCR and NSFR.
 - [Basel Committee, report on the 2023 banking turmoil](https://www.bis.org/bcbs/publ/d555.pdf): lessons from the 2023 failures.
-- Federal Reserve, OCC and FDIC, "Basel III endgame" re-proposal, March 2026: broader inclusion of AOCI in CET1.
+- Basel Committee, [LCR 20](https://www.bis.org/committees/bcbs/basel-framework/standard/lcr/20/inforce/2019-12-15/published/2022-12-08) and [NSFR](https://www.bis.org/publications/fsi-summary-net-stable-funding-ratio-nsfr-executive-summary). [Fed, liquidity requirements for SVBFG](https://www.federalreserve.gov/publications/2023-April-SVB-Federal-Reserve-Regulation.htm).
+- SVBFG, [2022 Form 10-K, consolidated balance sheet and securities note](https://www.sec.gov/Archives/edgar/data/719739/000071973923000021/sivb-20221231.htm). [FDIC deposit insurance](https://www.fdic.gov/system/files/2024-07/deposit-insurance-at-a-glance-english.pdf#page=2).
+- Fed, OCC and FDIC, [March proposal](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/board-memo-basel-gsib-standardized-approach-20260319.pdf#page=10), [December 10, 2026 decision](https://www.federalreserve.gov/newsevents/pressreleases/bcreg20261210a.htm) and [final rule, pp. 56–57](https://www.federalreserve.gov/aboutthefed/boardmeetings/files/frn-risk-based-capital-20261210.pdf#page=56).
 - l0g, [U.S. regional banks: from the 2023 panic to the liquidity reform](/en/analysis/us-regional-banks-liquidity-lcr/).
 - Related guides: [Reading net liquidity: reserves, TGA, RRP](/en/guides/read-net-liquidity-tga-rrp/) and [Reading the Fed's H.4.1 balance sheet](/en/guides/read-h41-fed-balance-sheet/).
 </content>

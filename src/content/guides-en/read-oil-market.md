@@ -11,7 +11,7 @@ category: marches
 draft: false
 ---
 
-*Oil has a price everyone quotes and almost nobody reads properly. A headline says “the barrel” is at a given level. Which barrel? [Brent](/en/glossary/brent/) or [WTI](/en/glossary/wti/)? Spot or a future contract? The useful information is often not the level, but the spread, the curve and the direction of inventories. This guide explains oil-market mechanics from price formation to the data calendar. The 2026 Hormuz shock is the case study.*
+*Oil has a price everyone quotes and almost nobody reads properly. A headline says “the barrel” is at a given level. Which barrel? [Brent](/en/glossary/brent/) or [WTI](/en/glossary/wti/)? Spot or a future contract? The useful information is often not the level, but the spread, the curve and the direction of inventories. This guide explains oil-market mechanics from price formation to the data calendar. The [2026 Hormuz shock](https://www.iea.org/reports/oil-market-report-june-2026) illustrates the gap between production targets and available crude.*
 
 ## Two prices for one market
 
@@ -71,25 +71,29 @@ On **April 20, 2020**, the front WTI contract closed at [**−$37.63 per barrel*
 
 On the supply side, three forces matter.
 
-The first is **[OPEC+](/en/glossary/opep-2/)**, the OPEC group plus non-OPEC producers led by Russia. The group manages a decisive share of global supply through quotas and voluntary cuts. In 2026 it began unwinding cuts, adding roughly **600,000 barrels per day** between April and June and **188,000** more in July.
+First, check the production targets set by **[OPEC+](/en/glossary/opep-2/)**, which brings together OPEC and partner producers. On [March 1, 2026](https://www.opec.org/pr-detail/593-1-march-2026.html), eight members agreed to raise their combined production target for April by **206,000 barrels per day**. Check monthly production data to see how much crude they actually pumped. A higher quota is of little use if a producer cannot ship the oil.
 
 The second is U.S. shale. Shale made the United States the world's largest producer and acts as a flexible supply response: wells start and decline quickly, so production reacts faster to price than conventional projects.
 
-The third is **spare capacity**, the volume that can be brought online within roughly thirty days. It is the global cushion. In mid-2026, OPEC+ spare capacity was around **5 million barrels per day**, with roughly **3 million** in Saudi Arabia alone. As the group reopens supply, that cushion shrinks. A market with little spare capacity is one crisis away from a price spike.
+Third, **effective spare capacity** measures the additional output producers can sustain. The [International Energy Agency (IEA)](https://www.iea.org/reports/oil-market-report-june-2026) uses a **90-day** window to bring capacity online. The [U.S. Energy Information Administration (EIA)](https://www.eia.gov/TodayinEnergy/detail.php?id=66904) explains how disruptions reduce available capacity. A field shut in because its export route is blocked gives producers less flexibility than one operating below capacity by choice.
+
+Open the [IEA’s June 2026 report](https://www.iea.org/reports/oil-market-report-june-2026) and find the “Eff Spare Cap vs May” column in the “OPEC+ crude oil production” table. In **May 2026**, OPEC had 0.05 million barrels per day of spare capacity and its partners had 0.13 million. The total was **0.05 + 0.13 = 0.18 million, or 180,000 barrels per day**.
+
+Why does subtracting output from capacity give a much larger number? The table shows capacity of 43.7 million barrels per day and output of 30.3 million. The 13.4 million gap includes barrels made unavailable by disruptions around the Strait of Hormuz. The last column isolates effective spare capacity.
 
 ## Demand: where the barrel goes
 
-Global oil demand is around **103 to 104 million barrels per day**. It is concentrated in transport, petrochemicals and industry, with growth shifting toward Asia. China, the world's largest crude importer, acts as a swing buyer: it can buy aggressively when oil is cheap and draw on stocks when oil is expensive.
+Transport, petrochemicals and industry account for much of the demand for oil. A country can also buy crude to fill its storage tanks. Compare changes in imports with changes in inventories before drawing conclusions about consumption.
 
-Real-time demand is difficult to measure. That is why the IEA, OPEC and the U.S. EIA publish monthly estimates that often disagree. The IEA tends to reflect consuming-country concerns; OPEC often takes a more optimistic view of demand; the EIA provides an independent U.S. statistical view.
-
-Reading oil means comparing all three rather than treating one report as truth.
+Match the release month and forecast horizon when comparing IEA, OPEC and EIA reports. In its [June 2026 edition](https://www.iea.org/reports/oil-market-report-june-2026), the IEA forecast that world oil demand would average **1.1 million barrels per day less** in 2026 than in 2025. It attributed the downward revision to high fuel prices and supply disruptions.
 
 ## Inventories: cushion and signal
 
-Inventories absorb the gap between supply and demand. Commercial stocks are held by refiners and traders. Strategic petroleum reserves are held by governments. IEA members are required to hold the equivalent of **90 days** of net imports.
+Net oil importers in the IEA must hold at least **90 days of net oil imports**, based on the previous calendar year’s daily average. A country that imported one million barrels per day on a net basis would need 90 million barrels of eligible stocks. [Net exporters are exempt from the minimum](https://www.iea.org/data-and-statistics/data-tools/oil-stocks-of-iea-countries). [IEA rules](https://www.iea.org/reports/oil-security-policy) allow a mix of government, agency and industry stocks.
 
-Strategic stocks are geopolitical. China's strategic reserve, estimated around **1.24 billion barrels** in early 2026, may have become the world's largest. The U.S. Strategic Petroleum Reserve, around **409 million barrels** in spring 2026 versus a peak of **727 million** in 2009, has been heavily drawn down since 2022. Filling a reserve supports demand; drawing it down suppresses prices temporarily but reduces protection against the next shock.
+When comparing strategic reserves, first identify who holds the barrels. For **December 2025**, the [EIA](https://www.eia.gov/TodayinEnergy/detail.php?id=67504) estimated Chinese government crude stocks at about **360 million barrels**. The U.S. Strategic Petroleum Reserve (SPR) held nearly **414 million**. On a government-only basis, the United States held roughly **54 million more barrels**.
+
+The EIA’s broader estimate for China includes about a billion barrels of commercial crude that the agency also treats as strategic. That takes the Chinese total to nearly **1.4 billion barrels**. Comparing this figure with the U.S. SPR alone would reverse the ranking by counting commercial stocks on just one side.
 
 Weekly commercial inventories move prices. A surprise build is bearish; a surprise draw is bullish. Cushing matters especially for WTI: when Cushing fills, WTI weakens versus Brent.
 
@@ -115,7 +119,7 @@ The route from energy costs to food imports needs its own evidence. Our investig
 
 Oil is not one number. The price level gives mood. Brent-WTI gives geography. The futures curve gives tightness or surplus. Spare capacity gives fragility. Inventories give near-term direction. Together, they say what the headline does not.
 
-The 2026 Hormuz shock shows the system. Brent moved toward **$80**, with stress scenarios above **$100** if the Strait remained closed, while the curve shifted into backwardation. De-escalation and OPEC+ supply then pulled the barrel toward **$71** by early July. The energy shock also fed directly into U.S. inflation, as explained in the [CPI guide](/en/guides/read-cpi-inflation-us/).
+In May 2026, the [IEA](https://www.iea.org/reports/oil-market-report-june-2026) recorded a 143 million barrel decline in observed global inventories. Over 31 days, the draw averaged **143 ÷ 31 ≈ 4.6 million barrels per day**. That gives the same units as spare capacity. The coverage still differs. The inventory draw is global, while the capacity calculation above covers OPEC+ crude. For the impact of fuel prices on consumers, see the [U.S. CPI guide](/en/guides/read-cpi-inflation-us/).
 
 Oil is one of macroeconomics' main transmission belts.
 
@@ -125,10 +129,10 @@ Oil is one of macroeconomics' main transmission belts.
 
 - [US EIA, Weekly Petroleum Status Report](https://www.eia.gov/petroleum/supply/weekly/)
 - [US EIA, Short-Term Energy Outlook](https://www.eia.gov/outlooks/steo/report/global_oil.php)
-- [IEA, Oil Market Report for June 2026](https://www.iea.org/reports/oil-market-report-june-2026)
+- [IEA, June 2026 Oil Market Report](https://www.iea.org/reports/oil-market-report-june-2026), OPEC+ crude production table, effective spare capacity in May, demand forecast and inventory changes.
 - [RBN Energy, Brent and WTI spread](https://rbnenergy.com/market-data/brent-vs-wti-spread)
 - [Charles Schwab, WTI and Brent benchmarks](https://www.schwab.com/learn/story/energy-investing-basics-wti-vs-brent-crude-oil)
-- [OilPrice, OPEC+ spare capacity](https://oilprice.com/Energy/Crude-Oil/OPEC-Nears-Its-Limit-Leaving-Prices-One-Crisis-Away-from-a-Spike.html)
-- [US EIA, strategic oil stocks in China](https://www.eia.gov/todayinenergy/detail.php?id=66319)
-- [US EIA, Strategic Petroleum Reserve series](https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?n=PET&s=WCSSTUS1&f=W)
+- [OPEC, March 1 decision for April 2026](https://www.opec.org/pr-detail/593-1-march-2026.html) and [EIA, definitions of production capacity](https://www.eia.gov/TodayinEnergy/detail.php?id=66904).
+- IEA, [stockholding minimum and exemptions](https://www.iea.org/data-and-statistics/data-tools/oil-stocks-of-iea-countries) and [eligible stockholders](https://www.iea.org/reports/oil-security-policy).
+- [EIA, government and commercial inventories in China and the United States in December 2025](https://www.eia.gov/TodayinEnergy/detail.php?id=67504).
 - [CME Group, API and EIA release calendar](https://www.cmegroup.com/education/courses/learn-about-key-economic-events/understanding-the-oil-data-report)

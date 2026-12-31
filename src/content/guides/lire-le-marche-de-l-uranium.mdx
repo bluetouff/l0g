@@ -26,42 +26,50 @@ La distinction entre comptant et long terme est le premier réflexe à acquérir
 
 ## La demande : des réacteurs et un combustible chargé d'avance
 
-Dans le [scénario de référence du rapport 2025 de la World Nuclear Association](https://world-nuclear.org/information-library/nuclear-fuel-cycle/uranium-resources/uranium-markets), la puissance nucléaire installée passe de **398 GWe à la mi-2025** à **746 GWe en 2040**. Les besoins annuels des réacteurs passent d’environ **68 920 tonnes d’uranium** en 2025 à un peu plus de **150 000 tonnes** en 2040 dans ce même scénario. La projection dépend du rythme de mise en service des nouveaux réacteurs et du retrait des anciens.
+Dans le [scénario de référence du rapport 2025 de la World Nuclear Association](https://world-nuclear.org/information-library/nuclear-fuel-cycle/uranium-resources/uranium-markets), la puissance nucléaire installée passe de **398 GWe à la mi-2025** à **746 GWe en 2040**. Les besoins annuels des réacteurs passent d’environ **68 920 tonnes d’uranium** en 2025 à un peu plus de **150 000 tonnes** en 2040 dans ce même scénario. La projection dépend du rythme de mise en service des nouveaux réacteurs et du retrait des anciens.
 
 <InfographicBars
   responsive
-  title="La flotte nucléaire en passe de doubler"
-  subtitle="Capacité nucléaire installée dans le monde, en gigawatts électriques."
+  title="Puissance nucléaire installée dans le monde"
+  subtitle="Gigawatts électriques (GWe)"
+  max={746}
   items={[
-    { label: "2025", value: 398, valueLabel: "398 GWe", tone: "signal" },
-    { label: "2040 (scénario de référence)", value: 746, valueLabel: "746 GWe", tone: "accent" },
+    { label: "Mi-2025", value: 398, valueLabel: "398", tone: "signal" },
+    { label: "2040 · scénario de référence", value: 746, valueLabel: "746", tone: "amber" },
   ]}
-  note="Édition 2025 du World Nuclear Fuel Report."
-  source="Source : World Nuclear Association."
-  caption="La capacité nucléaire mondiale passerait de **398** à **746 gigawatts** d'ici 2040, tirant la demande d'uranium. Source : World Nuclear Association."
+  caption="Les achats de combustible peuvent précéder la mise en service des réacteurs. La valeur de 2040 dépend du calendrier des ouvertures et des fermetures."
+  source="World Nuclear Association, World Nuclear Fuel Report 2025."
 />
 
 Une particularité renforce cette demande : le combustible est chargé d'avance. Un réacteur neuf réclame un premier cœur important avant de passer à des rechargements plus modestes, si bien qu'une vague de construction crée un appel d'uranium anticipé. À cela s'ajoute la demande électrique des centres de données d'intelligence artificielle, qui a poussé les géants du numérique vers le nucléaire, un phénomène détaillé dans notre analyse des [goulots du marché de l'uranium](/posts/uranium-marche-en-deficit-promesse-de-l-ia-et-goulots-caches/).
 
 ## L'offre : concentrée, rigide, et l'appoint secondaire
 
-Face à cette demande, l'offre a deux faiblesses. Elle est d'abord concentrée : le kazakh Kazatomprom, premier producteur mondial, et le canadien Cameco fournissent l'essentiel de la production, le Kazakhstan pesant à lui seul environ 40 % de l'extraction mondiale.
+En 2024, les mines canadiennes ont produit 14 309 tonnes d’uranium (tU) sur un total mondial de 60 213 tU, selon le [tableau par pays de la World Nuclear Association](https://world-nuclear.org/information-library/facts-and-figures/uranium-production-by-country). La part du Canada atteint **14 309 ÷ 60 213 × 100 = 23,76 %** après arrondi, soit les 24 % publiés par [Ressources naturelles Canada](https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/uranium-nuclear-power-facts).
 
 <InfographicBars
   responsive
-  title="D'où vient l'uranium"
-  subtitle="Part dans la production minière mondiale, ordres de grandeur."
+  title="Production minière mondiale d’uranium"
+  subtitle="2024 · part des 60 213 tU extraites"
+  max={100}
   items={[
-    { label: "Kazakhstan (Kazatomprom en tête)", value: 40, valueLabel: "~40 %", tone: "accent" },
-    { label: "Canada (Cameco)", value: 15, valueLabel: "~15 %", tone: "amber" },
-    { label: "Reste du monde (Namibie, Australie, etc.)", value: 45, valueLabel: "~45 %", tone: "muted" },
+    { label: "Kazakhstan · 23 270 tU", value: 38.65, valueLabel: "38,65 %", tone: "signal" },
+    { label: "Canada · 14 309 tU", value: 23.76, valueLabel: "23,76 %", tone: "amber" },
+    { label: "Reste du monde", value: 37.59, valueLabel: "37,59 %", tone: "muted" },
   ]}
-  note="Une concentration qui est un risque en soi."
-  source="Sources : World Nuclear Association, producteurs."
-  caption="Le Kazakhstan assure à lui seul environ **40 %** de la production minière mondiale, ce qui concentre le risque d'offre. Source : World Nuclear Association."
+  caption="Après déduction des productions kazakhe et canadienne, il reste 60 213 − 23 270 − 14 309 = 22 634 tU pour les autres pays."
+  source="World Nuclear Association, production par pays en 2024."
 />
 
-L'offre est ensuite rigide. Ouvrir ou relancer une mine demande des années et beaucoup de capital, et la production répond lentement au prix. Kazatomprom a même abaissé ses ambitions pour 2026, à 27 500 à 29 000 tonnes, sous sa capacité, faute d'acide sulfurique. Dans l'intervalle, le déficit entre une production minière d'environ 60 000 tonnes et des besoins proches de 69 000 est comblé par l'offre secondaire, c'est-à-dire les stocks, le retraitement et les réévaluations d'inventaires. Ce matelas repousse l'échéance sans supprimer le déséquilibre.
+Les statistiques nationales comptent tout l’uranium extrait sur le territoire. Pour évaluer la production qui revient aux actionnaires d’un groupe, il faut tenir compte de ses participations dans les mines. Dans ses [résultats 2025](https://www.kazatomprom.kz/en/media/view/announces_2025_full_year_financial_results_), Kazatomprom distingue trois chiffres pour 2026.
+
+- Le **niveau nominal** pour l’ensemble des sites, comptés à 100 %, a été révisé de 32 777 à 29 697 tU.
+- À la date du rapport, le groupe prévoyait d’extraire **27 500 à 29 000 tU** sur ces sites, part des partenaires comprise.
+- La **part attribuable au groupe** dans cette prévision s’élevait à **14 500 à 15 500 tU**.
+
+[Page 35 de son rapport](https://www.kazatomprom.kz/storage/86/fy2025_ofr_eng.pdf#page=35), Kazatomprom précise que la prévision dépend de l’approvisionnement en acide sulfurique. Cette réserve porte sur les volumes attendus. Le passage ne donne pas la cause de la révision du niveau nominal.
+
+Enfin, pour rapprocher production minière et besoins des réacteurs, choisissez la même année. Les [sources secondaires](https://world-nuclear.org/information-library/nuclear-fuel-cycle/uranium-resources/uranium-markets), notamment les stocks constitués les années précédentes et les matières recyclées, peuvent aussi alimenter les centrales.
 
 ## Le goulot du haut de cycle : conversion et enrichissement
 
@@ -81,11 +89,12 @@ Ce cadre se lit utilement en regard de notre article sur le [déficit et les gou
 
 **Sources principales :**
 
-- [World Nuclear Association, marchés de l'uranium et cycle du combustible](https://world-nuclear.org/information-library/nuclear-fuel-cycle/uranium-resources/uranium-markets) : offre, demande, besoins des réacteurs, capacité installée de 398 GWe en 2025 à 746 GWe en 2040, besoins d'environ 68 900 à plus de 150 000 tonnes.
+- [World Nuclear Association, marchés de l'uranium et cycle du combustible](https://world-nuclear.org/information-library/nuclear-fuel-cycle/uranium-resources/uranium-markets) : offre, demande, besoins des réacteurs, capacité installée de 398 GWe en 2025 à 746 GWe en 2040, besoins d'environ 68 920 à plus de 150 000 tonnes.
 - [World Nuclear News, guide du cycle du combustible nucléaire](https://www.world-nuclear-news.org/articles/the-nuclear-fuel-cycle-a-guide) : étapes de la mine à la fabrication, conversion en UF6, enrichissement.
 - [U.S. Energy Information Administration, le cycle du combustible nucléaire](https://www.eia.gov/energyexplained/nuclear/the-nuclear-fuel-cycle.php) : description des étapes et du rôle de chacune.
 - [UxC, indicateurs de prix du combustible nucléaire](https://www.uxc.com/p/price) : marché de contrats de gré à gré, prix comptant et long terme de l'U3O8, de la conversion UF6 et de l'enrichissement SWU.
 - [TradeTech, prix et analyses de l'uranium](https://www.uranium.info/) : prix à long terme de l'U3O8 à 93 dollars la livre fin mars 2026, plus haut depuis plus de dix-huit ans.
-- [World Nuclear News, résultats et guidance de Cameco et Kazatomprom](https://world-nuclear-news.org/articles/Cameco-Kazatomprom-release-2025-figures) : guidance 2026 de Kazatomprom (27 500 à 29 000 tonnes), contrainte d'acide sulfurique, part du Kazakhstan.
+- [World Nuclear Association, production minière par pays en 2024](https://world-nuclear.org/information-library/facts-and-figures/uranium-production-by-country) et [Ressources naturelles Canada, production canadienne](https://natural-resources.canada.ca/minerals-mining/mining-data-statistics-analysis/minerals-metals-facts/uranium-nuclear-power-facts).
+- Kazatomprom, [résultats 2025](https://www.kazatomprom.kz/en/media/view/announces_2025_full_year_financial_results_) et [rapport opérationnel et financier, prévisions 2026, page 35](https://www.kazatomprom.kz/storage/86/fy2025_ofr_eng.pdf#page=35).
 - [Nuclear Regulatory Commission, contexte de l'interdiction de l'uranium russe](https://www.nrc.gov/reading-rm/doc-collections/fact-sheets/uranium-import-ban) : Russie à environ 44 % de la capacité mondiale d'enrichissement, environ 35 % des importations américaines.
 - [U.S. Department of Energy, interdiction de l'uranium russe et filière domestique](https://www.energy.gov/ne/articles/russian-uranium-ban-will-speed-development-us-nuclear-fuel-supply-chain) : plein effet en 2028, développement du HALEU et de l'enrichissement.
