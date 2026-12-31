@@ -43,7 +43,7 @@ export const toolTopics = [
   },
 ] as const;
 
-export const quickTools = ['crisis-replay', 'us-treasury-auctions', 'inflationbasket-article'];
+export const quickTools = ['car-depreciation', 'cooling-adaptation-quote', 'eudi-request-audit'];
 const byId = new Map(analysisTools.map(tool => [tool.id, tool]));
 
 export function toolById(id: string) {

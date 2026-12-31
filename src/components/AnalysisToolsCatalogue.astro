@@ -2,110 +2,143 @@
 import '../styles/tool-catalogue.css';
 import AnalysisToolCard from './AnalysisToolCard.astro';
 import ToolIcon from './ToolIcon.astro';
-import { analysisTools } from '../config/analysis-tools.ts';
-import { coverUrl, quickTools, thumbnailUrl, toolById, toolTopics } from '../config/tool-topics.ts';
+import ToolArt from './ToolArt.astro';
+import ToolQuestions from './ToolQuestions.astro';
+import { catalogueTools, quickTools, toolById, toolTopics } from '../config/tool-topics.ts';
+import { gallery, toolLabels, topicForTool } from '../config/tool-gallery.ts';
 
 interface Props { language?: 'fr' | 'en' }
-const { language = 'fr' } = Astro.props;
-const fr = language === 'fr';
-const total = analysisTools.length;
+const { language: lang = 'fr' } = Astro.props;
+const fr = lang === 'fr';
+const total = catalogueTools.length;
+const standalone = catalogueTools.filter(tool => !tool.placement).length;
 const all = fr ? 'Tous les outils' : 'All tools';
 const topics = fr ? 'Thèmes' : 'Topics';
 const formats = {
-  standalone: fr ? 'Outil autonome' : 'Standalone tool',
-  article: fr ? 'Dans l’analyse' : 'In an analysis',
+  standalone: fr ? 'Autonome' : 'Standalone',
+  article: fr ? 'Dans l’analyse' : 'In an article',
   guide: fr ? 'Dans le guide' : 'In a guide',
 };
+const count = (n: number) => n + (fr ? ' outil' : ' tool') + (n === 1 ? '' : 's');
+const tabs = [
+  ['atlas', 'all', fr ? 'Galerie' : 'Gallery'],
+  [toolTopics[0].id, 'list', fr ? 'Répertoire' : 'Directory'],
+  ['questions', 'ask', 'Questions'],
+  ['all', 'sliders', all],
+  ['saved', 'tag', fr ? 'Favoris' : 'Favourites'],
+] as const;
 ---
 
 <div class="catalogue" data-catalogue>
   <header class="intro">
-    <div>
-      <p class="kicker">// {fr ? 'Laboratoire' : 'Lab'}</p>
-      <h1>{fr ? 'Outils d’analyse' : 'Analysis tools'}</h1>
+    <div class="headline">
+      <h1>{fr ? 'Les outils' : 'Analysis tools'}<span>.</span></h1>
+      <p>{count(total)} <i>·</i> {toolTopics.length} {fr ? 'thèmes' : 'topics'} <i>·</i>
+        {standalone} {fr ? 'autonomes' : 'standalone'}</p>
     </div>
-    <label class="lookup" data-interactive>
-      <ToolIcon name="search" size={21} />
+    <div class="searchbox" data-interactive>
+      <ToolIcon name="search" size={20} />
       <input type="search" maxlength="160" autocomplete="off" spellcheck="false"
         aria-label={fr ? 'Rechercher dans les outils' : 'Search tools'}
-        placeholder={fr ? 'Dette, inflation, yen…' : 'Debt, inflation, yen…'} />
-    </label>
+        placeholder={fr ? 'Rechercher un outil, un sujet…' : 'Search by tool or topic…'} />
+      <kbd class="shortcut" aria-hidden="true">/</kbd>
+      <button type="button" data-clear hidden aria-label={fr ? 'Effacer' : 'Clear'}><ToolIcon name="close" /></button>
+    </div>
   </header>
-
-  <nav class="tabs" aria-label={fr ? 'Parcourir les outils' : 'Browse tools'} data-pagefind-ignore>
-    <a href="#tools-atlas" data-view="atlas"><ToolIcon name="all" size={16} />{fr ? 'Par thème' : 'By topic'}</a>
-    <a href="#tools-all" data-view="all"><ToolIcon name="list" size={17} />{all} <small>{total}</small></a>
-    <a id="tools-saved" href="#tools-saved" data-view="saved" data-interactive><ToolIcon name="tag" size={16} />{fr ? 'Favoris' : 'Favourites'}<small data-saved-count></small></a>
-  </nav>
-
-  <div id="tools-atlas" data-pagefind-ignore>
-    <div class="mosaic">
-      {toolTopics.map(({ id, ids, [language]: title }) => (
-        <a class="topic" href={'#tools-' + id} data-view={id}>
-          <img width="720" height="405" src={coverUrl(id)} alt="" loading="lazy" decoding="async" />
-          <span class="arrow"><ToolIcon name="next" size={20} /></span>
-          <span class="caption"><span class="kicker">{ids.length} {fr ? 'outils' : 'tools'}</span><strong>{title}</strong></span>
-        </a>
-      ))}
-    </div>
-    <div class="quick-title">
-      <h2>{fr ? 'Accès rapide' : 'Quick access'}</h2>
-      <a href="#tools-all" data-view="all">{fr ? 'Tout voir' : 'View all'} <ToolIcon name="next" size={16} /></a>
-    </div>
-    <div class="quick">
-      {quickTools.map(toolById).map(tool => (
-        <a href={tool[language].href}>
-          <img width="72" height="57" src={thumbnailUrl(tool.id)} alt="" loading="lazy" decoding="async" />
-          <span><span class="kicker">{formats[tool.placement ?? 'standalone']}</span><strong>{tool[language].title}</strong></span>
-          <ToolIcon name="out" size={17} />
-        </a>
-      ))}
-    </div>
-  </div>
-
-  <div class="directory" id="tools-all">
-    <nav class="sidebar" aria-label={topics} data-interactive data-pagefind-ignore>
-      <p class="kicker">{topics}</p>
-      {toolTopics.map(topic => (
-        <a data-view={topic.id} href={'#tools-' + topic.id}>
-          <ToolIcon name={topic.icon} />{topic[language]}<small>{topic.ids.length}</small>
+  <div class="strip" data-pagefind-ignore>
+    <nav class="tabs" aria-label={fr ? 'Parcourir les outils' : 'Browse tools'}>
+      {tabs.map(([id, icon, label]) => (
+        <a href={'#tools-' + id} data-view={id} id={id === 'saved' ? 'tools-saved' : undefined}
+          data-interactive={id === 'saved' ? '' : undefined}>
+          <ToolIcon name={icon} /><span>{label}</span>
+          {id === 'all' && <small>{total}</small>}
+          {id === 'saved' && <small data-saved-count></small>}
         </a>
       ))}
     </nav>
-    <div class="results">
+    <a class="language" aria-label={fr ? 'English' : 'Français'} hreflang={fr ? 'en' : 'fr'} lang={fr ? 'en' : 'fr'} href={fr ? '/en/tools/' : '/outils/'}>
+      <ToolIcon name="world" /><span>{fr ? 'English' : 'Français'}</span>
+    </a>
+  </div>
+
+  <div id="tools-atlas" data-pagefind-ignore>
+    <div class="tilegrid">
+      {toolTopics.map(({ id, ids, [lang]: title }, index) => (
+        <article class="tile" data-topic={id}>
+          <a class="entry" href={'#tools-' + id} data-view={id}>
+            <span class="code">{String(index + 1).padStart(2, '0')}<i></i>{count(ids.length)}</span>
+            <ToolIcon name="next" size={22} />
+            <ToolArt id={gallery[id].cover} />
+            <strong>{title}</strong>
+          </a>
+          <div class="deep">
+            {gallery[id].shortcuts.map(link => (
+              <a href={toolById(link.id)[lang].href}>
+                <ToolIcon name={link.icon} size={17} />
+                <span>{toolLabels[link.id][lang]}</span>
+                <ToolIcon name="out" size={14} />
+              </a>
+            ))}
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="sub">
+      <h2>{fr ? 'Outils autonomes' : 'Standalone tools'}</h2>
+      <a href="#tools-standalone" data-view="standalone" data-interactive>
+        {fr ? 'Voir les ' + count(standalone) : 'See all ' + count(standalone)}<ToolIcon name="next" />
+      </a>
+    </div>
+    <div class="shortrow">
+      {quickTools.map(id => {
+        const topic = topicForTool(id);
+        return (
+          <a class="mini" data-topic={topic.id} href={toolById(id)[lang].href}>
+            <ToolArt {id} />
+            <span><small>{topic[lang]}</small><b>{toolLabels[id][lang]}</b></span>
+            <ToolIcon name="out" />
+          </a>
+        );
+      })}
+    </div>
+  </div>
+
+  <ToolQuestions {lang} {formats} />
+  <div class="directory" id="tools-all">
+    <nav class="rail" aria-label={topics} data-interactive data-pagefind-ignore>
+      {toolTopics.map(({ id, ids, [lang]: title }) => (
+        <a data-view={id} data-topic={id} href={'#tools-' + id}>
+          <ToolArt id={gallery[id].cover} /><b>{title}</b><small>{ids.length}</small>
+        </a>
+      ))}
+    </nav>
+    <section class="results" id="tools-standalone">
       <div class="bar" data-interactive data-pagefind-ignore>
         <div class="count" aria-live="polite" aria-atomic="true">
-          <h2 tabindex="-1">{all}</h2>
-          <small>{total}</small>
+          <h2 tabindex="-1">{all}</h2><small>{total}</small>
         </div>
-        <div class="filters">
-          <select aria-label={topics} data-topic-select>
-            <option value="all">{fr ? 'Tous les thèmes' : 'All topics'}</option>
-            {toolTopics.map(topic => <option value={topic.id}>{topic[language]}</option>)}
-          </select>
-          <select aria-label={fr ? 'Format de l’outil' : 'Tool format'} data-format>
-            <option value="all">{fr ? 'Tous les formats' : 'All formats'}</option>
-            {Object.entries(formats).map(([key, title]) => <option value={key}>{title}</option>)}
-          </select>
-          <button type="button" class="sort" aria-pressed="false" aria-label={fr ? 'Tri alphabétique' : 'Sort alphabetically'}>A → Z</button>
-        </div>
+        <select aria-label={fr ? 'Format de l’outil' : 'Tool format'} data-format>
+          <option value="all">{fr ? 'Tous les formats' : 'All formats'}</option>
+          {Object.entries(formats).map(([key, title]) => <option value={key}>{title}</option>)}
+        </select>
+        <button type="button" class="sort" aria-pressed="false" aria-label={fr ? 'Tri alphabétique' : 'Sort alphabetically'}>A → Z</button>
       </div>
       <p class="saved-note" hidden>{fr ? 'Ces favoris restent dans cet onglet jusqu’à sa fermeture.' : 'Favourites are kept in this tab until you close it.'}</p>
       <div class="rows" data-pagefind-body>
         {toolTopics.map(topic => (
           <Fragment>
-            <h2 id={'tools-' + topic.id} class="fallback">{topic[language]}</h2>
+            <h2 id={'tools-' + topic.id} class="fallback">{topic[lang]}</h2>
             {topic.ids.map(toolById).map(tool => (
-              <AnalysisToolCard tool={tool} lang={language} topic={topic.id} format={formats[tool.placement ?? 'standalone']} />
+              <AnalysisToolCard tool={tool} {lang} topic={topic.id} format={formats[tool.placement ?? 'standalone']} />
             ))}
           </Fragment>
         ))}
       </div>
       <div class="empty" hidden>
         <p role="status"></p>
-        <a href="#tools-all" data-view="all">{fr ? 'Voir tous les outils' : 'View all tools'} <ToolIcon name="next" size={17} /></a>
+        <a href="#tools-all" data-view="all">{fr ? 'Voir tous les outils' : 'View all tools'} <ToolIcon name="next" /></a>
       </div>
-    </div>
+    </section>
   </div>
 
   <aside class="contract" data-pagefind-ignore>

@@ -168,3 +168,53 @@ test('the catalogue keeps its direct links without JS and filters locally', () =
   assert.match(view, /id=\{'tools-' \+ topic.id\}/);
   assert.doesNotMatch(client, /innerHTML|insertAdjacentHTML|fetch\(|localStorage|eval\(/);
 });
+
+test('tool gallery and questions use complete, distinct bilingual catalogue entries', async () => {
+  const { toolTopics, toolById, quickTools } = await import('../src/config/tool-topics.ts');
+  const { gallery, toolLabels, toolQuestions, topicForTool } =
+    await import('../src/config/tool-gallery.ts');
+  const topics = toolTopics.map(topic => topic.id).sort();
+  assert.deepEqual(Object.keys(gallery).sort(), topics);
+  assert.deepEqual(toolQuestions.map(q => q.topic).sort(), topics);
+  assert.throws(() => topicForTool('__proto__'));
+  const checkLabel = id => {
+    for (const lang of ['fr', 'en']) assert.ok(toolLabels[id]?.[lang]?.trim(), id + '/' + lang);
+  };
+  const icons = read('src/components/ToolIcon.astro');
+  for (const topic of toolTopics) {
+    const { cover, shortcuts } = gallery[topic.id];
+    assert.ok(topic.ids.includes(cover));
+    assert.equal(new Set(shortcuts.map(s => s.id)).size, 2);
+    for (const { id, icon } of shortcuts) {
+      assert.ok(topic.ids.includes(id));
+      assert.ok(icons.includes('  ' + icon + ':'), icon);
+      checkLabel(id);
+    }
+  }
+  for (const question of toolQuestions) {
+    assert.equal(new Set([question.tool, ...question.related]).size, 4);
+    for (const id of [question.tool, ...question.related]) assert.equal(topicForTool(id).id, question.topic);
+    for (const id of question.related) checkLabel(id);
+    for (const lang of ['fr', 'en']) {
+      for (const key of ['label', 'title', 'summary', 'action']) assert.ok(question[lang][key].trim());
+    }
+  }
+  for (const id of quickTools) {
+    checkLabel(id);
+    assert.equal(toolById(id).placement, undefined);
+  }
+  assert.deepEqual(Object.keys(toolLabels).filter(id => !analysisTools.some(t => t.id === id)), []);
+});
+
+test('each tool has its own static drawing, with local references and no executable markup', async () => {
+  const { toolSprite } = await import('../src/lib/tool-cover-art.ts');
+  const sprite = toolSprite();
+  assert.match(sprite, /^<svg xmlns="http:\/\/www.w3.org\/2000\/svg" viewBox="0 0 440 310">/);
+  const keys = Array.from(sprite.matchAll(/ id="([^"]+)"/g), match => match[1]);
+  assert.deepEqual(keys.sort(), ['circuit', ...analysisTools.map(t => t.id)].sort());
+  assert.doesNotMatch(sprite, /<(?!(?:svg|defs|g|use|path|ellipse|rect)\b|\/)|\bon\w+=|url\(/i);
+  assert.doesNotMatch(sprite, /NaN|undefined|Infinity/);
+  assert.doesNotMatch(sprite, /href="(?!#circuit")/);
+  const bodies = Array.from(sprite.matchAll(/<use href="#circuit"\/>(.*?)<\/g><\/g>/gs), m => m[1]);
+  assert.equal(new Set(bodies).size, analysisTools.length);
+});

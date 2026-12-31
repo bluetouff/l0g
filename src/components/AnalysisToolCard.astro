@@ -1,14 +1,14 @@
 ---
 import ToolIcon from './ToolIcon.astro';
-import { toolPreviews } from '../config/tool-previews.ts';
-import { thumbnailUrl } from '../config/tool-topics.ts';
+import ToolArt from './ToolArt.astro';
+import ToolSteps from './ToolSteps.astro';
+import { toolLabels } from '../config/tool-gallery.ts';
 import type { AnalysisTool } from '../config/analysis-tools.ts';
 
 interface Props { tool: AnalysisTool; lang: 'fr' | 'en'; topic: string; format: string }
 const { tool, lang, topic, format } = Astro.props;
 const copy = tool[lang];
 const fr = lang === 'fr';
-const preview = toolPreviews[tool.id][lang];
 const shortTitles: Record<string, string> = {
   'stablecoinrevenue-article': fr ? 'Le revenu des réserves de stablecoins' : 'Stablecoin reserve income',
   'eudi-request-audit': fr ? 'Identité numérique et données demandées' : 'Digital identity and data requests',
@@ -17,67 +17,27 @@ const shortTitles: Record<string, string> = {
 const title = shortTitles[tool.id] ?? copy.title.replace(/^(L’angle mort|Blind spot) \d+ · /, '');
 ---
 
-<article data-tool={tool.id} data-topic={topic} data-keywords={[copy.title, copy.eyebrow, tool.category].join(' ')} data-placement={tool.placement ?? 'standalone'}>
+<article class="result" data-tool={tool.id} data-topic={topic} data-placement={tool.placement ?? 'standalone'}
+  data-keywords={[copy.title, toolLabels[tool.id]?.[lang], copy.eyebrow, tool.category].join(' ')}>
   <h3>
-    <a class="open" href={copy.href}>
-      <img src={thumbnailUrl(tool.id)} alt="" width="98" height="65" loading="lazy" decoding="async" />
-      <span><strong>{title}</strong><span class="question">{copy.question}</span></span>
-      <ToolIcon name="out" size={19} />
+    <a class="titlelink" href={copy.href}>
+      <ToolArt id={tool.id} />
+      <span><strong>{title}</strong><span>{fr ? copy.question.replace(/ +\?$/, ' ?') : copy.question}</span></span>
+      <span class="external"><ToolIcon name="out" size={20} /></span>
     </a>
   </h3>
-  <button type="button" class="bookmark" hidden aria-pressed="false"
-    aria-label={(fr ? 'Favori · ' : 'Favourite · ') + title}>
-    <ToolIcon name="tag" />
-  </button>
   <details>
-    <summary aria-label={format + (fr ? ' · Aperçu et sources · ' : ' · Preview and sources · ') + title}>
+    <summary class="peek" aria-label={format + (fr ? ' · Aperçu et sources · ' : ' · Preview and sources · ') + title}>
       {format}<ToolIcon name="down" size={14} />
     </summary>
-    <div class="preview">
+    <div class="expand">
       <p>{copy.description}</p>
-      <p>{preview[0]} · {preview[1]} → <strong>{preview[2]}</strong></p>
+      <ToolSteps id={tool.id} {lang} />
       <a href={copy.articleHref}>{copy.articleLabel} <ToolIcon name="next" size={16} /></a>
     </div>
   </details>
+  <button type="button" class="bookmark" hidden aria-pressed="false"
+    aria-label={(fr ? 'Favori · ' : 'Favourite · ') + title}>
+    <ToolIcon name="tag" size={20} />
+  </button>
 </article>
-
-<style>
-  article { position:relative; border-bottom:1px solid var(--color-line); padding:1rem 0; overflow-wrap:anywhere; }
-  article[hidden], button[hidden] { display:none; }
-  h3 { margin:0; font:inherit; }
-  .open { display:grid; grid-template-columns:6.125rem minmax(0,1fr) auto; align-items:center; gap:1.2rem; margin-right:3rem; text-decoration:none; color:var(--color-bright); }
-  img { width:100%; height:4.0625rem; border-radius:7px; object-fit:cover; }
-  .open > span { padding-right:10.2rem; }
-  .open strong { display:block; font:595 1.055rem/1.32 var(--font-read); letter-spacing:-.025em; }
-  .question { display:block; margin-top:.26rem; font:400 .86rem/1.5 var(--font-read); color:var(--color-nav-idle); text-wrap:pretty; }
-  .open :global(svg), .open:hover strong, summary:hover, details[open] summary, button:hover, button[aria-pressed=true], .preview a { color:var(--color-signal); }
-  .bookmark { display:grid; place-items:center; position:absolute; top:1.65rem; right:-.4rem; width:44px; height:44px; cursor:pointer; color:var(--color-nav-idle); }
-  button[aria-pressed=true] :global(svg) { fill:currentColor; }
-  summary { display:flex; align-items:center; gap:.45rem; position:absolute; top:1.65rem; right:5.25rem; width:10.2rem; min-height:44px; cursor:pointer; color:var(--color-nav-idle); font:480 .65rem/1.45 var(--font-mono); text-transform:uppercase; letter-spacing:.035em; list-style:none; }
-  summary::-webkit-details-marker { display:none; }
-  summary::before { content:''; width:5px; height:5px; flex:none; border-radius:50%; background:var(--color-signal); }
-  details[open] summary :global(svg) { transform:rotate(180deg); }
-  .preview { margin:1rem 0 0 7.325rem; padding:1rem 1.2rem; border-radius:8px; background:var(--color-surface); color:var(--color-prose); font-size:.9rem; line-height:1.6; }
-  .preview p + p { margin:.6rem 0; }
-  .preview a { display:inline-flex; align-items:center; gap:.5rem; }
-  .preview a:hover { text-decoration:underline; }
-  :is(a,button,summary):focus-visible { outline:2px solid var(--color-signal); outline-offset:3px; }
-  @media(max-width:1050px) {
-    .open { grid-template-columns:5rem minmax(0,1fr) auto; gap:.85rem; align-items:start; }
-    .open > span { padding:0; }
-    .open > :global(svg) { margin-top:.25rem; }
-    .bookmark { top:.4rem; }
-    summary { position:static; width:fit-content; margin:.1rem 0 -.5rem 5.85rem; min-height:32px; }
-    .preview { margin:.9rem 0 0; }
-  }
-  @media(max-width:680px) {
-    article { padding:.95rem 0; }
-    .open { grid-template-columns:4.25rem minmax(0,1fr); gap:.75rem; margin-right:2.1rem; }
-    .open > :global(svg) { display:none; }
-    .open strong { font-size:.95rem; }
-    img { height:3.75rem; }
-    .question { font-size:.8rem; line-height:1.42; }
-    summary { margin-left:5rem; font-size:.625rem; }
-    .bookmark { right:-.65rem; }
-  }
-</style>

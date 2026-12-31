@@ -3,9 +3,12 @@ import { collectionMatches, collectionQuery } from '../lib/collection-filter.ts'
 function enhance(root: HTMLElement) {
   const fr = document.documentElement.lang === 'fr';
   const atlas = root.querySelector<HTMLElement>('#tools-atlas')!;
+  const questions = root.querySelector<HTMLElement>('#tools-questions')!;
+  const panels = Array.from(questions.querySelectorAll<HTMLElement>('[data-question]'));
+  const clear = root.querySelector<HTMLButtonElement>('[data-clear]')!;
+  const shortcut = root.querySelector<HTMLElement>('kbd')!;
   const directory = root.querySelector<HTMLElement>('#tools-all')!;
   const search = root.querySelector<HTMLInputElement>('input[type=search]')!;
-  const topic = root.querySelector<HTMLSelectElement>('[data-topic-select]')!;
   const format = root.querySelector<HTMLSelectElement>('[data-format]')!;
   const sort = root.querySelector<HTMLButtonElement>('.sort')!;
   const title = root.querySelector<HTMLHeadingElement>('.count h2')!;
@@ -14,7 +17,11 @@ function enhance(root: HTMLElement) {
   const note = root.querySelector<HTMLElement>('.saved-note')!;
   const savedCount = root.querySelector<HTMLElement>('[data-saved-count]')!;
   const links = Array.from(root.querySelectorAll<HTMLAnchorElement>('[data-view]'));
-  const labels = new Map(Array.from(topic.options, option => [option.value, option.text]));
+  const topics = Array.from(root.querySelectorAll<HTMLAnchorElement>('.rail [data-view]'));
+  const labels = new Map(topics.map(link => [link.dataset.view!, link.querySelector('b')!.textContent!]));
+  const firstTopic = topics[0].dataset.view!;
+  const tabs = root.querySelector('.tabs')!;
+  const routes = new Set(links.map(link => link.dataset.view!));
   const list = root.querySelector<HTMLElement>('.rows')!;
   const rows = Array.from(list.querySelectorAll<HTMLElement>('[data-tool]'), row => ({
     row,
@@ -41,31 +48,37 @@ function enhance(root: HTMLElement) {
 
   function render() {
     const words = collectionQuery(search.value);
+    const panel = view === 'questions' ? panels[0] : panels.find(el => el.dataset.question === view);
     const home = view === 'atlas' && !words.length;
+    const asking = !!panel && !words.length;
     const favourites = view === 'saved';
-    const current = home ? 'atlas' : view === 'atlas' ? 'all' : view;
+    const inTopic = labels.has(view);
+    const tab = home ? 'atlas' : asking ? 'questions' : favourites ? 'saved' : inTopic ? firstTopic : 'all';
     atlas.hidden = !home;
-    directory.hidden = home;
+    questions.hidden = !asking;
+    directory.hidden = home || asking;
+    for (const section of panels) section.hidden = section !== panel;
+    clear.hidden = !search.value;
+    shortcut.hidden = !clear.hidden;
     for (const link of links) {
-      const selected = link.dataset.view === current || (link.dataset.view === 'atlas' && labels.has(current) && current !== 'all');
-      if (selected) link.setAttribute('aria-current', 'true');
+      const current = tabs.contains(link) ? tab : asking ? panel?.dataset.question : inTopic ? view : undefined;
+      if (link.dataset.view === current && !atlas.contains(link)) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     }
-    topic.value = labels.has(view) ? view : 'all';
     note.hidden = !favourites;
     savedCount.textContent = saved.size ? String(saved.size) : '';
     let count = 0;
     for (const { row, id, button, text } of rows) {
       button.setAttribute('aria-pressed', String(saved.has(id)));
       const match = (!favourites || saved.has(id)) &&
-        (topic.value === 'all' || topic.value === row.dataset.topic) &&
+        (!inTopic || view === row.dataset.topic) &&
         (format.value === 'all' || format.value === row.dataset.placement) &&
         (!words.length || collectionMatches(text, words));
       row.hidden = !match;
       if (match) count++;
     }
     title.textContent = favourites ? (fr ? 'Favoris' : 'Favourites') :
-      topic.value !== 'all' ? labels.get(topic.value)! :
+      inTopic ? labels.get(view)! :
       words.length ? (fr ? 'Recherche' : 'Search results') : (fr ? 'Tous les outils' : 'All tools');
     total.textContent = String(count);
     empty.hidden = count > 0;
@@ -82,7 +95,7 @@ function enhance(root: HTMLElement) {
   function navigate(next: string, push: boolean) {
     view = next;
     search.value = '';
-    format.value = 'all';
+    format.value = next === 'standalone' ? 'standalone' : 'all';
     if (sort.getAttribute('aria-pressed') === 'true') reorder(false);
     for (const detail of list.querySelectorAll('details[open]')) detail.removeAttribute('open');
     if (push && location.hash !== '#tools-' + view) {
@@ -95,7 +108,7 @@ function enhance(root: HTMLElement) {
     const key = location.hash.replace(/^#tools-/, '');
     if (key === 'crypto') return 'payments';
     if (key === 'economics' || key === 'macro') return 'all';
-    return labels.has(key) || key === 'saved' ? key : 'atlas';
+    return routes.has(key) ? key : 'atlas';
   }
 
   for (const link of links) {
@@ -103,8 +116,13 @@ function enhance(root: HTMLElement) {
       if (event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
       event.preventDefault();
       navigate(link.dataset.view!, true);
-      if (view === 'atlas') atlas.querySelector('a')?.focus({ preventScroll: true });
-      else title.focus({ preventScroll: true });
+      const target = !atlas.hidden ? atlas.querySelector('a') :
+        !questions.hidden ? questions.querySelector<HTMLElement>('[data-question]:not([hidden]) h2') : title;
+      target?.focus({ preventScroll: true });
+      const active = root.querySelector<HTMLElement>('.rail [aria-current], .cases [aria-current]');
+      if (active && active.parentElement!.scrollWidth > active.parentElement!.clientWidth) {
+        active.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      }
       if (root.getBoundingClientRect().top < 0) root.scrollIntoView({ block: 'start' });
     });
   }
@@ -120,14 +138,35 @@ function enhance(root: HTMLElement) {
     });
   }
   search.addEventListener('input', () => {
-    if (view === 'atlas' && !search.value.trim()) {
+    if ((view === 'atlas' || view === 'questions' || view.startsWith('question-')) && !search.value.trim()) {
       format.value = 'all';
       if (sort.getAttribute('aria-pressed') === 'true') reorder(false);
     }
     render();
   });
-  format.addEventListener('change', render);
-  topic.addEventListener('change', () => navigate(topic.value, true));
+  clear.addEventListener('click', () => {
+    search.value = '';
+    search.dispatchEvent(new Event('input'));
+    search.focus();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.isComposing) return;
+    if (event.key === 'Escape' && event.target === search && search.value) {
+      event.preventDefault();
+      clear.click();
+    }
+    if (event.key !== '/' || event.repeat || !(event.target instanceof HTMLElement) ||
+        event.target.isContentEditable || event.target.closest('input,textarea,select,dialog')) return;
+    event.preventDefault();
+    search.focus();
+  }, { capture: true });
+  format.addEventListener('change', () => {
+    if (view === 'standalone' && format.value !== 'standalone') {
+      view = 'all';
+      history.replaceState(null, '', '#tools-all');
+    }
+    render();
+  });
   sort.addEventListener('click', () => reorder(sort.getAttribute('aria-pressed') !== 'true'));
   window.addEventListener('hashchange', () => navigate(readHash(), false));
   window.addEventListener('pageshow', event => {

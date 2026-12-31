@@ -1,0 +1,19 @@
+---
+import { toolPreviews } from '../config/tool-previews.ts';
+import ToolIcon from './ToolIcon.astro';
+
+interface Props { id: string; lang: 'fr' | 'en' }
+const { id, lang } = Astro.props;
+const input = lang === 'fr' ? 'Paramètre' : 'Input';
+const result = lang === 'fr' ? 'Résultat' : 'Result';
+---
+<dl class="steps">
+  {toolPreviews[id][lang].map((label, index) => (
+    <div>
+      <dt><ToolIcon name={index === 2 ? 'next' : 'sliders'} size={15} />
+        {index === 2 ? result : input + ' ' + (index + 1)}
+      </dt>
+      <dd>{label}</dd>
+    </div>
+  ))}
+</dl>

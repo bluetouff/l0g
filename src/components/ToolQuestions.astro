@@ -1,0 +1,55 @@
+---
+import { toolQuestions, toolLabels, topicForTool } from '../config/tool-gallery.ts';
+import { toolById } from '../config/tool-topics.ts';
+import ToolArt from './ToolArt.astro';
+import ToolSteps from './ToolSteps.astro';
+import ToolIcon from './ToolIcon.astro';
+
+interface Props { lang: 'fr' | 'en'; formats: Record<'standalone' | 'article' | 'guide', string> }
+const { lang, formats } = Astro.props;
+const fr = lang === 'fr';
+---
+<section id="tools-questions" aria-label={fr ? 'Questions par thème' : 'Questions by topic'} data-pagefind-ignore>
+  <nav class="cases" aria-label={fr ? 'Choisir une question' : 'Choose a question'}>
+    {toolQuestions.map(q => (
+      <a href={'#tools-question-' + q.topic} data-view={'question-' + q.topic}>{q[lang].label}</a>
+    ))}
+  </nav>
+  {toolQuestions.map(q => {
+    const tool = toolById(q.tool);
+    const topic = topicForTool(q.tool);
+    const copy = q[lang];
+    return (
+      <div id={'tools-question-' + q.topic} data-question={'question-' + q.topic}>
+        <article class="hero" data-topic={topic.id}>
+          <div class="lead">
+            <div class="words">
+              <span class="code">{topic[lang]}<i></i>{formats[tool.placement ?? 'standalone']}</span>
+              <h2 tabindex="-1">{copy.title}</h2>
+              <p>{copy.summary}</p>
+              <a class="launch" href={tool[lang].href}>{copy.action}<ToolIcon name="next" /></a>
+            </div>
+            <ToolArt id={tool.id} />
+          </div>
+          <ToolSteps id={tool.id} {lang} />
+        </article>
+        <div class="sub">
+          <h2>{fr ? 'Autres questions' : 'Related questions'}</h2>
+          <a href={'#tools-' + topic.id} data-view={topic.id}>{topic[lang]}<ToolIcon name="next" /></a>
+        </div>
+        <div class="shortrow related">
+          {q.related.map(id => {
+            const related = toolById(id)[lang];
+            return (
+              <a class="mini" data-topic={topicForTool(id).id} href={related.href}>
+                <ToolArt {id} />
+                <span><small>{toolLabels[id][lang]}</small><b>{fr ? related.question.replace(/ +\?$/, ' ?') : related.question}</b></span>
+                <ToolIcon name="out" />
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    );
+  })}
+</section>
