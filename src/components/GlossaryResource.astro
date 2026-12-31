@@ -1,0 +1,24 @@
+---
+import ToolIcon from './ToolIcon.astro';
+import type { Resource } from '../lib/glossary-library.ts';
+interface Props { item: Resource; tool?: boolean; compact?: boolean }
+const { item, tool, compact } = Astro.props;
+---
+<a class="lex-resource" href={item.href}>
+  <span>{!compact && <ToolIcon name={tool ? 'chart' : 'book'} size={19} />}</span>
+  <span><small>{item.label}</small>{item.title}</span>
+  {!compact && <ToolIcon name="next" size={16} />}
+</a>
+
+<style>
+  .lex-resource {
+    display:flex; align-items:center; gap:.9rem; padding:1.05rem 0; border-top:1px solid var(--color-line);
+    color:var(--color-bright); font:540 1rem/1.36 var(--font-read); letter-spacing:-.02em; text-decoration:none;
+  }
+  .lex-resource:last-child { padding-bottom:0; }
+  .lex-resource>span:first-child { padding:.62rem; border-radius:9px; background:color-mix(in srgb,var(--color-signal) 9%,transparent); }
+  .lex-resource>span:first-child,.lex-resource:hover,.lex-resource :global(svg) { color:var(--color-signal); }
+  .lex-resource> :global(svg) { margin-left:auto; flex:none; }
+  .lex-resource small { display:block; font:500 .66rem/1.4 var(--font-mono); text-transform:uppercase; letter-spacing:.06em; margin-bottom:.28rem; color:var(--color-signal); }
+  @media(max-width:640px) { .lex-resource { font-size:.9rem; gap:.65rem; padding:.9rem 0; } }
+</style>

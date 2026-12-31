@@ -1,4 +1,5 @@
 ---
+import GuideGlossary from '../../components/GuideGlossary.astro';
 import GuidePath from '../../components/GuidePath.astro';
 import { createGuideNavigation } from '../../config/guide-library.ts';
 import GuideOverview from '../../components/GuideOverview.astro';
@@ -164,6 +165,7 @@ const safeLd = JSON.stringify(ld).replace(/</g, '\\u003c');
       <GuidePath lang="fr" trail={trail} placement="compact" />
     </header>
 
+    <GuideGlossary lang="fr" id={guide.id} source={guide.id} body={guide.body ?? ''} />
     <div class="prose" id="guide-content">
       <Content />
     </div>

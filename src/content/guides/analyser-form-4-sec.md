@@ -11,7 +11,7 @@ draft: false
 
 *Le formulaire 4 est la donnée d'initié la plus fraîche du marché américain : deux jours ouvrés, contre quarante-cinq pour le 13F. Mais la fraîcheur ne fait pas le signal. La majorité des lignes d'un Form 4 sont du bruit comptable : attributions d'actions, exercices d'options, retenues fiscales, ventes programmées des mois à l'avance. Le vrai signal, rare, tient dans un geste précis, l'achat sur le marché libre, que la réglementation rend difficile à truquer. Ce guide explique comment isoler ce geste.*
 
-Posons la définition d'emblée. Le formulaire 4 est une déclaration que les dirigeants, les administrateurs et les actionnaires détenant plus de **10 %** d'une catégorie de titres d'une société cotée américaine doivent déposer auprès de la [SEC](/glossaire/#sec) dans les **deux jours ouvrés** suivant tout changement de leurs avoirs. Tout le reste, son utilité comme ses pièges, se déduit de cette obligation et des règles qui l'encadrent.
+Posons la définition d'emblée. Le formulaire 4 est une déclaration que les dirigeants, les administrateurs et les actionnaires détenant plus de **10 %** d'une catégorie de titres d'une société cotée américaine doivent déposer auprès de la [SEC](/glossaire/sec/) dans les **deux jours ouvrés** suivant tout changement de leurs avoirs. Tout le reste, son utilité comme ses pièges, se déduit de cette obligation et des règles qui l'encadrent.
 
 ## D'où vient le Form 4
 
@@ -21,7 +21,7 @@ Le délai actuel de deux jours est récent à l'échelle de cette histoire. Avan
 
 ## Qui dépose, et selon quel calendrier
 
-Trois catégories de personnes sont concernées : les dirigeants au sens des fonctions exécutives, les administrateurs siégeant au conseil, et tout détenteur de plus de **10 %** d'une catégorie de titres de capital enregistrés. Ces initiés relèvent d'une trilogie de formulaires. Le **formulaire 3** est la déclaration initiale, à déposer dans les dix jours suivant l'entrée en fonction, qui fixe le point de départ des avoirs. Le **formulaire 4** déclare chaque changement, dans les deux jours ouvrés. Le **formulaire 5** est un récapitulatif annuel, à déposer dans les quarante-cinq jours suivant la clôture de l'exercice, pour les opérations exemptées ou omises en cours d'année. Tout se dépose par voie électronique sur [EDGAR](/glossaire/#edgar).
+Trois catégories de personnes sont concernées : les dirigeants au sens des fonctions exécutives, les administrateurs siégeant au conseil, et tout détenteur de plus de **10 %** d'une catégorie de titres de capital enregistrés. Ces initiés relèvent d'une trilogie de formulaires. Le **formulaire 3** est la déclaration initiale, à déposer dans les dix jours suivant l'entrée en fonction, qui fixe le point de départ des avoirs. Le **formulaire 4** déclare chaque changement, dans les deux jours ouvrés. Le **formulaire 5** est un récapitulatif annuel, à déposer dans les quarante-cinq jours suivant la clôture de l'exercice, pour les opérations exemptées ou omises en cours d'année. Tout se dépose par voie électronique sur [EDGAR](/glossaire/edgar/).
 
 Un élargissement récent mérite d'être noté, parce qu'il date la page. Le **27 février 2026**, la SEC a adopté une règle étendant la section 16 aux dirigeants et administrateurs des émetteurs privés étrangers, jusque-là exemptés, avec une entrée en vigueur autour du **18 mars 2026**. Pour ces émetteurs étrangers, en revanche, les actionnaires à plus de 10 % restent hors du dispositif. Le périmètre des déposants s'est donc agrandi en 2026.
 

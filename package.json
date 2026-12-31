@@ -110,7 +110,7 @@
     "build:artwork:generate": "node scripts/generate-cyber-recovery-artwork.mjs && node scripts/generate-insurance-promise-artwork.mjs && node scripts/generate-cumcum-artwork.mjs && node scripts/generate-ordinary-machines-artwork.mjs && node scripts/generate-encryption-backdoor-artwork.mjs && node scripts/generate-nvidia-artwork.mjs && node scripts/generate-nvidia-volume-two-artwork.mjs && node scripts/generate-ai-creditors-artwork.mjs && node scripts/generate-shadow-fleet-artwork.mjs && node scripts/generate-trump-war-chest-artwork.mjs && node scripts/generate-dependence-artwork.mjs",
     "test:derived-assets": "node --test scripts/derived-assets.test.mjs scripts/epub-derived.test.mjs",
     "test:reader-experience": "node --experimental-strip-types --test scripts/article-tools.test.mjs scripts/article-glossary.test.mjs scripts/article-evidence-presentation.test.mjs scripts/reading-library.test.mjs scripts/reading-resume.test.mjs scripts/reading-discovery.test.mjs scripts/reader-workspace.test.mjs && node scripts/audit-reader-budget.mjs && node scripts/audit-reader-workspace-budget.mjs",
-    "test:search": "node --experimental-strip-types --test scripts/search-experience.test.mjs scripts/guide-directory.test.mjs",
+    "test:search": "node --experimental-strip-types --test scripts/search-experience.test.mjs scripts/guide-directory.test.mjs scripts/glossary-directory.test.mjs",
     "test:treasury-auctions": "node --test scripts/treasury-auctions.test.mjs",
     "test:tools-catalogue": "node --experimental-strip-types --test scripts/analysis-tools-catalogue.test.mjs scripts/collection-discovery.test.mjs scripts/crisis-replay.test.mjs scripts/outage-cost.test.mjs",
     "test:cumcum-reform-lab": "node --test scripts/cumcum06-reform-lab.test.mjs",

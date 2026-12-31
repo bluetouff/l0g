@@ -11,7 +11,7 @@ draft: false
 
 *Le même franchissement, le seuil de 5 % du capital, déclenche deux déclarations qui n'ont pas le même sens. Le schedule 13D est le formulaire long de celui qui veut peser sur l'entreprise ; le 13G, le formulaire court de celui qui ne fait que détenir. Toute la valeur de lecture tient dans cette différence d'intention, et dans une rubrique précise du 13D où l'activiste annonce ses intentions. Depuis 2024, ces déclarations arrivent plus vite, ce qui en a ravivé l'intérêt. Ce guide explique comment les distinguer et les lire.*
 
-Posons la définition. Les schedules 13D et 13G sont les déclarations qu'impose la [SEC](/glossaire/#sec) à toute personne ou groupe franchissant le seuil de **5 %** d'une catégorie de titres de capital d'une société cotée américaine. Le 13D s'adresse à ceux qui détiennent avec une intention d'influence ou de contrôle ; le 13G, plus léger, à ceux qui détiennent de façon passive. La même ligne au capital peut donc donner lieu à deux déclarations radicalement différentes selon le motif du détenteur.
+Posons la définition. Les schedules 13D et 13G sont les déclarations qu'impose la [SEC](/glossaire/sec/) à toute personne ou groupe franchissant le seuil de **5 %** d'une catégorie de titres de capital d'une société cotée américaine. Le 13D s'adresse à ceux qui détiennent avec une intention d'influence ou de contrôle ; le 13G, plus léger, à ceux qui détiennent de façon passive. La même ligne au capital peut donc donner lieu à deux déclarations radicalement différentes selon le motif du détenteur.
 
 ## D'où viennent le 13D et le 13G
 
@@ -37,7 +37,7 @@ Une subtilité fait trébucher les lecteurs pressés : la notion de groupe. Dès
 
 ## Méthode de lecture sur EDGAR
 
-Tout est public sur [EDGAR](/glossaire/#edgar). On recherche la société ou le déclarant, puis on filtre sur les types `SC 13D` et `SC 13G`, sans oublier les amendements suffixés `/A`. Quelques réflexes ordonnent la lecture. Vérifier d'abord la nature du dépôt : un 13D pèse plus qu'un 13G. Lire la rubrique 4 du 13D pour saisir l'intention. Repérer les bascules d'un 13G vers un 13D, signal d'un passage à l'action. Reconstituer enfin les éventuels groupes en croisant les déclarations déposées sur la même valeur dans une fenêtre rapprochée.
+Tout est public sur [EDGAR](/glossaire/edgar/). On recherche la société ou le déclarant, puis on filtre sur les types `SC 13D` et `SC 13G`, sans oublier les amendements suffixés `/A`. Quelques réflexes ordonnent la lecture. Vérifier d'abord la nature du dépôt : un 13D pèse plus qu'un 13G. Lire la rubrique 4 du 13D pour saisir l'intention. Repérer les bascules d'un 13G vers un 13D, signal d'un passage à l'action. Reconstituer enfin les éventuels groupes en croisant les déclarations déposées sur la même valeur dans une fenêtre rapprochée.
 
 ## Les limites de l’analyse
 

@@ -11,7 +11,7 @@ draft: false
 
 *Un nom sur la SDN List, et l'accès au dollar se ferme. C'est l'arme financière la plus puissante du monde, maniée par un bureau du Trésor américain dont peu connaissent l'existence. Mais la crypto en a testé les limites : en 2025, les tribunaux américains ont forcé l'OFAC à retirer Tornado Cash de sa liste, jugeant qu'on ne peut pas sanctionner du code immuable. Ce guide explique comment la liste fonctionne, comment elle atteint la crypto, et où elle s'arrête.*
 
-Posons la définition. L'OFAC, l'Office of Foreign Assets Control, est le bureau du Trésor américain qui administre et applique les sanctions économiques au service de la politique étrangère et de la sécurité nationale. Sa liste phare, la liste des Specially Designated Nationals and Blocked Persons, la [SDN List](/glossaire/#ofac), recense les personnes et entités avec lesquelles tout ressortissant américain a interdiction de traiter, et dont les avoirs sous juridiction américaine sont gelés.
+Posons la définition. L'OFAC, l'Office of Foreign Assets Control, est le bureau du Trésor américain qui administre et applique les sanctions économiques au service de la politique étrangère et de la sécurité nationale. Sa liste phare, la liste des Specially Designated Nationals and Blocked Persons, la [SDN List](/glossaire/ofac/), recense les personnes et entités avec lesquelles tout ressortissant américain a interdiction de traiter, et dont les avoirs sous juridiction américaine sont gelés.
 
 ## Comment fonctionne la SDN List
 

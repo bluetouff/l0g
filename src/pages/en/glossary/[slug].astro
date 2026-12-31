@@ -1,4 +1,6 @@
 ---
+import GlossaryEntry from '../../../components/GlossaryEntry.astro';
+import { publishedGlossary } from '../../../lib/glossary-collection.ts';
 import EnglishLayout from '../../../layouts/EnglishGuidesLayout.astro';
 import CitationBox from '../../../components/CitationBox.astro';
 import OperationalGlossaryReference from '../../../components/OperationalGlossaryReference.astro';
@@ -7,18 +9,21 @@ import { glossaryReferenceEnBySlug } from '../../../config/treasury-buyback-refe
 import { glossaryEntriesEn, glossaryAtlasEnBySlug } from '../../../config/glossary-atlas-en.ts';
 import { glossaryCacheKey } from '../../../lib/editorial-build-cache.mjs';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const library = await publishedGlossary('en');
+  const bySlug = new Map(library.entries.map(term => [term.slug, term]));
   return glossaryEntriesEn.map((entry) => ({
     params: { slug: entry.slug },
-    props: { entry },
+    props: { entry, term: bySlug.get(entry.slug)! },
     cacheKey: glossaryCacheKey(entry, {
+      navigation: bySlug.get(entry.slug),
       reference: glossaryReferenceEnBySlug[entry.slug] ?? glossaryReadingEn[entry.slug] ?? null,
       related: (glossaryReadingEn[entry.slug]?.relatedSlugs ?? entry.atlas.related ?? []).map(slug => glossaryAtlasEnBySlug.get(slug) ?? null),
     }),
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, term } = Astro.props;
 const atlas = entry.atlas;
 const reading = glossaryReadingEn[entry.slug];
 const reference = glossaryReferenceEnBySlug[entry.slug] ?? reading;
@@ -130,32 +135,8 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 >
   <script type="application/ld+json" is:inline set:html={safeJsonLd} />
 
-  <nav class="term-breadcrumb mono-label" aria-label="Breadcrumb" data-pagefind-ignore>
-    <a href="/en/">l0g</a>
-    <span>/</span>
-    <a href="/en/glossary/">glossary</a>
-    <span>/</span>
-    <span aria-current="page">{entry.sigle}</span>
-  </nav>
-
   <article class="term-page rise" data-pagefind-body>
-    <p class="mono-label glow" style={`color:${entry.accent}`}>// definition</p>
-    <header class="term-head">
-      <div>
-        <h1 id="term" class="font-display text-3xl leading-tight tracking-wider glow sm:text-4xl">
-          {entry.sigle}
-        </h1>
-        <p class="term-name">{entry.nom}</p>
-      </div>
-      <span class="term-family" style={`--term-accent:${entry.accent}`}>
-        {entry.sectionTitle}
-      </span>
-    </header>
-
-    <section class="term-definition" aria-labelledby="definition-title">
-      <h2 id="definition-title" class="mono-label">Short definition</h2>
-      <p>{entry.def}</p>
-    </section>
+    <GlossaryEntry lang="en" term={term} related={related.map(item => item!.slug)}></GlossaryEntry>
 
     {reference && <OperationalGlossaryReference reference={reference} lang="en" heading={reading?.heading} />}
 
@@ -239,66 +220,7 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   )}
 
   <style>
-    .term-breadcrumb {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-      color: var(--color-muted);
-      margin-bottom: 2.5rem;
-    }
-    .term-breadcrumb a {
-      color: var(--color-signal);
-      transition: color 0.18s;
-    }
-    .term-breadcrumb a:hover { color: var(--color-bright); }
-
-    .term-page {
-      max-width: 780px;
-    }
-    .term-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1.25rem;
-      margin-top: 0.8rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--color-line);
-    }
-    .term-name {
-      margin-top: 0.45rem;
-      color: var(--color-bright);
-      font-size: 1.05rem;
-      line-height: 1.5;
-    }
-    .term-freshness {
-      display: flex;
-      margin-top: 0.75rem;
-    }
-    .term-family {
-      flex: 0 0 auto;
-      margin-top: 0.25rem;
-      border: 1px solid color-mix(in srgb, var(--term-accent) 45%, transparent);
-      border-radius: 999px;
-      color: var(--term-accent);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.05em;
-      line-height: 1.2;
-      max-width: 18rem;
-      padding: 0.35rem 0.7rem;
-      text-transform: uppercase;
-    }
-    .term-definition {
-      margin-top: 2rem;
-    }
-    .term-definition p {
-      margin-top: 0.8rem;
-      color: var(--color-paper);
-      font-size: 1.08rem;
-      line-height: 1.75;
-      max-width: 66ch;
-    }
+    .term-page > :global(:not(.lex-entry)) { max-width: 780px; }
     .term-actions {
       display: flex;
       flex-wrap: wrap;
@@ -467,17 +389,5 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
       line-height: 1.45;
     }
 
-    @media (max-width: 640px) {
-      .term-head {
-        display: grid;
-      }
-      .term-family {
-        width: fit-content;
-        max-width: 100%;
-      }
-      .term-definition p {
-        font-size: 1rem;
-      }
-    }
   </style>
 </EnglishLayout>

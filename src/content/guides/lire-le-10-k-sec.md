@@ -11,11 +11,11 @@ draft: false
 
 *Le 10-K est le document le plus complet qui existe sur une société cotée américaine, et le plus intimidant. Des dizaines de pages normalisées, dont une grande partie est du passe-partout juridique. La compétence n'est pas de tout lire, c'est de savoir où se cache le signal : les facteurs de risque qui ont changé d'une année sur l'autre, la discussion de la direction, les notes de bas de page des comptes. Ce guide donne la carte et l'ordre de lecture.*
 
-Posons la définition. Le formulaire 10-K est le rapport annuel qu'une société cotée dépose auprès de la [SEC](/glossaire/#sec) au titre du Securities Exchange Act. Il rassemble, dans un format standardisé, la description de l'activité, les risques, les comptes audités et l'analyse de la direction. Sa standardisation est sa force : elle permet de comparer une société à elle-même dans le temps, et à ses pairs.
+Posons la définition. Le formulaire 10-K est le rapport annuel qu'une société cotée dépose auprès de la [SEC](/glossaire/sec/) au titre du Securities Exchange Act. Il rassemble, dans un format standardisé, la description de l'activité, les risques, les comptes audités et l'analyse de la direction. Sa standardisation est sa force : elle permet de comparer une société à elle-même dans le temps, et à ses pairs.
 
 ## Quand il tombe, et pour qui
 
-Le 10-K se dépose sur [EDGAR](/glossaire/#edgar) dans un délai fonction de la taille de la société, mesurée par son flottant. Les grands déposants accélérés, au flottant d'au moins **700 millions** de dollars, disposent de **60 jours** après la clôture de l'exercice ; les déposants accélérés, entre **75 et 700 millions**, de **75 jours** ; les autres, de **90 jours**. Ce calendrier détermine quand l'information arrive, et donc quand la lire.
+Le 10-K se dépose sur [EDGAR](/glossaire/edgar/) dans un délai fonction de la taille de la société, mesurée par son flottant. Les grands déposants accélérés, au flottant d'au moins **700 millions** de dollars, disposent de **60 jours** après la clôture de l'exercice ; les déposants accélérés, entre **75 et 700 millions**, de **75 jours** ; les autres, de **90 jours**. Ce calendrier détermine quand l'information arrive, et donc quand la lire.
 
 ## La carte du document
 

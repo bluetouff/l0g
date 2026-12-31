@@ -1,0 +1,123 @@
+---
+import '../styles/glossary-directory.css';
+import GlossaryIndexEntry from './GlossaryIndexEntry.astro';
+import GlossarySearch from './GlossarySearch.astro';
+import GlossaryResource from './GlossaryResource.astro';
+import ToolIcon from './ToolIcon.astro';
+import { publishedGlossary, glossaryDetails } from '../lib/glossary-collection.ts';
+import { coverUrl, glossaryTerm, type Edition, type Resource } from '../lib/glossary-library.ts';
+import { comparisons, exercises, suggestions } from '../config/glossary-library.ts';
+
+interface Props { lang: Edition; legacy?: Map<string, string> }
+const { lang, legacy } = Astro.props;
+const fr = lang === 'fr';
+const { categories, entries } = await publishedGlossary(lang);
+const all = fr ? 'Toutes les rubriques' : 'All topics';
+const topicLabel = fr ? 'Rubriques' : 'Topics';
+const readings = new Map<string, { item: Resource; tool: boolean }>();
+for (const term of entries) {
+  if (term.links[0]) readings.set(term.links[0].href, { item: term.links[0], tool: false });
+  if (term.tool) readings.set(term.tool.href, { item: term.tool, tool: true });
+}
+const resourceIndex = new Map([...readings.keys()].map((key, index) => [key, index]));
+const term = (slug: string) => glossaryTerm(slug, lang);
+const countLabel = fr ? 'fiches' : 'entries';
+---
+<div class="lex" id="glossary" data-edition={lang} data-details={"/glossary-data/" + lang + "-" + glossaryDetails(entries).digest + ".json"}>
+  <header class="lex-hero">
+    <img src="/illustrations/brand/l0g-publications-library-v1.jpg" width="1200" height="675" alt="" loading="lazy" decoding="async" fetchpriority="high" />
+    <div>
+      <p class="lex-label">{fr ? 'Comprendre' : 'Learn'} &nbsp;/&nbsp; {entries.length} {fr ? 'définitions' : 'definitions'}</p>
+      <h1>{fr ? 'Glossaire' : 'Glossary'}<span>.</span><em> A–Z</em></h1>
+    </div>
+    <GlossarySearch lang={lang} />
+    <div class="lex-examples" data-js data-pagefind-ignore>
+      {suggestions[lang].map(text => <button type="button" data-example>{text}</button>)}
+    </div>
+  </header>
+
+  <div data-atlas data-pagefind-ignore>
+    <div class="lex-line">
+      <h2>{fr ? 'Explorer par rubrique' : 'Explore by topic'}</h2>
+      <a href="#definitions">{fr ? 'Tout l’index A–Z' : 'Full A–Z index'} <ToolIcon name="next" size={16} /></a>
+    </div>
+    <nav class="lex-topics" aria-label={topicLabel}>
+      {categories.map(category => <div class="lex-tile">
+        <a href={'#sec-' + category.id}>
+          <img src={coverUrl(category.cover)} alt="" width="640" height="360" decoding="async" loading="lazy" />
+          <span><small>{category.count} {countLabel}</small><ToolIcon name="out" size={17} /></span>
+          <strong>{category.title}</strong>
+        </a>
+        <div>{category.terms.map(slug => <a href={term(slug).href}>{term(slug).label}</a>)}</div>
+      </div>)}
+    </nav>
+    <div class="lex-line"><h2>{fr ? 'Comparer deux notions' : 'Side by side'}</h2></div>
+    <div class="lex-pairs">
+      {comparisons.map(pair => <a href={term(pair.terms[0]).href + '#compare'}>
+        {pair.terms.map(key => term(key).label).join(' / ')} <ToolIcon name="next" size={15} />
+      </a>)}
+    </div>
+    <div class="lex-line"><h2>{fr ? 'Du mot au calcul' : 'From term to tool'}</h2></div>
+    <div class="lex-cases">
+      {exercises.map(path => <a href={term(path.terms[0]).href + '#exercise'}>
+        <img src={coverUrl(path.cover)} alt="" width="640" height="360" decoding="async" loading="lazy" />
+        <span><small class="lex-label">{term(path.terms[0]).label}</small>{path[lang]}</span>
+        <ToolIcon name="next" size={17} />
+      </a>)}
+    </div>
+    <slot />
+  </div>
+
+  <section id="definitions" tabindex="-1" aria-label={fr ? 'Toutes les définitions' : 'All definitions'}>
+    <div class="lex-line" data-js>
+      <a href="#glossary"><ToolIcon name="all" size={16} />{fr ? 'Retour aux rubriques' : 'Back to topics'}</a>
+      <a href="#definitions" data-reset>{fr ? 'Tout l’index A–Z' : 'Full A–Z index'} <ToolIcon name="list" size={16} /></a>
+    </div>
+    <div class="lex-alpha" role="group" aria-label={fr ? 'Initiale' : 'Initial letter'} data-js>
+      {['', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ#'].map(letter => <button type="button" data-letter={letter}>{letter || (fr ? 'Tout' : 'All')}</button>)}
+    </div>
+    <div class="lex-grid">
+      <nav class="lex-rail" aria-label={topicLabel} data-js>
+        <p class="lex-label">{topicLabel}</p>
+        <a href="#definitions">{all} <small>{entries.length}</small></a>
+        {categories.map(c => <a href={'#sec-' + c.id}>{c.title} <small>{c.count}</small></a>)}
+      </nav>
+      <div>
+        <div class="lex-filters" data-js>
+          <select aria-label={topicLabel}><option value="">{all}</option>
+            {categories.map(c => <option value={c.id}>{c.title}</option>)}
+          </select>
+          <p id="gloss-count" role="status" aria-live="polite"></p>
+          <button type="button" data-kind="guide"><ToolIcon name="book" size={15} />{fr ? 'Avec guide' : 'With guide'}</button>
+          <button type="button" data-kind="tool"><ToolIcon name="chart" size={15} />{fr ? 'Avec outil' : 'With tool'}</button>
+        </div>
+        <p data-load-status role="status"></p>
+        <div class="lex-results">
+          <div id="gloss-root">
+            {categories.map(c => <section id={'sec-' + c.id}>
+              <h2>{c.title}</h2>
+              <ul>
+                {entries.filter(item => item.category.id === c.id).map(item =>
+                  <GlossaryIndexEntry item={item} alias={legacy?.get(item.slug)} resourceIndex={resourceIndex} />
+                )}
+              </ul>
+            </section>)}
+          </div>
+          <aside class="lex-preview" hidden data-pagefind-ignore>
+            <p class="lex-label"></p>
+            <div class="peek"><h2></h2><p></p><p></p>
+              <a class="lex-open">{fr ? 'Ouvrir la fiche' : 'Open entry'} <ToolIcon name="next" size={15} /></a>
+            </div>
+            <div class="lex-links"></div>
+          </aside>
+        </div>
+        <p class="lex-empty" hidden>{fr ? 'Aucune fiche trouvée. Essayez un autre terme ou retirez un filtre.' : 'No entries found. Try another term or remove a filter.'}</p>
+      </div>
+    </div>
+  </section>
+  <template data-icons><ToolIcon name="book" size={15} /><ToolIcon name="chart" size={15} /><ToolIcon name="next" size={16} /></template>
+  <template data-links>{[...readings.values()].map(({ item, tool }) => <GlossaryResource item={item} tool={tool} compact />)}</template>
+</div>
+<script>
+  import '../scripts/glossary-directory.ts';
+</script>

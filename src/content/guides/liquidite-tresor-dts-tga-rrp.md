@@ -15,7 +15,7 @@ Posons la formule, puisque c'est elle que tout le monde cite. La liquidité nett
 
 ## Les trois robinets
 
-Le premier robinet est le stock de réserves bancaires, les dépôts que les banques détiennent à la Réserve fédérale. C'est la liquidité ultime de règlement : le carburant avec lequel les banques se soldent entre elles. Quand la Fed achète des titres, elle crédite des réserves et injecte de la liquidité ; quand elle les laisse arriver à échéance sans réinvestir, elle en retire. C'est le mécanisme du [QE](/glossaire/#qe) et du [QT](/glossaire/#qt).
+Le premier robinet est le stock de réserves bancaires, les dépôts que les banques détiennent à la Réserve fédérale. C'est la liquidité ultime de règlement : le carburant avec lequel les banques se soldent entre elles. Quand la Fed achète des titres, elle crédite des réserves et injecte de la liquidité ; quand elle les laisse arriver à échéance sans réinvestir, elle en retire. C'est le mécanisme du [QE](/glossaire/qe/) et du [QT](/glossaire/qt/).
 
 Le deuxième robinet est le compte général du Trésor, le TGA, c'est-à-dire le compte courant de l'État fédéral à la Réserve fédérale. Sa mécanique est contre-intuitive mais décisive : quand le Trésor émet de la dette et accumule du cash, ce cash quitte le système bancaire pour se loger au TGA, ce qui draine les réserves. Quand le Trésor dépense, il réinjecte. Une reconstitution du TGA après un blocage du plafond de la dette est ainsi un puissant assécheur de liquidité, souvent sous-estimé.
 
@@ -49,7 +49,7 @@ L'enjeu dépasse la technique. Un assèchement de liquidité, qu'il vienne d'une
 
 ## Méthode de lecture du risque
 
-Quelques réflexes suffisent. Suivre le TGA au jour le jour via le Daily Treasury Statement, et anticiper ses reconstitutions après un accord sur le plafond de la dette. Lire le RRP et les réserves dans le H.4.1 hebdomadaire pour situer le niveau d'amortisseur restant. Surveiller l'écart entre le taux des pensions et le taux des réserves, ainsi que le taux effectif des fed funds, comme thermomètres de rareté. Marquer au calendrier les fins de trimestre et les grosses échéances fiscales, moments classiques de tension. Et garder la formule de liquidité nette pour ce qu'elle est, une boussole de tendance, jamais un déclencheur d'opération. Le [FOMC](/glossaire/#fomc) pilote les taux, mais la plomberie, elle, se lit dans ces trois comptes.
+Quelques réflexes suffisent. Suivre le TGA au jour le jour via le Daily Treasury Statement, et anticiper ses reconstitutions après un accord sur le plafond de la dette. Lire le RRP et les réserves dans le H.4.1 hebdomadaire pour situer le niveau d'amortisseur restant. Surveiller l'écart entre le taux des pensions et le taux des réserves, ainsi que le taux effectif des fed funds, comme thermomètres de rareté. Marquer au calendrier les fins de trimestre et les grosses échéances fiscales, moments classiques de tension. Et garder la formule de liquidité nette pour ce qu'elle est, une boussole de tendance, jamais un déclencheur d'opération. Le [FOMC](/glossaire/fomc/) pilote les taux, mais la plomberie, elle, se lit dans ces trois comptes.
 
 ## Méthodologie
 

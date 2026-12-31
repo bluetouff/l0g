@@ -11,7 +11,7 @@ draft: false
 
 *Sur les marchés à terme, tout le monde finit par montrer ses cartes une fois par semaine. Le Commitments of Traders, ou COT, est ce moment de transparence imposé par le régulateur américain. Chaque vendredi, la CFTC publie le détail des positions ouvertes sur les contrats à terme, ventilées par type d'intervenant. C'est l'une des rares fenêtres publiques sur le positionnement réel des fonds, des banques et des industriels. Encore faut-il lire le bon rapport, comprendre qui est rangé dans quelle case, et connaître le décalage temporel qui en limite l'usage. Ce guide démonte le mécanisme.*
 
-Le COT ne dit pas où va le marché. Il dit qui est positionné comment, à une date donnée. C'est une donnée de structure, pas un signal d'achat ou de vente. Sa valeur tient à sa révélation : la répartition des paris entre ceux qui couvrent un risque physique et ceux qui spéculent sur une direction. Lu avec méthode, il met des visages sur l'[open interest](/glossaire/#open-interest), la masse des contrats ouverts. Lu sans précaution, il donne des certitudes trompeuses.
+Le COT ne dit pas où va le marché. Il dit qui est positionné comment, à une date donnée. C'est une donnée de structure, pas un signal d'achat ou de vente. Sa valeur tient à sa révélation : la répartition des paris entre ceux qui couvrent un risque physique et ceux qui spéculent sur une direction. Lu avec méthode, il met des visages sur l'[open interest](/glossaire/open-interest/), la masse des contrats ouverts. Lu sans précaution, il donne des certitudes trompeuses.
 
 ## La photographie hebdomadaire du COT
 

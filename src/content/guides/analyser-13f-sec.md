@@ -11,7 +11,7 @@ draft: false
 
 *Le formulaire 13F est la fenêtre la plus citée sur les portefeuilles des grands gérants américains, et la plus mal lue. C'est un rétroviseur : une photo trimestrielle des positions longues, publiée jusqu'à 45 jours après la fin du trimestre, sans les ventes à découvert, sans les couvertures, sans le hors-bilan. Ce guide explique comment le déposant fonctionne, comment le lire sur EDGAR, et comment éviter les contresens qui transforment une donnée publique en piège.*
 
-En une phrase, pour fixer le vocabulaire : le formulaire 13F est une déclaration trimestrielle que la [SEC](/glossaire/#sec) impose aux gérants institutionnels exerçant un pouvoir de décision sur plus de **100 millions de dollars** de titres américains éligibles. Il liste leurs positions longues, dans les **45 jours** suivant la fin du trimestre. Tout le reste, ses usages comme ses pièges, découle de cette définition.
+En une phrase, pour fixer le vocabulaire : le formulaire 13F est une déclaration trimestrielle que la [SEC](/glossaire/sec/) impose aux gérants institutionnels exerçant un pouvoir de décision sur plus de **100 millions de dollars** de titres américains éligibles. Il liste leurs positions longues, dans les **45 jours** suivant la fin du trimestre. Tout le reste, ses usages comme ses pièges, découle de cette définition.
 
 ## D'où vient le 13F, et à quoi il sert
 
@@ -31,11 +31,11 @@ Le calendrier est strict. Une fois le seuil franchi, le gérant dépose dans les
 
 Un dépôt comporte trois blocs : une page de couverture, une page de synthèse, et surtout une table d'information au format **XML**, qui est le cœur exploitable. Chaque ligne décrit une position : nom de l'émetteur, classe de titre, identifiant **CUSIP**, valeur de marché en dollars à la fin du trimestre, nombre de titres ou montant principal, nature de la discrétion et de l'autorité de vote, et un champ décisif, `putCall`, qui indique si la ligne est une option de vente (PUT) ou d'achat (CALL).
 
-Le périmètre des titres dits « 13(f) » est défini par une liste officielle que la SEC met à jour chaque trimestre. Elle comprend les actions cotées sur les marchés américains, certaines options et bons de souscription, les parts de certains [ETF](/glossaire/#etf), et certains titres de dette convertible. Point souvent oublié : les parts de fonds ouverts, les fonds communs classiques, ne sont pas des titres 13(f) et n'apparaissent jamais. La liste officielle est le seul arbitre de l'éligibilité, et elle évolue d'un trimestre à l'autre.
+Le périmètre des titres dits « 13(f) » est défini par une liste officielle que la SEC met à jour chaque trimestre. Elle comprend les actions cotées sur les marchés américains, certaines options et bons de souscription, les parts de certains [ETF](/glossaire/etf/), et certains titres de dette convertible. Point souvent oublié : les parts de fonds ouverts, les fonds communs classiques, ne sont pas des titres 13(f) et n'apparaissent jamais. La liste officielle est le seul arbitre de l'éligibilité, et elle évolue d'un trimestre à l'autre.
 
 ## Méthode de lecture sur EDGAR
 
-Tout est public et gratuit sur [EDGAR](/glossaire/#edgar), la base de la SEC. La marche à suivre tient en quelques étapes.
+Tout est public et gratuit sur [EDGAR](/glossaire/edgar/), la base de la SEC. La marche à suivre tient en quelques étapes.
 
 D'abord, identifier le déposant. On recherche le gérant par son nom ou son identifiant CIK dans la recherche EDGAR, puis on filtre les dépôts par type. Le dépôt de détention porte le code `13F-HR` ; un `13F-NT` n'est qu'un avis indiquant qu'un autre gérant déclare les titres à sa place ; un suffixe `/A` signale un amendement.
 
@@ -61,7 +61,7 @@ Le traitement confidentiel enfin. Un gérant peut demander à la SEC de différe
 
 Un rétroviseur reste précieux quand on le croise avec d'autres miroirs. La bonne pratique consiste à ne jamais lire un 13F seul, mais à le confronter à des signaux de natures différentes.
 
-Le [formulaire 4](/glossaire/#form-4) en est le complément naturel. Les transactions d'initiés y sont déclarées sous deux jours ouvrés, ce qui en fait une donnée bien plus fraîche et directionnelle que le 13F : un dirigeant qui achète ses propres actions engage son argent, en temps quasi réel. Là où le 13F est lent et long-only, le Form 4 est rapide et signé. Les déclarations de franchissement de seuil 13D et 13G, à partir de 5 % du capital, ajoutent une lecture d'intention, le 13D signalant souvent une visée activiste.
+Le [formulaire 4](/glossaire/form-4/) en est le complément naturel. Les transactions d'initiés y sont déclarées sous deux jours ouvrés, ce qui en fait une donnée bien plus fraîche et directionnelle que le 13F : un dirigeant qui achète ses propres actions engage son argent, en temps quasi réel. Là où le 13F est lent et long-only, le Form 4 est rapide et signé. Les déclarations de franchissement de seuil 13D et 13G, à partir de 5 % du capital, ajoutent une lecture d'intention, le 13D signalant souvent une visée activiste.
 
 La confluence entre gérants compte tout autant. Une position que plusieurs maisons respectées renforcent simultanément pèse davantage qu'un pari isolé, même de grande taille. Cette logique est celle que nous exploitons dans <a href="https://13flow.eu" rel="noopener">13FLOW</a>, qui croise les dépôts 13F et les formulaires 4 pour faire ressortir les zones de convergence entre flux institutionnels lents et signaux d'initiés rapides. Aucun de ces signaux ne vaut isolément ; leur recoupement, lui, réduit le bruit.
 

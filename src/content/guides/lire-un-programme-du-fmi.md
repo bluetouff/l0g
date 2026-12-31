@@ -15,7 +15,7 @@ draft: false
 
 Le FMI, fondé en 1945, poursuit trois fonctions que le [Congressional Research Service](https://www.congress.gov/crs-product/IF10676) résume clairement. La **surveillance** : le Fonds suit les politiques économiques de ses 190 membres et signale les risques. La **capacité technique** : il forme et conseille les administrations. Et les **prêts**, qui nous intéressent ici : le Fonds finance un État confronté à une difficulté de balance des paiements, c'est-à-dire incapable de payer ses importations ou d'honorer sa dette extérieure sans épuiser ses réserves.
 
-Un point de vocabulaire évite bien des contresens. Le FMI ne fait pas de l'aide au développement ni du prêt-projet ; il comble un trou de financement extérieur, le temps qu'un ajustement rétablisse l'équilibre. C'est pourquoi ses décaissements se font par tranches, libérées après vérification que des conditions ont été tenues, la [conditionnalité](/glossaire/#fmi). Le prêt et la réforme avancent ensemble, et le calendrier des revues rythme le versement.
+Un point de vocabulaire évite bien des contresens. Le FMI ne fait pas de l'aide au développement ni du prêt-projet ; il comble un trou de financement extérieur, le temps qu'un ajustement rétablisse l'équilibre. C'est pourquoi ses décaissements se font par tranches, libérées après vérification que des conditions ont été tenues, la [conditionnalité](/glossaire/fmi/). Le prêt et la réforme avancent ensemble, et le calendrier des revues rythme le versement.
 
 ## La quote-part, clé de tout
 
@@ -25,13 +25,13 @@ La conséquence pratique est qu'au FMI, tout se mesure en pourcentage de quote-p
 
 ## Le DTS, unité de compte et actif de réserve
 
-Le [droit de tirage spécial](/glossaire/#dts-fmi), ou DTS, est à la fois l'unité de compte du Fonds et un actif de réserve international qu'il a créé. Sa valeur découle d'un panier de cinq monnaies, le dollar, l'euro, le renminbi, le yen et la livre sterling, le renminbi y ayant été admis en 2016. Le Fonds en publie la valeur chaque jour ouvré : à la mi-2026, [un DTS vaut environ 1,36 dollar](https://www.imf.org/external/np/fin/data/rms_sdrv.aspx). Quotes-parts, prêts et échéanciers étant tous libellés en DTS, convertir en dollars suppose de connaître ce taux du jour, ce qui explique qu'un même encours s'exprime différemment selon la date de conversion.
+Le [droit de tirage spécial](/glossaire/dts-fmi/), ou DTS, est à la fois l'unité de compte du Fonds et un actif de réserve international qu'il a créé. Sa valeur découle d'un panier de cinq monnaies, le dollar, l'euro, le renminbi, le yen et la livre sterling, le renminbi y ayant été admis en 2016. Le Fonds en publie la valeur chaque jour ouvré : à la mi-2026, [un DTS vaut environ 1,36 dollar](https://www.imf.org/external/np/fin/data/rms_sdrv.aspx). Quotes-parts, prêts et échéanciers étant tous libellés en DTS, convertir en dollars suppose de connaître ce taux du jour, ce qui explique qu'un même encours s'exprime différemment selon la date de conversion.
 
 Le DTS sert aussi d'instrument de liquidité. Lors d'allocations générales, comme les [650 milliards de dollars distribués en 2021](https://www.congress.gov/crs-product/IF10676), chaque membre reçoit des DTS au prorata de sa quote-part, qu'il peut échanger contre des devises. Un pays qui a « consommé » ses avoirs en DTS, comme le montrent les tables du Fonds, a donc déjà mobilisé cette réserve.
 
 ## Les guichets et les instruments
 
-Le Fonds prête par deux grands guichets. Le **compte des ressources générales**, le [GRA](/glossaire/#gra), porte les prêts non concessionnels, à taux de marché, ouverts à tous les membres. Le **fonds fiduciaire pour la réduction de la pauvreté et la croissance**, le PRGT, porte les prêts concessionnels réservés aux pays à faible revenu. La distinction est décisive pour lire une concentration de portefeuille : c'est sur le seul GRA que se mesure le poids des plus gros emprunteurs.
+Le Fonds prête par deux grands guichets. Le **compte des ressources générales**, le [GRA](/glossaire/gra/), porte les prêts non concessionnels, à taux de marché, ouverts à tous les membres. Le **fonds fiduciaire pour la réduction de la pauvreté et la croissance**, le PRGT, porte les prêts concessionnels réservés aux pays à faible revenu. La distinction est décisive pour lire une concentration de portefeuille : c'est sur le seul GRA que se mesure le poids des plus gros emprunteurs.
 
 À l'intérieur de ces guichets, plusieurs instruments répondent à des besoins distincts, selon les définitions du [CRS](https://www.congress.gov/crs_external_products/R/PDF/R42019/R42019.13.pdf) :
 
@@ -99,7 +99,7 @@ Ce vocabulaire est celui des documents officiels. Dans le dossier argentin, la c
 
 ## La facture de l'emprunteur
 
-Le crédit du Fonds n'est pas gratuit. À un taux de charge de base s'ajoutent, sur les encours élevés ou anciens, des [surcommissions](/glossaire/#surcommissions-fmi), c'est-à-dire des commissions supplémentaires au-delà d'un seuil de quote-part. Réformées à la baisse fin 2024, elles n'en restent pas moins une source de revenus importante du Fonds, et le premier emprunteur en est le premier contributeur. Un échéancier de remboursement se lit donc en deux composantes : le principal, qui rembourse le tirage, et les charges, intérêts et surcommissions compris, qui rémunèrent le prêteur. Sur les gros programmes, la seconde composante n'a rien d'anecdotique.
+Le crédit du Fonds n'est pas gratuit. À un taux de charge de base s'ajoutent, sur les encours élevés ou anciens, des [surcommissions](/glossaire/surcommissions-fmi/), c'est-à-dire des commissions supplémentaires au-delà d'un seuil de quote-part. Réformées à la baisse fin 2024, elles n'en restent pas moins une source de revenus importante du Fonds, et le premier emprunteur en est le premier contributeur. Un échéancier de remboursement se lit donc en deux composantes : le principal, qui rembourse le tirage, et les charges, intérêts et surcommissions compris, qui rémunèrent le prêteur. Sur les gros programmes, la seconde composante n'a rien d'anecdotique.
 
 Du côté du Fonds, deux notions complètent la lecture. Les **soldes de précaution** sont le coussin de fonds propres qui absorbe un éventuel impayé ; quand l'exposition à un seul pays les dépasse, le risque de concentration devient explicite. Le **statut de créancier privilégié**, enfin, veut que le FMI soit remboursé avant les autres créanciers : c'est la raison pour laquelle, historiquement, les arriérés au Fonds se sont résolus sans perte définitive en principal, un point que tout jugement sur son exposition doit intégrer.
 

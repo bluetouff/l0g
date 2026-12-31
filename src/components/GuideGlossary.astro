@@ -1,0 +1,86 @@
+---
+import { glossaryBase, guideGlossary, type Edition } from '../lib/glossary-library.ts';
+import GlossaryResource from './GlossaryResource.astro';
+import ToolIcon from './ToolIcon.astro';
+
+interface Props { lang: Edition; id: string; source: string; body: string }
+const { lang, source, id, body } = Astro.props;
+const terms = guideGlossary(source, id, body, lang);
+const fr = lang === 'fr';
+const label = fr ? 'Glossaire' : 'Glossary';
+---
+{terms.length > 0 && <div class="guide-lex" data-pagefind-ignore>
+  <nav aria-label={label}>
+    <a href={glossaryBase(lang)}><ToolIcon name="book" size={16} />{label}</a>
+    {terms.slice(0, 3).map(item => <a href={item.href}>{item.label}</a>)}
+  </nav>
+  <dialog aria-labelledby="lex-title">
+    <div class="note-top">
+      <span>{label}</span>
+      <form method="dialog" autocomplete="off"><button autofocus aria-label={fr ? 'Fermer' : 'Close'}>×</button></form>
+    </div>
+    <div data-note></div>
+  </dialog>
+  {terms.map(item => <template data-term-href={item.href}>
+    <strong>{item.label}</strong>
+    {item.name !== item.label && <span>{item.name}</span>}
+    <p>{item.definition}</p>
+    <a class="open-entry" href={item.href}>{fr ? 'Voir la fiche' : 'Full entry'} · {item.label}<ToolIcon name="next" size={16} /></a>
+    {item.tool && <GlossaryResource item={item.tool} tool />}
+  </template>)}
+</div>}
+
+<script>
+  const container = document.querySelector('.guide-lex');
+  const dialog = container?.querySelector('dialog');
+  if (container && dialog && typeof dialog.showModal === 'function') {
+    const notes = new Map(Array.from(container.querySelectorAll<HTMLTemplateElement>('template[data-term-href]'),
+      t => [t.dataset.termHref!, t.content]));
+    document.querySelectorAll<HTMLAnchorElement>('.guide-lex nav a, #guide-content a[href]').forEach(link => {
+      const fragment = notes.get(link.getAttribute('href')!);
+      if (!fragment) return;
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey || event.button !== 0) return;
+        event.preventDefault();
+        dialog.querySelector('[data-note]')!.replaceChildren(fragment.cloneNode(true));
+        dialog.querySelector('strong')!.id = 'lex-title';
+        dialog.showModal();
+        dialog.scrollTop = 0;
+      });
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const r = dialog.getBoundingClientRect();
+      if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();
+    });
+    dialog.addEventListener('close', () => {
+      if (!dialog.open) dialog.querySelector('[data-note]')!.replaceChildren();
+    });
+    window.addEventListener('pagehide', () => dialog.close());
+  }
+</script>
+
+<style>
+  .guide-lex { font:440 .85rem/1.45 var(--font-read); color:var(--color-paper); margin:1.1rem 0 1.4rem; }
+  nav,nav a,.note-top,.open-entry { display:flex; align-items:center; gap:.55rem; }
+  nav { flex-wrap:wrap; }
+  nav a,.open-entry { text-decoration:none; }
+  nav a:first-child, .open-entry,nav a:hover { color:var(--color-signal); font-weight:550; }
+  nav a:first-child { padding-right:.3rem; }
+  nav a+a { border:1px solid var(--color-line); border-radius:99px; padding:.4rem .82rem; }
+  :global(#guide-content a[aria-haspopup="dialog"]) { text-decoration:underline dotted; text-underline-offset:.25em; }
+  dialog { position:fixed; margin:auto max(3vw,calc((100vw - 72rem)/2)) auto auto; width:min(25rem,94vw); max-height:85dvh;
+    background:var(--color-surface); color:var(--color-paper); border:1px solid var(--color-line); border-top:3px solid var(--color-signal);
+    border-radius:15px; padding:1.2rem 1.5rem 1.55rem; box-shadow:0 12px 50px #0003; overflow-wrap:anywhere; }
+  dialog::backdrop { background:#09121e47; }
+  .note-top { color:var(--color-signal); justify-content:space-between; font:500 .72rem var(--font-mono); letter-spacing:.08em; text-transform:uppercase; }
+  button { width:2.5rem; height:2.5rem; cursor:pointer; font:400 1.45rem var(--font-read); }
+  strong { display:block; font-size:2rem; font-weight:570; line-height:1.14; letter-spacing:-.043em; margin:.45rem 0; color:var(--color-bright); }
+  strong+span { color:var(--color-nav-idle); font-size:.98rem; }
+  dialog p { font-size:1rem; line-height:1.55; margin:1.1rem 0; }
+  .open-entry { width:fit-content; font-size:.92rem; }
+  .open-entry:not(:last-child) { margin-bottom:1.3rem; }
+  @media(max-width:720px) { dialog { margin:auto auto .8rem; padding:1rem 1.2rem 1.35rem; } }
+  @media print { .guide-lex { display:none; } }
+</style>

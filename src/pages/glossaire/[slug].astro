@@ -1,4 +1,6 @@
 ---
+import GlossaryEntry from '../../components/GlossaryEntry.astro';
+import { publishedGlossary } from '../../lib/glossary-collection.ts';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import CitationBox from '../../components/CitationBox.astro';
 import FreshnessBadge from '../../components/FreshnessBadge.astro';
@@ -7,11 +9,14 @@ import { glossaryEntries, glossaryEntryBySlug, glossaryUpdatedIso } from '../../
 import { glossaryAtlasEnBySlug } from '../../config/glossary-atlas-en.ts';
 import { glossaryCacheKey } from '../../lib/editorial-build-cache.mjs';
 
-export function getStaticPaths() {
+export async function getStaticPaths() {
+  const library = await publishedGlossary('fr');
+  const bySlug = new Map(library.entries.map(term => [term.slug, term]));
   return glossaryEntries.map((entry) => ({
     params: { slug: entry.slug },
-    props: { entry },
+    props: { entry, term: bySlug.get(entry.slug)! },
     cacheKey: glossaryCacheKey(entry, {
+      navigation: bySlug.get(entry.slug),
       glossaryUpdatedIso,
       english: glossaryAtlasEnBySlug.has(entry.slug),
       // Template imports also invalidate changes to the glossary. Explicit
@@ -23,7 +28,7 @@ export function getStaticPaths() {
   }));
 }
 
-const { entry } = Astro.props;
+const { entry, term } = Astro.props;
 const sectionRelated = glossaryEntries
   .filter((candidate) => candidate.sectionSlug === entry.sectionSlug && candidate.slug !== entry.slug)
   .slice(0, 6);
@@ -155,41 +160,17 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 <BaseLayout
   title={title}
   description={description}
+  sidebar={false}
   ogType="article"
   alternateLinks={alternateLinks}
   ogImageAlt={`Définition ${entry.sigle} sur le glossaire l0g.fr`}
 >
   <script type="application/ld+json" is:inline set:html={safeJsonLd} />
 
-  <nav class="term-breadcrumb mono-label" aria-label="Fil d'Ariane" data-pagefind-ignore>
-    <a href="/">l0g</a>
-    <span>/</span>
-    <a href="/glossaire/">glossaire</a>
-    <span>/</span>
-    <span aria-current="page">{entry.slug}</span>
-  </nav>
-
   <article class="term-page rise" data-pagefind-body>
-    <p class="mono-label glow" style={`color:${entry.accent}`}>// définition</p>
-    <header class="term-head">
-      <div>
-        <h1 id="term" class="font-display text-3xl leading-tight tracking-wider glow sm:text-4xl">
-          {entry.sigle}
-        </h1>
-        <p class="term-name">{entry.nom}</p>
-        <div class="term-freshness" data-pagefind-ignore>
-          <FreshnessBadge date={reference?.updatedIso ?? glossaryUpdatedIso} />
-        </div>
-      </div>
-      <a class="term-family" style={`--term-accent:${entry.accent}`} href={`/glossaire/#sec-${entry.sectionSlug}`}>
-        {entry.sectionTitle}
-      </a>
-    </header>
-
-    <section class="term-definition" aria-labelledby="definition-title">
-      <h2 id="definition-title" class="mono-label">Définition courte</h2>
-      <p>{entry.def}</p>
-    </section>
+    <GlossaryEntry lang="fr" term={term} related={[...referenceRelated, ...atlasRelated].map(item => item!.slug)}>
+      <div data-pagefind-ignore><FreshnessBadge date={reference?.updatedIso ?? glossaryUpdatedIso} /></div>
+    </GlossaryEntry>
 
     {reference?.mechanism && <OperationalGlossaryReference reference={reference} lang="fr" />}
 
@@ -294,7 +275,7 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
     )}
 
     <div class="term-actions" data-pagefind-ignore>
-      {entry.guide && <a class="term-action" href={entry.guide}>Lire le guide complet</a>}
+      {entry.guide && <a class="term-action" href={entry.guide}>{entry.guide.startsWith('/posts/') ? 'Lire l’analyse' : 'Lire le guide complet'}</a>}
       <a class="term-action ghost" href="/glossaire/">Retour au glossaire</a>
       {englishUrl && <a class="term-action ghost" href={englishUrl} hreflang="en">Read in English</a>}
     </div>
@@ -319,71 +300,7 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
   )}
 
   <style>
-    .term-breadcrumb {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 0.45rem;
-      color: var(--color-muted);
-      margin-bottom: 2.5rem;
-    }
-    .term-breadcrumb a {
-      color: var(--color-signal);
-      transition: color 0.18s;
-    }
-    .term-breadcrumb a:hover { color: var(--color-bright); }
-
-    .term-page {
-      max-width: 780px;
-    }
-    .term-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 1.25rem;
-      margin-top: 0.8rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--color-line);
-    }
-    .term-name {
-      margin-top: 0.45rem;
-      color: var(--color-bright);
-      font-size: 1.05rem;
-      line-height: 1.5;
-    }
-    .term-freshness {
-      display: flex;
-      margin-top: 0.75rem;
-    }
-    .term-family {
-      flex: 0 0 auto;
-      margin-top: 0.25rem;
-      border: 1px solid color-mix(in srgb, var(--term-accent) 45%, transparent);
-      border-radius: 999px;
-      color: var(--term-accent);
-      font-family: var(--font-mono);
-      font-size: 0.7rem;
-      letter-spacing: 0.05em;
-      line-height: 1.2;
-      max-width: 18rem;
-      padding: 0.35rem 0.7rem;
-      text-transform: uppercase;
-      transition: background 0.18s, border-color 0.18s;
-    }
-    .term-family:hover {
-      background: color-mix(in srgb, var(--term-accent) 9%, transparent);
-      border-color: var(--term-accent);
-    }
-    .term-definition {
-      margin-top: 2rem;
-    }
-    .term-definition p {
-      margin-top: 0.8rem;
-      color: var(--color-paper);
-      font-size: 1.08rem;
-      line-height: 1.75;
-      max-width: 66ch;
-    }
+    .term-page > :global(:not(.lex-entry)) { max-width: 780px; }
     .term-reference {
       border-top: 1px solid var(--color-line);
       margin-top: 2rem;
@@ -650,17 +567,5 @@ const safeJsonLd = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
       line-height: 1.45;
     }
 
-    @media (max-width: 640px) {
-      .term-head {
-        display: grid;
-      }
-      .term-family {
-        width: fit-content;
-        max-width: 100%;
-      }
-      .term-definition p {
-        font-size: 1rem;
-      }
-    }
   </style>
 </BaseLayout>

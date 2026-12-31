@@ -15,7 +15,7 @@ Fixons la définition. Le crédit privé désigne les prêts accordés directeme
 
 ## Pourquoi le crédit privé a explosé
 
-L'essor remonte à la crise de 2008. Le durcissement réglementaire, Bâle III et ses exigences de fonds propres, a poussé les banques à se retirer du financement des entreprises de taille moyenne. Les gérants non bancaires ([NDFI](/glossaire/#ndfi)) ont comblé le vide. Le crédit privé américain est passé d'environ **500 milliards** de dollars il y a cinq ans à près de **1 300 milliards** aujourd'hui, au point de devenir, selon la Réserve fédérale, comparable en taille aux marchés du prêt bancaire et des obligations d'entreprise. À l'échelle mondiale, l'encours dépasse **2 000 milliards** en 2026, et Moody's anticipe une marche vers **4 000 milliards** d'ici 2030.
+L'essor remonte à la crise de 2008. Le durcissement réglementaire, Bâle III et ses exigences de fonds propres, a poussé les banques à se retirer du financement des entreprises de taille moyenne. Les gérants non bancaires ([NDFI](/glossaire/ndfi/)) ont comblé le vide. Le crédit privé américain est passé d'environ **500 milliards** de dollars il y a cinq ans à près de **1 300 milliards** aujourd'hui, au point de devenir, selon la Réserve fédérale, comparable en taille aux marchés du prêt bancaire et des obligations d'entreprise. À l'échelle mondiale, l'encours dépasse **2 000 milliards** en 2026, et Moody's anticipe une marche vers **4 000 milliards** d'ici 2030.
 
 La composition compte autant que le total. Le prêt direct domine, désormais d'une taille proche de celle du marché des prêts syndiqués à effet de levier. Les investisseurs historiques, fonds de pension, assureurs, family offices, sont rejoints par une vague nouvelle : aux États-Unis, le feu vert réglementaire à la distribution du crédit privé dans le marché de l'épargne retraite, soit quelque **13 000 milliards** de dollars, et en Europe le régime ELTIF 2.0, ouvrent l'actif aux particuliers. Cette « démocratisation » est le fait marquant du cycle, et la source de sa fragilité nouvelle.
 
@@ -31,17 +31,17 @@ L'épisode le plus révélateur du cycle l'a illustré crûment. Au premier trim
 
 Lire le crédit privé revient à surveiller quatre mécanismes qui transforment une apparence de solidité en fragilité réelle.
 
-Le premier est l'intérêt [PIK](/glossaire/#pik), payment-in-kind. L'emprunteur ne paie pas ses intérêts en liquide : il les capitalise, ajoutant la dette à la dette. Pour le fonds, le revenu existe sur le papier, pas sur le compte en banque. Une part de PIK qui grimpe signale des emprunteurs incapables de servir leur dette en cash, donc un report de la douleur, pas sa disparition.
+Le premier est l'intérêt [PIK](/glossaire/pik/), payment-in-kind. L'emprunteur ne paie pas ses intérêts en liquide : il les capitalise, ajoutant la dette à la dette. Pour le fonds, le revenu existe sur le papier, pas sur le compte en banque. Une part de PIK qui grimpe signale des emprunteurs incapables de servir leur dette en cash, donc un report de la douleur, pas sa disparition.
 
 Le deuxième est la valorisation au modèle. Faute de marché, c'est le prêteur qui fixe la valeur de ses propres actifs. Les variations sont amorties, en retard sur la réalité économique, et tendent à flatter la performance affichée tant que rien n'oblige à vendre.
 
-Le troisième est le prêt sur valeur liquidative, le NAV loan. Le fonds emprunte non pas contre un actif précis, mais contre la valeur liquidative ([NAV](/glossaire/#nav)) de l'ensemble de son portefeuille, souvent pour financer des distributions ou honorer des rachats. C'est un effet de levier ajouté au niveau du fonds lui-même, peu visible, et circulaire : on emprunte sur la valeur des actifs pour rembourser les porteurs qui doutent de cette valeur.
+Le troisième est le prêt sur valeur liquidative, le NAV loan. Le fonds emprunte non pas contre un actif précis, mais contre la valeur liquidative ([NAV](/glossaire/nav/)) de l'ensemble de son portefeuille, souvent pour financer des distributions ou honorer des rachats. C'est un effet de levier ajouté au niveau du fonds lui-même, peu visible, et circulaire : on emprunte sur la valeur des actifs pour rembourser les porteurs qui doutent de cette valeur.
 
 Le quatrième est le décalage de liquidité, et son symptôme, le gating. Les véhicules semi-liquides destinés aux particuliers promettent des fenêtres de rachat régulières tout en détenant des prêts illiquides. Quand les demandes de sortie affluent, le gérant plafonne les rachats. La liquidité promise se révèle conditionnelle, exactement au moment où l'on en a besoin.
 
 ## Les véhicules, du plus lisible au plus piégeux
 
-Le risque dépend autant de l'enveloppe que des prêts qu'elle contient. Une [BDC](/glossaire/#bdc) cotée s'échange en Bourse et publie ses comptes auprès de la SEC : c'est la forme la plus transparente. La BDC non cotée, dont l'encours est passé de zéro en 2021 à plus de **200 milliards** de dollars, offre une valorisation périodique et des rachats plafonnés. Le fonds à intervalle et le fonds « evergreen » fonctionnent sur le même principe de liquidité limitée à des fenêtres. Le fonds fermé classique, à appels de capitaux, bloque l'argent pour des années mais ne promet aucune liquidité, donc ne ment pas sur ce point. Le piège n'est pas l'illiquidité en soi : c'est la liquidité promise puis reprise.
+Le risque dépend autant de l'enveloppe que des prêts qu'elle contient. Une [BDC](/glossaire/bdc/) cotée s'échange en Bourse et publie ses comptes auprès de la SEC : c'est la forme la plus transparente. La BDC non cotée, dont l'encours est passé de zéro en 2021 à plus de **200 milliards** de dollars, offre une valorisation périodique et des rachats plafonnés. Le fonds à intervalle et le fonds « evergreen » fonctionnent sur le même principe de liquidité limitée à des fenêtres. Le fonds fermé classique, à appels de capitaux, bloque l'argent pour des années mais ne promet aucune liquidité, donc ne ment pas sur ce point. Le piège n'est pas l'illiquidité en soi : c'est la liquidité promise puis reprise.
 
 ## L'épisode 2025-2026 et ses révélations
 
@@ -55,7 +55,7 @@ Il faut toutefois se garder du récit catastrophiste. First Brands et Tricolor �
 
 ## Méthode de lecture du risque
 
-La bonne nouvelle, c'est que les BDC, cotées comme non cotées, déposent leurs comptes auprès de la SEC sur [EDGAR](/glossaire/#edgar). On y trouve de quoi documenter chacun des quatre drapeaux rouges.
+La bonne nouvelle, c'est que les BDC, cotées comme non cotées, déposent leurs comptes auprès de la SEC sur [EDGAR](/glossaire/edgar/). On y trouve de quoi documenter chacun des quatre drapeaux rouges.
 
 Quelques réflexes structurent la lecture. Mesurer d'abord la part de PIK dans le revenu d'intérêts : une proportion qui grimpe trahit des emprunteurs sous tension. Surveiller ensuite le ratio de couverture des intérêts, autour de **2,0 fois** dans le prêt direct contre environ **4,0 fois** pour les emprunteurs cotés, et les prêts en non-accrual, ceux dont le fonds cesse de comptabiliser les intérêts. Examiner le recours aux prêts sur NAV et l'effet de levier au niveau du fonds. Lire la note sur la méthodologie de valorisation, et confronter les distributions versées aux flux nets et à la file d'attente des rachats. Repérer enfin la concentration sectorielle : le logiciel et la tech pèsent lourd dans les portefeuilles, et la dette adossée à l'intelligence artificielle, passée de presque rien à plus de **200 milliards** de dollars selon la Banque des règlements internationaux, est devenue un foyer de risque à part entière.
 

@@ -1,19 +1,15 @@
 ---
-import type { GlossaryEntry } from '../config/glossary.ts';
+import type { LibraryTerm } from '../lib/glossary-library.ts';
 
-interface Props {
-  entry: GlossaryEntry;
-}
-
-const { entry: e } = Astro.props;
+interface Props { item: LibraryTerm; alias?: string; resourceIndex: Map<string, number> }
+const { item, alias, resourceIndex } = Astro.props;
 ---
-
-<li class="gentry" id={e.slug} data-related={e.atlas?.related?.length ? e.atlas.related.join(' ') : undefined}>
-  <a class="gentry-link" href={e.url}>
-    <b class="sigle">{e.sigle}</b>
-    <span class="nom">{e.nom}</span>
-    {e.reference && <span class="atlas-tag reference-tag">référence</span>}
-    {!e.reference && e.referenceCandidate && <span class="atlas-tag candidate-tag">candidate</span>}
-    {e.atlas && <span class="atlas-tag">atlas</span>}
+<li id={item.slug} data-guide={item.links.length ? resourceIndex.get(item.links[0].href) : undefined}
+  data-tool={item.tool && resourceIndex.get(item.tool.href)}>
+  <a href={item.href} id={alias}>
+    <span>
+      <b>{item.label}</b>
+      {item.name !== item.label && <small>{item.name}</small>}
+    </span>
   </a>
 </li>
