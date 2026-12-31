@@ -1,6 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import EnglishGuidesLayout from '../../../../layouts/EnglishGuidesLayout.astro';
+import AnalysisArchive from '../../../../components/AnalysisArchive.astro';
+import ArchiveAction from '../../../../components/ArchiveAction.astro';
+import { archivePages, type ArchivePage } from '../../../../lib/analysis-archives.ts';
 import AnalysisPagination from '../../../../components/AnalysisPagination.astro';
 import ReadingDiscovery from '../../../../components/ReadingDiscovery.astro';
 import ReadingLibrary from '../../../../components/ReadingLibrary.astro';
@@ -14,13 +17,16 @@ export async function getStaticPaths() {
   const size = 20;
   const all = sortPostsByPublicationDate(await getCollection('postsEn', ({ data }) => !data.draft));
   const totalPages = Math.max(1, Math.ceil(all.length / size));
+  const archives = archivePages(all, 'en', size);
   // Page 1 lives at /en/analysis/ ; generate 2..totalPages here.
   return Array.from({ length: Math.max(0, totalPages - 1) }, (_, i) => ({
     params: { page: String(i + 2) },
+    props: { archive: archives[i + 1] },
   }));
 }
 
 const current = Number(Astro.params.page);
+const { archive } = Astro.props as { archive: ArchivePage };
 
 const all = sortPostsByPublicationDate(await getCollection('postsEn', ({ data }) => !data.draft));
 
@@ -40,23 +46,19 @@ const canonical = new URL(`/en/analysis/page/${current}/`, Astro.site).toString(
   description={`English l0g analysis archive, page ${current} of ${totalPages}: sourced essays on financial plumbing, credit, shadow banking and systemic risk.`}
   canonical={canonical}
 >
-  <section class="rise border-b border-dashed border-line pb-10">
-    <p class="mono-label" style="color: var(--color-signal)">$ ls /en/analysis | page {current}</p>
-    <h1 class="mt-5 font-display text-[clamp(2.1rem,5vw,3.2rem)] leading-tight tracking-wider glow">
-      English <span style="color: var(--color-accent)">analysis</span>
-    </h1>
-    <p class="mt-5 max-w-xl text-muted">
-      Page {current} of {totalPages}. English editions of sourced l0g investigations, newest first.
-      <a href="/en/analysis/" style="color: var(--color-signal)">Back to the latest →</a>
-    </p>
-  </section>
-
-  <ReadingLibrary lang="en" />
-  <ReadingDiscovery entries={entries} lang="en">
-    {entries.map((entry, index) => <DiscoveryCard entry={entry} index={start + index + 1} lang="en" />)}
-  </ReadingDiscovery>
-  <div data-discovery-pagination>
-    <AnalysisPagination currentPage={current} totalPages={totalPages} pageHref={pageHref}
-      ariaLabel="Analysis pages" previousLabel="Prev" nextLabel="Next" />
-  </div>
+  <AnalysisArchive lang="en" archive={archive} dates={entries.map(entry => new Date(entry.published))}
+    start={start} total={total} current={current} last={totalPages} href={pageHref}>
+    <div slot="tools">
+      <div class="archive-library"><ReadingLibrary lang="en" /></div>
+    </div>
+    <ReadingDiscovery entries={entries} lang="en" archive>
+      {entries.map((entry, index) => <DiscoveryCard entry={entry} index={start + index + 1} lang="en">
+        <ArchiveAction archive={archive} position={index} en />
+      </DiscoveryCard>)}
+    </ReadingDiscovery>
+    <div slot="pagination" data-discovery-pagination>
+      <AnalysisPagination currentPage={current} totalPages={totalPages} pageHref={pageHref}
+        ariaLabel="Analysis pages" previousLabel="Prev" nextLabel="Next" />
+    </div>
+  </AnalysisArchive>
 </EnglishGuidesLayout>

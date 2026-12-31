@@ -1,13 +1,18 @@
 ---
 import { englishSubjectLink } from '../config/subjects-en.ts';
 import { topics } from '../config/topics.ts';
+import discoveryStyles from '../styles/reading-discovery.css?url&no-inline';
 import DiscoveryCard from './DiscoveryCard.astro';
 import type { DiscoveryEntry } from '../lib/reading-discovery-model.ts';
-interface Props { lang?: 'en' | 'fr'; entries: DiscoveryEntry[]; }
-const { lang = 'fr', entries } = Astro.props;
+interface Props { archive?: boolean; lang?: 'en' | 'fr'; entries: DiscoveryEntry[]; }
+const { lang = 'fr', entries, archive = false } = Astro.props;
 const t = (fr: string, en: string) => lang === 'en' ? en : fr;
 ---
+{archive && <link rel="stylesheet" href={discoveryStyles} data-discovery-styles />}
 <div class="reading-discovery" data-reading-discovery data-lang={lang}>
+  {archive && <details data-archive-filters hidden>
+    <summary>{t('Filtres et nouveautés', 'Filters and updates')}</summary>
+  </details>}
   <form class="discovery-filters" data-discovery-filters hidden aria-label={t('Filtrer toutes les analyses', 'Filter all articles')} method="dialog" autocomplete="off">
     <div class="discovery-fields">
       <label class="discovery-field">

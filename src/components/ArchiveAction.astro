@@ -1,0 +1,14 @@
+---
+import type { ArchivePage } from '../lib/analysis-archives';
+interface Props { archive: ArchivePage; position: number; en?: boolean }
+const { archive, position, en } = Astro.props;
+const chart = archive.charts.find(c => c.position === position);
+---
+{chart && <div class="archive-action" data-initial-chart={chart === archive.charts[0] || undefined}>
+  <a href={chart.href + '#' + chart.figure.id} data-chart={position}>
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" stroke-width="2" fill="none">
+      <path d="M3 12V7m5 5V2m5 10V5M1 14.5h14"/>
+    </svg>
+    <span>{chart.context ? (en ? 'Related chart' : 'Graphique lié') : (en ? 'View chart' : 'Voir le graphique')}</span>
+  </a>
+</div>}
