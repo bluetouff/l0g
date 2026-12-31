@@ -1,15 +1,15 @@
 ---
 title: "Lire les swaps de taux : IRS, OIS et swap spread"
-description: "Guide de référence sur les swaps de taux d'intérêt : la mécanique de l'échange fixe contre variable sur un notionnel, le taux de swap et sa courbe, l'OIS comme lecture des paris sur la banque centrale, la bascule de LIBOR vers SOFR, le swap spread et son signe qui s'inverse sur les longues maturités, le rôle de la compensation et des marges, et la spirale LDI britannique de 2022 comme cas d'école. Le plus grand marché de dérivés du monde, décodé."
-summary: "Un swap de taux échange des flux d'intérêts sur un capital de référence, le notionnel : une partie paie un taux fixe, l'autre un taux variable indexé sur le SOFR. C'est l'outil central de couverture du risque de taux et le plus grand marché de dérivés du monde. Le lire suppose de comprendre le taux de swap et sa courbe, l'OIS qui reflète la trajectoire anticipée de la banque centrale, la bascule de LIBOR vers SOFR, le swap spread contre le Treasury, et la mécanique de marge qui, lors de la crise LDI britannique de 2022, a transformé un choc de taux en ventes forcées de dette souveraine."
+description: "Comment un swap de taux transforme un emprunt à taux variable en financement à taux fixe. Calcul du swap spread, lecture des OIS et distinction entre volume négocié et encours notionnel."
+summary: "Une entreprise qui emprunte à taux variable peut stabiliser le coût de sa dette en payant un taux fixe sur un swap. Le notionnel sert à calculer les intérêts. Le guide explique comment lire la courbe des swaps, les OIS, le passage du LIBOR au SOFR et les appels de marge lors de la crise britannique de 2022."
 pubDate: 2026-07-11T09:00:00+02:00
-updatedDate: 2026-12-31T19:26:38+01:00
+updatedDate: 2026-12-31T23:23:56+01:00
 tags: ["taux", "dérivés", "marchés", "banques centrales"]
 category: marches
 draft: false
 ---
 
-*C'est le plus grand marché du monde, et presque personne n'en parle. Sous chaque crédit immobilier à taux fixe, chaque emprunt d'entreprise, chaque promesse de retraite, il y a un swap de taux qui a servi à transformer un risque en un autre. Des centaines de milliers de milliards de dollars de notionnel circulent ainsi, invisibles, jusqu'au jour où ils cassent et emportent avec eux le marché de la dette souveraine, comme au Royaume-Uni en 2022. Ce guide démonte la mécanique de ces contrats, de l'échange le plus simple aux signaux qu'ils envoient.*
+*Une entreprise a emprunté à taux variable. Elle voudrait connaître à l’avance sa charge d’intérêts sans renégocier son prêt. Avec un swap, elle peut recevoir le taux variable qu’elle doit à sa banque et payer un taux fixe à sa contrepartie. La marge bancaire reste à sa charge.*
 
 ## Un swap de taux, en une transaction
 
@@ -28,7 +28,11 @@ Un [swap de taux](/glossaire/swap-de-taux/) est un accord par lequel deux partie
   <figcaption>La <strong>partie A</strong> verse un taux fixe et reçoit un taux variable ; la <strong>partie B</strong> fait l'inverse. Celui qui paie le fixe est dit « payeur » : il se protège contre une hausse des taux. Le notionnel sert seulement de base de calcul.</figcaption>
 </figure>
 
-À quoi cela sert-il ? À transformer une exposition. Une entreprise endettée à taux variable, qui craint une hausse des taux, paie le fixe et reçoit le variable : elle fige ainsi son coût de financement. Un investisseur qui anticipe une baisse fait l'inverse. Le swap ne fait pas disparaître le risque de taux, il le transfère à celui qui veut bien le porter. Multipliée par l'économie entière, cette redistribution fait des swaps l'outil de gestion du risque de taux le plus répandu, et le plus gros marché de dérivés de la planète.
+Reprenons le taux fixe de la figure. Si le prêt coûte le SOFR majoré d’un point de pourcentage et que le swap rapporte exactement le même SOFR, l’entreprise paie au total **5 % par an** (SOFR + 1 % + 4 % − SOFR). Dans cet exemple simplifié, les montants, les dates de révision et les conventions de calcul coïncident.
+
+En avril 2025, la [Banque des règlements internationaux (BRI)](https://www.bis.org/publications/202509-commentary-otc-derivatives-0) recense en moyenne **7 853 milliards de dollars par jour** de transactions sur les dérivés de taux de gré à gré dans le monde. Quelle part revient aux swaps ?
+
+Le [tableau 1 de l’enquête triennale](https://www.bis.org/publications/triennial-survey/rpfx25-ir-annex-2606.pdf#page=3) corrige les doubles comptes. En arrondissant au milliard de dollars, on lit **5 113 milliards** pour les swaps indexés sur le taux au jour le jour (OIS) et **1 868 milliards** pour les autres swaps. Ensemble, ils représentent **(5 113 + 1 868) ÷ 7 853 ≈ 88,9 %** du volume quotidien.
 
 ## Le taux de swap et sa courbe
 
@@ -95,11 +99,12 @@ La boucle était enclenchée : hausse des rendements, appels de marge sur les po
 
 Les swaps de taux offrent plusieurs niveaux de lecture. La courbe des swaps donne, mieux qu'aucun autre instrument, le prix auquel le marché échange du risque de taux à chaque maturité. La courbe OIS, plus précisément, se lit comme un sondage permanent sur les décisions de la banque centrale à venir. Le swap spread, lui, ne dit pas tant le risque de crédit que l'état des contraintes de bilan bancaire, et son mouvement brutal peut signaler un débouclage d'arbitrage. Enfin, la mécanique de marge est le canal par lequel un choc de taux se mue en choc de liquidité : surveiller qui est à levier sur des swaps, et avec quel coussin de collatéral, c'est surveiller le prochain accident possible.
 
-Une dernière précaution s'impose contre un chiffre trompeur. La taille du marché des swaps se mesure en notionnel, et ce notionnel atteint des centaines de milliers de milliards de dollars, de quoi affoler. Mais le notionnel n'est jamais échangé : le risque réel ne porte que sur les flux nets et sur la valeur de marché des contrats, une fraction infime de ce montant. Comme souvent en finance, le chiffre le plus gros n'est pas le plus dangereux ; le danger est dans le levier et dans les marges, pas dans le notionnel affiché.
+Un swap conclu en avril entre dans le volume négocié le jour de sa signature. S’il est encore en cours fin juin, son montant de référence figure aussi dans [l’encours notionnel mesuré par la BRI](https://data.bis.org/topics/OTC_DER) à cette date. Pour estimer le coût de remplacement du contrat, il faut regarder sa valeur de marché aux taux du moment.
 
 ## Sources et pour aller plus loin
 
-- [Banque des règlements internationaux, statistiques sur les dérivés de gré à gré](https://www.bis.org/statistics/derstats.htm) : taille du marché des swaps de taux en notionnel.
+- [BRI, enquête triennale sur les dérivés de taux de gré à gré, avril 2025, tableau 1](https://www.bis.org/publications/triennial-survey/rpfx25-ir-annex-2606.pdf#page=3)
+- [BRI, définitions de l’encours notionnel et de la valeur de marché](https://data.bis.org/topics/OTC_DER)
 - [Banque des règlements internationaux, « Beyond LIBOR: a primer on the new benchmark rates »](https://www.bis.org/publ/qtrpdf/r_qt1903e.pdf) : la transition vers les taux sans risque.
 - [Federal Reserve Bank of New York, Secured Overnight Financing Rate (SOFR)](https://www.newyorkfed.org/markets/reference-rates/sofr) : le taux de référence des swaps en dollars.
 - [Bank of England, intervention sur le marché des gilts, 28 septembre 2022](https://www.bankofengland.co.uk/news/2022/september/bank-of-england-announces-gilt-market-operation) : la réponse à la crise LDI.

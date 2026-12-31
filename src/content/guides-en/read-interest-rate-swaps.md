@@ -1,17 +1,17 @@
 ---
 title: "Reading interest rate swaps: IRS, OIS and swap spreads"
-description: "A reference guide to interest rate swaps: the mechanics of exchanging fixed for floating on a notional, the swap rate and its curve, OIS as a read on central-bank bets, the shift from LIBOR to SOFR, the swap spread and its sign flipping negative at long maturities, the role of clearing and margin, and the 2022 UK LDI spiral as a case study. The largest derivatives market in the world, decoded."
-summary: "An interest rate swap exchanges interest flows on a reference amount, the notional: one party pays a fixed rate, the other a floating rate indexed to SOFR. It is the core tool for hedging interest-rate risk and the largest derivatives market in the world. Reading it requires understanding the swap rate and its curve, OIS as a gauge of the expected central-bank path, the LIBOR-to-SOFR shift, the swap spread against Treasuries, and the margin mechanics that, in the 2022 UK LDI crisis, turned a rate shock into forced sales of sovereign debt."
+description: "How an interest rate swap can turn floating-rate debt into fixed-rate funding. Calculate a swap spread, read OIS rates and distinguish daily turnover from notional amounts outstanding."
+summary: "A company with floating-rate debt can lock in its borrowing cost by paying fixed on a swap. The notional amount determines the size of the interest payments. The guide covers the swap curve, OIS, the transition from LIBOR to SOFR and margin calls during the 2022 UK gilt crisis."
 pubDate: 2026-07-11T09:00:00+02:00
-updatedDate: 2026-12-31T19:26:38+01:00
+updatedDate: 2026-12-31T23:23:56+01:00
 sourceGuide: "lire-les-swaps-de-taux"
-sourceUpdatedDate: 2026-12-31T19:26:38+01:00
+sourceUpdatedDate: 2026-12-31T23:23:56+01:00
 tags: ["rates", "derivatives", "markets", "central-banks"]
 category: marches
 draft: false
 ---
 
-*It is the largest market in the world, and almost no one talks about it. Beneath every fixed-rate mortgage, every corporate loan, every pension promise, there is an interest rate swap that was used to turn one risk into another. Hundreds of trillions of dollars of notional circulate this way, invisible, until the day they break and take the sovereign bond market down with them, as in the United Kingdom in 2022. This guide takes apart the mechanics of these contracts, from the simplest exchange to the signals they send.*
+*A company wants to fix its interest bill without renegotiating a floating-rate loan. It can use a swap to receive the same floating rate it owes the bank and pay a fixed rate to its counterparty. It still owes the bank its lending spread.*
 
 ## An interest rate swap, in one transaction
 
@@ -30,7 +30,11 @@ An [interest rate swap](/en/glossary/swap-de-taux/) is an agreement in which two
   <figcaption><strong>Party A</strong> pays a fixed rate and receives a floating rate; <strong>Party B</strong> does the opposite. The one paying fixed is the "payer": it hedges against a rise in rates. The notional serves only as a basis for the calculation.</figcaption>
 </figure>
 
-What is it for? To transform an exposure. A company borrowing at a floating rate, fearing a rise, pays fixed and receives floating: it thereby locks in its funding cost. An investor expecting a fall does the reverse. The swap does not make interest-rate risk disappear, it transfers it to whoever is willing to carry it. Multiplied across the whole economy, this redistribution makes swaps the most widespread tool for managing rate risk, and the largest derivatives market on the planet.
+Take the fixed rate in the example above. If the lender charges SOFR plus one percentage point and the swap pays the company the same SOFR, the annual borrowing cost comes to **5%** (SOFR + 1% + 4% − SOFR). This assumes the principal amounts, reset dates and interest calculation conventions match.
+
+Global turnover in over-the-counter interest rate derivatives averaged **$7,853 billion a day** in April 2025, according to the [Bank for International Settlements (BIS)](https://www.bis.org/publications/202509-commentary-otc-derivatives-0). How much of that was swaps?
+
+[Table 1 of the Triennial Survey](https://www.bis.org/publications/triennial-survey/rpfx25-ir-annex-2606.pdf#page=3) adjusts for double counting. Rounded to the nearest billion dollars, overnight index swaps (OIS) averaged **$5,113 billion** a day and other swaps **$1,868 billion**. Together, they accounted for **(5,113 + 1,868) ÷ 7,853 ≈ 88.9%** of daily turnover.
 
 ## The swap rate and its curve
 
@@ -97,11 +101,12 @@ The loop was under way: rising yields, margin calls on leveraged positions, gilt
 
 Interest rate swaps offer several layers of reading. The swap curve gives, better than any other instrument, the price at which the market exchanges rate risk at each maturity. The OIS curve, more precisely, reads as a permanent poll on the central bank's coming decisions. The swap spread says less about credit risk than about the state of bank balance-sheet constraints, and a sharp move can signal an arbitrage unwind. Finally, the margin mechanism is the channel through which a rate shock becomes a liquidity shock: watching who is leveraged on swaps, and with what collateral cushion, means watching the next possible accident.
 
-One last caution guards against a misleading figure. The size of the swap market is measured in notional, and that notional runs into the hundreds of trillions of dollars, enough to alarm. But the notional is never exchanged: the real risk bears only on the net flows and the market value of the contracts, a tiny fraction of that amount. As often in finance, the biggest number is not the most dangerous; the danger lies in leverage and margin, not in the notional on display.
+A swap agreed in April counts towards turnover on its trade date. If it is still open at the end of June, its reference amount also counts towards the [notional amount outstanding reported by the BIS](https://data.bis.org/topics/OTC_DER) on that date. To estimate the cost of replacing that swap at current rates, look at its market value.
 
 ## Sources and further reading
 
-- [Bank for International Settlements, OTC derivatives statistics](https://www.bis.org/statistics/derstats.htm): the size of the interest-rate swap market in notional.
+- [BIS, April 2025 Triennial Survey of OTC interest rate derivatives, Table 1](https://www.bis.org/publications/triennial-survey/rpfx25-ir-annex-2606.pdf#page=3)
+- [BIS, definitions of notional amounts outstanding and market values](https://data.bis.org/topics/OTC_DER)
 - [Bank for International Settlements, "Beyond LIBOR: a primer on the new benchmark rates"](https://www.bis.org/publ/qtrpdf/r_qt1903e.pdf): the transition to risk-free rates.
 - [Federal Reserve Bank of New York, Secured Overnight Financing Rate (SOFR)](https://www.newyorkfed.org/markets/reference-rates/sofr): the reference rate for dollar swaps.
 - [Bank of England, gilt market operation, 28 September 2022](https://www.bankofengland.co.uk/news/2022/september/bank-of-england-announces-gilt-market-operation): the response to the LDI crisis.

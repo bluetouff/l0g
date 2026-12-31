@@ -1,7 +1,7 @@
 ---
 title: "Lire les CLO et les prêts à effet de levier : tranches, cascade et vrais risques"
-description: "Guide de référence sur les prêts à effet de levier et les CLO : la matière première (prêts syndiqués à taux variable, souvent cov-lite), la mécanique de la titrisation en tranches de l'AAA à l'equity, la cascade des paiements et les tests de protection, la distinction décisive avec les CDO subprime de 2008, les vrais risques (taux variable, faibles covenants, restructurations qui masquent les défauts), et la rivalité montante avec le crédit privé. Un marché de plus de 1 000 milliards de dollars, décodé."
-summary: "Un prêt à effet de levier est un crédit syndiqué à taux variable consenti à une entreprise endettée, sous la catégorie investissement. Les CLO regroupent des centaines de ces prêts et émettent des tranches de risque échelonné, de l'AAA payée en premier à l'equity qui absorbe les premières pertes. Premier acheteur de ce marché de plus de 1 000 milliards de dollars, le CLO a mieux résisté que le CDO subprime en 2008, mais concentre le risque de crédit d'aujourd'hui. Le lire suppose de comprendre la cascade, les tests de surcollatéralisation, l'érosion des covenants et les restructurations qui masquent le vrai taux de défaut."
+description: "Comment lire un CLO, de la qualité des prêts à effet de levier aux tests de surcollatéralisation, et comparer les encours de prêts institutionnels et de crédit privé aux États-Unis."
+summary: "Un CLO finance un portefeuille de prêts à effet de levier. La cascade de paiements donne la priorité aux créanciers seniors. Les détenteurs de la tranche equity absorbent les premières pertes. Pour mesurer la dette des emprunteurs, ajouter les titres du CLO aux prêts qui les garantissent reviendrait à compter deux fois le même financement."
 pubDate: 2026-07-11T14:00:00+02:00
 updatedDate: 2026-12-31
 tags: ["crédit", "titrisation", "marchés", "risque"]
@@ -13,9 +13,9 @@ draft: false
 
 ## Le prêt à effet de levier, la matière première
 
-Tout commence par le [prêt à effet de levier](/glossaire/pret-a-effet-de-levier/), en anglais leveraged loan. C'est un crédit consenti à une entreprise déjà endettée, dont la note de crédit est inférieure à la catégorie investissement. Trois traits le définissent. Il est syndiqué : une banque l'arrange, puis en revend des parts à des investisseurs institutionnels. Il est senior et garanti : en cas de faillite, ses détenteurs sont remboursés avant les autres créanciers, sur le collatéral. Et il est à taux variable, indexé sur le [SOFR](/glossaire/sofr/) plus une marge, protégeant le prêteur d'une hausse des taux mais fragilisant l'emprunteur quand les taux montent.
+Un [prêt à effet de levier](/glossaire/pret-a-effet-de-levier/) finance une entreprise déjà très endettée ou dont la qualité de crédit est inférieure à la catégorie investissement. Sur le marché américain, les prêts qui entrent dans un CLO sont souvent à taux variable. Pour un prêt indexé sur le [SOFR](/glossaire/sofr/), les intérêts suivent les variations de ce taux de référence, auquel s’ajoute la marge du prêteur.
 
-Ces prêts financent l'économie du rachat : les [LBO](/glossaire/lbo/), les acquisitions, les refinancements. Le marché américain en compte pour environ 1 200 milliards de dollars. Une évolution lourde de conséquences l'a transformé : la quasi-disparition des covenants. Un prêt [cov-lite](/glossaire/cov-lite/), covenant-lite, n'impose plus à l'emprunteur de respecter des ratios financiers testés régulièrement. Devenus la norme, ces prêts laissent une entreprise s'enfoncer plus longtemps avant que le défaut ne soit constaté, au prix d'un recouvrement moindre pour les créanciers le jour venu.
+Ces prêts servent notamment à financer des rachats avec effet de levier ([LBO](/glossaire/lbo/)) et des refinancements. Pour évaluer les protections du prêteur, regardez quand il peut intervenir. Sur un prêt [cov-lite](/glossaire/cov-lite/), l’entreprise n’a généralement pas à respecter de [ratios financiers contrôlés à intervalles réguliers](https://www.federalreserve.gov/econres/notes/feds-notes/who-owns-us-clo-securities-20190719.html). Le contrat peut encore limiter sa capacité à s’endetter davantage.
 
 ## Le CLO, une usine à tranches
 
@@ -59,36 +59,29 @@ La hausse des taux renchérit le service des prêts à taux variable. Des clause
 
 ## La rivalité avec le crédit privé
 
-Le marché des prêts à effet de levier, dit syndiqué ou BSL, ne vit plus seul. Il affronte désormais le [crédit privé](/guides/analyser-credit-prive/), c'est-à-dire les prêts directs consentis par des fonds sans passer par la syndication bancaire. Ce concurrent, longtemps cantonné aux entreprises moyennes, a grossi jusqu'à rivaliser en taille avec le marché syndiqué, et les CLO adossés à ces prêts directs (les middle-market CLO) sont le segment qui croît le plus vite.
+Une entreprise peut confier à une banque le placement de son prêt auprès de nombreux investisseurs. On parle alors de prêt largement syndiqué (*broadly syndicated loan*, BSL). Dans le [crédit privé](/guides/analyser-credit-prive/), elle négocie souvent avec un seul prêteur ou un petit groupe. Des CLO peuvent détenir des prêts issus de l’un ou l’autre circuit. Additionner les titres émis par ces CLO et les prêts sous-jacents compterait deux fois le même financement.
+
+Pour comparer les deux marchés, le [rapport de stabilité financière de la Fed de novembre 2026](https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm#xtable1-1-sizeofselectedassetmarkets-314ebfa4) donne les encours en valeur comptable nominale à la fin du deuxième trimestre. Sa série de prêts à effet de levier couvre les prêts institutionnels. Le tableau ne détaille pas la part des BSL.
 
 <figure class="guide-figure">
-  <div class="gf-title">Un marché de plus de 1 000 milliards, et un rival</div>
-  <div class="gf-unit">Tailles indicatives des marchés du crédit à effet de levier, 2025-2026.</div>
+  <div class="gf-title">Prêts à effet de levier et crédit privé aux États-Unis</div>
+  <div class="gf-unit">T2 2026 · Encours en milliards de dollars</div>
   <ul class="gf-bars">
     <li class="gf-bar-row">
-      <div class="gf-label"><span>Prêts à effet de levier syndiqués (BSL)</span><b>~1 200 Md$</b></div>
+      <div class="gf-label"><span>Prêts institutionnels</span><b>1 568</b></div>
       <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
     </li>
     <li class="gf-bar-row">
-      <div class="gf-label"><span>CLO adossés au BSL</span><b>plus de 600 Md$</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:50%;--gf-fill:var(--color-amber)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>Crédit privé / prêts directs</span><b>comparable au BSL</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:91.7%;--gf-fill:var(--color-accent)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>CLO middle-market</span><b>~150 Md$, en forte croissance</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:12.5%;--gf-fill:var(--color-muted)"></span></span>
+      <div class="gf-label"><span>Crédit privé</span><b>1 504</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:95.9184%;--gf-fill:var(--color-amber)"></span></span>
     </li>
   </ul>
-  <div class="gf-notes">
-    <p>Sources : Moody&#x27;s, S&amp;P Global, PitchBook. Ordres de grandeur.</p>
-  </div>
-  <figcaption>Le marché syndiqué reste le plus gros, mais le <strong>crédit privé</strong> a atteint une taille comparable, et les <strong>CLO middle-market</strong> adossés aux prêts directs sont le segment le plus dynamique. La concurrence pour les bons dossiers assouplit les conditions partout. Sources : Moody's, S&P Global, PitchBook.</figcaption>
+  <figcaption>L’écart atteint <strong>64 milliards de dollars</strong> (1 568 − 1 504). Pour les prêts à effet de levier, la <a href="https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm#xtable1-1-sizeofselectedassetmarkets-314ebfa4">Fed (tableau 1.1)</a> exclut généralement les engagements conservés par les banques, dont les lignes de crédit.</figcaption>
 </figure>
 
-Cette rivalité a un effet pervers. Pour gagner les meilleurs emprunteurs, syndiqué et privé se livrent une surenchère de souplesse : covenants encore plus légers, intérêts payés en nature plutôt qu'en cash (le PIK), documentation plus permissive. Le risque ne disparaît pas, il se déplace et se dissimule. Nous avons exploré la face privée de cette dynamique dans notre article sur [le crédit privé et ses deux prix](/posts/credit-prive-un-actif-deux-prix/) et notre [guide du crédit privé](/guides/analyser-credit-prive/). Le CLO et le fonds de dette privée sont les deux versants d'une même montagne de dette d'entreprise à effet de levier.
+Pourquoi la Fed estime-t-elle aussi chacun de ces marchés à **environ 1 400 milliards de dollars** à fin 2025 ? La [figure 1 d’une étude de la Fed](https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-and-leveraged-loan-markets-similarities-differences-and-substitution-20260811.html#fig1) porte sur les entreprises non financières non cotées. Elle écarte les prêts à effet de levier accordés aux sociétés cotées. Soustraire cette estimation des 1 568 milliards du tableau donnerait donc une variation trompeuse.
+
+Pour comparer deux offres faites à la même entreprise, vérifiez aussi si elle peut [ajouter les intérêts au capital dû](https://www.federalreserve.gov/publications/2026-may-financial-stability-report-borrowing.htm#f4) au lieu de les payer immédiatement (*payment in kind*, ou PIK). Cette clause préserve sa trésorerie à court terme et alourdit sa dette. Voir aussi [le crédit privé et ses deux prix](/posts/credit-prive-un-actif-deux-prix/) et le [guide du crédit privé](/guides/analyser-credit-prive/).
 
 ## Lire un CLO en pratique
 
@@ -98,7 +91,9 @@ Une conclusion équilibrée s'impose. Le CLO n'est pas le CDO de 2008, et le ré
 
 ## Sources et pour aller plus loin
 
-- [Moody's Ratings, perspectives 2026 sur la finance à effet de levier et les CLO](https://www.moodys.com/web/en/us/insights/credit-risk/outlooks/global-leveraged-finance-and-clos.html) : tailles de marché, émission et tendances de défaut.
+- [Réserve fédérale, rapport de stabilité financière de novembre 2026, tableau 1.1 et note 1](https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm#xtable1-1-sizeofselectedassetmarkets-314ebfa4)
+- [Réserve fédérale, comparaison du crédit privé et des prêts à effet de levier, 11 août 2026, figures 1 à 3](https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-and-leveraged-loan-markets-similarities-differences-and-substitution-20260811.html#fig1)
+- [Moody's Ratings, perspectives 2026 sur la finance à effet de levier et les CLO](https://www.moodys.com/web/en/us/insights/credit-risk/outlooks/global-leveraged-finance-and-clos.html) : émission et tendances de défaut.
 - [S&P Global Ratings, mise à jour trimestrielle sur la finance à effet de levier américaine](https://www.spglobal.com/ratings/en/regulatory/article/us-leveraged-finance-q1-2026-update-encouraging-discipline-in-recent-deals-lingering-default-risk-in-legacy-vintages-s101683653) : discipline des dossiers récents et risque des millésimes anciens.
 - [PineBridge Investments, « 2026 Leveraged Finance Outlook »](https://www.pinebridge.com/en/insights/2026-leveraged-finance-outlook) : la place des restructurations (LME) dans l'activité de défaut.
 - [Congressional Research Service, « Leveraged Loans and Collateralized Loan Obligations »](https://www.congress.gov/crs_external_products/IN/PDF/IN11421/IN11421.2.pdf) : mécanique et enjeux de stabilité financière.

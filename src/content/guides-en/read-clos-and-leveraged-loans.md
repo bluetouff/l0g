@@ -1,7 +1,7 @@
 ---
 title: "Reading CLOs and leveraged loans: tranches, waterfall and real risks"
-description: "A reference guide to leveraged loans and CLOs: the raw material (syndicated floating-rate loans, often cov-lite), the mechanics of tranched securitization from AAA to equity, the payment waterfall and protection tests, the decisive distinction from the 2008 subprime CDOs, the real risks (floating rate, weak covenants, restructurings that mask defaults), and the rising rivalry with private credit. A market of over $1 trillion, decoded."
-summary: "A leveraged loan is a syndicated, floating-rate credit to an already-indebted, sub-investment-grade company. CLOs pool hundreds of these loans and issue tranches of graded risk, from the AAA paid first to the equity that absorbs the first losses. The leading buyer of this $1 trillion-plus market, the CLO held up better than the subprime CDO in 2008, but concentrates today's corporate credit risk. Reading it requires understanding the waterfall, overcollateralization tests, the erosion of covenants, and the restructurings that mask the true default rate."
+description: "How to read a CLO, assess the loans and overcollateralization tests behind its tranches, and compare US institutional leveraged loans with private credit."
+summary: "A CLO finances a pool of leveraged loans. The payment waterfall gives senior creditors priority, while equity investors absorb the first losses. When measuring how much companies owe, adding CLO securities to the loans backing them would count the same financing twice."
 pubDate: 2026-07-11T14:00:00+02:00
 updatedDate: 2026-12-31
 sourceGuide: "lire-les-clo-et-prets-a-effet-de-levier"
@@ -15,9 +15,9 @@ draft: false
 
 ## The leveraged loan, the raw material
 
-It all starts with the [leveraged loan](/en/glossary/pret-a-effet-de-levier/). It is a credit granted to a company that is already indebted, whose credit rating is below investment grade. Three traits define it. It is syndicated: a bank arranges it, then sells shares to institutional investors. It is senior and secured: in a bankruptcy, its holders are repaid before other creditors, out of the collateral. And it is floating-rate, indexed to [SOFR](/en/glossary/sofr/) plus a margin, which protects the lender from a rise in rates but strains the borrower when rates climb.
+A [leveraged loan](/en/glossary/pret-a-effet-de-levier/) finances a company that already carries substantial debt or has a credit rating below investment grade. Loans in US CLOs often pay a floating rate. On a loan tied to [SOFR](/en/glossary/sofr/), the borrower pays the benchmark rate plus a spread.
 
-These loans finance the buyout economy: [LBOs](/en/glossary/lbo/), acquisitions, refinancings. The U.S. market amounts to about $1.2 trillion. One momentous change has transformed it: the near-disappearance of covenants. A [cov-lite](/en/glossary/cov-lite/) loan no longer requires the borrower to meet financial ratios tested regularly. Now the norm, these loans let a company sink for longer before default is recognized, at the cost of a lower recovery for creditors when the day comes.
+Companies use these loans to finance [leveraged buyouts](/en/glossary/lbo/) and refinance existing debt. A key question for lenders is when they can intervene. A [cov-lite](/en/glossary/cov-lite/) loan generally dispenses with [regular tests of financial ratios](https://www.federalreserve.gov/econres/notes/feds-notes/who-owns-us-clo-securities-20190719.html). The agreement can still limit how much additional debt the borrower may take on.
 
 ## The CLO, a tranche factory
 
@@ -61,36 +61,29 @@ Rising rates make floating-rate loans more expensive to service. Lighter covenan
 
 ## The rivalry with private credit
 
-The leveraged loan market, known as syndicated or BSL, no longer lives alone. It now faces [private credit](/en/guides/read-private-credit-risk/), that is, direct loans made by funds without going through bank syndication. This competitor, long confined to mid-sized companies, has grown to rival the syndicated market in size, and CLOs backed by these direct loans (middle-market CLOs) are the fastest-growing segment.
+A company can ask a bank to distribute a loan to a wide group of investors. This is a broadly syndicated loan (BSL). In [private credit](/en/guides/read-private-credit-risk/), the company often negotiates directly with one lender or a small group. CLOs can hold loans from either market. Adding CLO securities to the underlying loans would count the same corporate borrowing twice.
+
+The [Federal Reserve’s November 2026 Financial Stability Report](https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm#xtable1-1-sizeofselectedassetmarkets-314ebfa4) gives both loan balances at nominal book value at the end of the second quarter. Its leveraged loan series covers institutional loans without breaking out BSLs separately.
 
 <figure class="guide-figure">
-  <div class="gf-title">A market over $1 trillion, and a rival</div>
-  <div class="gf-unit">Indicative sizes of the leveraged credit markets, 2025-2026.</div>
+  <div class="gf-title">US leveraged loans and private credit</div>
+  <div class="gf-unit">Q2 2026 · Amounts outstanding in USD billions</div>
   <ul class="gf-bars">
     <li class="gf-bar-row">
-      <div class="gf-label"><span>Syndicated leveraged loans (BSL)</span><b>~$1.2tn</b></div>
+      <div class="gf-label"><span>Institutional loans</span><b>1,568</b></div>
       <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
     </li>
     <li class="gf-bar-row">
-      <div class="gf-label"><span>CLOs backed by BSL</span><b>over $600bn</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:50%;--gf-fill:var(--color-amber)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>Private credit / direct lending</span><b>comparable to BSL</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:91.7%;--gf-fill:var(--color-accent)"></span></span>
-    </li>
-    <li class="gf-bar-row">
-      <div class="gf-label"><span>Middle-market CLOs</span><b>~$150bn, growing fast</b></div>
-      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:12.5%;--gf-fill:var(--color-muted)"></span></span>
+      <div class="gf-label"><span>Private credit</span><b>1,504</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:95.9184%;--gf-fill:var(--color-amber)"></span></span>
     </li>
   </ul>
-  <div class="gf-notes">
-    <p>Sources: Moody&#x27;s, S&amp;P Global, PitchBook. Orders of magnitude.</p>
-  </div>
-  <figcaption>The syndicated market remains the largest, but <strong>private credit</strong> has reached a comparable size, and <strong>middle-market CLOs</strong> backed by direct loans are the most dynamic segment. Competition for good deals loosens terms everywhere. Sources: Moody's, S&P Global, PitchBook.</figcaption>
+  <figcaption>The gap is <strong>$64 billion</strong> (1,568 − 1,504). The <a href="https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm#xtable1-1-sizeofselectedassetmarkets-314ebfa4">Federal Reserve’s Table 1.1</a> generally excludes bank-held commitments such as credit lines from the leveraged loan figure.</figcaption>
 </figure>
 
-This rivalry has a perverse effect. To win the best borrowers, syndicated and private lenders wage a race to the bottom on flexibility: even lighter covenants, interest paid in kind rather than cash ([PIK](/en/glossary/pik/)), more permissive documentation. The risk does not disappear, it shifts and hides. We explored the private side of this dynamic in our article on [private credit's two prices](/en/analysis/private-credit-one-asset-two-prices/) and our [private credit guide](/en/guides/read-private-credit-risk/). The CLO and the private-debt fund are two slopes of the same mountain of leveraged corporate debt.
+Why does the Fed also put each market at about **$1.4 trillion** at the end of 2025? [Figure 1 in a separate Fed study](https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-and-leveraged-loan-markets-similarities-differences-and-substitution-20260811.html#fig1) covers privately held nonfinancial companies. It excludes leveraged loans to public companies. Subtracting that estimate from the $1,568 billion above would give a misleading measure of growth.
+
+When comparing two offers to the same borrower, check whether the company can pay interest in kind ([PIK](/en/glossary/pik/)) by [adding it to the principal](https://www.federalreserve.gov/publications/2026-may-financial-stability-report-borrowing.htm#f4). That preserves cash today and increases the debt to be repaid. See [two prices for the same private loan](/en/analysis/private-credit-one-asset-two-prices/) and our [guide to private credit](/en/guides/read-private-credit-risk/).
 
 ## Reading a CLO in practice
 
@@ -100,7 +93,9 @@ A balanced conclusion is in order. The CLO is not the CDO of 2008, and saying so
 
 ## Sources and further reading
 
-- [Moody's Ratings, 2026 leveraged finance and CLO outlooks](https://www.moodys.com/web/en/us/insights/credit-risk/outlooks/global-leveraged-finance-and-clos.html): market sizes, issuance and default trends.
+- [Federal Reserve, November 2026 Financial Stability Report, Table 1.1 and footnote 1](https://www.federalreserve.gov/publications/2026-november-financial-stability-report-asset-valuations.htm#xtable1-1-sizeofselectedassetmarkets-314ebfa4)
+- [Federal Reserve, private credit and leveraged loan markets, August 11, 2026, Figures 1–3](https://www.federalreserve.gov/econres/notes/feds-notes/private-credit-and-leveraged-loan-markets-similarities-differences-and-substitution-20260811.html#fig1)
+- [Moody's Ratings, 2026 leveraged finance and CLO outlooks](https://www.moodys.com/web/en/us/insights/credit-risk/outlooks/global-leveraged-finance-and-clos.html): issuance and default trends.
 - [S&P Global Ratings, U.S. leveraged finance quarterly update](https://www.spglobal.com/ratings/en/regulatory/article/us-leveraged-finance-q1-2026-update-encouraging-discipline-in-recent-deals-lingering-default-risk-in-legacy-vintages-s101683653): discipline in recent deals and risk in older vintages.
 - [PineBridge Investments, "2026 Leveraged Finance Outlook"](https://www.pinebridge.com/en/insights/2026-leveraged-finance-outlook): the place of restructurings (LMEs) in default activity.
 - [Congressional Research Service, "Leveraged Loans and Collateralized Loan Obligations"](https://www.congress.gov/crs_external_products/IN/PDF/IN11421/IN11421.2.pdf): mechanics and financial-stability issues.
