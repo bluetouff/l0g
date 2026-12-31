@@ -12,6 +12,7 @@ import EnglishFooter from '../components/EnglishFooter.astro';
 import { authorEntity, organizationEntity, websiteEntity } from '../config/entities.ts';
 import { buildRobotsMetadata, buildSeoMetadata } from '../lib/seo.ts';
 import { serializeInlineScriptData } from '../lib/security.ts';
+import { getSectionSocial } from '../config/section-social.mjs';
 import { getPublicationSocial } from '../config/publication-social.mjs';
 import { defaultEnglishPageSocial, getEnglishPageSocial } from '../config/english-page-social.mjs';
 
@@ -52,14 +53,15 @@ const {
   searchTags = [],
 } = Astro.props;
 
+const sectionSocial = getSectionSocial(Astro.url.pathname);
 const publicationSocial = getPublicationSocial(Astro.url.pathname);
 const pageSocial = getEnglishPageSocial(Astro.url.pathname) ?? defaultEnglishPageSocial;
-const ogImageUrl = new URL(publicationSocial?.image ?? ogImage ?? pageSocial.image, Astro.site).toString();
+const ogImageUrl = new URL(sectionSocial?.image ?? publicationSocial?.image ?? ogImage ?? pageSocial.image, Astro.site).toString();
 const seo = buildSeoMetadata(title, seoDescription || description, { seoTitle });
 const fullTitle = seo.fullTitle;
 const socialTitle = (ogTitle ?? '').trim() || fullTitle;
 const metaDescription = seo.description;
-const socialImageAlt = publicationSocial?.alt ?? ogImageAlt ?? (ogImage ? `${socialTitle}: l0g.fr social card` : pageSocial.alt);
+const socialImageAlt = sectionSocial?.alt ?? publicationSocial?.alt ?? ogImageAlt ?? (ogImage ? `${socialTitle}: l0g.fr social card` : pageSocial.alt);
 const year = buildDate().getFullYear();
 
 const siteJsonLd = {
@@ -117,6 +119,7 @@ const siteJsonLd = {
     <meta property="og:locale" content="en_US" />
     <meta property="og:site_name" content="l0g" />
     <meta property="og:image" content={ogImageUrl} />
+    {sectionSocial && <meta property="og:image:type" content="image/jpeg" />}
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={socialImageAlt} />

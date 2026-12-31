@@ -14,6 +14,7 @@ import ReadingContinue from '../components/ReadingContinue.astro';
 import { buildDiscoveryCatalog } from '../lib/reading-discovery.ts';
 import { selectHomeFeaturedPost, sortPostsByPublicationDate } from '../lib/content-order.mjs';
 import PostHero from '../components/PostHero.astro';
+import HomeAtlases from '../components/HomeAtlases.astro';
 import RiskBand from '../components/RiskBand.astro';
 import SectionSignature from '../components/SectionSignature.astro';
 import { readingTime } from '../lib/reading-time.ts';
@@ -101,6 +102,7 @@ const needCards = [
 
   {isFirst && (
     <Fragment slot="front">
+      <HomeAtlases />
       <section class="home-risk" aria-label="Les signaux de risque">
         <RiskBand />
       </section>
@@ -122,12 +124,6 @@ const needCards = [
         </section>
       )}
 
-      <nav class="front-atlas" aria-label="Explorer les atlas">
-        <a href="/atlas/" class="mono-label">// Explorer les atlas <span aria-hidden="true">→</span></a>
-        <a href="/atlas/financement-ia/">Financement de l’IA</a>
-        <a href="/atlas/credit-prive/">Crédit privé</a>
-        <a href="/atlas/petrole/">Pétrole</a>
-      </nav>
       {feed.length > 0 && (
         <section class="front-stories" aria-label="À lire aussi">
           <h2 class="home-section-label">// À lire aussi</h2>
@@ -333,20 +329,8 @@ const needCards = [
   }
   .need-card:focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
   .home-risk { padding: .8rem 0; border-bottom: 1px solid var(--color-line); }
-  .front-atlas, .front-stories { border-bottom: 1px solid var(--color-line); }
-  .front-atlas {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0 1rem;
-    margin-top: 1.15rem;
-    border-top: 1px solid var(--color-line);
-    font: 520 .94rem/1.35 var(--font-read);
-  }
-  .front-atlas a { display: flex; align-items: center; gap: .6rem; min-height: 48px; }
-  .front-atlas a:first-child, .front-atlas a:hover, .front-stories a:hover { color: var(--color-signal); }
-  .front-stories { padding: 1rem 0; }
+  .front-stories a:hover { color: var(--color-signal); }
+  .front-stories { padding: 1rem 0; border-bottom: 1px solid var(--color-line); }
   .front-stories > div { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.35rem; }
   .front-stories a { display: flex; gap: .9rem; color: var(--color-bright); font: 560 1rem/1.36 var(--font-display); letter-spacing: -.025em; overflow-wrap: anywhere; }
   .front-stories small { display: block; margin-bottom: .35rem; color: var(--color-signal); font: .78rem var(--font-mono); }
@@ -354,7 +338,6 @@ const needCards = [
   @media (max-width: 859px) {
     .front-stories > div { grid-template-columns: 1fr; gap: 1rem; }
     .front-stories img { width: min(26%, 7rem); }
-    .front-atlas { display: grid; grid-template-columns: 1fr 1fr; font-size: .88rem; overflow-wrap: anywhere; }
   }
   @media (min-width: 640px) {
     .need-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }

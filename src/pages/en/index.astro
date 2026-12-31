@@ -7,6 +7,7 @@ import LatestEnglishEpub from '../../components/LatestEnglishEpub.astro';
 import EnglishDossierLinks from '../../components/EnglishDossierLinks.astro';
 import ReadingLibrary from '../../components/ReadingLibrary.astro';
 import ReadingContinue from '../../components/ReadingContinue.astro';
+import HomeAtlases from '../../components/HomeAtlases.astro';
 import RiskBand from '../../components/RiskBand.astro';
 import PostHero from '../../components/PostHero.astro';
 import { selectHomeFeaturedPost } from '../../lib/content-order.mjs';
@@ -54,7 +55,7 @@ const primaryCards = [
 ];
 
 const routes = [
-  { href: '/en/atlas/', label: 'Financing atlases', text: 'See who finances AI infrastructure, private loans and oil shipments.' },
+  { href: '/en/atlas/', label: 'Financial atlases', text: 'Explore AI financing, private credit, oil and public contracts.' },
   { href: '/en/publications/', label: 'Publications', text: 'Download our investigations as free books and read them offline.' },
   ...(analysisCount > 0
     ? [{ href: '/en/analysis/', label: `${analysisCount} articles`, text: 'Browse the full archive, starting with our latest reporting.' }]
@@ -110,6 +111,7 @@ const jsonLd = {
 >
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, '\\u003c')} />
 
+  <HomeAtlases language="en" />
   <RiskBand english />
   <section class="lead-story" aria-label="Top story" data-pagefind-body>
     {featuredInvestigation && (

@@ -15,6 +15,7 @@ import SearchMetadata from '../components/SearchMetadata.astro';
 import { authorEntity, organizationEntity, websiteEntity } from '../config/entities.ts';
 import { buildRobotsMetadata, buildSeoMetadata } from '../lib/seo.ts';
 import { serializeInlineScriptData } from '../lib/security.ts';
+import { getSectionSocial } from '../config/section-social.mjs';
 import { getPublicationSocial } from '../config/publication-social.mjs';
 import { defaultEnglishPageSocial, getEnglishPageSocial } from '../config/english-page-social.mjs';
 import pagefindInitUrl from '../scripts/pagefind-init.js?url';
@@ -62,14 +63,15 @@ const {
 
 // Astro emits the error document as a file, even with trailing slashes enabled.
 const canonical = new URL(Astro.url.pathname === '/404/' ? '/404.html' : Astro.url.pathname, Astro.site).toString();
+const sectionSocial = getSectionSocial(Astro.url.pathname);
 const publicationSocial = getPublicationSocial(Astro.url.pathname);
 const pageSocial = getEnglishPageSocial(Astro.url.pathname) ?? defaultEnglishPageSocial;
-const ogImageUrl = new URL(publicationSocial?.image ?? ogImage ?? (lang === 'en' ? pageSocial.image : '/og-default.png'), Astro.site).toString();
+const ogImageUrl = new URL(sectionSocial?.image ?? publicationSocial?.image ?? ogImage ?? (lang === 'en' ? pageSocial.image : '/og-default.png'), Astro.site).toString();
 const seo = buildSeoMetadata(title, seoDescription || description, { seoTitle });
 const fullTitle = seo.fullTitle;
 const socialTitle = (ogTitle ?? '').trim() || fullTitle;
 const metaDescription = seo.description;
-const socialImageAlt = publicationSocial?.alt ?? ogImageAlt ?? (lang === 'en'
+const socialImageAlt = sectionSocial?.alt ?? publicationSocial?.alt ?? ogImageAlt ?? (lang === 'en'
   ? (ogImage ? `${socialTitle}: l0g.fr social card` : pageSocial.alt)
   : `${socialTitle} - carte sociale l0g.fr`);
 const year = buildDate().getFullYear();
@@ -130,6 +132,7 @@ const siteJsonLd = {
     <meta property="og:locale" content={ogLocale} />
     <meta property="og:site_name" content={organizationEntity.name} />
     <meta property="og:image" content={ogImageUrl} />
+    {sectionSocial && <meta property="og:image:type" content="image/jpeg" />}
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={socialImageAlt} />

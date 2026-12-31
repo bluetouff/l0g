@@ -3,6 +3,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { legacySurfaceRedirects } from '../src/config/legacy-surface-redirects.mjs';
+import { getSectionSocial } from '../src/config/section-social.mjs';
 import { getPublicationSocial } from '../src/config/publication-social.mjs';
 import { scanHtmlElements } from '../src/lib/html-utils.ts';
 import { articleHeroImageStart } from './article-hero-image.mjs';
@@ -171,12 +172,14 @@ for (const file of htmlFiles) {
     assert(image.attributes.get('decoding') === 'async', `${name}: image sans decoding=async`);
   }
   if (cover) assert(priorityCovers === 1, `${name}: exactement une couverture prioritaire attendue`);
-  const publicationSocial = getPublicationSocial(`/${name.replace(/index\.html$/, '')}`);
-  if (publicationSocial) {
-    const socialPath = new URL(publicationSocial.image, 'https://l0g.fr').toString();
+  const route = `/${name.replace(/index\.html$/, '')}`;
+  const section = getSectionSocial(route);
+  const card = section ?? getPublicationSocial(route);
+  if (card) {
+    const socialPath = new URL(card.image, 'https://l0g.fr').toString();
     const expectedMetadata = new Map([
       ['og:image', socialPath], ['twitter:image', socialPath],
-      ['og:image:alt', publicationSocial.alt], ['twitter:image:alt', publicationSocial.alt],
+      ['og:image:alt', card.alt], ['twitter:image:alt', card.alt],
       ['og:image:width', '1200'], ['og:image:height', '630'],
     ]);
     for (const [field, content] of expectedMetadata) {
@@ -184,7 +187,7 @@ for (const file of htmlFiles) {
         && (element.attributes.get('property') ?? element.attributes.get('name')) === field
         && element.attributes.get('content') === content), `${name}: ${field} incohérent avec la carte sociale dédiée`);
     }
-    assert((await readFile(join(root, publicationSocial.image))).length < 250_000, `${name}: carte sociale hors budget`);
+    assert((await readFile(join(root, card.image))).length < (section ? 320_000 : 250_000), `${name}: carte sociale hors budget`);
   }
   const title = decodeHtml(html.match(/<title>([^<]+)<\/title>/)?.[1]?.trim());
   const description = decodeHtml(elements.find((element) =>
@@ -362,8 +365,10 @@ assert(
 );
 assert(!homeText.includes('source en attente'), 'la home contient encore un placeholder de risque');
 const featuredPosition = homeText.indexOf('id="featured-title"');
+const atlasPosition = homeText.indexOf('id="home-atlases-title"');
 const riskPosition = homeText.indexOf('class="home-risk"');
 const needsPosition = homeText.indexOf('id="home-needs-title"');
+assert(atlasPosition > 0 && atlasPosition < riskPosition, 'home: les Atlas doivent précéder les indicateurs');
 assert(riskPosition > 0 && riskPosition < featuredPosition, 'home: signaux absents ou placés après l’analyse vedette');
 const feedPosition = homeText.indexOf('id="dernieres-analyses"');
 assert(featuredPosition < needsPosition && needsPosition < feedPosition, 'home: ordre signaux, analyse, dossiers, journal incorrect');

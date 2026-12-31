@@ -78,3 +78,9 @@ test('home CSS preserves shared rules and only omits absent English header and h
   assert.equal(homeCriticalCss(css, '<header class="english-header"><span class="hero-mark"></span></header>'), css);
   assert.equal(homeCriticalCss(css), css);
 });
+
+test('home retains static, interactive and compound utilities when trimming the global layer', () => {
+  const css = '@layer utilities{.end-2026{right:1px}.p-4{padding:1rem}.hidden{display:none}.flex{display:flex}.a,.b{color:red}.md\\:grid{display:grid}.peer:hover{color:blue}}.p-8{padding:2rem}';
+  assert.equal(homeCriticalCss(css, '<main class="p-4 other"></main>'), css.replace('.end-2026{right:1px}', ''));
+  assert.equal(homeCriticalCss(css), css);
+});

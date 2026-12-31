@@ -1,0 +1,121 @@
+---
+import { atlasGallery } from '../lib/atlas-gallery';
+
+interface Props { language?: 'fr' | 'en' }
+const { language = 'fr' } = Astro.props;
+const en = language === 'en';
+---
+
+<nav class="home-atlases" aria-labelledby="home-atlases-title">
+  <div class="heading">
+    <h2 id="home-atlases-title">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5 9 2l6 3 7-3v17l-7 3-6-3-7 3ZM9 2v17M15 5v17"/></svg>
+      {en ? 'Financial atlases' : 'Les Atlas'}
+    </h2>
+    <a href={en ? '/en/atlas/' : '/atlas/'}>
+      {en ? 'All atlases' : 'Tous les Atlas'}
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+    </a>
+  </div>
+  <div class="subjects">
+    {atlasGallery(language).map(({ theme, href, title, total }) => (
+      <a class:list={['subject', theme]} href={href}>
+        <span class="drawing" aria-hidden="true">
+          <svg viewBox="0 0 440 310" stroke-linejoin="round" stroke-linecap="round">
+            <use href={`/atlas/covers-v1.svg#${theme}`} />
+          </svg>
+        </span>
+        <span class="label">{title}<span class="count">{total}</span></span>
+        <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg>
+      </a>
+    ))}
+  </div>
+</nav>
+
+<style>
+  .home-atlases {
+    margin: 13px auto 16px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--color-line);
+    color: var(--color-bright);
+    font-family: var(--font-read);
+  }
+  .heading, h2, .heading a { display: flex; align-items: center; gap: 10px; }
+  .heading { gap: 18px; margin-bottom: 9px; }
+  .heading::before { content: ''; height: 1px; background: var(--color-line); flex: 1; }
+  h2 { order: -1; margin: 0; font: 595 1.375rem/1.2 var(--font-read); letter-spacing: -.043em; }
+  .heading a { color: var(--color-signal); font: 550 .875rem/1.4 var(--font-read); min-height: 32px; }
+  .heading a:hover { text-decoration: underline; text-underline-offset: .25em; }
+  a { text-decoration: none; }
+  a:focus-visible { outline: 2px solid var(--key, var(--color-signal)); outline-offset: 3px; }
+  .heading svg, .arrow {
+    width: 20px; height: 20px; fill: none; stroke: currentColor;
+    stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.55;
+    color: var(--key, var(--color-signal)); flex: none;
+  }
+  h2 svg { width: 23px; height: 23px; }
+  .subjects { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .ia { --key: var(--color-signal); }
+  .credit { --key: var(--color-amber); }
+  .petrole { --key: var(--color-accent); }
+  .public { --key: var(--color-topic-blue); }
+  .subject {
+    display: grid; grid-template-columns: 34% minmax(0, 1fr) 18px; align-items: center;
+    gap: 8px; padding: 7px 12px 7px 2px;
+    position: relative; overflow: hidden;
+    border: 1px solid var(--color-line-strong); border-radius: 13px;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--key) 4%, var(--color-surface)), var(--color-surface) 74%);
+    color: var(--color-bright);
+  }
+  .subject:is(:hover, :focus-visible) { border-color: var(--key); color: var(--key); }
+  .arrow { width: 17px; height: 17px; }
+  .label { font: 595 clamp(1rem, 1.3vw, 1.125rem)/1.18 var(--font-read); letter-spacing: -.04em; text-wrap: balance; overflow-wrap: anywhere; }
+  .count { display: block; margin-top: 6px; color: var(--key); font: 470 .8125rem/1.33 var(--font-mono); letter-spacing: -.01em; }
+  .drawing {
+    color: var(--key); position: relative; isolation: isolate;
+    align-self: stretch; min-height: 78px; margin-inline: -4px;
+  }
+  .drawing::before, .drawing::after { content: ''; position: absolute; inset: -8% -10%; z-index: -1; }
+  .drawing::before { background: radial-gradient(ellipse, color-mix(in srgb, currentColor 14%, transparent), transparent 66%); }
+  .drawing::after {
+    --grid: color-mix(in srgb, currentColor 14%, transparent);
+    background:
+      repeating-linear-gradient(26deg, transparent 0 11px, var(--grid) 11.4px 12px, transparent 12.4px 13px),
+      repeating-linear-gradient(-26deg, transparent 0 11px, var(--grid) 11.4px 12px, transparent 12.4px 13px);
+    mask-image: radial-gradient(ellipse, #000 22%, transparent 73%);
+  }
+  .drawing svg {
+    width: 100%; height: 100%; position: absolute; inset: 0;
+    filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--key) 11%, transparent));
+  }
+  :global([data-theme="light"]) .drawing svg { filter: saturate(1.05) contrast(1.1) brightness(.93); }
+  @media (prefers-reduced-motion: no-preference) {
+    .drawing svg { transition: transform .23s ease; }
+    .subject:hover .drawing svg { transform: translateY(-2px) scale(1.05); }
+  }
+  @media (max-width: 1050px) {
+    .subjects { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .subject { grid-template-columns: 28% minmax(0, 1fr) 18px; }
+  }
+  @media (max-width: 650px) {
+    .home-atlases { margin: 12px auto 0; padding-bottom: 16px; }
+    .heading { gap: 12px; }
+    .heading a { gap: 5px; }
+    h2 { font-size: 1.25rem; }
+    h2 svg { width: 21px; height: 21px; }
+    .subject {
+      padding: 6px 6px 9px; gap: 4px; justify-items: center;
+      grid-template-columns: minmax(0, 1fr); grid-template-rows: 73px 1fr;
+      text-align: center;
+    }
+    .arrow { position: absolute; top: 9px; right: 9px; }
+    .drawing { width: 74%; min-height: 0; }
+    .count { display: none; }
+  }
+  @media (max-width: 380px) {
+    .heading, h2 { gap: 5px; }
+    h2 { font-size: 1.0625rem; }
+    .heading a { font-size: .8125rem; }
+    .label { font-size: .9375rem; }
+  }
+</style>

@@ -7,6 +7,20 @@ const stylesheetPattern = /<link rel="stylesheet" href="(\/_astro\/[^"?#]+\.css)
 // styles on every other route, without transferring them in the home document.
 export function homeCriticalCss(css, html) {
   const root = postcss.parse(css);
+  // Tailwind sees the whole corpus, including dates like end-2026. Only trim
+  // standalone utilities on the static front page. Preserve state classes,
+  // responsive/escaped selectors, mixed rules and all component styles.
+  if (html) {
+    const classes = new Set(Array.from(html.matchAll(/\bclass=["']([^"']*)["']/g), m => m[1].split(/\s+/)).flat());
+    const states = new Set(['hidden', 'visible', 'invisible', 'collapse', 'block', 'grid', 'flex', 'fixed', 'absolute', 'relative', 'static', 'inline', 'inline-block']);
+    root.walkAtRules('layer', layer => {
+      if (layer.params !== 'utilities') return;
+      layer.walkRules(rule => {
+        const utility = rule.selector.match(/^\.([a-z][a-z0-9-]*)$/)?.[1];
+        if (utility && !states.has(utility) && !classes.has(utility)) rule.remove();
+      });
+    });
+  }
   root.walkRules(rule => {
     // These elements are rendered statically. Keep mixed selectors and any variant in use.
     if (html && rule.selectors?.every(selector => {

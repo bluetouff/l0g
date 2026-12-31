@@ -65,7 +65,7 @@
     "test:reading-resume": "node --experimental-strip-types --test scripts/reading-resume.test.mjs",
     "test:theme": "node --test scripts/theme-contrast.test.mjs",
     "test:helium-logistics": "node --test scripts/helium-logistics.test.mjs",
-    "test:og": "node --test scripts/og-kit.test.mjs scripts/og-render-cache.test.mjs scripts/og-english-content.test.mjs scripts/english-page-social.test.mjs scripts/audit-english-social.test.mjs && node --test scripts/publication-social.test.mjs && node --experimental-strip-types --test scripts/weekly-social.test.mjs && node --test scripts/article-social.test.mjs && node --test scripts/guide-social.test.mjs && node --test scripts/fieldwork-social.test.mjs",
+    "test:og": "node --test scripts/og-kit.test.mjs scripts/og-render-cache.test.mjs scripts/og-english-content.test.mjs scripts/english-page-social.test.mjs scripts/section-social.test.mjs scripts/audit-english-social.test.mjs && node --test scripts/publication-social.test.mjs && node --experimental-strip-types --test scripts/weekly-social.test.mjs && node --test scripts/article-social.test.mjs && node --test scripts/guide-social.test.mjs && node --test scripts/fieldwork-social.test.mjs",
     "test:news-sitemap": "node --experimental-strip-types --test scripts/news-sitemap.test.mjs",
     "test:english-reading-paths": "node --experimental-strip-types --test scripts/english-reading-paths.test.mjs scripts/english-coverage.test.mjs scripts/ai-financing-dossier.test.mjs",
     "test:inline-svg": "node scripts/run-svg-tests.mjs",

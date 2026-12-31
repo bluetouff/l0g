@@ -1,25 +1,14 @@
 ---
-import { atlases, atlasShortcuts, englishAtlases } from '../config/atlases';
-import ai from '../data/engagement-atlas.json';
-import credit from '../data/private-credit-atlas.json';
-import oil from '../data/oil-financing-atlas.json';
+import { atlasGallery } from '../lib/atlas-gallery';
 import { atlasCovers } from '../lib/atlas-cover-art';
-import { assertAtlasDataset, atlasAt } from '../lib/engagement-atlas';
 import { keepFrenchPunctuation } from '../lib/typography';
 import '../styles/atlas-collection.css';
 
 interface Props { language?: 'fr' | 'en' }
 const { language = 'fr' } = Astro.props;
 const en = language === 'en';
-const entries = en ? englishAtlases : atlases;
+const entries = atlasGallery(language);
 const t = (fr: string, english: string) => en ? english : keepFrenchPunctuation(fr);
-
-// Both editions use the same reviewed observations at the latest milestone, just like the register.
-function relationCount(dataset: unknown) {
-  assertAtlasDataset(dataset);
-  return atlasAt(dataset, dataset.milestones.at(-1)!.date).relations.length;
-}
-const totals = { ia: relationCount(ai), credit: relationCount(credit), petrole: relationCount(oil) };
 ---
 
 <div class="atlas-collection">
@@ -34,12 +23,7 @@ const totals = { ia: relationCount(ai), credit: relationCount(credit), petrole: 
   </header>
   <div class="atlas-gallery">
     {entries.map((atlas, index) => {
-      const { theme, id, href } = atlas;
-      const links = atlasShortcuts[theme];
-      const title = theme === 'petrole' && !en ? 'Pétrole' : atlas.label;
-      const total = theme === 'public'
-        ? `${links.length} ${t('dossiers', 'cases')}`
-        : `${totals[theme]} ${t('relations', 'relationships')}`;
+      const { theme, id, href, links, title, total } = atlas;
       return (
         <article class:list={['atlas-card', `atlas-card--${theme}`]} aria-labelledby={`title-${id}`}>
           <a class="atlas-cover" href={href} aria-labelledby={`open-${id} title-${id}`} aria-describedby={`question-${id}`}>
