@@ -32,7 +32,7 @@ import { MCP_PROTOCOL_VERSION, MCP_VERSION } from '../src/config/agent-contract.
 import { SignalFreshnessSchema } from './schemas/signal-freshness.mjs';
 import { buildSignalFreshness, SIGNAL_FRESHNESS_KEYS } from '../src/config/signal-freshness-contract.mjs';
 import { createMcpUsageStore, classifyMcpFailure } from './usage-telemetry.mjs';
-import { readBlackBox, readFrames } from './black-box-reader.mjs';
+import { readBlackBox, readFrames, readSearchIndex, readSignalHistory } from './surface-reader.mjs';
 import { createReleaseCache } from './release-cache.mjs';
 import { contentIndex, contentRoute, contentTypes, localPath } from './content-index.mjs';
 import { evidenceGraphIndex } from './evidence-graph-index.mjs';
@@ -195,7 +195,7 @@ const loadCorpus = createReleaseCache(resolveDataDir, async (dataDir) => {
   const agent = await readJson(dataDir, 'agents.json');
   const openapi = await readJson(dataDir, 'openapi.json');
   const catalog = await readJson(dataDir, 'api/v1/catalog.json');
-  const searchIndex = await readJson(dataDir, 'api/v1/search-index.json');
+  const searchIndex = await readSearchIndex(dataDir);
   try {
     searchIndex.navigation = await readJson(dataDir, 'api/v1/content-links.json');
   } catch (error) {
@@ -221,7 +221,7 @@ const loadCorpus = createReleaseCache(resolveDataDir, async (dataDir) => {
   } catch { /* dette US optionnelle */ }
   let signalHistory = null;
   try {
-    signalHistory = await readJson(dataDir, 'api/v1/signals/history.json');
+    signalHistory = await readSignalHistory(dataDir);
   } catch { /* historique signaux optionnel */ }
   let riskEvents = null;
   try {

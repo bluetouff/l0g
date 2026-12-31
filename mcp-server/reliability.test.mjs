@@ -8,7 +8,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { Readable } from 'node:stream';
 import { buildServer, readMcpBody, withLiveRisk } from './server.mjs';
-import { readBlackBox, readFrames } from './black-box-reader.mjs';
+import { readBlackBox, readFrames, readSearchIndex, readSignalHistory } from './surface-reader.mjs';
 import { classifyMcpFailure } from './usage-telemetry.mjs';
 
 test('body limits count bytes across chunks, preserve UTF-8 and leave room for an HTTP error', async () => {
@@ -675,5 +675,28 @@ test('indexed archive accepts an empty history and rejects truncated, oversized 
   ]) {
     await writeFile(path, raw);
     await assert.rejects(readBlackBox(root));
+  }
+});
+
+test('chunked search and signal surfaces preserve multilingual rows, metadata, ordering and strict counts', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'l0g-mcp-surfaces-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'api/v1/signals'), { recursive: true });
+  for (const [file, field, key, read] of [
+    ['search-index', 'documents', 'counts', readSearchIndex],
+    ['signals/history', 'observations', 'coverage', readSignalHistory],
+  ]) {
+    const path = join(root, 'api/v1', file + '.json');
+    const rows = Array.from({ length: 60 }, (_, i) => ({
+      slug: 'article-' + i, text: 'Méthode 日本語\n    }'.repeat(750), nested: [{ number: i, status: null }],
+    }));
+    const surface = { [key]: { [field]: rows.length }, [field]: rows, notes: ['méta', 'test'] };
+    await writeFile(path, JSON.stringify(surface, null, 2));
+    assert.deepEqual(await read(root), surface);
+    surface[key][field]++;
+    await writeFile(path, JSON.stringify(surface, null, 2));
+    await assert.rejects(read(root), /Inconsistent/);
+    await writeFile(path, JSON.stringify({ [field]: [] }, null, 2));
+    assert.deepEqual((await read(root))[field], []);
   }
 });
