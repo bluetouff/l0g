@@ -32,6 +32,7 @@ import { MCP_PROTOCOL_VERSION, MCP_VERSION } from '../src/config/agent-contract.
 import { SignalFreshnessSchema } from './schemas/signal-freshness.mjs';
 import { buildSignalFreshness, SIGNAL_FRESHNESS_KEYS } from '../src/config/signal-freshness-contract.mjs';
 import { createMcpUsageStore, classifyMcpFailure } from './usage-telemetry.mjs';
+import { readBlackBox, readFrames } from './black-box-reader.mjs';
 import { createReleaseCache } from './release-cache.mjs';
 import { contentIndex, contentRoute, contentTypes, localPath } from './content-index.mjs';
 import { evidenceGraphIndex } from './evidence-graph-index.mjs';
@@ -186,10 +187,10 @@ async function readText(baseDir, rel) {
   return readFile(join(baseDir, rel), 'utf-8');
 }
 const loadCorpus = createReleaseCache(resolveDataDir, async (dataDir) => {
-  // Parse the largest archive before the other data structures are resident.
+  // Keep only the frame directory in the release cache.
   let blackBox = null;
   try {
-    blackBox = await readJson(dataDir, 'api/v1/black-box.json');
+    blackBox = await readBlackBox(dataDir);
   } catch { /* black box optionnelle */ }
   const agent = await readJson(dataDir, 'agents.json');
   const openapi = await readJson(dataDir, 'openapi.json');
@@ -1820,7 +1821,7 @@ export function buildServer(data, options = {}) {
   }
 
   function registerStaticResource(name, uri, config, payload) {
-    server.registerResource(name, uri, config, async () => resourceJson(uri, typeof payload === 'function' ? payload() : payload));
+    server.registerResource(name, uri, config, async () => resourceJson(uri, typeof payload === 'function' ? await payload() : payload));
   }
 
   registerStaticResource('agent-manifest', 'l0g://agent-manifest', {
@@ -1866,11 +1867,15 @@ export function buildServer(data, options = {}) {
     title: 'Black Box Recorder',
     description: 'Les 30 dernières frames de risque. Pour une date précise utiliser get_black_box, pour la série complète suivre fullUrl.',
     mimeType: 'application/json',
-  }, () => archiveWindow(blackBox, 'frames', 30, 'black-box') || {
-    schema: `${SITE}/openapi.json#/components/schemas/BlackBoxSurface`,
-    coverage: { frames: 0 },
-    frames: [],
-    policy: { noPostHoc: 'Une frame absente reste absente.' },
+  }, async () => {
+    const page = archiveWindow(blackBox, 'frames', 30, 'black-box');
+    if (!page) return {
+      schema: `${SITE}/openapi.json#/components/schemas/BlackBoxSurface`,
+      coverage: { frames: 0 },
+      frames: [],
+      policy: { noPostHoc: 'Une frame absente reste absente.' },
+    };
+    return { ...page, frames: await readFrames(page.frames) };
   });
   registerStaticResource('signals-current', 'l0g://signals/current', {
     title: 'Current signals',
@@ -2307,19 +2312,19 @@ export function buildServer(data, options = {}) {
           replay: blackBox.replay,
           requestedDate,
           replayable: Boolean(frame),
-          frame,
+          frame: frame ? (await readFrames([frame]))[0] : null,
           policy: blackBox.policy,
         });
       }
-      const latestFrame = sortedFrames.at(-1) || null;
+      const recent = await readFrames(sortedFrames.slice(-limitFrames));
       return reply({
         version: blackBox.version,
         generated: blackBox.generated,
         coverage: blackBox.coverage,
         replay: blackBox.replay,
         requestedDate: null,
-        latestFrame,
-        frames: sortedFrames.slice(-limitFrames),
+        latestFrame: recent.at(-1) || null,
+        frames: recent,
         policy: blackBox.policy,
       });
     }

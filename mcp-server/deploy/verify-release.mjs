@@ -53,6 +53,7 @@ const requiredFiles = [
   'mcp-server/release-cache.mjs',
   'mcp-server/evidence-graph-index.mjs',
   'mcp-server/content-index.mjs',
+  'mcp-server/black-box-reader.mjs',
   'mcp-server/package.json',
   'mcp-server/package-lock.json',
   'mcp-server/deploy/l0g-mcp.service',

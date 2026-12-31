@@ -72,6 +72,12 @@ agent / client MCP
   Un agrégat absent, futur ou vieux de 30 minutes rend la vue courante
   indisponible. Les tests hors production sans répertoire de données dynamiques
   conservent le corpus statique.
+- Pour chaque version du corpus, le serveur parcourt `black-box.json` par blocs.
+  Il conserve les dates, les identifiants, les empreintes et les positions des
+  relevés. La lecture d’une date ou des 30 derniers relevés vérifie à nouveau
+  leurs octets avant de les renvoyer. Le découpage utilise le format JSON
+  indenté à deux espaces de `jsonResponse`. Une modification de ce format
+  exige de valider aussi le lecteur sur l’archive complète.
 - Mode **stateless + réponse JSON** : pas de session à stocker, un serveur et un
   transport neufs par requête.
 - Un agrégat MCP séparé compte par jour et endpoint les initialisations,

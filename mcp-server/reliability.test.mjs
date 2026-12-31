@@ -8,6 +8,7 @@ import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { Readable } from 'node:stream';
 import { buildServer, readMcpBody, withLiveRisk } from './server.mjs';
+import { readBlackBox, readFrames } from './black-box-reader.mjs';
 import { classifyMcpFailure } from './usage-telemetry.mjs';
 
 test('body limits count bytes across chunks, preserve UTF-8 and leave room for an HTTP error', async () => {
@@ -621,5 +622,58 @@ test('a recent aggregate cannot override a source deadline or missing observatio
     const { client } = await withClient(t, 'compact', await read());
     const result = await client.callTool({ name: 'get_risk_state', arguments: {} });
     assertWithheld(result.structuredContent.indices.energie);
+  }
+});
+
+test('indexed archive preserves exact prior-day replay, duplicate dates and bounded reads across UTF-8 chunks', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'l0g-mcp-frames-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'api/v1'), { recursive: true });
+  const path = join(root, 'api/v1/black-box.json');
+  const frames = Array.from({ length: 34 }, (_, i) => ({
+    date: i < 2 ? '2026-07-01' : '2026-07-03',
+    frameId: 'id-' + i, frameHash: 'hash-' + i,
+    signals: [{ text: 'été 🛶\n    },\n    {'.repeat(1500), index: i }],
+  }));
+  const payload = { version: '2', coverage: { frames: frames.length }, frames, policy: { text: 'vérité' } };
+  const publish = body => writeFile(path, JSON.stringify(body, null, 2) + '\n');
+  await publish(payload);
+  const index = await readBlackBox(root);
+  assert.deepEqual(index.frames[1], { date: frames[1].date, frameId: 'id-1', frameHash: 'hash-1' });
+  assert.deepEqual(index.policy, payload.policy);
+  assert.deepEqual(await readFrames(index.frames.slice(-30)), frames.slice(-30));
+  await assert.rejects(readFrames(index.frames), /limit/);
+  const { client } = await withClient(t, 'full', { blackBox: index });
+  const replay = async args => (await client.callTool({ name: 'get_black_box', arguments: args })).structuredContent;
+  assert.equal((await replay({ date: '2026-06-30' })).frame, null);
+  assert.deepEqual((await replay({ date: '2026-07-02' })).frame, frames[1]);
+  assert.deepEqual((await replay({ limitFrames: 2 })).frames, frames.slice(-2));
+  const resource = await client.readResource({ uri: 'l0g://black-box' });
+  assert.deepEqual(JSON.parse(resource.contents[0].text).frames, frames.slice(-30));
+  frames[0].signals[0].index = 7;
+  await publish(payload);
+  await assert.rejects(readFrames(index.frames.slice(0, 1)), /unavailable/);
+  await rename(path, path + '.old');
+  await symlink(path + '.old', path);
+  await assert.rejects(readBlackBox(root));
+  await assert.rejects(readFrames(index.frames.slice(-1)), /unavailable/);
+});
+
+test('indexed archive accepts an empty history and rejects truncated, oversized or inconsistent records', async t => {
+  const root = await mkdtemp(join(tmpdir(), 'l0g-mcp-invalid-'));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  await mkdir(join(root, 'api/v1'), { recursive: true });
+  const path = join(root, 'api/v1/black-box.json');
+  await writeFile(path, '{"frames":[]}');
+  assert.deepEqual(await readBlackBox(root), { frames: [] });
+  const frame = { date: '2026-12-31', frameId: 'id', frameHash: 'hash' };
+  const valid = JSON.stringify({ frames: [frame] }, null, 2);
+  for (const raw of [
+    valid.slice(0, -6), valid.replace('2026-12-31', 'bad'),
+    valid.replace('"hash"', '"' + 'x'.repeat(1024 * 1024) + '"'),
+    JSON.stringify({ coverage: { frames: 2 }, frames: [frame] }, null, 2),
+  ]) {
+    await writeFile(path, raw);
+    await assert.rejects(readBlackBox(root));
   }
 });
