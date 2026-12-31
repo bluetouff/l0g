@@ -26,32 +26,20 @@ A dealer seeking to offset portfolio delta adjusts a stock or futures hedge when
 
 Under that model, a long-gamma portfolio requires hedge trades against the underlying move: selling after a rise and buying after a fall. A short-gamma portfolio requires trades in the same direction as the move. [Cboe’s September 2023 analysis](https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/) explains both the sign and the magnitude of net gamma. Cboe operates the exchange and has a commercial interest in these products; its empirical findings should retain their dataset and period.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<p><strong>Long gamma and short gamma: opposite hedge directions</strong></p>
-<p>Schematic examples with other inputs held constant. The lines are not market observations.</p>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:1rem">
-<svg viewBox="0 0 340 240" role="img" aria-label="Long gamma: buy after a fall and sell after a rise" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect x="1" y="1" width="338" height="238" rx="6" fill="var(--color-surface)" stroke="var(--color-signal)" stroke-width="1.5"></rect>
-  <text x="16" y="28" fill="var(--color-signal)" font-size="16" font-weight="700">Dealers LONG gamma</text>
-  <text x="16" y="49" fill="var(--color-muted)" font-size="13">Potential stabilising flow</text>
-  <polyline points="20,100 60,88 100,110 140,92 180,106 220,94 260,104 300,98" fill="none" stroke="var(--color-signal)" stroke-width="2.5"></polyline>
-  <text x="16" y="160" fill="var(--color-paper)" font-size="14">Market falls: BUY</text>
-  <text x="16" y="182" fill="var(--color-paper)" font-size="14">Market rises: SELL</text>
-  <text x="16" y="210" fill="var(--color-signal)" font-size="13">Hedge trades against</text>
-  <text x="16" y="228" fill="var(--color-signal)" font-size="13">the price change.</text>
-</svg>
-<svg viewBox="0 0 340 240" role="img" aria-label="Short gamma: sell after a fall and buy after a rise" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect x="1" y="1" width="338" height="238" rx="6" fill="var(--color-surface)" stroke="var(--color-accent)" stroke-width="1.5"></rect>
-  <text x="16" y="28" fill="var(--color-accent)" font-size="16" font-weight="700">Dealers SHORT gamma</text>
-  <text x="16" y="49" fill="var(--color-muted)" font-size="13">Potential reinforcing flow</text>
-  <polyline points="20,75 60,83 100,75 140,88 180,99 220,109 260,121 300,130" fill="none" stroke="var(--color-accent)" stroke-width="2.5"></polyline>
-  <text x="16" y="160" fill="var(--color-paper)" font-size="14">Market falls: SELL</text>
-  <text x="16" y="182" fill="var(--color-paper)" font-size="14">Market rises: BUY</text>
-  <text x="16" y="210" fill="var(--color-accent)" font-size="13">Hedge follows</text>
-  <text x="16" y="228" fill="var(--color-accent)" font-size="13">the price change.</text>
-</svg>
-</div>
-<figcaption>Conceptual delta-hedging directions. Long gamma implies selling after a rise and buying after a fall; short gamma reverses those hedge trades. The resulting market move is not predetermined. Source: <a href="https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/">Cboe’s explanation of net gamma</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Hedge direction under long and short gamma</div>
+  <div class="gf-unit">Schematic positions, with other inputs held constant</div>
+  <table class="gf-series-table">
+    <thead><tr><th scope="col">Underlying</th><th scope="col">Long gamma</th><th scope="col">Short gamma</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Price falls</th><td>Buy</td><td>Sell</td></tr>
+      <tr><th scope="row">Price rises</th><td>Sell</td><td>Buy</td></tr>
+    </tbody>
+  </table>
+  <div class="gf-notes">
+    <p>A long-gamma hedge trades against the price change. A short-gamma hedge trades in the direction of the move.</p>
+  </div>
+  <figcaption>Conceptual delta-hedging directions. Long gamma implies selling after a rise and buying after a fall; short gamma reverses those hedge trades. The resulting market move is not predetermined. Source: <a href="https://www.cboe.com/insights/posts/volatility-insights-evaluating-the-market-impact-of-spx-0-dte-options/">Cboe’s explanation of net gamma</a>.</figcaption>
 </figure>
 
 ## Gross 0DTE volume leaves net risk unknown
@@ -60,44 +48,36 @@ A zero-days-to-expiry option expires during the trading day. A high share of suc
 
 [Cboe’s later positioning analysis](https://www.cboe.com/insights/posts/0-dt-es-decoded-positioning-trends-and-market-impact) reports balanced customer activity and limited estimated net hedging in its sample. That finding does not establish the impact on every day or on another underlying. It also does not support a claim that dealer hedging generally represents a fixed large share of index trading. This guide therefore uses no unsourced market-wide percentage.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="Gross activity and the dealer’s net book. Offsetting trades · schematic exposure, no market data. Opposing flows can offset. Volume alone leaves the sign and size of the dealer’s hedge unknown." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Gross activity and the dealer’s net book</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Offsetting trades · schematic exposure, no market data</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="12" y="77" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Customer buys</text>
-<text x="348" y="77" text-anchor="end" font-size="11" font-weight="400" fill="currentColor">Customer sells</text>
-<path d="M18 94H168m-6 -5l6 5 -6 5" stroke="var(--color-signal)" stroke-width="1.8" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M342 94H192m6 -5l-6 5 6 5" stroke="var(--color-accent)" stroke-width="1.8" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M180 82V126m-4 -5l4 5 4 -5" stroke="currentColor" stroke-width="1.2" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="180" y="146" text-anchor="middle" font-size="11" font-weight="500" fill="currentColor">Residual exposure drives the hedge</text>
-</svg>
-<figcaption>Opposing flows can offset. Volume alone leaves the sign and size of the dealer’s hedge unknown. Source · Cboe positioning studies linked above.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Gross activity and the dealer’s net book</div>
+  <div class="gf-unit">Offsetting trades · schematic exposure, no market data</div>
+  <dl class="gf-grid">
+    <div><dt>Customer buys</dt><dd>Customer sells</dd></div>
+  </dl>
+  <svg class="gf-plot" viewBox="0 0 360 62" role="img" aria-label="Gross activity and the dealer’s net book" style="width:100%;height:auto">
+    <path d="M14 12H168m-7 -5l7 5 -7 5" fill="none" stroke="var(--color-signal)" stroke-width="2"/>
+    <path d="M346 12H192m7 -5l-7 5 7 5" fill="none" stroke="var(--color-accent)" stroke-width="2"/>
+    <path d="M180 20V52m-5 -6l5 6 5 -6" fill="none" stroke="var(--color-line-strong)" stroke-width="2"/>
+  </svg>
+  <div class="gf-notes">
+    <p>Residual exposure drives the hedge</p>
+  </div>
+  <figcaption>Opposing flows can offset. Volume alone leaves the sign and size of the dealer’s hedge unknown. Source · Cboe positioning studies linked above.</figcaption>
 </figure>
 
 ## Volatility and time also change delta
 
 Vanna describes how delta changes with implied volatility; charm describes its change with time. The hedge direction depends on the portfolio and option characteristics. Falling implied volatility cannot, by itself, establish that dealers must buy the market. The [OIC discussion of second-order Greeks](https://www.optionseducation.org/news/may-office-hours-faqs) provides the definitions.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="Three ways an option’s delta can change. Local sensitivities · other inputs held constant. A delta hedge may need adjusting even when the underlying price stays flat. The sign depends on the position." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Three ways an option’s delta can change</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Local sensitivities · other inputs held constant</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="12" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Underlying price</text>
-<path d="M149 76H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="149" cy="76" r="2" fill="var(--color-signal)"/>
-<text x="208" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Gamma</text>
-<text x="12" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Implied volatility</text>
-<path d="M149 114H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="149" cy="114" r="2" fill="var(--color-signal)"/>
-<text x="208" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Vanna</text>
-<text x="12" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Time passing</text>
-<path d="M149 152H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="149" cy="152" r="2" fill="var(--color-signal)"/>
-<text x="208" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Charm</text>
-</svg>
-<figcaption>A delta hedge may need adjusting even when the underlying price stays flat. The sign depends on the position. Source · Options Industry Council, second-order Greeks.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Three ways an option’s delta can change</div>
+  <div class="gf-unit">Local sensitivities · other inputs held constant</div>
+  <dl class="gf-roster">
+    <div><dt>Underlying price</dt><dd>Gamma</dd></div>
+    <div><dt>Implied volatility</dt><dd>Vanna</dd></div>
+    <div><dt>Time passing</dt><dd>Charm</dd></div>
+  </dl>
+  <figcaption>A delta hedge may need adjusting even when the underlying price stays flat. The sign depends on the position. Source · Options Industry Council, second-order Greeks.</figcaption>
 </figure>
 
 ## GameStop requires its own evidence

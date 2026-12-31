@@ -15,27 +15,17 @@ draft: false
 
 Un [swap de taux](/glossaire/swap-de-taux/) est un accord par lequel deux parties s'échangent des flux d'intérêts calculés sur un même montant de référence, le [notionnel](/glossaire/notionnel/). L'une paie un taux fixe, décidé au départ ; l'autre paie un taux variable, recalculé à chaque période sur un taux de marché comme le SOFR. Le point contre-intuitif est que le capital notionnel n'est jamais échangé : seuls les intérêts circulent, et le plus souvent on ne règle que la différence nette entre les deux jambes.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Mécanique d'un swap de taux, échange de flux fixe contre variable" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Un swap de taux : échanger fixe contre variable</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Deux parties s'échangent des flux d'intérêts sur un même montant de référence.</text>
-  <rect x="50" y="120" width="210" height="80" rx="6" fill="none" stroke="#5eead4" stroke-width="1.5"></rect>
-  <text x="155" y="152" fill="#5eead4" font-size="14" font-weight="700" text-anchor="middle">Partie A</text>
-  <text x="155" y="174" fill="#d6d9df" font-size="11.5" text-anchor="middle">paie le taux fixe</text>
-  <rect x="460" y="120" width="210" height="80" rx="6" fill="none" stroke="#f5b13d" stroke-width="1.5"></rect>
-  <text x="565" y="152" fill="#f5b13d" font-size="14" font-weight="700" text-anchor="middle">Partie B</text>
-  <text x="565" y="174" fill="#d6d9df" font-size="11.5" text-anchor="middle">paie le taux variable</text>
-  <line x1="260" y1="145" x2="460" y2="145" stroke="#5eead4" stroke-width="2"></line>
-  <polygon points="460,145 450,140 450,150" fill="#5eead4"></polygon>
-  <text x="360" y="137" fill="#5eead4" font-size="11" font-weight="700" text-anchor="middle">taux fixe (ex. 4 %)</text>
-  <line x1="460" y1="178" x2="260" y2="178" stroke="#f5b13d" stroke-width="2"></line>
-  <polygon points="260,178 270,173 270,183" fill="#f5b13d"></polygon>
-  <text x="360" y="196" fill="#f5b13d" font-size="11" font-weight="700" text-anchor="middle">taux variable (SOFR)</text>
-  <text x="360" y="248" fill="#8b909b" font-size="11.5" text-anchor="middle">Le capital notionnel n'est jamais échangé : seuls les intérêts le sont,</text>
-  <text x="360" y="266" fill="#8b909b" font-size="11.5" text-anchor="middle">et l'on ne règle en général que la différence nette entre les deux jambes.</text>
-</svg>
-<figcaption>La <strong>partie A</strong> verse un taux fixe et reçoit un taux variable ; la <strong>partie B</strong> fait l'inverse. Celui qui paie le fixe est dit « payeur » : il se protège contre une hausse des taux. Le notionnel sert seulement de base de calcul.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Un swap de taux : échanger fixe contre variable</div>
+  <div class="gf-unit">Deux parties s&#x27;échangent des flux d&#x27;intérêts sur un même montant de référence.</div>
+  <dl class="gf-roster">
+    <div><dt>Partie A → Partie B</dt><dd>taux fixe (ex. 4 %)</dd></div>
+    <div><dt>Partie B → Partie A</dt><dd>taux variable (SOFR)</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Le capital notionnel n&#x27;est jamais échangé : seuls les intérêts le sont, et l&#x27;on ne règle en général que la différence nette entre les deux jambes.</p>
+  </div>
+  <figcaption>La <strong>partie A</strong> verse un taux fixe et reçoit un taux variable ; la <strong>partie B</strong> fait l'inverse. Celui qui paie le fixe est dit « payeur » : il se protège contre une hausse des taux. Le notionnel sert seulement de base de calcul.</figcaption>
 </figure>
 
 À quoi cela sert-il ? À transformer une exposition. Une entreprise endettée à taux variable, qui craint une hausse des taux, paie le fixe et reçoit le variable : elle fige ainsi son coût de financement. Un investisseur qui anticipe une baisse fait l'inverse. Le swap ne fait pas disparaître le risque de taux, il le transfère à celui qui veut bien le porter. Multipliée par l'économie entière, cette redistribution fait des swaps l'outil de gestion du risque de taux le plus répandu, et le plus gros marché de dérivés de la planète.
@@ -62,28 +52,17 @@ La bascule n'est pas qu'un changement de nom. Le LIBOR incorporait une prime de 
 
 Revenons à l'écart entre la courbe des swaps et celle des emprunts d'État. Ce [swap spread](/glossaire/swap-spread/) est la différence entre le taux de swap et le rendement du Treasury de même maturité. Longtemps positif, il traduisait une prime logique : un swap avec une banque est réputé un peu plus risqué qu'un titre d'État. Depuis 2015, pourtant, le swap spread des longues maturités est passé en territoire négatif, une anomalie apparente où le taux de swap est inférieur au rendement de l'État.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Le swap spread et son signe qui s'inverse selon la maturité" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Le swap spread, et son signe qui s'inverse</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Écart entre le taux de swap et le rendement du Treasury de même maturité.</text>
-  <rect x="30" y="80" width="320" height="180" rx="6" fill="none" stroke="#5eead4" stroke-width="1.5"></rect>
-  <text x="190" y="106" fill="#5eead4" font-size="13" font-weight="700" text-anchor="middle">Maturités courtes</text>
-  <rect x="70" y="150" width="90" height="70" fill="#5eead4" opacity="0.85"></rect>
-  <text x="115" y="240" fill="#d6d9df" font-size="11" text-anchor="middle">swap</text>
-  <rect x="220" y="168" width="90" height="52" fill="#8b909b" opacity="0.7"></rect>
-  <text x="265" y="240" fill="#d6d9df" font-size="11" text-anchor="middle">Treasury</text>
-  <text x="190" y="132" fill="#5eead4" font-size="11" text-anchor="middle">spread positif : le swap paie une prime</text>
-  <rect x="370" y="80" width="320" height="180" rx="6" fill="none" stroke="#ff4d87" stroke-width="1.5"></rect>
-  <text x="530" y="106" fill="#ff4d87" font-size="13" font-weight="700" text-anchor="middle">Maturités longues</text>
-  <rect x="410" y="168" width="90" height="52" fill="#5eead4" opacity="0.85"></rect>
-  <text x="455" y="240" fill="#d6d9df" font-size="11" text-anchor="middle">swap</text>
-  <rect x="560" y="150" width="90" height="70" fill="#8b909b" opacity="0.7"></rect>
-  <text x="605" y="240" fill="#d6d9df" font-size="11" text-anchor="middle">Treasury</text>
-  <text x="530" y="132" fill="#ff4d87" font-size="11" text-anchor="middle">spread négatif depuis 2015</text>
-  <text x="32" y="286" fill="#8b909b" font-size="11" textLength="682" lengthAdjust="spacingAndGlyphs">Cause : le coût de bilan et les contraintes de levier des banques renchérissent la détention de Treasuries.</text>
-</svg>
-<figcaption>Sur les <strong>courtes maturités</strong>, le taux de swap dépasse le rendement du Treasury, un spread positif classique. Sur les <strong>longues</strong>, le rapport s'inverse depuis 2015 : détenir un Treasury coûte du bilan aux banques, ce qui déprime son prix face au swap. Le signe du spread est devenu un thermomètre de contraintes réglementaires.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Le swap spread, et son signe qui s&#x27;inverse</div>
+  <div class="gf-unit">Écart entre le taux de swap et le rendement du Treasury de même maturité.</div>
+  <dl class="gf-grid">
+    <div><dt>Maturités courtes</dt><dd>spread positif : le swap paie une prime</dd></div>
+    <div><dt>Maturités longues</dt><dd>spread négatif depuis 2015</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Cause : le coût de bilan et les contraintes de levier des banques renchérissent la détention de Treasuries.</p>
+  </div>
+  <figcaption>Sur les <strong>courtes maturités</strong>, le taux de swap dépasse le rendement du Treasury, un spread positif classique. Sur les <strong>longues</strong>, le rapport s'inverse depuis 2015 : détenir un Treasury coûte du bilan aux banques, ce qui déprime son prix face au swap. Le signe du spread est devenu un thermomètre de contraintes réglementaires.</figcaption>
 </figure>
 
 Cette inversion n'est pas une erreur de marché, c'est un signal. Détenir un Treasury physique consomme du bilan et du capital réglementaire pour une banque, alors qu'un swap, hors bilan, n'en consomme presque pas. Quand la contrainte de bilan se resserre, les investisseurs préfèrent l'exposition synthétique du swap au titre physique, ce qui pousse le taux de swap sous le rendement de l'État. Le swap spread est ainsi devenu un baromètre des tensions de bilan et de la réglementation bancaire, autant que du risque de crédit. Son resserrement ou son écartement brutal peut aussi trahir le débouclage d'un arbitrage à levier, comme les quelque 60 milliards de dollars de positions dénouées en avril 2025, un épisode que nous avons relié au [basis trade dans notre article dédié](/posts/basis-trade-fed-radiographie-pari-record/).
@@ -98,34 +77,19 @@ Ce dispositif rend le système plus sûr en temps normal, mais il introduit un c
 
 En 2022, les fonds de pension britanniques pratiquaient massivement l'investissement guidé par le passif, ou [LDI](/glossaire/ldi/) : pour couvrir leurs engagements de très long terme, ils détenaient des gilts et des swaps de taux à effet de levier. Tant que les taux montaient lentement, tout allait bien. Le 23 septembre 2022, un budget non financé a fait s'envoler les rendements des gilts à une vitesse inédite.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 320" role="img" aria-label="La spirale de la crise LDI britannique de 2022" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="320" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">La spirale LDI de 2022</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Comment un choc de taux se transforme en ventes forcées de dette souveraine.</text>
-  <rect x="250" y="80" width="220" height="46" rx="6" fill="none" stroke="#ff4d87" stroke-width="1.5"></rect>
-  <text x="360" y="101" fill="#ff4d87" font-size="12" font-weight="700" text-anchor="middle">1. Les rendements des gilts</text>
-  <text x="360" y="117" fill="#ff4d87" font-size="12" font-weight="700" text-anchor="middle">s'envolent</text>
-  <rect x="490" y="150" width="200" height="46" rx="6" fill="none" stroke="#f5b13d" stroke-width="1.5"></rect>
-  <text x="590" y="171" fill="#f5b13d" font-size="12" font-weight="700" text-anchor="middle">2. Appels de marge sur</text>
-  <text x="590" y="187" fill="#f5b13d" font-size="12" font-weight="700" text-anchor="middle">les swaps et le repo</text>
-  <rect x="250" y="220" width="220" height="46" rx="6" fill="none" stroke="#7aa2f7" stroke-width="1.5"></rect>
-  <text x="360" y="241" fill="#7aa2f7" font-size="12" font-weight="700" text-anchor="middle">3. Ventes forcées de gilts</text>
-  <text x="360" y="257" fill="#7aa2f7" font-size="12" font-weight="700" text-anchor="middle">pour lever du cash</text>
-  <rect x="30" y="150" width="200" height="46" rx="6" fill="none" stroke="#8b909b" stroke-width="1.5"></rect>
-  <text x="130" y="171" fill="#d6d9df" font-size="12" font-weight="700" text-anchor="middle">4. Les rendements</text>
-  <text x="130" y="187" fill="#d6d9df" font-size="12" font-weight="700" text-anchor="middle">montent encore</text>
-  <line x1="470" y1="110" x2="500" y2="150" stroke="#5eead4" stroke-width="1.5"></line>
-  <polygon points="500,150 489,148 496,141" fill="#5eead4"></polygon>
-  <line x1="560" y1="196" x2="470" y2="235" stroke="#5eead4" stroke-width="1.5"></line>
-  <polygon points="470,235 481,234 476,226" fill="#5eead4"></polygon>
-  <line x1="250" y1="243" x2="180" y2="196" stroke="#5eead4" stroke-width="1.5"></line>
-  <polygon points="180,196 191,199 184,205" fill="#5eead4"></polygon>
-  <line x1="180" y1="150" x2="250" y2="110" stroke="#5eead4" stroke-width="1.5"></line>
-  <polygon points="250,110 239,111 244,119" fill="#5eead4"></polygon>
-  <text x="360" y="300" fill="#8b909b" font-size="11" text-anchor="middle">Rompu le 28 septembre 2022 par la Banque d'Angleterre, qui rachète des gilts en urgence. Source : BoE.</text>
-</svg>
-<figcaption>Chaque hausse de rendement déclenchait des appels de marge, qui forçaient des ventes de gilts, qui poussaient les rendements plus haut encore. La <strong>Banque d'Angleterre</strong> a brisé la boucle le 28 septembre 2022 par un filet de rachats allant jusqu'à 65 milliards de livres. Source : BoE.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">La spirale LDI de 2022</div>
+  <div class="gf-unit">Comment un choc de taux se transforme en ventes forcées de dette souveraine.</div>
+  <ol class="gf-flow">
+    <li><b>Les rendements des gilts</b><span>s&#x27;envolent</span></li>
+    <li><b>Appels de marge sur</b><span>les swaps et le repo</span></li>
+    <li><b>Ventes forcées de gilts</b><span>pour lever du cash</span></li>
+    <li><b>Les rendements</b><span>montent encore</span></li>
+  </ol>
+  <div class="gf-notes">
+    <p>Rompu le 28 septembre 2022 par la Banque d&#x27;Angleterre, qui rachète des gilts en urgence. Source : BoE.</p>
+  </div>
+  <figcaption>Chaque hausse de rendement déclenchait des appels de marge, qui forçaient des ventes de gilts, qui poussaient les rendements plus haut encore. La <strong>Banque d'Angleterre</strong> a brisé la boucle le 28 septembre 2022 par un filet de rachats allant jusqu'à 65 milliards de livres. Source : BoE.</figcaption>
 </figure>
 
 La boucle était enclenchée : hausse des rendements, appels de marge sur les positions à levier, ventes de gilts pour trouver du cash, nouvelle hausse des rendements. En quelques jours, un problème de couverture de retraites menaçait la stabilité financière du pays. La Banque d'Angleterre a dû intervenir en urgence le 28 septembre 2022, en rachetant des gilts pour rompre la spirale. Cet épisode reste le cas d'école du risque que les swaps à levier font peser sur la dette souveraine, un risque que le régulateur britannique cherche encore à désamorcer, comme nous l'avons décrit dans notre article sur [le désendettement du marché des gilts](/posts/gilts-repo-levier-banque-angleterre/).

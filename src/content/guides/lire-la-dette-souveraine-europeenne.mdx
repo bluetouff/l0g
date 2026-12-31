@@ -36,32 +36,30 @@ L'année 2026 offre une leçon qu'aucun manuel n'aurait osé écrire il y a dix 
 
 Dans le même temps, la France a glissé dans l'autre sens. Son OAT à dix ans a atteint **3,94 %** au printemps 2026, son plus haut depuis 2009, et le spread OAT-Bund s'est tendu autour de **80 points**, dont une prime de risque politique estimée à 20 ou 25 points par rapport à sa juste valeur. Les trois grandes agences ont dégradé la signature française sur douze mois, rejointes par KBRA qui a abaissé la note à AA-. La charge d'intérêts de l'État français doit atteindre **59,3 milliards d'euros** en 2026, contre 36,2 milliards en 2020 : le coût du glissement se lit directement dans le budget. Pour interpréter ces mouvements de notation, notre guide sur [la lecture d'une notation de crédit](/guides/lire-une-notation-de-credit/) détaille la grille des agences.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 360" role="img" aria-label="Inversion de hiérarchie entre le spread OAT-Bund français et le spread BTP-Bund italien, de 2022 à 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="360" fill="#0c0d10"/>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Le renversement de hiérarchie</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Spread contre le Bund allemand, en points de base. L'ancien cancre passe sous l'ancien élève.</text>
-  <line x1="70" y1="90" x2="70" y2="280" stroke="#2a2c33" stroke-width="1"/>
-  <line x1="70" y1="280" x2="680" y2="280" stroke="#2a2c33" stroke-width="1"/>
-  <text x="60" y="98" fill="#8b909b" font-size="10" text-anchor="end">250</text>
-  <text x="60" y="185" fill="#8b909b" font-size="10" text-anchor="end">125</text>
-  <text x="60" y="284" fill="#8b909b" font-size="10" text-anchor="end">0</text>
-  <text x="130" y="300" fill="#8b909b" font-size="10" text-anchor="middle">sept. 2022</text>
-  <text x="400" y="300" fill="#8b909b" font-size="10" text-anchor="middle">2024</text>
-  <text x="640" y="300" fill="#8b909b" font-size="10" text-anchor="middle">mi-2026</text>
-  <polyline points="130,90 300,150 470,210 640,229" fill="none" stroke="#ff4d87" stroke-width="2.5"/>
-  <circle cx="130" cy="90" r="4" fill="#ff4d87"/>
-  <circle cx="640" cy="229" r="4" fill="#ff4d87"/>
-  <text x="140" y="84" fill="#ff4d87" font-size="11">BTP-Bund : 251</text>
-  <text x="632" y="222" fill="#ff4d87" font-size="11" text-anchor="end">~68</text>
-  <polyline points="130,257 300,250 470,235 640,218" fill="none" stroke="#5eead4" stroke-width="2.5"/>
-  <circle cx="130" cy="257" r="4" fill="#5eead4"/>
-  <circle cx="640" cy="218" r="4" fill="#5eead4"/>
-  <text x="140" y="272" fill="#5eead4" font-size="11">OAT-Bund : ~30</text>
-  <text x="632" y="210" fill="#5eead4" font-size="11" text-anchor="end">~80</text>
-  <text x="70" y="336" fill="#8b909b" font-size="11" textLength="644" lengthAdjust="spacingAndGlyphs">Sources : MEF italien, Borsa Italiana, Ideal Investisseur (données Banque de France, Bundesbank). Tracé schématique.</text>
-</svg>
-<figcaption>En moins de quatre ans, le spread italien s'est effondré tandis que le spread français se tendait, jusqu'à se croiser. La géographie du risque souverain européen s'est réorganisée autour de la trajectoire budgétaire et de la stabilité politique, pas de la vieille frontière Nord-Sud. Tracé schématique à partir des points cités.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Les spreads français et italien face au Bund</div>
+  <div class="gf-unit">Points de base, tracé schématique entre les observations</div>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-accent)">BTP–Bund</span><span style="--gf-series-color:var(--color-signal)">OAT–Bund</span></div>
+  <svg class="gf-plot" viewBox="0 0 360 112" role="img" aria-label="Les spreads français et italien face au Bund" style="width:100%;height:auto">
+    <path d="M12 12V98H348" fill="none" stroke="var(--color-line-strong)"/>
+    <path d="M20 14L122 42L229 68L340 77" fill="none" stroke="var(--color-accent)" stroke-width="2.3"/>
+    <path d="M20 87L122 84L229 78L340 73" fill="none" stroke="var(--color-signal)" stroke-width="2.3"/>
+    <circle cx="20" cy="14" r="3" fill="var(--color-accent)"/>
+    <circle cx="340" cy="77" r="3" fill="var(--color-accent)"/>
+    <circle cx="20" cy="87" r="3" fill="var(--color-signal)"/>
+    <circle cx="340" cy="73" r="3" fill="var(--color-signal)"/>
+  </svg>
+  <table class="gf-series-table">
+    <thead><tr><th scope="col">Écart</th><th scope="col">sept. 2022</th><th scope="col">mi-2026</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">BTP–Bund</th><td>251</td><td>~68</td></tr>
+      <tr><th scope="row">OAT–Bund</th><td>~30</td><td>~80</td></tr>
+    </tbody>
+  </table>
+  <div class="gf-notes">
+    <p>Sources : MEF italien, Borsa Italiana, Ideal Investisseur (données Banque de France, Bundesbank). Tracé schématique.</p>
+  </div>
+  <figcaption>En moins de quatre ans, le spread italien s'est effondré tandis que le spread français se tendait, jusqu'à se croiser. La géographie du risque souverain européen s'est réorganisée autour de la trajectoire budgétaire et de la stabilité politique, pas de la vieille frontière Nord-Sud. Tracé schématique à partir des points cités.</figcaption>
 </figure>
 
 ## Le filet de la BCE : le TPI
@@ -87,6 +85,7 @@ L'effet sur le marché est double, et il touche tout le monde. D'un côté, une 
 Le spread ne dit pas tout : il faut le lire avec le stock de dette rapporté au PIB, qui fixe la trajectoire de long terme. Fin 2025, la zone euro affichait une dette publique de **87,8 %** du PIB selon Eurostat, mais la dispersion est le vrai sujet. La Grèce culmine à 146 %, l'Italie à 137 %, la France à 116 %, la Belgique à 108 %, l'Espagne à 101 %, quand l'Allemagne reste sous les deux tiers du PIB. Cette carte explique pourquoi le marché regarde désormais moins le Nord contre le Sud que la vitesse de dérive de chacun : la Grèce désendette, la France dérape, et le classement se réordonne.
 
 <InfographicBars
+  responsive
   title="Dette publique rapportée au PIB, fin 2025"
   subtitle="Ratio dette / PIB des principaux émetteurs de la zone euro, en % du PIB."
   max={150}

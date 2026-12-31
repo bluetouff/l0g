@@ -19,25 +19,19 @@ Trois précisions changent la lecture. D'abord, la M2 ne compte que la monnaie d
 
 La M2 est une grandeur de stock, pas un flux d'argent qui entrerait dans les marchés. C'est le malentendu fondamental : une M2 qui monte ne signifie pas que de l'argent achète des actions ou des cryptos, mais que le volume de monnaie et de quasi-monnaie détenu par les agents augmente. Ce que ces agents en font reste une autre question.
 
-<figure class="infographic">
-<svg viewBox="0 0 720 320" role="img" aria-label="Croissance de la M2 américaine sur un an, de 2021 à 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="320" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">La M2 : un emballement, puis un trou d'air</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Croissance de la M2 sur un an, en pourcentage. Source : Fed (H.6), FRED.</text>
-  <line x1="60" y1="210" x2="690" y2="210" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="30" y="214" fill="#8b909b" font-size="11">0</text>
-  <text x="40" y="120" fill="#5eead4" font-size="12">févr. 2021</text>
-  <rect x="150" y="96" width="120" height="22" fill="#5eead4" opacity="0.85"></rect>
-  <text x="280" y="112" fill="#d6d9df" font-size="12">+26,8 % (record historique)</text>
-  <text x="40" y="170" fill="#8b909b" font-size="12">mai 2026</text>
-  <rect x="150" y="156" width="34" height="22" fill="#8b909b" opacity="0.8"></rect>
-  <text x="194" y="172" fill="#d6d9df" font-size="12">+5,6 %</text>
-  <text x="40" y="250" fill="#ff4d87" font-size="12">avr. 2023</text>
-  <rect x="116" y="222" width="34" height="22" fill="#ff4d87" opacity="0.7"></rect>
-  <text x="40" y="276" fill="#d6d9df" font-size="12">−4,6 % : plus bas de la série, première contraction franche</text>
-  <text x="40" y="296" fill="#8b909b" font-size="12">depuis le début des données en 1960.</text>
-</svg>
-<figcaption>La M2 américaine est passée d'une expansion record de <strong>26,8 %</strong> sur un an en février 2021 à une contraction inédite de <strong>4,6 %</strong> en avril 2023, avant de réaccélérer vers <strong>5,6 %</strong> au printemps 2026. Source : Réserve fédérale (communiqué H.6), FRED.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">La M2 : un emballement, puis un trou d&#x27;air</div>
+  <div class="gf-unit">Croissance de la M2 sur un an, en pourcentage. Source : Fed (H.6), FRED.</div>
+  <div class="gf-label"><b>févr. 2021</b><span>+26,8 % (record historique)</span></div>
+  <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:50.00%;--gf-width:47.00%;--gf-fill:var(--color-signal)"></span></span>
+  <div class="gf-label"><b>mai 2026</b><span>+5,6 %</span></div>
+  <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:50.00%;--gf-width:9.82%;--gf-fill:var(--color-signal)"></span></span>
+  <div class="gf-label"><b>avr. 2023</b><span>−4,6 %</span></div>
+  <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:41.93%;--gf-width:8.07%;--gf-fill:var(--color-accent)"></span></span>
+  <div class="gf-notes">
+    <p>−4,6 % : plus bas de la série, première contraction franche depuis le début des données en 1960.</p>
+  </div>
+  <figcaption>La M2 américaine est passée d'une expansion record de <strong>26,8 %</strong> sur un an en février 2021 à une contraction inédite de <strong>4,6 %</strong> en avril 2023, avant de réaccélérer vers <strong>5,6 %</strong> au printemps 2026. Source : Réserve fédérale (communiqué H.6), FRED.</figcaption>
 </figure>
 
 ## Pourquoi la M2 a explosé puis reculé
@@ -58,25 +52,27 @@ C'est sur la crypto que la M2 connaît sa plus grande fortune narrative. L'argum
 
 Le problème commence avec les versions popularisées. Sur les réseaux, on présente la M2 mondiale comme un indicateur avançant le Bitcoin d'un décalage fixe, mais ce décalage varie selon les auteurs, dix semaines pour les uns, douze ou quinze pour les autres. Quand le décalage optimal change à chaque cycle, c'est le symptôme d'un ajustement a posteriori plutôt que d'une loi. La M2 mondiale elle-même est une construction fragile : c'est la somme des agrégats d'une vingtaine de banques centrales convertie en dollars, si bien qu'une partie de ses variations reflète surtout les mouvements de change, pas un flux de liquidité réel.
 
-<figure class="infographic">
-<svg viewBox="0 0 720 300" role="img" aria-label="Le lien entre M2 mondiale et Bitcoin : fort mais instable" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Un lien fort, mais qui se rompt</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Sources : Lyn Alden et Sam Callahan (2024) ; CF Benchmarks (2026).</text>
-  <text x="40" y="100" fill="#5eead4" font-size="12">Même direction sur 12 mois</text>
-  <rect x="320" y="86" width="290" height="20" fill="#5eead4" opacity="0.85"></rect>
-  <text x="620" y="101" fill="#d6d9df" font-size="12">83 %</text>
-  <text x="40" y="134" fill="#5eead4" font-size="12">Même direction sur 6 mois</text>
-  <rect x="320" y="120" width="258" height="20" fill="#5eead4" opacity="0.6"></rect>
-  <text x="588" y="135" fill="#d6d9df" font-size="12">74 %</text>
-  <text x="40" y="168" fill="#8b909b" font-size="12">Corrélation 2013 à 2024</text>
-  <rect x="320" y="154" width="328" height="20" fill="#8b909b" opacity="0.75"></rect>
-  <text x="320" y="210" fill="#ff4d87" font-size="12" font-weight="700">Mais sur douze mois jusqu'à début 2026 :</text>
-  <text x="40" y="236" fill="#d6d9df" font-size="12">M2 mondiale : environ +12 %</text>
-  <text x="40" y="258" fill="#d6d9df" font-size="12">Bitcoin : environ −12 %</text>
-  <text x="40" y="284" fill="#8b909b" font-size="12">Le décrochage de 2025 et 2026 rappelle que la corrélation n'est pas une loi.</text>
-</svg>
-<figcaption>Le Bitcoin suit la direction de la liquidité mondiale dans une large majorité des cas sur un an, mais la relation s'est nettement rompue en 2025 et 2026, quand la M2 mondiale progressait pendant que le Bitcoin reculait. Sources : Lyn Alden et Sam Callahan ; CF Benchmarks.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Un lien fort, mais qui se rompt</div>
+  <div class="gf-unit">Sources : Lyn Alden et Sam Callahan (2024) ; CF Benchmarks (2026).</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Même direction sur 12 mois</span><b>83 %</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:83%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Même direction sur 6 mois</span><b>74 %</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:74%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Corrélation 2013 à 2024</p>
+    <p>Mais sur douze mois jusqu&#x27;à début 2026 :</p>
+    <p>M2 mondiale : environ +12 %</p>
+    <p>Bitcoin : environ −12 %</p>
+    <p>Le décrochage de 2025 et 2026 rappelle que la corrélation n&#x27;est pas une loi.</p>
+  </div>
+  <figcaption>Le Bitcoin suit la direction de la liquidité mondiale dans une large majorité des cas sur un an, mais la relation s'est nettement rompue en 2025 et 2026, quand la M2 mondiale progressait pendant que le Bitcoin reculait. Sources : Lyn Alden et Sam Callahan ; CF Benchmarks.</figcaption>
 </figure>
 
 La séquence récente l'a rejoué à l'identique. Après avoir épousé la liquidité mondiale pendant des années, le Bitcoin s'en est détaché à partir de l'été 2025 : sur les douze mois précédant début 2026, la M2 mondiale a progressé d'environ **12 %** quand le Bitcoin reculait d'autant, selon CF Benchmarks. Pendant la contraction de 2022, à l'inverse, le lien était très serré, la liquidité expliquant alors l'essentiel de la chute. La leçon est claire : la corrélation est forte quand la liquidité domine le récit, et elle s'efface quand des facteurs propres au marché prennent le dessus, flux des ETF, effet de levier, chocs réglementaires ou géopolitiques.

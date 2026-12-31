@@ -25,30 +25,31 @@ Capital is the loss-absorption cushion. The headline measure is the [CET1](/en/g
 
 The [Basel III](/en/glossary/bale-iii/) framework stacks several requirements. The CET1 minimum is 4.5% of risk-weighted assets, to which a 2.5% conservation buffer is added, lifting the effective floor to 7%. Systemically important banks ([G-SIBs](/en/glossary/g-sib/)) carry an additional surcharge of 1 to 3.5 points, and large banks hold a management buffer above that in practice.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 320" role="img" aria-label="CET1 capital requirement levels under Basel III" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="320" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">The capital ladder, as a share of risk-weighted assets</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">CET1 requirements under Basel III, from the minimum to the level actually held.</text>
-  <text x="40" y="88" fill="#d6d9df" font-size="12">CET1 minimum</text>
-  <rect x="40" y="98" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="98" width="193" height="20" fill="#5eead4" opacity="0.9"></rect>
-  <text x="241" y="113" fill="#5eead4" font-size="11" font-weight="700">4.5%</text>
-  <text x="40" y="136" fill="#d6d9df" font-size="12">+ conservation buffer</text>
-  <rect x="40" y="146" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="146" width="300" height="20" fill="#7aa2f7" opacity="0.9"></rect>
-  <text x="348" y="161" fill="#7aa2f7" font-size="11" font-weight="700">7.0%</text>
-  <text x="40" y="184" fill="#d6d9df" font-size="12">+ systemic surcharge (G-SIB)</text>
-  <rect x="40" y="194" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="194" width="450" height="20" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="498" y="209" fill="#f5b13d" font-size="11" font-weight="700">up to ~10.5%</text>
-  <text x="40" y="232" fill="#d6d9df" font-size="12">Level held by large banks</text>
-  <rect x="40" y="242" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="242" width="536" height="20" fill="#8b909b" opacity="0.7"></rect>
-  <text x="584" y="257" fill="#8b909b" font-size="11" font-weight="700">~12-13%</text>
-  <text x="32" y="300" fill="#8b909b" font-size="11">Sources: Basel Committee, Federal Reserve. G-SIB surcharge of 1 to 3.5 points per bank.</text>
-</svg>
-<figcaption>From the <strong>4.5%</strong> minimum to the <strong>7%</strong> effective floor once the conservation buffer is added, up to <strong>10.5%</strong> for systemic banks. Large banks hold an extra cushion in practice. Sources: Basel Committee, Fed.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">The capital ladder, as a share of risk-weighted assets</div>
+  <div class="gf-unit">CET1 requirements under Basel III, from the minimum to the level actually held.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>CET1 minimum</span><b>4.5%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:35%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>+ conservation buffer</span><b>7.0%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:54%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>+ systemic surcharge (G-SIB)</span><b>up to ~10.5%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:81%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Level held by large banks</span><b>~12-13%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:96%;--gf-fill:var(--color-muted)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Sources: Basel Committee, Federal Reserve. G-SIB surcharge of 1 to 3.5 points per bank.</p>
+  </div>
+  <figcaption>From the <strong>4.5%</strong> minimum to the <strong>7%</strong> effective floor once the conservation buffer is added, up to <strong>10.5%</strong> for systemic banks. Large banks hold an extra cushion in practice. Sources: Basel Committee, Fed.</figcaption>
 </figure>
 
 A second safeguard is the [leverage ratio](/en/glossary/ratio-de-levier/). It divides equity by total exposures without weighting them by risk, which stops a bank from looking sound by holding only assets the models deem "risk-free." A bank that scores well on CET1 but poorly on leverage holds little capital relative to its gross size: the dual view is essential.
@@ -63,26 +64,24 @@ These ratios have a limit, exposed in 2023: they assume a 30-day stress and outf
 
 When a bank buys bonds and interest rates rise, the market value of those bonds falls. But whether that fall appears in its accounts depends on an accounting choice. Securities classified "available-for-sale" ([AFS](/en/glossary/htm-afs/)) are marked to market, and their losses flow through an equity line called [AOCI](/en/glossary/aoci/). Securities classified "held-to-maturity" ([HTM](/en/glossary/htm-afs/)) stay recorded at purchase cost: their unrealized loss appears nowhere on the balance sheet, as long as the bank does not sell them.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Unrealized losses hidden in a held-to-maturity portfolio" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">The losses you cannot see</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">A bank's bond holdings after rates rise. The SVB case, end-2022.</text>
-  <rect x="150" y="95" width="130" height="150" fill="#5eead4" opacity="0.85"></rect>
-  <text x="215" y="264" fill="#d6d9df" font-size="12" text-anchor="middle">Book value</text>
-  <text x="215" y="280" fill="#8b909b" font-size="11" text-anchor="middle">(HTM, at cost)</text>
-  <rect x="440" y="145" width="130" height="100" fill="#f5b13d" opacity="0.85"></rect>
-  <text x="505" y="264" fill="#d6d9df" font-size="12" text-anchor="middle">Market value</text>
-  <text x="505" y="280" fill="#8b909b" font-size="11" text-anchor="middle">(real price of the bonds)</text>
-  <line x1="290" y1="95" x2="430" y2="95" stroke="#ff4d87" stroke-width="1.5" stroke-dasharray="4 3"></line>
-  <line x1="290" y1="145" x2="430" y2="145" stroke="#ff4d87" stroke-width="1.5" stroke-dasharray="4 3"></line>
-  <text x="360" y="128" fill="#ff4d87" font-size="12" font-weight="700" text-anchor="middle">unrealized loss</text>
-  <text x="360" y="200" fill="#8b909b" font-size="11" text-anchor="middle">~$15bn</text>
-  <text x="360" y="216" fill="#8b909b" font-size="11" text-anchor="middle">close to</text>
-  <text x="360" y="232" fill="#8b909b" font-size="11" text-anchor="middle">its equity</text>
-  <text x="32" y="294" fill="#8b909b" font-size="11" textLength="682" lengthAdjust="spacingAndGlyphs">In HTM, the gap stays invisible on the balance sheet, until a forced sale reveals it. Source: Federal Reserve.</text>
-</svg>
-<figcaption>The portfolio stays recorded at its <strong>book value</strong>, well above its <strong>market value</strong>. The gap, the unrealized loss, hits equity only when the bank sells. At SVB it was around <strong>$15 billion</strong>, roughly the size of its equity. Source: Federal Reserve.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Book and market value at SVB</div>
+  <div class="gf-unit">A bank&#x27;s bond holdings after rates rise. The SVB case, end-2022.</div>
+  <svg class="gf-plot" viewBox="0 0 360 88" role="img" aria-label="Book and market value at SVB" style="width:100%;height:auto">
+    <rect x="14" y="62" width="93" height="10" rx="2" fill="var(--color-signal)"/>
+    <rect x="14" y="22" width="93" height="50" rx="2" fill="var(--color-signal)" opacity=".8"/>
+    <rect x="253" y="38" width="93" height="34" rx="2" fill="var(--color-amber)" opacity=".8"/>
+    <path d="M114 22H246M114 38H246" fill="none" stroke="var(--color-accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  </svg>
+  <dl class="gf-grid">
+    <div><dt>Book value</dt><dd>(HTM, at cost)</dd></div>
+    <div><dt>Market value</dt><dd>(real price of the bonds)</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>unrealized loss: ~$15bn close to its equity</p>
+    <p>In HTM, the gap stays invisible on the balance sheet, until a forced sale reveals it. Source: Federal Reserve.</p>
+  </div>
+  <figcaption>The portfolio stays recorded at its <strong>book value</strong>, well above its <strong>market value</strong>. The gap, the unrealized loss, hits equity only when the bank sells. At SVB it was around <strong>$15 billion</strong>, roughly the size of its equity. Source: Federal Reserve.</figcaption>
 </figure>
 
 A bank can report a comfortable CET1 ratio while carrying unrealized losses that, once realized, would wipe out much of its equity. A U.S. exemption also let mid-sized banks exclude AOCI from their CET1, inflating their apparent solvency. The "Basel III endgame" reform, re-proposed in March 2026, corrects exactly this by requiring more banks to include AOCI, with a five-year transition. When you read a bank, the question is not only "what is its CET1," but "what would its CET1 be if all its securities were marked to market."
@@ -97,30 +96,19 @@ The share of uninsured deposits is therefore a first-order fragility indicator, 
 
 Silicon Valley Bank met the regulatory definition of “well capitalized”. Yet unrealized losses on bonds held to maturity amounted to about $15 billion, nearly as much as its equity. Roughly 94% of deposits were uninsured. Many depositors were technology start-ups or venture capital funds that shared information in real time.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Silicon Valley Bank's fatal metrics in March 2023" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Silicon Valley Bank: the fatal metrics</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">A bank "well capitalized" on paper, dead in 48 hours. March 2023.</text>
-  <line x1="40" y1="78" x2="680" y2="78" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="108" fill="#d6d9df" font-size="12.5">Uninsured deposits</text>
-  <text x="300" y="112" fill="#ff4d87" font-size="20" font-weight="700">~94%</text>
-  <text x="430" y="108" fill="#8b909b" font-size="11.5">a liability base ready to flee</text>
-  <line x1="40" y1="126" x2="680" y2="126" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="156" fill="#d6d9df" font-size="12.5">Unrealized losses (HTM)</text>
-  <text x="300" y="160" fill="#f5b13d" font-size="20" font-weight="700">~$15bn</text>
-  <text x="430" y="156" fill="#8b909b" font-size="11.5">the size of its equity</text>
-  <line x1="40" y1="174" x2="680" y2="174" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="204" fill="#d6d9df" font-size="12.5">Withdrawals sought on 9 March</text>
-  <text x="300" y="208" fill="#ff4d87" font-size="20" font-weight="700">&gt; $40bn</text>
-  <text x="430" y="204" fill="#8b909b" font-size="11.5">and ~$100bn the next day</text>
-  <line x1="40" y1="222" x2="680" y2="222" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="252" fill="#d6d9df" font-size="12.5">Regulatory capital</text>
-  <text x="300" y="256" fill="#7aa2f7" font-size="15" font-weight="700">compliant</text>
-  <text x="430" y="252" fill="#8b909b" font-size="11.5">"well capitalized" on paper</text>
-  <text x="32" y="288" fill="#8b909b" font-size="11">Source: Federal Reserve, supervision review (Barr), 28 April 2023.</text>
-</svg>
-<figcaption>Compliant regulatory capital stopped nothing: <strong>94%</strong> uninsured deposits, <strong>$15 billion</strong> of hidden losses and <strong>over $40 billion</strong> of withdrawals in one day were enough. Solvency did not save liquidity. Source: Federal Reserve.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Silicon Valley Bank’s balance-sheet indicators</div>
+  <div class="gf-unit">A bank &quot;well capitalized&quot; on paper, dead in 48 hours. March 2023.</div>
+  <dl class="gf-roster">
+    <div><dt>Uninsured deposits</dt><dd><b>~94%</b> <span class="gf-detail">a liability base ready to flee</span></dd></div>
+    <div><dt>Unrealized losses (HTM)</dt><dd><b>~$15bn</b> <span class="gf-detail">the size of its equity</span></dd></div>
+    <div><dt>Withdrawals sought on 9 March</dt><dd><b>&gt; $40bn</b> <span class="gf-detail">and ~$100bn the next day</span></dd></div>
+    <div><dt>Regulatory capital</dt><dd><b>compliant</b> <span class="gf-detail">&quot;well capitalized&quot; on paper</span></dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Source: Federal Reserve, supervision review (Barr), 28 April 2023.</p>
+  </div>
+  <figcaption>Compliant regulatory capital stopped nothing: <strong>94%</strong> uninsured deposits, <strong>$15 billion</strong> of hidden losses and <strong>over $40 billion</strong> of withdrawals in one day were enough. Solvency did not save liquidity. Source: Federal Reserve.</figcaption>
 </figure>
 
 The sequence was blinding. To meet the first withdrawals, SVB had to sell securities, realizing its unrealized losses and confirming the doubt about its solvency. The news spread within hours in a hyper-connected community, and on 9 March 2023 customers sought to withdraw more than $40 billion in a single day, with some $100 billion more expected the next day. No bank survives that. SVB fell on 10 March, a victim not of a credit default but of a liquidity crisis triggered by a solvency flaw its balance sheet masked. The Fed responded with the [BTFP](/en/glossary/btfp/), a facility lending against securities valued at par to neutralize precisely those unrealized losses.

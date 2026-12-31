@@ -19,46 +19,52 @@ Fin 2025, ces non-résidents détenaient environ **9 270 milliards** de dollars 
 
 Dans la [table historique MFH du Trésor](https://ticdata.treasury.gov/Publish/mfhhis01.txt), la colonne de décembre 2025 donne **1 185,5 milliards de dollars** pour le Japon, **863,2 milliards** pour le Royaume-Uni et **684,4 milliards** pour la Chine continentale. La Belgique, le Luxembourg, les Îles Caïmans et l’Irlande figurent aussi parmi les principaux détenteurs. Le pays déclaré peut correspondre au lieu de conservation ou de domiciliation du fonds.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 380" role="img" aria-label="Principaux détenteurs étrangers de Treasuries fin 2025, avec distinction des centres de conservation" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="380" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Qui « détient » la dette américaine</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Treasuries détenus par pays, fin 2025, en milliards de dollars.</text>
-  <text x="150" y="92" fill="#d6d9df" font-size="12" text-anchor="end">Japon</text>
-  <rect x="160" y="80" width="430" height="16" fill="#5eead4" opacity="0.9"></rect>
-  <text x="598" y="93" fill="#5eead4" font-size="11" font-weight="700">1 186</text>
-  <text x="150" y="116" fill="#d6d9df" font-size="12" text-anchor="end">Royaume-Uni</text>
-  <rect x="160" y="104" width="313" height="16" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="481" y="117" fill="#f5b13d" font-size="11" font-weight="700">863</text>
-  <text x="150" y="140" fill="#d6d9df" font-size="12" text-anchor="end">Chine</text>
-  <rect x="160" y="128" width="248" height="16" fill="#5eead4" opacity="0.9"></rect>
-  <text x="416" y="141" fill="#5eead4" font-size="11" font-weight="700">684</text>
-  <text x="150" y="164" fill="#d6d9df" font-size="12" text-anchor="end">Belgique</text>
-  <rect x="160" y="152" width="173" height="16" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="341" y="165" fill="#f5b13d" font-size="11" font-weight="700">477</text>
-  <text x="150" y="188" fill="#d6d9df" font-size="12" text-anchor="end">Canada</text>
-  <rect x="160" y="176" width="170" height="16" fill="#8b909b" opacity="0.8"></rect>
-  <text x="338" y="189" fill="#d6d9df" font-size="11">468</text>
-  <text x="150" y="212" fill="#d6d9df" font-size="12" text-anchor="end">Luxembourg</text>
-  <rect x="160" y="200" width="158" height="16" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="326" y="213" fill="#f5b13d" font-size="11" font-weight="700">435</text>
-  <text x="150" y="236" fill="#d6d9df" font-size="12" text-anchor="end">Îles Caïmans</text>
-  <rect x="160" y="224" width="153" height="16" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="321" y="237" fill="#ff4d87" font-size="11" font-weight="700">421</text>
-  <text x="150" y="260" fill="#d6d9df" font-size="12" text-anchor="end">France</text>
-  <rect x="160" y="248" width="134" height="16" fill="#8b909b" opacity="0.8"></rect>
-  <text x="302" y="261" fill="#d6d9df" font-size="11">369</text>
-  <text x="150" y="284" fill="#d6d9df" font-size="12" text-anchor="end">Irlande</text>
-  <rect x="160" y="272" width="124" height="16" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="292" y="285" fill="#f5b13d" font-size="11" font-weight="700">341</text>
-  <line x1="160" y1="306" x2="660" y2="306" stroke="#2a2c33" stroke-width="1"></line>
-  <rect x="160" y="320" width="12" height="12" fill="#f5b13d"></rect>
-  <text x="178" y="330" fill="#d6d9df" font-size="11">centre de conservation ou de fonds</text>
-  <rect x="400" y="320" width="12" height="12" fill="#ff4d87"></rect>
-  <text x="418" y="330" fill="#d6d9df" font-size="11">hedge funds (basis trade)</text>
-  <text x="160" y="356" fill="#8b909b" font-size="11">Source : Trésor américain, table des grands détenteurs étrangers (MFH), déc. 2025.</text>
-</svg>
-<figcaption>Derrière le Japon et la Chine, le classement des grands détenteurs est truffé de centres de garde et de domiciliation, Royaume-Uni, Belgique, Luxembourg, Irlande, et des Îles Caïmans où logent les hedge funds du basis trade. Ces lignes ne désignent pas des États créanciers, mais le lieu où les titres sont conservés. Source : Trésor américain, table MFH, décembre 2025.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Qui « détient » la dette américaine</div>
+  <div class="gf-unit">Treasuries détenus par pays, fin 2025, en milliards de dollars.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Japon</span><b>1 186</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Royaume-Uni</span><b>863</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:72.7656%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Chine</span><b>684</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:57.6728%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Belgique</span><b>477</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:40.2192%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Canada</span><b>468</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:39.4604%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Luxembourg</span><b>435</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:36.6779%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Îles Caïmans</span><b>421</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:35.4975%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>France</span><b>369</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:31.113%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Irlande</span><b>341</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:28.7521%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-amber)">centre de conservation ou de fonds</span><span style="--gf-series-color:var(--color-accent)">hedge funds (basis trade)</span></div>
+  <div class="gf-notes">
+    <p>Source : Trésor américain, table des grands détenteurs étrangers (MFH), déc. 2025.</p>
+  </div>
+  <figcaption>Derrière le Japon et la Chine, le classement des grands détenteurs est truffé de centres de garde et de domiciliation, Royaume-Uni, Belgique, Luxembourg, Irlande, et des Îles Caïmans où logent les hedge funds du basis trade. Ces lignes ne désignent pas des États créanciers, mais le lieu où les titres sont conservés. Source : Trésor américain, table MFH, décembre 2025.</figcaption>
 </figure>
 
 ## Le biais de conservation, cœur du problème
@@ -81,56 +87,48 @@ Quand les rendements montent, le prix des obligations baisse, et leur encours en
 
 Lue dans la durée, et corrigée mentalement du biais de conservation, la donnée raconte deux mouvements de fond. Le premier est le repli chinois. La Chine détenait plus de **1 300 milliards** de dollars de Treasuries au milieu des années 2010 ; elle est sous **700 milliards** fin 2025, un recul net en montant comme en part, même en tenant compte des titres chinois logés ailleurs. Le second est la montée des places de garde européennes et du Royaume-Uni, qui reflète moins une demande nationale qu'un déplacement de la conservation. Ces deux dynamiques nourrissent le débat sur la dédollarisation, que notre article [confronte au détail des chiffres](/posts/dedollarisation-recit-vs-chiffres/) : le mouvement est réel mais graduel, et il se lit mal dans la seule table mensuelle.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Recul des détentions chinoises de Treasuries face à la hausse des détentions logées au Royaume-Uni" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">La Chine recule, Londres enfle</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Treasuries détenus, en milliards de dollars, fin d'année.</text>
-  <line x1="60" y1="240" x2="660" y2="240" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="120" y="258" fill="#8b909b" font-size="11" text-anchor="middle">2013</text>
-  <text x="360" y="258" fill="#8b909b" font-size="11" text-anchor="middle">2019</text>
-  <text x="600" y="258" fill="#8b909b" font-size="11" text-anchor="middle">2025</text>
-  <rect x="96" y="78" width="32" height="162" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="112" y="72" fill="#ff4d87" font-size="10" text-anchor="middle">1 270</text>
-  <rect x="336" y="109" width="32" height="131" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="352" y="103" fill="#ff4d87" font-size="10" text-anchor="middle">1 070</text>
-  <rect x="576" y="156" width="32" height="84" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="592" y="150" fill="#ff4d87" font-size="10" text-anchor="middle">684</text>
-  <rect x="132" y="221" width="32" height="19" fill="#5eead4" opacity="0.9"></rect>
-  <text x="148" y="215" fill="#5eead4" font-size="10" text-anchor="middle">152</text>
-  <rect x="372" y="192" width="32" height="48" fill="#5eead4" opacity="0.9"></rect>
-  <text x="388" y="186" fill="#5eead4" font-size="10" text-anchor="middle">392</text>
-  <rect x="612" y="134" width="32" height="106" fill="#5eead4" opacity="0.9"></rect>
-  <text x="628" y="128" fill="#5eead4" font-size="10" text-anchor="middle">863</text>
-  <rect x="60" y="276" width="12" height="12" fill="#ff4d87"></rect>
-  <text x="78" y="286" fill="#d6d9df" font-size="11">Chine</text>
-  <rect x="180" y="276" width="12" height="12" fill="#5eead4"></rect>
-  <text x="198" y="286" fill="#d6d9df" font-size="11">Royaume-Uni (place de garde)</text>
-  <text x="470" y="286" fill="#8b909b" font-size="11">Source : Trésor américain (MFH).</text>
-</svg>
-<figcaption>En une décennie, la Chine est passée d'environ <strong>1 270 milliards</strong> de dollars de Treasuries à moins de <strong>700 milliards</strong>, pendant que les titres attribués au Royaume-Uni passaient de <strong>152</strong> à environ <strong>863 milliards</strong>. Une partie de ces titres peut être conservée au Royaume-Uni pour des investisseurs d’autres pays. <a href="https://ticdata.treasury.gov/Publish/mfhhis01.txt">Trésor américain, table MFH</a>.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Avoirs en Treasuries attribués à la Chine et au Royaume-Uni</div>
+  <div class="gf-unit">Treasuries détenus, en milliards de dollars, fin d&#x27;année.</div>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-accent)">Chine</span><span style="--gf-series-color:var(--color-signal)">Royaume-Uni (place de garde)</span></div>
+  <svg class="gf-plot" viewBox="0 0 360 120" role="img" aria-label="Avoirs en Treasuries attribués à la Chine et au Royaume-Uni" style="width:100%;height:auto">
+    <path d="M10 108H350" stroke="var(--color-line-strong)"/>
+    <rect x="44" y="9" width="19" height="99" rx="2" fill="var(--color-accent)"/>
+    <rect x="65" y="96" width="19" height="12" rx="2" fill="var(--color-signal)"/>
+    <rect x="160" y="25" width="19" height="83" rx="2" fill="var(--color-accent)"/>
+    <rect x="181" y="77" width="19" height="31" rx="2" fill="var(--color-signal)"/>
+    <rect x="276" y="55" width="19" height="53" rx="2" fill="var(--color-accent)"/>
+    <rect x="297" y="41" width="19" height="67" rx="2" fill="var(--color-signal)"/>
+  </svg>
+  <table class="gf-series-table">
+    <thead><tr><th scope="col">Année</th><th scope="col">Chine</th><th scope="col">Royaume-Uni</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">2013</th><td>1 270</td><td>152</td></tr>
+      <tr><th scope="row">2019</th><td>1 070</td><td>392</td></tr>
+      <tr><th scope="row">2025</th><td>684</td><td>863</td></tr>
+    </tbody>
+  </table>
+  <div class="gf-notes">
+    <p>Source : Trésor américain (MFH).</p>
+  </div>
+  <figcaption>En une décennie, la Chine est passée d'environ <strong>1 270 milliards</strong> de dollars de Treasuries à moins de <strong>700 milliards</strong>, pendant que les titres attribués au Royaume-Uni passaient de <strong>152</strong> à environ <strong>863 milliards</strong>. Une partie de ces titres peut être conservée au Royaume-Uni pour des investisseurs d’autres pays. <a href="https://ticdata.treasury.gov/Publish/mfhhis01.txt">Trésor américain, table MFH</a>.</figcaption>
 </figure>
 
 Le troisième mouvement est le plus discret et le plus important. Au sein des détentions étrangères, la part des institutions officielles, banques centrales et fonds souverains, recule. Elle dépassait **53 %** du total fin 2021 ; elle est tombée autour de **42 %** fin 2025, alors même que le total atteignait un record. Mécaniquement, ce sont les investisseurs privés, gérants de fonds, assureurs, fonds spéculatifs, qui ont porté la hausse. L'acheteur marginal de la dette américaine n'est plus la banque centrale étrangère arrimée au dollar, mais un investisseur privé sensible au rendement, donc plus volatil. C'est un changement de nature du financement extérieur, que la seule lecture du total masque.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 270" role="img" aria-label="Recul de la part des détenteurs officiels étrangers dans les Treasuries entre 2021 et 2025" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="270" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">L'acheteur marginal est devenu privé</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Répartition des détentions étrangères de Treasuries, officiel contre privé.</text>
-  <text x="40" y="100" fill="#d6d9df" font-size="12" font-weight="700">Fin 2021 · total ≈ 7 740 Md$</text>
-  <rect x="40" y="110" width="340" height="26" fill="#8b909b" opacity="0.85"></rect>
-  <rect x="380" y="110" width="300" height="26" fill="#5eead4" opacity="0.9"></rect>
-  <text x="46" y="128" fill="#0c0d10" font-size="12" font-weight="700">officiel 53 %</text>
-  <text x="386" y="128" fill="#0c0d10" font-size="12" font-weight="700">privé 47 %</text>
-  <text x="40" y="176" fill="#d6d9df" font-size="12" font-weight="700">Fin 2025 · total ≈ 9 271 Md$</text>
-  <rect x="40" y="186" width="268" height="26" fill="#8b909b" opacity="0.85"></rect>
-  <rect x="308" y="186" width="372" height="26" fill="#5eead4" opacity="0.9"></rect>
-  <text x="46" y="204" fill="#0c0d10" font-size="12" font-weight="700">officiel 42 %</text>
-  <text x="314" y="204" fill="#0c0d10" font-size="12" font-weight="700">privé 58 %</text>
-  <text x="40" y="248" fill="#8b909b" font-size="11">Détenteurs officiels : env. 4 118 Md$ (2021) puis 3 878 Md$ (2025). Source : Trésor américain (MFH).</text>
-</svg>
-<figcaption>La part des détenteurs officiels étrangers, banques centrales et fonds souverains, est passée d'environ <strong>53 %</strong> fin 2021 à <strong>42 %</strong> fin 2025, leur encours reculant de <strong>4 118</strong> à <strong>3 878 milliards</strong> de dollars pendant que le total grimpait. Le financement extérieur de la dette américaine repose désormais davantage sur des investisseurs privés sensibles au rendement. Source : Trésor américain, table MFH.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">L&#x27;acheteur marginal est devenu privé</div>
+  <div class="gf-unit">Répartition des détentions étrangères de Treasuries, officiel contre privé.</div>
+  <div class="gf-label"><b>Fin 2021 · total ≈ 7 740 Md$</b></div>
+  <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:53%;--gf-fill:var(--color-muted)"></span><span style="--gf-width:47%;--gf-fill:var(--color-signal)"></span></span>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-muted)">officiel 53 %</span><span style="--gf-series-color:var(--color-signal)">privé 47 %</span></div>
+  <div class="gf-label"><b>Fin 2025 · total ≈ 9 271 Md$</b></div>
+  <span class="gf-meter gf-meter-split" aria-hidden="true"><span style="--gf-width:42%;--gf-fill:var(--color-muted)"></span><span style="--gf-width:58%;--gf-fill:var(--color-signal)"></span></span>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-muted)">officiel 42 %</span><span style="--gf-series-color:var(--color-signal)">privé 58 %</span></div>
+  <div class="gf-notes">
+    <p>Détenteurs officiels : env. 4 118 Md$ (2021) puis 3 878 Md$ (2025). Source : Trésor américain (MFH).</p>
+  </div>
+  <figcaption>La part des détenteurs officiels étrangers, banques centrales et fonds souverains, est passée d'environ <strong>53 %</strong> fin 2021 à <strong>42 %</strong> fin 2025, leur encours reculant de <strong>4 118</strong> à <strong>3 878 milliards</strong> de dollars pendant que le total grimpait. Le financement extérieur de la dette américaine repose désormais davantage sur des investisseurs privés sensibles au rendement. Source : Trésor américain, table MFH.</figcaption>
 </figure>
 
 ## Lire le TIC en pratique

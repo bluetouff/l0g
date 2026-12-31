@@ -19,30 +19,18 @@ Cette différence de géographie explique que les deux prix ne soient jamais tou
 
 À côté de ces deux marqueurs occidentaux, un troisième compte pour l'Asie : le **Dubai/Oman**, brut plus lourd et plus soufré, référence des cargaisons du Golfe vers l'Est. L'OPEP publie par ailleurs son propre panier, l'OPEC Reference Basket, moyenne pondérée des bruts de ses membres. Lire une cotation, c'est donc toujours se demander lequel de ces prix on regarde, car ils ne racontent pas la même géographie.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 340" role="img" aria-label="Comparaison des deux prix de référence du pétrole, Brent et WTI, et écart entre eux" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="340" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Deux marqueurs, une seule matière</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Le Brent est maritime et mondial, le WTI terrestre et américain. L'écart raconte la géographie.</text>
-  <rect x="40" y="86" width="315" height="118" fill="#101216" stroke="#2a2c33"></rect>
-  <text x="56" y="112" fill="#5eead4" font-size="14" font-weight="700">Brent</text>
-  <text x="56" y="134" fill="#d6d9df" font-size="12">Mer du Nord · léger, doux</text>
-  <text x="56" y="154" fill="#d6d9df" font-size="12">Livré par bateau, exportable</text>
-  <text x="56" y="174" fill="#d6d9df" font-size="12">Référence de ~2/3 du brut mondial</text>
-  <text x="56" y="194" fill="#8b909b" font-size="11">Coté sur ICE (Londres)</text>
-  <rect x="365" y="86" width="315" height="118" fill="#101216" stroke="#2a2c33"></rect>
-  <text x="381" y="112" fill="#f5b13d" font-size="14" font-weight="700">WTI</text>
-  <text x="381" y="134" fill="#d6d9df" font-size="12">Cushing, Oklahoma · léger, doux</text>
-  <text x="381" y="154" fill="#d6d9df" font-size="12">Livré à terre, enclavé</text>
-  <text x="381" y="174" fill="#d6d9df" font-size="12">Marqueur du marché américain</text>
-  <text x="381" y="194" fill="#8b909b" font-size="11">Coté sur NYMEX / CME</text>
-  <line x1="40" y1="232" x2="680" y2="232" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="258" fill="#f5f6f8" font-size="13" font-weight="700">Le spread Brent-WTI</text>
-  <text x="40" y="280" fill="#d6d9df" font-size="12">Fourchette habituelle depuis 2015 : Brent 2 à 8 $ au-dessus du WTI.</text>
-  <text x="40" y="300" fill="#d6d9df" font-size="12">Mars 2026 : ≈ 4,70 $. Fin juin 2026, prime de risque retombée : &lt; 3 $.</text>
-  <text x="40" y="324" fill="#8b909b" font-size="11">Sources : RBN Energy, YCharts, Schwab.</text>
-</svg>
-<figcaption>Le Brent, maritime, sert de référence à environ deux tiers du brut échangé dans le monde ; le WTI, livré à Cushing, marque le marché américain. Leur écart, le spread Brent-WTI, oscille le plus souvent entre <strong>2 et 8 dollars</strong>. Sources : RBN Energy, YCharts, Charles Schwab.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Deux marqueurs, une seule matière</div>
+  <div class="gf-unit">Le Brent est maritime et mondial, le WTI terrestre et américain. L&#x27;écart raconte la géographie.</div>
+  <dl class="gf-grid">
+    <div><dt>Brent</dt><dd>Mer du Nord · léger, doux Livré par bateau, exportable Référence de ~2/3 du brut mondial Coté sur ICE (Londres)</dd></div>
+    <div><dt>WTI</dt><dd>Cushing, Oklahoma · léger, doux Livré à terre, enclavé Marqueur du marché américain Coté sur NYMEX / CME</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Le spread Brent-WTI Fourchette habituelle depuis 2015 : Brent 2 à 8 $ au-dessus du WTI. Mars 2026 : ≈ 4,70 $. Fin juin 2026, prime de risque retombée : &lt; 3 $.</p>
+    <p>Sources : RBN Energy, YCharts, Schwab.</p>
+  </div>
+  <figcaption>Le Brent, maritime, sert de référence à environ deux tiers du brut échangé dans le monde ; le WTI, livré à Cushing, marque le marché américain. Leur écart, le spread Brent-WTI, oscille le plus souvent entre <strong>2 et 8 dollars</strong>. Sources : RBN Energy, YCharts, Charles Schwab.</figcaption>
 </figure>
 
 ## Comment se forme le prix : papier et physique
@@ -61,29 +49,23 @@ En **backwardation**, le prix au comptant est supérieur aux prix des échéance
 
 En **contango**, la relation s'inverse : le comptant est moins cher que les échéances futures, la courbe monte. Le marché signale une abondance immédiate, un excédent qu'il faut loger quelque part. Cette pente rémunère le stockage : acheter au comptant, vendre à terme et engranger l'écart, une fois payés l'entreposage et le financement. Quand le contango devient assez profond, il rend même rentable le **stockage flottant**, du brut gardé dans des tankers à l'ancre faute de cuves à terre. Le cas extrême reste le 20 avril 2020 : en plein effondrement de la demande pandémique, saturé de brut sans preneur ni capacité de stockage à Cushing, le contrat WTI du mois a clôturé à environ **−37 dollars**, les détenteurs payant pour se débarrasser d'une livraison qu'ils ne pouvaient honorer. Un prix négatif n'est pas une aberration de marché : c'est un manque physique de réservoir.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 320" role="img" aria-label="Les deux formes de la courbe à terme du pétrole, contango et backwardation" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="320" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">La pente de la courbe dit la tension</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">On relie le prix de chaque échéance future. La forme signale abondance ou pénurie.</text>
-  <text x="120" y="96" fill="#f5b13d" font-size="13" font-weight="700">Contango</text>
-  <line x1="70" y1="230" x2="330" y2="120" stroke="#f5b13d" stroke-width="3"></line>
-  <line x1="70" y1="120" x2="70" y2="250" stroke="#2a2c33" stroke-width="1"></line>
-  <line x1="70" y1="250" x2="340" y2="250" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="60" y="268" fill="#8b909b" font-size="10">comptant</text>
-  <text x="300" y="268" fill="#8b909b" font-size="10">terme</text>
-  <text x="70" y="292" fill="#d6d9df" font-size="11">Futur &gt; comptant · excédent</text>
-  <text x="70" y="308" fill="#8b909b" font-size="10.5">Rémunère le stockage</text>
-  <text x="450" y="96" fill="#5eead4" font-size="13" font-weight="700">Backwardation</text>
-  <line x1="410" y1="120" x2="670" y2="230" stroke="#5eead4" stroke-width="3"></line>
-  <line x1="410" y1="120" x2="410" y2="250" stroke="#2a2c33" stroke-width="1"></line>
-  <line x1="410" y1="250" x2="680" y2="250" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="400" y="268" fill="#8b909b" font-size="10">comptant</text>
-  <text x="640" y="268" fill="#8b909b" font-size="10">terme</text>
-  <text x="410" y="292" fill="#d6d9df" font-size="11">Comptant &gt; futur · marché tendu</text>
-  <text x="410" y="308" fill="#8b909b" font-size="10.5">Décourage le stockage</text>
-</svg>
-<figcaption>En <strong>contango</strong>, les échéances lointaines valent plus que le comptant : le marché est excédentaire et rémunère le stockage. En <strong>backwardation</strong>, le comptant vaut plus : le marché est tendu. La pente de la courbe est souvent un signal plus fiable que le niveau du prix.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Les deux pentes de la courbe à terme du pétrole</div>
+  <div class="gf-unit">Prix relatif du baril, courbes schématiques</div>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-amber)">Contango</span><span style="--gf-series-color:var(--color-signal)">Backwardation</span></div>
+  <svg class="gf-plot" viewBox="0 0 360 112" role="img" aria-label="Les deux pentes de la courbe à terme du pétrole" style="width:100%;height:auto">
+    <path d="M14 14V98H346" fill="none" stroke="var(--color-line-strong)"/>
+    <path d="M19 54H336" stroke="var(--color-line-strong)" stroke-dasharray="4 4"/>
+    <path d="M19 54Q170 18 337 17" fill="none" stroke="var(--color-amber)" stroke-width="2.5"/>
+    <path d="M19 54Q170 89 337 92" fill="none" stroke="var(--color-signal)" stroke-width="2.5"/>
+    <circle cx="19" cy="54" r="3" fill="currentColor"/>
+  </svg>
+  <div class="gf-scale"><span>Comptant</span><span>Échéance future</span></div>
+  <div class="gf-notes">
+    <p>Futur &gt; comptant · excédent Rémunère le stockage</p>
+    <p>Comptant &gt; futur · marché tendu Décourage le stockage</p>
+  </div>
+  <figcaption>En <strong>contango</strong>, les échéances lointaines valent plus que le comptant : le marché est excédentaire et rémunère le stockage. En <strong>backwardation</strong>, le comptant vaut plus : le marché est tendu. La pente de la courbe est souvent un signal plus fiable que le niveau du prix.</figcaption>
 </figure>
 
 ## L'offre : OPEP+, schiste et capacité de réserve

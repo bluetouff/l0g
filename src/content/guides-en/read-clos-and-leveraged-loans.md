@@ -23,33 +23,20 @@ These loans finance the buyout economy: [LBOs](/en/glossary/lbo/), acquisitions,
 
 Alone, a leveraged loan is illiquid and risky. Pooled with hundreds of others in a [CLO](/en/glossary/clo/), it changes nature. The CLO, for Collateralized Loan Obligation, is a [securitization](/en/glossary/titrisation/) vehicle: it buys a portfolio of 150 to 300 loans, and funds that purchase by issuing its own securities, split into tranches of rising risk. It is the leading buyer of the leveraged loan market, absorbing about two-thirds of it.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 340" role="img" aria-label="The tranche structure of a CLO, from AAA to equity" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="340" fill="#0c0d10"></rect>
-  <text x="32" y="34" fill="#f5f6f8" font-size="17" font-weight="700">A CLO waterfall: stacked tranches</text>
-  <text x="32" y="55" fill="#8b909b" font-size="12">Payments flow down from the top, losses climb from the bottom.</text>
-  <rect x="230" y="80" width="300" height="90" fill="#5eead4" opacity="0.85"></rect>
-  <text x="380" y="115" fill="#0c0d10" font-size="13" font-weight="700" text-anchor="middle">Senior AAA</text>
-  <text x="380" y="135" fill="#0c0d10" font-size="11" text-anchor="middle">paid first, lowest yield</text>
-  <text x="380" y="152" fill="#0c0d10" font-size="11" text-anchor="middle">about 60% of the structure</text>
-  <rect x="230" y="172" width="300" height="44" fill="#7aa2f7" opacity="0.85"></rect>
-  <text x="380" y="192" fill="#0c0d10" font-size="12" font-weight="700" text-anchor="middle">Mezzanine AA-A</text>
-  <text x="380" y="208" fill="#0c0d10" font-size="10.5" text-anchor="middle">intermediate yield</text>
-  <rect x="230" y="218" width="300" height="44" fill="#f5b13d" opacity="0.85"></rect>
-  <text x="380" y="238" fill="#0c0d10" font-size="12" font-weight="700" text-anchor="middle">Junior BBB-BB</text>
-  <text x="380" y="254" fill="#0c0d10" font-size="10.5" text-anchor="middle">riskier, better paid</text>
-  <rect x="230" y="264" width="300" height="46" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="380" y="284" fill="#0c0d10" font-size="12" font-weight="700" text-anchor="middle">Equity, first loss</text>
-  <text x="380" y="300" fill="#0c0d10" font-size="10.5" text-anchor="middle">highest yield, absorbs the defaults</text>
-  <text x="120" y="150" fill="#5eead4" font-size="11" font-weight="700" text-anchor="middle">Payments</text>
-  <line x1="120" y1="160" x2="120" y2="270" stroke="#5eead4" stroke-width="2"></line>
-  <polygon points="120,270 115,259 125,259" fill="#5eead4"></polygon>
-  <text x="640" y="270" fill="#ff4d87" font-size="11" font-weight="700" text-anchor="middle">Losses</text>
-  <line x1="640" y1="260" x2="640" y2="150" stroke="#ff4d87" stroke-width="2"></line>
-  <polygon points="640,150 635,161 645,161" fill="#ff4d87"></polygon>
-  <text x="32" y="330" fill="#8b909b" font-size="11">Indicative structure. Sources: S&amp;P Global Ratings, Moody's.</text>
-</svg>
-<figcaption>The loans' cash flows first repay the <strong>senior AAA</strong> tranche, then move down the waterfall. Defaults, in turn, hit the <strong>equity</strong> at the bottom first, which shields the tranches above in exchange for the highest yield. Sources: S&P Global, Moody's.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">A CLO waterfall: stacked tranches</div>
+  <div class="gf-unit">Payments flow down from the top, losses climb from the bottom.</div>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-signal)">Payments ↓</span><span style="--gf-series-color:var(--color-accent)">Losses ↑</span></div>
+  <dl class="gf-roster">
+    <div><dt>Senior AAA</dt><dd>paid first, lowest yield about 60% of the structure</dd></div>
+    <div><dt>Mezzanine AA-A</dt><dd>intermediate yield</dd></div>
+    <div><dt>Junior BBB-BB</dt><dd>riskier, better paid</dd></div>
+    <div><dt>Equity, first loss</dt><dd>highest yield, absorbs the defaults</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Indicative structure. Sources: S&amp;P Global Ratings, Moody&#x27;s.</p>
+  </div>
+  <figcaption>The loans' cash flows first repay the <strong>senior AAA</strong> tranche, then move down the waterfall. Defaults, in turn, hit the <strong>equity</strong> at the bottom first, which shields the tranches above in exchange for the highest yield. Sources: S&P Global, Moody's.</figcaption>
 </figure>
 
 The apparent magic of securitization lies in this hierarchy. Even if the portfolio is made of risky loans, diversification and the order of repayment mean the top tranche takes a loss only if a huge fraction of the loans default at once. That is what earns it a AAA rating, though none of the underlying loans would deserve one. The [equity](/en/glossary/tranche/) tranche, at the bottom, plays the reverse role: it takes the first losses and absorbs the shock, in exchange for the highest yield.
@@ -70,30 +57,19 @@ The CLO, by contrast, is backed by loans to companies spread across dozens of se
 
 Dismissing the new-subprime legend does not mean the CLO is danger-free. Its risks are simply different. The first is the floating rate: borrowing companies pay more when rates rise, eroding their ability to repay at the worst moment. The second is the erosion of covenants: the cov-lite norm delays the recognition of default and lowers recovery. The third is the most insidious, and it blurs the very reading of risk.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 290" role="img" aria-label="The traditional default rate understates credit stress" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="290" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Default no longer tells the whole story</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Why the traditional default rate understates credit stress, 2025-2026.</text>
-  <line x1="40" y1="78" x2="680" y2="78" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="108" fill="#d6d9df" font-size="12.5">Payment default rate</text>
-  <text x="330" y="112" fill="#5eead4" font-size="20" font-weight="700">~1.2%</text>
-  <text x="470" y="108" fill="#8b909b" font-size="11.5">the reassuring figure (end-2025)</text>
-  <line x1="40" y1="126" x2="680" y2="126" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="156" fill="#d6d9df" font-size="12.5">Share of restructurings (LMEs)</text>
-  <text x="330" y="160" fill="#ff4d87" font-size="20" font-weight="700">~2/3</text>
-  <text x="470" y="156" fill="#8b909b" font-size="11.5">of default activity by issuer</text>
-  <line x1="40" y1="174" x2="680" y2="174" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="204" fill="#d6d9df" font-size="12.5">Recovery (cov-lite)</text>
-  <text x="330" y="208" fill="#f5b13d" font-size="15" font-weight="700">falling</text>
-  <text x="470" y="204" fill="#8b909b" font-size="11.5">less protection, less recovered</text>
-  <line x1="40" y1="222" x2="680" y2="222" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="252" fill="#d6d9df" font-size="12.5">CCC loan cap</text>
-  <text x="330" y="256" fill="#7aa2f7" font-size="15" font-weight="700">~7.5%</text>
-  <text x="470" y="252" fill="#8b909b" font-size="11.5">beyond it, protections trigger</text>
-  <text x="32" y="282" fill="#8b909b" font-size="11">Sources: S&amp;P Global Ratings, Moody's, PineBridge.</text>
-</svg>
-<figcaption>The reported default rate, around <strong>1.2%</strong>, looks benign. But <strong>negotiated restructurings</strong> (LMEs), which push default back without avoiding it, now make up two-thirds of distress activity. The reassuring figure masks real stress. Sources: S&P Global, Moody's.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Default no longer tells the whole story</div>
+  <div class="gf-unit">Why the traditional default rate understates credit stress, 2025-2026.</div>
+  <dl class="gf-roster">
+    <div><dt>Payment default rate</dt><dd><b>~1.2%</b> <span class="gf-detail">the reassuring figure (end-2025)</span></dd></div>
+    <div><dt>Share of restructurings (LMEs)</dt><dd><b>~2/3</b> <span class="gf-detail">of default activity by issuer</span></dd></div>
+    <div><dt>Recovery (cov-lite)</dt><dd><b>falling</b> <span class="gf-detail">less protection, less recovered</span></dd></div>
+    <div><dt>CCC loan cap</dt><dd><b>~7.5%</b> <span class="gf-detail">beyond it, protections trigger</span></dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Sources: S&amp;P Global Ratings, Moody&#x27;s, PineBridge.</p>
+  </div>
+  <figcaption>The reported default rate, around <strong>1.2%</strong>, looks benign. But <strong>negotiated restructurings</strong> (LMEs), which push default back without avoiding it, now make up two-thirds of distress activity. The reassuring figure masks real stress. Sources: S&P Global, Moody's.</figcaption>
 </figure>
 
 This third risk is that of [negotiated restructurings](/en/glossary/lme/), or LMEs, for liability management exercises. Rather than defaulting openly, a struggling company swaps its debt, extends its maturities or grants collateral to some creditors at the expense of others. The traditional default rate thus stays deceptively low, around 1.2% at end-2025, while these manoeuvres now make up the bulk of distress activity. In other words, the most-watched statistic understates the real stress in leveraged credit. A CLO can show few defaults while holding loans in silent restructuring.
@@ -102,30 +78,31 @@ This third risk is that of [negotiated restructurings](/en/glossary/lme/), or LM
 
 The leveraged loan market, known as syndicated or BSL, no longer lives alone. It now faces [private credit](/en/guides/read-private-credit-risk/), that is, direct loans made by funds without going through bank syndication. This competitor, long confined to mid-sized companies, has grown to rival the syndicated market in size, and CLOs backed by these direct loans (middle-market CLOs) are the fastest-growing segment.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Sizes of the leveraged credit markets" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">A market over $1 trillion, and a rival</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Indicative sizes of the leveraged credit markets, 2025-2026.</text>
-  <text x="40" y="90" fill="#d6d9df" font-size="12">Syndicated leveraged loans (BSL)</text>
-  <rect x="40" y="100" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="100" width="600" height="20" fill="#5eead4" opacity="0.9"></rect>
-  <text x="560" y="115" fill="#0c0d10" font-size="11" font-weight="700" text-anchor="end">~$1.2tn</text>
-  <text x="40" y="140" fill="#d6d9df" font-size="12">CLOs backed by BSL</text>
-  <rect x="40" y="150" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="150" width="315" height="20" fill="#7aa2f7" opacity="0.9"></rect>
-  <text x="363" y="165" fill="#7aa2f7" font-size="11" font-weight="700">over $600bn</text>
-  <text x="40" y="190" fill="#d6d9df" font-size="12">Private credit / direct lending</text>
-  <rect x="40" y="200" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="200" width="560" height="20" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="520" y="215" fill="#0c0d10" font-size="11" font-weight="700" text-anchor="end">comparable to BSL</text>
-  <text x="40" y="240" fill="#d6d9df" font-size="12">Middle-market CLOs</text>
-  <rect x="40" y="250" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="250" width="80" height="20" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="128" y="265" fill="#ff4d87" font-size="11" font-weight="700">~$150bn, growing fast</text>
-  <text x="32" y="292" fill="#8b909b" font-size="11">Sources: Moody's, S&amp;P Global, PitchBook. Orders of magnitude.</text>
-</svg>
-<figcaption>The syndicated market remains the largest, but <strong>private credit</strong> has reached a comparable size, and <strong>middle-market CLOs</strong> backed by direct loans are the most dynamic segment. Competition for good deals loosens terms everywhere. Sources: Moody's, S&P Global, PitchBook.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">A market over $1 trillion, and a rival</div>
+  <div class="gf-unit">Indicative sizes of the leveraged credit markets, 2025-2026.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Syndicated leveraged loans (BSL)</span><b>~$1.2tn</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>CLOs backed by BSL</span><b>over $600bn</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:50%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Private credit / direct lending</span><b>comparable to BSL</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:91.7%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Middle-market CLOs</span><b>~$150bn, growing fast</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:12.5%;--gf-fill:var(--color-muted)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Sources: Moody&#x27;s, S&amp;P Global, PitchBook. Orders of magnitude.</p>
+  </div>
+  <figcaption>The syndicated market remains the largest, but <strong>private credit</strong> has reached a comparable size, and <strong>middle-market CLOs</strong> backed by direct loans are the most dynamic segment. Competition for good deals loosens terms everywhere. Sources: Moody's, S&P Global, PitchBook.</figcaption>
 </figure>
 
 This rivalry has a perverse effect. To win the best borrowers, syndicated and private lenders wage a race to the bottom on flexibility: even lighter covenants, interest paid in kind rather than cash ([PIK](/en/glossary/pik/)), more permissive documentation. The risk does not disappear, it shifts and hides. We explored the private side of this dynamic in our article on [private credit's two prices](/en/analysis/private-credit-one-asset-two-prices/) and our [private credit guide](/en/guides/read-private-credit-risk/). The CLO and the private-debt fund are two slopes of the same mountain of leveraged corporate debt.

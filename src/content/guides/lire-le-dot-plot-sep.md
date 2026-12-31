@@ -11,7 +11,9 @@ draft: false
 
 *Quatre fois par an, un graphique de quelques points fait bouger les marchés mondiaux en une seconde. Le dot plot de la Fed concentre toute l'attention, et nourrit autant de contresens qu'aucun autre objet de la macro. On y lit un plan de taux, alors qu'il n'engage personne ; une prévision, alors qu'il décrit des avis ; une décision collective, alors qu'il agrège des opinions individuelles et anonymes. Le SEP de juin 2026, premier sous la présidence de Kevin Warsh, en offre une démonstration en direct : en un trimestre, la médiane est passée d'une baisse implicite à une hausse. Ce guide explique ce que le nuage de points dit, et tout ce qu'il ne dit pas.*
 
-## Ce qu'est le SEP, et où vit le dot plot
+<span id="ce-quest-le-sep-et-où-vit-le-dot-plot"></span>
+
+## Le SEP et les projections de taux
 
 Le Summary of Economic Projections est un document publié par la Fed quatre fois par an, en mars, juin, septembre et décembre, en même temps que la décision de politique monétaire. Il rassemble les projections de chaque participant du FOMC pour quatre variables, la croissance du PIB réel, le taux de chômage, l'inflation PCE totale et l'inflation PCE sous-jacente, plus le taux directeur jugé approprié. Les projections couvrent l'année en cours, les deux suivantes, et le long terme.
 
@@ -25,62 +27,48 @@ Le 17 juin 2026, la Fed a maintenu son taux directeur dans la fourchette de **3,
 
 Le contenu, lui, a surpris. La médiane du taux directeur de fin 2026 est ressortie à **3,8 %**, contre **3,4 %** en mars. En un trimestre, le message s'est inversé : là où la médiane de mars impliquait encore une baisse d'ici la fin d'année, celle de juin implique désormais une hausse par rapport au taux actuel. Sur les dix-huit points de 2026, un seul anticipait une baisse, huit le statu quo, et neuf au moins une hausse. La cause est claire dans les autres variables : la projection d'inflation PCE pour 2026 a bondi de **2,7 %** à **3,6 %** en médiane, et l'inflation sous-jacente de **2,7 %** à **3,3 %**, pendant que la croissance était abaissée de **2,4 %** à **2,2 %** et le chômage à **4,3 %**. Dix-sept des dix-huit participants jugeaient les risques sur l'inflation orientés à la hausse.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 360" role="img" aria-label="Dot plot de juin 2026 pour le taux directeur de fin 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="360" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Le dot plot de juin 2026, fin d'année 2026</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Chaque point : un participant. 18 points, Warsh n'en a pas soumis.</text>
-  <rect x="150" y="92" width="500" height="34" fill="#5eead4" opacity="0.12"></rect>
-  <text x="656" y="106" fill="#8b909b" font-size="10">taux</text>
-  <text x="656" y="118" fill="#8b909b" font-size="10">actuel</text>
-  <text x="58" y="112" fill="#8b909b" font-size="11" text-anchor="end">3,625 %</text>
-  <text x="58" y="156" fill="#8b909b" font-size="11" text-anchor="end">3,375 %</text>
-  <text x="58" y="200" fill="#d6d9df" font-size="11" text-anchor="end">3,875 %</text>
-  <text x="58" y="244" fill="#d6d9df" font-size="11" text-anchor="end">4,125 %</text>
-  <circle cx="180" cy="150" r="7" fill="#5eead4"></circle>
-  <text x="200" y="156" fill="#8b909b" font-size="11">1 baisse</text>
-  <circle cx="180" cy="108" r="7" fill="#8b909b"></circle><circle cx="200" cy="108" r="7" fill="#8b909b"></circle><circle cx="220" cy="108" r="7" fill="#8b909b"></circle><circle cx="240" cy="108" r="7" fill="#8b909b"></circle><circle cx="260" cy="108" r="7" fill="#8b909b"></circle><circle cx="280" cy="108" r="7" fill="#8b909b"></circle><circle cx="300" cy="108" r="7" fill="#8b909b"></circle><circle cx="320" cy="108" r="7" fill="#8b909b"></circle>
-  <text x="340" y="112" fill="#8b909b" font-size="11">8 maintien</text>
-  <circle cx="180" cy="200" r="7" fill="#f5b13d"></circle><circle cx="200" cy="200" r="7" fill="#f5b13d"></circle><circle cx="220" cy="200" r="7" fill="#f5b13d"></circle><circle cx="240" cy="200" r="7" fill="#f5b13d"></circle>
-  <circle cx="180" cy="244" r="7" fill="#f5b13d"></circle><circle cx="200" cy="244" r="7" fill="#f5b13d"></circle><circle cx="220" cy="244" r="7" fill="#f5b13d"></circle><circle cx="240" cy="244" r="7" fill="#f5b13d"></circle><circle cx="260" cy="244" r="7" fill="#f5b13d"></circle>
-  <text x="340" y="226" fill="#f5b13d" font-size="11" font-weight="700">9 voient au moins une hausse</text>
-  <line x1="150" y1="178" x2="650" y2="178" stroke="#ff4d87" stroke-width="2" stroke-dasharray="6 4"></line>
-  <text x="540" y="173" fill="#ff4d87" font-size="12" font-weight="700">médiane 3,8 %</text>
-  <line x1="150" y1="290" x2="650" y2="290" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="150" y="312" fill="#d6d9df" font-size="12">En mars, la médiane 2026 était à 3,4 %, soit une baisse implicite.</text>
-  <text x="150" y="332" fill="#8b909b" font-size="11">Sources : Fed, SEP du 17 juin 2026 ; répartition d'après CNBC.</text>
-</svg>
-<figcaption>Pour fin 2026, un seul participant voyait une baisse, huit le maintien, et neuf au moins une hausse, portant la médiane à <strong>3,8 %</strong> contre <strong>3,4 %</strong> en mars. Le taux directeur était alors maintenu à <strong>3,50 %-3,75 %</strong>. Warsh n'a pas soumis de point. Sources : Réserve fédérale, SEP du 17 juin 2026 ; répartition rapportée par CNBC.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Le dot plot de juin 2026, fin d&#x27;année 2026</div>
+  <div class="gf-unit">Chaque point : un participant. 18 points, Warsh n&#x27;en a pas soumis.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Baisse</span><b>1</b></div>
+      <span class="gf-dots" aria-hidden="true" style="--gf-fill:var(--color-signal)"><span></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Maintien</span><b>8</b></div>
+      <span class="gf-dots" aria-hidden="true" style="--gf-fill:var(--color-muted)"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Hausse</span><b>9</b></div>
+      <span class="gf-dots" aria-hidden="true" style="--gf-fill:var(--color-amber)"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Taux de référence en juin : 3,625 %. Projections de fin 2026 à 3,375 % (1), 3,625 % (8), 3,875 % (4) et 4,125 % (5). Médiane 3,8 %.</p>
+    <p>En mars, la médiane 2026 était à 3,4 %, soit une baisse implicite.</p>
+    <p>Sources : Fed, SEP du 17 juin 2026 ; répartition d&#x27;après CNBC.</p>
+  </div>
+  <figcaption>Pour fin 2026, un seul participant voyait une baisse, huit le maintien, et neuf au moins une hausse, portant la médiane à <strong>3,8 %</strong> contre <strong>3,4 %</strong> en mars. Le taux directeur était alors maintenu à <strong>3,50 %-3,75 %</strong>. Warsh n'a pas soumis de point. Sources : Réserve fédérale, SEP du 17 juin 2026 ; répartition rapportée par CNBC.</figcaption>
 </figure>
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 290" role="img" aria-label="Révision des projections de la Fed pour 2026 entre mars et juin 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="290" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Ce que la Fed a changé pour 2026, en un trimestre</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Médianes du SEP, projections pour fin 2026. Inflation en hausse, croissance en baisse.</text>
-  <text x="40" y="92" fill="#8b909b" font-size="11">Variable</text>
-  <text x="430" y="92" fill="#8b909b" font-size="11" text-anchor="middle">mars</text>
-  <text x="560" y="92" fill="#8b909b" font-size="11" text-anchor="middle">juin</text>
-  <line x1="40" y1="100" x2="660" y2="100" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="124" fill="#d6d9df" font-size="12">Inflation PCE</text>
-  <text x="430" y="124" fill="#8b909b" font-size="12" text-anchor="middle">2,7 %</text>
-  <text x="560" y="124" fill="#ff4d87" font-size="12" text-anchor="middle" font-weight="700">3,6 %</text>
-  <text x="40" y="150" fill="#d6d9df" font-size="12">Inflation PCE sous-jacente</text>
-  <text x="430" y="150" fill="#8b909b" font-size="12" text-anchor="middle">2,7 %</text>
-  <text x="560" y="150" fill="#ff4d87" font-size="12" text-anchor="middle" font-weight="700">3,3 %</text>
-  <text x="40" y="176" fill="#d6d9df" font-size="12">Croissance du PIB</text>
-  <text x="430" y="176" fill="#8b909b" font-size="12" text-anchor="middle">2,4 %</text>
-  <text x="560" y="176" fill="#f5b13d" font-size="12" text-anchor="middle" font-weight="700">2,2 %</text>
-  <text x="40" y="202" fill="#d6d9df" font-size="12">Taux de chômage</text>
-  <text x="430" y="202" fill="#8b909b" font-size="12" text-anchor="middle">4,4 %</text>
-  <text x="560" y="202" fill="#f5b13d" font-size="12" text-anchor="middle" font-weight="700">4,3 %</text>
-  <text x="40" y="228" fill="#d6d9df" font-size="12">Taux directeur (médiane)</text>
-  <text x="430" y="228" fill="#8b909b" font-size="12" text-anchor="middle">3,4 %</text>
-  <text x="560" y="228" fill="#5eead4" font-size="12" text-anchor="middle" font-weight="700">3,8 %</text>
-  <line x1="40" y1="244" x2="660" y2="244" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="268" fill="#8b909b" font-size="11">Source : Fed, SEP de mars et juin 2026. Médianes, projections de fin d'année 2026.</text>
-</svg>
-<figcaption>Entre mars et juin 2026, la Fed a relevé sa projection d'inflation PCE 2026 de <strong>2,7 %</strong> à <strong>3,6 %</strong> (sous-jacente : <strong>2,7 %</strong> à <strong>3,3 %</strong>), abaissé la croissance à <strong>2,2 %</strong> et le chômage à <strong>4,3 %</strong>, et remonté la médiane du taux de <strong>3,4 %</strong> à <strong>3,8 %</strong>. Un profil d'inflation plus collante qui justifie le virage du dot plot. Source : Réserve fédérale, SEP de mars et juin 2026.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Révision des projections de la Fed pour 2026</div>
+  <div class="gf-unit">Médianes du SEP, projections pour fin 2026. Inflation en hausse, croissance en baisse.</div>
+  <table class="gf-series-table">
+    <thead><tr><th scope="col">Variable</th><th scope="col">mars</th><th scope="col">juin</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Inflation PCE</th><td>2,7 %</td><td>3,6 %</td></tr>
+      <tr><th scope="row">Inflation PCE sous-jacente</th><td>2,7 %</td><td>3,3 %</td></tr>
+      <tr><th scope="row">Croissance du PIB</th><td>2,4 %</td><td>2,2 %</td></tr>
+      <tr><th scope="row">Taux de chômage</th><td>4,4 %</td><td>4,3 %</td></tr>
+      <tr><th scope="row">Taux directeur (médiane)</th><td>3,4 %</td><td>3,8 %</td></tr>
+    </tbody>
+  </table>
+  <div class="gf-notes">
+    <p>Source : Fed, SEP de mars et juin 2026. Médianes, projections de fin d&#x27;année 2026.</p>
+  </div>
+  <figcaption>Entre mars et juin 2026, la Fed a relevé sa projection d'inflation PCE 2026 de <strong>2,7 %</strong> à <strong>3,6 %</strong> (sous-jacente : <strong>2,7 %</strong> à <strong>3,3 %</strong>), abaissé la croissance à <strong>2,2 %</strong> et le chômage à <strong>4,3 %</strong>, et remonté la médiane du taux de <strong>3,4 %</strong> à <strong>3,8 %</strong>. Un profil d'inflation plus collante qui justifie le virage du dot plot. Source : Réserve fédérale, SEP de mars et juin 2026.</figcaption>
 </figure>
 
 ## Lire la trajectoire, le taux neutre et l'écart avec le marché

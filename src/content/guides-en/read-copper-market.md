@@ -42,24 +42,25 @@ This neat three-price balance shattered in 2025. The reason is not geological, i
 
 In 2025, Washington invoked [Section 232](/en/glossary/section-232/) of its trade law, the one that allows tariffs on imports deemed a threat to national security, to target copper. The announcement of a coming tariff triggered a rush: traders front-loaded cargoes to the United States before it took effect, swelling COMEX stocks to a record of about 650,000 tonnes and pushing the New York price well above the London one.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 290" role="img" aria-label="The price gap between New York's COMEX and London's LME" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="290" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">The COMEX-LME split</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">The US tariff (Section 232) pulls the New York price away from the world price.</text>
-  <text x="40" y="96" fill="#d6d9df" font-size="12">LME London (world price), flat curve</text>
-  <rect x="40" y="106" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="106" width="440" height="22" fill="#5eead4" opacity="0.9"></rect>
-  <text x="488" y="123" fill="#5eead4" font-size="12" font-weight="700">~$13,300/t</text>
-  <text x="40" y="150" fill="#d6d9df" font-size="12">COMEX New York, tariff-driven (toward 2027)</text>
-  <rect x="40" y="160" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="160" width="500" height="22" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="548" y="177" fill="#ff4d87" font-size="12" font-weight="700">~$14,500/t</text>
-  <text x="40" y="212" fill="#d6d9df" font-size="12.5">COMEX stocks at a record (~650 kt), swollen by front-running.</text>
-  <text x="40" y="232" fill="#d6d9df" font-size="12.5">Refined copper tariff: 15% in 2027, then 30% in 2028.</text>
-  <text x="32" y="272" fill="#8b909b" font-size="11">Sources: COMEX, LME, Goldman Sachs Research, ING. 2026-2027 orders of magnitude.</text>
-</svg>
-<figcaption>The New York price broke away from the world price: the premium reflects the coming tariff, <strong>15% in 2027 then 30% in 2028</strong>. Goldman estimates a tariff of 25% or more widens the COMEX-LME gap by <strong>$0.30 to $0.80 a pound</strong>. Sources: Goldman Sachs, ING.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">The COMEX-LME split</div>
+  <div class="gf-unit">The US tariff (Section 232) pulls the New York price away from the world price.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>LME London (world price), flat curve</span><b>~$13,300/t</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:91.72%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>COMEX New York, tariff-driven (toward 2027)</span><b>~$14,500/t</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>COMEX stocks at a record (~650 kt), swollen by front-running.</p>
+    <p>Refined copper tariff: 15% in 2027, then 30% in 2028.</p>
+    <p>Sources: COMEX, LME, Goldman Sachs Research, ING. 2026-2027 orders of magnitude.</p>
+  </div>
+  <figcaption>The New York price broke away from the world price: the premium reflects the coming tariff, <strong>15% in 2027 then 30% in 2028</strong>. Goldman estimates a tariff of 25% or more widens the COMEX-LME gap by <strong>$0.30 to $0.80 a pound</strong>. Sources: Goldman Sachs, ING.</figcaption>
 </figure>
 
 This split is instructive. It reminds us that copper is not a single price but a family of prices, and that a regulatory shock can misalign them durably. It also shows how a tariff, before it even fully exists, distorts physical flows: what is scarce elsewhere is stockpiled in the United States, creating apparent scarcity in London and abundance in New York. For the arbitrageur, the gap is an opportunity; for the US manufacturer, it is a surcharge. Reading copper in 2026 means first asking which price you are talking about.
@@ -82,24 +83,24 @@ Copper demand long had one name: China, which alone absorbs more than half of th
 
 Beyond China, global electrification sets a floor of structural demand. Grids to modernize, electric vehicles, wind and solar, data centers: all are voracious for copper.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 280" role="img" aria-label="The copper intensity of electrification compared with a combustion vehicle" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="280" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Copper, the metal of electrification</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Copper intensity, relative to a combustion vehicle.</text>
-  <text x="40" y="96" fill="#d6d9df" font-size="12">Combustion car (reference)</text>
-  <rect x="40" y="106" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="106" width="150" height="20" fill="#8b909b" opacity="0.75"></rect>
-  <text x="198" y="121" fill="#8b909b" font-size="11" font-weight="700">1x (~20-25 kg)</text>
-  <text x="40" y="146" fill="#d6d9df" font-size="12">Electric car</text>
-  <rect x="40" y="156" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="156" width="540" height="20" fill="#5eead4" opacity="0.9"></rect>
-  <text x="588" y="171" fill="#5eead4" font-size="11" font-weight="700">~3 to 4x</text>
-  <text x="40" y="200" fill="#d6d9df" font-size="12.5">Grids, wind, solar, data centers:</text>
-  <text x="40" y="220" fill="#f5b13d" font-size="12.5" font-weight="700">high intensity, new structural demand.</text>
-  <text x="32" y="262" fill="#8b909b" font-size="11">Sources: International Energy Agency, Copper Alliance. Orders of magnitude.</text>
-</svg>
-<figcaption>An electric car holds about <strong>three to four times</strong> more copper than a combustion model, and grids and renewables need still more. Electrification installs a structural demand that the cycle alone no longer dictates. Sources: IEA, Copper Alliance.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Copper, the metal of electrification</div>
+  <div class="gf-unit">Copper intensity, relative to a combustion vehicle.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Combustion car (reference)</span><b>1x (~20-25 kg)</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:25%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Electric car</span><b>~3 to 4x</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:88%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Grids, wind, solar, data centers: high intensity, new structural demand.</p>
+    <p>Sources: International Energy Agency, Copper Alliance. Orders of magnitude.</p>
+  </div>
+  <figcaption>An electric car holds about <strong>three to four times</strong> more copper than a combustion model, and grids and renewables need still more. Electrification installs a structural demand that the cycle alone no longer dictates. Sources: IEA, Copper Alliance.</figcaption>
 </figure>
 
 The economics of secondary metal deserve their own reading: our analysis of [European aluminium scrap and export restrictions](/en/analysis/eu-aluminium-scrap-export-restrictions-recycling/) examines alloy quality and the interests of collectors and remelters.

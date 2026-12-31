@@ -25,25 +25,15 @@ Asia has another reference: **Dubai/Oman**, a heavier, sourer crude used for Gul
 
 Access to buyers and payment channels is another part of physical availability. Our [analysis of US sanctions on Iran](/en/analysis/iran-how-far-can-bessent-close-the-dollar/) distinguishes legal powers, actual designations and the pressure on foreign counterparties.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="From benchmark to physical cargo. Pricing conventions · schematic. Quality, transport and local supply can move a cargo price away from its benchmark." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">From benchmark to physical cargo</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Pricing conventions · schematic</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="12" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Brent</text>
-<path d="M149 76H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="149" cy="76" r="2" fill="var(--color-signal)"/>
-<text x="208" y="80" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Seaborne crude</text>
-<text x="12" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">WTI</text>
-<path d="M149 114H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="149" cy="114" r="2" fill="var(--color-signal)"/>
-<text x="208" y="118" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Cushing delivery</text>
-<text x="12" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Benchmark ± differential</text>
-<path d="M149 152H196m-5 -4l5 4 -5 4" stroke="var(--color-signal)" stroke-width="1.3" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="149" cy="152" r="2" fill="var(--color-signal)"/>
-<text x="208" y="156" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Cargo price</text>
-</svg>
-<figcaption>Quality, transport and local supply can move a cargo price away from its benchmark. Source · EIA and Schwab.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">From benchmark to physical cargo</div>
+  <div class="gf-unit">Pricing conventions · schematic</div>
+  <dl class="gf-roster">
+    <div><dt>Brent</dt><dd>Seaborne crude</dd></div>
+    <div><dt>WTI</dt><dd>Cushing delivery</dd></div>
+    <div><dt>Benchmark ± differential</dt><dd>Cargo price</dd></div>
+  </dl>
+  <figcaption>Quality, transport and local supply can move a cargo price away from its benchmark. Source · EIA and Schwab.</figcaption>
 </figure>
 
 ## Paper price and physical barrels
@@ -64,24 +54,19 @@ In **contango**, spot is below future prices. The curve slopes upward. The marke
 
 A negative oil price was not a market joke. It was a physical storage failure expressed through a futures contract.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="Two shapes of the oil futures curve. Relative price per barrel · schematic maturity profiles. A rising curve puts future delivery above spot. A falling curve puts a premium on immediate supply." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Two shapes of the oil futures curve</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Relative price per barrel · schematic maturity profiles</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M25 67V140H335" stroke="currentColor" stroke-width="0.9" opacity="0.42" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M32 103H325" stroke="currentColor" stroke-width="0.7" opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 4"/>
-<path d="M32 103Q145 72 325 70" stroke="var(--color-signal)" stroke-width="1.8" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M32 103Q145 133 325 135" stroke="var(--color-accent)" stroke-width="1.8" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="32" cy="103" r="3" fill="currentColor"/>
-<circle cx="325" cy="70" r="3" fill="var(--color-signal)"/>
-<circle cx="325" cy="135" r="3" fill="var(--color-accent)"/>
-<text x="323" y="88" text-anchor="end" font-size="11" font-weight="500" fill="var(--color-signal)">Contango</text>
-<text x="323" y="123" text-anchor="end" font-size="11" font-weight="500" fill="var(--color-accent)">Backwardation</text>
-<text x="25" y="160" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Spot</text>
-<text x="335" y="160" text-anchor="end" font-size="11" font-weight="400" fill="currentColor">Later delivery</text>
-</svg>
-<figcaption>A rising curve puts future delivery above spot. A falling curve puts a premium on immediate supply. Source · l0g illustration of the pricing conventions in this guide.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Two shapes of the oil futures curve</div>
+  <div class="gf-unit">Relative price per barrel, schematic maturity profiles</div>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-amber)">Contango</span><span style="--gf-series-color:var(--color-signal)">Backwardation</span></div>
+  <svg class="gf-plot" viewBox="0 0 360 112" role="img" aria-label="Two shapes of the oil futures curve" style="width:100%;height:auto">
+    <path d="M14 14V98H346" fill="none" stroke="var(--color-line-strong)"/>
+    <path d="M19 54H336" stroke="var(--color-line-strong)" stroke-dasharray="4 4"/>
+    <path d="M19 54Q170 18 337 17" fill="none" stroke="var(--color-amber)" stroke-width="2.5"/>
+    <path d="M19 54Q170 89 337 92" fill="none" stroke="var(--color-signal)" stroke-width="2.5"/>
+    <circle cx="19" cy="54" r="3" fill="currentColor"/>
+  </svg>
+  <div class="gf-scale"><span>Spot</span><span>Later delivery</span></div>
+  <figcaption>A rising curve puts future delivery above spot. A falling curve puts a premium on immediate supply. Source · l0g illustration of the pricing conventions in this guide.</figcaption>
 </figure>
 
 ## Supply: OPEC+, shale and spare capacity

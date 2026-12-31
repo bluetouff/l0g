@@ -19,32 +19,21 @@ The first measure is capital, and its yardstick in the United States is RBC, for
 
 The RBC ratio divides the insurer’s total adjusted capital by Authorized Control Level RBC. For life insurers, the NAIC instructions apply a trend test when the ratio is at least 200% and below 300%. If the test triggers Company Action Level, the insurer must submit an RBC plan to its domiciliary state regulator. That obligation also applies at ratios of at least 150% and below 200%. From 100% to below 150%, the regulator examines the situation and prescribes corrective action; from 70% to below 100%, it may place the company under regulatory control. Below 70%, regulatory control becomes mandatory under the applicable law. The 300% boundary belongs to this capital alert framework. [NAIC, life instructions LR034–LR035 adopted in 2025](https://content.naic.org/sites/default/files/inline-files/2025-07-CA_0.pdf).
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 340" role="img" aria-label="NAIC regulatory action levels by an insurer's RBC ratio" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="340" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">An insurer's capital alert ladder</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">NAIC actions by RBC ratio (total adjusted capital / authorized control level).</text>
-  <rect x="40" y="84" width="640" height="30" fill="#5eead4" opacity="0.22"></rect>
-  <text x="52" y="104" fill="#5eead4" font-size="12.5" font-weight="700">≥ 300%</text>
-  <text x="200" y="104" fill="#d6d9df" font-size="12">above the trend-test threshold</text>
-  <rect x="40" y="120" width="640" height="30" fill="#f5b13d" opacity="0.22"></rect>
-  <text x="52" y="140" fill="#f5b13d" font-size="12.5" font-weight="700">200 to &lt; 300%</text>
-  <text x="200" y="140" fill="#d6d9df" font-size="12">RBC plan if the trend test triggers</text>
-  <rect x="40" y="156" width="640" height="30" fill="#f5b13d" opacity="0.35"></rect>
-  <text x="52" y="176" fill="#f5b13d" font-size="12.5" font-weight="700">150 - 200%</text>
-  <text x="200" y="176" fill="#d6d9df" font-size="12">recovery plan required</text>
-  <rect x="40" y="192" width="640" height="30" fill="#ff4d87" opacity="0.35"></rect>
-  <text x="52" y="212" fill="#ff4d87" font-size="12.5" font-weight="700">100 - 150%</text>
-  <text x="200" y="212" fill="#d6d9df" font-size="12">corrective plan imposed</text>
-  <rect x="40" y="228" width="640" height="30" fill="#ff4d87" opacity="0.6"></rect>
-  <text x="52" y="248" fill="#ff4d87" font-size="12.5" font-weight="700">70 - 100%</text>
-  <text x="200" y="248" fill="#f5f6f8" font-size="12">control possible</text>
-  <rect x="40" y="264" width="640" height="30" fill="#ff4d87" opacity="0.85"></rect>
-  <text x="52" y="284" fill="#0c0d10" font-size="12.5" font-weight="700">&lt; 70%</text>
-  <text x="200" y="284" fill="#0c0d10" font-size="12">mandatory control, liquidation</text>
-  <text x="32" y="318" fill="#8b909b" font-size="11">A 600% ratio is not necessarily sounder than a 400% ratio. Source: NAIC.</text>
-</svg>
-<figcaption>The RBC ratio is an alert tool, not a ranking. Above the thresholds, comparing two high ratios is meaningless; it is below them that the figure speaks. Source: NAIC.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">An insurer&#x27;s capital alert ladder</div>
+  <div class="gf-unit">NAIC actions by RBC ratio (total adjusted capital / authorized control level).</div>
+  <dl class="gf-roster">
+    <div><dt>≥ 300%</dt><dd>above the trend-test threshold</dd></div>
+    <div><dt>200 to &lt; 300%</dt><dd>RBC plan if the trend test triggers</dd></div>
+    <div><dt>150 - 200%</dt><dd>recovery plan required</dd></div>
+    <div><dt>100 - 150%</dt><dd>corrective plan imposed</dd></div>
+    <div><dt>70 - 100%</dt><dd>control possible</dd></div>
+    <div><dt>&lt; 70%</dt><dd>mandatory control, liquidation</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>A 600% ratio is not necessarily sounder than a 400% ratio. Source: NAIC.</p>
+  </div>
+  <figcaption>The RBC ratio is an alert tool, not a ranking. Above the thresholds, comparing two high ratios is meaningless; it is below them that the figure speaks. Source: NAIC.</figcaption>
 </figure>
 
 One caveat applies, which the NAIC underlines itself: RBC is a detection tool, not a league table. An insurer at 600% is not mechanically sounder than one at 400%. Above the thresholds, the ratio stops discriminating; it becomes informative only near the levels. Reading RBC therefore means watching the distance to the threshold, not admiring a big number.
@@ -67,23 +56,24 @@ The third dial is the most specific to insurance. An insurer can cede part of it
 
 The destination has become the subject. According to Bloomberg's investigation of the sector, US life insurers ceded $2.4 trillion of reserves in 2024, of which more than $1.1 trillion went to offshore jurisdictions, Bermuda first, where the prudential and accounting regime is more accommodating. When the Bermuda reinsurer belongs to the same group as the ceding insurer, the cession does not really transfer the risk: it moves it onto a less-regulated balance sheet, under the same shareholder's control. Reading an insurer therefore means checking not only how much it cedes, but to whom.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="US life-insurance reserves ceded to reinsurance in 2024 and offshore share" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Reinsurance, and where it goes</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">US life-insurance reserves ceded in 2024, in billions of dollars.</text>
-  <text x="40" y="104" fill="#d6d9df" font-size="12">Total ceded to reinsurance</text>
-  <rect x="40" y="114" width="600" height="28" fill="#2a2c33"></rect>
-  <rect x="40" y="114" width="600" height="28" fill="#5eead4" opacity="0.45"></rect>
-  <text x="632" y="133" fill="#d6d9df" font-size="12" font-weight="700" text-anchor="end">~2,400</text>
-  <text x="40" y="178" fill="#d6d9df" font-size="12">of which offshore (Bermuda first)</text>
-  <rect x="40" y="188" width="600" height="28" fill="#2a2c33"></rect>
-  <rect x="40" y="188" width="275" height="28" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="325" y="207" fill="#ff4d87" font-size="12" font-weight="700">&gt; 1,100</text>
-  <text x="40" y="252" fill="#f5b13d" font-size="12">The risk is not transferred if it goes to a same-group reinsurer.</text>
-  <text x="32" y="284" fill="#8b909b" font-size="11">Source: Bloomberg (2025 investigation into US life insurance).</text>
-</svg>
-<figcaption>Nearly half of ceded reserves go offshore. When the reinsurer is affiliated, the cession moves the risk without taking it out of the group's perimeter. Source: Bloomberg.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Reinsurance, and where it goes</div>
+  <div class="gf-unit">US life-insurance reserves ceded in 2024, in billions of dollars.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Total ceded to reinsurance</span><b>~2,400</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>of which offshore (Bermuda first)</span><b>&gt; 1,100</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:45.83%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>The risk is not transferred if it goes to a same-group reinsurer.</p>
+    <p>Source: Bloomberg (2025 investigation into US life insurance).</p>
+  </div>
+  <figcaption>Nearly half of ceded reserves go offshore. When the reinsurer is affiliated, the cession moves the risk without taking it out of the group's perimeter. Source: Bloomberg.</figcaption>
 </figure>
 
 ## The liability: the long-liability test

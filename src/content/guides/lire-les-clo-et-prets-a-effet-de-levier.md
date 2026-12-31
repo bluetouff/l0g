@@ -21,33 +21,20 @@ Ces prêts financent l'économie du rachat : les [LBO](/glossaire/lbo/), les acq
 
 Seul, un prêt à effet de levier est illiquide et risqué. Regroupé avec des centaines d'autres dans un [CLO](/glossaire/clo/), il change de nature. Le CLO, pour Collateralized Loan Obligation, est un véhicule de [titrisation](/glossaire/titrisation/) : il achète un portefeuille de cent cinquante à trois cents prêts, et finance cet achat en émettant ses propres titres, répartis en tranches de risque croissant. C'est le premier acheteur du marché des prêts à effet de levier, dont il absorbe environ les deux tiers.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 340" role="img" aria-label="La structure en tranches d'un CLO, de l'AAA à l'equity" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="340" fill="#0c0d10"></rect>
-  <text x="32" y="34" fill="#f5f6f8" font-size="17" font-weight="700">La cascade d'un CLO : des tranches empilées</text>
-  <text x="32" y="55" fill="#8b909b" font-size="12">Les paiements descendent du haut, les pertes remontent du bas.</text>
-  <rect x="230" y="80" width="300" height="90" fill="#5eead4" opacity="0.85"></rect>
-  <text x="380" y="115" fill="#0c0d10" font-size="13" font-weight="700" text-anchor="middle">Senior AAA</text>
-  <text x="380" y="135" fill="#0c0d10" font-size="11" text-anchor="middle">payée en premier, rendement le plus bas</text>
-  <text x="380" y="152" fill="#0c0d10" font-size="11" text-anchor="middle">environ 60 % de la structure</text>
-  <rect x="230" y="172" width="300" height="44" fill="#7aa2f7" opacity="0.85"></rect>
-  <text x="380" y="192" fill="#0c0d10" font-size="12" font-weight="700" text-anchor="middle">Mezzanine AA-A</text>
-  <text x="380" y="208" fill="#0c0d10" font-size="10.5" text-anchor="middle">rendement intermédiaire</text>
-  <rect x="230" y="218" width="300" height="44" fill="#f5b13d" opacity="0.85"></rect>
-  <text x="380" y="238" fill="#0c0d10" font-size="12" font-weight="700" text-anchor="middle">Junior BBB-BB</text>
-  <text x="380" y="254" fill="#0c0d10" font-size="10.5" text-anchor="middle">plus risquée, mieux rémunérée</text>
-  <rect x="230" y="264" width="300" height="46" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="380" y="284" fill="#0c0d10" font-size="12" font-weight="700" text-anchor="middle">Equity, première perte</text>
-  <text x="380" y="300" fill="#0c0d10" font-size="10.5" text-anchor="middle">rendement le plus élevé, encaisse les défauts</text>
-  <text x="120" y="150" fill="#5eead4" font-size="11" font-weight="700" text-anchor="middle">Paiements</text>
-  <line x1="120" y1="160" x2="120" y2="270" stroke="#5eead4" stroke-width="2"></line>
-  <polygon points="120,270 115,259 125,259" fill="#5eead4"></polygon>
-  <text x="640" y="270" fill="#ff4d87" font-size="11" font-weight="700" text-anchor="middle">Pertes</text>
-  <line x1="640" y1="260" x2="640" y2="150" stroke="#ff4d87" stroke-width="2"></line>
-  <polygon points="640,150 635,161 645,161" fill="#ff4d87"></polygon>
-  <text x="32" y="330" fill="#8b909b" font-size="11">Structure indicative. Sources : S&amp;P Global Ratings, Moody's.</text>
-</svg>
-<figcaption>Les flux des prêts remboursent d'abord la tranche <strong>senior AAA</strong>, puis descendent la cascade. Les défauts, eux, frappent d'abord l'<strong>equity</strong> en bas, qui protège les tranches supérieures en échange du rendement le plus élevé. Sources : S&P Global, Moody's.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">La cascade d&#x27;un CLO : des tranches empilées</div>
+  <div class="gf-unit">Les paiements descendent du haut, les pertes remontent du bas.</div>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-signal)">Paiements ↓</span><span style="--gf-series-color:var(--color-accent)">Pertes ↑</span></div>
+  <dl class="gf-roster">
+    <div><dt>Senior AAA</dt><dd>payée en premier, rendement le plus bas environ 60 % de la structure</dd></div>
+    <div><dt>Mezzanine AA-A</dt><dd>rendement intermédiaire</dd></div>
+    <div><dt>Junior BBB-BB</dt><dd>plus risquée, mieux rémunérée</dd></div>
+    <div><dt>Equity, première perte</dt><dd>rendement le plus élevé, encaisse les défauts</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Structure indicative. Sources : S&amp;P Global Ratings, Moody&#x27;s.</p>
+  </div>
+  <figcaption>Les flux des prêts remboursent d'abord la tranche <strong>senior AAA</strong>, puis descendent la cascade. Les défauts, eux, frappent d'abord l'<strong>equity</strong> en bas, qui protège les tranches supérieures en échange du rendement le plus élevé. Sources : S&P Global, Moody's.</figcaption>
 </figure>
 
 La magie apparente de la titrisation tient dans cette hiérarchie. Même si le portefeuille est composé de prêts risqués, la diversification et l'ordre de remboursement font que la tranche du haut ne subit de perte que si une fraction énorme des prêts fait défaut en même temps. D'où sa note AAA, alors qu'aucun des prêts sous-jacents ne la mériterait. La tranche [equity](/glossaire/tranche/), en bas, joue le rôle inverse : elle encaisse les premières pertes et absorbe le choc, en échange du rendement le plus élevé.
@@ -68,30 +55,19 @@ Le CLO, lui, s'adosse à des prêts d'entreprises réparties dans des dizaines d
 
 Écarter la légende du nouveau subprime ne signifie pas que le CLO est sans danger. Ses risques sont simplement différents. Le premier tient au taux variable : les entreprises emprunteuses paient plus cher quand les taux montent, érodant leur capacité de remboursement au pire moment. Le deuxième est l'érosion des covenants : la norme cov-lite retarde le constat de défaut et abaisse le recouvrement. Le troisième est le plus insidieux, et il brouille la lecture même du risque.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 290" role="img" aria-label="Le taux de défaut classique sous-estime le stress du crédit" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="290" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Le défaut ne dit plus tout</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Pourquoi le taux de défaut classique sous-estime le stress du crédit, 2025-2026.</text>
-  <line x1="40" y1="78" x2="680" y2="78" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="108" fill="#d6d9df" font-size="12.5">Taux de défaut de paiement</text>
-  <text x="330" y="112" fill="#5eead4" font-size="20" font-weight="700">~1,2 %</text>
-  <text x="470" y="108" fill="#8b909b" font-size="11.5">le chiffre rassurant (fin 2025)</text>
-  <line x1="40" y1="126" x2="680" y2="126" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="156" fill="#d6d9df" font-size="12.5">Part des restructurations (LME)</text>
-  <text x="330" y="160" fill="#ff4d87" font-size="20" font-weight="700">~2/3</text>
-  <text x="470" y="156" fill="#8b909b" font-size="11.5" textLength="244" lengthAdjust="spacingAndGlyphs">de l'activité de défaut par émetteur</text>
-  <line x1="40" y1="174" x2="680" y2="174" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="204" fill="#d6d9df" font-size="12.5">Recouvrement (cov-lite)</text>
-  <text x="330" y="208" fill="#f5b13d" font-size="15" font-weight="700">en baisse</text>
-  <text x="470" y="204" fill="#8b909b" font-size="11.5" textLength="244" lengthAdjust="spacingAndGlyphs">moins de protection, moins récupéré</text>
-  <line x1="40" y1="222" x2="680" y2="222" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="252" fill="#d6d9df" font-size="12.5">Plafond de prêts CCC</text>
-  <text x="330" y="256" fill="#7aa2f7" font-size="15" font-weight="700">~7,5 %</text>
-  <text x="470" y="252" fill="#8b909b" font-size="11.5" textLength="244" lengthAdjust="spacingAndGlyphs">au-delà, les protections se déclenchent</text>
-  <text x="32" y="282" fill="#8b909b" font-size="11">Sources : S&amp;P Global Ratings, Moody's, PineBridge.</text>
-</svg>
-<figcaption>Le taux de défaut affiché, autour de <strong>1,2 %</strong>, paraît anodin. Mais les <strong>restructurations négociées</strong> (LME), qui repoussent le défaut sans l'éviter, forment aujourd'hui les deux tiers de l'activité de détresse. Le chiffre rassurant masque un stress bien réel. Sources : S&P Global, Moody's.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Le défaut ne dit plus tout</div>
+  <div class="gf-unit">Pourquoi le taux de défaut classique sous-estime le stress du crédit, 2025-2026.</div>
+  <dl class="gf-roster">
+    <div><dt>Taux de défaut de paiement</dt><dd><b>~1,2 %</b> <span class="gf-detail">le chiffre rassurant (fin 2025)</span></dd></div>
+    <div><dt>Part des restructurations (LME)</dt><dd><b>~2/3</b> <span class="gf-detail">de l&#x27;activité de défaut par émetteur</span></dd></div>
+    <div><dt>Recouvrement (cov-lite)</dt><dd><b>en baisse</b> <span class="gf-detail">moins de protection, moins récupéré</span></dd></div>
+    <div><dt>Plafond de prêts CCC</dt><dd><b>~7,5 %</b> <span class="gf-detail">au-delà, les protections se déclenchent</span></dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Sources : S&amp;P Global Ratings, Moody&#x27;s, PineBridge.</p>
+  </div>
+  <figcaption>Le taux de défaut affiché, autour de <strong>1,2 %</strong>, paraît anodin. Mais les <strong>restructurations négociées</strong> (LME), qui repoussent le défaut sans l'éviter, forment aujourd'hui les deux tiers de l'activité de détresse. Le chiffre rassurant masque un stress bien réel. Sources : S&P Global, Moody's.</figcaption>
 </figure>
 
 Ce troisième risque est celui des [restructurations négociées](/glossaire/lme/), ou LME, pour liability management exercises. Plutôt que de faire défaut ouvertement, une entreprise en difficulté échange sa dette, étend ses maturités ou apporte du collatéral à certains créanciers au détriment des autres. Le taux de défaut classique reste ainsi trompeusement bas, autour de 1,2 % fin 2025, alors que ces manœuvres représentent désormais l'essentiel de l'activité de détresse. La statistique la plus regardée sous-estime donc le stress réel du crédit à effet de levier. Un CLO peut afficher peu de défauts tout en détenant des prêts en voie de restructuration silencieuse.
@@ -100,30 +76,31 @@ Ce troisième risque est celui des [restructurations négociées](/glossaire/lme
 
 Le marché des prêts à effet de levier, dit syndiqué ou BSL, ne vit plus seul. Il affronte désormais le [crédit privé](/guides/analyser-credit-prive/), c'est-à-dire les prêts directs consentis par des fonds sans passer par la syndication bancaire. Ce concurrent, longtemps cantonné aux entreprises moyennes, a grossi jusqu'à rivaliser en taille avec le marché syndiqué, et les CLO adossés à ces prêts directs (les middle-market CLO) sont le segment qui croît le plus vite.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Tailles des marchés du crédit à effet de levier" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Un marché de plus de 1 000 milliards, et un rival</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Tailles indicatives des marchés du crédit à effet de levier, 2025-2026.</text>
-  <text x="40" y="90" fill="#d6d9df" font-size="12">Prêts à effet de levier syndiqués (BSL)</text>
-  <rect x="40" y="100" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="100" width="600" height="20" fill="#5eead4" opacity="0.9"></rect>
-  <text x="560" y="115" fill="#0c0d10" font-size="11" font-weight="700" text-anchor="end">~1 200 Md$</text>
-  <text x="40" y="140" fill="#d6d9df" font-size="12">CLO adossés au BSL</text>
-  <rect x="40" y="150" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="150" width="315" height="20" fill="#7aa2f7" opacity="0.9"></rect>
-  <text x="363" y="165" fill="#7aa2f7" font-size="11" font-weight="700">plus de 600 Md$</text>
-  <text x="40" y="190" fill="#d6d9df" font-size="12">Crédit privé / prêts directs</text>
-  <rect x="40" y="200" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="200" width="560" height="20" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="520" y="215" fill="#0c0d10" font-size="11" font-weight="700" text-anchor="end">comparable au BSL</text>
-  <text x="40" y="240" fill="#d6d9df" font-size="12">CLO middle-market</text>
-  <rect x="40" y="250" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="250" width="80" height="20" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="128" y="265" fill="#ff4d87" font-size="11" font-weight="700">~150 Md$, en forte croissance</text>
-  <text x="32" y="292" fill="#8b909b" font-size="11">Sources : Moody's, S&amp;P Global, PitchBook. Ordres de grandeur.</text>
-</svg>
-<figcaption>Le marché syndiqué reste le plus gros, mais le <strong>crédit privé</strong> a atteint une taille comparable, et les <strong>CLO middle-market</strong> adossés aux prêts directs sont le segment le plus dynamique. La concurrence pour les bons dossiers assouplit les conditions partout. Sources : Moody's, S&P Global, PitchBook.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Un marché de plus de 1 000 milliards, et un rival</div>
+  <div class="gf-unit">Tailles indicatives des marchés du crédit à effet de levier, 2025-2026.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Prêts à effet de levier syndiqués (BSL)</span><b>~1 200 Md$</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>CLO adossés au BSL</span><b>plus de 600 Md$</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:50%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Crédit privé / prêts directs</span><b>comparable au BSL</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:91.7%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>CLO middle-market</span><b>~150 Md$, en forte croissance</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:12.5%;--gf-fill:var(--color-muted)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Sources : Moody&#x27;s, S&amp;P Global, PitchBook. Ordres de grandeur.</p>
+  </div>
+  <figcaption>Le marché syndiqué reste le plus gros, mais le <strong>crédit privé</strong> a atteint une taille comparable, et les <strong>CLO middle-market</strong> adossés aux prêts directs sont le segment le plus dynamique. La concurrence pour les bons dossiers assouplit les conditions partout. Sources : Moody's, S&P Global, PitchBook.</figcaption>
 </figure>
 
 Cette rivalité a un effet pervers. Pour gagner les meilleurs emprunteurs, syndiqué et privé se livrent une surenchère de souplesse : covenants encore plus légers, intérêts payés en nature plutôt qu'en cash (le PIK), documentation plus permissive. Le risque ne disparaît pas, il se déplace et se dissimule. Nous avons exploré la face privée de cette dynamique dans notre article sur [le crédit privé et ses deux prix](/posts/credit-prive-un-actif-deux-prix/) et notre [guide du crédit privé](/guides/analyser-credit-prive/). Le CLO et le fonds de dette privée sont les deux versants d'une même montagne de dette d'entreprise à effet de levier.

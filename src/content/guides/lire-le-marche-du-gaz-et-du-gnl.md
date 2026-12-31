@@ -17,25 +17,28 @@ Le marché mondial du gaz s'organise autour de trois références. Le [Henry Hub
 
 Ces trois prix ne s'alignent pas, et leur hiérarchie a une logique. Le Henry Hub est structurellement le moins cher, car les États-Unis produisent un gaz abondant qu'ils peinaient longtemps à exporter. Le TTF et le JKM cotent plus haut, parce qu'ils intègrent le coût d'acheminer du gaz liquéfié jusqu'à eux. Selon les données de l'[association du GNL](https://liquefiednaturalgas.org/market/pricing/), le TTF et le JKM soutiennent une prime de 5 à 10 dollars par MMBtu sur le Henry Hub, précisément pour couvrir la liquéfaction, le transport et la rareté relative de l'offre en Asie et en Europe.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Les trois indices de prix du gaz naturel et la prime du GNL livré sur le Henry Hub" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Trois bassins, trois prix</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Niveaux indicatifs en dollars par MMBtu, ordre de grandeur début 2026.</text>
-  <line x1="200" y1="82" x2="200" y2="238" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="190" y="106" fill="#d6d9df" font-size="12" text-anchor="end">Henry Hub (US)</text>
-  <rect x="200" y="94" width="90" height="24" fill="#5eead4" opacity="0.85"></rect>
-  <text x="300" y="111" fill="#5eead4" font-size="12.5" font-weight="700">~4</text>
-  <text x="190" y="156" fill="#d6d9df" font-size="12" text-anchor="end">TTF (Europe)</text>
-  <rect x="200" y="144" width="290" height="24" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="500" y="161" fill="#f5b13d" font-size="12.5" font-weight="700">~12</text>
-  <text x="190" y="206" fill="#d6d9df" font-size="12" text-anchor="end">JKM (Asie)</text>
-  <rect x="200" y="194" width="320" height="24" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="530" y="211" fill="#ff4d87" font-size="12.5" font-weight="700">~13</text>
-  <text x="32" y="262" fill="#8b909b" font-size="11">La prime TTF/JKM sur le Henry Hub (5 à 10 $/MMBtu) couvre liquéfaction, transport et rareté.</text>
-  <text x="32" y="282" fill="#8b909b" font-size="11">Sources : LNG Allies, LNGPriceIndex, ICE. Niveaux indicatifs, très volatils.</text>
-</svg>
-<figcaption>Le Henry Hub sert de base ; le TTF et le JKM y ajoutent le coût du voyage. L'écart entre eux, plus que leur niveau, gouverne le marché. Sources : LNG Allies, LNGPriceIndex.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Trois bassins, trois prix</div>
+  <div class="gf-unit">Niveaux indicatifs en dollars par MMBtu, ordre de grandeur début 2026.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Henry Hub (US)</span><b>~4</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:30.77%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>TTF (Europe)</span><b>~12</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:92.31%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>JKM (Asie)</span><b>~13</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>La prime TTF/JKM sur le Henry Hub (5 à 10 $/MMBtu) couvre liquéfaction, transport et rareté.</p>
+    <p>Sources : LNG Allies, LNGPriceIndex, ICE. Niveaux indicatifs, très volatils.</p>
+  </div>
+  <figcaption>Le Henry Hub sert de base ; le TTF et le JKM y ajoutent le coût du voyage. L'écart entre eux, plus que leur niveau, gouverne le marché. Sources : LNG Allies, LNGPriceIndex.</figcaption>
 </figure>
 
 ## La chaîne du GNL : le lien entre les bassins
@@ -44,27 +47,18 @@ Ce qui transforme trois marchés cloisonnés en un système connecté, c'est le 
 
 Cette chaîne a un coût énergétique, souvent oublié. Liquéfier, transporter et regazéifier consomment entre 10 et 15 % du contenu énergétique initial du gaz. C'est ce coût, ajouté au fret et à la marge, qui explique la prime des indices d'import sur le Henry Hub. Il explique aussi pourquoi le GNL ne se déroute pas instantanément : un méthanier met des semaines à changer de bassin, et les usines de liquéfaction se construisent en années. La flexibilité du GNL est réelle mais lente, ce qui laisse les écarts de prix persister plus longtemps que sur le pétrole.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 240" role="img" aria-label="Les trois étapes de la chaîne du GNL et la perte d'énergie associée" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="240" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="16" font-weight="700">De la Louisiane au Japon, en trois étapes</text>
-  <rect x="40" y="72" width="170" height="70" rx="8" fill="none" stroke="#5eead4" stroke-width="1.4"></rect>
-  <text x="125" y="102" fill="#e7e9ee" font-size="13" text-anchor="middle" font-weight="600">Liquéfaction</text>
-  <text x="125" y="122" fill="#8b909b" font-size="10.5" text-anchor="middle">refroidi à −162°C</text>
-  <rect x="275" y="72" width="170" height="70" rx="8" fill="none" stroke="#f5b13d" stroke-width="1.4"></rect>
-  <text x="360" y="102" fill="#e7e9ee" font-size="13" text-anchor="middle" font-weight="600">Transport</text>
-  <text x="360" y="122" fill="#8b909b" font-size="10.5" text-anchor="middle">méthanier, plusieurs semaines</text>
-  <rect x="510" y="72" width="170" height="70" rx="8" fill="none" stroke="#7aa2f7" stroke-width="1.4"></rect>
-  <text x="595" y="102" fill="#e7e9ee" font-size="13" text-anchor="middle" font-weight="600">Regazéification</text>
-  <text x="595" y="122" fill="#8b909b" font-size="10.5" text-anchor="middle">terminal d'import</text>
-  <path d="M210 107 L273 107" stroke="#8b909b" stroke-width="1.6" fill="none"></path>
-  <path d="M269 102 l8 5 l-8 5 z" fill="#8b909b"></path>
-  <path d="M445 107 L508 107" stroke="#8b909b" stroke-width="1.6" fill="none"></path>
-  <path d="M504 102 l8 5 l-8 5 z" fill="#8b909b"></path>
-  <text x="360" y="188" fill="#ff4d87" font-size="12.5" text-anchor="middle" font-weight="700">Coût énergétique de la chaîne : 10 à 15 % du contenu initial</text>
-  <text x="32" y="222" fill="#8b909b" font-size="11">Commerce mondial de GNL 2024 : ~400 millions de tonnes. Source : LNG Allies.</text>
-</svg>
-<figcaption>La liquéfaction rend le gaz transportable mais lui coûte une part de son énergie et des semaines de voyage. Cette lenteur laisse persister les écarts de prix entre bassins. Source : LNG Allies.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">De la Louisiane au Japon, en trois étapes</div>
+  <ol class="gf-flow">
+    <li><b>Liquéfaction</b><span>refroidi à −162°C</span></li>
+    <li><b>Transport</b><span>méthanier, plusieurs semaines</span></li>
+    <li><b>Regazéification</b><span>terminal d&#x27;import</span></li>
+  </ol>
+  <div class="gf-notes">
+    <p>Coût énergétique de la chaîne : 10 à 15 % du contenu initial</p>
+    <p>Commerce mondial de GNL 2024 : ~400 millions de tonnes. Source : LNG Allies.</p>
+  </div>
+  <figcaption>La liquéfaction rend le gaz transportable mais lui coûte une part de son énergie et des semaines de voyage. Cette lenteur laisse persister les écarts de prix entre bassins. Source : LNG Allies.</figcaption>
 </figure>
 
 ## Les unités, un piège à éviter

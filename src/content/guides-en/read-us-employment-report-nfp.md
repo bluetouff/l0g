@@ -27,24 +27,23 @@ NFP measures the net monthly change in nonfarm payroll employment. In May 2026, 
 
 The central trap is ignored by almost every comment: NFP is an estimate, not a count. The BLS states that the 90% confidence interval for the monthly change is roughly plus or minus **122,000**. In other words, the May print at **172,000** is, with 90% confidence, really somewhere between about **50,000** and **294,000**. Any print below **122,000** is not statistically distinguishable from zero. On top of that, the first estimate is based on only about **60%** of expected responses, versus **70%** before the pandemic. The number delivered as fact on the first Friday is therefore a first approximation, based on a fraction of a survey that covers only a quarter of employment.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 250" role="img" aria-label="90 percent confidence interval around the May 2026 payroll number" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="250" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">One number, one margin of error nobody quotes</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">May 2026 NFP and its 90% confidence interval, in thousands of jobs.</text>
-  <line x1="80" y1="150" x2="660" y2="150" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="80" y="172" fill="#8b909b" font-size="11" text-anchor="middle">0</text>
-  <text x="246" y="172" fill="#8b909b" font-size="11" text-anchor="middle">+100</text>
-  <text x="412" y="172" fill="#8b909b" font-size="11" text-anchor="middle">+200</text>
-  <text x="578" y="172" fill="#8b909b" font-size="11" text-anchor="middle">+300</text>
-  <rect x="163" y="120" width="404" height="26" fill="#f5b13d" opacity="0.35"></rect>
-  <text x="365" y="112" fill="#f5b13d" font-size="11" text-anchor="middle">from +50,000 to +294,000</text>
-  <line x1="365" y1="108" x2="365" y2="158" stroke="#5eead4" stroke-width="3"></line>
-  <text x="365" y="200" fill="#5eead4" font-size="13" font-weight="700" text-anchor="middle">+172,000 reported</text>
-  <line x1="80" y1="108" x2="80" y2="158" stroke="#ff4d87" stroke-width="2" stroke-dasharray="5 4"></line>
-  <text x="92" y="224" fill="#ff4d87" font-size="11">Below +122,000, the print is not distinguishable from zero.</text>
-</svg>
-<figcaption>The May 2026 NFP print, <strong>+172,000</strong>, carries a 90% confidence interval of about plus or minus <strong>122,000</strong>, or a real range from <strong>+50,000</strong> to <strong>+294,000</strong>. Any print below <strong>122,000</strong> is not statistically distinguishable from zero. Source: BLS, Employment Situation technical note, May 2026.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Confidence interval for the NFP estimate</div>
+  <div class="gf-unit">May 2026 NFP and its 90% confidence interval, in thousands of jobs.</div>
+  <dl class="gf-grid">
+    <div><dt>90% confidence interval</dt><dd>from +50,000 to +294,000</dd></div>
+    <div><dt>Reported estimate</dt><dd>+172,000 reported</dd></div>
+  </dl>
+  <svg class="gf-plot" viewBox="0 0 320 33" role="img" aria-label="Confidence interval for the NFP estimate" style="width:100%;height:auto">
+    <path d="M10 24H310" fill="none" stroke="var(--color-line-strong)"/>
+    <rect x="60" y="13" width="244" height="9" rx="3" fill="var(--color-amber)" opacity=".8"/>
+    <path d="M182 7V26" stroke="var(--color-signal)" stroke-width="2.5"/>
+  </svg>
+  <div class="gf-scale"><span>0</span><span>+100</span><span>+200</span><span>+300</span></div>
+  <div class="gf-notes">
+    <p>Below +122,000, the print is not distinguishable from zero.</p>
+  </div>
+  <figcaption>The May 2026 NFP print, <strong>+172,000</strong>, carries a 90% confidence interval of about plus or minus <strong>122,000</strong>, or a real range from <strong>+50,000</strong> to <strong>+294,000</strong>. Any print below <strong>122,000</strong> is not statistically distinguishable from zero. Source: BLS, Employment Situation technical note, May 2026.</figcaption>
 </figure>
 
 ## Revisions, or why the first number often lies
@@ -53,20 +52,23 @@ The report is corrected in two ways, and this is where much of the signal sits. 
 
 Second, once a year, the establishment survey is benchmarked to near-exhaustive unemployment-insurance records. The gap between the March survey estimate and the actual count is used as an approximate measure of total error. That correction has been huge in recent years. The preliminary benchmark revision for March 2025 subtracted **911,000** jobs, or **0.6%** of the total. Once the process was finalized in early 2026, 2025 job creation was cut from **584,000** to **181,000**, a reduction of more than **400,000** jobs: the actual pace was only about **15,000** per month, versus **48,000** shown in real time. For much of 2025, the reported labor market was almost three times stronger than the reality later confirmed. Reading NFP always means remembering that the first print can be erased.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 260" role="img" aria-label="BLS benchmark revision for 2025, reported figure versus revised figure" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="260" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">When the revision erases the number</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">2025 job creation: average monthly pace, in thousands.</text>
-  <text x="40" y="104" fill="#d6d9df" font-size="12">Reported in real time</text>
-  <rect x="40" y="114" width="384" height="30" fill="#8b909b" opacity="0.8"></rect>
-  <text x="432" y="135" fill="#d6d9df" font-size="13" font-weight="700">≈ 48 / month</text>
-  <text x="40" y="176" fill="#ff4d87" font-size="12">After benchmark revision</text>
-  <rect x="40" y="186" width="120" height="30" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="168" y="207" fill="#ff4d87" font-size="13" font-weight="700">≈ 15 / month</text>
-  <text x="40" y="246" fill="#8b909b" font-size="11">2025 cut from +584,000 to +181,000 jobs, with preliminary March revision at −911,000. Source: BLS.</text>
-</svg>
-<figcaption>The benchmark revision cut 2025 job creation from <strong>584,000</strong> to <strong>181,000</strong>, an actual pace of roughly <strong>15,000</strong> per month versus the <strong>48,000</strong> shown at the time. The preliminary March 2025 revision alone subtracted <strong>911,000</strong> jobs. Source: BLS, CES program and benchmark revision.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">When the revision erases the number</div>
+  <div class="gf-unit">2025 job creation: average monthly pace, in thousands.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Reported in real time</span><b>≈ 48 / month</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>After benchmark revision</span><b>≈ 15 / month</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:31.25%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>2025 cut from +584,000 to +181,000 jobs, with preliminary March revision at −911,000. Source: BLS.</p>
+  </div>
+  <figcaption>The benchmark revision cut 2025 job creation from <strong>584,000</strong> to <strong>181,000</strong>, an actual pace of roughly <strong>15,000</strong> per month versus the <strong>48,000</strong> shown at the time. The preliminary March 2025 revision alone subtracted <strong>911,000</strong> jobs. Source: BLS, CES program and benchmark revision.</figcaption>
 </figure>
 
 ## Unemployment: U3, U6 and the participation trap
@@ -75,22 +77,24 @@ The headline unemployment rate is U3: the number of unemployed people divided by
 
 The most counterintuitive trap concerns the participation rate, the labor force as a share of the total population, at **61.8%** in May. The unemployment rate can fall for two opposite reasons: because unemployed people find work, which is good news, or because discouraged people stop looking and disappear from the statistics, which is bad news. A falling unemployment rate driven by weaker participation is not a sign of health. Always read unemployment together with participation: one without the other is easy to misinterpret.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 230" role="img" aria-label="Broad U6 unemployment rate versus official U3 unemployment rate in May 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="230" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Two unemployment rates, two readings</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">May 2026, as a percentage of the labor force.</text>
-  <text x="40" y="104" fill="#d6d9df" font-size="12">U3, official</text>
-  <rect x="230" y="90" width="86" height="24" fill="#5eead4" opacity="0.9"></rect>
-  <text x="326" y="108" fill="#5eead4" font-size="12" font-weight="700">4.3%</text>
-  <text x="40" y="146" fill="#d6d9df" font-size="12">U6, broad</text>
-  <rect x="230" y="132" width="162" height="24" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="402" y="150" fill="#f5b13d" font-size="12" font-weight="700">8.1%</text>
-  <line x1="40" y1="178" x2="680" y2="178" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="200" fill="#d6d9df" font-size="12">U6 adds discouraged workers and involuntary part-time workers. Participation: 61.8%.</text>
-  <text x="40" y="220" fill="#8b909b" font-size="11">Source: BLS household survey, May 2026.</text>
-</svg>
-<figcaption>In May 2026, the official U3 unemployment rate was <strong>4.3%</strong>, but the broader U6 measure, which includes discouraged workers and involuntary part-time workers, reached <strong>8.1%</strong>. With participation at <strong>61.8%</strong>, the gap between the two measures says something about labor-market quality, not only its volume. Source: BLS household survey.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Two unemployment rates, two readings</div>
+  <div class="gf-unit">May 2026, as a percentage of the labor force.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>U3, official</span><b>4.3%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:53.09%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>U6, broad</span><b>8.1%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>U6 adds discouraged workers and involuntary part-time workers. Participation: 61.8%.</p>
+    <p>Source: BLS household survey, May 2026.</p>
+  </div>
+  <figcaption>In May 2026, the official U3 unemployment rate was <strong>4.3%</strong>, but the broader U6 measure, which includes discouraged workers and involuntary part-time workers, reached <strong>8.1%</strong>. With participation at <strong>61.8%</strong>, the gap between the two measures says something about labor-market quality, not only its volume. Source: BLS household survey.</figcaption>
 </figure>
 
 Wages and hours remain, often neglected. In May, average hourly earnings rose **0.3%** on the month and **3.4%** year over year. But against **4.2%** inflation, that gain was negative in real terms: hourly purchasing power fell. The average workweek, stable at **34.3** hours, is a useful leading indicator because employers often adjust hours before headcount.

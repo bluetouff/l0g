@@ -23,26 +23,18 @@ This convenience rests on a useful fiction: the stable one-dollar net asset valu
 
 Money market funds are not all alike. Three families differ by what they hold, and hence by their risk-return trade-off.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="The three families of money market funds and what they hold" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Three families of money market funds</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Their assets, and the risk-return trade-off.</text>
-  <rect x="40" y="80" width="4" height="52" fill="#5eead4"></rect>
-  <text x="58" y="98" fill="#5eead4" font-size="13" font-weight="700">Government</text>
-  <text x="58" y="116" fill="#d6d9df" font-size="11.5">Treasury bills, agency debt, repo.</text>
-  <text x="58" y="132" fill="#8b909b" font-size="11.5">The safest, stable one-dollar NAV, the bulk of assets.</text>
-  <rect x="40" y="150" width="4" height="52" fill="#f5b13d"></rect>
-  <text x="58" y="168" fill="#f5b13d" font-size="13" font-weight="700">Prime</text>
-  <text x="58" y="186" fill="#d6d9df" font-size="11.5">Plus private commercial paper and certificates of deposit.</text>
-  <text x="58" y="202" fill="#8b909b" font-size="11.5">Higher yield, more risk, floating NAV for institutional funds.</text>
-  <rect x="40" y="220" width="4" height="52" fill="#7aa2f7"></rect>
-  <text x="58" y="238" fill="#7aa2f7" font-size="13" font-weight="700">Municipal</text>
-  <text x="58" y="256" fill="#d6d9df" font-size="11.5">Short-term debt of U.S. local governments.</text>
-  <text x="58" y="272" fill="#8b909b" font-size="11.5">Often tax-exempt income, a narrower market.</text>
-  <text x="360" y="292" fill="#8b909b" font-size="11" text-anchor="middle">Sources: SEC, Investment Company Institute.</text>
-</svg>
-<figcaption><strong>Government</strong> funds hold only state debt and repo, hence their safety and stable NAV. <strong>Prime</strong> funds add short private debt, higher-paying and riskier. <strong>Municipal</strong> funds target the tax advantage. Sources: SEC, ICI.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Three families of money market funds</div>
+  <div class="gf-unit">Their assets, and the risk-return trade-off.</div>
+  <dl class="gf-roster gf-explainer">
+    <div><dt>Government</dt><dd>Treasury bills, agency debt, repo. The safest, stable one-dollar NAV, the bulk of assets.</dd></div>
+    <div><dt>Prime</dt><dd>Plus private commercial paper and certificates of deposit. Higher yield, more risk, floating NAV for institutional funds.</dd></div>
+    <div><dt>Municipal</dt><dd>Short-term debt of U.S. local governments. Often tax-exempt income, a narrower market.</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Sources: SEC, Investment Company Institute.</p>
+  </div>
+  <figcaption><strong>Government</strong> funds hold only state debt and repo, hence their safety and stable NAV. <strong>Prime</strong> funds add short private debt, higher-paying and riskier. <strong>Municipal</strong> funds target the tax advantage. Sources: SEC, ICI.</figcaption>
 </figure>
 
 The distinction between government and [prime](/en/glossary/fonds-prime/) matters most. A government fund can hardly default, since it lends only to the state and against state collateral. A prime fund holds [commercial paper](/en/glossary/billet-de-tresorerie/) and certificates of deposit from companies and banks, which pay more but can lose value, or even become unsellable under stress. It is this prime family that broke the buck in 2008 and suffered the runs of 2020, while government funds saw money pour in seeking safety.
@@ -57,31 +49,20 @@ The rule also distinguishes two types of valuation. Government and retail funds 
 
 A money fund's nightmare has a name, [breaking the buck](/en/glossary/break-the-buck/): seeing its NAV fall below one dollar, precisely below 0.995, which materializes a loss. It is exceedingly rare, but devastating, because the fund's very structure encourages flight. The first to leave is repaid at par, at one dollar; those who stay inherit the losses. This first-mover advantage turns the slightest doubt into a run, a dynamic identical to that which threatens a bank, but on a vehicle meant to be risk-free.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="The run mechanism when a money fund breaks the buck" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Breaking the buck: the anatomy of a run</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Why a fund reputed safe can empty in a few days.</text>
-  <rect x="40" y="86" width="200" height="60" rx="6" fill="none" stroke="#ff4d87" stroke-width="1.5"></rect>
-  <text x="140" y="112" fill="#ff4d87" font-size="12" font-weight="700" text-anchor="middle">1. A loss on an asset</text>
-  <text x="140" y="130" fill="#8b909b" font-size="11" text-anchor="middle">an issuer default</text>
-  <rect x="260" y="86" width="200" height="60" rx="6" fill="none" stroke="#f5b13d" stroke-width="1.5"></rect>
-  <text x="360" y="112" fill="#f5b13d" font-size="12" font-weight="700" text-anchor="middle">2. NAV drops below $1</text>
-  <text x="360" y="130" fill="#8b909b" font-size="11" text-anchor="middle">the fund "breaks the buck"</text>
-  <rect x="480" y="86" width="200" height="60" rx="6" fill="none" stroke="#7aa2f7" stroke-width="1.5"></rect>
-  <text x="580" y="112" fill="#7aa2f7" font-size="12" font-weight="700" text-anchor="middle">3. Holders run</text>
-  <text x="580" y="130" fill="#8b909b" font-size="11" text-anchor="middle">first-mover advantage</text>
-  <line x1="240" y1="116" x2="260" y2="116" stroke="#5eead4" stroke-width="2"></line>
-  <polygon points="260,116 250,111 250,121" fill="#5eead4"></polygon>
-  <line x1="460" y1="116" x2="480" y2="116" stroke="#5eead4" stroke-width="2"></line>
-  <polygon points="480,116 470,111 470,121" fill="#5eead4"></polygon>
-  <path d="M580 146 C580 200 360 210 360 210 C360 210 200 210 160 160" fill="none" stroke="#5eead4" stroke-width="1.5" stroke-dasharray="5 4"></path>
-  <polygon points="160,160 171,161 165,152" fill="#5eead4"></polygon>
-  <text x="360" y="205" fill="#d6d9df" font-size="11.5" text-anchor="middle">Forced asset sales to repay, the NAV falls further.</text>
-  <text x="40" y="258" fill="#8b909b" font-size="11.5">Reserve Primary Fund, 2008: NAV fell to $0.97 after Lehman's collapse.</text>
-  <text x="40" y="277" fill="#8b909b" font-size="11.5">March 2020: the Fed created a backstop (MMLF) to halt the run on prime funds.</text>
-</svg>
-<figcaption>A loss pushes the value below one dollar, triggering a run, forcing sales that push the value down further. The <strong>Reserve Primary Fund</strong> broke the buck in 2008; in <strong>2020</strong>, the Fed had to backstop prime funds. Sources: SEC, Federal Reserve.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Breaking the buck: the anatomy of a run</div>
+  <div class="gf-unit">Why a fund reputed safe can empty in a few days.</div>
+  <ol class="gf-flow">
+    <li><b>A loss on an asset</b><span>an issuer default</span></li>
+    <li><b>NAV drops below $1</b><span>the fund &quot;breaks the buck&quot;</span></li>
+    <li><b>Holders run</b><span>first-mover advantage</span></li>
+  </ol>
+  <div class="gf-notes">
+    <p>Forced asset sales to repay, the NAV falls further.</p>
+    <p>Reserve Primary Fund, 2008: NAV fell to $0.97 after Lehman&#x27;s collapse.</p>
+    <p>March 2020: the Fed created a backstop (MMLF) to halt the run on prime funds.</p>
+  </div>
+  <figcaption>A loss pushes the value below one dollar, triggering a run, forcing sales that push the value down further. The <strong>Reserve Primary Fund</strong> broke the buck in 2008; in <strong>2020</strong>, the Fed had to backstop prime funds. Sources: SEC, Federal Reserve.</figcaption>
 </figure>
 
 History has two dates. In September 2008, the Reserve Primary Fund, the oldest U.S. money fund, held $785 million of Lehman Brothers commercial paper. The bank's collapse dropped its NAV to $0.97, triggering a general run on prime funds that only an exceptional federal guarantee stopped. In March 2020, the scenario nearly repeated: the dash for cash drained prime funds, and the Federal Reserve urgently created a support facility, the MMLF, to buy their assets and halt the panic. Twice in twelve years, a product sold as near-cash required the state's rescue.
@@ -98,30 +79,19 @@ Take a fund with $100 million in net assets and $6 million of gross redemptions,
 
 Beyond their internal mechanics, money funds matter because they are huge and concentrated on a precise segment. With nearly $8 trillion in assets, a record reached in May 2026 amid a flight to safety, they are one of the leading buyers of [Treasury bills](/en/glossary/t-bill/) and a pillar of the [repo](/en/guides/read-repo-market-sofr/) market. What they do with their cash irrigates the whole plumbing of short-term funding.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 290" role="img" aria-label="Money market fund assets and role in short-term funding" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="290" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">A $8 trillion reservoir</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Where the cash sits, and why it matters for short government debt.</text>
-  <line x1="40" y1="78" x2="680" y2="78" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="108" fill="#d6d9df" font-size="12.5">US money market fund assets</text>
-  <text x="330" y="112" fill="#5eead4" font-size="20" font-weight="700">~$8 trillion</text>
-  <text x="510" y="108" fill="#8b909b" font-size="11.5">record, May 2026</text>
-  <line x1="40" y1="126" x2="680" y2="126" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="156" fill="#d6d9df" font-size="12.5">Fed RRP facility</text>
-  <text x="330" y="160" fill="#ff4d87" font-size="17" font-weight="700">$2.5tn toward ~0</text>
-  <text x="510" y="156" fill="#8b909b" font-size="11.5">drained 2023 to 2025</text>
-  <line x1="40" y1="174" x2="680" y2="174" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="204" fill="#d6d9df" font-size="12.5">Market role</text>
-  <text x="330" y="208" fill="#7aa2f7" font-size="15" font-weight="700">major buyer</text>
-  <text x="510" y="204" fill="#8b909b" font-size="11.5">of T-bills and repo</text>
-  <line x1="40" y1="222" x2="680" y2="222" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="252" fill="#d6d9df" font-size="12.5">Market cousin</text>
-  <text x="330" y="256" fill="#f5b13d" font-size="15" font-weight="700">stablecoins</text>
-  <text x="510" y="252" fill="#8b909b" font-size="11.5">same T-bill reserves</text>
-  <text x="32" y="282" fill="#8b909b" font-size="11">Sources: Investment Company Institute, Federal Reserve, Bloomberg.</text>
-</svg>
-<figcaption>At <strong>$8 trillion</strong>, money funds are a leading buyer of short government debt, just as the Treasury issues record amounts. The draining of the <strong>RRP</strong> facility pushed them toward T-bills and market repo. Sources: ICI, Fed.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">A $8 trillion reservoir</div>
+  <div class="gf-unit">Where the cash sits, and why it matters for short government debt.</div>
+  <dl class="gf-roster">
+    <div><dt>US money market fund assets</dt><dd><b>~$8 trillion</b> <span class="gf-detail">record, May 2026</span></dd></div>
+    <div><dt>Fed RRP facility</dt><dd><b>$2.5tn toward ~0</b> <span class="gf-detail">drained 2023 to 2025</span></dd></div>
+    <div><dt>Market role</dt><dd><b>major buyer</b> <span class="gf-detail">of T-bills and repo</span></dd></div>
+    <div><dt>Market cousin</dt><dd><b>stablecoins</b> <span class="gf-detail">same T-bill reserves</span></dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Sources: Investment Company Institute, Federal Reserve, Bloomberg.</p>
+  </div>
+  <figcaption>At <strong>$8 trillion</strong>, money funds are a leading buyer of short government debt, just as the Treasury issues record amounts. The draining of the <strong>RRP</strong> facility pushed them toward T-bills and market repo. Sources: ICI, Fed.</figcaption>
 </figure>
 
 Their behaviour carries two signals. First, the Fed's reverse repo facility, the [RRP](/en/glossary/rrp/), where they parked spare cash, went from over $2.5 trillion in 2023 to near zero in 2025: that money went to seek yield elsewhere, notably in T-bills, absorbing part of the record issuance we described in our article on [Treasury auctions](/en/analysis/record-treasury-auctions-debt-referendum/). Second, the size of money funds is a barometer of risk aversion: when it swells fast, as in 2026, it often means investors prefer the paid safety of cash funds to the uncertainty of risk assets. Finally, a cousin was born of the same logic, payment [stablecoins](/en/glossary/stablecoin/), whose short Treasury-bill reserves make them money funds that dare not speak their name, as our [stablecoins guide](/en/guides/read-stablecoins-genius-act/) shows.

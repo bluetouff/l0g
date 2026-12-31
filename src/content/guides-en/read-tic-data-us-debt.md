@@ -31,26 +31,24 @@ Belgium is large because Euroclear is there. Luxembourg and Ireland are large be
 
 That last point matters for stability. [Federal Reserve research](https://www.federalreserve.gov/econres/notes/feds-notes/the-cross-border-trail-of-the-treasury-basis-trade-20251015.html) estimated that Cayman hedge-fund Treasury positions were undercounted by about **$1.4 trillion** at the end of 2024, with some exposure classified as domestic. Read naïvely, TIC can turn a leveraged arbitrage into “American savings.”
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="Treasuries by reported holder location. December 2025 · approximate USD billions. Custody centres can appear in the country table even when the ultimate holder lives elsewhere." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Treasuries by reported holder location</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">December 2025 · approximate USD billions</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M130 64V160" stroke="currentColor" stroke-width="0.8" opacity="0.42" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="12" y="77" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Japan</text>
-<path d="M130 73H275" stroke="currentColor" stroke-width="1" opacity="0.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M130 73H275.0" stroke="var(--color-signal)" stroke-width="5" opacity="0.88" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="347" y="77" text-anchor="end" font-size="11" font-weight="500" fill="currentColor">1,190</text>
-<text x="12" y="113" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">United Kingdom</text>
-<path d="M130 109H275" stroke="currentColor" stroke-width="1" opacity="0.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M130 109H235.16" stroke="var(--color-accent)" stroke-width="5" opacity="0.88" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="347" y="113" text-anchor="end" font-size="11" font-weight="500" fill="currentColor">863</text>
-<text x="12" y="149" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">China</text>
-<path d="M130 145H275" stroke="currentColor" stroke-width="1" opacity="0.15" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M130 145H213.34" stroke="currentColor" stroke-width="5" opacity="0.88" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="347" y="149" text-anchor="end" font-size="11" font-weight="500" fill="currentColor">684</text>
-</svg>
-<figcaption>Custody centres can appear in the country table even when the ultimate holder lives elsewhere. Source · US Treasury, TIC historical table.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Treasuries by reported holder location</div>
+  <div class="gf-unit">December 2025 · approximate USD billions</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Japan</span><b>1,190</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>United Kingdom</span><b>863</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:72.52%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>China</span><b>684</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:57.48%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+  </ul>
+  <figcaption>Custody centres can appear in the country table even when the ultimate holder lives elsewhere. Source · US Treasury, TIC historical table.</figcaption>
 </figure>
 
 ## Holdings, flows and price effects
@@ -61,21 +59,16 @@ The [March 2026 Treasury release, published May 18](https://home.treasury.gov/ne
 
 Compare stocks and flows for the same instrument and month. Moves between custodians can shift the holdings attributed to a country. The Treasury also explains that [flows by country](https://home.treasury.gov/data/treasury-international-capital-tic-system-home-page/frequently-asked-questions-regarding/ticfaq2) can reflect where an intermediary executed the transaction for a customer based elsewhere.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="Private buying and official selling. March 2026 · net purchases of Treasury notes and bonds. Combining private purchases with official sales yields $13.6 billion of net buying. Treasury bills are a separate category." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Private buying and official selling</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">March 2026 · net purchases of Treasury notes and bonds</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M190 60V163" stroke="currentColor" stroke-width="0.7" opacity="0.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="190" y="71" text-anchor="middle" font-size="10" font-weight="400" fill="currentColor">0</text>
-<path d="M190 88H326" stroke="var(--color-signal)" stroke-width="6" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="180" y="92" text-anchor="end" font-size="11" font-weight="400" fill="currentColor">Private  +$51.5bn</text>
-<path d="M90 119H190" stroke="var(--color-accent)" stroke-width="6" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="200" y="123" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Official  −$37.9bn</text>
-<path d="M190 150H226" stroke="var(--color-signal)" stroke-width="6" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="180" y="154" text-anchor="end" font-size="11" font-weight="400" fill="currentColor">Net  +$13.6bn</text>
-</svg>
-<figcaption>Combining private purchases with official sales yields $13.6 billion of net buying. Treasury bills are a separate category. Source · US Treasury, 18 May 2026 TIC release, lines 5 and 10.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Private buying and official selling</div>
+  <div class="gf-unit">March 2026 · net purchases of Treasury notes and bonds</div>
+  <div class="gf-label"><b>Private</b><span>+$51.5bn</span></div>
+  <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:50.00%;--gf-width:47.00%;--gf-fill:var(--color-signal)"></span></span>
+  <div class="gf-label"><b>Official</b><span>−$37.9bn</span></div>
+  <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:15.41%;--gf-width:34.59%;--gf-fill:var(--color-accent)"></span></span>
+  <div class="gf-label"><b>Net</b><span>+$13.6bn</span></div>
+  <span class="gf-meter gf-meter-signed" aria-hidden="true"><span style="--gf-start:50.00%;--gf-width:12.41%;--gf-fill:var(--color-signal)"></span></span>
+  <figcaption>Combining private purchases with official sales yields $13.6 billion of net buying. Treasury bills are a separate category. Source · US Treasury, 18 May 2026 TIC release, lines 5 and 10.</figcaption>
 </figure>
 
 ## China, the UK and the shift away from official buyers
@@ -84,22 +77,20 @@ Over the long run the [Treasury's historical table](https://ticdata.treasury.gov
 
 The second is the rise of custody centers and private buyers. In the [official and private totals published by Treasury](https://ticdata.treasury.gov/Publish/mfhhis01.txt), the share of foreign holdings owned by official institutions, central banks and sovereign funds, fell from above **53%** at the end of 2021 to roughly **42%** at the end of 2025, as the total stock of foreign holdings grew. Private holdings therefore increased over the period. This change in composition does not by itself establish which investors bought a particular new issue or how they would react to a yield shock.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="Official investors’ share fell. Share of foreign Treasury holdings · December readings. The official share fell as total foreign holdings grew. A smaller share alone gives no measure of official sales." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Official investors’ share fell</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Share of foreign Treasury holdings · December readings</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="12" y="81" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">2021</text>
-<text x="12" y="126" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">2025</text>
-<path d="M74 77H318M74 122H318" stroke="currentColor" stroke-width="1" opacity="0.35" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M74 77H203m-4 -4l4 4 -4 4" stroke="var(--color-signal)" stroke-width="2" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="176.5" cy="122" r="4" fill="var(--color-accent)"/>
-<text x="216" y="81" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Over 53%</text>
-<text x="189" y="126" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">About 42%</text>
-<text x="74" y="153" text-anchor="middle" font-size="10" font-weight="400" fill="currentColor">0%</text>
-<text x="318" y="153" text-anchor="middle" font-size="10" font-weight="400" fill="currentColor">100%</text>
-</svg>
-<figcaption>The official share fell as total foreign holdings grew. A smaller share alone gives no measure of official sales. Source · US Treasury, TIC historical table.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Official investors’ share fell</div>
+  <div class="gf-unit">Share of foreign Treasury holdings · December readings</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>2021</span><b>Over 53%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:53%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>2025</span><b>About 42%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:42%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <figcaption>The official share fell as total foreign holdings grew. A smaller share alone gives no measure of official sales. Source · US Treasury, TIC historical table.</figcaption>
 </figure>
 
 ## How to read TIC in practice

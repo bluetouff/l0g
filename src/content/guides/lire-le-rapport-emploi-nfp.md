@@ -25,24 +25,23 @@ Le NFP mesure la variation nette du nombre d'emplois salariés non agricoles sur
 
 Le piège central est ignoré de presque tous les commentaires : le NFP est une estimation, pas un comptage. Le BLS précise que l'intervalle de confiance à 90 % de la variation mensuelle est de l'ordre de plus ou moins **122 000**. Concrètement, le chiffre de mai à **172 000** est en réalité compris, à 90 % de confiance, entre environ **50 000** et **294 000**. Et tout chiffre publié sous **122 000** n'est statistiquement pas distinguable de zéro. À cela s'ajoute que la première estimation ne repose que sur environ **60 %** des réponses attendues, contre **70 %** avant la pandémie. Le nombre asséné comme un fait le premier vendredi est donc une première approximation, fondée sur une fraction d'un sondage qui ne couvre qu'un quart de l'emploi.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 250" role="img" aria-label="Intervalle de confiance à 90 pour cent autour du chiffre d'emploi de mai 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="250" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Un chiffre, une marge d'erreur que personne ne cite</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">NFP de mai 2026 et son intervalle de confiance à 90 %, en milliers d'emplois.</text>
-  <line x1="80" y1="150" x2="660" y2="150" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="80" y="172" fill="#8b909b" font-size="11" text-anchor="middle">0</text>
-  <text x="246" y="172" fill="#8b909b" font-size="11" text-anchor="middle">+100</text>
-  <text x="412" y="172" fill="#8b909b" font-size="11" text-anchor="middle">+200</text>
-  <text x="578" y="172" fill="#8b909b" font-size="11" text-anchor="middle">+300</text>
-  <rect x="163" y="120" width="404" height="26" fill="#f5b13d" opacity="0.35"></rect>
-  <text x="365" y="112" fill="#f5b13d" font-size="11" text-anchor="middle">de +50 000 à +294 000</text>
-  <line x1="365" y1="108" x2="365" y2="158" stroke="#5eead4" stroke-width="3"></line>
-  <text x="365" y="200" fill="#5eead4" font-size="13" font-weight="700" text-anchor="middle">+172 000 publié</text>
-  <line x1="80" y1="108" x2="80" y2="158" stroke="#ff4d87" stroke-width="2" stroke-dasharray="5 4"></line>
-  <text x="92" y="224" fill="#ff4d87" font-size="11">Sous +122 000, le chiffre n'est pas distinguable de zéro.</text>
-</svg>
-<figcaption>Le NFP de mai 2026, <strong>+172 000</strong>, porte un intervalle de confiance à 90 % d'environ plus ou moins <strong>122 000</strong>, soit une fourchette réelle de <strong>+50 000</strong> à <strong>+294 000</strong>. Tout chiffre publié sous <strong>122 000</strong> n'est pas statistiquement distinguable de zéro. Source : BLS, note technique de l'Employment Situation, mai 2026.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">L’intervalle de confiance du chiffre NFP</div>
+  <div class="gf-unit">NFP de mai 2026 et son intervalle de confiance à 90 %, en milliers d&#x27;emplois.</div>
+  <dl class="gf-grid">
+    <div><dt>Intervalle à 90 %</dt><dd>de +50 000 à +294 000</dd></div>
+    <div><dt>Estimation publiée</dt><dd>+172 000 publié</dd></div>
+  </dl>
+  <svg class="gf-plot" viewBox="0 0 320 33" role="img" aria-label="L’intervalle de confiance du chiffre NFP" style="width:100%;height:auto">
+    <path d="M10 24H310" fill="none" stroke="var(--color-line-strong)"/>
+    <rect x="60" y="13" width="244" height="9" rx="3" fill="var(--color-amber)" opacity=".8"/>
+    <path d="M182 7V26" stroke="var(--color-signal)" stroke-width="2.5"/>
+  </svg>
+  <div class="gf-scale"><span>0</span><span>+100</span><span>+200</span><span>+300</span></div>
+  <div class="gf-notes">
+    <p>Sous +122 000, le chiffre n&#x27;est pas distinguable de zéro.</p>
+  </div>
+  <figcaption>Le NFP de mai 2026, <strong>+172 000</strong>, porte un intervalle de confiance à 90 % d'environ plus ou moins <strong>122 000</strong>, soit une fourchette réelle de <strong>+50 000</strong> à <strong>+294 000</strong>. Tout chiffre publié sous <strong>122 000</strong> n'est pas statistiquement distinguable de zéro. Source : BLS, note technique de l'Employment Situation, mai 2026.</figcaption>
 </figure>
 
 ## Les révisions, ou pourquoi le premier chiffre ment souvent
@@ -51,20 +50,23 @@ Le rapport se corrige de deux façons, et c'est là que se joue l'essentiel. Cha
 
 Une fois par an ensuite, l'enquête entreprises est recalée sur les registres quasi exhaustifs de l'assurance chômage, c'est la révision de référence. L'écart entre l'estimation par sondage de mars et le décompte réel sert de mesure approchée de l'erreur totale. Or cette correction a été massive ces dernières années. La révision de référence préliminaire pour mars 2025 a retranché **911 000** emplois, soit **0,6 %** du total. Une fois le processus bouclé début 2026, la création d'emplois de l'année 2025 a été ramenée de **584 000** à **181 000**, une coupe de plus de **400 000** postes : le rythme réel n'était plus que d'environ **15 000** emplois par mois, contre les **48 000** affichés en temps réel. Pendant une grande partie de 2025, le marché du travail rapporté était près de trois fois plus vigoureux que la réalité confirmée ensuite. Lire le NFP, c'est donc toujours garder à l'esprit que le premier chiffre peut être effacé.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 260" role="img" aria-label="Révision de référence du BLS pour l'année 2025, chiffre rapporté contre chiffre révisé" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="260" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Quand la révision efface le chiffre</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Création d'emplois en 2025 : rythme mensuel moyen, en milliers.</text>
-  <text x="40" y="104" fill="#d6d9df" font-size="12">Annoncé en temps réel</text>
-  <rect x="40" y="114" width="384" height="30" fill="#8b909b" opacity="0.8"></rect>
-  <text x="432" y="135" fill="#d6d9df" font-size="13" font-weight="700">≈ 48 / mois</text>
-  <text x="40" y="176" fill="#ff4d87" font-size="12">Après révision de référence</text>
-  <rect x="40" y="186" width="120" height="30" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="168" y="207" fill="#ff4d87" font-size="13" font-weight="700">≈ 15 / mois</text>
-  <text x="40" y="246" fill="#8b909b" font-size="11" textLength="674" lengthAdjust="spacingAndGlyphs">Année 2025 ramenée de +584 000 à +181 000 emplois (révision préliminaire de mars : −911 000). Source : BLS.</text>
-</svg>
-<figcaption>La révision de référence a ramené la création d'emplois de 2025 de <strong>584 000</strong> à <strong>181 000</strong>, soit un rythme réel d'environ <strong>15 000</strong> par mois contre les <strong>48 000</strong> affichés sur le moment. La révision préliminaire pour mars 2025 retranchait à elle seule <strong>911 000</strong> emplois. Source : BLS, programme CES et révision de référence.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Quand la révision efface le chiffre</div>
+  <div class="gf-unit">Création d&#x27;emplois en 2025 : rythme mensuel moyen, en milliers.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Annoncé en temps réel</span><b>≈ 48 / mois</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Après révision de référence</span><b>≈ 15 / mois</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:31.25%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Année 2025 ramenée de +584 000 à +181 000 emplois (révision préliminaire de mars : −911 000). Source : BLS.</p>
+  </div>
+  <figcaption>La révision de référence a ramené la création d'emplois de 2025 de <strong>584 000</strong> à <strong>181 000</strong>, soit un rythme réel d'environ <strong>15 000</strong> par mois contre les <strong>48 000</strong> affichés sur le moment. La révision préliminaire pour mars 2025 retranchait à elle seule <strong>911 000</strong> emplois. Source : BLS, programme CES et révision de référence.</figcaption>
 </figure>
 
 ## Le chômage : U3, U6 et le piège de la participation
@@ -73,22 +75,24 @@ Le taux de chômage qui fait les titres est le U3 : le nombre de chômeurs rappo
 
 Le piège le plus contre-intuitif tient au taux de participation, soit la part de la population active dans la population totale, à **61,8 %** en mai. Le taux de chômage peut baisser pour deux raisons opposées : parce que des chômeurs trouvent un emploi, bonne nouvelle, ou parce que des personnes découragées cessent de chercher et sortent des statistiques, mauvaise nouvelle. Un chômage en repli porté par une participation qui s'effrite n'est pas un signe de santé. Toujours lire le taux de chômage avec le taux de participation : l'un sans l'autre se laisse facilement mal interpréter.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 230" role="img" aria-label="Taux de chômage large U6 contre taux officiel U3 en mai 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="230" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Deux taux de chômage, deux lectures</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Mai 2026, en pourcentage de la population active.</text>
-  <text x="40" y="104" fill="#d6d9df" font-size="12">U3 (officiel)</text>
-  <rect x="230" y="90" width="86" height="24" fill="#5eead4" opacity="0.9"></rect>
-  <text x="326" y="108" fill="#5eead4" font-size="12" font-weight="700">4,3 %</text>
-  <text x="40" y="146" fill="#d6d9df" font-size="12">U6 (large)</text>
-  <rect x="230" y="132" width="162" height="24" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="402" y="150" fill="#f5b13d" font-size="12" font-weight="700">8,1 %</text>
-  <line x1="40" y1="178" x2="680" y2="178" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="200" fill="#d6d9df" font-size="12">Le U6 ajoute découragés et temps partiel subi. Participation : 61,8 %.</text>
-  <text x="40" y="220" fill="#8b909b" font-size="11">Source : BLS, enquête ménages, mai 2026.</text>
-</svg>
-<figcaption>En mai 2026, le taux de chômage officiel U3 était de <strong>4,3 %</strong>, mais la mesure large U6, qui inclut découragés et temps partiel subi, atteignait <strong>8,1 %</strong>. Avec une participation de <strong>61,8 %</strong>, l'écart entre les deux mesures dit la qualité du marché, pas seulement son volume. Source : BLS, enquête ménages.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Deux taux de chômage, deux lectures</div>
+  <div class="gf-unit">Mai 2026, en pourcentage de la population active.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>U3 (officiel)</span><b>4,3 %</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:53.09%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>U6 (large)</span><b>8,1 %</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Le U6 ajoute découragés et temps partiel subi. Participation : 61,8 %.</p>
+    <p>Source : BLS, enquête ménages, mai 2026.</p>
+  </div>
+  <figcaption>En mai 2026, le taux de chômage officiel U3 était de <strong>4,3 %</strong>, mais la mesure large U6, qui inclut découragés et temps partiel subi, atteignait <strong>8,1 %</strong>. Avec une participation de <strong>61,8 %</strong>, l'écart entre les deux mesures dit la qualité du marché, pas seulement son volume. Source : BLS, enquête ménages.</figcaption>
 </figure>
 
 Restent les salaires et les heures, souvent négligés. En mai, le salaire horaire moyen a progressé de **0,3 %** sur le mois et de **3,4 %** sur un an. Mais rapporté à une inflation de **4,2 %**, ce gain est négatif en termes réels : le pouvoir d'achat horaire a reculé. La durée hebdomadaire du travail, stable à **34,3** heures, est un indicateur avancé utile, car les employeurs ajustent souvent les heures avant les effectifs.

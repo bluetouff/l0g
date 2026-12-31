@@ -23,29 +23,19 @@ The test covers only large banks, those above $100 billion in assets, sorted int
 
 Each February the Fed publishes a hypothetical sequence of shocks that it calls the “severely adverse” scenario. The exercise asks how much damage banks could withstand if several markets fell together. The 2026 scenario gives an idea of the scale of that test.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="The severely adverse scenario of the 2026 stress test" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">The tailor-made apocalypse of 2026</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">The "severely adverse" scenario designed by the Fed for the stress test.</text>
-  <line x1="40" y1="78" x2="680" y2="78" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="106" fill="#d6d9df" font-size="12.5">Equities</text>
-  <text x="300" y="110" fill="#ff4d87" font-size="19" font-weight="700">-58%</text>
-  <text x="440" y="106" fill="#8b909b" font-size="11.5">over the first three quarters</text>
-  <line x1="40" y1="124" x2="680" y2="124" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="152" fill="#d6d9df" font-size="12.5">VIX (fear index)</text>
-  <text x="300" y="156" fill="#f5b13d" font-size="19" font-weight="700">72</text>
-  <text x="440" y="152" fill="#8b909b" font-size="11.5">peak, an extreme crisis level</text>
-  <line x1="40" y1="170" x2="680" y2="170" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="198" fill="#d6d9df" font-size="12.5">Unemployment</text>
-  <text x="300" y="202" fill="#7aa2f7" font-size="19" font-weight="700">10%</text>
-  <text x="440" y="198" fill="#8b909b" font-size="11.5">from about 4% at the start</text>
-  <line x1="40" y1="216" x2="680" y2="216" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="244" fill="#d6d9df" font-size="12.5">Housing / commercial real estate</text>
-  <text x="300" y="248" fill="#ff4d87" font-size="19" font-weight="700">-30% / -39%</text>
-  <text x="32" y="284" fill="#8b909b" font-size="11">Source: Federal Reserve, 2026 stress test scenarios (February 2026).</text>
-</svg>
-<figcaption>A <strong>58%</strong> equity crash, a VIX at <strong>72</strong>, unemployment at <strong>10%</strong> and commercial real estate down <strong>39%</strong>: the scenario is a perfect storm, built to test balance sheets. Source: Federal Reserve.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">The 2026 bank stress scenario</div>
+  <div class="gf-unit">The &quot;severely adverse&quot; scenario designed by the Fed for the stress test.</div>
+  <dl class="gf-roster">
+    <div><dt>Equities</dt><dd><b>-58%</b> <span class="gf-detail">over the first three quarters</span></dd></div>
+    <div><dt>VIX (fear index)</dt><dd><b>72</b> <span class="gf-detail">peak, an extreme crisis level</span></dd></div>
+    <div><dt>Unemployment</dt><dd><b>10%</b> <span class="gf-detail">from about 4% at the start</span></dd></div>
+    <div><dt>Housing / commercial real estate</dt><dd>-30% / -39%</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Source: Federal Reserve, 2026 stress test scenarios (February 2026).</p>
+  </div>
+  <figcaption>A <strong>58%</strong> equity crash, a VIX at <strong>72</strong>, unemployment at <strong>10%</strong> and commercial real estate down <strong>39%</strong>: the scenario is a perfect storm, built to test balance sheets. Source: Federal Reserve.</figcaption>
 </figure>
 
 A milder baseline scenario provides a comparison, and the Fed sometimes adds an exploratory element to probe an emerging risk. But it is the severely adverse scenario that makes the headline, because it is the one that sets capital. The fact that banks know it in advance is both a strength, transparency, and a weakness, the incentive to optimize to it, to which we will return.
@@ -54,27 +44,28 @@ A milder baseline scenario provides a comparison, and the Fed sometimes adds an 
 
 Once the scenario is set, the Fed simulates, quarter by quarter over nine quarters, what it would do to each bank. On one side, it projects losses: loan defaults, trading write-downs, operational losses. On the other, it projects the revenue the bank would keep earning despite the crisis, [pre-provision net revenue](/en/glossary/ppnr/) or PPNR, the first cushion absorbing losses. The difference, applied to equity, traces the path of the [CET1](/en/glossary/cet1/) ratio throughout the shock.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 290" role="img" aria-label="The 2026 stress test result: the drawdown of the capital ratio" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="290" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">The 2026 result: a drawdown, not a collapse</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Aggregate common equity (CET1) ratio of the 32 banks, under the adverse scenario.</text>
-  <text x="40" y="92" fill="#d6d9df" font-size="12">Start (end-2025)</text>
-  <rect x="40" y="102" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="102" width="512" height="22" fill="#5eead4" opacity="0.9"></rect>
-  <text x="560" y="119" fill="#5eead4" font-size="12" font-weight="700">12.8%</text>
-  <text x="40" y="146" fill="#d6d9df" font-size="12">Trough under stress</text>
-  <rect x="40" y="156" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="156" width="448" height="22" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="496" y="173" fill="#f5b13d" font-size="12" font-weight="700">11.2%</text>
-  <text x="40" y="200" fill="#d6d9df" font-size="12">Regulatory minimum</text>
-  <rect x="40" y="210" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="210" width="180" height="22" fill="#ff4d87" opacity="0.85"></rect>
-  <text x="228" y="227" fill="#ff4d87" font-size="12" font-weight="700">4.5%</text>
-  <text x="40" y="262" fill="#8b909b" font-size="11.5">A 1.6-point drawdown, about $625bn of loan losses, all 32 banks above the threshold.</text>
-  <text x="32" y="282" fill="#8b909b" font-size="11">Source: Federal Reserve, DFAST 2026 results (24 June 2026).</text>
-</svg>
-<figcaption>The aggregate ratio falls from <strong>12.8% to 11.2%</strong> at its low, a 1.6-point drawdown, before recovering. It stays well above the <strong>4.5%</strong> minimum, despite about <strong>$625 billion</strong> of loan losses. All pass. Source: Federal Reserve.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">CET1 under the 2026 stress scenario</div>
+  <div class="gf-unit">Aggregate common equity (CET1) ratio of the 32 banks, under the adverse scenario.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Start (end-2025)</span><b>12.8%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Trough under stress</span><b>11.2%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:87.5%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Regulatory minimum</span><b>4.5%</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:35.16%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>A 1.6-point drawdown, about $625bn of loan losses, all 32 banks above the threshold.</p>
+    <p>Source: Federal Reserve, DFAST 2026 results (24 June 2026).</p>
+  </div>
+  <figcaption>The aggregate ratio falls from <strong>12.8% to 11.2%</strong> at its low, a 1.6-point drawdown, before recovering. It stays well above the <strong>4.5%</strong> minimum, despite about <strong>$625 billion</strong> of loan losses. All pass. Source: Federal Reserve.</figcaption>
 </figure>
 
 All thirty-two banks passed in 2026. Their aggregate capital ratio fell 1.6 percentage points and remained well above the minimum. For shareholders, the more useful figure is the capital buffer each bank must maintain over the following year.
@@ -97,30 +88,20 @@ The fourth limitation matters most during a bank run. The test focuses on whethe
 
 The Fed publishes scenarios in February and results in June. Check the applicable buffer and its effective date in the Fed’s published capital requirements. Compare the decline in each bank’s CET1 ratio to see which balance sheets are most exposed. Look for the largest losses in commercial real estate, credit cards or trading. Revenue before provisions helps absorb those losses before they eat into capital. The resulting buffer determines how much capital the bank must retain and how much it can use for share buybacks.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 330" role="img" aria-label="How to read a bank stress test result" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="330" fill="#0c0d10"></rect>
-  <text x="32" y="36" fill="#f5f6f8" font-size="17" font-weight="700">How to read a stress test</text>
-  <text x="32" y="57" fill="#8b909b" font-size="12">What to watch beyond the "pass or fail."</text>
-  <line x1="40" y1="74" x2="680" y2="74" stroke="#2a2c33" stroke-width="1"></line>
-  <circle cx="48" cy="97" r="5" fill="#ff4d87"></circle>
-  <text x="64" y="94" fill="#ff4d87" font-size="12.5" font-weight="700">The CET1 drawdown</text>
-  <text x="64" y="111" fill="#8b909b" font-size="11.5">the larger it is, the more the bank is exposed to the scenario's losses.</text>
-  <circle cx="48" cy="141" r="5" fill="#f5b13d"></circle>
-  <text x="64" y="138" fill="#f5b13d" font-size="12.5" font-weight="700">The stress buffer (SCB)</text>
-  <text x="64" y="155" fill="#8b909b" font-size="11.5">the capital requirement that follows, hence the room for buybacks.</text>
-  <circle cx="48" cy="185" r="5" fill="#7aa2f7"></circle>
-  <text x="64" y="182" fill="#7aa2f7" font-size="12.5" font-weight="700">The loss composition</text>
-  <text x="64" y="199" fill="#8b909b" font-size="11.5">where they come from: commercial real estate, credit cards, trading.</text>
-  <circle cx="48" cy="229" r="5" fill="#5eead4"></circle>
-  <text x="64" y="226" fill="#5eead4" font-size="12.5" font-weight="700">Pre-provision revenue (PPNR)</text>
-  <text x="64" y="243" fill="#8b909b" font-size="11.5">the cushion that absorbs the shock before capital is touched.</text>
-  <circle cx="48" cy="273" r="5" fill="#ff4d87"></circle>
-  <text x="64" y="270" fill="#ff4d87" font-size="12.5" font-weight="700">The blind spot: liquidity</text>
-  <text x="64" y="287" fill="#8b909b" font-size="11.5">the deposit run the test does not capture. The 2023 SVB case.</text>
-  <text x="32" y="318" fill="#8b909b" font-size="11">l0g reading, from the guide to bank soundness.</text>
-</svg>
-<figcaption>Five things outrank the binary verdict: the capital drawdown, the applicable stress buffer, the source of losses, the revenue cushion, and above all what the test does not see, <strong>the liquidity run</strong>. l0g reading.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">How to read a stress test</div>
+  <div class="gf-unit">What to watch beyond the &quot;pass or fail.&quot;</div>
+  <dl class="gf-roster gf-explainer">
+    <div><dt>The CET1 drawdown</dt><dd>the larger it is, the more the bank is exposed to the scenario&#x27;s losses.</dd></div>
+    <div><dt>The stress buffer (SCB)</dt><dd>Capital requirement applicable to the bank. Check its level and effective date.</dd></div>
+    <div><dt>The loss composition</dt><dd>where they come from: commercial real estate, credit cards, trading.</dd></div>
+    <div><dt>Pre-provision revenue (PPNR)</dt><dd>the cushion that absorbs the shock before capital is touched.</dd></div>
+    <div><dt>The blind spot: liquidity</dt><dd>the deposit run the test does not capture. The 2023 SVB case.</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>l0g reading, from the guide to bank soundness.</p>
+  </div>
+  <figcaption>Five things outrank the binary verdict: the capital drawdown, the applicable stress buffer, the source of losses, the revenue cushion, and above all what the test does not see, <strong>the liquidity run</strong>. l0g reading.</figcaption>
 </figure>
 
 A stress test tells you how a bank might weather the recession the Fed modelled. Our [guide to bank soundness](/en/guides/read-bank-health/) takes up the next question. If depositors rushed to withdraw their money, how much cash could the bank raise, and what losses would it incur selling assets?

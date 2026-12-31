@@ -40,32 +40,30 @@ The year 2026 delivers a lesson no textbook would have dared to write ten years 
 
 Over the same period, France slid the other way. Its ten-year OAT reached **3.94%** in the spring of 2026, its highest since 2009, and the OAT-Bund spread widened to around **80 points**, including a political risk premium estimated at 20 to 25 points over fair value. The three major agencies downgraded the French signature within twelve months, joined by KBRA, which cut the rating to AA-. French state interest costs are set to reach **€59.3 billion** in 2026, against €36.2 billion in 2020: the cost of the slide reads directly in the budget. To interpret these rating moves, our guide on [reading a credit rating](/en/guides/read-credit-ratings/) lays out the agencies' grid.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 360" role="img" aria-label="Reversal of hierarchy between the French OAT-Bund spread and the Italian BTP-Bund spread, 2022 to 2026" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="360" fill="#0c0d10"/>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">The reversal of hierarchy</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12" textLength="682" lengthAdjust="spacingAndGlyphs">Spread against the German Bund, in basis points. The former laggard slips below the former star pupil.</text>
-  <line x1="70" y1="90" x2="70" y2="280" stroke="#2a2c33" stroke-width="1"/>
-  <line x1="70" y1="280" x2="680" y2="280" stroke="#2a2c33" stroke-width="1"/>
-  <text x="60" y="98" fill="#8b909b" font-size="10" text-anchor="end">250</text>
-  <text x="60" y="185" fill="#8b909b" font-size="10" text-anchor="end">125</text>
-  <text x="60" y="284" fill="#8b909b" font-size="10" text-anchor="end">0</text>
-  <text x="130" y="300" fill="#8b909b" font-size="10" text-anchor="middle">Sep 2022</text>
-  <text x="400" y="300" fill="#8b909b" font-size="10" text-anchor="middle">2024</text>
-  <text x="640" y="300" fill="#8b909b" font-size="10" text-anchor="middle">mid-2026</text>
-  <polyline points="130,90 300,150 470,210 640,229" fill="none" stroke="#ff4d87" stroke-width="2.5"/>
-  <circle cx="130" cy="90" r="4" fill="#ff4d87"/>
-  <circle cx="640" cy="229" r="4" fill="#ff4d87"/>
-  <text x="140" y="84" fill="#ff4d87" font-size="11">BTP-Bund: 251</text>
-  <text x="632" y="222" fill="#ff4d87" font-size="11" text-anchor="end">~68</text>
-  <polyline points="130,257 300,250 470,235 640,218" fill="none" stroke="#5eead4" stroke-width="2.5"/>
-  <circle cx="130" cy="257" r="4" fill="#5eead4"/>
-  <circle cx="640" cy="218" r="4" fill="#5eead4"/>
-  <text x="140" y="272" fill="#5eead4" font-size="11">OAT-Bund: ~30</text>
-  <text x="632" y="210" fill="#5eead4" font-size="11" text-anchor="end">~80</text>
-  <text x="70" y="336" fill="#8b909b" font-size="11" textLength="644" lengthAdjust="spacingAndGlyphs">Sources: Italian MEF, Borsa Italiana, Ideal Investisseur (Banque de France, Bundesbank data). Schematic path.</text>
-</svg>
-<figcaption>In less than four years, the Italian spread collapsed while the French one widened, until they crossed. The geography of European sovereign risk has reorganised around fiscal trajectory and political stability, not the old North-South divide. Schematic path drawn from the points cited.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">French and Italian spreads against the Bund</div>
+  <div class="gf-unit">Basis points, schematic path between observations</div>
+  <div class="gf-series"><span style="--gf-series-color:var(--color-accent)">BTP–Bund</span><span style="--gf-series-color:var(--color-signal)">OAT–Bund</span></div>
+  <svg class="gf-plot" viewBox="0 0 360 112" role="img" aria-label="French and Italian spreads against the Bund" style="width:100%;height:auto">
+    <path d="M12 12V98H348" fill="none" stroke="var(--color-line-strong)"/>
+    <path d="M20 14L122 42L229 68L340 77" fill="none" stroke="var(--color-accent)" stroke-width="2.3"/>
+    <path d="M20 87L122 84L229 78L340 73" fill="none" stroke="var(--color-signal)" stroke-width="2.3"/>
+    <circle cx="20" cy="14" r="3" fill="var(--color-accent)"/>
+    <circle cx="340" cy="77" r="3" fill="var(--color-accent)"/>
+    <circle cx="20" cy="87" r="3" fill="var(--color-signal)"/>
+    <circle cx="340" cy="73" r="3" fill="var(--color-signal)"/>
+  </svg>
+  <table class="gf-series-table">
+    <thead><tr><th scope="col">Spread</th><th scope="col">Sep 2022</th><th scope="col">mid-2026</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">BTP–Bund</th><td>251</td><td>~68</td></tr>
+      <tr><th scope="row">OAT–Bund</th><td>~30</td><td>~80</td></tr>
+    </tbody>
+  </table>
+  <div class="gf-notes">
+    <p>Sources: Italian MEF, Borsa Italiana, Ideal Investisseur (Banque de France, Bundesbank data). Schematic path.</p>
+  </div>
+  <figcaption>In less than four years, the Italian spread collapsed while the French one widened, until they crossed. The geography of European sovereign risk has reorganised around fiscal trajectory and political stability, not the old North-South divide. Schematic path drawn from the points cited.</figcaption>
 </figure>
 
 ## The ECB's safety net: the TPI
@@ -91,6 +89,7 @@ The market effect is twofold, and it touches everyone. On one side, a far more a
 The spread does not say everything: it must be read alongside the stock of debt relative to GDP, which sets the long-run trajectory. At the end of 2025, the euro area posted public debt of **87.8%** of GDP according to Eurostat, but the dispersion is the real story. Greece peaks at 146%, Italy at 137%, France at 116%, Belgium at 108%, Spain at 101%, while Germany stays below two-thirds of GDP. This map explains why the market now watches each country's speed of drift more than the old North versus South divide: Greece is deleveraging, France is slipping, and the ranking is being reordered.
 
 <InfographicBars
+  responsive
   title="Public debt relative to GDP, end of 2025"
   subtitle="Debt-to-GDP ratio of the euro area's main issuers, in % of GDP."
   max={150}

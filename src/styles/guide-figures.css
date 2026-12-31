@@ -82,3 +82,123 @@
 .guide-figure svg + .gf-dates { margin-inline-start: auto; }
 .guide-figure svg + .gf-label { margin-top: .9rem; }
 .guide-figure .gf-end { text-align: end; }
+
+/* The drawings scale with the column. Labels use the reader's font size. */
+.guide-figure :is(.gf-bars, .gf-roster, .gf-flow, .gf-grid) {
+  margin: .85rem 0 0;
+  padding: 0;
+}
+.guide-figure :is(dt, dd) { margin: 0; }
+.guide-figure .gf-bars { display: grid; gap: .65rem; }
+.guide-figure .gf-bar-row .gf-label { margin-bottom: .23rem; }
+.guide-figure .gf-roster dd b {
+  color: var(--color-bright);
+  font-weight: 550;
+}
+.guide-figure :is(.gf-roster, .gf-flow) > div {
+  padding: .5rem 0;
+  border-bottom: 1px solid var(--color-line);
+}
+.guide-figure .gf-roster > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: .2rem .85rem;
+}
+.guide-figure .gf-roster dt { color: var(--color-bright); }
+.guide-figure .gf-detail { color: var(--color-nav-idle); }
+.guide-figure .gf-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .85rem;
+}
+.guide-figure .gf-grid > div {
+  border-top: 2px solid var(--color-line-strong);
+  padding-top: .55rem;
+}
+.guide-figure .gf-grid dt {
+  color: var(--color-bright);
+  font-weight: 550;
+}
+.guide-figure .gf-grid dd { margin-top: .3rem; }
+.guide-figure .gf-flow {
+  border-inline-start: 2px solid var(--color-line-strong);
+  padding-inline-start: 1rem;
+}
+.guide-figure .gf-flow > li {
+  margin: 0;
+  padding: .45rem 0;
+  color: var(--color-prose);
+}
+.guide-figure .gf-flow li::marker { color: var(--color-signal); }
+.guide-figure .gf-flow b { color: var(--color-bright); font-weight: 550; }
+.guide-figure .gf-flow span { display: block; }
+.guide-figure .gf-notes { margin-top: .85rem; }
+.prose .guide-figure .gf-notes p {
+  margin: .24rem 0 0;
+  font: inherit;
+  color: var(--color-nav-idle);
+}
+.guide-figure .gf-source { display: block; margin-top: .3rem; }
+.guide-figure .gf-series {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem 1rem;
+  margin-top: .55rem;
+  color: var(--color-nav-idle);
+}
+.guide-figure .gf-series span::before {
+  content: '';
+  display: inline-block;
+  vertical-align: .2em;
+  width: 1em;
+  height: .17em;
+  margin-inline-end: .4em;
+  background: var(--gf-series-color, var(--color-signal));
+}
+.guide-figure .gf-plot { margin-top: .8rem; }
+.guide-figure .gf-em {
+  color: var(--color-bright);
+  font-weight: 550;
+}
+.guide-figure .gf-label + svg.gf-plot { margin-top: .25rem; }
+.guide-figure :is(svg.gf-plot, .gf-series) + .gf-label { margin-top: .8rem; }
+.prose .guide-figure table.gf-series-table { margin-block: .8rem 0; }
+.prose .guide-figure .gf-series-table :is(td, th):not(:first-child) { text-align: end; }
+.prose .guide-figure .gf-bars { list-style: none; padding: 0; }
+.prose .guide-figure .gf-bars > li { margin: 0; }
+.guide-figure .gf-meter {
+  display: flex;
+  position: relative;
+  height: .42rem;
+  background: var(--color-surface-2);
+  border-radius: .25rem;
+  overflow: hidden;
+  margin-top: .2rem;
+}
+.guide-figure .gf-meter > span { width: var(--gf-width); background: var(--gf-fill); }
+.guide-figure .gf-meter-split { height: .7rem; }
+.guide-figure .gf-meter-signed > span { position: absolute; inset: 0 auto 0 var(--gf-start); }
+.guide-figure .gf-meter-signed::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 50%;
+  border-inline-start: 1px solid var(--color-nav-idle);
+}
+.guide-figure :is(.gf-meter,.gf-series) + .gf-label { margin-top: .65rem; }
+.guide-figure .gf-dots { display: flex; flex-wrap: wrap; gap: .32rem; margin-top: .35rem; }
+.guide-figure .gf-dots > span { width: .43rem; height: .43rem; border-radius: 50%; background: var(--gf-fill); }
+
+/* Keep long rankings and explanatory rows compact without shrinking the type. */
+.guide-figure .gf-bars:has(> li:nth-child(7)) > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: .7rem;
+}
+.guide-figure .gf-bars:has(> li:nth-child(7)) :is(.gf-label, .gf-meter) { margin: 0; }
+.guide-figure .gf-bars:has(> li:nth-child(7)) { gap: .55rem; }
+.guide-figure .gf-plot { max-width: 30rem; margin-inline: auto; }
+.guide-figure .gf-plot + .gf-scale { max-width: 30rem; margin-inline: auto; }
+@media (max-width: 490px) {
+  .guide-figure .gf-roster.gf-explainer > div { grid-template-columns: minmax(0, 1fr); gap: .13rem; }
+}

@@ -40,24 +40,25 @@ Ce bel équilibre à trois prix a volé en éclats en 2025. La raison n'est pas 
 
 En 2025, Washington a invoqué la [Section 232](/glossaire/section-232/) de sa loi commerciale, celle qui autorise des tarifs sur les importations jugées menaçantes pour la sécurité nationale, pour viser le cuivre. L'annonce d'un tarif à venir a déclenché une ruée : les négociants ont précipité des cargaisons vers les États-Unis avant l'entrée en vigueur, gonflant les stocks du COMEX à un record d'environ 650 000 tonnes, et faisant bondir le prix new-yorkais bien au-dessus du prix londonien.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 290" role="img" aria-label="L'écart de prix entre le COMEX de New York et le LME de Londres" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="290" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Le grand écart COMEX-LME</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Le tarif américain (Section 232) écarte le prix new-yorkais du prix mondial.</text>
-  <text x="40" y="96" fill="#d6d9df" font-size="12">LME Londres (prix mondial), courbe à plat</text>
-  <rect x="40" y="106" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="106" width="440" height="22" fill="#5eead4" opacity="0.9"></rect>
-  <text x="488" y="123" fill="#5eead4" font-size="12" font-weight="700">~13 300 $/t</text>
-  <text x="40" y="150" fill="#d6d9df" font-size="12">COMEX New York, tiré par le tarif (vers 2027)</text>
-  <rect x="40" y="160" width="600" height="22" fill="#2a2c33"></rect>
-  <rect x="40" y="160" width="500" height="22" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="548" y="177" fill="#ff4d87" font-size="12" font-weight="700">~14 500 $/t</text>
-  <text x="40" y="212" fill="#d6d9df" font-size="12.5">Stocks COMEX à un record (~650 kt), gonflés par l'anticipation.</text>
-  <text x="40" y="232" fill="#d6d9df" font-size="12.5">Tarif sur le cuivre raffiné : 15 % en 2027, puis 30 % en 2028.</text>
-  <text x="32" y="272" fill="#8b909b" font-size="11">Sources : COMEX, LME, Goldman Sachs Research, ING. Ordres de grandeur 2026-2027.</text>
-</svg>
-<figcaption>Le prix new-yorkais s'est détaché du prix mondial : la prime reflète le tarif à venir, <strong>15 % en 2027 puis 30 % en 2028</strong>. Goldman estime qu'un tarif de 25 % ou plus élargit l'écart COMEX-LME de <strong>0,30 à 0,80 dollar la livre</strong>. Sources : Goldman Sachs, ING.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Le grand écart COMEX-LME</div>
+  <div class="gf-unit">Le tarif américain (Section 232) écarte le prix new-yorkais du prix mondial.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>LME Londres (prix mondial), courbe à plat</span><b>~13 300 $/t</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:91.72%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>COMEX New York, tiré par le tarif (vers 2027)</span><b>~14 500 $/t</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Stocks COMEX à un record (~650 kt), gonflés par l&#x27;anticipation.</p>
+    <p>Tarif sur le cuivre raffiné : 15 % en 2027, puis 30 % en 2028.</p>
+    <p>Sources : COMEX, LME, Goldman Sachs Research, ING. Ordres de grandeur 2026-2027.</p>
+  </div>
+  <figcaption>Le prix new-yorkais s'est détaché du prix mondial : la prime reflète le tarif à venir, <strong>15 % en 2027 puis 30 % en 2028</strong>. Goldman estime qu'un tarif de 25 % ou plus élargit l'écart COMEX-LME de <strong>0,30 à 0,80 dollar la livre</strong>. Sources : Goldman Sachs, ING.</figcaption>
 </figure>
 
 Ce grand écart est riche d'enseignements. Il rappelle que le cuivre n'est pas un prix unique mais une famille de prix, et qu'un choc réglementaire peut les désaligner durablement. Il montre aussi comment un tarif, avant même d'exister pleinement, déforme les flux physiques : on stocke aux États-Unis ce qui manque ailleurs, créant une pénurie apparente à Londres et une abondance à New York. Pour l'arbitragiste, l'écart est une opportunité ; pour l'industriel américain, c'est un surcoût. Lire le cuivre en 2026, c'est d'abord se demander de quel prix on parle.
@@ -80,24 +81,24 @@ La demande de cuivre a longtemps eu un nom : la Chine, qui absorbe à elle seule
 
 Au-delà de la Chine, l'électrification mondiale installe un plancher de demande structurelle. Réseaux à moderniser, véhicules électriques, éolien et solaire, centres de données : tous sont voraces en cuivre.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 280" role="img" aria-label="L'intensité en cuivre de l'électrification comparée à un véhicule thermique" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="280" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Le cuivre, métal de l'électrification</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Intensité en cuivre, rapportée à celle d'un véhicule thermique.</text>
-  <text x="40" y="96" fill="#d6d9df" font-size="12">Voiture thermique (référence)</text>
-  <rect x="40" y="106" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="106" width="150" height="20" fill="#8b909b" opacity="0.75"></rect>
-  <text x="198" y="121" fill="#8b909b" font-size="11" font-weight="700">1x (~20-25 kg)</text>
-  <text x="40" y="146" fill="#d6d9df" font-size="12">Voiture électrique</text>
-  <rect x="40" y="156" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="156" width="540" height="20" fill="#5eead4" opacity="0.9"></rect>
-  <text x="588" y="171" fill="#5eead4" font-size="11" font-weight="700">~3 à 4x</text>
-  <text x="40" y="200" fill="#d6d9df" font-size="12.5">Réseaux, éolien, solaire, centres de données :</text>
-  <text x="40" y="220" fill="#f5b13d" font-size="12.5" font-weight="700">forte intensité, demande structurelle nouvelle.</text>
-  <text x="32" y="262" fill="#8b909b" font-size="11">Sources : Agence internationale de l'énergie, Copper Alliance. Ordres de grandeur.</text>
-</svg>
-<figcaption>Une voiture électrique contient environ <strong>trois à quatre fois</strong> plus de cuivre qu'un modèle thermique, et les réseaux comme les renouvelables en réclament davantage encore. L'électrification installe une demande structurelle que la seule conjoncture ne dicte plus. Sources : AIE, Copper Alliance.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Le cuivre, métal de l&#x27;électrification</div>
+  <div class="gf-unit">Intensité en cuivre, rapportée à celle d&#x27;un véhicule thermique.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Voiture thermique (référence)</span><b>1x (~20-25 kg)</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:25%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Voiture électrique</span><b>~3 à 4x</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:88%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Réseaux, éolien, solaire, centres de données : forte intensité, demande structurelle nouvelle.</p>
+    <p>Sources : Agence internationale de l&#x27;énergie, Copper Alliance. Ordres de grandeur.</p>
+  </div>
+  <figcaption>Une voiture électrique contient environ <strong>trois à quatre fois</strong> plus de cuivre qu'un modèle thermique, et les réseaux comme les renouvelables en réclament davantage encore. L'électrification installe une demande structurelle que la seule conjoncture ne dicte plus. Sources : AIE, Copper Alliance.</figcaption>
 </figure>
 
 Reste une nuance d'analyste, pour ne pas verser dans le récit du super-cycle inévitable. Un prix élevé appelle des réponses : substitution du cuivre par l'aluminium dans certains usages, recyclage accru, efficacité. Et une récession mondiale sévère ferait chuter la demande cyclique bien plus vite que l'électrification ne la soutient. Le déficit est probable, il n'est pas garanti, et les prévisions de pénurie se sont souvent trompées par le passé.

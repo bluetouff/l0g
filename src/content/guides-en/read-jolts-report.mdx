@@ -28,6 +28,7 @@ JOLTS is read through five series. **Job openings** measure unsatisfied labor de
 In May 2026 the U.S. economy had **7.6 million** openings, **5.2 million** hires, **3.1 million** quits, **1.7 million** layoffs and discharges, and **5.1 million** total separations. These rounded levels come from the [archived May release](https://www.bls.gov/news.release/archives/jolts_06302026.htm). Quits and layoffs are components of separations, so do not add them to the total.
 
 <InfographicBars
+  responsive
   title="Openings and labour flows"
   subtitle="May 2026 · millions · adjusted"
   compact={true}
@@ -52,6 +53,7 @@ The quits rate is quits during the month divided by employment, expressed as a p
 In the fixed May example, the release reports a **3.3%** hiring rate, **3.2%** total-separations rate, **1.9%** quits rate and **1.1%** layoffs-and-discharges rate. Use the published rates: dividing rounded headline counts can produce a different result. [BLS, tables 2–5](https://www.bls.gov/news.release/archives/jolts_06302026.htm).
 
 <InfographicBars
+  responsive
   title="Hiring and departure rates"
   subtitle="May 2026 · % of employment · adjusted"
   compact={true}
@@ -80,22 +82,21 @@ The Beveridge curve links the job openings rate and the unemployment rate. In no
 
 A movement along the curve and a shift of the curve have different interpretations. Compare several observations before describing a change in matching efficiency. The curve does not supply a fixed point at which vacancies must turn into unemployment. JOLTS is evidence for a labour-market assessment alongside payrolls, household employment and other indicators.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 360 176" role="img" aria-label="Vacancies and unemployment. Beveridge curve · schematic relationship between rates. On the steep section, the opening rate can fall substantially while unemployment rises only slightly. The drawing shows a possible path, not a forecast." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
-<text x="12" y="21" text-anchor="start" font-size="13" font-weight="550" fill="currentColor">Vacancies and unemployment</text>
-<text x="12" y="40" text-anchor="start" font-size="10.5" font-weight="400" fill="currentColor">Beveridge curve · schematic relationship between rates</text>
-<path d="M12 52H348" stroke="currentColor" stroke-width="0.75" opacity="0.22" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M45 71V141H336" stroke="currentColor" stroke-width="0.85" opacity="0.58" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M77 67C85 128 153 129 308 134" stroke="var(--color-signal)" stroke-width="2" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<circle cx="80" cy="81" r="3" fill="currentColor"/>
-<circle cx="103" cy="112" r="3" fill="currentColor"/>
-<path d="M87 82L105 104m-7 -2l7 2 0 -7" stroke="var(--color-accent)" stroke-width="1.4" opacity="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<text x="121" y="78" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">Fewer vacancies</text>
-<text x="121" y="94" text-anchor="start" font-size="11" font-weight="400" fill="currentColor">on the steep section</text>
-<text x="29" y="66" text-anchor="start" font-size="10" font-weight="400" fill="currentColor">Job openings ↑</text>
-<text x="336" y="160" text-anchor="end" font-size="10.5" font-weight="400" fill="currentColor">Unemployment →</text>
-</svg>
-<figcaption>On the steep section, the opening rate can fall substantially while unemployment rises only slightly. The drawing shows a possible path, not a forecast. Source · BLS definitions, l0g illustration.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Vacancies and unemployment</div>
+  <div class="gf-unit">Beveridge curve · schematic relationship between rates</div>
+  <svg class="gf-plot" viewBox="0 0 360 104" role="img" aria-label="Vacancies and unemployment" style="width:100%;height:auto">
+    <path d="M40 11V90H340" fill="none" stroke="var(--color-line-strong)"/>
+    <path d="M66 14C78 76 160 76 306 81" fill="none" stroke="var(--color-signal)" stroke-width="2.5"/>
+    <circle cx="72" cy="34" r="3" fill="currentColor"/>
+    <circle cx="100" cy="58" r="3" fill="currentColor"/>
+    <path d="M81 36L102 52m-7 -1l7 1 -1 -7" fill="none" stroke="var(--color-accent)" stroke-width="1.7"/>
+  </svg>
+  <div class="gf-scale"><span>Job openings ↑</span><span>Unemployment →</span></div>
+  <div class="gf-notes">
+    <p>Fewer vacancies on the steep section</p>
+  </div>
+  <figcaption>On the steep section, the opening rate can fall substantially while unemployment rises only slightly. The drawing shows a possible path, not a forecast. Source · BLS definitions, l0g illustration.</figcaption>
 </figure>
 
 ## Measurement traps

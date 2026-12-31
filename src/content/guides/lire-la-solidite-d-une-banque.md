@@ -23,30 +23,31 @@ Le capital est le matelas d'absorption des pertes. La mesure reine est le ratio 
 
 Les accords de [Bâle III](/glossaire/bale-iii/) empilent plusieurs exigences. Le minimum de CET1 est de 4,5 % des actifs pondérés, auquel s'ajoute un coussin de conservation de 2,5 %, portant le plancher effectif à 7 %. Les banques systémiques ([G-SIB](/glossaire/g-sib/)) subissent une surcharge supplémentaire, de 1 à 3,5 points, et les grandes banques détiennent en pratique un coussin de gestion au-delà.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 320" role="img" aria-label="Les niveaux d'exigence de fonds propres CET1 sous Bâle III" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="320" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">L'échelle du capital, en pourcentage des actifs pondérés</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Exigences de CET1 sous Bâle III, du minimum au niveau réellement détenu.</text>
-  <text x="40" y="88" fill="#d6d9df" font-size="12">Minimum CET1</text>
-  <rect x="40" y="98" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="98" width="193" height="20" fill="#5eead4" opacity="0.9"></rect>
-  <text x="241" y="113" fill="#5eead4" font-size="11" font-weight="700">4,5 %</text>
-  <text x="40" y="136" fill="#d6d9df" font-size="12">+ coussin de conservation</text>
-  <rect x="40" y="146" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="146" width="300" height="20" fill="#7aa2f7" opacity="0.9"></rect>
-  <text x="348" y="161" fill="#7aa2f7" font-size="11" font-weight="700">7,0 %</text>
-  <text x="40" y="184" fill="#d6d9df" font-size="12">+ surcharge systémique (G-SIB)</text>
-  <rect x="40" y="194" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="194" width="450" height="20" fill="#f5b13d" opacity="0.9"></rect>
-  <text x="498" y="209" fill="#f5b13d" font-size="11" font-weight="700">jusqu'à ~10,5 %</text>
-  <text x="40" y="232" fill="#d6d9df" font-size="12">Niveau détenu par les grandes banques</text>
-  <rect x="40" y="242" width="600" height="20" fill="#2a2c33"></rect>
-  <rect x="40" y="242" width="536" height="20" fill="#8b909b" opacity="0.7"></rect>
-  <text x="584" y="257" fill="#8b909b" font-size="11" font-weight="700">~12-13 %</text>
-  <text x="32" y="300" fill="#8b909b" font-size="11">Sources : Comité de Bâle, Réserve fédérale. Surcharge G-SIB de 1 à 3,5 points selon la banque.</text>
-</svg>
-<figcaption>Du minimum de <strong>4,5 %</strong> au plancher effectif de <strong>7 %</strong> une fois le coussin de conservation ajouté, jusqu'à <strong>10,5 %</strong> pour les banques systémiques. Les grandes banques détiennent en pratique un matelas supplémentaire. Sources : Comité de Bâle, Fed.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">L&#x27;échelle du capital, en pourcentage des actifs pondérés</div>
+  <div class="gf-unit">Exigences de CET1 sous Bâle III, du minimum au niveau réellement détenu.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Minimum CET1</span><b>4,5 %</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:35%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>+ coussin de conservation</span><b>7,0 %</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:54%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>+ surcharge systémique (G-SIB)</span><b>jusqu&#x27;à ~10,5 %</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:81%;--gf-fill:var(--color-accent)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Niveau détenu par les grandes banques</span><b>~12-13 %</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:96%;--gf-fill:var(--color-muted)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Sources : Comité de Bâle, Réserve fédérale. Surcharge G-SIB de 1 à 3,5 points selon la banque.</p>
+  </div>
+  <figcaption>Du minimum de <strong>4,5 %</strong> au plancher effectif de <strong>7 %</strong> une fois le coussin de conservation ajouté, jusqu'à <strong>10,5 %</strong> pour les banques systémiques. Les grandes banques détiennent en pratique un matelas supplémentaire. Sources : Comité de Bâle, Fed.</figcaption>
 </figure>
 
 Un second garde-fou complète le dispositif, le [ratio de levier](/glossaire/ratio-de-levier/). Il rapporte les fonds propres au total des expositions sans les pondérer par le risque, et empêche ainsi une banque de paraître solide en ne détenant que des actifs jugés « sans risque » par les modèles. Une banque bien notée sur le CET1 mais faible sur le levier détient peu de capital rapporté à sa taille brute : le double regard est indispensable.
@@ -61,26 +62,24 @@ Ces ratios ont une limite, révélée par 2023 : ils raisonnent sur un stress de
 
 Voici le mécanisme le plus subtil, et le plus dangereux. Quand une banque achète des obligations et que les taux d'intérêt montent, la valeur de marché de ces obligations baisse. Mais que cette baisse apparaisse ou non dans ses comptes dépend d'un choix comptable. Les titres classés « disponibles à la vente » ([AFS](/glossaire/htm-afs/)) sont réévalués au prix de marché, et leurs moins-values transitent par un poste des fonds propres appelé [AOCI](/glossaire/aoci/). Les titres classés « détenus jusqu'à l'échéance » ([HTM](/glossaire/htm-afs/)) restent inscrits au coût d'achat : leur perte latente n'apparaît nulle part au bilan, tant que la banque ne les vend pas.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Pertes latentes dissimulées dans un portefeuille détenu jusqu'à l'échéance" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Les pertes qui ne se voient pas</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Titres obligataires d'une banque après une hausse des taux. Le cas SVB, fin 2022.</text>
-  <rect x="150" y="95" width="130" height="150" fill="#5eead4" opacity="0.85"></rect>
-  <text x="215" y="264" fill="#d6d9df" font-size="12" text-anchor="middle">Valeur comptable</text>
-  <text x="215" y="280" fill="#8b909b" font-size="11" text-anchor="middle">(HTM, au coût)</text>
-  <rect x="440" y="145" width="130" height="100" fill="#f5b13d" opacity="0.85"></rect>
-  <text x="505" y="264" fill="#d6d9df" font-size="12" text-anchor="middle">Valeur de marché</text>
-  <text x="505" y="280" fill="#8b909b" font-size="11" text-anchor="middle">(prix réel des titres)</text>
-  <line x1="290" y1="95" x2="430" y2="95" stroke="#ff4d87" stroke-width="1.5" stroke-dasharray="4 3"></line>
-  <line x1="290" y1="145" x2="430" y2="145" stroke="#ff4d87" stroke-width="1.5" stroke-dasharray="4 3"></line>
-  <text x="360" y="128" fill="#ff4d87" font-size="12" font-weight="700" text-anchor="middle">pertes latentes</text>
-  <text x="360" y="200" fill="#8b909b" font-size="11" text-anchor="middle">~15 Md$</text>
-  <text x="360" y="216" fill="#8b909b" font-size="11" text-anchor="middle">proches des</text>
-  <text x="360" y="232" fill="#8b909b" font-size="11" text-anchor="middle">fonds propres</text>
-  <text x="32" y="294" fill="#8b909b" font-size="11" textLength="682" lengthAdjust="spacingAndGlyphs">En HTM, l'écart reste invisible au bilan, jusqu'à ce qu'une vente forcée le révèle. Source : Réserve fédérale.</text>
-</svg>
-<figcaption>Le portefeuille reste inscrit à sa <strong>valeur comptable</strong>, bien au-dessus de sa <strong>valeur de marché</strong>. L'écart, les pertes latentes, ne pèse sur les fonds propres qu'au moment d'une vente. Chez SVB, il avoisinait <strong>15 milliards de dollars</strong>, l'ordre de grandeur de ses fonds propres. Source : Réserve fédérale.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Valeur comptable et valeur de marché chez SVB</div>
+  <div class="gf-unit">Titres obligataires d&#x27;une banque après une hausse des taux. Le cas SVB, fin 2022.</div>
+  <svg class="gf-plot" viewBox="0 0 360 88" role="img" aria-label="Valeur comptable et valeur de marché chez SVB" style="width:100%;height:auto">
+    <rect x="14" y="62" width="93" height="10" rx="2" fill="var(--color-signal)"/>
+    <rect x="14" y="22" width="93" height="50" rx="2" fill="var(--color-signal)" opacity=".8"/>
+    <rect x="253" y="38" width="93" height="34" rx="2" fill="var(--color-amber)" opacity=".8"/>
+    <path d="M114 22H246M114 38H246" fill="none" stroke="var(--color-accent)" stroke-width="1.2" stroke-dasharray="4 3"/>
+  </svg>
+  <dl class="gf-grid">
+    <div><dt>Valeur comptable</dt><dd>(HTM, au coût)</dd></div>
+    <div><dt>Valeur de marché</dt><dd>(prix réel des titres)</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>pertes latentes: ~15 Md$ proches des fonds propres</p>
+    <p>En HTM, l&#x27;écart reste invisible au bilan, jusqu&#x27;à ce qu&#x27;une vente forcée le révèle. Source : Réserve fédérale.</p>
+  </div>
+  <figcaption>Le portefeuille reste inscrit à sa <strong>valeur comptable</strong>, bien au-dessus de sa <strong>valeur de marché</strong>. L'écart, les pertes latentes, ne pèse sur les fonds propres qu'au moment d'une vente. Chez SVB, il avoisinait <strong>15 milliards de dollars</strong>, l'ordre de grandeur de ses fonds propres. Source : Réserve fédérale.</figcaption>
 </figure>
 
 Ce traitement crée une bombe à retardement. Une banque peut afficher un CET1 confortable tout en portant des pertes latentes qui, une fois matérialisées, effaceraient une bonne part de ses fonds propres. Une dérogation américaine permettait de surcroît aux banques de taille moyenne d'exclure l'AOCI de leur CET1, gonflant leur solvabilité apparente. La réforme dite « Bâle III endgame », re-proposée en mars 2026, corrige précisément ce point en imposant à un plus grand nombre de banques d'intégrer l'AOCI, avec une transition de cinq ans. Quand vous lisez une banque, la question à poser n'est pas seulement « quel est son CET1 », mais « quel serait son CET1 si ses titres étaient tous valorisés au marché ».
@@ -95,30 +94,19 @@ La proportion de dépôts non assurés est donc un indicateur de fragilité de p
 
 Silicon Valley Bank réunissait toutes les fragilités en même temps, ce qui en fait le cas d'école parfait. Sur le papier, elle était « bien capitalisée » au sens réglementaire. En réalité, trois failles se cumulaient : un portefeuille obligataire massif porteur d'environ 15 milliards de dollars de pertes latentes en HTM, proches de ses fonds propres ; un passif composé à environ 94 % de dépôts non assurés ; et une base de déposants ultra-concentrée dans l'écosystème technologique, connectée en temps réel.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Les métriques fatales de Silicon Valley Bank en mars 2023" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">Silicon Valley Bank : les métriques fatales</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Une banque « bien capitalisée » sur le papier, morte en 48 heures. Mars 2023.</text>
-  <line x1="40" y1="78" x2="680" y2="78" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="108" fill="#d6d9df" font-size="12.5">Dépôts non assurés</text>
-  <text x="300" y="112" fill="#ff4d87" font-size="20" font-weight="700">~94 %</text>
-  <text x="430" y="108" fill="#8b909b" font-size="11.5">un passif prêt à fuir</text>
-  <line x1="40" y1="126" x2="680" y2="126" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="156" fill="#d6d9df" font-size="12.5">Pertes latentes (HTM)</text>
-  <text x="300" y="160" fill="#f5b13d" font-size="20" font-weight="700">~15 Md$</text>
-  <text x="430" y="156" fill="#8b909b" font-size="11.5">l'ordre de ses fonds propres</text>
-  <line x1="40" y1="174" x2="680" y2="174" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="204" fill="#d6d9df" font-size="12.5">Retraits demandés le 9 mars</text>
-  <text x="300" y="208" fill="#ff4d87" font-size="20" font-weight="700">&gt; 40 Md$</text>
-  <text x="430" y="204" fill="#8b909b" font-size="11.5">et ~100 Md$ le lendemain</text>
-  <line x1="40" y1="222" x2="680" y2="222" stroke="#2a2c33" stroke-width="1"></line>
-  <text x="40" y="252" fill="#d6d9df" font-size="12.5">Capital réglementaire</text>
-  <text x="300" y="256" fill="#7aa2f7" font-size="15" font-weight="700">conforme</text>
-  <text x="430" y="252" fill="#8b909b" font-size="11.5">« bien capitalisée » sur le papier</text>
-  <text x="32" y="288" fill="#8b909b" font-size="11">Source : Réserve fédérale, rapport de supervision (Barr), 28 avril 2023.</text>
-</svg>
-<figcaption>Un capital réglementaire conforme n'a rien empêché : <strong>94 %</strong> de dépôts non assurés, <strong>15 milliards</strong> de pertes cachées et <strong>plus de 40 milliards</strong> de retraits en une journée ont suffi. La solvabilité n'a pas sauvé la liquidité. Source : Réserve fédérale.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">Les indicateurs de bilan de Silicon Valley Bank</div>
+  <div class="gf-unit">Une banque « bien capitalisée » sur le papier, morte en 48 heures. Mars 2023.</div>
+  <dl class="gf-roster">
+    <div><dt>Dépôts non assurés</dt><dd><b>~94 %</b> <span class="gf-detail">un passif prêt à fuir</span></dd></div>
+    <div><dt>Pertes latentes (HTM)</dt><dd><b>~15 Md$</b> <span class="gf-detail">l&#x27;ordre de ses fonds propres</span></dd></div>
+    <div><dt>Retraits demandés le 9 mars</dt><dd><b>&gt; 40 Md$</b> <span class="gf-detail">et ~100 Md$ le lendemain</span></dd></div>
+    <div><dt>Capital réglementaire</dt><dd><b>conforme</b> <span class="gf-detail">« bien capitalisée » sur le papier</span></dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Source : Réserve fédérale, rapport de supervision (Barr), 28 avril 2023.</p>
+  </div>
+  <figcaption>Un capital réglementaire conforme n'a rien empêché : <strong>94 %</strong> de dépôts non assurés, <strong>15 milliards</strong> de pertes cachées et <strong>plus de 40 milliards</strong> de retraits en une journée ont suffi. La solvabilité n'a pas sauvé la liquidité. Source : Réserve fédérale.</figcaption>
 </figure>
 
 L'enchaînement fut fulgurant. Pour faire face aux premiers retraits, SVB a dû vendre des titres, matérialisant ses pertes latentes et confirmant le doute sur sa solvabilité. La nouvelle s'est propagée en heures dans un milieu hyperconnecté, et le 9 mars 2023, les clients ont demandé le retrait de plus de 40 milliards de dollars en une seule journée, avec quelque 100 milliards supplémentaires attendus le lendemain. Aucune banque ne survit à cela. SVB est tombée le 10 mars, victime non d'un défaut de crédit mais d'une crise de liquidité déclenchée par une faille de solvabilité que son bilan masquait. La Fed a répondu par le [BTFP](/glossaire/btfp/), une facilité prêtant contre les titres valorisés au pair pour neutraliser justement ces pertes latentes.

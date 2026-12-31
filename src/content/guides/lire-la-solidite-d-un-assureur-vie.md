@@ -17,32 +17,21 @@ La première mesure est le capital, et son étalon aux États-Unis est le [RBC](
 
 Le ratio RBC rapporte le capital ajusté total de l’assureur à l’Authorized Control Level. Pour les assureurs-vie, les instructions NAIC soumettent les ratios d’au moins 200 % et inférieurs à 300 % à un test de tendance. Si le test déclenche le niveau d’action, l’assureur doit remettre un plan RBC au régulateur de son État de domiciliation. Cette obligation s’applique aussi aux ratios d’au moins 150 % et inférieurs à 200 %. Entre 100 % et moins de 150 %, le régulateur examine la situation et prescrit des corrections ; entre 70 % et moins de 100 %, il peut placer l’entreprise sous contrôle. Sous 70 %, la mise sous contrôle devient obligatoire dans le cadre prévu par la loi. La borne de 300 % concerne ce dispositif d’alerte en capital. [NAIC, instructions vie LR034–LR035 adoptées en 2025](https://content.naic.org/sites/default/files/inline-files/2025-07-CA_0.pdf).
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 340" role="img" aria-label="Les seuils d'action réglementaire de la NAIC selon le ratio RBC d'un assureur" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="340" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">L'échelle d'alerte du capital d'un assureur</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Actions de la NAIC selon le ratio RBC (capital ajusté / seuil de contrôle autorisé).</text>
-  <rect x="40" y="84" width="640" height="30" fill="#5eead4" opacity="0.22"></rect>
-  <text x="52" y="104" fill="#5eead4" font-size="12.5" font-weight="700">≥ 300 %</text>
-  <text x="200" y="104" fill="#d6d9df" font-size="12">au-dessus du seuil du test de tendance</text>
-  <rect x="40" y="120" width="640" height="30" fill="#f5b13d" opacity="0.22"></rect>
-  <text x="52" y="140" fill="#f5b13d" font-size="12.5" font-weight="700">200 à &lt; 300 %</text>
-  <text x="200" y="140" fill="#d6d9df" font-size="12">plan RBC si déclenchement du test de tendance</text>
-  <rect x="40" y="156" width="640" height="30" fill="#f5b13d" opacity="0.35"></rect>
-  <text x="52" y="176" fill="#f5b13d" font-size="12.5" font-weight="700">150 - 200 %</text>
-  <text x="200" y="176" fill="#d6d9df" font-size="12">plan de redressement exigé</text>
-  <rect x="40" y="192" width="640" height="30" fill="#ff4d87" opacity="0.35"></rect>
-  <text x="52" y="212" fill="#ff4d87" font-size="12.5" font-weight="700">100 - 150 %</text>
-  <text x="200" y="212" fill="#d6d9df" font-size="12">plan correctif imposé</text>
-  <rect x="40" y="228" width="640" height="30" fill="#ff4d87" opacity="0.6"></rect>
-  <text x="52" y="248" fill="#ff4d87" font-size="12.5" font-weight="700">70 - 100 %</text>
-  <text x="200" y="248" fill="#f5f6f8" font-size="12">mise sous contrôle possible</text>
-  <rect x="40" y="264" width="640" height="30" fill="#ff4d87" opacity="0.85"></rect>
-  <text x="52" y="284" fill="#0c0d10" font-size="12.5" font-weight="700">&lt; 70 %</text>
-  <text x="200" y="284" fill="#0c0d10" font-size="12">contrôle obligatoire, liquidation</text>
-  <text x="32" y="318" fill="#8b909b" font-size="11">Un ratio de 600 % n'est pas nécessairement plus solide qu'un ratio de 400 %. Source : NAIC.</text>
-</svg>
-<figcaption>Le ratio RBC est un outil d'alerte, pas un classement. Au-dessus des seuils, comparer deux ratios élevés n'a pas de sens ; c'est en dessous que le chiffre parle. Source : NAIC.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">L&#x27;échelle d&#x27;alerte du capital d&#x27;un assureur</div>
+  <div class="gf-unit">Actions de la NAIC selon le ratio RBC (capital ajusté / seuil de contrôle autorisé).</div>
+  <dl class="gf-roster">
+    <div><dt>≥ 300 %</dt><dd>au-dessus du seuil du test de tendance</dd></div>
+    <div><dt>200 à &lt; 300 %</dt><dd>plan RBC si déclenchement du test de tendance</dd></div>
+    <div><dt>150 - 200 %</dt><dd>plan de redressement exigé</dd></div>
+    <div><dt>100 - 150 %</dt><dd>plan correctif imposé</dd></div>
+    <div><dt>70 - 100 %</dt><dd>mise sous contrôle possible</dd></div>
+    <div><dt>&lt; 70 %</dt><dd>contrôle obligatoire, liquidation</dd></div>
+  </dl>
+  <div class="gf-notes">
+    <p>Un ratio de 600 % n&#x27;est pas nécessairement plus solide qu&#x27;un ratio de 400 %. Source : NAIC.</p>
+  </div>
+  <figcaption>Le ratio RBC est un outil d'alerte, pas un classement. Au-dessus des seuils, comparer deux ratios élevés n'a pas de sens ; c'est en dessous que le chiffre parle. Source : NAIC.</figcaption>
 </figure>
 
 Une précaution s'impose, que la NAIC souligne elle-même : le RBC est un outil de détection, pas un palmarès. Un assureur à 600 % n'est pas mécaniquement plus solide qu'un assureur à 400 %. Au-dessus des seuils, le ratio cesse d'être discriminant ; il ne devient informatif qu'à l'approche des paliers. Lire le RBC, c'est donc surveiller la distance au seuil, pas admirer un grand nombre.
@@ -65,23 +54,24 @@ Le troisième cadran est le plus spécifique à l'assurance. Un assureur peut c�
 
 La destination est devenue le sujet. Selon l'enquête de Bloomberg sur le secteur, les assureurs-vie américains ont cédé 2 400 milliards de dollars de réserves en 2024, dont plus de 1 100 milliards vers des juridictions offshore, les Bermudes en tête, où le régime prudentiel et comptable est plus souple. Quand le réassureur bermudien appartient au même groupe que l'assureur cédant, la cession ne transfère pas vraiment le risque : elle le déplace vers un bilan moins régulé, sous le contrôle du même actionnaire. Lire un assureur suppose donc de vérifier non seulement combien il cède, mais à qui.
 
-<figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 300" role="img" aria-label="Réserves d'assurance-vie américaines cédées en réassurance en 2024 et part offshore" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="300" fill="#0c0d10"></rect>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">La réassurance, et où elle part</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Réserves d'assurance-vie américaines cédées en 2024, en milliards de dollars.</text>
-  <text x="40" y="104" fill="#d6d9df" font-size="12">Total cédé en réassurance</text>
-  <rect x="40" y="114" width="600" height="28" fill="#2a2c33"></rect>
-  <rect x="40" y="114" width="600" height="28" fill="#5eead4" opacity="0.45"></rect>
-  <text x="632" y="133" fill="#d6d9df" font-size="12" font-weight="700" text-anchor="end">~2 400</text>
-  <text x="40" y="178" fill="#d6d9df" font-size="12">dont vers l'offshore (Bermudes en tête)</text>
-  <rect x="40" y="188" width="600" height="28" fill="#2a2c33"></rect>
-  <rect x="40" y="188" width="275" height="28" fill="#ff4d87" opacity="0.9"></rect>
-  <text x="325" y="207" fill="#ff4d87" font-size="12" font-weight="700">&gt; 1 100</text>
-  <text x="40" y="252" fill="#f5b13d" font-size="12">Le risque n'est pas transféré s'il part chez un réassureur du même groupe.</text>
-  <text x="32" y="284" fill="#8b909b" font-size="11">Source : Bloomberg (enquête 2025 sur l'assurance-vie américaine).</text>
-</svg>
-<figcaption>Près de la moitié des réserves cédées part offshore. Quand le réassureur est affilié, la cession déplace le risque sans le sortir du périmètre du groupe. Source : Bloomberg.</figcaption>
+<figure class="guide-figure">
+  <div class="gf-title">La réassurance, et où elle part</div>
+  <div class="gf-unit">Réserves d&#x27;assurance-vie américaines cédées en 2024, en milliards de dollars.</div>
+  <ul class="gf-bars">
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>Total cédé en réassurance</span><b>~2 400</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:100%;--gf-fill:var(--color-signal)"></span></span>
+    </li>
+    <li class="gf-bar-row">
+      <div class="gf-label"><span>dont vers l&#x27;offshore (Bermudes en tête)</span><b>&gt; 1 100</b></div>
+      <span class="gf-meter" aria-hidden="true"><span style="--gf-width:45.83%;--gf-fill:var(--color-amber)"></span></span>
+    </li>
+  </ul>
+  <div class="gf-notes">
+    <p>Le risque n&#x27;est pas transféré s&#x27;il part chez un réassureur du même groupe.</p>
+    <p>Source : Bloomberg (enquête 2025 sur l&#x27;assurance-vie américaine).</p>
+  </div>
+  <figcaption>Près de la moitié des réserves cédées part offshore. Quand le réassureur est affilié, la cession déplace le risque sans le sortir du périmètre du groupe. Source : Bloomberg.</figcaption>
 </figure>
 
 ## Le passif : le test du passif long

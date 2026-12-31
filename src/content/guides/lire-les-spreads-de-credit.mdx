@@ -12,7 +12,9 @@ import InfographicBars from '../../components/infographic/InfographicBars.astro'
 
 *Le spread de crédit est le prix, exprimé en points de base, du risque de prêter à une entreprise plutôt qu'à l'État. C'est l'un des rares indicateurs qui parle avant que les défauts n'arrivent : quand il s'écarte, le marché a déjà décidé que le risque montait. Ce guide reprend les spreads de bout en bout, de la définition de l'OAS à la lecture de l'échelle de qualité, jusqu'au signal de stress. L'année 2026, où les spreads touchent leurs plus bas depuis 2007, sert d'illustration et de mise en garde.*
 
-## Qu'est-ce qu'un spread de crédit
+<span id="quest-ce-quun-spread-de-crédit"></span>
+
+## Le spread de crédit
 
 Une obligation d'entreprise rapporte plus qu'un [Treasury](/guides/lire-le-marche-des-treasuries/) de même maturité, et cet écart de rendement est le [spread de crédit](/glossaire/spread-de-credit/). Il rémunère tout ce qui distingue un émetteur privé de l'État américain : le risque qu'il fasse défaut, la moindre facilité à revendre le titre, l'incertitude sur son avenir. Prêter dix ans à une entreprise notée BBB à 5,15 % quand le Treasury dix ans est à 4,38 %, c'est exiger 77 points de base de plus pour ce surcroît de risque. Ce nombre, et sa variation dans le temps, est l'information.
 
@@ -29,6 +31,7 @@ Les indices [ICE BofA](https://fred.stlouisfed.org/series/BAMLH0A0HYM2), publié
 Le risque de crédit se hiérarchise par notation, et le spread suit cette échelle de façon très non linéaire. Au sommet, l'[investment grade](/glossaire/investment-grade/) regroupe les émetteurs notés de AAA à BBB-, jugés solides ; le segment BBB en représente à lui seul près de la moitié. En dessous commence le [high yield](/glossaire/high-yield/), de BB à CCC, la dette dite spéculative. Plus on descend, plus le spread s'élargit, mais pas proportionnellement : il explose dans le bas de l'échelle, car la probabilité de défaut y croît beaucoup plus vite que la notation ne le suggère.
 
 <InfographicBars
+  responsive
   title="L'échelle de qualité, en 2026"
   subtitle="Spread de crédit (OAS) par catégorie de notation, en points de base."
   max={950}
@@ -65,6 +68,7 @@ Bien lu, un spread ne se juge pas à son seul niveau mais à quatre lectures cro
 Début 2026, les spreads sont exceptionnellement comprimés. Le high yield large traite autour de [285 points de base, son niveau de juin 2007](https://fred.stlouisfed.org/series/BAMLH0A0HYM2), à la veille de la crise financière. L'investment grade a touché [71 points de base en janvier, au plus serré depuis 1998](https://www.morningstar.com/bonds/corporate-credit-spreads-trading-tightest-decile-historical-range) et l'épisode LTCM. Pour mesurer cette compression, il suffit de rappeler où le high yield est monté lors des derniers chocs : environ 1 100 points de base au plus fort de mars 2020, près de 2 000 en 2008.
 
 <InfographicBars
+  responsive
   title="Des spreads au plus serré depuis 2007"
   subtitle="Spread du high yield américain (OAS), aujourd'hui et lors des derniers chocs, en points de base."
   max={2000}

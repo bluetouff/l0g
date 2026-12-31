@@ -24,6 +24,7 @@ interface Props {
   source?: string;
   caption?: string;
   compact?: boolean;
+  responsive?: boolean;
 }
 
 const TONES: Record<Tone, string> = {
@@ -34,7 +35,7 @@ const TONES: Record<Tone, string> = {
   muted: 'var(--color-muted)',
 };
 
-const { title, subtitle, items, max, fontScale = 1, note, notes = [], source, caption, compact = false } = Astro.props;
+const { title, subtitle, items, max, fontScale = 1, note, notes = [], source, caption, compact = false, responsive = false } = Astro.props;
 const textScale = Math.min(1.6, Math.max(0.75, fontScale));
 
 const W = compact ? 420 : 720;
@@ -84,6 +85,40 @@ if (source) {
 }
 const H = y + 12;
 ---
+{responsive ? (
+  <figure class="guide-figure">
+    <div class="gf-title">{title}</div>
+    {subtitle && <div class="gf-unit">{subtitle}</div>}
+    <ul class="gf-bars">
+      {items.map((item) => {
+        const width = Math.min(100, Math.max(0, item.value / maxV * 100));
+        return (
+          <li class="gf-bar-row">
+            <div class="gf-label">
+              <span>{item.label}</span>
+              <b>{item.valueLabel ?? item.value}</b>
+            </div>
+            <span class="gf-meter" aria-hidden="true">
+              <span style={'--gf-width:' + width + '%;--gf-fill:' + TONES[item.tone ?? 'signal']}></span>
+            </span>
+          </li>
+        );
+      })}
+    </ul>
+    {(note || notes.length > 0) && (
+      <div class="gf-notes">
+        {note && <p>{note}</p>}
+        {notes.map((line) => <p>{line}</p>)}
+      </div>
+    )}
+    {(caption || source) && (
+      <figcaption>
+        {caption}
+        {source && <span class="gf-source">{source}</span>}
+      </figcaption>
+    )}
+  </figure>
+) : (
 <Infographic caption={caption}>
   <svg
     viewBox={`0 0 ${W} ${H}`}
@@ -123,3 +158,4 @@ const H = y + 12;
     )}
   </svg>
 </Infographic>
+)}
