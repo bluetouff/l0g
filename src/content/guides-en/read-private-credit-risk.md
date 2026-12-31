@@ -3,9 +3,9 @@ title: "How to Read Private Credit: the risk you cannot see"
 description: "A reference guide to private credit: what it is, why it grew, and how to read risk without a market price. Model valuations, PIK interest, NAV loans, gated redemptions: the four blind spots, the vehicle glossary, and the lessons from the 2025-2026 stress sequence."
 summary: "Private credit is direct lending by nonbank asset managers to companies, without public quotation or an active secondary market. It offers yield in exchange for less transparency and less liquidity. The core reading problem is that there is no daily market price."
 pubDate: 2026-06-21T12:00:00+02:00
-updatedDate: 2026-06-21T12:00:00+02:00
+updatedDate: 2026-12-31T13:24:00+01:00
 sourceGuide: "analyser-credit-prive"
-sourceUpdatedDate: 2026-06-21T12:00:00+02:00
+sourceUpdatedDate: 2026-12-31T13:24:00+01:00
 tags: ["private credit", "macro", "shadow banking", "regulation", "methodology"]
 category: marches
 draft: false
@@ -21,7 +21,7 @@ The structure explains both the appeal and the danger: an illiquid, less regulat
 
 ## Why it exploded
 
-The boom began after 2008. Bank regulation and capital requirements pushed banks away from some corporate lending. Nonbank financial institutions filled the gap. U.S. private credit grew from roughly **$500 billion** five years ago to nearly **$1.3 trillion**, comparable in scale to parts of the bank loan and corporate bond markets. Globally, the market exceeds **$2 trillion** in 2026, with Moody's expecting a path toward **$4 trillion** by 2030.
+The boom began after 2008. Bank regulation and capital requirements pushed banks away from some corporate lending. Nonbank financial institutions filled the gap. U.S. private credit grew from roughly **$500 billion** five years earlier to nearly **$1.3 trillion** by mid-2026, comparable in scale to parts of the bank loan and corporate bond markets. Globally, the market exceeds **$2 trillion** in 2026, with Moody's expecting a path toward **$4 trillion** by 2030.
 
 The vehicle mix matters. Direct lending dominates. Traditional investors, pensions and insurers, are now joined by retail channels: U.S. retirement savings and Europe's ELTIF 2.0 regime are opening the asset class to individuals. That democratization is the new fragility.
 
@@ -51,7 +51,9 @@ The wrapper matters. A listed [BDC](/en/glossary/bdc/) trades on an exchange and
 
 The recent test was revealing. In September 2025, the failures of First Brands and Tricolor shook credit markets. Jamie Dimon's “cockroach” warning followed on October 15. Those cases involved fraud and were not pure senior private-credit defaults, but they exposed the system's sensitivity to hidden leverage and opaque collateral.
 
-Liquidity was the clearer test. In Q1 2026, redemption requests hit semi-liquid vehicles. Cliffwater reportedly faced requests around **14%** of its flagship fund and capped redemptions at **7%**. Morgan Stanley, Blue Owl and Blackstone vehicles also had to restrict or support exits. For the first time, the difference between perceived and actual liquidity became visible.
+In the first quarter of 2026, investors in [Morgan Stanley’s North Haven Private Income Fund](https://www.sec.gov/Archives/edgar/data/1851322/000119312526102385/d98569dex991.htm) asked to sell back **10.9%** of the shares outstanding on December 31, 2025. The fund offered to buy **5%** of that same share count. Dividing capacity by requests gives 5 ÷ 10.9, or **45.9%** to one decimal place using the rounded inputs.
+
+The fund reported an allocation of approximately **45.8% of each request**, about $169 million in total. An investor tendering 1,000 shares could expect to sell roughly 458. The investor would have to tender the remainder again in a later offer.
 
 The counterpoint matters. Losses remained contained, and Cliffwater's private debt index returned **9.33%** in 2025 with realized losses near **0.70%**. The episode looked less like a 2008-style collapse than an idiosyncratic fraud shock plus liquidity mismatch in retail-facing vehicles.
 

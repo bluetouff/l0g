@@ -3,12 +3,12 @@ title: "How to read an IMF program: quota, SDRs, facilities and repayment schedu
 description: "Compare an IMF loan with a country’s quota, follow the payments and use the Fund’s tables to see how much the borrower owes and when it must pay."
 summary: "The IMF may approve a large loan long before a country receives the money. Using Argentina as an example, this guide shows where to find the amount drawn, how to check the conditions on the next payment and how to calculate the cost of borrowing."
 pubDate: 2026-07-22T01:54:00+02:00
-updatedDate: 2026-07-22T01:54:00+02:00
+updatedDate: 2026-12-31T13:24:00+01:00
 tags: ["imf", "debt", "macro"]
 category: macro
 draft: false
 sourceGuide: "lire-un-programme-du-fmi"
-sourceUpdatedDate: 2026-07-22T01:54:00+02:00
+sourceUpdatedDate: 2026-12-31T13:24:00+01:00
 ---
 
 *When a government seeks help from the International Monetary Fund, the size of the loan is only part of the story. The IMF compares it with the country’s quota. That comparison tells you when a borrower may need exceptional access to IMF resources. This guide explains where to find the figures, how the Fund uses special drawing rights (SDRs) and which lending facilities are available. Our analysis of [the IMF’s record exposure to Argentina](/en/analysis/argentina-the-imf-largest-ever-exposure/) shows how to apply the method.*
@@ -17,13 +17,15 @@ sourceUpdatedDate: 2026-07-22T01:54:00+02:00
 
 A government can find itself short of foreign currency even when it collects enough tax to pay its employees. Imports and foreign debt payments may eat through the central bank’s reserves. The International Monetary Fund lends to countries facing this kind of balance of payments problem.
 
-The [Congressional Research Service](https://www.congress.gov/crs-product/IF10676) describes how the IMF, founded in 1945, monitors economic risks across its 191 member countries and advises governments. When the Fund lends, it usually ties further payments to specific policy commitments. The term for that arrangement is **conditionality**.
+The [Congressional Research Service](https://www.congress.gov/crs-product/IF10676) describes how the IMF, founded in 1945, monitors economic risks across its [191 member countries](https://www.imf.org/en/News/Articles/2024/10/21/pr-24387-liechtenstein-principality-of-liechtenstein-becomes-imfs-191st-member) and advises governments. Liechtenstein joined on October 21, 2024. When the Fund lends, it usually ties further payments to specific policy commitments. The term for that arrangement is **conditionality**.
 
 ## How much weight does a country carry at the IMF?
 
-Each member has a **quota**, a financial commitment that broadly reflects the size of its economy. Its quota determines how much it contributes, influences its voting power and sets a benchmark for how much it can borrow. The [IMF calculates votes](https://www.imf.org/en/about/factsheets/sheets/2022/how-the-imf-makes-decisions) by adding a basic allocation for every member to a share based on quotas. The United States has [16.49% of the votes](https://www.congress.gov/crs-product/IF10676), enough to block decisions that require an 85% majority.
+Each member’s **quota** determines its financial contribution and provides a benchmark for general SDR allocations and borrowing. The [IMF table](https://www.imf.org/en/about/executive-board/members-quotas) shows separate columns for quota share and voting power. The Fund [adds basic votes to quota-based votes](https://www.imf.org/en/about/factsheets/sheets/2022/how-the-imf-makes-decisions).
 
-The Fund often expresses the size of a loan as a percentage of the borrower’s quota. At 1,335%, for example, the borrower owes more than thirteen times its contribution. The same dollar amount could be a routine loan for a much larger economy.
+The United States holds [**16.49% of the votes**](https://www.govinfo.gov/content/pkg/CRPT-119hrpt703/html/CRPT-119hrpt703.htm). On decisions requiring 85% of total voting power, all other members combined can muster only 100 − 16.49 = **83.51%**. That gives the United States a blocking vote on those decisions.
+
+Suppose a country has a quota of SDR 1 billion and owes SDR 2.5 billion. Its outstanding credit equals 2.5 ÷ 1 × 100 = **250% of quota**.
 
 ## The SDR, unit of account and reserve asset
 
@@ -68,36 +70,31 @@ The [Congressional Research Service](https://www.congress.gov/crs_external_produ
 
 ## Access limits and exceptional access
 
-The IMF sets both an annual and a cumulative limit on ordinary borrowing. In its [assessment of Argentina’s program](https://www.imf.org/-/media/files/publications/cr/2025/english/1argea2025002-print-pdf.pdf#page=120), the Fund put the normal cumulative limit at **600% of quota**. To approve financing above the normal limits, the IMF applies its **exceptional access** policy. Staff assess four criteria, including whether the country can sustain its debt, and examine the risks to the Fund’s own finances.
+For a standard General Resources Account (GRA) arrangement, the [December 2024 decision](https://www.imf.org/en/news/articles/2024/12/23/pr24499-imf-exec-board-concludes-2024-comprehensive-rev-general-resources-account-access-limits) kept two normal access limits in place. Under the mid-2026 rules used here, they were **200% of quota over twelve months** and **600% cumulatively**, net of scheduled repayments. Exceeding either limit triggers an [exceptional access review](https://www.imf.org/-/media/files/publications/pp/2025/english/ppea2025001.pdf#page=9), including an assessment of debt sustainability. The Flexible Credit Line and Short-term Liquidity Line have separate rules.
 
-Argentina [owed 1,335% of its quota](/en/analysis/argentina-the-imf-largest-ever-exposure/), more than twice that cumulative limit. This explains why the staff report includes a separate assessment of the risks the IMF took by lending so much to a single country.
+Now assume the country starts with no IMF debt and draws the entire SDR 2.5 billion in twelve months with no repayments. At 250% of quota it remains below the 600% cumulative limit, yet exceeds the annual limit by 50 percentage points. The timing alone triggers the review.
 
 <figure class="infographic" style="padding-bottom:1.75rem">
-<svg viewBox="0 0 720 260" role="img" aria-label="The IMF access ladder as a percent of quota" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;font-family:ui-monospace,monospace">
-  <rect width="720" height="260" fill="#0c0d10"/>
-  <text x="32" y="38" fill="#f5f6f8" font-size="17" font-weight="700">The access ladder, as a percent of quota</text>
-  <text x="32" y="59" fill="#8b909b" font-size="12">Credit is measured in multiples of quota. Beyond 600%, access becomes exceptional.</text>
-  <line x1="70" y1="210" x2="690" y2="210" stroke="#2a2c33" stroke-width="1"/>
-  <rect x="70" y="180" width="52" height="30" fill="#5eead4" opacity="0.85"/>
-  <text x="96" y="234" fill="#8b909b" font-size="11" text-anchor="middle">quota</text>
-  <text x="96" y="172" fill="#d6d9df" font-size="11" text-anchor="middle">100%</text>
-  <rect x="70" y="150" width="312" height="30" fill="#7aa2f7" opacity="0.7"/>
-  <line x1="382" y1="140" x2="382" y2="215" stroke="#f5b13d" stroke-width="2"/>
-  <text x="382" y="132" fill="#f5b13d" font-size="11" text-anchor="middle" font-weight="700">600%: normal limit</text>
-  <rect x="382" y="120" width="286" height="30" fill="#ff4d87" opacity="0.5"/>
-  <text x="525" y="112" fill="#ff4d87" font-size="11" text-anchor="middle">exceptional-access zone</text>
-  <line x1="660" y1="110" x2="660" y2="215" stroke="#ff4d87" stroke-width="2" stroke-dasharray="3 3"/>
-  <text x="660" y="102" fill="#ff4d87" font-size="11" text-anchor="middle" font-weight="700">1,335%</text>
-  <text x="600" y="234" fill="#8b909b" font-size="11" text-anchor="middle">example: Argentina 2026</text>
+<svg viewBox="0 0 360 172" role="img" aria-label="250% exceeds the 200% annual limit but stays below the 600% cumulative limit." xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;max-width:480px;display:block;margin:auto;font-family:system-ui,sans-serif">
+  <text x="16" y="23" font-size="13" font-weight="550" fill="currentColor">Drawing 250% of quota</text>
+  <text x="16" y="50" font-size="11" fill="currentColor">Over twelve months</text>
+  <text x="344" y="50" text-anchor="end" font-size="11" fill="currentColor">250% / 200%</text>
+  <path d="M16 68H316 M16 125H316" stroke="currentColor" opacity=".12" stroke-width="10"/>
+  <path d="M16 68H141 M16 125H141" stroke="var(--color-signal)" stroke-width="10"/>
+  <path d="M116 68H141" stroke="currentColor" stroke-width="10"/>
+  <path d="M116 57V79 M316 114V136" stroke="currentColor" stroke-width="1.25"/>
+  <text x="16" y="107" font-size="11" fill="currentColor">Cumulative credit</text>
+  <text x="344" y="107" text-anchor="end" font-size="11" fill="currentColor">250% / 600%</text>
+  <g font-size="10.5" fill="currentColor"><text x="16" y="153">0</text><text x="116" y="153" text-anchor="middle">200%</text><text x="216" y="153" text-anchor="middle">400%</text><text x="316" y="153" text-anchor="middle">600%</text></g>
 </svg>
-<figcaption>Argentina owed the IMF 1,335% of its quota, more than twice the normal cumulative limit of 600%. The IMF also sets a separate annual limit. Exceeding either one triggers closer scrutiny. Source: IMF, assessment of financial exposure (April 2025).</figcaption>
+<figcaption>Example with no opening balance or repayments. Vertical marks show the normal GRA limits in mid-2026. Calculations based on IMF access limits.</figcaption>
 </figure>
 
 ## When the next payment depends on a review
 
 The Executive Board may release part of the loan on approval. Later installments, or **tranches**, usually depend on a **review**. IMF staff check, for instance, whether the central bank has kept its international reserves above an agreed minimum. If reserves fall short, the board may delay the payment or grant a **waiver** so the program can continue, often after the authorities agree to corrective measures.
 
-Argentina missed its reserve target at the end of 2025. The board granted a waiver and the targets for subsequent reviews changed. When reading a review, look for the actual amount released and the new targets the government has agreed to meet.
+On [May 21, 2026](https://www.imf.org/en/news/articles/2026/05/21/pr26165-argentina-imf-completes-2nd-rev-of-extended-arr-under-eff-concludes-2026-aiv-consultation), the IMF announced the completion of Argentina’s second review. Argentina had missed its end-2025 target for accumulating net international reserves. The [staff report](https://www.imf.org/en/publications/cr/issues/2026/05/22/argentina-2026-article-iv-consultation-second-review-under-the-extended-arrangement-under-576253) describes the waiver request and proposed changes to the targets. The decision made about SDR 800 million available immediately.
 
 ## The borrower's bill
 
@@ -109,7 +106,9 @@ On the lender’s side, **precautionary balances** help the IMF absorb financial
 
 Begin with the country’s **quota** and **SDR holdings**. Then look for **outstanding purchases and loans** to see how much it owes under each facility. Under **recent arrangements**, compare the amount the board approved with the amount the country actually drew. Finally, the **schedule of forthcoming payments** shows principal and charges due each year.
 
-The [financial position for Argentina](https://www.imf.org/external/np/fin/tad/exfin2.aspx?memberKey1=30&date1key=2026-06-30) gives those figures as of 30 June 2026. Divide its outstanding GRA credit by [total GRA credit outstanding](https://www.imf.org/external/np/fin/tad/balmov2.aspx?type=GRA) on the same date to calculate its share of the portfolio. Both amounts are in SDRs, so you only need the [SDR valuation](https://www.imf.org/external/np/fin/data/rms_sdrv.aspx) if you want to express either amount in dollars.
+The [financial position for Argentina](https://www.imf.org/external/np/fin/tad/exfin2.aspx?memberKey1=30&date1key=2026-06-30) shows a quota of SDR 3,187.30 million in section I and outstanding credit of SDR 42,552 million in section IV on June 30, 2026. That gives **42,552 ÷ 3,187.30 × 100 = 1,335.05%** of quota, well above the cumulative limit.
+
+Divide its outstanding GRA credit by [total GRA credit outstanding](https://www.imf.org/external/np/fin/tad/balmov2.aspx?type=GRA) on the same date to calculate its share of the portfolio. Both amounts are in SDRs, so you only need the [SDR valuation](https://www.imf.org/external/np/fin/data/rms_sdrv.aspx) if you want to express either amount in dollars.
 
 ## Who bears the cost of an adjustment?
 

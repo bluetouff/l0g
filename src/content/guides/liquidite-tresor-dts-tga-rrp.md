@@ -2,7 +2,7 @@
 title: "Lire la liquidité : réserves, TGA, RRP et le proxy de liquidité nette"
 description: "Guide de référence sur la liquidité du système financier : les trois robinets que sont les réserves bancaires, le compte du Trésor (TGA) et les prises en pension inversées (RRP), la formule de liquidité nette que suivent les marchés et ses limites, comment lire la plomberie sur les sources primaires, et le régime de 2026 après la fin du resserrement quantitatif."
 pubDate: 2026-06-21T14:00:00+02:00
-updatedDate: 2026-06-21T14:00:00+02:00
+updatedDate: 2026-12-31T13:24:00+01:00
 tags: ["macro", "banques centrales", "liquidité", "trésor", "méthodologie"]
 category: fed
 summary: "La liquidité nette est un indicateur que suivent les marchés, construit à partir du bilan de la Réserve fédérale diminué du compte du Trésor américain (TGA) et des prises en pension inversées (RRP). C'est un proxy utile de la liquidité disponible, à condition d'en connaître les limites."
@@ -33,9 +33,13 @@ Le grand avantage de ce sujet est que tout est public, gratuit et quotidien ou h
 
 Le compte du Trésor se suit au jour le jour dans le Daily Treasury Statement, le DTS, publié par le Bureau of the Fiscal Service : il détaille les encaissements et décaissements de l'État et le solde de trésorerie opérationnel. Le bilan de la Fed, les réserves et le RRP se lisent dans le tableau hebdomadaire H.4.1, « Factors Affecting Reserve Balances ». Les taux directeurs et de marché monétaire, dont le taux des pensions inversées, le taux effectif des fed funds et les taux de pension comme le SOFR, sont publiés chaque jour par la Réserve fédérale de New York. Pour qui préfère les séries prêtes à l'emploi, la base FRED de la Fed de Saint-Louis agrège l'ensemble. Reconstruire l'indicateur à la main reste le meilleur moyen d'en comprendre les rouages, et d'éviter d'en être prisonnier.
 
-## Le régime de 2026 : resserrement terminé, RRP à sec
+## Du pic de l’ON RRP au niveau des réserves bancaires
 
-Le décor a changé fin 2025, et tout lecteur de la liquidité doit l'intégrer. Après avoir réduit son bilan d'un pic de **8 900 milliards** de dollars en 2022 à environ **6 500 milliards**, la Réserve fédérale a mis fin à son resserrement quantitatif le **1er décembre 2025**, plus tôt qu'attendu, n'ayant annulé qu'environ la moitié du gonflement de bilan de la période pandémique. Dans le même temps, le RRP, qui culminait au-delà de **2 500 milliards** de dollars en 2023, est tombé près de zéro. La conséquence est structurelle : l'amortisseur a disparu, et les réserves, autour de **2 800 milliards** de dollars fin 2025, soit un plus bas de plus de quatre ans, encaissent désormais seules chaque choc. La Fed vise des réserves dites « amples », de l'ordre de **10 % à 11 %** du PIB, contre environ 13 % aujourd'hui.
+La [Fed de New York](https://www.newyorkfed.org/medialibrary/media/markets/omo/omo2022-pdf.pdf#page=32) situe le pic des prises en pension inversées au jour le jour (ON RRP) à **2 550 milliards de dollars fin décembre 2022**. Quand les fonds monétaires financent leurs achats de bons du Trésor en réduisant leurs placements à la Fed, la hausse du TGA peut coïncider avec une baisse de l’ON RRP. À mesure que ce volant se réduit, une reconstitution du TGA risque de peser davantage sur les réserves bancaires. Le [FOMC](https://www.federalreserve.gov/newsevents/pressreleases/monetary20251029a.htm) a mis fin à la réduction de son portefeuille de titres le **1er décembre 2025**.
+
+Pour rapporter les réserves à la taille de l’économie, prenez la dernière colonne du [tableau H.4.1 du 1er octobre 2026](https://www.federalreserve.gov/releases/h41/20261001/), ligne « Reserve balances with Federal Reserve Banks ». Au **30 septembre 2026**, les réserves s’élèvent à 2 881 686 millions de dollars, soit 2 881,686 milliards. Le [PIB nominal du troisième trimestre publié par le BEA et repris par FRED](https://fred.stlouisfed.org/data/GDP) atteint 33 067,806 milliards de dollars en rythme annuel corrigé des variations saisonnières.
+
+**2 881,686 ÷ 33 067,806 × 100 = 8,71 %**. Ce ratio compare un stock en fin de trimestre à un flux annualisé. Il donne un ordre de grandeur à cette date. La Fed apprécie aussi l’abondance des réserves à partir des tensions sur les taux monétaires.
 
 ## Quand la plomberie se bouche : les signaux de stress
 
@@ -53,8 +57,8 @@ Quelques réflexes suffisent. Suivre le TGA au jour le jour via le Daily Treasur
 
 ## Méthodologie
 
-Ce guide s'appuie sur des sources primaires : les communiqués et le tableau hebdomadaire H.4.1 de la Réserve fédérale, la note de recherche de la Fed sur le trilemme du bilan de janvier 2026, l'analyse du bilan fédéral par le Congressional Research Service, les taux de référence publiés par la Réserve fédérale de New York et le Daily Treasury Statement du Bureau of the Fiscal Service. Les niveaux de bilan, de réserves et de RRP sont datés de fin 2025 et début 2026 ; ils évoluent, d'où la date de dernière révision. Toute lecture pratique de liquidité sur l0g.fr reconstruit l'indicateur à partir de ces séries plutôt que de s'en remettre à un chiffre agrégé tout fait, et distingue une tension de plomberie d'un véritable tournant de politique monétaire.
+Pour reproduire le calcul, gardez la même unité pour les deux séries et relevez le solde du mercredi dans le H.4.1. La première colonne donne une moyenne hebdomadaire. Le BEA peut réviser le PIB, d’où l’intérêt de conserver le dénominateur utilisé.
 
 ---
 
-**Sources principales :** Federal Reserve, tableau H.4.1 *Factors Affecting Reserve Balances* et communiqués de politique monétaire ; Federal Reserve, FEDS Note *The Central Bank Balance-Sheet Trilemma* (14 janvier 2026) ; Congressional Research Service, *The Federal Reserve's Balance Sheet* ; Federal Reserve Bank of New York, taux de référence (taux des fed funds effectif, taux ON RRP, SOFR, TGCR) et opérations de la facilité permanente de pension ; U.S. Department of the Treasury, Bureau of the Fiscal Service, *Daily Treasury Statement* ; FRED (Federal Reserve Bank of St. Louis) pour les séries agrégées. Les niveaux cités sont datés de fin 2025 et début 2026.
+**Sources principales :** Federal Reserve, tableau H.4.1 *Factors Affecting Reserve Balances* et communiqués de politique monétaire ; Federal Reserve, FEDS Note *The Central Bank Balance-Sheet Trilemma* (14 janvier 2026) ; Congressional Research Service, *The Federal Reserve's Balance Sheet* ; Federal Reserve Bank of New York, taux de référence (taux des fed funds effectif, taux ON RRP, SOFR, TGCR) et opérations de la facilité permanente de pension ; U.S. Department of the Treasury, Bureau of the Fiscal Service, *Daily Treasury Statement* ; FRED (Federal Reserve Bank of St. Louis) pour les séries agrégées.
