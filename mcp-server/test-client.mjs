@@ -214,6 +214,15 @@ if (signalDocument.current.availabilityStatus === 'unavailable'
 }
 console.log('readResource(signal) -> instrument:', signalDocument.instrument, '| availability:', signalDocument.current.availabilityStatus);
 
+for (const [resource, field, limit] of [['black-box', 'frames', 30], ['signals/history', 'observations', 500]]) {
+  const result = await client.readResource({ uri: 'l0g://' + resource });
+  const page = JSON.parse(result.contents[0].text);
+  if (page[field].length > limit || (page.truncated && (page.returned !== limit
+    || page.total <= limit || page.fullUrl !== 'https://l0g.fr/api/v1/' + resource + '.json'))) {
+    throw new Error('Invalid archive window for ' + resource);
+  }
+}
+
 async function call(name, args) {
   const r = await client.callTool({ name, arguments: args || {} });
   if (!r.structuredContent || typeof r.structuredContent !== 'object') {

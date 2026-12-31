@@ -136,9 +136,11 @@ aux opérations de recherche, filtrage et synthèse.
 | `l0g://integrity` | empreintes SHA-256 canoniques |
 | `l0g://changes/latest` | dernières publications et révisions |
 | `l0g://risk-diff` | diff du risque sur 1, 7 et 30 jours |
-| `l0g://black-box` | frames point-in-time hashées du risque |
+| `l0g://black-box` | 30 dernières frames datées du risque |
 | `l0g://signals/current` | état courant des signaux |
-| `l0g://signals/history` | observations point-in-time et alertes de seuil |
+| `l0g://signals/history` | 500 dernières observations datées et alertes de seuil |
+
+Les deux ressources historiques signalent une fenêtre partielle par `truncated: true`, avec le nombre total de lignes (`total`), la taille de l’extrait (`returned`) et le lien vers l’archive intégrale (`fullUrl`). Pour une étude historique exhaustive, suivre ce lien. La couverture et les empreintes des données sources portent sur l’archive entière.
 
 ### Resource templates
 

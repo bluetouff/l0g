@@ -663,14 +663,16 @@ async function searchFullText(dataDir, catalog, sharedSearchIndex, query, limit,
       matchedFields: ['title', 'tags', 'description', 'body'].filter((_, n) => fields & [16, 32, 64, 15][n]),
     }));
 }
-const JsonValue = z.lazy(() => z.union([
+// Reuse the same recursive schema at each level, including large filing journals.
+const JsonValue = z.lazy(() => JsonNode);
+const JsonNode = z.union([
   z.string(),
   z.number(),
   z.boolean(),
   z.null(),
   z.array(JsonValue),
   z.record(JsonValue),
-]));
+]);
 const AnyRecord = z.record(z.string(), JsonValue);
 const ToolOutput = z.object({ error: z.string().optional() }).catchall(JsonValue);
 const CompositeToolOutput = z.object({ error: z.string().optional() }).passthrough();
@@ -896,10 +898,11 @@ const RiskStateOutput = ToolOutput.extend({
   interpretation: z.array(z.string()),
 }).passthrough();
 // The SDK calls safeParseAsync, which makes Zod v3 allocate every branch
-// of the recursive JSON union at once. This schema has synchronous checks.
-RiskStateOutput.safeParseAsync = async (value, options) => (
-  RiskStateOutput.safeParse(value, { ...options, async: false })
-);
+// of the recursive JSON union at once. Both views contain the filing journal
+// and have synchronous checks, including validation of nested numeric values.
+for (const schema of [RiskStateOutput, SignalHistoryOutput]) {
+  schema.safeParseAsync = async (value, options) => schema.safeParse(value, { ...options, async: false });
+}
 const OpenapiOutput = ToolOutput.extend({
   openapi: z.string().optional(),
   info: AnyRecord.optional(),
@@ -1358,6 +1361,19 @@ function compactSnapshot(snapshot) {
     mediaType: snapshot.mediaType,
     canonicalSha256: snapshot.canonicalSha256,
     canonicalBytes: snapshot.canonicalBytes,
+  };
+}
+// The HTTP transport serializes JSON resource text a second time. Keep a
+// bounded window in MCP and link to the complete public feed.
+function archiveWindow(payload, field, limit, file) {
+  const rows = payload?.[field];
+  if (!Array.isArray(rows) || rows.length <= limit) return payload;
+  const { schema, ...metadata } = payload;
+  const date = row => String((field === 'frames' ? row.date : row.seriesDate) || row.observedAt || '');
+  const recent = [...rows].sort((a, b) => date(a).localeCompare(date(b))).slice(-limit);
+  return {
+    ...metadata, [field]: recent, sourceSchema: schema,
+    truncated: true, total: rows.length, returned: recent.length, fullUrl: `${SITE}/api/v1/${file}.json`,
   };
 }
 function resourceJson(uri, payload) {
@@ -1844,9 +1860,9 @@ export function buildServer(data, options = {}) {
   });
   registerStaticResource('black-box', 'l0g://black-box', {
     title: 'Black Box Recorder',
-    description: 'Frames point-in-time hashées pour rejouer l’état public des signaux de risque à une date donnée.',
+    description: 'Les 30 dernières frames de risque. Pour une date précise utiliser get_black_box, pour la série complète suivre fullUrl.',
     mimeType: 'application/json',
-  }, () => blackBox || {
+  }, () => archiveWindow(blackBox, 'frames', 30, 'black-box') || {
     schema: `${SITE}/openapi.json#/components/schemas/BlackBoxSurface`,
     coverage: { frames: 0 },
     frames: [],
@@ -1865,9 +1881,9 @@ export function buildServer(data, options = {}) {
   }));
   registerStaticResource('signals-history', 'l0g://signals/history', {
     title: 'Signal history',
-    description: 'Historique point-in-time des signaux l0g pour audit, replay et backtests.',
+    description: 'Les 500 observations les plus récentes. Pour un instrument utiliser get_signal_history, pour la série complète suivre fullUrl.',
     mimeType: 'application/json',
-  }, () => signalHistory || {
+  }, () => archiveWindow(signalHistory, 'observations', 500, 'signals/history') || {
     schema: `${SITE}/api/v1/signals/schema.json`,
     observations: [],
     levelChanges: riskEvents?.events || [],

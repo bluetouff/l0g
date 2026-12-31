@@ -527,39 +527,64 @@ test('one static release tracks atomic risk updates on compact, full and resourc
   assert.equal((await read()).risk.confluence, null);
 });
 
-test('compact risk state validates a full filing journal without recursive async allocation', async t => {
-  const snapshot = '2026-12-18T07:33:17Z';
-  const events = Array.from({ length: 100 }, (_, index) => ({
-    sequence: index + 507,
-    kind: 'filing_observed',
-    recorded_at: snapshot,
-    fund: { cik: '0000000001', label: 'Test fund' },
-    before: { filings: ['13F-HR'], holdings: 20, total: 13000, verified: true },
-    after: { filings: ['13F-HR/A'], holdings: 21, total: 13500, verified: true },
-    changed_fields: ['holdings', 'total'],
-  }));
-  const filingEvents = { status: 'ok', cursor: 606, events };
-  const { client } = await withClient(t, 'compact', {
-    risk: { snapshot, indices: { energie: energyFixture }, confluence: { filingEvents } },
+for (const surface of ['compact', 'full']) {
+  test(surface + ' risk output validates the filing journal without recursive async allocation', async t => {
+    const snapshot = '2026-12-18T07:33:17Z';
+    const events = Array.from({ length: 100 }, (_, index) => ({
+      sequence: index + 507,
+      kind: 'filing_observed',
+      recorded_at: snapshot,
+      fund: { cik: '0000000001', label: 'Test fund' },
+      before: { filings: ['13F-HR'], holdings: 20, total: 13000, verified: true },
+      after: { filings: ['13F-HR/A'], holdings: 21, total: 13500, verified: true },
+      changed_fields: ['holdings', 'total'],
+    }));
+    const filingEvents = { status: 'ok', cursor: 606, events };
+    const { client } = await withClient(t, surface, {
+      risk: { snapshot, indices: { energie: energyFixture }, confluence: { filingEvents } },
+    });
+    const call = () => client.callTool(surface === 'compact'
+      ? { name: 'get_risk_state', arguments: { mode: 'current' } }
+      : { name: 'get_signal_history', arguments: { key: 'debt', limit: 5 } });
+
+    let promises = 0;
+    const hook = createHook({ init: (_id, type) => { if (type === 'PROMISE') promises++; } });
+    hook.enable();
+    let result;
+    try {
+      result = await call();
+    } finally {
+      hook.disable();
+    }
+
+    assert.notEqual(result.isError, true);
+    const response = result.structuredContent.confluence;
+    assert.deepEqual((surface === 'compact' ? response : response.summary).filingEvents, filingEvents);
+    assert.ok(promises < 1_000, `risk output created ${promises} promises`);
+
+    events[0].after.total = NaN;
+    assert.equal((await call()).isError, true);
   });
-  const call = () => client.callTool({ name: 'get_risk_state', arguments: { mode: 'current' } });
+}
 
-  let promises = 0;
-  const hook = createHook({ init: (_id, type) => { if (type === 'PROMISE') promises++; } });
-  hook.enable();
-  let result;
-  try {
-    result = await call();
-  } finally {
-    hook.disable();
-  }
-
-  assert.notEqual(result.isError, true);
-  assert.deepEqual(result.structuredContent.confluence.filingEvents, filingEvents);
-  assert.ok(promises < 1_000, `risk output created ${promises} promises`);
-
-  events[0].after.total = NaN;
-  assert.equal((await call()).isError, true);
+test('large archive resources expose a bounded recent window and the full source without mutating the corpus', async t => {
+  const frames = Array.from({ length: 31 }, (_, i) => ({ date: '2026-07-' + String(31 - i).padStart(2, '0') }));
+  const observations = Array.from({ length: 501 }, (_, i) => ({ seriesDate: new Date(i * 86400000).toISOString() }));
+  const { client } = await withClient(t, 'full', { blackBox: { frames }, signalHistory: { observations } });
+  const read = async key => JSON.parse((await client.readResource({ uri: 'l0g://' + key })).contents[0].text);
+  const page = await read('black-box');
+  assert.equal(page.frames.length, 30);
+  assert.equal(page.total, 31);
+  assert.equal(page.truncated, true);
+  assert.equal(page.fullUrl, 'https://l0g.fr/api/v1/black-box.json');
+  assert.equal(page.frames[0].date, '2026-07-02');
+  assert.equal(frames[0].date, '2026-07-31');
+  const history = await read('signals/history');
+  assert.equal(history.returned, 500);
+  assert.equal(history.total, 501);
+  assert.equal(history.observations[0].seriesDate, observations[1].seriesDate);
+  const replay = await client.callTool({ name: 'get_black_box', arguments: { date: '2026-07-01' } });
+  assert.equal(replay.structuredContent.frame.date, '2026-07-01');
 });
 
 test('a stale, absent, malformed or linked aggregate never resurrects static values', async t => {
