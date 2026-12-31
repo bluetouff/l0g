@@ -1,5 +1,6 @@
 ---
 import AtlasNavigation from './AtlasNavigation.astro';
+import AtlasModes from './AtlasModes.astro';
 import source from '../data/beneficiary-atlas.json';
 import { project, sources, type Atlas } from '../lib/beneficiary-atlas';
 import '../styles/beneficiary-atlas.css';
@@ -48,22 +49,29 @@ const purposes = {
   offerings: t('Offres de cloud du fournisseur', 'Provider-managed cloud offerings'),
   program: t('JWCC, objet non précisé', 'JWCC, no further detail'),
 };
-const graph = t('Graphe', 'Graph');
-const list = t('Liste', 'List');
+const maximum = Math.max(...orders.map(({o})=>o.net));
+const actions = orders.flatMap(({c,o})=>o.actions.map((a,index)=>({c,o,a,index})));
+const chronological = [...actions].sort((a,b)=>a.a.date.localeCompare(b.a.date));
+const schedule = [
+ {date:fr.signed,id:'datasud',label:t('Conclusion du marché','Contract concluded'),detail:fr.winner},
+ {date:fr.noticeDate,id:'sous-traitance',label:t('Envoi de l’avis','Notice sent'),detail:t('Sous-traitance déclarée','Subcontracting reported')+' · '+eur(fr.subcontract)},
+ {date:fr.starts,id:'datasud',label:t('Début prévu','Scheduled start'),detail:t('Durée initiale prévue d’un an','Planned initial term of one year')},
+ {date:observed,id:'ataraxie',label:t('Consultation du portail','Portal checked'),detail:t('Mentions légales non datées','Undated legal notice')},
+];
+const signed = (amount:number)=>(amount>0?'+':'')+money(amount);
+
 const docs = t('Pièces à consulter', 'Source documents');
-const go = t('Retour au graphe', 'Back to records');
+const go = t('Retour', 'Back');
 ---
-<div class="ba" data-beneficiaries>
+<div class="ba atlas-reader" data-beneficiaries>
   <AtlasNavigation current="beneficiaires" language={language} />
-  <a class="ba-terrain" href={en ? '/en/fieldwork/' : '/terrain/'}>{t('L’épreuve du terrain · Trois projets à suivre', 'Public policy in practice · Three projects to follow')} →</a>
-  <header class="ba-hero">
+  <div class="intro">
     <div>
-      <p class="ba-kicker">04 &nbsp;/&nbsp; {t('Atlas des bénéficiaires', 'Public contract beneficiaries')} &nbsp;·&nbsp; {t('Relevé du', 'Snapshot')} {day(observed)}</p>
-      <h1>{t('Qui a obtenu', 'Who won')} <em>{t('le marché ?', 'the contract?')}</em></h1>
-      <p>{t('Suivez un marché public de l’attribution aux commandes. Retrouvez le rôle de chaque entreprise et la source de chaque montant.', 'Trace public contracts from government agencies to companies and check each amount against the records.')}</p>
+      <p class="kicker">{t('Atlas des bénéficiaires', 'Public contract beneficiaries')} · {t('Relevé du', 'Snapshot')} {day(observed)}</p>
+      <h1>{t('Qui a obtenu le marché ?', 'Who won the contract?')}</h1>
     </div>
-    <img src="/illustrations/public-contracts.svg" alt="" width="600" height="315" loading="lazy" decoding="async" />
-  </header>
+    <AtlasModes language={language}/>
+  </div>
 
   <nav class="ba-directory" aria-label={t('Répertoire des marchés', 'Contract directory')}>
     <a class="ba-case" href="#jwcc" data-open="jwcc" data-case="us">
@@ -75,7 +83,7 @@ const go = t('Retour au graphe', 'Back to records');
       <span><b>DataSud</b><small>{t('France · Données régionales', 'France · Regional data')}</small></span><i>↗</i>
     </a>
     <div class="ba-search" data-enhance hidden>
-      <label for="ba-query">{t('Rechercher dans les deux dossiers', 'Search both files')}</label>
+      <label for="ba-query">{t('Rechercher dans les deux dossiers', 'Search both cases')}</label>
       <div>
         <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="13" cy="13" r="9"/><path d="m20 20 8 8"/></svg>
         <input id="ba-query" type="search" maxlength="80" autocomplete="off" placeholder={t('Entreprise, pays, contrat, UEI…', 'Company, country, contract, UEI…')} aria-controls="ba-matches" />
@@ -93,55 +101,63 @@ const go = t('Retour au graphe', 'Back to records');
         <h2 id="ba-us-title">{t('Quatre titulaires,', 'Four contractors,')} <em>{t('un plafond commun', 'one shared ceiling')}</em></h2>
         <p>{t('Le plafond de 9 milliards USD couvre tout le programme JWCC. Ouvrez une commande pour suivre les engagements.', 'The $9 billion ceiling covers all of JWCC. Select an order to inspect the obligations.')}</p>
       </div>
-      <div class="ba-switch" data-enhance hidden>
-        <button type="button" data-view="graph" aria-pressed="true">{graph}</button>
-        <button type="button" data-view="list" aria-pressed="false">{list}</button>
-      </div>
     </header>
     <div class="ba-workbench">
-      <div class="ba-map" id="ba-map">
+      <div class="ba-map" data-pane="circuit" id="ba-map">
         <div class="ba-map-top"><span class="ba-kicker">{t('Contrats et commandes', 'Contracts and orders')}</span><span>{ordersSeen} {t('commandes', 'orders')} · {events} {t('actes', 'actions')}</span></div>
-        <div class="ba-tree">
-          <div class="ba-root">
-            <b>JWCC</b><span>{t('Défense US', 'US Defense')}</span><small>{day(awarded)}</small>
-          </div>
-          <div class="ba-arcs">
-            <svg viewBox="0 0 64 400" preserveAspectRatio="none" aria-hidden="true">
-              {[50,150,250,350].map(y => <path d={'M1 200C35 200 26 '+y+' 63 '+y}/>)}
-              <circle cx="3" cy="200" r="3"/>
-            </svg>
-          </div>
-          <ul class="ba-branches">
-            {contracts.map(c => (
-              <li class="ba-branch" data-parent={c.piid}>
-                <a class="ba-company" href={'#'+c.orders[0].piid} data-open={c.orders[0].piid}>
-                  <b>{c.name}</b><small>{c.piid}</small>
-                </a>
-                <div class="ba-fork" aria-hidden="true">
-                  <svg viewBox="0 0 50 100" preserveAspectRatio="none">
-                    {c.orders.map((o,i) => <path class:list={{'ba-zero':o.net===0}} d={c.orders.length===1 ? 'M0 50H50' : i===0 ? 'M0 50C26 50 23 25 50 25' : 'M0 50C26 50 23 75 50 75'}/>)}
-                  </svg>
-                </div>
-                <ul>
-                  {c.orders.map(o => <li>
-                    <a class:list={['ba-order',{'ba-zero':o.net===0}]} href={'#'+o.piid} data-open={o.piid} data-order={o.piid}
-                      aria-label={c.name + ', ' + o.piid + ', ' + o.actions.length + t(' actes, ', ' actions, ') + money(o.net)}>
-                      <i aria-hidden="true"></i><b>{o.piid}</b><span>{o.actions.length}</span>
-                      <small>{money(o.net)}</small>
-                    </a>
-                  </li>)}
-                </ul>
-              </li>
-            ))}
-          </ul>
+        <div class="ba-cols ba-columns">
+          <span>{t('Titulaire', 'Contractor')}</span><span>{t('Commande', 'Order')}</span>
+          <span>{t('Actes','Actions')}</span><span>{t('Engagement net','Net obligation')}</span>
         </div>
-        <div class="ba-key">
-          <span>{t('Net positif', 'Positive net')}</span><span>{t('Zéro après retrait', 'Zero after reversal')}</span>
-          <span>{t('Nombre d’actes à droite', 'Action count on right')}</span>
-        </div>
+        {orders.map(({c,o})=>
+          <a class="ba-cols ba-order" href={'#'+o.piid} data-order={o.piid} data-open={o.piid}>
+            <b>{c.name}</b><span>{o.piid}</span>
+            <span>{o.actions.length}<span class="sr-only"> {t('actes','actions')}</span></span>
+            <span class="ba-balance">
+              {money(o.net)}
+              {o.net>0 && <svg viewBox="0 0 250 5" aria-hidden="true">
+                <rect width="250" height="5" rx="2" fill="var(--edge)"/>
+                <rect width={250*o.net/maximum} height="5" rx="2" fill="var(--teal)"/>
+              </svg>}
+              {o.net===0 && <small>{t('Retrait intégral','Full reversal')}</small>}
+            </span>
+          </a>)}
+        <p class="ba-note">{t('Barres à l’échelle de la plus grande commande de cet échantillon. Source','Bars relative to the largest order in this sample. Source')} · USAspending · {day(observed)}</p>
         <div class="ba-shortcut">
           <span>{t('Couverture partielle', 'Partial coverage')}</span>
           <a data-open="HQ003423F0021" href="#HQ003423F0021">{t('Pourquoi AWS est à zéro ?', 'Why is AWS at zero?')} →</a>
+        </div>
+      </div>
+      <div data-pane="register" class="ba-map" hidden>
+        <div class="ba-map-top"><span class="ba-kicker">{t('Registre par commande','Register by order')} · {events}</span>
+          <label>{t('Commande','Order')} <select data-filter>
+            <option value="">{t('Toutes','All')}</option>
+            {orders.map(({c,o})=><option value={o.piid}>{o.piid} · {c.name}</option>)}
+          </select></label>
+        </div>
+        <div class="ba-scroll">
+          {orders.map(({c,o})=><section data-ledger={o.piid}>
+            <h3>{c.name} · {o.piid}</h3>
+            <div class="ba-entry ba-columns"><span>{t('Date et acte','Date and ID')}</span><span>{t('Variation','Change')}</span><span>{t('Cumul','Balance')}</span></div>
+            {o.actions.map((a,index)=><a class="ba-entry" href={'#'+o.piid} data-open={o.piid} data-index={index}>
+              <span>{day(a.date)}<small>{a.modification}</small></span>
+              <span class:list={{'ba-minus':a.delta<0}}>{signed(a.delta)}</span><span>{money(a.balance)}</span>
+            </a>)}
+          </section>)}
+        </div>
+      </div>
+      <div data-pane="timeline" class="ba-map" hidden>
+        <div class="ba-map-top"><span class="ba-kicker">{t('Actes par date','Actions by date')} · USAspending</span>
+          <span>{events} {t('actes','actions')}</span>
+        </div>
+        <div class="ba-scroll">
+          <p class="ba-note">{day(awarded)} · {t('Attribution des quatre contrats-cadres','Four framework contracts awarded')}</p>
+          {chronological.map(({c,o,a,index})=>
+            <a class="ba-event" href={'#'+o.piid} data-open={o.piid} data-index={index}>
+              <time datetime={a.date}>{day(a.date)}</time>
+              <span><b>{c.name}</b><small>{o.piid} · {a.modification}</small></span>
+              <span class:list={{'ba-minus':a.delta<0}}>{signed(a.delta)}</span>
+            </a>)}
         </div>
       </div>
       <div class="ba-focus" aria-live="polite">
@@ -155,7 +171,7 @@ const go = t('Retour au graphe', 'Back to records');
               <p class="ba-purpose">{purposes[o.purpose]}</p>
               <p class="ba-meta">{t('Cadre', 'IDV')} {c.piid} · UEI {c.uei}</p>
               <div class="ba-amount">{money(o.net)}</div>
-              <p>{t('Engagement net de la commande', 'Net obligation for this order')}</p>
+              <p>{t('Engagement net de la commande au', 'Net obligation as of') } {day(observed)}</p>
               {o.net === 0 && <p class="ba-alert">{t('Un retrait intégral ramène le solde à zéro. Les deux actes restent dans le journal.', 'A full reversal brings the balance to zero. Both actions remain on record.')}</p>}
               <figure>
                 <figcaption>{t('Cumul en USD · dates des actes', 'Running balance in USD · action dates')}</figcaption>
@@ -224,7 +240,7 @@ const go = t('Retour au graphe', 'Back to records');
       </div>
     </header>
     <div class="ba-workbench">
-      <div class="ba-map ba-fr-map" id="ba-fr-map">
+      <div class="ba-map ba-fr-map" data-pane="circuit" id="ba-fr-map">
         <div class="ba-map-top"><span class="ba-kicker">{t('Marché', 'Contract')} {fr.contract}</span><span>{fr.lot}</span></div>
         <div class="ba-flow">
           <div><small>{t('Acheteur', 'Buyer')}</small><b>{fr.buyer}</b></div>
@@ -247,6 +263,20 @@ const go = t('Retour au graphe', 'Back to records');
         <div class="ba-flow">
           {ds.slice(2).map(d => <a href={'#'+d.id} data-open={d.id}><small>{d.role} ↗</small><b>{d.name}</b></a>)}
         </div>
+      </div>
+      <div data-pane="register" class="ba-map" hidden>
+        <div class="ba-map-top"><span class="ba-kicker">{t('Rôles documentés','Documented roles')}</span><span>{t('Source','Source')}</span></div>
+        {ds.map((d,i)=><a class="ba-role" href={'#'+d.id} data-open={d.id}>
+          <div><small>{d.role}</small><b>{d.name}</b></div>
+          <span>{i<2?'BOAMP · '+fr.notice:'DataSud.fr'} ↗</span>
+        </a>)}
+      </div>
+      <div data-pane="timeline" class="ba-map" hidden>
+        <div class="ba-map-top"><span class="ba-kicker">{t('Du marché au portail','From award to portal')}</span><span>BOAMP · DataSud.fr</span></div>
+        {schedule.map((e,i)=><a class="ba-event" href={'#'+e.id} data-open={e.id} data-event={i}>
+          <time datetime={e.date}>{day(e.date)}</time><span><b>{e.label}</b><small>{e.detail}</small></span>
+          <span aria-hidden="true">→</span>
+        </a>)}
       </div>
       <div class="ba-focus" aria-live="polite">
         {ds.map(d => <article id={d.id} data-panel={d.id} class="ba-inspector" tabindex="-1">
@@ -299,6 +329,7 @@ const go = t('Retour au graphe', 'Back to records');
       </div>
     </div>
   </section>
+  <a class="ba-terrain" href={en ? '/en/fieldwork/' : '/terrain/'}>{t('L’épreuve du terrain · Trois projets à suivre', 'Public policy in practice · Three projects to follow')} →</a>
 </div>
 
 <script>

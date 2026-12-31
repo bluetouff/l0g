@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { existsSync, readFileSync } from 'node:fs';
+import { featuredCircuit } from '../src/config/atlas-circuits.ts';
 import { localizeAtlas } from '../src/lib/atlas-localization.ts';
 import { atlasAt, atlasSelection, formatAtlasDate } from '../src/lib/engagement-atlas.ts';
 import { atlasAlternateLinks, atlases, englishAtlases } from '../src/config/atlases.ts';
@@ -9,6 +10,29 @@ const read = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`,
 
 for (const name of ['engagement-atlas', 'private-credit-atlas', 'oil-financing-atlas']) {
   const source = read(name), words = read(`${name}.en`);
+  test(`${name}: featured links use the same reviewed evidence in both languages`, () => {
+    const fr = featuredCircuit(source, 'fr');
+    const en = featuredCircuit(localizeAtlas(source, words), 'en');
+    assert.notEqual(fr.title, en.title);
+    const facts = c => c.steps.map(({id, date, url}) => ({id, date, url}));
+    assert.deepEqual(facts(fr), facts(en));
+    const updated = structuredClone(source);
+    for (const step of fr.steps) {
+      const current = updated.relations.find(r => r.id === step.id).observations.at(-1);
+      assert.equal(current.publishedOn, step.date);
+      assert.equal(step.url, source.sources.find(s => s.id === current.sources[0]).url);
+      const old = current.publishedOn;
+      current.publishedOn = '2030-01-01';
+      assert.throws(() => featuredCircuit(updated, 'fr'), /review featured/);
+      current.publishedOn = old;
+      current.review = 'proposed';
+      assert.throws(() => featuredCircuit(updated, 'fr'), /review featured/);
+      current.review = 'reviewed';
+      current.sources.unshift('unexpected-source');
+      assert.throws(() => featuredCircuit(updated, 'fr'), /review featured/);
+      current.sources.shift();
+    }
+  });
   test(`${name}: English preserves all graph, date, source and monetary evidence`, () => {
     const en = localizeAtlas(source, words);
     assert.notEqual(en.title, source.title);

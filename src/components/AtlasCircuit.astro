@@ -1,0 +1,58 @@
+---
+import type { featuredCircuit } from '../config/atlas-circuits';
+import { atlasArt } from '../lib/atlas-art';
+import {formatAtlasDate} from '../lib/engagement-atlas';
+import type { AtlasLanguage } from '../config/atlas-ui';
+interface Props { story:ReturnType<typeof featuredCircuit>; language:AtlasLanguage; initial:string }
+const { story,language,initial }=Astro.props;
+const {actors,steps}=story;
+const en=language==='en',oil=story.art==='tank',ia=story.art==='rack';
+const paths=oil?[
+ ['M296 106H704','M691 97l16 9-16 9z'],
+ ['M820 214V334','M811 321l9 16 9-16z'],
+ ['M729 212V246Q729 274 701 274H208Q180 274 180 302V334','M171 321l9 16 9-16z']
+]:[
+ ['M296 129H704','M691 120l16 9-16 9z'],
+ ['M820 240V402Q820 437 785 437H628','M643 428l-16 9 16 9z'],
+ ['M180 240V402Q180 437 215 437H372','M357 428l16 9-16 9z']
+];
+if(story.art==='bank') paths[1]=['M820 240V402Q820 437 785 437H628','M811 253l9-16 9 16z'];
+const ends=[[0,1],story.art==='bank'?[2,1]:[1,2],oil?[1,3]:[0,2]];
+const caption=(i:number)=>ends[i].map(index=>actors[index][1]).join(' → ');
+---
+<section class:list={['spread',{'oil-case':oil}]} data-featured aria-label={story.context}>
+ <div class="canvas gridpaper">
+  <div class="maphead"><span class="kicker">{story.period}</span>
+   <button type="button" data-expand class="lite" aria-pressed="false" hidden>{en?'Enlarge':'Agrandir'} ⤢</button>
+  </div>
+  <div class="diagram">
+   <svg class="paths" viewBox="0 0 1000 560" preserveAspectRatio="none" fill="none" aria-hidden="true">
+    {steps.map((s,i)=><g data-wire={s.id} class:list={{hot:s.id===initial}}><path d={paths[i][0]} stroke="currentColor" stroke-width="2.5"/><path d={paths[i][1]} fill="currentColor"/></g>)}
+   </svg>
+   {actors.map(([art,name,role],i)=><div class={'actor who'+i}>
+    <Fragment set:html={atlasArt(art)}/><b>{name}</b><span>{role}</span>
+   </div>)}
+   {steps.map((s,i)=><div class={'wire wire'+i}><a href={'#preuve-'+s.id} class="wireBtn" data-step={s.id} aria-current={s.id===initial?'true':'false'} aria-label={s.label+' · '+caption(i)}>
+    <span>0{i+1}  {s.label}</span>{ia&&<b>{s.amount}{i!==1?' max.':''}</b>}
+   </a></div>)}
+  </div>
+  <div class="rail">{steps.map((s,i)=>
+   <a class="railStep" href={'#preuve-'+s.id} data-step={s.id} aria-current={s.id===initial?'true':'false'}>
+    <Fragment set:html={atlasArt(actors[ends[i][0]][0])}/>
+    <div><b><em>0{i+1} · </em>{s.label}</b><span>{caption(i)}</span></div>
+   </a>)}</div>
+ </div>
+ {steps.map((s,i)=><article class="focus" data-synopsis={s.id} hidden={initial!==s.id} tabindex="-1">
+  <div class="between"><span class="kicker">{en?'Link':'Relation'} 0{i+1} / 0{steps.length}</span>
+   <div class="directions" data-atlas-controls hidden>
+    <button class="sq" type="button" data-step={steps[(i+steps.length-1)%steps.length].id} aria-label={en?'Previous link':'Relation précédente'}>←</button>
+    <button class="sq" type="button" data-step={steps[(i+1)%steps.length].id} aria-label={en?'Next link':'Relation suivante'}>→</button>
+   </div>
+  </div>
+  <h2>{s.title}</h2><div class="metric">{s.amount}</div><div class="unit">{s.unit}</div>
+  <p class="explanation">{s.summary}</p>
+  <div class="note"><strong>{en?'Key point':'À retenir'}</strong><p>{s.note}</p></div>
+  <div class="origin"><span>{en?'Published':'Publié le'} {formatAtlasDate(s.date,language)}</span><a class="source" href={s.url} target="_blank" rel="noopener noreferrer">{s.source} ↗</a></div>
+  <a class="primary" data-detail={s.id} href={'#preuve-'+s.id}>{en?'Read the record and sources':'Lire la fiche et ses sources'} <span>→</span></a>
+ </article>)}
+</section>

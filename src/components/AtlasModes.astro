@@ -1,0 +1,20 @@
+---
+import type {AtlasLanguage} from '../config/atlas-ui';
+import '../styles/atlas-reader.css';
+interface Props {language:AtlasLanguage}
+const en=Astro.props.language==='en';
+const labels=en?['Circuit','Register','Timeline']:['Circuit','Registre','Chronologie'];
+const icons=[
+ 'M5 8a3 3 0 1 1 .01 0M19 8a3 3 0 1 1 .01 0M12 22a3 3 0 1 1 .01 0M8 5h8M6 8l5 8m7-8-5 8',
+ 'M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12',
+ 'M12 22a10 10 0 1 1 .01 0M12 6v6l4 2'
+];
+---
+<div class="modes" role="group" aria-label={en?'Reading mode':'Mode de lecture'} data-modes hidden>
+ {['circuit','register','timeline'].map((mode,i)=>
+  <button type="button" class="mode" data-mode={mode} aria-pressed={i===0?'true':'false'}>
+   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={icons[i]}/></svg>
+   {labels[i]}
+  </button>
+ )}
+</div>
