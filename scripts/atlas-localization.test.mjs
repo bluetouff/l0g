@@ -4,7 +4,8 @@ import { existsSync, readFileSync } from 'node:fs';
 import { featuredCircuit } from '../src/config/atlas-circuits.ts';
 import { localizeAtlas } from '../src/lib/atlas-localization.ts';
 import { atlasAt, atlasSelection, formatAtlasDate } from '../src/lib/engagement-atlas.ts';
-import { atlasAlternateLinks, atlases, englishAtlases } from '../src/config/atlases.ts';
+import { atlasCovers } from '../src/lib/atlas-cover-art.ts';
+import { atlasAlternateLinks, atlasShortcuts, atlases, englishAtlases } from '../src/config/atlases.ts';
 
 const read = name => JSON.parse(readFileSync(new URL(`../src/data/${name}.json`, import.meta.url), 'utf8'));
 
@@ -121,4 +122,45 @@ test('Atlas language pairs preserve French routes and default date formatting', 
     ]);
   }
   assert.throws(() => atlasAlternateLinks('unknown'));
+});
+
+test('Atlas gallery shortcuts reach the same reviewed records and cases in both editions', () => {
+  const datasets = {
+    ia: 'engagement-atlas',
+    credit: 'private-credit-atlas',
+    petrole: 'oil-financing-atlas',
+  };
+  for (const [i, atlas] of atlases.entries()) {
+    assert.equal(englishAtlases[i].theme, atlas.theme);
+    const links = atlasShortcuts[atlas.theme];
+    assert.equal(links.length, 2);
+    assert.equal(new Set(links.map(link => link.anchor)).size, links.length);
+    for (const link of links) {
+      assert.match(link.anchor, /^[a-z0-9-]+$/);
+      assert.ok(link.fr.trim() && link.en.trim() && link.fr !== link.en);
+    }
+    if (atlas.theme === 'public') {
+      const cases = read('beneficiary-atlas');
+      assert.deepEqual(links.map(link => link.anchor), ['jwcc', 'datasud']);
+      for (const { anchor } of links) assert.ok(Object.hasOwn(cases, anchor));
+      continue;
+    }
+    const name = datasets[atlas.theme];
+    const source = read(name);
+    assert.equal(source.id, atlas.id);
+    for (const edition of [source, localizeAtlas(source, read(`${name}.en`))]) {
+      const latest = atlasAt(edition, edition.milestones.at(-1).date);
+      for (const { anchor } of links) {
+        assert.ok(latest.relations.some(relation => `preuve-${relation.id}` === anchor), anchor);
+      }
+    }
+  }
+});
+
+test('Atlas gallery illustrations consist only of local, finite SVG geometry', () => {
+  for (const { theme } of atlases) {
+    const drawing = atlasCovers[theme]();
+    assert.match(drawing, /<path /);
+    assert.doesNotMatch(drawing, /NaN|Infinity|undefined|<\/?(?!path\b|ellipse\b|g\b|\/g\b)|\b(?:on\w+|style|href)=|url\(/i);
+  }
 });
