@@ -3472,13 +3472,13 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
   },
   'cryptographie-postquantique': {
     intuition: 'Une primitive standardisée prend place dans un protocole, des équipements compatibles et un parcours de migration.',
-    articles: [{ label: 'Bitcoin postquantique et la gouvernance d’IBIT', href: '/posts/bitcoin-postquantique-qui-decide/', kind: 'article' }, { label: 'Bitcoin face au quantique : le prix du changement de clés', href: '/posts/bitcoin-quantique-prix-changement-cles/', kind: 'article' }, { label: 'Menace quantique : Washington doit changer les clés de ses secrets', href: '/posts/secrets-americains-migration-post-quantique/', detail: 'Données conservées, signatures, fournisseurs et migration des systèmes fédéraux.', kind: 'article' }],
+    articles: [{ label: 'Dette cryptographique : le coût de la migration des banques', href: '/posts/dette-cryptographique-banques/', detail: 'Signatures, certificats et migration des systèmes de paiement.', kind: 'article' }, { label: 'Bitcoin postquantique et la gouvernance d’IBIT', href: '/posts/bitcoin-postquantique-qui-decide/', kind: 'article' }, { label: 'Bitcoin face au quantique : le prix du changement de clés', href: '/posts/bitcoin-quantique-prix-changement-cles/', kind: 'article' }, { label: 'Menace quantique : Washington doit changer les clés de ses secrets', href: '/posts/secrets-americains-migration-post-quantique/', detail: 'Données conservées, signatures, fournisseurs et migration des systèmes fédéraux.', kind: 'article' }],
     sources: [{ label: 'NIST FIPS 204', href: 'https://csrc.nist.gov/pubs/fips/204/final', kind: 'source' }, { label: 'NIST FIPS 203', href: 'https://csrc.nist.gov/pubs/fips/203/final', kind: 'source' }],
     related: ['poids-de-transaction', 'btc', 'agilite-cryptographique'],
   },
   'agilite-cryptographique': {
     intuition: 'Changer un algorithme peut demander d’adapter aussi le protocole, le logiciel et l’équipement qui l’emploient.',
-    articles: [{ label: 'Menace quantique : Washington doit changer les clés de ses secrets', href: '/posts/secrets-americains-migration-post-quantique/', detail: 'Inventaires, versions livrables et dépendances de la migration post-quantique.', kind: 'article' }],
+    articles: [{ label: 'Dette cryptographique : le coût de la migration des banques', href: '/posts/dette-cryptographique-banques/', detail: 'Signatures, certificats et migration des systèmes de paiement.', kind: 'article' }, { label: 'Menace quantique : Washington doit changer les clés de ses secrets', href: '/posts/secrets-americains-migration-post-quantique/', detail: 'Inventaires, versions livrables et dépendances de la migration post-quantique.', kind: 'article' }],
     sources: [{ label: 'NIST CSWP 39upd1, agilité cryptographique', href: 'https://csrc.nist.gov/pubs/cswp/39/upd1/considerations-for-achieving-crypto-agility/final', detail: 'Mise à jour du 29 juin 2026 : définition et adaptation des mécanismes dans les logiciels, matériels, protocoles et infrastructures.', kind: 'source' }],
     related: ['cryptographie-postquantique'],
   },
