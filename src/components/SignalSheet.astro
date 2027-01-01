@@ -1,0 +1,276 @@
+---
+import Art from './DashboardArt.astro';
+import Icon from './ToolIcon.astro';
+import Plot from './HistoryPlot.astro';
+import Pager from './SheetPager.astro';
+import { dashboardCards } from '../config/dashboard-copy.ts';
+import { englishSeries } from '../lib/signal-series-en.ts';
+import { closing, graphData, projectReading } from '../lib/history-view.ts';
+import { readingLabel, sheetDays, sheetMoves, sheetPeriods } from '../lib/signal-sheet.ts';
+import type { buildSignalSeriesSurface, SignalSeriesMetadata, SignalSurface } from '../lib/signal-history.ts';
+import '../styles/signal-sheet.css';
+
+interface Props {
+  english: boolean;
+  history: SignalSurface;
+  surface: ReturnType<typeof buildSignalSeriesSurface>;
+  series: SignalSeriesMetadata;
+  links: { href: string; label: string; kind: string }[];
+}
+const { english, history, surface, series, links } = Astro.props;
+const { t, date, short, long, clock, value, count, delta, origin } = readingLabel(english);
+const points = surface.observations.map(projectReading);
+const last = points.at(-1);
+const latest = last && closing(points.filter(row => row[0] === last[0]));
+const { times, readings } = sheetDays(points, '1m');
+const initial = graphData(readings, times, false);
+const moves = sheetMoves(points);
+const prefix = t('', '/en');
+const base = prefix + '/series/';
+const now = t('/maintenant/', '/en/now/');
+const alternate = t('/en/series/', '/series/') + series.slug + '/';
+const editions = [
+  ['overview', 'trace', t('Synthèse', 'Overview')],
+  ['moves', 'volatility', t('Mouvements', 'Moves')],
+  ['verify', 'audit', t('Vérifier', 'Verify')],
+] as const;
+const cards = dashboardCards(english).flatMap(card => {
+  const match = history.instruments.find(meta => card.key === meta.key);
+  if (!match) return [];
+  const meta = english ? englishSeries(match) : match;
+  const current = history.current[match.key];
+  const reading = current && closing(history.observations
+    .filter(row => row.instrument === match.key && row.seriesDate === current.seriesDate).map(projectReading));
+  const name = card.key === 'yen' ? 'Yen' : card.key === 'debt' ? t('Dette', 'Debt') : card.short;
+  return [{ ...card, meta, name, reading }];
+});
+const card = cards.find(card => card.key === series.key)!;
+const titles = {
+  us: t('Stress macro américain', 'US macro stress'), eu: t('Stress en zone euro', 'Euro area stress'),
+  yen: t('Fragilité du portage en yens', 'Yen carry trade risk'), energie: t('Tension énergétique', 'Energy market stress'),
+  debt: t('Stress de la dette', 'Debt stress'),
+};
+const title = titles[series.key];
+const latestIso = last && new Date(last[0]).toISOString();
+const source = { href: series.source, label: card.label };
+const dates = times.length ? short(times[0]) + ' → ' + long(times[times.length - 1]) : t('Aucun relevé', 'No readings');
+const best = initial.high == null ? -1 : readings.findIndex(p => p?.[1] === initial.high);
+const low = initial.low == null ? -1 : readings.findIndex(p => p?.[1] === initial.low);
+---
+
+<div class="sheet" data-sheet data-key={series.key} data-accent={card.accent} data-method={series.methodologyVersion}
+  data-locale={t('fr','en')} data-history-url={base}>
+  <span data-sheet-data hidden data-pagefind-ignore>{JSON.stringify(points)}</span>
+  <nav class="selector" aria-label={t('Indicateurs', 'Indicators')}>
+    {cards.map(({ slug, meta, name, accent, reading }) =>
+      <a href={meta.page} data-accent={accent} data-sibling aria-current={meta.key === series.key ? 'page' : undefined}>
+        <Art {slug} /><span>{name}</span><b>{value(reading)}</b>
+      </a>
+    )}
+  </nav>
+
+  <div class="strip">
+    <nav class="sheet-tabs" aria-label={t('Présentation de la fiche', 'Series view')} data-controls hidden>
+      {editions.map(([view, icon, name]) =>
+        <button type="button" data-tab={view} aria-pressed={view === 'overview'} aria-controls={'sheet-' + view}><Icon name={icon} />{name}</button>
+      )}
+    </nav>
+    <nav class="extras" aria-label={t('Navigation associée', 'Related navigation')}>
+      <a href={base}><Icon name="left" />{t('Historique','History')}</a>
+      <a href={now}><Icon name="pulse" />{t('Maintenant','Now')}</a>
+      <a href={alternate} data-alternate hreflang={t('en','fr')} lang={t('en','fr')}><Icon name="world" />{t('English','Français')}</a>
+    </nav>
+  </div>
+
+  <section id="sheet-overview" data-view="overview" aria-label={editions[0][2]}>
+    <div class="ag">
+      <section class="block feature">
+        <div class="who">
+          <a class="source" href={source.href}>{source.label}<Icon name="out" /></a>
+          <h2 class="display-title">{title}<span>.</span></h2>
+          <p>{card.sub}</p>
+        </div>
+        <div class="exhibit">
+          <div class="scene"><Art slug={card.slug} /></div>
+          <div class="sco"><span class="micro">{t('Dernier score', 'Latest score')}</span><strong class="big">{value(latest)}<small>/100</small></strong></div>
+        </div>
+        <div class="scale" aria-hidden="true">
+          <div class="axis">{latest?.[1] != null && <i style={{ width: latest[1] + '%' }}></i>}</div>
+          <div class="ticks">{[0,25,50,75,100].map(n => <span>{n}</span>)}</div>
+        </div>
+        {last && <div class="release">
+          <Icon name="time" /><time datetime={latestIso}>{date(last[0])} <em>·</em> {clock(last[0])} UTC</time>
+          <button type="button" data-verify={points.length - 1} data-controls hidden aria-label={t('Vérifier le dernier relevé','Verify the latest reading')}><Icon name="chev" /></button>
+        </div>}
+      </section>
+
+      <section class="block chart">
+        <div class="charth">
+          <h2><Icon name="trace" />{t('Évolution du score','Score history')}</h2>
+          <nav class="periods" aria-label={t('Période','Period')} data-controls hidden>
+            {sheetPeriods.map((p, index) =>
+              <button type="button" data-period={p} aria-pressed={p === '1m'}>{t(['7 j','1 mois','3 mois','Tout'][index],['7d','1 mo','3 mo','All'][index])}</button>
+            )}
+          </nav>
+        </div>
+        <div class="chartmeta"><span data-period-label>{dates}</span><span>{t('Dernier score du jour UTC','Last daily score, UTC')}</span></div>
+        <div class="chartbody">
+          <Plot id="sheet-trajectory" label={t('Score quotidien sur 100','Daily score out of 100')} initial={initial} interactive>
+            <div slot="plot" class="cross" hidden><i></i><output></output></div>
+          </Plot>
+          <input type="range" min="0" max={Math.max(0, times.length - 1)} step="1" value={Math.max(0,best)}
+            aria-label={t('Jour au curseur','Selected day')} data-controls data-cursor hidden />
+          <div class="xaxis" aria-hidden="true"><span>{times.length ? short(times[0]) : ''}</span><span>{last ? short(last[0]) : ''}</span></div>
+        </div>
+        <div class="milestones">
+          {([['low','fall',t('Bas','Low'),low],['high','rise',t('Haut','High'),best],['cursor','target',t('Au curseur','Selected'),best]] as const).map(([mark, icon, label, index]) =>
+            <div hidden={mark === 'cursor'} data-third={mark === 'cursor' ? '' : undefined}>
+              <span><Icon name={icon} />{label}</span>
+              <div><strong data-score={mark}>{value(readings[index])}</strong><small data-date={mark}>{times[index] == null ? '' : short(times[index])}</small>
+                <button type="button" data-mark={mark} data-controls hidden aria-label={mark === 'low' ? t('Afficher le minimum', 'Show minimum') : mark === 'high' ? t('Afficher le maximum', 'Show maximum') : t('Vérifier le relevé', 'Verify reading')}><Icon name="chev" /></button>
+              </div>
+            </div>
+          )}
+        </div>
+      </section>
+    </div>
+
+    <div class="pairgrid">
+      <section class="block recent">
+        <div class="hd"><h2><Icon name="volatility" />{t('Derniers mouvements','Latest moves')}</h2>
+          <button type="button" class="all" data-tab="moves" data-controls hidden>{t('Tout voir','View all')}<Icon name="arrow" /></button>
+        </div>
+        {moves.length ? moves.slice(0,3).map((idx, j) => {
+          const row = points[idx], before = points[idx - 1], diff = row[1]! - before[1]!;
+          return <div class="move recent-move">
+            <span class="symbol"><Icon name={diff > 0 ? 'rise' : 'fall'} /></span>
+            <time class="moveDate" datetime={new Date(row[0]).toISOString()}>{date(row[0])}<small>{clock(row[0],true)} UTC</small></time>
+            <span class="pair">{value(before)}<Icon name="arrow" /><b>{value(row)}</b></span>
+            <span class="change">{delta(diff)}</span>
+            <button type="button" data-move={j} class="row-link" data-controls hidden aria-label={t('Voir la variation du ', 'Open change on ') + long(row[0])}><Icon name="chev" /></button>
+          </div>;
+        }) : <p class="empty-note">{t('Aucun changement de score comparable dans la série.','No comparable score changes in this series.')}</p>}
+      </section>
+
+      <section class="block articles">
+        <div class="hd"><h2><Icon name="book" />{t('Pour comprendre','Further reading')}</h2></div>
+        {links.map(({ href, label, kind }, index) =>
+          <a href={href}><span class="symbol"><Icon name={index ? 'accounts' : 'book'} /></span><span><small>{kind}</small>{label}</span><Icon name="out" /></a>
+        )}
+      </section>
+    </div>
+    <p class="note"><Icon name="note" /><span>{t('Scores sur 100. L’axe du graphique va du minimum au maximum de la période. Les points creux signalent une couverture limitée ou inconnue. Les pointillés verticaux marquent une rupture de version ou de suivi.',
+      'Scores out of 100. The chart spans the period’s minimum and maximum. Hollow dots mark limited or unknown coverage. Vertical dashes mark a change in methodology or version tracking.')}</span></p>
+  </section>
+
+  <section id="sheet-moves" data-view="moves" aria-label={editions[1][2]} hidden>
+    <div class="bg2">
+      <section class="block feature pulse">
+        <div class="crest">
+          <div class="scene"><Art slug={card.slug} /></div>
+          <div><a class="source" href={source.href}>{source.label}<Icon name="out" /></a><h2 class="display-title">{title}<span>.</span></h2><p data-move-title></p></div>
+        </div>
+        <p data-no-moves class="empty-note" hidden>{t('Aucun changement de score comparable dans la série.','No comparable score changes in this series.')}</p>
+        <div class="delta" data-move-proof>
+          <button type="button" data-endpoint="before"><small>{t('Avant','Before')}</small><strong class="big"><span data-value></span><small>/100</small></strong><time></time></button>
+          <span class="bigarrow"><Icon name="arrow" /></span>
+          <button type="button" data-endpoint="after"><small>{t('Après','After')}</small><strong class="big"><span data-value></span><small>/100</small></strong><time></time></button>
+          <span class="change" data-delta></span>
+        </div>
+        <div class="aday" data-move-proof>
+          <div class="chartmeta"><span data-intraday-date></span><span data-intraday-count></span></div>
+          <div class="intraday"><Plot id="sheet-movement" /><div class="timeaxis" aria-hidden="true"></div></div>
+          <button type="button" class="primary" data-endpoint="current"><Icon name="audit" />{t('Vérifier le relevé','Verify reading')}<Icon name="arrow" /></button>
+        </div>
+        <button type="button" class="latestpub" data-verify={points.length - 1} disabled={!last}>
+          <span><Icon name="time" />{t('Dernier relevé','Latest reading')}</span><b>{value(latest)}<small>/100</small></b>
+          {last && <time datetime={latestIso}>{short(last[0])} · {clock(last[0])} UTC</time>}<Icon name="chev" />
+        </button>
+      </section>
+      <section class="block moves">
+        <div class="hd"><h2><Icon name="volatility" />{t('Variations','Score changes')}</h2><Pager {english} /></div>
+        <div class="move-list">
+          {Array.from({ length: 6 }, () =>
+            <button type="button" class="move" data-move hidden>
+              <span class="symbol"><Icon name="rise" /><Icon name="fall" /></span><time class="moveDate"><span></span><small></small></time>
+              <span class="pair"><span></span><Icon name="arrow" /><b></b></span>
+              <span class="change"></span><Icon name="chev" />
+            </button>
+          )}
+        </div>
+        <div class="bottomrow"><button type="button" data-tab="verify"><Icon name="rows" />{t('Consulter les relevés','Browse readings')}<Icon name="arrow" /></button><span>{count(points.length)}</span></div>
+      </section>
+    </div>
+    <p class="note"><Icon name="note" /><span><span>{t('Écarts entre publications successives. Vérifier conserve tous les relevés.', 'Changes between consecutive releases. Verify lists all readings.')}</span> <span data-version-note></span></span></p>
+  </section>
+
+  <section id="sheet-verify" data-view="verify" aria-label={editions[2][2]} hidden>
+    <div class="cg">
+      <section class="block detail">
+        <div class="crest">
+          <div class="scene"><Art slug={card.slug} /></div>
+          <div><a class="source" href={source.href}>{source.label}<Icon name="out" /></a><h2 class="display-title">{title}<span>.</span></h2>
+            <strong class="big"><span data-verified-score></span><small>/100</small></strong>
+          </div>
+        </div>
+        <div class="datecopy"><Icon name="time" /><time></time></div>
+        <dl class="trace">
+          <div><dt><Icon name="guard" />{t('Publication','Publication')}</dt><dd><strong data-origin></strong><small data-proof></small></dd></div>
+          <div><dt><Icon name="pulse" />{t('Couverture','Coverage')}</dt><dd><strong data-quality></strong><small>{source.label}</small></dd></div>
+          <div><dt><Icon name="book" />{t('Méthode du relevé','Reading method')}</dt><dd><strong data-reading-version></strong><small data-version-context></small></dd></div>
+        </dl>
+        <a class="primary" data-day-link href={base}><Icon name="cal" />{t('Revoir la journée','Explore this day')}<Icon name="arrow" /></a>
+      </section>
+      <section class="block ledger">
+        <div class="hd"><h2><Icon name="rows" />{t('Relevés','Readings')}</h2>
+          <label class="jumpdate"><Icon name="cal" /><span data-day-label></span><input type="date" aria-label={t('Aller à un jour UTC','Jump to UTC day')} /></label>
+          <Pager {english} />
+        </div>
+        <p class="noneday" role="status" hidden></p>
+        <div class="options" role="group" aria-label={t('Provenance','Origin')}>
+          {([['all', t('Tous','All')],['archive', t('Attestés','Attested')],['log', t('Journal','Log')],['snapshot', t('Actuel','Current')]] as const).map(([key,label]) =>
+            <button type="button" data-source={key} aria-pressed={key === 'all'} hidden={key !== 'all' && !points.some(row => row[4] === key)}>{label} <span>{(key === 'all' ? points.length : points.filter(row => row[4] === key).length).toLocaleString(t('fr-FR','en-GB'))}</span></button>
+          )}
+        </div>
+        <div class="entries">
+          {Array.from({ length: 6 }, () =>
+            <button type="button" class="entry" data-log hidden>
+              <time><span></span><small></small></time><strong><span></span><small>/100</small></strong>
+              <span><Icon name="guard" /><Icon name="stack" /><Icon name="pulse" /><span data-item-origin></span></span><Icon name="chev" />
+            </button>
+          )}
+        </div>
+      </section>
+    </div>
+    <p class="note"><Icon name="note" /><span>{t('Les heures UTC correspondent aux publications de l0g. Les données économiques sous-jacentes peuvent être plus anciennes.',
+      'UTC timestamps refer to l0g publications. Underlying economic data can be older.')}</span></p>
+  </section>
+
+  <noscript>
+    {last && <section class="series-fallback">
+      <h2>{t('Derniers relevés','Latest readings')}</h2>
+      <ol>{points.slice(-6).reverse().map(row =>
+        <li><time datetime={new Date(row[0]).toISOString()}>{date(row[0])} · {clock(row[0],true)} UTC</time> · {value(row)}/100 · {origin(row)}</li>
+      )}</ol>
+    </section>}
+  </noscript>
+  <footer>
+    <nav aria-label={t('Méthode et citation','Method and citation')}>
+      <a href={series.methodology}><Icon name="book" />{t('Méthode','Method')}</a>
+      <a href={prefix + '/black-box/'}><Icon name="guard" />{t('Archives l0g','l0g archive')}</a>
+      <a href="#citation"><Icon name="bookmark" />{t('Citer','Cite')}</a>
+    </nav>
+    <nav class="exports" aria-label={t('Télécharger la série','Download series')}>
+      {(['csv','json','ndjson','svg'] as const).map(key =>
+        <a href={series.downloads[key]} download><Icon name={key === 'svg' ? 'trace' : 'file'} />{key.toUpperCase()}</a>
+      )}
+    </nav>
+  </footer>
+  <nav class="bottom" aria-label={t('Navigation associée','Related navigation')}>
+    <a href={base}><Icon name="left" />{t('Historique','History')}</a>
+    <a href={now}><Icon name="pulse" />{t('Maintenant','Now')}</a>
+    <a href={alternate} data-alternate hreflang={t('en','fr')} lang={t('en','fr')}><Icon name="world" />{t('English','Français')}</a>
+  </nav>
+</div>
+
+<script>import '../scripts/signal-sheet.ts';</script>

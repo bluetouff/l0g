@@ -1,0 +1,671 @@
+
+body > .max-w-6xl:has(> main > .indicator-sheet) { width: min(94%, 1560px); max-width: none; padding-inline: 0; padding-top: clamp(10px, 1vw, 22px); }
+main:has(> .indicator-sheet) { padding-top: 0; }
+.sheet {
+  --line: var(--color-line);
+  --edge: var(--color-line-strong);
+  --bg: var(--color-surface);
+  --fg: var(--color-bright);
+  --mid: var(--color-nav-idle);
+  --acc: var(--color-signal);
+  --rad: 15px;
+  --t: var(--acc);
+  font: 440 1rem/1.48 var(--font-read);
+  min-width: 0;
+}
+.sheet [hidden] { display: none !important; }
+.sheet [data-accent=teal], .sheet[data-accent=teal] { --t: var(--color-signal); }
+.sheet [data-accent=blue], .sheet[data-accent=blue] { --t: var(--color-topic-blue); }
+.sheet [data-accent=pink], .sheet[data-accent=pink] { --t: var(--color-accent); }
+.sheet [data-accent=amber], .sheet[data-accent=amber] { --t: var(--color-amber); }
+.sheet :is(a,button,input):focus-visible { outline: 2px solid var(--t); outline-offset: -2px; border-radius: 6px; }
+.sheet :is(button,a) { cursor: pointer; }
+.sheet .strip, .sheet-tabs { display: flex; align-items: center; justify-content: space-between; }
+.sheet .strip { border-bottom: 1px solid var(--line); }
+.sheet-tabs { justify-content: flex-start; gap: clamp(20px, 2.4vw, 36px); }
+.sheet-tabs button { display: flex; align-items: center; gap: 8px; position: relative; font-size: .9375rem; color: var(--mid); }
+.sheet-tabs button[aria-pressed=true] { color: var(--fg); }
+.sheet-tabs button::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; }
+.sheet .engraving { color: var(--t); position: relative; display: grid; place-items: center; isolation: isolate; min-width: 0; }
+.sheet .engraving svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 6px 6px color-mix(in srgb, var(--t) 11%, transparent)); }
+.sheet .engraving::before, .sheet .engraving::after { content: ''; position: absolute; inset: -9% -8%; pointer-events: none; z-index: -1; }
+.sheet .engraving::before { background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--t) 15%, transparent), transparent 66%); }
+.sheet .engraving::after {
+  --g: color-mix(in srgb, currentColor 16%, transparent);
+  background: repeating-linear-gradient(26deg, transparent 0 11px, var(--g) 11.4px 12px, transparent 12.4px 13px), repeating-linear-gradient(-26deg, transparent 0 11px, var(--g) 11.4px 12px, transparent 12.4px 13px);
+  mask-image: radial-gradient(ellipse, #000 22%, transparent 73%);
+}
+[data-theme=light] .sheet .engraving svg { filter: saturate(1.05) contrast(1.08) brightness(.98); }
+
+.sheet {--gap:clamp(14px,1.35vw,22px);--pad:clamp(18px,1.8vw,30px);--big:clamp(29px,2.4vw,40px);position:relative;letter-spacing:-.013em}
+.sheet {--shade:color-mix(in srgb,var(--t) 6%,transparent);--lit:color-mix(in srgb,var(--t) 10%,var(--bg));--tline:color-mix(in srgb,var(--t) 30%,var(--line));--fmono:var(--font-mono);--m:var(--mid);--artline:2.2}
+.sheet :is(h2,h3,b,strong) {letter-spacing:-.035em;color:var(--fg);font-weight:600;line-height:1.18}
+.sheet :is(p,.display-title,h2) {margin:0}
+.sheet em {font-style:normal;color:var(--t)}
+.sheet button {font:inherit;background:none;text-align:left;color:inherit;padding:0;border:none}
+.sheet a {color:inherit;text-decoration:none}
+.sheet :is(a,button):hover {color:var(--t)}
+.sheet button:disabled {opacity:.4;cursor:default}
+.sheet :where(h2,.hd,.all,.pager,.pager button,.options,.change,.datecopy,.extras,.bottom,.pair,.source,.charth,.periods,.chartmeta,.milestones span,.milestones>div>div,.move,.articles a,.primary,.who a,.axis-label,.symbol,.bottomrow,.bottomrow button,.delta,.bigarrow,.what,.entry>span,footer,footer nav,footer button,.bottom button,.timeaxis,.note,a) {display:flex;align-items:center;gap:8px}
+.sheet :where(.hd,.charth,.bottomrow,.chartmeta,footer,.timeaxis,.what) {justify-content:space-between}
+.sheet :where(svg[aria-hidden][stroke-linecap]) {width:18px;height:18px;flex-shrink:0}
+.sheet .engraving {--dash-line:1.9}
+.sheet .selector {display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border:1px solid var(--line);border-radius:13px;background:var(--bg);margin-top:clamp(18px,1.65vw,27px);overflow:hidden}
+.sheet .selector a {position:relative;display:flex;align-items:center;gap:clamp(6px,.78vw,14px);padding:0 8% 0 2%;isolation:isolate;color:var(--fg);font-size:clamp(14px,1.1vw,18px);font-weight:525;letter-spacing:-.026em}
+.sheet .selector a+button {border-left:1px solid var(--line)}
+.sheet .selector b {margin-left:auto;font:540 clamp(14px,1.1vw,18px) var(--fmono);letter-spacing:-.04em;color:var(--m)}
+.sheet .selector .engraving {width:31%;height:clamp(62px,5.25vw,85px);--dash-line:3;flex:none}
+.sheet .selector .engraving svg {width:114%;left:-7%}
+.sheet .selector a[aria-current=page] {background:linear-gradient(100deg,color-mix(in srgb,var(--t) 6%,transparent),color-mix(in srgb,var(--t) 10%,transparent));box-shadow:inset 0 -2px var(--t)}
+.sheet .selector a[aria-current=page], .sheet .selector a[aria-current=page] b {color:var(--t)}
+.sheet .strip {margin:12px 0 var(--gap)}
+.sheet-tabs button {padding:13px 0 16px}
+.sheet-tabs button[aria-pressed=true]:after {background:var(--t)}
+.sheet-tabs button[aria-pressed=true]>svg {color:var(--t)}
+.sheet .extras, .sheet .bottom {gap:26px;font-size:14px;color:var(--m)}
+.sheet .bottom {display:none}
+.sheet .display-title {display:block;font-size:var(--big);letter-spacing:-.05em;line-height:1.1;margin:13px 0 8px;text-wrap:balance;font-weight:625}
+.sheet .display-title span {color:var(--t)}
+.sheet h2 {font-size:clamp(18px,1.38vw,23px);gap:10px}
+.sheet h2>svg {color:var(--t);width:21px;height:21px}
+.sheet .block {border:1px solid var(--line);border-radius:var(--rad);background:var(--bg);position:relative;min-width:0}
+.sheet .ag, .sheet .pairgrid, .sheet .bg2, .sheet .cg {display:grid;gap:var(--gap);align-items:stretch}
+.sheet .ag {grid-template-columns:minmax(0,37%) minmax(0,1fr)}
+.sheet .pairgrid {grid-template-columns:1.05fr 1fr;margin-top:var(--gap)}
+.sheet .feature, .sheet .detail {display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:linear-gradient(130deg,var(--shade),transparent 72%),var(--bg)}
+.sheet .who {margin:var(--pad) var(--pad) 0}
+.sheet .who p, .sheet .crest p {font-size:15px;color:var(--m);line-height:1.4}
+.sheet .source, .sheet .articles small, .sheet .micro {width:fit-content;font:580 12px/1.35 var(--fmono);letter-spacing:.085em;text-transform:uppercase;color:var(--t)}
+.sheet .source:hover {text-decoration:underline;text-underline-offset:4px}
+.sheet .source>svg {height:15px;width:15px}
+.sheet .exhibit {display:grid;align-items:center;flex:1;position:relative;min-height:clamp(144px,11.8vw,192px)}
+.sheet .scene {overflow:clip;position:absolute;width:60%;height:113%;top:-7%;right:0;pointer-events:none;z-index:-1}
+.sheet .scene .engraving {width:100%;height:100%}
+.sheet .scene .engraving:before {inset:-15%;background:radial-gradient(ellipse,color-mix(in srgb,var(--t) 15%,transparent),transparent 64%)}
+.sheet .scene .engraving:after {inset:-8% -10%}
+.sheet .sco {padding-left:var(--pad)}
+.sheet .micro {color:var(--m);font-size:12px;letter-spacing:.055em;font-weight:490}
+.sheet .big {display:flex;align-items:baseline;color:var(--fg);font:545 clamp(56px,4.8vw,79px)/1.07 var(--fmono);letter-spacing:-.075em;gap:10px}
+.sheet .big small {font-size:17px;font-weight:420;color:var(--m);letter-spacing:-.03em}
+.sheet .sco .big {margin-top:9px}
+.sheet .scale {margin:11px var(--pad) 16px}
+.sheet .axis {height:5px;border-radius:4px;background:color-mix(in srgb,var(--m) 22%,transparent)}
+.sheet .axis i {position:relative;display:block;background:var(--t);height:100%;border-radius:4px}
+.sheet .axis i:after {content:'';position:absolute;right:0;top:50%;width:13px;height:13px;border-radius:50%;background:var(--t);transform:translate(50%,-50%);border:2px solid var(--bg);box-shadow:0 0 0 2px var(--tline)}
+.sheet .ticks {display:flex;justify-content:space-between;margin-top:9px;color:var(--m);font:12px var(--fmono)}
+.sheet .release {display:flex;align-items:center;gap:10px;padding:0 var(--pad);min-height:52px;font:470 13px var(--fmono);color:var(--fg);border-top:1px solid var(--line)}
+.sheet .release>svg, .sheet .datecopy>svg {color:var(--t)}
+.sheet .chart {padding:var(--pad) var(--pad) 0;display:flex;flex-direction:column}
+.sheet .chart .periods, .sheet .options {background:var(--color-ink);padding:3px;gap:2px;border-radius:9px;border:1px solid var(--line)}
+.sheet .periods button, .sheet .options button {border-radius:6px;color:var(--mid);padding:5px 13px;font:480 13px/1.3 var(--fmono);text-align:center;min-height:28px;white-space:nowrap}
+.sheet .periods [aria-pressed=true], .sheet .options [aria-pressed=true] {background:var(--lit);color:var(--t);font-weight:580}
+.sheet .chartmeta {font-size:14px;color:var(--m);margin-top:13px}
+.sheet .chartmeta em {margin:0 3px}
+.sheet .chartbody {position:relative;margin:14px 14px 17px 37px;display:flex;flex:1;flex-direction:column}
+.sheet .plot {flex:1;position:relative;isolation:isolate;min-height:clamp(165px,12.25vw,203px);color:var(--t);cursor:crosshair}
+.sheet .plot>svg {position:absolute;inset:0;height:100%;width:100%;overflow:visible}
+.sheet .chartbody>input {opacity:0;cursor:ew-resize;z-index:5;appearance:none;margin:0;padding:0;background:none}
+.sheet .chartbody>input::-webkit-slider-thumb {appearance:none;width:1px;height:100%}
+.sheet .gridline {position:absolute;left:0;right:0;border-top:1px dashed var(--edge);font:12px var(--fmono);color:var(--m)}
+.sheet .gridline span {position:absolute;right:calc(100% + 15px);transform:translateY(-56%)}
+.sheet .dot, .sheet .ringdot, .sheet .cross i {position:absolute;transform:translate(-50%,-50%);width:6px;height:6px;background:var(--t);border-radius:50%}
+.sheet .dot.soft {border:1.5px solid var(--t);background:var(--bg);width:7px;height:7px}
+.sheet .dot.end {background:var(--t);box-shadow:0 0 0 4px var(--lit);width:9px;height:9px}
+.sheet .xaxis {margin-top:8px;height:18px;color:var(--m);font:12px/18px var(--fmono);position:relative}
+.sheet .xaxis span {position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.sheet .xaxis span:first-child {transform:none}
+.sheet .xaxis span:last-child {transform:translateX(-100%)}
+.sheet .cross {position:absolute;top:0;bottom:0;width:1px;border-left:1px dashed color-mix(in srgb,var(--t) 70%,transparent);pointer-events:none}
+.sheet .cross i, .sheet .ringdot {width:12px;height:12px;background:var(--bg);box-shadow:0 0 0 5px color-mix(in srgb,var(--t) 15%,transparent);border:3px solid var(--t)}
+.sheet .cross i {top:var(--y);left:-.5px}
+.sheet .cross output {display:block;position:absolute;bottom:calc(100% - var(--y) + 17px);left:0;transform:translateX(-50%);color:var(--color-ink);background:var(--t);border-radius:7px;padding:6px 11px;font:620 13px/1.3 var(--fmono);box-shadow:0 3px 15px #0001;white-space:nowrap}
+.sheet .cross.below output {bottom:auto;top:calc(var(--y) + 18px)}
+.sheet .cross.end output {transform:translateX(-94%)}
+.sheet .cross.begin output {transform:translateX(-12%)}
+.sheet .milestones {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);padding:17px 0 19px}
+.sheet .milestones>div+div {border-left:1px solid var(--line);padding-left:13%}
+.sheet .milestones span {font-size:14px;color:var(--m);gap:8px}
+.sheet .milestones span>svg, .sheet .hd h2>svg {color:var(--t);width:17px}
+.sheet .milestones>div>div {margin-top:6px;gap:10px;align-items:baseline}
+.sheet .milestones strong, .sheet .entry strong {font:555 23px/1.1 var(--fmono);letter-spacing:-.055em}
+.sheet .milestones small {font-size:13px;color:var(--m);white-space:nowrap}
+.sheet .milestones button svg {align-self: center; color: var(--t)}
+.sheet .milestones button:hover span, .sheet .milestones button:hover strong, .sheet [data-score=cursor] {color:var(--t)}
+.sheet .hd {min-height:60px;border-bottom:1px solid var(--line);gap:12px}
+.sheet .pairgrid .block, .sheet .moves, .sheet .ledger {padding:0 var(--pad) 5px}
+.sheet .hd .all, .sheet .bottomrow button {display:flex;align-items:center;gap:9px;font-size:14px;color:var(--t)}
+.sheet .move {display:grid;min-height:60px;grid-template-columns:34px 1.15fr .88fr .71fr 16px;gap:13px;width:100%;font-size:14px;box-sizing:border-box}
+.sheet .move+.move, .sheet .articles a+a, .sheet .entry+.entry {border-top:1px solid var(--line)}
+.sheet .symbol {height:32px;width:32px;border-radius:9px;background:var(--lit);color:var(--t);justify-content:center;flex-shrink:0}
+.sheet .moveDate, .sheet .entry>time {color:var(--fg);font-size:14px;line-height:1.25;font-weight:510}
+.sheet .moveDate small, .sheet .entry time small {display:block;font:435 12px/1.35 var(--fmono);margin-top:3px;color:var(--m);white-space:nowrap}
+.sheet .move .pair {display:flex;font:480 17px var(--fmono);letter-spacing:-.04em;justify-content:flex-start;gap:12px;color:var(--m)}
+.sheet .pair b {color:var(--fg)}
+.sheet .move .pair svg {color:var(--m);width:16px}
+.sheet .move>svg, .sheet .entry>svg {width:15px;color:var(--m)}
+.sheet .change {color:var(--t);font:520 14px/1.2 var(--fmono);white-space:nowrap;letter-spacing:-.034em}
+.sheet .move .change>svg {display:none}
+.sheet .move:is(:hover,[aria-pressed=true]), .sheet .entry:is(:hover,[aria-pressed=true]) {background:var(--shade);box-shadow:10px 0 var(--shade),-10px 0 var(--shade);border-radius:6px;border-color:transparent}
+.sheet .move[aria-pressed=true] .pair b, .sheet .move[aria-pressed=true]>svg, .sheet .entry[aria-pressed=true] strong, .sheet .entry[aria-pressed=true]>svg {color:var(--t)}
+.sheet .articles a {display:grid;grid-template-columns:40px 1fr auto;gap:17px;min-height:90px;padding:12px 0}
+.sheet .articles a>svg {color:var(--t)}
+.sheet .articles small {display:block;letter-spacing:.065em;margin-bottom:6px}
+.sheet .articles a span {font-size:clamp(15px,1.08vw,18px);font-weight:515;color:var(--fg);line-height:1.36;letter-spacing:-.02em}
+.sheet .articles a:hover span {color:var(--t)}
+.sheet .articles .symbol {width:40px;height:40px;border-radius:11px}
+.sheet .articles .symbol>svg {width:22px;height:22px}
+.sheet footer {border-top:1px solid var(--line);margin-top:var(--gap);padding-top:14px;color:var(--m);font-size:14px}
+.sheet footer nav {gap:22px}
+.sheet footer>svg, .sheet .note>svg {color:var(--t);width:16px;flex-shrink:0}
+.sheet footer :is(a,button) {min-height:37px}
+.sheet .citation {margin-top:10px;padding:12px 0;border-top:1px solid var(--line);font-size:14px;overflow-wrap:anywhere;user-select:all}
+.sheet .citation a {display:inline;color:var(--t)}
+
+
+.sheet .bg2, .sheet .cg {grid-template-columns: minmax(0,43%) minmax(0,1fr)}
+.sheet .pulse, .sheet .detail {padding:0 var(--pad) var(--pad)}
+.sheet .crest {isolation:isolate;position:relative;display:flex;align-items:center;min-height:clamp(174px,14vw,221px);padding:24px 0}
+.sheet .crest .scene {width:50%;height:100%;right:-5%;top:0}
+.sheet .crest .scene .engraving {--dash-line:2.1}
+.sheet .crest>div:last-child {width:60%}
+ .sheet .crest .display-title {font-size:clamp(27px,2.1vw,36px);line-height:1.12;margin-bottom:12px}
+.sheet .crest p {color:var(--m);font-size:14px}
+.sheet .delta {border-block:1px solid var(--line);display:grid;grid-template-columns:32% auto 32% 1fr;padding:19px 0;gap:6px}
+.sheet .delta .big {font-size:clamp(36px,3vw,49px);gap:6px;margin:6px 0 8px}
+.sheet .delta .big small {font-size:14px}
+.sheet .delta button>small {font-size:14px;color:var(--m)}
+.sheet .delta button>time {display:block;color:var(--m);font:440 12px var(--fmono);letter-spacing:-.03em}
+.sheet .delta button:nth-child(3) {padding-left:12%}
+.sheet .delta button:nth-child(3) strong {color:var(--t)}
+.sheet .delta button:hover>small {color:var(--t)}
+.sheet .bigarrow {border-radius:100%;background:var(--lit);width:35px;height:35px;justify-content:center;color:var(--t)}
+.sheet .delta>div {justify-self:end}
+.sheet .delta .change {background:var(--lit);padding:8px 11px;border-radius:8px}
+.sheet .pulse .aday {display:flex;flex-direction:column;flex:1}
+.sheet .pulse .chartmeta {margin:19px 0 8px}
+.sheet .intraday {display:flex;flex-direction:column;flex:1;margin:0 10px 19px 29px}
+.sheet .intraday .plot {min-height:96px;cursor:default}
+.sheet .intraday .dot {width:6px;height:6px}
+.sheet .timeaxis {color:var(--m);font:12px var(--fmono);margin:7px -10px 0 -12px}
+.sheet .primary {display:flex;gap:10px;padding:0 17px;border-radius:9px;min-height:49px;align-items:center;font-size:15px;letter-spacing:-.017em;background:var(--t);color:var(--color-ink);font-weight:600;justify-content:flex-start}
+.sheet .primary:hover {color:var(--color-ink);filter:brightness(.93)}
+.sheet .primary>svg:last-child {margin-left:auto}
+.sheet .moves, .sheet .ledger {display:flex;flex-direction:column}
+.sheet .moves .hd, .sheet .ledger .hd {min-height:76px}
+.sheet .moves .move {min-height:71px;flex:1}
+.sheet .pager {white-space:nowrap;gap:12px;font:12px var(--fmono);color:var(--m)}
+.sheet .pager button {display:flex;flex:none;height:33px;width:33px;border-radius:7px;border:1px solid var(--edge);justify-content:center}
+.sheet .pager button:hover {background:var(--lit)}
+.sheet .bottomrow {min-height:59px;border-top:1px solid var(--line);font-size:14px;color:var(--m)}
+.sheet .note {align-items:flex-start;color:var(--m);font-size:14px;gap:10px;margin:var(--gap) 0}
+.sheet .note>svg {margin-top:1px}
+.sheet .detail .crest {min-height:190px}
+.sheet .detail .big {font-size:40px;gap:7px}
+.sheet .detail .big small {font-size:15px}
+.sheet .datecopy {border-block:1px solid var(--line);font:450 14px var(--fmono);min-height:48px;color:var(--fg)}
+.sheet .trace {flex:1;display:grid;align-content:space-evenly;padding:8px 0 14px}
+.sheet .trace>div {display:grid;grid-template-columns:38px minmax(0,1fr);align-items:center;gap:14px;position:relative;min-height:76px;padding:12px 0}
+.sheet .trace .symbol {border-radius:12px;width:38px;height:38px;position:relative}
+.sheet .trace>div:not(:last-child):before {content:'';position:absolute;top:50%;height:100%;left:18px;border-left:1px dashed var(--tline);z-index:-1}
+.sheet .what {color:var(--m);font-size:15px;gap:10px}
+.sheet .what b {font-size:15px;letter-spacing:-.016em;font-weight:555;text-align:right}
+.sheet .trace small {display:block;margin-top:4px;color:var(--m);font-size:13px;overflow-wrap:anywhere;line-height:1.4}
+.sheet .trace>div:last-child small {font-family:var(--font-mono);font-size:12px}
+.sheet [data-reading-version] {color:var(--t)}
+.sheet .options {margin:16px 0 10px;justify-content:space-between}
+.sheet .options button {flex:1;font-family:var(--font-read);font-size:14px;padding:7px 10px}
+.sheet .options span {font-size:12px;margin-left:5px;font-family:var(--font-mono);color:var(--m)}
+.sheet .entry {display:grid;grid-template-columns:31% 21% 1fr 16px;flex:1;min-height:66px;align-items:center;padding:11px 0}
+.sheet .entry strong {font-size:18px}
+.sheet .entry strong small {color:var(--m);font-size:12px;font-weight:420;letter-spacing:-.03em}
+.sheet .entry>span {font-size:14px}
+.sheet .entry>span>svg {color:var(--t)}
+.sheet .ledger {padding-bottom:12px}
+@media(max-width:1180px){
+.sheet .micro, .sheet .source {font-size:11px}
+.sheet .periods button {font-size:12px;padding:6px 9px}
+.sheet .ag {grid-template-columns:minmax(0,39%) minmax(0,1fr)}
+.sheet .scene {height:100%;top:0}
+.sheet .scale {margin-top:6px}
+.sheet .change, .sheet .moveDate, .sheet .entry>time {font-size:13px}
+.sheet .move {gap:9px;grid-template-columns:34px 1.15fr .88fr .71fr 16px}
+.sheet .moves .move {min-height:65px}
+.sheet .delta {grid-template-columns:31% auto 31% 1fr;gap:3px}
+.sheet .delta .change svg {display:none}
+.sheet .delta .change {padding:7px}
+.sheet .delta button>time {font-size:11px}
+.sheet .entry>span {font-size:13px}
+.sheet .what, .sheet .what b {font-size:14px}
+.sheet .crest .source {letter-spacing:.03em}
+ .sheet .crest .display-title {font-size:26px}
+.sheet .crest>div:last-child {width:62%}
+.sheet .crest .scene {width:45%}
+.sheet .options button {padding:6px 5px}
+.sheet .chartmeta {font-size:13px}
+.sheet .selector a {padding-right:7%}
+.sheet .move .pair {gap:8px}
+.sheet .pager {gap:8px}
+.sheet .milestones>div+div {padding-left:10%}
+.sheet .timeaxis, .sheet .xaxis {font-size:11px}
+}
+@media(max-width:1020px){
+.sheet {--big:26px}
+.sheet .selector a {gap:7px;font-size:14px;justify-content:center;padding:0 5px}
+.sheet .selector b {display:none}
+.sheet .selector .engraving {width:40%}
+.sheet .ag {grid-template-columns:37% minmax(0,1fr)}
+.sheet .chart .charth {align-items:flex-start;flex-direction:column}
+.sheet .chart .periods {width:100%}
+.sheet .chart .periods button {flex:1}
+.sheet .chart .chartmeta span:last-child {font-size:12px}
+.sheet .chart .chartmeta {margin-top:10px}
+.sheet .chart .xaxis span:nth-child(even) {display:none}
+.sheet .milestones>div+div {padding-left:8%}
+.sheet .milestones>div>div {gap:6px}
+.sheet .milestones span {font-size:13px;gap:5px}
+.sheet .milestones span>svg {width:15px}
+.sheet .milestones strong {font-size:20px}
+.sheet .milestones small {font-size:12px}
+.sheet .sco .big {font-size:48px;gap:5px}
+.sheet .sco .big small {font-size:14px}
+.sheet .who p {font-size:14px}
+.sheet .exhibit .scene {height:100%;width:61%;right:-5%}
+.sheet .release {font-size:12px;gap:7px}
+.sheet .move {grid-template-columns:27px 1.12fr .82fr .68fr 12px;gap:8px}
+.sheet .move .symbol {width:26px;height:26px;border-radius:7px}
+.sheet .move .symbol>svg {width:16px}
+.sheet .move .pair {font-size:15px;gap:7px}
+.sheet .articles a {gap:12px;grid-template-columns:32px 1fr auto}
+.sheet .articles .symbol {width:32px;height:32px}
+.sheet .articles .symbol>svg {width:18px;height:18px}
+.sheet .articles a span {font-size:14px}
+.sheet .hd .all {font-size:13px;gap:5px}
+.sheet .hd h2 {gap:7px;font-size:17px}
+.sheet .pager {font-size:11px;gap:6px}
+.sheet .pager button {width:31px;height:31px}
+.sheet .bg2, .sheet .cg {grid-template-columns:44% minmax(0,1fr)}
+.sheet .crest .source {font-size:10px}
+ .sheet .crest .display-title {font-size:23px}
+.sheet .crest p {font-size:13px}
+.sheet .crest .scene {right:-7%}
+.sheet .bigarrow {width:27px;height:27px}
+.sheet .delta button:nth-child(3) {padding-left:5%}
+.sheet .delta button>time {font-size:10px}
+.sheet .delta .change {font-size:12px}
+.sheet .timeaxis span:nth-child(even) {display:none}
+.sheet .entry>span>svg {display:none}
+.sheet .entry>span {font-size:12px;line-height:1.25}
+.sheet .options button {font-size:13px}
+.sheet .options span {font-size:11px;margin-left:3px}
+.sheet .entry strong small {font-size:11px}
+.sheet .entry strong {font-size:16px}
+.sheet .trace>div {gap:10px}
+.sheet .what {flex-wrap:wrap;gap:4px 7px;font-size:13px}
+.sheet .what b {font-size:13px}
+.sheet .datecopy {font-size:13px}
+.sheet .extras, .sheet footer nav {gap:14px}
+.sheet-tabs {gap:18px}
+.sheet-tabs button {font-size:14px}
+}
+
+
+@media (max-width:860px){
+.sheet .extras a:nth-child(2) {display:none}
+.sheet .bg2, .sheet .cg, .sheet .ag, .sheet .pairgrid {grid-template-columns:100%}
+
+.sheet .selector {margin-top:15px}
+.sheet .selector a {flex-direction:column;gap:0;justify-content:flex-start;padding:0 1px 9px}
+.sheet .selector .engraving {height:clamp(55px,13vw,84px);width:100%;margin-bottom:1px;overflow:hidden}
+.sheet .selector .engraving svg {left:-6%;width:112%}
+.sheet .selector span:not(.engraving) {font-size:13px;letter-spacing:-.03em}
+.sheet {--big:28px;--pad:21px}
+.sheet .feature:not(.pulse) {position:relative}
+.sheet .feature .who {width:63%;margin-bottom:0}
+.sheet .feature .exhibit {position:static;min-height:auto;margin:20px 0 11px}
+.sheet .exhibit .scene {width:42%;height:72%;right:0;top:3%}
+.sheet .scale {margin-top:10px}
+.sheet .sco .big {margin:5px 0 0;font-size:46px;gap:7px}
+.sheet .sco .micro {display:none}
+.sheet .crest {min-height:145px;padding:20px 0}
+.sheet .crest .scene {height:103%;right:-3%;width:41%}
+ .sheet .crest .display-title {font-size:26px}
+.sheet .crest .source {font-size:11px}
+.sheet .delta {grid-template-columns:31% auto 31% 1fr}
+.sheet .delta button>time {font-size:12px}
+.sheet .delta button:nth-child(3) {padding-left:12%}
+.sheet .delta .change {font-size:14px;padding:8px 10px}
+.sheet .delta .change>svg {display:block}
+.sheet .bigarrow {width:32px;height:32px}
+.sheet .chart .charth {flex-direction:row;align-items:center}
+.sheet .chart .periods {width:auto}
+.sheet .chart .periods button {padding:5px 9px}
+.sheet .milestones>div+div {padding-left:13%}
+.sheet .entry>span>svg {display:block}
+.sheet .entry>span, .sheet .entry>time, .sheet .moveDate {font-size:14px}
+.sheet .entry strong {font-size:17px}
+.sheet .move .pair {font-size:16px}
+.sheet .move {grid-template-columns:33px 1.1fr .9fr .7fr 14px;min-height:60px}
+.sheet .hd h2 {font-size:19px}
+.sheet .moves .hd, .sheet .ledger .hd {min-height:65px}
+.sheet .timeaxis span:nth-child(even) {display:inline}
+.sheet .timeaxis {font-size:12px}
+.sheet .trace>div {min-height:66px}
+.sheet .what, .sheet .what b {font-size:14px}
+.sheet .what b {text-align:left}
+.sheet .trace small {font-size:13px}
+.sheet .note {font-size:13px}
+.sheet footer {flex-direction:column;gap:6px;align-items:stretch}
+.sheet footer nav, .sheet .bottom {justify-content:space-between}
+.sheet footer nav {gap:9px}
+.sheet .xaxis span:nth-child(even) {display:block}
+}
+@media (max-width:610px){
+.sheet {--rad:12px;--gap:13px}
+.sheet {--pad:16px;--big:25px}
+
+.sheet .selector {margin-top:14px;border-radius:11px}
+.sheet .selector a {padding-bottom:8px}
+.sheet .selector span:not(.engraving) {font-size:clamp(10.5px,2.95vw,13px)}
+.sheet .selector .engraving {height:clamp(45px,13.2vw,78px)}
+.sheet .selector .engraving svg {width:124%;left:-12%}
+.sheet .strip {margin-top:4px}
+.sheet .extras {display:none}
+.sheet-tabs {gap:4px;justify-content:space-between;width:100%}
+.sheet-tabs button {padding:13px 0;font-size:13px;gap:6px}
+.sheet-tabs>svg {width:16px;height:16px}
+.sheet .display-title {margin-top:10px;margin-bottom:7px}
+.sheet h2, .sheet .hd h2 {font-size:17px;gap:7px}
+.sheet h2>svg {width:18px;height:18px}
+.sheet .source, .sheet .crest .source {font-size:10px;letter-spacing:.04em}
+.sheet .source>svg {width:13px;height:13px}
+.sheet .feature .who {width:62%}
+.sheet .who p {font-size:13px}
+.sheet .feature .exhibit {margin-top:13px;margin-bottom:6px}
+.sheet .sco .big {font-size:44px}
+.sheet .exhibit .scene {width:48%;top:12%;height:61%;right:-1%}
+.sheet .scale {margin-top:10px;margin-bottom:10px}
+.sheet .ticks {font-size:11px;margin-top:8px}
+.sheet .release {min-height:43px;gap:9px;font-size:12px}
+.sheet .release>svg {width:16px}
+.sheet .chart .charth {flex-direction:column;align-items:flex-start;gap:14px}
+.sheet .chart .periods {width:100%}
+.sheet .chart .periods button {min-height:30px;font-size:12px;padding:5px}
+.sheet .chart .chartmeta {margin-top:12px;font-size:12px}
+.sheet .chart .chartmeta span:last-child {font-size:11px;text-align:right}
+.sheet .chartbody {margin:10px 6px 12px 23px}
+.sheet .plot {min-height:clamp(136px,35vw,166px)}
+.sheet .dot {width:4px;height:4px}
+.sheet .dot.end {width:7px;height:7px}
+.sheet .dot.soft {width:5.5px;height:5.5px;border-width:1px}
+.sheet .gridline {font-size:11px}
+.sheet .gridline span {right:calc(100% + 10px)}
+.sheet .xaxis {font-size:11px;margin-top:5px}
+.sheet .xaxis span:nth-child(even) {display:none}
+.sheet .milestones {padding:13px 0 16px;grid-template-columns:31% 33% 36%}
+.sheet .milestones>div+div {padding-left:12%}
+.sheet .milestones span {font-size:12px;gap:5px}
+.sheet .milestones span>svg {width:14px;height:14px}
+.sheet .milestones>div>div {gap:5px;margin-top:7px}
+.sheet .milestones strong {font-size:18px}
+.sheet .milestones small {font-size:11px}
+.sheet .milestones>div>div>svg {display:none}
+.sheet .cross output {font-size:11px;padding:5px 8px}
+.sheet .cross i {width:10px;height:10px;border-width:2px}
+.sheet .hd {min-height:54px}
+.sheet .hd .all {font-size:12px;gap:4px}
+.sheet .hd .all>svg {width:15px}
+.sheet .move, .sheet .entry {min-height:59px}
+.sheet .move {grid-template-columns:27px 1.09fr .8fr .68fr 11px;gap:7px}
+.sheet .move .pair {font-size:15px;gap:5px}
+.sheet .move .pair>svg {width:13px}
+.sheet .moveDate, .sheet .entry>time {font-size:13px}
+.sheet .moveDate small, .sheet .entry time small {font-size:11px}
+.sheet .change {font-size:12px}
+.sheet .move>svg {width:13px}
+.sheet .articles a {min-height:78px;gap:12px}
+.sheet .articles small {font-size:11px;letter-spacing:.04em}
+.sheet .articles a span {display:block;line-height:1.35}
+.sheet .crest {min-height:135px;padding:16px 0}
+.sheet .crest .scene {width:49%;right:-5%}
+ .sheet .crest .display-title {font-size:24px;line-height:1.13}
+.sheet .crest p {font-size:12px}
+.sheet .delta {padding:14px 0;grid-template-columns:31% auto 31% 1fr}
+.sheet .delta button>small {font-size:13px}
+.sheet .delta button>time {font:11.5px var(--font-read)}
+.sheet .delta button:nth-child(3) {padding-left:9%}
+.sheet .delta .big {font-size:32px;gap:4px;margin:5px 0}
+.sheet .big small {font-size:13px}
+.sheet .delta .big small {font-size:12px}
+.sheet .delta .change>svg {display:none}
+.sheet .delta .change {font-size:13px;border-radius:7px;padding:6px 8px}
+.sheet .bigarrow {height:28px;width:28px}
+.sheet .bigarrow>svg {width:16px}
+.sheet .aday .chartmeta {font-size:12px;margin:16px 0 6px}
+.sheet .intraday {margin:0 6px 15px 25px}
+.sheet .intraday .plot {min-height:95px}
+.sheet .timeaxis {font-size:10px}
+.sheet .primary {font-size:14px;min-height:44px;padding:0 13px}
+.sheet .moves .hd, .sheet .ledger .hd {min-height:60px}
+.sheet .pager {gap:6px}
+.sheet .pager button {width:30px}
+.sheet .pager>svg {width:15px}
+.sheet .bottomrow {font-size:12px}
+.sheet .bottomrow button {font-size:13px;gap:6px}
+.sheet .bottomrow>svg {width:14px}
+.sheet .detail .big {font-size:32px}
+.sheet .datecopy {min-height:41px;font-size:12px}
+.sheet .trace {padding:4px 0 12px}
+.sheet .trace>div {grid-template-columns:32px 1fr;gap:11px;min-height:62px;padding:11px 0}
+.sheet .trace .symbol {width:32px;height:32px;border-radius:9px}
+.sheet .trace>div:not(:last-child):before {left:16px}
+.sheet .what, .sheet .what b {font-size:13px}
+.sheet .trace small {font-size:12px}
+.sheet .options {margin:12px 0 6px}
+.sheet .options button {padding-inline:3px;font-size:12px;min-height:32px}
+.sheet .options span {font-size:10px}
+.sheet .entry {grid-template-columns:32% 21% 1fr 11px;gap:4px;padding-block:8px}
+.sheet .entry strong {font-size:15px}
+.sheet .entry strong small {font-size:10px}
+.sheet .entry>span {font-size:12px;gap:5px}
+.sheet .entry>span>svg {width:15px}
+.sheet .entry>svg {width:12px}
+.sheet .note {font-size:12px;gap:7px}
+.sheet footer {padding-top:9px}
+.sheet footer nav, .sheet .bottom {font-size:13px;gap:6px}
+.sheet footer a, .sheet footer button, .sheet .bottom a, .sheet .bottom button {gap:5px}
+.sheet footer>svg, .sheet .bottom>svg {width:14px}
+.sheet .bottom {display:flex;padding-top:8px;margin-top:7px;border-top:1px solid var(--line);min-height:43px}
+}
+@media(max-width:375px){
+.sheet {--pad:13px;--big:22px}
+.sheet .extras {display:none}
+.sheet .feature .who {width:65%}
+.sheet .who p {max-width:88%;font-size:12px}
+ .sheet .crest .display-title {font-size:21px}
+.sheet-tabs button {font-size:12px;gap:4px}
+.sheet-tabs button>svg {width:14px}
+.sheet .selector span:not(.engraving) {font-size:10px}
+.sheet .move {grid-template-columns:1.1fr .83fr .69fr 12px;gap:6px}
+.sheet .move .symbol, .sheet .entry>span>svg, .sheet .hd .all svg {display:none}
+.sheet .delta button>time {font-size:10.5px}
+.sheet .delta .change {font-size:11px;padding:6px}
+.sheet .moveDate, .sheet .entry>time {font-size:12px}
+.sheet .options button {font-size:11.5px;letter-spacing:-.015em}
+.sheet .options span {margin-left:1px}
+.sheet .milestones span {font-size:11px;gap:3px}
+.sheet .milestones>div+div {padding-left:9%}
+.sheet .milestones span>svg {width:12px}
+.sheet .chart .chartmeta {font-size:11px}
+.sheet .chart .chartmeta span:last-child {max-width:45%;line-height:1.2}
+.sheet .pager {gap:4px}
+.sheet .moves .hd h2 {font-size:15px}
+.sheet .hd {gap:6px}
+.sheet footer nav, .sheet .bottom {font-size:12px}
+.sheet .source, .sheet .crest .source {font-size:9.5px}
+.sheet .trace>div {gap:8px}
+.sheet .what, .sheet .what b {font-size:12px}
+}
+
+
+.sheet .extras, .sheet .move .pair, .sheet .primary, .sheet .delta, .sheet .pager, .sheet .change, .sheet .note {align-items:center}
+.sheet .note {align-items:flex-start}
+.sheet .change {justify-self:end}
+.sheet .delta>div {justify-self:end}
+.sheet .move {grid-template-columns:34px 1.15fr .88fr .71fr 16px}
+.sheet .move .change {justify-self:start}
+.sheet .articles a {display:grid}
+.sheet .source {color:var(--t)}
+.sheet .bottom {display:none}
+.sheet .entry {display:grid;grid-template-columns:31% 21% 1fr 16px}
+.sheet .move, .sheet .entry, .sheet .articles a {align-items:center}
+@media(max-width:1020px){
+.sheet .move {grid-template-columns:27px 1.12fr .82fr .68fr 12px}
+}
+@media(max-width:610px){
+.sheet .extras {display:none}
+.sheet .bottom {display:flex}
+.sheet .entry {grid-template-columns:32% 21% 1fr 11px}
+.sheet .move {grid-template-columns:27px 1.09fr .8fr .68fr 11px}
+.sheet .moves .hd h2 {font-size:16px}
+.sheet .pager {gap:5px}
+.sheet .hd {gap:5px}
+.sheet .pager button {width:28px;height:30px}
+.sheet .pager span {font-size:11px}
+}
+@media(max-width:375px){
+.sheet .move {grid-template-columns:1.1fr .83fr .69fr 12px}
+.sheet .moves .hd h2 {font-size:15px}
+}
+
+.sheet .jumpdate {position:relative;display:flex;align-items:center;gap:7px;cursor:pointer;border:1px solid var(--line);border-radius:8px;min-height:34px;padding:0 12px;color:var(--fg);font-size:13px;font-weight:510;margin-left:auto}
+.sheet .jumpdate>svg {width:16px}
+.sheet .jumpdate span {color:var(--m);font-weight:425}
+.sheet .jumpdate input {position:absolute;inset:0;width:100%;height:100%;cursor:pointer;opacity:0}
+.sheet .jumpdate input::-webkit-calendar-picker-indicator {position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.sheet .jumpdate input:focus-visible {opacity:1;color:var(--fg);background:var(--bg)}
+.sheet .noneday:empty {display:none}
+.sheet .noneday {margin-top:7px;color:var(--t)}
+.sheet .chartbody {margin-top:40px}
+.sheet .cross output, .sheet .cross.below output {bottom:calc(100% + 2px);top:auto;transform:translateX(-50%)}
+.sheet .cross.begin output {transform:translateX(-13%)}
+.sheet .cross.end output {transform:translateX(-93%)}
+.sheet .chart .plot {min-height:clamp(135px,10.6vw,182px)}
+@media(max-width:1110px){
+.sheet .jumpdate span {display:none}
+.sheet .jumpdate {font-size:12px;padding:0 9px}
+}
+@media(min-width:611px) and (max-width:1020px){
+.sheet .move>svg {width:12px}
+.sheet .entry>svg {width:14px}
+}
+@media(max-width:610px){
+.sheet .chartbody {margin-top:35px}
+.sheet .chart .plot {min-height:clamp(118px,30vw,150px)}
+.sheet .jumpdate {padding:0 6px;font-size:11px;gap:4px}
+.sheet .jumpdate>svg {width:14px}
+.sheet .ledger .hd h2 {font-size:16px}
+.sheet .ledger .hd {gap:7px}
+}
+@media(max-width:404px){
+.sheet .jumpdate {font-size:0;gap:0;min-width:32px;min-height:32px;justify-content:center}
+.sheet .jumpdate>svg {width:17px}
+}
+
+
+.sheet .pulse {padding-bottom:0}
+.sheet button.latestpub {display:flex;align-items:center;font-size:13px;gap:12px;min-height:56px;color:var(--m);justify-content:flex-start}
+.sheet .latestpub span {display:flex;align-items:center;gap:7px}
+.sheet .latestpub>svg {color:var(--t);width:16px}
+.sheet .latestpub b {font:550 14px var(--fmono);letter-spacing:-.03em}
+.sheet .latestpub b small {font-size:12px;font-weight:450;color:var(--m)}
+.sheet .latestpub time {margin-left:auto;font:440 12px var(--fmono);letter-spacing:-.03em}
+.sheet .latestpub:hover span {color:var(--t)}
+@media(max-width:1110px){
+.sheet button.latestpub {gap:7px;font-size:12px}
+.sheet .latestpub b {font-size:13px}
+.sheet .latestpub time {font-size:11px}
+.sheet .latestpub span:first-child>svg {display:none}
+}
+@media (max-width:610px){
+.sheet button.latestpub {min-height:48px;gap:6px;font-size:12px}
+.sheet .latestpub time {font-size:11px}
+.sheet .latestpub>svg {width:13px}
+.sheet .feature .who p {max-width:93%}
+}
+@media(max-width:375px){
+.sheet button.latestpub {font-size:11px;gap:5px}
+.sheet .latestpub time {font-size:10px}
+.sheet .latestpub>svg {display:none}
+.sheet .latestpub b {font-size:12px}
+.sheet .latestpub b small {font-size:10px}
+.sheet .crest .scene {right:-7%;width:47%}
+}
+
+
+/* The plotting area uses the same SVG coordinates in both views. */
+.sheet .graph { min-height: 0; flex: 1; position: relative; display: flex; }
+.sheet .axisY { position: absolute; inset: 0 auto 0 -12px; color: var(--m); font: 12px var(--fmono); }
+.sheet .axisY span { position: absolute; right: 0; transform: translateY(-50%); }
+.sheet .plot { cursor: auto; }
+.sheet .plot > svg { pointer-events: none; }
+.sheet .points { position: absolute; inset: 0; pointer-events: none; }
+.sheet .chartbody > input { position: absolute; inset: 0 0 26px; width: 100%; height: auto; }
+.sheet .chartbody > input::-moz-range-thumb { border: 0; width: 1px; }
+.sheet .chartbody:focus-within .cross output { outline: 2px solid var(--t); outline-offset: 3px; }
+.sheet .cross.missing i { display: none; }
+.sheet .method-break { position: absolute; top: 0; bottom: 0; border-left: 1px dashed var(--m); opacity: .7; }
+.sheet .no-data { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: var(--m); }
+.sheet .timeaxis, .sheet .xaxis { display: flex; align-items: center; justify-content: space-between; gap: .25rem; }
+.sheet .timeaxis span:only-child, .sheet .xaxis span:only-child { margin: auto; }
+.sheet .xaxis span { position: static; transform: none; }
+.sheet .xaxis span:is(:first-child,:last-child) { transform: none; }
+.sheet .milestones > div { min-width: 0; }
+.sheet .milestones button, .sheet .row-link, .sheet .release button { display: grid; place-items: center; min-width: 28px; min-height: 32px; color: var(--t); }
+.sheet .milestones button, .sheet .release button { margin-left: auto; }
+.sheet .move-list, .sheet .entries { display: flex; flex-direction: column; flex: 1; }
+.sheet .move-list > button, .sheet .entries > button { width: 100%; }
+.sheet .moveDate small, .sheet .entry time small { display: block; }
+.sheet .trace { margin: 0; }
+.sheet .trace > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; }
+.sheet .trace dt { display: flex; gap: 12px; align-items: center; font-size: .925rem; color: var(--m); }
+.sheet .trace dt svg { width: 36px; height: 36px; padding: 9px; border-radius: 9px; color: var(--t); background: var(--lit); }
+.sheet .trace dd { text-align: right; margin: 0; font-size: .925rem; min-width: 0; overflow-wrap: anywhere; }
+.sheet .trace dd small:empty { display: none; }
+.sheet .entries time, .sheet .moves time { min-width: 0; }
+.sheet .options { flex-wrap: wrap; }
+.sheet .latestpub time { white-space: nowrap; }
+.sheet .empty-note, .sheet .noneday { padding: .75rem 0; color: var(--m); }
+.sheet footer :is(a,button) svg, .sheet .note svg, .sheet .extras svg, .sheet .bottom svg { color: var(--t); }
+.sheet .primary { text-decoration: none; }
+.series-identity { margin-top: .75rem; border-top: 1px solid var(--color-line); color: var(--color-nav-idle); padding-top: .65rem; }
+.series-identity summary { cursor: pointer; min-height: 32px; color: var(--color-bright); font-size: .9rem; }
+.series-identity p { margin-block: .6rem; }
+.series-identity dl { display: flex; gap: 1rem 2rem; flex-wrap: wrap; margin-block: 1rem; overflow-wrap: anywhere; }
+.series-identity dl dd { margin: 0; }
+.series-identity dl dt { font-size: .8rem; }
+.series-identity .citation-box { margin-top: .75rem; }
+@media (max-width: 860px) {
+  body > .max-w-6xl:has(> main > .indicator-sheet) { width: min(94%, 710px); }
+  .sheet .trace dt, .sheet .trace dd { font-size: .85rem; }
+}
+@media (max-width: 610px) {
+  body > .max-w-6xl:has(> main > .indicator-sheet) { width: 92%; }
+  .sheet .milestones>div>div { flex-wrap: wrap; }
+  .sheet .milestones button { width: 24px; min-width: 24px; min-height: 25px; padding: 0; }
+  .sheet .axisY { left: -9px; font-size: 10px; }
+  .sheet .trace dt { gap: .45rem; }
+  .sheet .trace dt svg { width: 28px; height: 28px; padding: 6px; }
+  .sheet .trace>div:not(:last-child)::before { left: 13px; }
+  .sheet .trace dd strong { font-size: .8125rem; }
+  .sheet .row-link { min-width: 14px; }
+  .sheet .milestones>div+div { padding-left: 8%; }
+  .sheet-tabs button { white-space: nowrap; }
+}
+.sheet .selector a { border-radius: 0; }
+.sheet .selector a:focus-visible { z-index: 1; }
+.sheet .milestones>div>div { align-items: center; }
+.sheet .milestones button { padding: 0; }
+.sheet .milestones>div:not([data-third]) button { margin-left: .1rem; }
+.sheet .series-fallback { padding-top: 1rem; color: var(--m); }
+.sheet .series-fallback ol { margin: .5rem 0 0; padding-left: 1.5rem; }
+.sheet .series-fallback li { margin-bottom: .35rem; }

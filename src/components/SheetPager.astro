@@ -1,0 +1,10 @@
+---
+import Icon from './ToolIcon.astro';
+interface Props { english: boolean }
+const { english } = Astro.props;
+---
+<div class="pager">
+  <button type="button" data-page="-1" aria-label={english ? 'Previous page' : 'Page précédente'}><Icon name="prev" /></button>
+  <span data-page-count aria-live="polite"></span>
+  <button type="button" data-page="1" aria-label={english ? 'Next page' : 'Page suivante'}><Icon name="chev" /></button>
+</div>

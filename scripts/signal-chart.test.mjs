@@ -1,3 +1,4 @@
+import { moveTimeline, sheetDays, sheetMoves } from '../src/lib/signal-sheet.ts';
 import {
   bounds, closing, dailySeries, datesBetween, DAY, graphData, indexReadings, monthStart, parseDate, projectReading, trailingStart, utcDay,
 } from '../src/lib/history-view.ts';
@@ -258,4 +259,22 @@ test('Une lacune interrompt le tracé et le remplissage. Les abscisses suivent l
   assert.equal(graphData([rows[0]], [0], true).line, 'M50 50');
   assert.equal(graphData([undefined], [0], true).line, '');
   assert.equal(graphData(rows, [0, 1, 3, 4], true).line, 'M0 82H25V66H75V34H100V18');
+});
+
+test('Les fiches distinguent variations de score, lacunes et révisions de méthode', () => {
+  const reading = (time, value, version = '1') => [time, value, 'ok', version, 'archive'];
+  const samples = [
+    reading(1, 0), reading(2, 1), reading(3, null), reading(4, 2),
+    reading(5, 6, '2'), reading(6, 6, '2'), reading(7, 7, '2'),
+    reading(7, 5, '2'), reading(8, 8, '2'), reading(DAY + 9, 9, null),
+    reading(3 * DAY, 10), reading(3 * DAY + 1, 9),
+  ];
+  assert.deepEqual(sheetMoves(samples), [11, 9, 1]);
+  assert.deepEqual(moveTimeline(samples, 9), samples.slice(8,10));
+  assert.deepEqual(moveTimeline(samples, 11), samples.slice(10));
+  assert.deepEqual(moveTimeline(samples, 0), []);
+  const { times, readings } = sheetDays(samples, 'all');
+  assert.deepEqual(times, [0, DAY, 2 * DAY, 3 * DAY]);
+  assert.deepEqual(readings.map(row => row?.[1]), [8, 9, undefined, 9]);
+  assert.deepEqual(sheetDays([], '1m').readings, []);
 });
