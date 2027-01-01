@@ -1,0 +1,120 @@
+---
+title: "L’économie du token : pourquoi le prix de l’intelligence artificielle pourrait s’effondrer"
+seoTitle: "Économie du token : coût de l’inférence IA et rentabilité | l0g"
+ogTitle: "La guerre des prix du token"
+description: "Pourquoi une baisse des tarifs de l’IA peut mettre les serveurs sous pression. Trois architectures et un calculateur du coût d’un million de tokens."
+pubDate: "2027-01-01T19:00:00+01:00"
+tags: ["intelligence artificielle", "inférence", "centres de données", "GPU", "cloud", "prix"]
+draft: false
+ogImage: "/illustrations/news/economie-token-inference-2027-01-01.jpg"
+ogLayout: "immersive"
+---
+
+import TokenInferenceCalculator from '../../components/TokenInferenceCalculator.astro';
+import TokenCostFigure from '../../components/TokenCostFigure.astro';
+
+**Au comptoir de l’IA, le token peut coûter moins cher et le travail coûter plus cher. Entre janvier et septembre 2026, l’OCDE mesure une hausse de 334 % du coût moyen par tâche corrigé de la qualité dans son groupe de modèles les plus puissants. Le prix par token baisse, mais ces systèmes consomment davantage de tokens pour raisonner et agir. Un opérateur peut donc vendre plus de calcul au moment même où le tarif unitaire se comprime. Pour savoir s’il y gagne, il faut suivre le travail jusqu’au serveur.** [S01](#source-S01)
+
+## Une même réponse, plusieurs prix
+
+Un token est une unité lue ou produite par le modèle, souvent un mot, une partie de mot ou un signe de ponctuation. Sur son API, DeepSeek facture la lecture du texte et la génération de la réponse à des tarifs distincts. Pour **V4.1 Flash**, son barème consulté le 1er janvier 2027 affiche **0,15 dollar** le million de tokens d’entrée hors cache en heures creuses et **0,60 dollar** le million de sorties. Ces prix doublent en heures de pointe. Un lot qui lit deux millions de tokens hors cache et en génère un million revient donc à **0,90 dollar** en heures creuses contre **1,80 dollar** en pointe. Le barème rend visible la valeur commerciale d’un calcul que le client accepte de décaler. [S02](#source-S02)
+
+Artificial Analysis publie un prix composite construit avec **sept parts d’entrée facturées au tarif cache, deux parts d’entrée hors cache et une part de sortie**. Sa mesure du coût par tâche utilise, elle, les volumes relevés dans ses propres épreuves, y compris les tokens de raisonnement facturés. Pour un client, le bon indicateur dépend du travail. Une réponse courte à partir d’un long dossier, un échange répétant les mêmes instructions et un agent qui essaie plusieurs solutions produisent des factures différentes. Le résultat de l’OCDE concerne son groupe de tête et sa batterie de mesures, avec les usages et les modèles de l’échantillon. [S01](#source-S01) [S03](#source-S03)
+
+## Le serveur lit, retient et relit
+
+L’**inférence** commence lorsque le modèle déjà entraîné reçoit une requête. Dans la première phase, appelée *préremplissage*, le serveur traite le texte d’entrée et conserve dans un [**cache KV**](/glossaire/cache-kv/) les clés et valeurs intermédiaires dont le modèle aura besoin. Puis il génère la réponse par étapes. À chaque étape de décodage, il exploite l’état accumulé et l’enrichit pour la suivante. Avec des contextes longs et des conversations simultanées, ce cache prend de la place à côté des poids du modèle. La [mémoire HBM](/glossaire/hbm/) apporte de la bande passante à l’accélérateur. La vitesse de lecture de cette mémoire peut alors compter autant que la vitesse du calcul. [S06](#source-S06) [S07](#source-S07)
+
+<TokenCostFigure lang="fr" kind="flow" />
+
+Le logiciel change la facture d’une même machine. Le regroupement dynamique ajoute de nouvelles requêtes à mesure que d’autres se terminent. Il fait travailler ensemble des demandes qui seraient traitées séparément. La quantification représente les poids ou le cache avec moins de bits. Cela libère de la mémoire, sous réserve de mesurer la qualité du résultat. Un préfixe déjà en cache évite de refaire une partie du préremplissage. À l’inverse, des exigences strictes sur le délai de réponse peuvent imposer de garder de la capacité en réserve. C’est du temps de serveur payé pour être disponible au pic. [S05](#source-S05) [S06](#source-S06) [S07](#source-S07)
+
+Quand deux groupes de machines se partagent le préremplissage et le décodage, le réseau doit transférer le cache entre eux. À l’intérieur d’un serveur ou d’un rack, les accélérateurs peuvent aussi échanger pendant le calcul. Un lien congestionné allonge l’attente et réduit le travail livré par heure, même lorsque la facture de transit en dollars paraît faible. Le coût du réseau se retrouve donc aussi dans les commutateurs, la puissance consommée et le débit effectivement obtenu. À l’autre bout, le trafic sortant peut être facturé séparément. Le modèle permet d’imputer les frais fixes à l’hébergement et le trafic facturé au million de sorties. [S07](#source-S07) [S09](#source-S09) [S11](#source-S11)
+
+## Le prix d’un serveur se répartit sur les tokens qu’il livre
+
+MLCommons publie un point de départ pour le débit agrégé. Dans **MLPerf Inference v6.1**, avec **Llama 3.1 8B**, en division fermée et scénario *Server*, le serveur Intel à deux Xeon atteint **1 139,51 tokens de sortie par seconde**, le serveur à un NVIDIA H200 **7 376,60**, et le Dell à huit AMD MI355X **148 563**. On compare des configurations complètes, avec des logiciels et des précisions de calcul différents qui répondent aux règles de l’épreuve. Ces trois lignes fournissent des mesures de débit en charge sans mesure électrique associée. Le débit par serveur se distingue de la vitesse lue à l’écran par un client individuel. [S03](#source-S03) [S04](#source-S04) [S05](#source-S05)
+
+Prenons le H200 du calculateur. Dans notre scénario fictif, le serveur coûte **60 000 dollars**, répartis sur **trois ans** sans valeur de revente. À **20 %** de temps actif, le coût ressort à **0,529 dollar par million de sorties**. Quand le même serveur est actif **70 %** du temps, il tombe à **0,161 dollar**. Le serveur vide continue de coûter de l’argent. Le capital est déjà engagé, l’hébergement est payé et la machine tire encore de la puissance. Quand les ordres affluent, l’électricité consommée augmente, mais le coût de la machine se répartit sur bien plus de réponses. [S04](#source-S04) [S10](#source-S10)
+
+<TokenCostFigure lang="fr" kind="threshold" />
+
+À **0,20 dollar de recette** par million généré, entrées facturées comprises, il faut un temps actif d’environ **55,3 %** pour couvrir les coûts modélisés. Si cette recette est divisée par deux, la machine ne couvre plus ces coûts, même à **100 %** de charge. À pleine charge, elle coûte encore **0,117 dollar** par million. Le test suppose un débit et un profil de requêtes inchangés. Pour simuler un changement de contexte, de moteur d’inférence ou de contrat de service, il faut mesurer le nouveau débit et la puissance sur ce nouveau travail. [S04](#source-S04) [S06](#source-S06)
+
+<TokenInferenceCalculator lang="fr" />
+
+Le calculateur distingue l’achat, les coûts fixes par heure, l’électricité et le réseau variable. La consommation au repos est pondérée avec celle en charge. Le [PUE](/glossaire/pue/) ramène l’énergie informatique à l’énergie totale du site, qui inclut notamment son refroidissement. Dans le scénario H200 à 70 % de charge, l’électricité revient à environ **0,007 dollar** par million de sorties sur **0,161 dollar** de coût. Cette proportion dépend du tarif électrique, du matériel, de la puissance et du profil d’activité. Elle ne dit rien de la puissance que le site doit réserver au réseau électrique pour son pic. Une durée plus longue étale la charge d’amortissement, sans modifier la somme versée à l’achat. Notre [analyse de la durée de vie des serveurs](/posts/combien-de-temps-vit-serveur-ia/) prolonge ce calcul côté comptable. [S04](#source-S04) [S10](#source-S10)
+
+## Les opérateurs capables de vendre chaque heure
+
+**Un hébergeur peut vendre ses heures avant que le prix du token baisse.** CoreWeave décrit dans son rapport trimestriel à la SEC deux modes de vente, à la demande et sous contrat *take-or-pay*, avec paiement d’une capacité engagée. La baisse d’une API se répercute d’abord sur celui qui vend les réponses si celui-ci paie toujours ses heures au même tarif. L’hébergeur retrouve le marché au renouvellement. Son avantage dépend de la solidité de l’acheteur, de la durée du contrat et de sa capacité à réaffecter la machine ensuite. Notre [enquête sur la dette des loueurs de GPU](/posts/prix-calcul-ia-gpu-dette/) suit ce passage jusqu’au prêteur. [S08](#source-S08)
+
+**Un opérateur intégré peut agir sur le matériel et le remplissage.** Google développe ses TPU et une couche logicielle qui déplace les caches entre mémoire de puce, mémoire du serveur et réseau. L’opérateur qui concentre suffisamment de demandes peut faire tourner davantage de tâches sur chaque machine, acheminer les requêtes vers un cache déjà chaud ou réserver ses processeurs les plus chers aux demandes qui l’exigent. Une puce spécialisée n’est un avantage économique que si le volume et les gains du service couvrent son développement, sa mise en production et sa capacité inutilisée. Les comptes d’Alphabet agrègent les charges de nombreuses activités. Ils ne donnent pas la marge par million de tokens. [S07](#source-S07) [S09](#source-S09) [S10](#source-S10)
+
+**Un service qui vend un travail achevé peut profiter de la baisse de l’API.** Il améliore sa contribution s’il conserve sa recette par dossier tout en réduisant ses appels au modèle cher, ses répétitions et le temps de vérification. Il la dégrade si les agents multiplient les étapes et si la baisse unitaire est absorbée par cette consommation. À l’inverse, un revendeur qui achète du calcul à prix ferme et facture surtout des tokens exposés à la concurrence doit remplir les machines ou renégocier son coût. À défaut, l’augmentation du volume peut accélérer la perte si chaque nouveau lot coûte plus cher à produire qu’il ne rapporte à la marge. [S01](#source-S01) [S03](#source-S03) [S08](#source-S08)
+
+La question à poser à un vendeur d’IA est donc celle qui manque souvent au tarif affiché. Combien de travail utile livre-t-il au client, et combien de ses heures de serveur ce travail finance-t-il ? Une baisse du prix du token met ces deux chiffres à l’épreuve. [S01](#source-S01) [S03](#source-S03) [S04](#source-S04)
+
+## Limites
+
+Les trois configurations donnent des débits de référence sur un même modèle ouvert et une charge de test définie. On ne peut en déduire le coût d’un modèle propriétaire ni extrapoler linéairement les performances d’un GPU à un rack. Le calcul fige la cadence active, les tarifs et les coûts. Il laisse de côté l’entraînement, le coût du financement, les impôts, le développement logiciel et les frais commerciaux. L’écart recette − coût est celui d’un scénario d’inférence, avant ces dépenses. La rentabilité réelle d’un fournisseur demanderait ses contrats, ses mesures de production et le coût complet de son activité. [S03](#source-S03) [S04](#source-S04) [S08](#source-S08)
+
+## Sources
+
+<ol class="sources-list" role="list">
+<li id="source-S01">
+<span class="source-meta">S01 · OCDE · Publication : 2026-12-04 · Consulté le : 2027-01-01</span>
+<a href="https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html" target="_blank" rel="noopener noreferrer">Prix du token et coût par tâche selon le niveau du modèle</a>
+<details><summary>Passages et périmètre</summary><p>Graphique 2.2, parties A à C. La décomposition du premier niveau porte sur janvier à septembre 2026. La hausse de 334 % est corrigée de la qualité et dépend du groupe de modèles et des épreuves étudiées.</p></details>
+</li>
+<li id="source-S02">
+<span class="source-meta">S02 · DeepSeek · Publication : date non précisée · Consulté le : 2027-01-01</span>
+<a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener noreferrer">Barème officiel des entrées, du cache et des sorties</a>
+<details><summary>Passages et périmètre</summary><p>Colonnes V4.1-Flash-1214 et tarifs en dollars. L’exemple prend deux millions d’entrées hors cache et un million de sorties, sans appels d’outils facturés. Les plages horaires sont définies par le fournisseur.</p></details>
+</li>
+<li id="source-S03">
+<span class="source-meta">S03 · Artificial Analysis · Publication : date non précisée · Consulté le : 2027-01-01</span>
+<a href="https://artificialanalysis.ai/methodology" target="_blank" rel="noopener noreferrer">Méthode de comparaison des prix des API</a>
+<details><summary>Passages et périmètre</summary><p>Définitions Price (Blended), Cost per Task et Output Speed. Les tarifs composites, le temps observé côté API et le coût relevé sur les épreuves ont des dénominateurs différents.</p></details>
+</li>
+<li id="source-S04">
+<span class="source-meta">S04 · MLCommons · Publication : 2026-09-16 · Consulté le : 2027-01-01</span>
+<a href="https://github.com/mlcommons/inference_results_v6.1/blob/6623c6c8bac460c46a8768ac261bc0889c9c7f13/summary.csv" target="_blank" rel="noopener noreferrer">Résultats bruts de MLPerf Inference v6.1</a>
+<details><summary>Passages et périmètre</summary><p>Filtrer llama3.1-8b, Closed, Datacenter, Server et Tokens/s. Lignes Intel 1-node-2S-GNR_128C, Naeem Khoshnevis H200-1xGPU et Dell XE9785L_8xMI355X. Débits par système, précision INT8 pour Intel et FP8 pour les deux autres. Aucune mesure électrique n’est associée à ces trois lignes.</p></details>
+</li>
+<li id="source-S05">
+<span class="source-meta">S05 · MLCommons · Publication : date non précisée · Consulté le : 2027-01-01</span>
+<a href="https://mlcommons.org/benchmarks/inference-datacenter/" target="_blank" rel="noopener noreferrer">Règles de comparaison des scénarios en centre de données</a>
+<details><summary>Passages et périmètre</summary><p>Scénarios Server et Offline, métriques par modèle et divisions de soumission. Le scénario serveur impose des contraintes de délai et ne donne pas une cadence maximale en traitement par lots.</p></details>
+</li>
+<li id="source-S06">
+<span class="source-meta">S06 · Hugging Face · Publication : date non précisée · Consulté le : 2027-01-01</span>
+<a href="https://huggingface.co/docs/transformers/main/en/continuous_batching" target="_blank" rel="noopener noreferrer">Regroupement dynamique des requêtes et cache KV</a>
+<details><summary>Passages et périmètre</summary><p>Sections sur le traitement continu, le cache paginé et la réutilisation des préfixes. La documentation décrit une implémentation et ses compromis de capacité mémoire.</p></details>
+</li>
+<li id="source-S07">
+<span class="source-meta">S07 · Google Cloud · Publication : 2026-03-27 · Consulté le : 2027-01-01</span>
+<a href="https://cloud.google.com/blog/topics/developers-practitioners/five-techniques-to-reach-the-efficient-frontier-of-llm-inference" target="_blank" rel="noopener noreferrer">Préremplissage, décodage et réseau d’inférence</a>
+<details><summary>Passages et périmètre</summary><p>Passages sur les deux phases, la bande passante mémoire et le service désagrégé. Le fournisseur explique ses choix d’architecture. Ses résultats propres n’entrent pas dans le calculateur.</p></details>
+</li>
+<li id="source-S08">
+<span class="source-meta">S08 · CoreWeave / SEC · Publication : 2026-11-12 · Consulté le : 2027-01-01</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener noreferrer">Rapport trimestriel de CoreWeave au 30 septembre 2026</a>
+<details><summary>Passages et périmètre</summary><p>Partie II, Item 1A, modèles de vente à la demande et engagements take-or-pay. Le dépôt décrit les modalités du cloud de CoreWeave, avec des risques de renouvellement et d’évolution du mix.</p></details>
+</li>
+<li id="source-S09">
+<span class="source-meta">S09 · Google Cloud · Publication : 2026-11-09 · Consulté le : 2027-01-01</span>
+<a href="https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max" target="_blank" rel="noopener noreferrer">TPU, hiérarchie mémoire et répartition du travail</a>
+<details><summary>Passages et périmètre</summary><p>Passages sur les TPU, leurs usages et TPU Sync. Déclaration de Google sur sa propre intégration et le déplacement de l’état du modèle entre niveaux de mémoire.</p></details>
+</li>
+<li id="source-S10">
+<span class="source-meta">S10 · Alphabet / SEC · Publication : 2026-10 · Consulté le : 2027-01-01</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm" target="_blank" rel="noopener noreferrer">Charges et investissements d’infrastructure dans les comptes d’Alphabet</a>
+<details><summary>Passages et périmètre</summary><p>Partie I, Item 2. Coûts d’infrastructure, amortissement et dépenses de recherche. Les postes consolidés recouvrent plusieurs activités et plusieurs usages des serveurs.</p></details>
+</li>
+<li id="source-S11">
+<span class="source-meta">S11 · Google Cloud · Publication : date non précisée · Consulté le : 2027-01-01</span>
+<a href="https://cloud.google.com/vpc/network-pricing" target="_blank" rel="noopener noreferrer">Facturation du transfert de données cloud</a>
+<details><summary>Passages et périmètre</summary><p>Rubriques Data transfer et Virtual Private Cloud. Exemple public de frais susceptibles de dépendre de la direction, de la destination et du volume du trafic.</p></details>
+</li>
+</ol>

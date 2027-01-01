@@ -1,0 +1,133 @@
+---
+import { TOKEN_DEFAULTS, calculateTokenCost } from '../lib/tokenInferenceCost.mjs';
+
+interface Props { lang: 'fr' | 'en'; kind: 'flow' | 'threshold' }
+const { lang, kind } = Astro.props;
+const fr = lang === 'fr';
+const id = `token-${kind}-${lang}`;
+const text = fr ? {
+  itinerary: 'Du prompt à la réponse', prompt: 'Entrée', prefill: 'Préremplissage', output: 'Sortie',
+  decode: 'Décodage', cache: 'Cache KV', write: 'Écrit', read: 'Relit',
+  flowAlt: 'Le serveur traite le prompt et mémorise les clés et valeurs des tokens. Chaque étape de génération consulte le cache et le complète.',
+  flowCaption: 'Le préremplissage construit le cache KV. Le décodage relit cet état et l’enrichit après chaque token. Si les deux étapes sont sur des machines distinctes, le cache initial doit traverser le réseau.',
+  chart: 'Le coût d’un serveur qui attend', chartAlt: 'Dans le scénario H200, le coût baisse de 0,529 dollar à 20 % de charge à 0,161 dollar à 70 %. Avec une recette de 0,20 dollar, le seuil est atteint à 55,3 %. À 0,10 dollar, le coût reste supérieur même à pleine charge.',
+  currency: '$US par million de sorties', threshold: '55,3 %', active: 'Temps actif du serveur',
+  mid: 'Recette 0,20 $', low: 'Recette 0,10 $', value20: '0,529 $', value70: '0,161 $',
+  chartCaption: 'Scénario fictif sur un serveur avec un H200. Le coût inclut l’amortissement, l’hébergement, l’électricité et le réseau variable. La recette attribuée au million de sorties inclut les entrées facturées.',
+} : {
+  itinerary: 'From prompt to response', prompt: 'Input', prefill: 'Prefill', output: 'Output',
+  decode: 'Decode', cache: 'KV cache', write: 'Write', read: 'Read',
+  flowAlt: 'The server processes the prompt and stores its keys and values. Each decoding step reads the cache and adds a new token to it.',
+  flowCaption: 'Prefill builds the KV cache. Decoding reads that state and adds to it at each step. If separate machines handle the two stages, the initial cache has to travel across the network.',
+  chart: 'The cost of waiting for work', chartAlt: 'In the H200 scenario the cost falls from 0.529 dollars at 20% active time to 0.161 dollars at 70%. At 0.20 dollars of revenue, break-even is 55.3%. At 0.10 dollars, even full utilisation cannot cover cost.',
+  currency: 'USD per million outputs', threshold: '55.3%', active: 'Server active time',
+  mid: '$0.20 revenue', low: '$0.10 revenue', value20: '$0.529', value70: '$0.161',
+  chartCaption: 'Fictional costs for one H200 server. The curve includes depreciation, hosting, electricity and variable networking. Revenue per million outputs includes the associated billed inputs.',
+};
+
+const outcome = calculateTokenCost(TOKEN_DEFAULTS);
+const useAtBreakEven = outcome.breakEven ?? 100;
+const x = (usage: number) => +(43 + (usage - 20) * 3.65).toFixed(2);
+const y = (price: number) => +(179 - price * 220).toFixed(2);
+const cost = (usage: number) => calculateTokenCost({ ...TOKEN_DEFAULTS, usage }).cost ?? 0;
+const point = (usage: number) => `${x(usage)},${y(cost(usage))}`;
+const series = (usages: number[]) => usages.map(point).join(' ');
+const range = Array.from({ length: 41 }, (_, i) => 20 + i * 2);
+const left = range.filter(u => u < useAtBreakEven).concat(useAtBreakEven);
+const right = [useAtBreakEven, ...range.filter(u => u > useAtBreakEven)];
+const cents = [0, 0.2, 0.4, 0.6];
+const xTicks = [20, 40, 60, 80, 100];
+const formatAxis = new Intl.NumberFormat(fr ? 'fr-FR' : 'en-US', { minimumFractionDigits: 1 });
+---
+{kind === 'flow' ? (
+  <figure class="token-figure">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 204" role="img" aria-labelledby={`${id}-title ${id}-desc`} style="width:100%;height:auto;">
+      <title id={`${id}-title`}>{text.itinerary}</title>
+      <desc id={`${id}-desc`}>{text.flowAlt}</desc>
+      <rect x="1" y="1" width="358" height="202" rx="10" class="paper"/>
+      <text x="15" y="26" class="title">{text.itinerary}</text>
+      <path d="M15 38H345" class="rule"/>
+      <text x="19" y="63">{text.prompt}</text>
+      <text x="133" y="63" text-anchor="middle">{text.prefill}</text>
+      <text x="229" y="63" text-anchor="middle">{text.decode}</text>
+      <text x="316" y="63" text-anchor="middle">{text.output}</text>
+      <g class="amber">
+        <rect x="19" y="82" width="15" height="18" rx="3"/><rect x="38" y="82" width="13" height="18" rx="3"/><rect x="55" y="82" width="13" height="18" rx="3"/>
+        <path d="M73 91H106m-5-4 5 4-5 4"/>
+        <rect x="110" y="73" width="46" height="36" rx="6"/>
+        <path d="M118 81h5m5 0h5m5 0h5m-25 9h5m5 0h5m5 0h5m-25 9h5m5 0h5m5 0h5"/>
+        <path d="M157 92h43m-5-4 5 4-5 4"/>
+        <path d="M133 110v29q0 8 8 8h13m-4-4 4 4-4 4"/>
+      </g>
+      <g class="teal">
+        <rect x="204" y="73" width="48" height="36" rx="6"/>
+        <path d="M240 92a11 11 0 1 1-3-8l3 4m0-7v7h-7"/>
+        <path d="M252 92h33m-5-4 5 4-5 4"/>
+        <rect x="289" y="82" width="14" height="18" rx="3"/><rect x="308" y="82" width="14" height="18" rx="3"/><rect x="327" y="82" width="14" height="18" rx="3"/>
+        <path d="M253 151h12q9 0 9-9v-18q0-9-9-9h-22m4 4-4-4 4-4"/>
+        <path d="M228 110v24m-4-4 4 4 4-4"/>
+      </g>
+      <rect x="158" y="136" width="92" height="30" rx="5" class="memory"/>
+      <path d="M164 151h12m4 0h12m4 0h12m4 0h12m4 0h12" class="memory-bits"/>
+      <text x="204" y="188" text-anchor="middle">{text.cache}</text>
+      <text x="120" y="131" text-anchor="end" class="note">{text.write}</text>
+      <text x="286" y="135" class="note">{text.read}</text>
+    </svg>
+    <figcaption>{text.flowCaption} <a href="#source-S06">S06</a> · <a href="#source-S07">S07</a></figcaption>
+  </figure>
+) : (
+  <figure class="token-figure">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 228" role="img" aria-labelledby={`${id}-title ${id}-desc`} style="width:100%;height:auto;">
+      <title id={`${id}-title`}>{text.chart}</title>
+      <desc id={`${id}-desc`}>{text.chartAlt}</desc>
+      <rect x="1" y="1" width="358" height="226" rx="10" class="paper"/>
+      <text x="15" y="25" class="title">{text.chart}</text>
+      <text x="335" y="43" text-anchor="end" class="note">{text.currency}</text>
+      {cents.map(price => <g><path d={`M43 ${y(price)}H335`} class="rule"/>{price > 0 && <text x="36" y={y(price) + 4} text-anchor="end" class="note">{formatAxis.format(price)}</text>}</g>)}
+      <polygon points={`${series(left)} ${x(20)},${y(0.20)}`} class="loss"/>
+      <polygon points={`${series(right)} ${x(100)},${y(0.20)}`} class="gain"/>
+      <path d={`M43 ${y(.20)}H335`} class="teal dash"/>
+      <path d={`M43 ${y(.10)}H335`} class="amber dash"/>
+      <polyline points={series(range)} class="cost"/>
+      <path d={`M${x(useAtBreakEven)} ${y(.20)}V180`} class="teal dash"/>
+      <circle cx={x(20)} cy={y(cost(20))} r="3" class="dot"/>
+      <circle cx={x(70)} cy={y(cost(70))} r="3" class="dot"/>
+      <circle cx={x(useAtBreakEven)} cy={y(.20)} r="3.5" class="dot-teal"/>
+      <text x="54" y={y(cost(20)) - 7}>{text.value20}</text>
+      <text x={x(70) + 8} y={y(cost(70)) + 1}>{text.value70}</text>
+      <text x="334" y={y(.20) - 6} text-anchor="end" class="teal-ink">{text.mid}</text>
+      <text x="53" y={y(.10) + 13} class="amber-ink">{text.low}</text>
+      <text x={x(useAtBreakEven) - 7} y={y(.20) - 7} text-anchor="end" class="teal-ink">{text.threshold}</text>
+      {xTicks.map(tick => <text x={x(tick)} y="197" text-anchor="middle" class="note">{tick} %</text>)}
+      <text x="187" y="216" text-anchor="middle">{text.active}</text>
+    </svg>
+    <figcaption>{text.chartCaption}</figcaption>
+  </figure>
+)}
+<style>
+  .token-figure { max-width: 470px; margin: 1.65rem auto 1.8rem; padding-bottom: .35rem; }
+  .token-figure > svg { display: block; width: 100%; height: auto; }
+  svg text { fill: var(--color-bright); font: 400 14px/1.3 var(--font-read); }
+  svg .title { font-size: 16px; }
+  svg .note { fill: var(--color-muted); font-size: 13px; }
+  .paper { fill: var(--color-surface); stroke: var(--color-line-strong); }
+  .rule { fill: none; stroke: var(--color-line-strong); }
+  .amber, .teal { fill: none; stroke-width: 1.25; stroke-linecap: round; stroke-linejoin: round; }
+  .amber { stroke: var(--color-amber); }
+  .teal { stroke: var(--color-signal); }
+  .dash { stroke-dasharray: 4 4; }
+  .memory { fill: var(--color-surface-2); stroke: var(--color-topic-blue); stroke-width: 1.2; }
+  .memory-bits { fill: none; stroke: var(--color-topic-blue); stroke-width: 2; stroke-linecap: round; }
+  .amber-ink { fill: var(--color-amber); }
+  .teal-ink { fill: var(--color-signal); }
+  .loss { fill: var(--color-accent); opacity: .14; }
+  .gain { fill: var(--color-signal); opacity: .2; }
+  .cost { fill: none; stroke: var(--color-bright); stroke-width: 1.7; stroke-linejoin: round; }
+  .dot { fill: var(--color-bright); }
+  .dot-teal { fill: var(--color-signal); }
+  @media (max-width: 430px) {
+    svg text { font-size: 15px; }
+    svg .note { font-size: 14.5px; }
+    svg .title { font-size: 16px; }
+  }
+</style>

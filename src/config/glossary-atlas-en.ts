@@ -1410,6 +1410,21 @@ export const glossaryAtlasEn: GlossaryAtlasEnEntry[] = [
   }
 },
 {
+  slug: 'cache-kv',
+  sigle: 'KV cache',
+  nom: 'Key-value cache',
+  def: 'Working memory that stores the keys and values already computed for earlier tokens. The model reads that state while generating the response. Longer contexts and more concurrent requests increase memory requirements.',
+  guide: '/en/analysis/token-economics-ai-inference-cost/',
+  sectionTitle: 'Macro & central banks',
+  accent: 'var(--color-signal)',
+  atlas: {
+    intuition: 'The model keeps part of its earlier computation to generate what comes next.',
+    articles: [{ label: 'Token economics', href: '/en/analysis/token-economics-ai-inference-cost/', kind: 'article' }],
+    sources: [{ label: 'Hugging Face, paged KV cache and prefix reuse', href: 'https://huggingface.co/docs/transformers/main/en/continuous_batching', kind: 'source' }],
+    related: ['hbm', 'gpu'],
+  },
+},
+{
   "slug": "packaging-avance",
   "sigle": "Advanced packaging",
   "nom": "Connecting and assembling semiconductor chips",

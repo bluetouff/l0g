@@ -4,6 +4,33 @@ import type { AnalysisTool } from './analysis-tools.ts';
 // can find the full assumptions and sources.
 export const embeddedAnalysisTools: AnalysisTool[] = [
   {
+    "id": "tokeninference-article",
+    "status": "active",
+    "category": "economics",
+    "updatedAt": "2027-01-01",
+    "placement": "article",
+    "embeddedComponent": "TokenInferenceCalculator",
+    "artwork": "/illustrations/news/economie-token-inference-2027-01-01.jpg",
+    "fr": {
+      "title": "Le coût d’un million de tokens",
+      "eyebrow": "inférence · seuil de couverture",
+      "question": "Combien de temps un serveur doit-il produire pour couvrir ses coûts ?",
+      "description": "Comparez trois configurations, ajustez la charge et les tarifs, puis calculez le coût du million de sorties et le seuil de couverture.",
+      "href": "/posts/economie-token-cout-inference-ia/#token-cost-fr-title",
+      "articleHref": "/posts/economie-token-cout-inference-ia/",
+      "articleLabel": "Lire l’analyse et ses sources"
+    },
+    "en": {
+      "title": "The cost of a million tokens",
+      "eyebrow": "inference · break-even",
+      "question": "How long must an inference server stay busy to cover its costs?",
+      "description": "Compare three configurations, adjust active time and prices, and calculate the cost per million output tokens and the break-even point.",
+      "href": "/en/analysis/token-economics-ai-inference-cost/#token-cost-en-title",
+      "articleHref": "/en/analysis/token-economics-ai-inference-cost/",
+      "articleLabel": "Read the analysis and sources"
+    }
+  },
+  {
     "id": "cout-panne",
     "status": "active",
     "category": "economics",

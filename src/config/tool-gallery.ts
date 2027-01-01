@@ -300,6 +300,10 @@ export const toolLabels: Record<string, { fr: string; en: string }> = {
     fr: 'Frais sur les colis',
     en: 'Small parcel fees',
   },
+  'tokeninference-article': {
+    fr: 'Coût des tokens',
+    en: 'Token costs',
+  },
   'gpudebt-article': {
     fr: 'Dette des GPU',
     en: 'GPU debt',

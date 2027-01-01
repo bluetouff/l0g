@@ -19,7 +19,7 @@ export const toolTopics = [
   {
     id: 'companies', fr: 'Entreprises & IA', en: 'Companies & AI', icon: 'chip',
     cover: 'asml-installed-base-v1',
-    ids: ['stellantiscash-article', 'gpudebt-article', 'serverusefullife-article', 'oraclecash-article', 'angle-mort-ia', 'learningtime-article', 'returnperiodrisk-article'],
+    ids: ['stellantiscash-article', 'tokeninference-article', 'gpudebt-article', 'serverusefullife-article', 'oraclecash-article', 'angle-mort-ia', 'learningtime-article', 'returnperiodrisk-article'],
   },
   {
     id: 'energy', fr: 'Eau & énergie', en: 'Water & energy', icon: 'wave',

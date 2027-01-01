@@ -1,0 +1,190 @@
+---
+import { TOKEN_BENCHMARK, TOKEN_DEFAULTS, TOKEN_FIELDS, TOKEN_PRESETS, calculateTokenCost, formatTokenResult } from '../lib/tokenInferenceCost.mjs';
+
+interface Props { lang: 'fr' | 'en' }
+const { lang } = Astro.props;
+const fr = lang === 'fr';
+const id = `token-cost-${lang}`;
+const initial = calculateTokenCost(TOKEN_DEFAULTS);
+const groups = [
+  { title: fr ? 'Charge et tarif de sortie' : 'Load and output price', keys: ['usage', 'outputPrice'] },
+  { title: fr ? 'Serveur, énergie et réseau' : 'Server, energy and network', keys: ['tps', 'hardware', 'years', 'fixedHourly', 'loadKw', 'idleKw', 'pue', 'powerPrice', 'network'] },
+  { title: fr ? 'Entrées et cache facturés' : 'Billed inputs and cache', keys: ['inputsPerOutput', 'inputPrice', 'cacheShare', 'cachedPrice'] },
+] as const;
+const labels = fr ? {
+  usage: 'Temps actif (%)', outputPrice: 'Prix de sortie ($US / million)', tps: 'Tokens de sortie par seconde active',
+  hardware: 'Achat du serveur ($US)', years: 'Durée économique (années)', fixedHourly: 'Hébergement et exploitation fixes ($US / h)',
+  loadKw: 'Puissance informatique active (kW)', idleKw: 'Puissance informatique au repos (kW)',
+  pue: 'PUE du site', powerPrice: 'Électricité ($US / kWh)', network: 'Réseau variable ($US / million de sorties)',
+  inputsPerOutput: 'Tokens d’entrée par token de sortie', inputPrice: 'Tarif d’entrée sans cache ($US / million)',
+  cacheShare: 'Entrées facturées au tarif cache (%)', cachedPrice: 'Tarif d’entrée en cache ($US / million)',
+} : {
+  usage: 'Active time (%)', outputPrice: 'Output price (USD per million)', tps: 'Output tokens per active second',
+  hardware: 'Server purchase (USD)', years: 'Economic life (years)', fixedHourly: 'Fixed hosting and operating costs (USD/h)',
+  loadKw: 'Active IT power (kW)', idleKw: 'Idle IT power (kW)',
+  pue: 'Facility PUE', powerPrice: 'Electricity (USD/kWh)', network: 'Variable network (USD per million outputs)',
+  inputsPerOutput: 'Input tokens per output token', inputPrice: 'Uncached input price (USD per million)',
+  cacheShare: 'Input billed at cached rate (%)', cachedPrice: 'Cached input price (USD per million)',
+};
+const metrics = [
+  ['cost', fr ? 'Coût du million de sorties' : 'Cost per million outputs'],
+  ['revenue', fr ? 'Recette par million de sorties, entrées incluses' : 'Revenue per million outputs, including input fees'],
+  ['surplus', fr ? 'Écart recette − coût, par million de sorties' : 'Revenue minus cost per million outputs'],
+  ['breakEven', fr ? 'Temps actif au seuil de couverture' : 'Break-even active time'],
+  ['volume', fr ? 'Millions de sorties par heure réservée' : 'Million outputs per reserved hour'],
+  ['hourly', fr ? 'Coût de l’heure réservée' : 'Cost per reserved hour'],
+] as const;
+const components = [
+  ['capital', fr ? 'Amortissement du serveur' : 'Server depreciation'],
+  ['infrastructure', fr ? 'Exploitation et hébergement fixes' : 'Fixed hosting and operations'],
+  ['power', fr ? 'Électricité et surcoût énergétique du site' : 'Electricity including facility overhead'],
+  ['network', fr ? 'Réseau variable' : 'Variable networking'],
+] as const;
+---
+<section class="token-cost" data-token-cost data-lang={lang} aria-labelledby={`${id}-title`}>
+  <h3 id={`${id}-title`}>{fr ? 'Coût de production et seuil de couverture' : 'Production cost and break-even point'}</h3>
+  <p>{fr ? 'Choisissez un serveur, puis faites varier son temps actif. Le débit initial vient de MLPerf. Toutes les valeurs de coût, de puissance et de prix sont fictives et modifiables. Montants en dollars américains hors taxes.' : 'Choose a server and vary its active time. The starting throughput comes from MLPerf. Costs, power and prices are fictional, editable assumptions. Amounts are in US dollars before tax.'} <a href={TOKEN_BENCHMARK}>{fr ? 'Mesures MLPerf v6.1' : 'MLPerf v6.1 results'}</a></p>
+  <form method="dialog" autocomplete="off" novalidate>
+    <fieldset disabled>
+      <legend>{fr ? 'Hypothèses par serveur' : 'Assumptions per server'}</legend>
+      <label class="token-preset" for={`${id}-preset`}><span>{fr ? 'Configuration de départ' : 'Starting configuration'}</span>
+        <select id={`${id}-preset`} data-preset>
+          {Object.entries(TOKEN_PRESETS).map(([key, preset]) => <option value={key}>{preset.label}</option>)}
+        </select>
+      </label>
+      {groups.map((group, i) => <details open={i === 0}>
+        <summary>{group.title}</summary>
+        <div class="token-fields">
+          {group.keys.map(key => <label for={`${id}-${key}`}>
+            <span>{labels[key]}</span>
+            <input id={`${id}-${key}`} name={key} type="text" inputmode="decimal" value={TOKEN_DEFAULTS[key]} maxlength="16" spellcheck="false" aria-describedby={`${id}-${key}-range`} />
+            <small id={`${id}-${key}-range`}>{TOKEN_FIELDS[key][0].toLocaleString(lang)} – {TOKEN_FIELDS[key][1].toLocaleString(lang)}</small>
+          </label>)}
+        </div>
+      </details>)}
+      <button type="reset">{fr ? 'Rétablir l’exemple initial' : 'Restore starting example'}</button>
+    </fieldset>
+  </form>
+  <noscript><p>{fr ? 'L’exemple initial reste lisible. JavaScript permet de modifier les hypothèses.' : 'The starting example remains available below. Enable JavaScript to change the assumptions.'}</p></noscript>
+  <p class="token-error" data-error role="status" hidden></p>
+  <p class="sr-only" data-status role="status" aria-live="polite"></p>
+  <dl class="token-metrics">{metrics.map(([key, title]) => <div><dt>{title}</dt><dd><output data-token-output={key}>{formatTokenResult(key, initial[key], lang)}</output></dd></div>)}</dl>
+  <details>
+    <summary>{fr ? 'Détail du coût par million de sorties' : 'Breakdown per million outputs'}</summary>
+    <dl class="token-metrics token-breakdown">{components.map(([key, title]) => <div><dt>{title}</dt><dd><output data-token-output={key}>{formatTokenResult(key, initial[key], lang)}</output></dd></div>)}</dl>
+  </details>
+  <details>
+    <summary>{fr ? 'Mode de calcul et périmètre' : 'Calculation and scope'}</summary>
+    {fr ? <>
+      <p>Le volume par heure réservée est égal au débit de sortie en charge, multiplié par 3 600 et par la fraction de temps actif. À 0 % de charge, les coûts horaires subsistent et le coût unitaire est indéfini.</p>
+      <p>L’achat est réparti sur la durée économique, à raison de 8 760 heures par an et avec une valeur résiduelle nulle. L’électricité dépend de la puissance moyenne entre repos et charge, multipliée par le prix du kWh et par le PUE, le ratio entre énergie totale du site et énergie informatique. Ajoutez le réseau dédié au coût fixe ou le trafic facturé au coût variable, selon votre contrat.</p>
+      <p>La recette au million de sorties inclut le prix de sortie et les recettes des entrées associées, mises en cache ou non. Le ratio d’entrées et le cache modifient la recette. Pour simuler leur effet sur la production, remplacez aussi le débit et la puissance par des mesures du nouveau service. Le seuil dépend du débit et des tarifs maintenus constants. Les coûts d’entraînement, le financement, la R&amp;D et la vente restent hors périmètre.</p>
+      <p>Les calculs s’effectuent dans cette page. Les saisies restent en mémoire pendant son ouverture.</p>
+    </> : <>
+      <p>Output per reserved hour equals loaded throughput multiplied by 3,600 and by the active share of the hour. At zero active time, hourly costs continue and the unit cost is undefined.</p>
+      <p>Hardware is depreciated over its economic life, at 8,760 hours per year with zero residual value. Electricity uses the average of idle and active power weighted by time, multiplied by the power price and by PUE, the ratio of facility energy to IT energy. Allocate reserved networking to fixed costs or metered traffic to variable costs, depending on the contract.</p>
+      <p>Revenue per million outputs includes the output price and associated fees for cached and uncached inputs. The input mix and cache share change revenue. To model their effect on production, enter throughput and power measured for the new workload. The break-even share holds throughput and prices constant. Training, financing, R&amp;D and sales are outside the model.</p>
+      <p>Calculations run on this page. Entries remain in memory while it is open.</p>
+    </>}
+  </details>
+</section>
+<script>
+  import { TOKEN_DEFAULTS, TOKEN_FIELDS, TOKEN_PRESETS, calculateTokenCost, formatTokenResult, parseTokenInput } from '../lib/tokenInferenceCost.mjs';
+
+  document.querySelectorAll<HTMLElement>('[data-token-cost]').forEach(root => {
+    const form = root.querySelector('form');
+    const fieldset = form?.querySelector('fieldset');
+    const preset = form?.querySelector<HTMLSelectElement>('[data-preset]');
+    const error = root.querySelector<HTMLElement>('[data-error]');
+    const status = root.querySelector<HTMLElement>('[data-status]');
+    if (!form || !fieldset || !preset || !error || !status) return;
+    const inputs = [...form.querySelectorAll<HTMLInputElement>('input[name]')];
+    const outputs = [...root.querySelectorAll<HTMLOutputElement>('[data-token-output]')];
+    const lang = root.dataset.lang === 'fr' ? 'fr' : 'en';
+    const fr = lang === 'fr';
+    let validBefore = true;
+    const update = (announce = false) => {
+      const values = Object.fromEntries(inputs.map(input => [input.name, parseTokenInput(input.name, input.value)]));
+      const powerInvalid = values.loadKw !== null && values.idleKw !== null && values.idleKw > values.loadKw;
+      const invalid = Object.keys(TOKEN_FIELDS).some(key => typeof values[key] !== 'number') || powerInvalid;
+      for (const input of inputs) {
+        const badPower = powerInvalid && input.name === 'idleKw';
+        input.setAttribute('aria-invalid', String(values[input.name] === null || badPower));
+      }
+      error.hidden = !invalid;
+      if (invalid) {
+        error.textContent = powerInvalid
+          ? fr ? 'La puissance au repos doit rester inférieure ou égale à la puissance active.' : 'Idle power must be at most active power.'
+          : fr ? 'Vérifiez les limites indiquées sous les champs. Saisissez un nombre avec un point ou une virgule pour les décimales.' : 'Check the limits below each field. Use a decimal point or comma.';
+        for (const output of outputs) output.textContent = '—';
+        validBefore = false;
+        return;
+      }
+      error.textContent = '';
+      const result = calculateTokenCost(values);
+      for (const output of outputs) {
+        const key = output.dataset.tokenOutput;
+        if (key && Object.hasOwn(result, key)) output.textContent = formatTokenResult(key, result[key as keyof typeof result], lang);
+      }
+      if (announce || !validBefore) {
+        const unit = formatTokenResult('cost', result.cost, lang);
+        status.textContent = fr ? `Coût par million de sorties ${unit}` : `Cost per million outputs ${unit}`;
+      }
+      validBefore = true;
+    };
+    preset.addEventListener('change', () => {
+      const selected = preset.value;
+      if (!Object.hasOwn(TOKEN_PRESETS, selected)) return;
+      const { label: _label, ...assumptions } = TOKEN_PRESETS[selected as keyof typeof TOKEN_PRESETS];
+      for (const input of inputs) {
+        const key = input.name as keyof typeof assumptions;
+        if (Object.hasOwn(assumptions, key)) input.value = String(assumptions[key]);
+      }
+      update(true);
+    });
+    form.addEventListener('input', event => { if (event.target instanceof HTMLInputElement) update(); });
+    form.addEventListener('change', event => { if (event.target instanceof HTMLInputElement) update(true); });
+    form.addEventListener('submit', event => event.preventDefault());
+    form.addEventListener('reset', event => {
+      event.preventDefault();
+      preset.value = 'h200';
+      for (const input of inputs) input.value = String(TOKEN_DEFAULTS[input.name as keyof typeof TOKEN_DEFAULTS]);
+      update(true);
+    });
+    fieldset.disabled = false;
+  });
+</script>
+<style>
+  .token-cost {
+    margin: 2rem auto; padding: clamp(.85rem, 3vw, 1.4rem); min-width: 0;
+    border: 1px solid var(--color-line-strong); border-radius: 12px;
+    background: var(--color-surface); font-family: var(--font-read);
+  }
+  .token-cost h3 { margin-top: 0; }
+  .token-cost p, .token-cost legend { color: var(--color-muted); font-size: .92rem; }
+  .token-cost details { margin: .55rem 0; border-top: 1px solid var(--color-line); }
+  .token-cost summary { cursor: pointer; min-height: 44px; padding: .5rem 0; }
+  .token-cost fieldset { border: 0; margin: 1rem 0 0; padding: 0; min-width: 0; }
+  .token-cost legend { padding: 0 0 .4rem; }
+  .token-fields, .token-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .7rem; }
+  .token-cost label { display: flex; flex-direction: column; font-size: .92rem; min-width: 0; }
+  .token-cost label span { margin-bottom: .28rem; }
+  .token-cost input, .token-cost select, .token-cost button {
+    min-height: 44px; padding: .45rem .6rem; border: 1px solid var(--color-line-strong);
+    border-radius: 6px; background: var(--color-surface-2); color: var(--color-paper); font: inherit;
+  }
+  .token-cost input, .token-cost select { width: 100%; }
+  .token-cost input { margin-top: auto; font-size: 1rem; }
+  .token-cost button { margin-top: .75rem; cursor: pointer; }
+  .token-cost small { color: var(--color-muted); }
+  .token-cost :focus-visible { outline: 2px solid var(--color-signal); outline-offset: 3px; }
+  .token-cost input[aria-invalid=true] { border-color: var(--color-accent); }
+  .token-cost .token-error { color: var(--color-accent); }
+  .token-metrics > div { border: 1px solid var(--color-line); border-radius: 6px; padding: .7rem; }
+  .token-metrics > div:first-child { border-color: var(--color-signal); }
+  .token-metrics dt { color: var(--color-muted); font-size: .81rem; line-height: 1.45; }
+  .token-metrics dd { margin: .2rem 0 0; font-size: 1.09rem; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .token-metrics > div:first-child dd { color: var(--color-signal); }
+  .token-breakdown > div:first-child { border-color: var(--color-line); }
+  .token-breakdown > div:first-child dd { color: inherit; }
+</style>

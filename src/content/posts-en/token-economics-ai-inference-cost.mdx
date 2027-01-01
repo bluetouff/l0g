@@ -1,0 +1,122 @@
+---
+title: "Token economics: why the price of AI could collapse"
+seoTitle: "Token economics: AI inference costs and break-even prices | l0g"
+ogTitle: "The AI token price war"
+description: "Why lower AI prices can squeeze operators. Compare three architectures and calculate how much it costs to produce a million output tokens."
+pubDate: "2027-01-01T19:00:00+01:00"
+tags: ["artificial intelligence", "inference", "data centres", "GPUs", "cloud", "prices"]
+draft: false
+ogImage: "/illustrations/news/economie-token-inference-2027-01-01.jpg"
+ogLayout: "immersive"
+sourceArticle: "economie-token-cout-inference-ia"
+sourceUpdatedDate: "2027-01-01T19:00:00+01:00"
+---
+
+import TokenInferenceCalculator from '../../components/TokenInferenceCalculator.astro';
+import TokenCostFigure from '../../components/TokenCostFigure.astro';
+
+**AI can get cheaper by the token and dearer by the job. Between January and September 2026, the OECD found a 334% rise in quality-adjusted average cost per task for its highest-performing tier of models. Token prices fell, while those systems used more tokens to reason and act. An operator can sell more computing work even as the unit price comes under pressure. Whether the extra traffic pays is a question for the server room.** [S01](#source-S01)
+
+## The same response at different prices
+
+A token is a unit the model reads or generates, often a word, part of a word or a punctuation mark. DeepSeek bills input and output separately. Its rate card, checked on 1 January 2027, puts **V4.1 Flash** at **$0.15 per million uncached input tokens** and **$0.60 per million output tokens** off peak. Both rates double at peak times. A batch that reads two million uncached tokens and generates a million costs **$0.90** off peak or **$1.80** at peak rates. The schedule shows how much the provider is willing to discount work that customers can move to a quieter time. [S02](#source-S02)
+
+Artificial Analysis reports a blended price built from **seven parts cached input, two parts uncached input and one part output**. Its cost-per-task metric uses the actual volumes in its evaluations, including billable reasoning tokens. The better measure depends on the work. A short answer drawn from a long file, a conversation with repeated instructions and an agent trying several approaches generate different bills. The OECD result describes its top tier on its evaluated workloads, with the particular models and tasks in its sample. [S01](#source-S01) [S03](#source-S03)
+
+## The machine reads, remembers and reads again
+
+**Inference** begins when a trained model receives a request. During *prefill*, the server processes the input and stores the intermediate keys and values the model will need in a [**KV cache**](/en/glossary/cache-kv/). Decoding then generates the response step by step, using the accumulated state and adding to it at each step. Long contexts and simultaneous conversations make that cache compete with model weights for space. [High-bandwidth memory](/en/glossary/hbm/) helps feed the accelerator quickly. Reading that memory can be as important as running the arithmetic. [S06](#source-S06) [S07](#source-S07)
+
+<TokenCostFigure lang="en" kind="flow" />
+
+Software changes the cost of running the same machine. Continuous batching brings new requests into the group as earlier requests finish. Work that would have run separately can share a processing step. Quantisation uses fewer bits for model weights or the cache, freeing memory if the results still meet the quality bar. A cached prompt prefix saves some prefill work. Tight latency targets can push in the opposite direction by forcing the operator to keep spare capacity for bursts. It is paying for a machine to be ready at peak times. [S05](#source-S05) [S06](#source-S06) [S07](#source-S07)
+
+When separate machines handle prefill and decoding, the network must carry the cache between them. Accelerators may also exchange data during computation within a server or rack. Congestion slows responses and reduces how much work the system delivers per hour, even if the dollar charge for traffic looks small. Networking costs therefore also show up in switches, power and achieved throughput. Outbound traffic may carry a separate charge. The calculator allows fixed networking to sit within hosting costs and metered networking to be allocated to output. [S07](#source-S07) [S09](#source-S09) [S11](#source-S11)
+
+## The server has to earn its keep through the tokens it delivers
+
+MLCommons supplies a starting point for aggregate throughput. In **MLPerf Inference v6.1**, running **Llama 3.1 8B** in the closed division’s *Server* scenario, an Intel system with two Xeons reaches **1,139.51 output tokens per second**, a single-NVIDIA H200 server **7,376.60**, and a Dell system with eight AMD MI355Xs **148,563**. These are whole systems, running different software and numerical formats under the same benchmark rules. The three entries give loaded throughput and have no corresponding power measurement. Server-wide throughput also differs from the rate at which an individual sees a response arrive. [S03](#source-S03) [S04](#source-S04) [S05](#source-S05)
+
+Take the H200 configuration in the calculator. In our fictional example the server costs **$60,000**, spread over **three years** with zero resale value. At **20%** active time, producing a million output tokens costs **$0.529**. With the same server active **70%** of the time, the cost falls to **$0.161**. An idle machine still has a bill attached. The hardware has been bought, hosting costs continue and the server still draws power. More orders raise electricity use while spreading the cost of the machine over far more answers. [S04](#source-S04) [S10](#source-S10)
+
+<TokenCostFigure lang="en" kind="threshold" />
+
+With **$0.20 of revenue** per million outputs, including fees for the associated inputs, the machine needs about **55.3%** active time to cover the costs in the model. Halve that revenue and the machine falls short even at **100%** active time. At full load it still costs **$0.117** per million outputs. The example holds performance and the request mix constant. To model a change in context size, inference engine or service commitment, measure throughput and power under the new workload. [S04](#source-S04) [S06](#source-S06)
+
+<TokenInferenceCalculator lang="en" />
+
+The calculator separates the purchase, fixed hourly costs, electricity and variable networking. It weights idle and loaded power by time. [Power usage effectiveness](/en/glossary/pue/), or PUE, accounts for facility energy such as cooling on top of IT energy. In the 70%-active H200 example, electricity accounts for about **$0.007** out of every **$0.161** spent per million outputs. The share varies with power prices, hardware and the workload. It gives little indication of the power the facility must secure from the grid at peak times. A longer useful life spreads the depreciation charge over more hours. It leaves the original purchase bill as it was. Our [analysis of AI server lifetimes](/en/analysis/how-long-does-ai-server-live/) follows the accounting consequences. [S04](#source-S04) [S10](#source-S10)
+
+## Who can keep the machines paid for
+
+**A compute host can sell its hours before token prices fall.** In its SEC filing, CoreWeave describes both on-demand sales and *take-or-pay* agreements for contracted capacity. A cut in API prices first affects the seller of those responses if that seller still pays the same hourly charge. The host faces the market again at renewal. Its protection depends on the buyer’s strength, the length of the agreement and whether the machine can find another job afterwards. Our [investigation into GPU rental debt](/en/analysis/ai-compute-price-collapse-gpu-debt/) follows that exposure through to lenders. [S08](#source-S08)
+
+**An integrated operator can change the hardware and how it fills its machines.** Google develops its TPUs alongside software that moves caches across chip memory, host memory and the network. A provider with enough traffic can run more requests together, route repeat requests to warm caches and reserve its most expensive processors for the jobs that need them. Specialised silicon pays off if the volume and efficiency gains cover development, deployment and unused capacity. Alphabet’s financial statements consolidate costs across multiple activities and provide no reported margin per million tokens. [S07](#source-S07) [S09](#source-S09) [S10](#source-S10)
+
+**An application selling finished work can gain from falling API prices.** Its contribution improves if the fee per job holds while it cuts expensive model calls, retries and verification time. An agent that keeps adding steps can use up the savings. A reseller with a fixed compute bill and customers who can easily switch to a cheaper token supplier faces a tighter squeeze. It needs to fill the machines or renegotiate the bill. If the next batch costs more to produce at the margin than it brings in, selling more can deepen the loss. [S01](#source-S01) [S03](#source-S03) [S08](#source-S08)
+
+A token price leaves two questions open. How much useful work does the seller deliver, and how many hours of server time does that work pay for? A price cut puts both answers to the test. [S01](#source-S01) [S03](#source-S03) [S04](#source-S04)
+
+## Limits
+
+The three reference configurations use the same open-weight model and a specified test workload. Those measurements have a different scope from the production costs of proprietary models or the scaling of a whole rack. The calculator holds loaded throughput, tariffs and cost inputs constant. Training, financing costs, taxes, software development and sales expenses are outside the model. The gap between revenue and cost describes the inference scenario before those expenses. Assessing a provider’s profitability requires its contracts, production measurements and full costs. [S03](#source-S03) [S04](#source-S04) [S08](#source-S08)
+
+## Sources
+
+<ol class="sources-list" role="list">
+<li id="source-S01">
+<span class="source-meta">S01 · OECD · Published: 2026-12-04 · Accessed: 2027-01-01</span>
+<a href="https://www.oecd.org/en/publications/2026/12/oecd-economic-outlook-volume-2026-issue-2_a0662bef/full-report/adopting-artificial-intelligence-from-technological-promise-to-economic-gains_0eaa0e7c.html" target="_blank" rel="noopener noreferrer">Token prices and cost per task across model tiers</a>
+<details><summary>Passages and scope</summary><p>Figure 2.2, panels A to C. Decomposition for the top tier covers January to September 2026. The 334% rise is quality-adjusted and depends on the models and evaluations in the sample.</p></details>
+</li>
+<li id="source-S02">
+<span class="source-meta">S02 · DeepSeek · Published: undated · Accessed: 2027-01-01</span>
+<a href="https://api-docs.deepseek.com/quick_start/pricing/" target="_blank" rel="noopener noreferrer">Official rates for input, cache and output</a>
+<details><summary>Passages and scope</summary><p>V4.1-Flash-1214 column and dollar rates. The example uses two million uncached input tokens and one million output tokens, with no paid tool calls. The provider defines the peak periods.</p></details>
+</li>
+<li id="source-S03">
+<span class="source-meta">S03 · Artificial Analysis · Published: undated · Accessed: 2027-01-01</span>
+<a href="https://artificialanalysis.ai/methodology" target="_blank" rel="noopener noreferrer">How API prices and performance are compared</a>
+<details><summary>Passages and scope</summary><p>Definitions of Price (Blended), Cost per Task and Output Speed. Blended rates, response speed measured at the API and the cost of benchmark tasks use different denominators.</p></details>
+</li>
+<li id="source-S04">
+<span class="source-meta">S04 · MLCommons · Published: 2026-09-16 · Accessed: 2027-01-01</span>
+<a href="https://github.com/mlcommons/inference_results_v6.1/blob/6623c6c8bac460c46a8768ac261bc0889c9c7f13/summary.csv" target="_blank" rel="noopener noreferrer">MLPerf Inference v6.1 results data</a>
+<details><summary>Passages and scope</summary><p>Filter llama3.1-8b, Closed, Datacenter, Server and Tokens/s. Use Intel 1-node-2S-GNR_128C, Naeem Khoshnevis H200-1xGPU and Dell XE9785L_8xMI355X. Rates are per system, INT8 for Intel and FP8 for the other two. The three entries have no associated power measurement.</p></details>
+</li>
+<li id="source-S05">
+<span class="source-meta">S05 · MLCommons · Published: undated · Accessed: 2027-01-01</span>
+<a href="https://mlcommons.org/benchmarks/inference-datacenter/" target="_blank" rel="noopener noreferrer">Datacenter benchmark scenarios and rules</a>
+<details><summary>Passages and scope</summary><p>Server and Offline scenarios, model-specific metrics and submission divisions. The server scenario imposes latency constraints and is distinct from maximum batch throughput.</p></details>
+</li>
+<li id="source-S06">
+<span class="source-meta">S06 · Hugging Face · Published: undated · Accessed: 2027-01-01</span>
+<a href="https://huggingface.co/docs/transformers/main/en/continuous_batching" target="_blank" rel="noopener noreferrer">Continuous batching and KV-cache management</a>
+<details><summary>Passages and scope</summary><p>Sections on continuous batching, paged attention and prefix caching. The documentation describes an implementation and its memory-capacity trade-offs.</p></details>
+</li>
+<li id="source-S07">
+<span class="source-meta">S07 · Google Cloud · Published: 2026-03-27 · Accessed: 2027-01-01</span>
+<a href="https://cloud.google.com/blog/topics/developers-practitioners/five-techniques-to-reach-the-efficient-frontier-of-llm-inference" target="_blank" rel="noopener noreferrer">Prefill, decoding and inference networking</a>
+<details><summary>Passages and scope</summary><p>Sections on the two phases, memory bandwidth and disaggregated serving. The provider describes its own architecture. Its performance claims are outside the calculator.</p></details>
+</li>
+<li id="source-S08">
+<span class="source-meta">S08 · CoreWeave / SEC · Published: 2026-11-12 · Accessed: 2027-01-01</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1769628/000176962826000465/crwv-20260930.htm" target="_blank" rel="noopener noreferrer">CoreWeave quarterly filing for 30 September 2026</a>
+<details><summary>Passages and scope</summary><p>Part II, Item 1A, take-or-pay commitments and on-demand sales. The filing describes CoreWeave’s cloud contracts and the risk of changes in the sales mix.</p></details>
+</li>
+<li id="source-S09">
+<span class="source-meta">S09 · Google Cloud · Published: 2026-11-09 · Accessed: 2027-01-01</span>
+<a href="https://cloud.google.com/blog/topics/ai-infrastructure/tpu-8tx-and-tpu-8i-max" target="_blank" rel="noopener noreferrer">TPUs, the memory hierarchy and allocation of work</a>
+<details><summary>Passages and scope</summary><p>Sections on TPU applications and TPU Sync. Google’s own account of integration and of moving model state between tiers of memory.</p></details>
+</li>
+<li id="source-S10">
+<span class="source-meta">S10 · Alphabet / SEC · Published: 2026-10 · Accessed: 2027-01-01</span>
+<a href="https://www.sec.gov/Archives/edgar/data/1652044/000165204426000084/goog-20260930.htm" target="_blank" rel="noopener noreferrer">Infrastructure costs and investment in Alphabet’s filings</a>
+<details><summary>Passages and scope</summary><p>Part I, Item 2. Infrastructure costs, depreciation and research spending. Consolidated items cover multiple businesses and uses of servers.</p></details>
+</li>
+<li id="source-S11">
+<span class="source-meta">S11 · Google Cloud · Published: undated · Accessed: 2027-01-01</span>
+<a href="https://cloud.google.com/vpc/network-pricing" target="_blank" rel="noopener noreferrer">Cloud data-transfer charges</a>
+<details><summary>Passages and scope</summary><p>Data transfer and Virtual Private Cloud sections. A public example of charges that can vary with traffic direction, destination and volume.</p></details>
+</li>
+</ol>

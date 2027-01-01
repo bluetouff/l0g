@@ -500,6 +500,12 @@ drawings.set(
     '</g>',
 );
 drawings.set(
+  'tokeninference-article',
+  g(0, 0, 1, chip(158, 158, 0.96) +
+    l('M240 110h25v-22h47m-10-8 10 8-10 8M240 147h72m-10-8 10 8-10 8M240 184h25v22h47m-10-8 10 8-10 8', 3) +
+    n(3, (i) => rect(326, 77 + 59 * i, 28, 22, 18 + 14 * i, ink, 2.4, 3))),
+);
+drawings.set(
   'gpudebt-article',
   '<g transform="translate(9.06 0.3) scale(0.97532)">' +
     (g(-41, -53, 1.11, chip(0, 0, 1)) + coins(286, 240, 9, 38) + coins(342, 205, 5, 25)) +

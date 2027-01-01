@@ -348,6 +348,7 @@ const rawGlossarySections: GlossarySourceSection[] = [
       {"sigle": "NAND", "nom": "Mémoire flash NAND", "def": "Famille de mémoire flash qui conserve les données sans alimentation électrique. Elle sert notamment au stockage dans les SSD. Dans la NAND tridimensionnelle, les cellules sont disposées sur plusieurs couches ; la mémoire de stockage et la mémoire de travail HBM remplissent des fonctions différentes.", "guide": "/posts/sk-hynix-dalian-usine-americaine-financement/"},
       {"sigle": "SSD", "nom": "Solid-state drive", "def": "Support de stockage électronique associant une mémoire non volatile, généralement NAND, à un contrôleur et à un micrologiciel pour gérer les données et les échanges avec le système. Les puces NAND sont des composants du SSD ; le produit fini comprend aussi ces fonctions de contrôle.", "guide": "/posts/sk-hynix-dalian-usine-americaine-financement/"},
       { sigle: 'HBM', nom: 'High Bandwidth Memory', def: "Mémoire DRAM empilée à très large bande passante, placée près d'un accélérateur pour nourrir le calcul en données. Dans l'IA, elle transforme la mémoire en goulet de packaging et d'approvisionnement.", guide: '/posts/sk-hynix-dalian-usine-americaine-financement/' },
+      { sigle: 'Cache KV', nom: 'Cache de clés et valeurs', def: 'Mémoire de travail qui conserve les clés et valeurs déjà calculées pour les tokens précédents. Le modèle relit cet état lors de la génération. Des contextes plus longs et davantage de requêtes simultanées augmentent la mémoire nécessaire.', guide: '/posts/economie-token-cout-inference-ia/' },
       { sigle: 'Packaging avancé', nom: 'Advanced packaging', def: "Ensemble des techniques d'assemblage qui rapprochent plusieurs puces, mémoires et interconnexions dans un même module. Il devient critique quand la performance dépend autant du déplacement des données que du calcul brut.", guide: '/posts/sk-hynix-dalian-usine-americaine-financement/' },
       { sigle: 'Fabless', nom: 'Concepteur sans usine', def: "Modèle d'entreprise qui conçoit des puces mais confie leur fabrication à une fonderie. Il sépare la propriété intellectuelle et le logiciel de la charge industrielle des fabs." },
       { sigle: 'Prime de terme', nom: 'Term premium', def: "Écart entre le rendement d'une obligation longue et celui attendu d'une succession de placements courts sur le même horizon. Cette rémunération du risque de taux est estimée par des modèles, notamment ACM et Kim–Wright, dont les résultats peuvent différer et être révisés. Elle peut être négative si l'obligation offre une protection recherchée. La pente de la courbe ne la mesure pas directement.", guide: '/guides/lire-le-marche-des-treasuries/' },
@@ -2300,6 +2301,12 @@ const glossaryKnowledgeGraph: Record<string, GlossaryKnowledgeGraph> = {
       "ssd",
       "packaging-avance"
     ]
+  },
+  "cache-kv": {
+    intuition: 'Le modèle conserve une partie de son calcul pour produire la suite du texte.',
+    articles: [{ label: 'L’économie du token', href: '/posts/economie-token-cout-inference-ia/', kind: 'article' }],
+    sources: [{ label: 'Hugging Face, cache paginé et préfixes', href: 'https://huggingface.co/docs/transformers/main/en/continuous_batching', kind: 'source' }],
+    related: ['hbm', 'gpu'],
   },
   "packaging-avance": {
     "articles": [

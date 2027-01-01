@@ -1596,7 +1596,7 @@ for (const [entry, route] of [
     'https://www.sec.gov/newsroom/whats-new/osd-announcement-062816-scaling-june-28-2016',
   ]);
 }
-assert.equal(glossaryAtlasEn.length, 500, 'Taille de l’atlas bilingue');
+assert.equal(glossaryAtlasEn.length, 501, 'Taille de l’atlas bilingue');
 assert.equal(glossaryEntriesEn.length, glossaryEntries.length, 'Nombre de définitions FR/EN');
 assert.equal(glossaryAtlasEnBySlug.size, glossaryEntriesEn.length, 'Identifiants anglais uniques');
 for (const fr of glossaryEntries) {
@@ -1891,8 +1891,8 @@ for (const [slug, frGuide, enGuide] of [
   assert.equal(glossaryEntries.find(entry => entry.slug === slug)?.guide, `/guides/${frGuide}/`);
   assert.equal(glossaryAtlasEnBySlug.get(slug)?.guide, `/en/guides/${enGuide}/`);
 }
-assert.equal(glossaryEntries.length, 885, 'Taille du corpus français');
-assert.equal(glossaryAtlasEntries.length, 490, 'Les nouvelles notions disposent de définitions courtes sourcées');
+assert.equal(glossaryEntries.length, 886, 'Taille du corpus français');
+assert.equal(glossaryAtlasEntries.length, 491, 'Les nouvelles notions disposent de définitions courtes sourcées');
 for (const [slug, related] of [
   ['responsable-du-traitement', 'sous-traitant-rgpd'],
   ['sous-traitant-rgpd', 'responsable-du-traitement'],
@@ -2318,7 +2318,7 @@ assert.equal(decrement?.atlas?.sources?.[0]?.href, 'https://acpr.banque-france.f
 const decrementEn = glossaryAtlasEnBySlug.get('indice-a-decrement');
 assert.equal(decrementEn?.guide, '/en/analysis/structured-products-decrement-indices-savings-risk/');
 assert.deepEqual(decrementEn?.atlas?.sources?.map(source => source.href), decrement?.atlas?.sources?.map(source => source.href));
-assert.equal(glossaryAtlasEdgeCount, 1177, 'Les nouvelles notions conservent leurs relations explicatives');
+assert.equal(glossaryAtlasEdgeCount, 1179, 'Les nouvelles notions conservent leurs relations explicatives');
 for (const [entry, href] of [
   [glossaryEntries.find(item => item.slug === 'spr'), '/posts/petrole-reserves-strategiques-prets-temps/'],
   [glossaryAtlasEnBySlug.get('spr'), '/en/analysis/strategic-oil-reserves-borrowing-time/'],
