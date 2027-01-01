@@ -154,9 +154,11 @@ const low = initial.low == null ? -1 : readings.findIndex(p => p?.[1] === initia
 
       <section class="block articles">
         <div class="hd"><h2><Icon name="book" />{t('Pour comprendre','Further reading')}</h2></div>
-        {links.map(({ href, label, kind }, index) =>
-          <a href={href}><span class="symbol"><Icon name={index ? 'accounts' : 'book'} /></span><span><small>{kind}</small>{label}</span><Icon name="out" /></a>
-        )}
+        <nav class="signal-reading" aria-label={t('Lectures sur cet indicateur', 'Further reading on this indicator')}>
+          {links.map(({ href, label, kind }, index) =>
+            <a href={href}><span class="symbol"><Icon name={index ? 'accounts' : 'book'} /></span><span><small>{kind}</small>{label}</span><Icon name="out" /></a>
+          )}
+        </nav>
       </section>
     </div>
     <p class="note"><Icon name="note" /><span>{t('Scores sur 100. L’axe du graphique va du minimum au maximum de la période. Les points creux signalent une couverture limitée ou inconnue. Les pointillés verticaux marquent une rupture de version ou de suivi.',
