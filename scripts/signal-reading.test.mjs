@@ -65,7 +65,10 @@ for (const key of SIGNAL_KEYS) {
 
     for (const [lang, { guide, analysis }] of Object.entries({ fr, en })) {
       const nav = unique(series[lang], n => n.tagName === 'nav' && n.properties.className?.includes('signal-reading'), path);
-      assert.deepEqual(links(nav), [analysis.href, guide.href]);
+      const name = nav.properties.ariaLabelledBy?.[0];
+      assert.ok(name, path);
+      unique(elements(nav), n => n.tagName === 'h2' && n.properties.id === name, path);
+      assert.deepEqual(links(nav), [guide.href, analysis.href]);
       const aside = unique(chapter(guides[lang], guide.href), n => n.tagName === 'aside'
         && n.properties.className?.includes('guide-signal'), guide.href);
       assert.deepEqual(links(aside), [lang === 'en' ? '/en' + path : path]);

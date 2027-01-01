@@ -152,12 +152,12 @@ const low = initial.low == null ? -1 : readings.findIndex(p => p?.[1] === initia
         }) : <p class="empty-note">{t('Aucun changement de score comparable dans la série.','No comparable score changes in this series.')}</p>}
       </section>
 
-      <section class="block articles">
-        <div class="hd"><h2><Icon name="book" />{t('Pour comprendre','Further reading')}</h2></div>
+      <nav class="block articles signal-reading" aria-labelledby="signal-reading-title">
+        <div class="hd"><h2 id="signal-reading-title"><Icon name="book" />{t('Pour comprendre','Further reading')}</h2></div>
         {links.map(({ href, label, kind }, index) =>
           <a href={href}><span class="symbol"><Icon name={index ? 'accounts' : 'book'} /></span><span><small>{kind}</small>{label}</span><Icon name="out" /></a>
         )}
-      </section>
+      </nav>
     </div>
     <p class="note"><Icon name="note" /><span>{t('Scores sur 100. L’axe du graphique va du minimum au maximum de la période. Les points creux signalent une couverture limitée ou inconnue. Les pointillés verticaux marquent une rupture de version ou de suivi.',
       'Scores out of 100. The chart spans the period’s minimum and maximum. Hollow dots mark limited or unknown coverage. Vertical dashes mark a change in methodology or version tracking.')}</span></p>
