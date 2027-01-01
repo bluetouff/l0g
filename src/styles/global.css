@@ -457,6 +457,12 @@ main h2:is(.text-2xl, .text-3xl, .text-4xl, .text-5xl) {
   .prose .l0g-reserves01-figure > .l0g-reserves01-mobile { display: block; }
 }
 
+.prose .bank-run-figure > .bank-run-mobile { display: none; }
+@media (width < 440px) {
+  .prose .bank-run-figure > .bank-run-desktop { display: none; }
+  .prose .bank-run-figure > .bank-run-mobile { display: block; }
+}
+
 @media (max-width: 480px) {
   /* Keep dense inline SVG charts readable without allowing them to widen the page. */
   .prose figure.infographic-readable {
