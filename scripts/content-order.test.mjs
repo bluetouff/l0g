@@ -3,12 +3,14 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import ts from "typescript";
+import { archivePages } from "../src/lib/analysis-archives.ts";
 import { selectHomeFeaturedPost, sortPostsByLatestDate, sortPostsByPublicationDate } from "../src/lib/content-order.mjs";
 
 function post(id, pubDate, updatedDate) {
   return {
     id,
     data: {
+      title: id, tags: [],
       pubDate: new Date(pubDate),
       updatedDate: updatedDate ? new Date(updatedDate) : undefined,
     },
@@ -77,7 +79,7 @@ test("la une FR conserve la pagination chronologique, les dix cartes et les arti
   const compiled = ts.transpileModule(getStaticPaths.replace(/^export /, ""), {
     compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext },
   }).outputText;
-  const run = new Function("getCollection", "sortPostsByPublicationDate", "selectHomeFeaturedPost", `${compiled}; return getStaticPaths;`);
+  const run = new Function("getCollection", "sortPostsByPublicationDate", "selectHomeFeaturedPost", "archivePages", `${compiled}; return getStaticPaths;`);
   const feedExpression = text.match(/^const feed = ([^\n]+);$/m)?.[1];
   assert.ok(feedExpression, "filtre du flux absent");
   const feedFor = new Function("isFirst", "items", "hero", `return ${feedExpression};`);
@@ -87,7 +89,7 @@ test("la une FR conserve la pagination chronologique, les dix cartes et les arti
     params: { page: index === 0 ? undefined : String(index + 1) },
     props: { page: { data: entries.slice(index * pageSize, (index + 1) * pageSize), start: index * pageSize, currentPage: index + 1 } },
   }));
-  const pathsFor = run(async () => posts, sortPostsByPublicationDate, selectHomeFeaturedPost);
+  const pathsFor = run(async () => posts, sortPostsByPublicationDate, selectHomeFeaturedPost, archivePages);
   const baseline = await pathsFor({ paginate });
   const baselineFirst = baseline[0].props;
   assert.equal(baselineFirst.homeFeaturedPost.id, "article-1");

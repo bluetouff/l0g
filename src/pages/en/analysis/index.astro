@@ -1,6 +1,9 @@
 ---
 import { getCollection } from 'astro:content';
 import EnglishGuidesLayout from '../../../layouts/EnglishGuidesLayout.astro';
+import AnalysisArchive from '../../../components/AnalysisArchive.astro';
+import ArchiveAction from '../../../components/ArchiveAction.astro';
+import { archivePages } from '../../../lib/analysis-archives.ts';
 import AnalysisPagination from '../../../components/AnalysisPagination.astro';
 import ReadingDiscovery from '../../../components/ReadingDiscovery.astro';
 import ReadingLibrary from '../../../components/ReadingLibrary.astro';
@@ -17,6 +20,7 @@ const total = all.length;
 const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
 const current = 1;
+const archive = archivePages(all, 'en', PAGE_SIZE)[0];
 const start = 0;
 const originals = await getCollection('posts', ({ data }) => !data.draft);
 const entries = buildDiscoveryCatalog(all.slice(start, start + PAGE_SIZE), 'en', originals);
@@ -32,40 +36,30 @@ const canonical = new URL('/en/analysis/', Astro.site).toString();
   description="Browse l0g’s investigations into business, finance, technology and public policy. Read the original documents behind each story."
   canonical={canonical}
 >
-  <section class="rise border-b border-dashed border-line pb-10">
-    <p class="mono-label" style="color: var(--color-signal)">$ ls /en/analysis</p>
-    <h1 class="mt-5 font-display text-[clamp(2.1rem,5vw,3.2rem)] leading-tight tracking-wider glow">
-      English <span style="color: var(--color-accent)">analysis</span>
-    </h1>
-    <p class="mt-5 max-w-xl text-muted">
-      Browse the complete archive in English. Each article links to the original documents and its French edition.
-      {total} {total === 1 ? 'article' : 'articles'}, newest first.
-    </p>
-    <div class="analysis-entry-links" data-pagefind-ignore>
-      <a href="/en/start/">choose a reading path</a>
-      <a href="/en/asia/">explore our coverage of Asia</a>
-      <a href="/en/guides/">open the reference guides</a>
-    </div>
-  </section>
-
-  <EnglishDossierLinks />
-  <ReadingLibrary lang="en" />
-
-  {
-    total === 0 ? (
-      <p class="mt-10 text-muted">No English analysis is published yet.</p>
-    ) : (
-      <>
-        <ReadingDiscovery entries={entries} lang="en">
-          {entries.map((entry, index) => <DiscoveryCard entry={entry} index={start + index + 1} lang="en" />)}
-        </ReadingDiscovery>
-        <div data-discovery-pagination>
-          <AnalysisPagination currentPage={current} totalPages={totalPages} pageHref={pageHref}
-            ariaLabel="Analysis pages" previousLabel="Prev" nextLabel="Next" />
+  {total === 0 ? <p class="mt-10 text-muted">No English analysis is published yet.</p> : (
+    <AnalysisArchive lang="en" archive={archive} dates={entries.map(entry => new Date(entry.published))}
+      start={start} total={total} current={current} last={totalPages} href={pageHref}>
+      <div slot="tools">
+        <p class="mt-4 text-muted">Browse the complete archive in English. Each article links to the original documents and its French edition.</p>
+        <div class="analysis-entry-links" data-pagefind-ignore>
+          <a href="/en/start/">choose a reading path</a>
+          <a href="/en/asia/">explore our coverage of Asia</a>
+          <a href="/en/guides/">open the reference guides</a>
         </div>
-      </>
-    )
-  }
+        <div class="archive-library"><ReadingLibrary lang="en" /></div>
+      </div>
+      <ReadingDiscovery entries={entries} lang="en" archive>
+        {entries.map((entry, index) => <DiscoveryCard entry={entry} index={start + index + 1} lang="en">
+          <ArchiveAction archive={archive} position={index} en />
+        </DiscoveryCard>)}
+      </ReadingDiscovery>
+      <div slot="pagination" data-discovery-pagination>
+        <AnalysisPagination currentPage={current} totalPages={totalPages} pageHref={pageHref}
+          ariaLabel="Analysis pages" previousLabel="Prev" nextLabel="Next" />
+      </div>
+    </AnalysisArchive>
+  )}
+  <EnglishDossierLinks />
 </EnglishGuidesLayout>
 
 <style>

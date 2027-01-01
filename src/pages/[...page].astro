@@ -5,6 +5,9 @@ import { pairedPages } from '../lib/edition-links';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import AnalysisPagination from '../components/AnalysisPagination.astro';
 import ConfluenceEntry from '../components/ConfluenceEntry.astro';
+import AnalysisArchive from '../components/AnalysisArchive.astro';
+import ArchiveAction from '../components/ArchiveAction.astro';
+import { archivePages, type ArchivePage } from '../lib/analysis-archives.ts';
 import HomeSidebar from '../components/HomeSidebar.astro';
 import ReadingLibrary from '../components/ReadingLibrary.astro';
 import PostCard from '../components/PostCard.astro';
@@ -36,16 +39,19 @@ type PaginatedPosts = {
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const posts = sortPostsByPublicationDate(await getCollection('posts', ({ data }) => !data.draft));
   const homeFeaturedPost = selectHomeFeaturedPost(posts);
-  return paginate(posts, { pageSize: 10 }).map((path) => ({
+  const pageSize = 10;
+  const archives = archivePages(posts, 'fr', pageSize);
+  return paginate(posts, { pageSize }).map((path) => ({
     ...path,
     props: {
       ...path.props,
+      archive: path.props.page.currentPage > 1 ? archives[path.props.page.currentPage - 1] : null,
       homeFeaturedPost: path.props.page.currentPage === 1 ? homeFeaturedPost : null,
     },
   }));
 }
 
-const { page, homeFeaturedPost } = Astro.props as { page: PaginatedPosts; homeFeaturedPost: PostEntry | null };
+const { page, homeFeaturedPost, archive } = Astro.props as { archive: ArchivePage | null; page: PaginatedPosts; homeFeaturedPost: PostEntry | null };
 const isFirst = page.currentPage === 1;
 const pageTitle = isFirst
   ? 'l0g : les angles morts de la finance'
@@ -67,7 +73,7 @@ const hero = isFirst && homeFeaturedPost ? {
   rt: readingTime(homeFeaturedPost.body),
 } : null;
 const feed = isFirst && hero ? items.filter((item) => item.post.id !== hero.post.id) : items;
-const discoveryEntries = buildDiscoveryCatalog(feed.map(it => it.post));
+const discoveryEntries = isFirst ? buildDiscoveryCatalog(feed.map(it => it.post)) : [];
 const discoveryByPath = new Map(discoveryEntries.map(entry => [entry.path, entry]));
 const pageHref = (n: number) => (n <= 1 ? '/' : `/${n}/`);
 const needCards = [
@@ -91,6 +97,7 @@ const needCards = [
 ---
 
 <BaseLayout
+  sidebar={isFirst}
   alternateLinks={isFirst ? pairedPages('/', '/en/', Astro.site) : []}
   title={pageTitle}
   description={pageDescription}
@@ -153,18 +160,6 @@ const needCards = [
     </section>
   )}
 
-  {!isFirst && (
-    <header class="rise border-b border-dashed border-line pb-8">
-      <p class="mono-label" style="color: var(--color-signal)">$ ls /analyses | page {page.currentPage}</p>
-      <h1 class="mt-4 font-display text-[clamp(2rem,5vw,3rem)] leading-tight tracking-wider glow">
-        Analyses financières <span style="color: var(--color-accent)">, page {page.currentPage}</span>
-      </h1>
-      <p class="mt-4 max-w-xl text-muted">
-        Archives des enquêtes l0g, de la plus récente à la plus ancienne.
-      </p>
-    </header>
-  )}
-
   {isFirst && <ReadingContinue />}
 
   {isFirst && (
@@ -185,37 +180,39 @@ const needCards = [
     </section>
   )}
 
-  <section class="pb-4 latest-feed" id="dernieres-analyses">
-    {isFirst
-      ? <SectionSignature index="03" eyebrow="chronologie" title="Les dernières analyses" />
-      : <div class="section-heading feed-heading" style="display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:0.75rem 1rem;margin-bottom:0.9rem">
-          <div>
-            <p class="mono-label" style="color: var(--color-signal)">// archives</p>
-            <h2 class="section-title" style="margin-top:0.25rem;color:var(--color-bright);font-family:var(--font-display);font-size:var(--section-title-size);line-height:1.25">Page {page.currentPage}</h2>
-          </div>
-          <p class="mono-label" style="color:var(--color-muted)">{page.total} entrées</p>
-        </div>
-    }
-    {isFirst ? <ReadingDiscovery entries={discoveryEntries}>
-      {feed.map(it => <DiscoveryCard entry={discoveryByPath.get(`/posts/${it.post.id}/`)!} index={it.absIndex} />)}
-    </ReadingDiscovery> : (
-      feed.map((it: (typeof items)[number]) => (
-        <PostCard
-          url={`/posts/${it.post.id}/`}
-          title={it.post.data.title}
-          description={it.post.data.description}
-          pubDate={it.post.data.pubDate}
-          updatedDate={it.post.data.updatedDate}
-          tags={it.post.data.tags}
-          readingTime={it.rt}
-          index={it.absIndex}
-          accent={it.accent}
-          accentLabel={it.accentLabel}
-        />
-      ))
-    )}
+  {isFirst && (
+    <section class="pb-4 latest-feed" id="dernieres-analyses">
+      <SectionSignature index="03" eyebrow="chronologie" title="Les dernières analyses" />
+      <ReadingDiscovery entries={discoveryEntries}>
+        {feed.map(it => <DiscoveryCard entry={discoveryByPath.get(`/posts/${it.post.id}/`)!} index={it.absIndex} />)}
+      </ReadingDiscovery>
+    </section>
+  )}
 
-  </section>
+  {archive && (
+    <div id="dernieres-analyses">
+      <AnalysisArchive lang="fr" archive={archive} dates={page.data.map(p => p.data.pubDate)}
+        start={page.start} total={page.total} current={page.currentPage} last={page.lastPage} href={pageHref}>
+        {feed.map((it, position) => (
+          <article class="archive-row">
+            <PostCard
+              url={`/posts/${it.post.id}/`}
+              title={it.post.data.title}
+              description={it.post.data.description}
+              pubDate={it.post.data.pubDate}
+              updatedDate={it.post.data.updatedDate}
+              tags={it.post.data.tags}
+              readingTime={it.rt}
+              index={it.absIndex}
+              accent={it.accent}
+              accentLabel={it.accentLabel}
+            />
+            <ArchiveAction archive={archive} position={position} />
+          </article>
+        ))}
+      </AnalysisArchive>
+    </div>
+  )}
 
   <div data-discovery-pagination>
   <AnalysisPagination

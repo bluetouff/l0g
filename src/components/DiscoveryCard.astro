@@ -7,6 +7,7 @@ const t = (fr: string, en: string) => lang === 'en' ? en : fr;
 ---
 <article class="discovery-card" data-discovery-card data-path={entry.path} data-title={entry.title} data-published={entry.published} data-updated={entry.updated}>
   <PostCard lang={lang} url={entry.path} title={entry.title} description={entry.description} pubDate={new Date(entry.published)} updatedDate={entry.updated ? new Date(entry.updated) : undefined} readingTime={entry.minutes} accentLabel={entry.topicLabel} index={index ?? 1} />
+  <slot />
   {(entry.revisionNote || template) && <p class="discovery-revision" data-card-revision hidden={!entry.revisionNote}>{t('Révision :', 'Revision')} {entry.revisionNote}</p>}
   <div class="discovery-actions" data-pagefind-ignore hidden>
     <button type="button" data-card-save aria-pressed="false" aria-label={`${t('Garder pour plus tard :', 'Save for later')} ${entry.title}`} hidden>

@@ -5,7 +5,9 @@ import { filterDiscovery, validDiscoveryEntry, visitTime, VISIT_STORAGE_KEY, typ
 import { loadReadingStyles } from '../lib/reading-styles.ts';
 import styles from '../styles/reading-discovery.css?url&no-inline';
 const root = document.querySelector<HTMLElement>('[data-reading-discovery]');
-if (root) void loadReadingStyles(styles).then(() => initialize(root)).catch(() => { /* The static feed and pagination remain usable. */ });
+// On the English archive the filters and cards share a visible column from first paint.
+if (root && document.querySelector<HTMLLinkElement>('[data-discovery-styles]')?.sheet) initialize(root);
+else if (root) void loadReadingStyles(styles).then(() => initialize(root)).catch(() => { /* The static feed and pagination remain usable. */ });
 function initialize(root: HTMLElement) {
   const en = root.dataset.lang === 'en';
   const t = (fr: string, english: string) => en ? english : fr;
@@ -17,6 +19,11 @@ function initialize(root: HTMLElement) {
   const more = root.querySelector<HTMLButtonElement>('[data-discovery-more]')!;
   const pagination = document.querySelector<HTMLElement>('[data-discovery-pagination]');
   const initial = Array.from(results.children);
+  const filters = root.querySelector<HTMLDetailsElement>('[data-archive-filters]');
+  if (filters) {
+    filters.append(form, root.querySelector<HTMLElement>('[data-visit-panel]')!);
+    filters.hidden = false;
+  }
   const visitCopy = root.querySelector<HTMLElement>('[data-visit-copy]')!;
   const visitFilter = root.querySelector<HTMLButtonElement>('[data-visit-filter]')!;
   let marker: number | undefined; let since: number | undefined; let visible = 20; let request = 0;
@@ -143,7 +150,11 @@ function initialize(root: HTMLElement) {
   try {
     marker = visitTime(localStorage.getItem(visitKey));
     if (marker === undefined) localStorage.setItem(visitKey,new Date().toISOString());
-    root.querySelector<HTMLElement>('[data-visit-panel]')!.hidden=false; void visitSummary();
+    root.querySelector<HTMLElement>('[data-visit-panel]')!.hidden=false;
+    if (filters && !filters.open) {
+      // The full catalogue is only needed when the reader requests updates.
+      filters.addEventListener('toggle', () => void visitSummary(), { once: true });
+    } else void visitSummary();
   } catch { /* No false claim that a marker was saved. */ }
   visitFilter.addEventListener('click',()=>{since=marker;visible=20;void render();});
   root.querySelector('[data-visit-mark]')!.addEventListener('click',()=>{

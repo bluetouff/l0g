@@ -1,0 +1,114 @@
+---
+import ArchiveDrawing from './ArchiveDrawing.astro';
+import type { ArchivePage } from '../lib/analysis-archives';
+import styles from '../styles/analysis-archive.css?url&no-inline';
+
+interface Props {
+  lang: 'fr' | 'en';
+  archive: ArchivePage;
+  dates: Date[];
+  start: number;
+  total: number;
+  current: number;
+  last: number;
+  href: (page: number) => string;
+}
+const { lang, archive, dates, start, total, current, last, href } = Astro.props;
+const { related, charts, book, images, more } = archive;
+const en = lang === 'en';
+const t = (fr: string, english: string) => en ? english : fr;
+const format = new Intl.DateTimeFormat(en ? 'en-GB' : 'fr-FR', { dateStyle: 'medium', timeZone: 'Europe/Paris' });
+const period = format.formatRange(dates[dates.length - 1], dates[0]);
+const art = (name: string) => '/illustrations/archives/' + name + '.webp';
+const chapters = book?.chapters ?? more;
+const actions = { prev: t('Graphique précédent','Previous chart'), next: t('Graphique suivant','Next chart') };
+---
+<link rel="stylesheet" href={styles} />
+<div class="analysis-archive" data-archive data-lang={lang}>
+  <header class="archive-head">
+    <div class="archive-crumb"><a href={en ? '/en/' : '/'}>{t('Le journal','Journal')}</a> <span>/</span> {t('Archives','Archive')}</div>
+    <h1>{t('Analyses financières','English analysis')}</h1>
+    <p>{period} <span>·</span> {start + 1}{t(' à ',' to ')}{start + dates.length} {t('sur','of')} {total}</p>
+    <nav aria-label={t('Feuilleter les archives', 'Browse the archive')}>
+      {current > 1 && <a href={href(current - 1)} aria-label={t('Analyses plus récentes','Newer articles')}>←</a>}
+      <span aria-current="page">Page <b>{current}</b> {t('sur','of')} {last}</span>
+      {current < last && <a href={href(current + 1)} aria-label={t('Analyses plus anciennes','Older articles')}>→</a>}
+    </nav>
+  </header>
+  <slot name="tools" />
+  <div class="archive-grid">
+    <div class="archive-list"><slot /></div>
+    <aside class="archive-side" aria-label={t('Lectures et graphiques','Related reading and charts')} data-pagefind-ignore>
+      {related && <section class="archive-match" data-after={related.position}>
+        <h2>{related.firstBrands ? t('Autour de First Brands','More on First Brands') : t('À lire en regard','Related reading')}</h2>
+        <a class:list={['archive-feature', { illustrated: related.art }]} href={related.href}>
+          {related.art && <img src={art(related.art)} width="640" height="336" alt="" loading="lazy" decoding="async" />}
+          <small>{related.tag && related.tag + ' · '}<time datetime={related.date.toISOString()}>{format.format(related.date)}</time></small>
+          <strong>{related.label} <span aria-hidden="true">↗</span></strong>
+        </a>
+        {!!related.resources.length && <div class="archive-resources">
+          {related.resources.map(link => <a href={link.href}><small>{link.kind}</small>{link.label}<span aria-hidden="true">↗</span></a>)}
+        </div>}
+      </section>}
+      {charts.length > 0 && <div class="archive-charts">
+        <section class="archive-gallery" aria-label={t('En graphiques','In charts')}>
+          <div class="archive-controls">
+            <h2>{charts[0].context ? t('Graphique lié','Related chart') : t('En graphiques','In charts')}</h2>
+            {charts.length > 1 && <div class="archive-steps" hidden>
+              <button type="button" data-step="-1" aria-label={actions.prev}>←</button>
+              <span data-counter>1/{charts.length}</span>
+              <button type="button" data-step="1" aria-label={actions.next}>→</button>
+            </div>}
+          </div>
+          <div class="archive-panels" aria-live="polite">
+            {charts.map(({ figure, position, href, label, date, context, topic }, i) => (
+              <figure class="archive-panel" id={'archive-chart-' + position} data-position={position} hidden={i > 0}>
+                <div class="archive-chart-heading">
+                  <a href={href}><span>{start + position + 1}</span> {topic || label}</a>
+                  <button type="button" class="archive-enlarge" aria-haspopup="dialog" hidden>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg>
+                    {t('Agrandir','Enlarge')}
+                  </button>
+                </div>
+                {context && <p class="archive-origin"><a href={href}>{label}</a> · <time datetime={date.toISOString()}>{format.format(date)}</time></p>}
+                <div class="archive-pan">
+                  <svg class="archive-plot" role="img" aria-label={figure.title} viewBox={figure.box}>
+                    <title>{figure.title}</title><desc>{figure.description}</desc>
+                    <ArchiveDrawing parts={figure.parts} />
+                  </svg>
+                </div>
+                <figcaption>{figure.note}</figcaption>
+                <a class="archive-source" href={href + '#' + figure.id}>{t('Graphique et sources','Chart and sources')} <span aria-hidden="true">↗</span></a>
+              </figure>
+            ))}
+          </div>
+        </section>
+      </div>}
+      {chapters.length > 0 && <section class="archive-series">
+        <h2>{book ? t('Reprendre la série','Read the series') : t('Dans les archives','From the archive')}</h2>
+        {book && <a class="archive-book" href={book.href}>
+          {images.length > 0 && <div>{images.map(name => <img src={art(name)} width="240" height="126" alt="" loading="lazy" decoding="async" />)}</div>}
+          <strong>{book.label} <span aria-hidden="true">↗</span></strong>
+        </a>}
+        <ol>{chapters.map((chapter, i) => <li><a href={chapter.href}>
+          <span aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>{chapter.label}<span aria-hidden="true">↗</span>
+        </a></li>)}</ol>
+      </section>}
+    </aside>
+  </div>
+  <slot name="pagination" />
+  {charts.length > 0 && <dialog class="archive-dialog" aria-labelledby="archive-dialog-title">
+    <div class="archive-controls">
+      <button type="button" data-zoom aria-pressed="false">Zoom +</button>
+      {charts.length > 1 && <div class="archive-steps">
+        <button type="button" data-step="-1" aria-label={actions.prev}>←</button>
+        <span data-counter></span>
+        <button type="button" data-step="1" aria-label={actions.next}>→</button>
+      </div>}
+      <button type="button" data-close aria-label={t('Fermer','Close')}>×</button>
+    </div>
+    <h2 id="archive-dialog-title" aria-live="polite"></h2>
+    <div data-detail></div>
+  </dialog>}
+</div>
+<script>import '../scripts/analysis-archive.ts';</script>
