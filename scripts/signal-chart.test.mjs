@@ -1,4 +1,4 @@
-import { moveTimeline, sheetDays, sheetMoves } from '../src/lib/signal-sheet.ts';
+import { moveTimeline, parseSheetLocation, sheetDays, sheetMoves } from '../src/lib/signal-sheet.ts';
 import {
   bounds, closing, dailySeries, datesBetween, DAY, graphData, indexReadings, monthStart, parseDate, projectReading, trailingStart, utcDay,
 } from '../src/lib/history-view.ts';
@@ -277,4 +277,21 @@ test('Les fiches distinguent variations de score, lacunes et révisions de méth
   assert.deepEqual(times, [0, DAY, 2 * DAY, 3 * DAY]);
   assert.deepEqual(readings.map(row => row?.[1]), [8, 9, undefined, 9]);
   assert.deepEqual(sheetDays([], '1m').readings, []);
+});
+
+test('Les liens de fiche désignent uniquement les trois vues et les relevés publics du même horodatage', () => {
+  const ms = Date.UTC(2026, 11, 31, 12);
+  const a = [ms, 24, 'ok', '1', 'log'];
+  const b = [ms, 27, 'ok', '1', 'archive'];
+  const records = [a, b];
+  for (const view of ['overview', 'moves', 'verify']) {
+    assert.deepEqual(parseSheetLocation('#' + view, records), { view });
+  }
+  assert.strictEqual(parseSheetLocation('#verify/' + ms + '/0', records)?.reading, a);
+  assert.strictEqual(parseSheetLocation('#verify/' + ms + '/1', records)?.reading, b);
+  assert.equal(parseSheetLocation('#verify/' + ms + '/2', records)?.reading, undefined);
+  assert.equal(parseSheetLocation('#verify/' + (ms + 1) + '/0', records)?.reading, undefined);
+  for (const hash of ['', '#series', '#citation', '#other', '#overview/1/0', '#verify/' + ms, '#verify/' + ms + '/-1', '#verify/' + ms + '/0/1', '#verify/' + ms + '/0\n']) {
+    assert.equal(parseSheetLocation(hash, records), null);
+  }
 });

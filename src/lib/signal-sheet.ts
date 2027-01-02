@@ -3,6 +3,19 @@ import { DAY, dailySeries, indexReadings, trailingStart, utcDay, type Reading } 
 export const sheetPeriods = ['7d', '1m', '3m', 'all'] as const;
 export type SheetPeriod = (typeof sheetPeriods)[number];
 
+export type SheetView = 'overview' | 'moves' | 'verify';
+
+export function parseSheetLocation(hash: string, rows: readonly Reading[]): { view: SheetView; reading?: Reading } | null {
+  if (hash === '#overview') return { view: 'overview' };
+  if (hash === '#moves') return { view: 'moves' };
+  if (hash === '#verify') return { view: 'verify' };
+  const match = /^#verify\/(\d{10,15})\/(\d{1,4})$/.exec(hash);
+  if (!match || match[0] !== hash) return null;
+  const time = Number(match[1]);
+  const ordinal = Number(match[2]);
+  return { view: 'verify', reading: rows.filter(row => row[0] === time)[ordinal] };
+}
+
 export function sheetDays(rows: Reading[], period: SheetPeriod) {
   if (!rows.length) return { times: [], readings: [], breaks: new Set<number>() };
   const last = utcDay(rows[rows.length - 1][0]);

@@ -1,8 +1,7 @@
 import { DAY, graphData, isoDay, parseDate, position, utcDay, type Reading } from '../lib/history-view.ts';
-import { moveTimeline, readingLabel, sheetDays, sheetMoves, sheetPeriods, type SheetPeriod } from '../lib/signal-sheet.ts';
+import { moveTimeline, parseSheetLocation, readingLabel, sheetDays, sheetMoves, sheetPeriods, type SheetPeriod, type SheetView } from '../lib/signal-sheet.ts';
 
-type View = 'overview' | 'moves' | 'verify';
-const isView = (value: string): value is View => value === 'overview' || value === 'moves' || value === 'verify';
+const isView = (value: string): value is SheetView => value === 'overview' || value === 'moves' || value === 'verify';
 const PAGE_SIZE = 6;
 const all = <T extends HTMLElement = HTMLElement>(parent: ParentNode, selector: string) =>
   Array.from(parent.querySelectorAll<T>(selector));
@@ -41,7 +40,7 @@ function init(root: HTMLElement) {
   const reverse = rows.map((_, i) => i).reverse();
   for (const i of reverse) origins.get(rows[i][4])?.push(i);
 
-  let view: View = 'overview';
+  let view: SheetView = 'overview';
   let explicit = false;
   let period: SheetPeriod = '1m';
   let chart = sheetDays(rows, period);
@@ -209,7 +208,7 @@ function init(root: HTMLElement) {
     axis.replaceChildren(...times.map(ms => make('span', (multiDay ? short(ms) + ' · ' : '') + clock(ms))));
   }
 
-  function drawVerify() {
+  function drawReadings() {
     const list = filtered();
     if (!list.includes(current)) current = list[0];
     const row = rows[current];
@@ -264,25 +263,22 @@ function init(root: HTMLElement) {
   }
 
   function render() {
+    // All readings are public. The selected tab only controls which panel is shown.
+    drawReadings();
     root.dataset.mode = view;
     for (const panel of all(root, '[data-view]')) panel.hidden = panel.dataset.view !== view;
     for (const button of all(root, '.sheet-tabs [data-tab]')) pressed(button, button.dataset.tab === view);
     if (view === 'overview') drawOverview();
     else if (view === 'moves') drawMoves();
-    else drawVerify();
   }
 
   function restore() {
-    const [target, time, ordinal, extra] = location.hash.slice(1, 50).split('/');
-    explicit = isView(target) && location.hash.length < 50;
-    view = explicit && isView(target) ? target : mobile.matches ? 'moves' : 'overview';
+    const route = parseSheetLocation(location.hash, rows);
+    explicit = route !== null;
+    view = route?.view ?? (mobile.matches ? 'moves' : 'overview');
     if (view === 'verify') {
       filter = 'all';
-      current = end;
-      if (time && ordinal && !extra && /^\d{10,15}$/.test(time) && /^\d{1,4}$/.test(ordinal)) {
-        const match = rows.filter(row => row[0] === Number(time))[Number(ordinal)];
-        if (match) current = indices.get(match)!;
-      }
+      current = route?.reading ? indices.get(route.reading) ?? end : end;
     }
     render();
     share();
@@ -354,7 +350,7 @@ function init(root: HTMLElement) {
     }
     verifyAt(index);
     explicit = true;
-    drawVerify();
+    drawReadings();
     share();
   });
 
